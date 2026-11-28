@@ -1,172 +1,139 @@
 
 <svg xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 560 590"
+     viewBox="0 0 520 440"
      fill="none">
 
   <defs>
     <clipPath id="plot">
-      <rect x="30" y="15" width="200" height="200"/>
+      <rect x="55" y="35" width="410" height="350"/>
     </clipPath>
   </defs>
 
   <style>
     .axis {
       stroke: #444;
-      stroke-width: 1;
+      stroke-width: 1.3;
     }
 
     .circle {
       stroke: #397FC1;
-      stroke-width: 2;
+      stroke-width: 2.5;
       fill: none;
     }
 
     .line {
-      stroke: #E58A35;
+      fill: none;
       stroke-width: 2;
-    }
-
-    .intersection {
-      fill: #222;
-      stroke: white;
-      stroke-width: 1;
+      stroke-linecap: round;
     }
 
     .caption {
       font-family: Georgia, serif;
       font-size: 13px;
-      fill: currentColor;
-      text-anchor: middle;
-    }
-
-    .annotation {
-      font-family: Georgia, serif;
-      font-size: 11px;
-      fill: currentColor;
+      fill: #555;
     }
   </style>
 
-  <!-- PANEL 1 -->
-  <g transform="translate(10,15)">
-
-    <g clip-path="url(#plot)">
-      <circle class="circle" cx="130" cy="115" r="55"/>
-
-      <path class="line"
-            d="M30 215 L230 15"/>
-
-      <circle class="intersection" cx="91.1" cy="76.1" r="3"/>
-      <circle class="intersection" cx="168.9" cy="153.9" r="3"/>
-    </g>
-
-    <path class="axis" d="M20 115 H240 M130 225 V5"/>
-
-    <text class="caption" x="130" y="247">
-      (1) Two intersections
-    </text>
-
-    <text class="annotation" x="130" y="265"
-          text-anchor="middle">
-      t = 0
-    </text>
+  <!-- Coordinate axes -->
+  <g class="axis">
+    <path d="M55 210 H465"/>
+    <path d="M260 385 V35"/>
   </g>
 
-  <!-- PANEL 2 -->
-  <g transform="translate(290,15)">
-
-    <g clip-path="url(#plot)">
-      <circle class="circle" cx="130" cy="115" r="55"/>
-
-      <path class="line"
-            d="M30 250.75 L230 50.75"/>
-
-      <circle class="intersection" cx="182.4" cy="131.7" r="3"/>
-      <circle class="intersection" cx="113.8" cy="167.4" r="3"/>
-    </g>
-
-    <path class="axis" d="M20 115 H240 M130 225 V5"/>
-
-    <text class="caption" x="130" y="247">
-      (2) Moving closer
-    </text>
-
-    <text class="annotation" x="130" y="265"
-          text-anchor="middle">
-      t = 0.65
-    </text>
+  <!-- Axis arrowheads -->
+  <g fill="#444">
+    <path d="M465 210 l-8 -4 v8 z"/>
+    <path d="M260 35 l-4 8 h8 z"/>
   </g>
 
-  <!-- PANEL 3 -->
-  <g transform="translate(10,310)">
-
-    <g clip-path="url(#plot)">
-      <circle class="circle" cx="130" cy="115" r="55"/>
-
-      <path class="line"
-            d="M30 283.75 L230 83.75"/>
-
-      <circle class="intersection" cx="182.6" cy="131.2" r="3"/>
-      <circle class="intersection" cx="146.2" cy="167.6" r="3"/>
-    </g>
-
-    <path class="axis" d="M20 115 H240 M130 225 V5"/>
-
-    <text class="caption" x="130" y="247">
-      (3) Nearly tangent
-    </text>
-
-    <text class="annotation" x="130" y="265"
-          text-anchor="middle">
-      t = 1.25
-    </text>
+  <!-- Axis labels -->
+  <g fill="#444" font-family="Georgia, serif" font-size="14">
+    <text x="472" y="214">x</text>
+    <text x="269" y="30">y</text>
+    <text x="269" y="224">0</text>
   </g>
 
-  <!-- PANEL 4 -->
-  <g transform="translate(290,310)">
+  <!-- Circle and all perturbations -->
+  <g clip-path="url(#plot)">
 
-    <g clip-path="url(#plot)">
-      <circle class="circle" cx="130" cy="115" r="55"/>
+    <!-- Unit circle -->
+    <circle class="circle"
+            cx="260" cy="210" r="125"/>
 
-      <path class="line"
-            d="M30 292.8 L230 92.8"/>
+    <!-- Initial line: two intersections -->
+    <path class="line"
+          d="M55 210 L465 210"
+          stroke="#E5A13A"
+          opacity="0.9"/>
 
-      <circle class="intersection"
-              cx="168.9" cy="153.9" r="4"/>
-    </g>
+    <!-- First perturbation -->
+    <path class="line"
+          d="M55 280.7 L465 -129.3"
+          stroke="#E58A35"
+          opacity="0.75"/>
 
-    <path class="axis" d="M20 115 H240 M130 225 V5"/>
+    <!-- Second perturbation -->
+    <path class="line"
+          d="M55 327.4 L465 -82.6"
+          stroke="#D66B35"
+          opacity="0.8"/>
 
-    <text class="caption" x="130" y="247">
-      (4) Tangency
+    <!-- Tangent line -->
+    <path class="line"
+          d="M55 335 L465 -75"
+          stroke="#C44545"
+          opacity="1"/>
+
+    <!-- Tangency point -->
+    <circle cx="348.4" cy="298.4" r="5"
+            fill="#C44545"
+            stroke="white"
+            stroke-width="1.5"/>
+
+  </g>
+
+  <!-- Labels -->
+  <g class="caption">
+    <text x="75" y="197" fill="#E5A13A">
+      Initial line
     </text>
 
-    <text class="annotation" x="130" y="265"
-          text-anchor="middle">
-      t = √2
+    <text x="75" y="270" fill="#E58A35">
+      Perturbation 1
     </text>
 
-    <text class="annotation" x="175" y="142">
+    <text x="75" y="317" fill="#D66B35">
+      Perturbation 2
+    </text>
+
+    <text x="75" y="350" fill="#C44545">
+      Tangent line
+    </text>
+
+    <text x="355" y="290" fill="#C44545">
       Multiplicity 2
     </text>
   </g>
 
-  <!-- Progression indicator -->
-  <path d="M265 140 V440"
-        stroke="currentColor"
-        stroke-width="1"
-        stroke-dasharray="3 4"/>
+  <!-- Legend -->
+  <g font-family="Georgia, serif" font-size="12">
+    <circle cx="85" cy="410" r="5"
+            fill="#397FC1"/>
+    <text x="97" y="414" fill="#444">
+      Circle
+    </text>
 
-  <path d="M260 433 L265 443 L270 433"
-        stroke="currentColor"
-        fill="none"/>
+    <path d="M190 410 H215"
+          stroke="#E5A13A" stroke-width="2"/>
+    <text x="221" y="414" fill="#444">
+      Moving lines
+    </text>
 
-  <text x="265" y="290"
-        transform="rotate(90 265 290)"
-        text-anchor="middle"
-        font-family="Georgia, serif"
-        font-size="11"
-        fill="currentColor">
-    Increasing t — perturbing the line
-  </text>
+    <path d="M340 410 H365"
+          stroke="#C44545" stroke-width="2"/>
+    <text x="371" y="414" fill="#444">
+      Tangent
+    </text>
+  </g>
 
 </svg>
