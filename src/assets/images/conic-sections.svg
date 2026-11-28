@@ -1,118 +1,184 @@
 
 <svg xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 680 500">
+     viewBox="0 0 700 560">
 
   <defs>
     <clipPath id="plot">
-      <rect x="45" y="35" width="590" height="430"/>
+      <rect x="80" y="40" width="540" height="470"/>
     </clipPath>
   </defs>
 
   <style>
     .axis {
-      stroke: #666;
-      stroke-width: 1.5;
+      stroke: #444;
+      stroke-width: 1.3;
       fill: none;
     }
+
     .circle {
+      fill: none;
       stroke: #397FC1;
       stroke-width: 2.8;
-      fill: none;
     }
+
     .parabola {
+      fill: none;
       stroke: #E58A35;
       stroke-width: 2.8;
-      fill: none;
     }
+
     .hyperbola {
-      stroke: #9467BD;
-      stroke-width: 2.8;
       fill: none;
+      stroke: #32966F;
+      stroke-width: 2.8;
     }
+
     .label {
       font-family: Georgia, serif;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .axis-label {
-      font-family: Georgia, serif;
-      font-size: 16px;
-      fill: #444;
+      font-size: 13px;
     }
   </style>
 
   <!-- Coordinate axes -->
   <g class="axis">
-    <path d="M45 250 H635"/>
-    <path d="M340 465 V35"/>
+    <path d="M80 300 H620"/>
+    <path d="M350 510 V40"/>
   </g>
 
   <!-- Arrowheads -->
-  <g fill="#666">
-    <path d="M635 250 l-9 -5 v10 z"/>
-    <path d="M340 35 l-5 9 h10 z"/>
+  <g fill="#444">
+    <path d="M620 300 l-8 -4 v8 z"/>
+    <path d="M350 40 l-4 8 h8 z"/>
   </g>
 
   <!-- Axis labels -->
-  <g class="axis-label">
-    <text x="645" y="255">x</text>
-    <text x="350" y="30">y</text>
-    <text x="350" y="267">0</text>
+  <g font-family="Georgia, serif"
+     font-size="13"
+     fill="#444">
+    <text x="628" y="304">x</text>
+    <text x="358" y="43">y</text>
+    <text x="358" y="315">0</text>
   </g>
 
   <g clip-path="url(#plot)">
 
-    <!-- Circle: x² + y² - 1 = 0 -->
+    <!--
+      Unit circle:
+      x(t) = cos(t)
+      y(t) = sin(t)
+      0 <= t <= 2*pi
+
+      Scale = 100 pixels per unit.
+    -->
+
     <circle class="circle"
-            cx="340" cy="250" r="75"/>
+            cx="350"
+            cy="300"
+            r="100"/>
 
-    <!-- Parabola: y - x² = 0 -->
-    <!-- Vertex (0,0), opening upwards -->
+
+    <!--
+      Parabola:
+      x(t) = t
+      y(t) = t^2
+      -2.7 <= t <= 2.7
+
+      X = 350 + 100*t
+      Y = 300 - 100*t^2
+    -->
+
     <path class="parabola"
-          d="M190 475
-             Q340 25 490 475"/>
+          d="
+          M80 29.1
+          Q215 300 350 300
+          Q485 300 620 29.1
+          "/>
 
-    <!-- Hyperbola: x² - y² - 1 = 0 -->
 
-    <!-- Right branch -->
+    <!--
+      Hyperbola, right branch:
+      x(t) = cosh(t)
+      y(t) = sinh(t)
+      -1.5 <= t <= 1.5
+
+      X = 350 + 100*cosh(t)
+      Y = 300 - 100*sinh(t)
+    -->
+
     <path class="hyperbola"
-          d="M415 250
-             C420 220 435 190 455 160
-             C480 120 515 75 560 35"/>
+          d="
+          M575.13 512.13
+          C576.87 432.44 545.78 353.30 450.68 300
+          C355.58 246.70 324.49 167.56 326.23 87.87
+          "/>
 
-    <!-- Left branch -->
-    <path class="hyperbola"
-          d="M265 250
-             C260 220 245 190 225 160
-             C200 120 165 75 120 35"/>
 
-    <!-- Lower right branch -->
-    <path class="hyperbola"
-          d="M415 250
-             C420 280 435 310 455 340
-             C480 380 515 425 560 465"/>
+    <!--
+      Hyperbola, left branch:
+      x(t) = -cosh(t)
+      y(t) = sinh(t)
+      -1.5 <= t <= 1.5
 
-    <!-- Lower left branch -->
+      X = 350 - 100*cosh(t)
+      Y = 300 - 100*sinh(t)
+    -->
+
     <path class="hyperbola"
-          d="M265 250
-             C260 280 245 310 225 340
-             C200 380 165 425 120 465"/>
+          d="
+          M124.87 512.13
+          C123.13 432.44 154.22 353.30 249.32 300
+          C344.42 246.70 375.51 167.56 373.77 87.87
+          "/>
 
   </g>
 
-  <!-- Equation labels -->
+  <!-- Equation labels in matching curve colors -->
   <g class="label">
-    <text x="350" y="165" fill="#397FC1">
-      x² + y² − 1 = 0
+
+    <text x="365" y="188"
+          fill="#397FC1">
+      x² + y² - 1 = 0
     </text>
 
-    <text x="405" y="55" fill="#E58A35">
-      y − x² = 0
+    <text x="465" y="267"
+          fill="#E58A35">
+      y - x² = 0
     </text>
 
-    <text x="430" y="405" fill="#9467BD">
-      x² − y² − 1 = 0
+    <text x="420" y="95"
+          fill="#32966F">
+      x² - y² - 1 = 0
     </text>
+
+  </g>
+
+  <!-- Legend -->
+  <g class="label">
+
+    <path d="M105 540 H135"
+          stroke="#397FC1"
+          stroke-width="2.8"/>
+    <text x="142" y="544"
+          fill="#397FC1">
+      Circle
+    </text>
+
+    <path d="M280 540 H310"
+          stroke="#E58A35"
+          stroke-width="2.8"/>
+    <text x="317" y="544"
+          fill="#E58A35">
+      Parabola
+    </text>
+
+    <path d="M460 540 H490"
+          stroke="#32966F"
+          stroke-width="2.8"/>
+    <text x="497" y="544"
+          fill="#32966F">
+      Hyperbola
+    </text>
+
   </g>
 
 </svg>
