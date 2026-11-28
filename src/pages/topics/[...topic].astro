@@ -7,6 +7,7 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Main from "@/components/Main.astro";
 import Card from "@/components/Card.astro";
+import Pagination from "@/components/Pagination.astro";
 
 import { getSortedPosts } from "@/utils/getSortedPosts";
 
@@ -17,6 +18,7 @@ import {
 } from "@/utils/getTopicTree";
 
 import config from "@/config";
+
 
 export async function getStaticPaths() {
   const posts = await getCollection(
@@ -34,23 +36,69 @@ export async function getStaticPaths() {
     ]);
   }
 
-  return flatten(topics).map(topic => ({
-    params: {
-      topic: topic.slug,
-    },
-    props: {
-      topic,
-    },
-  }));
+  const pageSize = config.posts.perPage;
+
+  return flatten(topics).flatMap(topic => {
+    const lastPage = Math.ceil(
+      topic.posts.length / pageSize
+    );
+
+    return Array.from({ length: lastPage }, (_, index) => {
+      const currentPage = index + 1;
+
+      return {
+        params: {
+          topic:
+            currentPage === 1
+              ? topic.slug
+              : `${topic.slug}/page/${currentPage}`,
+        },
+        props: {
+          topic,
+          currentPage,
+          lastPage,
+          posts: topic.posts.slice(
+            index * pageSize,
+            (index + 1) * pageSize
+          ),
+        },
+      };
+    });
+  });
 }
 
 interface Props {
   topic: TopicNode;
+  currentPage: number;
+  lastPage: number;
+  posts: TopicNode["posts"];
 }
 
-const { topic } = Astro.props;
+
+const { topic, currentPage, lastPage, posts } = Astro.props;
 
 const locale = Astro.currentLocale ?? config.site.lang;
+
+const pagination = {
+  currentPage,
+  lastPage,
+
+  prevUrl:
+    currentPage > 1
+      ? getRelativeLocaleUrl(
+          locale,
+          `topics/${topic.slug}/page/${currentPage - 1}`
+        )
+      : undefined,
+
+  nextUrl:
+    currentPage < lastPage
+      ? getRelativeLocaleUrl(
+          locale,
+          `topics/${topic.slug}/page/${currentPage + 1}`
+        )
+      : undefined,
+};
 
 const topicSegments = topic.slug.split("/");
 
@@ -205,19 +253,19 @@ const description =
         Articles
       </h2>
 
-      {
-        topic.posts.length > 0 ? (
-          <ul>
-            {topic.posts.map(post => (
-              <Card variant="h3" {...post} />
-            ))}
-          </ul>
-        ) : (
-          <p class="text-foreground/60">
-            No articles in this topic yet.
-          </p>
-        )
-      }
+{
+  posts.length > 0 ? (
+    <ul>
+      {posts.map(post => (
+        <Card variant="h3" {...post} />
+      ))}
+    </ul>
+  ) : (
+    <p class="text-foreground/60">
+      No articles in this topic yet.
+    </p>
+  )
+}
     </section>
 
   </Main>
