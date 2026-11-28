@@ -22,7 +22,7 @@ const customNames: Record<string, string> = {
   phd: "PhD",
 };
 
-function formatTopicName(segment: string): string {
+export function formatTopicName(segment: string): string {
   if (customNames[segment]) return customNames[segment];
 
   return segment
