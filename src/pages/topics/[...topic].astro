@@ -1,0 +1,188 @@
+---
+import { getCollection } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Main from "@/components/Main.astro";
+import Card from "@/components/Card.astro";
+
+import { getTopicTree, type TopicNode } from "@/utils/getTopicTree";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+
+import config from "@/config";
+
+export async function getStaticPaths() {
+  const posts = await getCollection(
+    "posts",
+    ({ data }) => !data.draft
+  );
+
+  const sortedPosts = getSortedPosts(posts);
+  const topics = getTopicTree(sortedPosts);
+
+  function flatten(nodes: TopicNode[]): TopicNode[] {
+    return nodes.flatMap(node => [
+      node,
+      ...flatten(node.children),
+    ]);
+  }
+
+  return flatten(topics).map(topic => ({
+    params: {
+      topic: topic.slug,
+    },
+    props: {
+      topic,
+    },
+  }));
+}
+
+interface Props {
+  topic: TopicNode;
+}
+
+const { topic } = Astro.props;
+
+const locale = Astro.currentLocale ?? config.site.lang;
+
+const topicSegments = topic.slug.split("/");
+
+const breadcrumbs = topicSegments.map((segment, index) => ({
+  name: segment
+    .replace(/[-_]+/g, " ")
+    .replace(/\b\w/g, char => char.toUpperCase()),
+  slug: topicSegments.slice(0, index + 1).join("/"),
+}));
+
+const description =
+  `Browse ${topic.posts.length} articles about ${topic.name} and its subtopics.`;
+---
+
+<Layout
+  title={`${topic.name} | ${config.site.title}`}
+  description={description}
+>
+  <Header />
+
+  <Main
+    pageTitle={topic.name}
+    pageDesc={description}
+  >
+    <!-- Breadcrumb navigation -->
+
+    <nav
+      class="mb-6 text-sm"
+      aria-label="Breadcrumb"
+    >
+      <ol class="flex flex-wrap items-center gap-2">
+        <li>
+          <a
+            href={getRelativeLocaleUrl(locale, "topics")}
+            class="text-accent hover:underline"
+          >
+            Topics
+          </a>
+        </li>
+
+        {
+          breadcrumbs.map((crumb, index) => (
+            <>
+              <li aria-hidden="true">/</li>
+
+              <li>
+                {
+                  index === breadcrumbs.length - 1 ? (
+                    <span aria-current="page">
+                      {crumb.name}
+                    </span>
+                  ) : (
+                    <a
+                      href={getRelativeLocaleUrl(
+                        locale,
+                        `topics/${crumb.slug}`
+                      )}
+                      class="text-accent hover:underline"
+                    >
+                      {crumb.name}
+                    </a>
+                  )
+                }
+              </li>
+            </>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <!-- Subtopics -->
+
+    {
+      topic.children.length > 0 && (
+        <section class="mb-10">
+          <h2
+            class="mb-4 text-xl font-semibold"
+            style="color: #154734;"
+          >
+            Subtopics
+          </h2>
+
+          <div class="grid gap-3 sm:grid-cols-2">
+            {topic.children.map(child => (
+              <a
+                href={getRelativeLocaleUrl(
+                  locale,
+                  `topics/${child.slug}`
+                )}
+                class="border-border hover:border-accent rounded-lg border p-4 transition-colors"
+              >
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="font-semibold">
+                    {child.name}
+                  </h3>
+
+                  <span class="text-sm text-foreground/50">
+                    {child.posts.length} articles
+                  </span>
+                </div>
+
+                <p class="mt-1 text-sm text-foreground/60">
+                  Browse {child.name} articles
+                </p>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <!-- Articles -->
+
+    <section>
+      <h2
+        class="mb-4 text-xl font-semibold"
+        style="color: #154734;"
+      >
+        Articles
+      </h2>
+
+      {
+        topic.posts.length > 0 ? (
+          <ul>
+            {topic.posts.map(post => (
+              <Card variant="h3" {...post} />
+            ))}
+          </ul>
+        ) : (
+          <p class="text-foreground/60">
+            No articles in this topic yet.
+          </p>
+        )
+      }
+    </section>
+
+  </Main>
+
+  <Footer />
+</Layout>
