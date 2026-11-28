@@ -79,6 +79,7 @@ const { topic, currentPage, lastPage, posts } = Astro.props;
 
 const locale = Astro.currentLocale ?? config.site.lang;
 
+
 const pagination = {
   currentPage,
   lastPage,
@@ -87,7 +88,9 @@ const pagination = {
     currentPage > 1
       ? getRelativeLocaleUrl(
           locale,
-          `topics/${topic.slug}/page/${currentPage - 1}`
+          currentPage === 2
+            ? `topics/${topic.slug}`
+            : `topics/${topic.slug}/page/${currentPage - 1}`
         )
       : undefined,
 
@@ -99,6 +102,7 @@ const pagination = {
         )
       : undefined,
 };
+
 
 const topicSegments = topic.slug.split("/");
 
