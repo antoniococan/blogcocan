@@ -9,6 +9,7 @@ const environments = {
   examples: "Examples",
   remark: "Remark",
   conjecture: "Conjecture",
+  proof: "Proof",
 };
 
 export default function remarkTheorem() {
@@ -23,9 +24,10 @@ export default function remarkTheorem() {
           child.type === "containerDirective" &&
           environments[child.name]
         ) {
-          const number = ++counter;
-          const name = environments[child.name];
-          const title = child.attributes?.title;
+          const isProof = child.name === "proof";
+const number = isProof ? null : ++counter;
+const name = environments[child.name];
+const title = child.attributes?.title;
 
           child.data = child.data || {};
           child.data.hName = "div";
@@ -36,9 +38,9 @@ export default function remarkTheorem() {
             ],
           };
 
-          const heading = `${name} ${number}${
-            title ? ` (${title})` : ""
-          }`;
+        const heading = isProof
+  ? `Proof${title ? ` (${title})` : ""}`
+  : `${name} ${number}${title ? ` (${title})` : ""}`;
 
           child.children.unshift({
             type: "paragraph",
