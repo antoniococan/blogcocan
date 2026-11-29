@@ -21,18 +21,23 @@ export default function remarkTheorem() {
 
       for (const child of node.children) {
         const isExercise = child.name === "exercise";
+        const isProof = child.name === "proof";
 
         if (
           child.type === "containerDirective" &&
-          (environments[child.name] || isExercise)
+          (environments[child.name] || isExercise || isProof)
         ) {
-          const number = isExercise
-            ? ++exerciseCounter
-            : ++counter;
+          const number = isProof
+            ? null
+            : isExercise
+              ? ++exerciseCounter
+              : ++counter;
 
-          const name = isExercise
-            ? "Exercise"
-            : environments[child.name];
+          const name = isProof
+            ? "Proof"
+            : isExercise
+              ? "Exercise"
+              : environments[child.name];
 
           const title = child.attributes?.title;
 
@@ -45,9 +50,11 @@ export default function remarkTheorem() {
             ],
           };
 
-          const heading = `${name} ${number}${
-            title ? ` (${title})` : ""
-          }`;
+          const heading = isProof
+            ? `Proof${title ? ` (${title})` : ""}`
+            : `${name} ${number}${
+                title ? ` (${title})` : ""
+              }`;
 
           child.children.unshift({
             type: "paragraph",
