@@ -9,25 +9,32 @@ const environments = {
   examples: "Examples",
   remark: "Remark",
   conjecture: "Conjecture",
-  proof: "Proof",
 };
 
 export default function remarkTheorem() {
   return (tree) => {
     let counter = 0;
+    let exerciseCounter = 0;
 
     function visit(node) {
       if (!node.children) return;
 
       for (const child of node.children) {
+        const isExercise = child.name === "exercise";
+
         if (
           child.type === "containerDirective" &&
-          environments[child.name]
+          (environments[child.name] || isExercise)
         ) {
-          const isProof = child.name === "proof";
-const number = isProof ? null : ++counter;
-const name = environments[child.name];
-const title = child.attributes?.title;
+          const number = isExercise
+            ? ++exerciseCounter
+            : ++counter;
+
+          const name = isExercise
+            ? "Exercise"
+            : environments[child.name];
+
+          const title = child.attributes?.title;
 
           child.data = child.data || {};
           child.data.hName = "div";
@@ -38,9 +45,9 @@ const title = child.attributes?.title;
             ],
           };
 
-        const heading = isProof
-  ? `Proof${title ? ` (${title})` : ""}`
-  : `${name} ${number}${title ? ` (${title})` : ""}`;
+          const heading = `${name} ${number}${
+            title ? ` (${title})` : ""
+          }`;
 
           child.children.unshift({
             type: "paragraph",
