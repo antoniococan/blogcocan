@@ -175,6 +175,32 @@ But the two systems are very different. Over $\mathbb{C}$ we can factor $x^2 + y
  
 Whether there are solutions in $k$ at all can be a subtle question that has nothing to do with the shape of the geometric object.
 
+:::example{title="Rational points"}
+ 
+Over $\mathbb{Q}$, compare the circles $x^2 + y^2 = 1$ and $x^2 + y^2 = 3$. Over $\mathbb{R}$ both are honest circles, and over $\mathbb{Q}(\sqrt{3})$ the substitution $(x, y) \mapsto (\sqrt{3}x, \sqrt{3}y)$ turns $x^2 + y^2 - 3$ into $3(x^2 + y^2 - 1)$. Geometrically, they are the same curve. Yet:
+ 
+1. The unit circle has infinitely many rational points, for example $\left( \frac{1 - t^2}{1 + t^2}, \frac{2t}{1 + t^2} \right)$ for every $t \in \mathbb{Q}$.
+2. The circle $x^2 + y^2 = 3$ has no rational points at all. Suppose that $(a/c)^2 + (b/c)^2 = 3$ for integers $a, b, c$ with $c \neq 0$ and without a common prime factor. Then $a^2 + b^2 = 3c^2$. Every square is congruent to $0$ or $1$ modulo $3$, so $a^2 + b^2 \equiv 0 \bmod 3$ forces $3 \mid a$ and $3 \mid b$. But then $9$ divides $3c^2$, so $3 \mid c$, a contradiction.
+:::
+ 
+Over finite fields, things get even worse.
+ 
+:::example{title="Finite fields"}
+ 
+Let $\mathbb{F}_q$ be a finite field with $q$ elements. Every solution set in $\mathbb{F}_q^n$ is finite, with at most $q^n$ points, so the solution set cannot tell a line from finitely many points. For instance, $a^q = a$ for every $a \in \mathbb{F}_q$, because the nonzero elements form a group of order $q - 1$. So the nonzero polynomial $x^q - x$ vanishes at every point:
+ 
+$$
+\mathbb{V}_{\mathbb{F}_q}(x^q - x) = \mathbb{F}_q = \mathbb{V}_{\mathbb{F}_q}(0).
+$$
+ 
+But $\mathbb{F}_q[x]/\langle x^q - x \rangle$ is a vector space of dimension $q$ over $\mathbb{F}_q$, while $\mathbb{F}_q[x]$, the ring of the whole line, is infinite-dimensional.
+ 
+:::
+
+So the solution set is too naive a notion to capture geometry over fields that are not algebraically closed. But recall that over an algebraically closed field we had three ways to think about our geometric object. Is one of the other two the right notion here, $\operatorname{Hom}_k(R, k)$ or $\operatorname{mSpec} R$? To find out, let us retrace the proofs from the algebraically closed case and see where exactly they break.
+ 
+Proposition 1 and Corollary 2 never used that $k$ is algebraically closed, so solutions in $k$ still correspond to $k$-algebra homomorphisms $R \to k$. In particular, $\operatorname{Hom}_k(R, k)$ is no better than the solution set: it is empty in Example 8. Proposition 5 survives too, except for its last sentence: the kernels of homomorphisms $R \to k$ are exactly the maximal ideals $\mathfrak{m}$ with $R/\mathfrak{m} = k$. Altogether,
+
 ## Systems Of Polynomials Over Rings
 
 We now let $k = A$ be any ring, such as $\mathbb{Z}$.
