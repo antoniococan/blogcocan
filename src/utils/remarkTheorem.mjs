@@ -22,12 +22,13 @@ export default function remarkTheorem() {
       for (const child of node.children) {
         const isExercise = child.name === "exercise";
         const isProof = child.name === "proof";
+        const isTakeaway = child.name === "takeaway";
 
         if (
           child.type === "containerDirective" &&
-          (environments[child.name] || isExercise || isProof)
+          (environments[child.name] || isExercise || isProof || isTakeaway)
         ) {
-          const number = isProof
+          const number = isProof || isTakeaway
             ? null
             : isExercise
               ? ++exerciseCounter
@@ -35,9 +36,11 @@ export default function remarkTheorem() {
 
           const name = isProof
             ? "Proof"
-            : isExercise
-              ? "Exercise"
-              : environments[child.name];
+            : isTakeaway
+              ? "Key takeaway"
+              : isExercise
+                ? "Exercise"
+                : environments[child.name];
 
           const title = child.attributes?.title;
 
@@ -50,8 +53,8 @@ export default function remarkTheorem() {
             ],
           };
 
-          const heading = isProof
-            ? `Proof${title ? ` (${title})` : ""}`
+          const heading = isProof || isTakeaway
+            ? `${name}${title ? ` (${title})` : ""}`
             : `${name} ${number}${
                 title ? ` (${title})` : ""
               }`;
