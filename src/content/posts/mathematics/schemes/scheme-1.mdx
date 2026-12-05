@@ -309,40 +309,6 @@ The proof is so similar to Proposition 1 that we leave it as an exercise. □
 
 :::
 
-:::corollary{title="Solutions in K are homomorphisms to K"}
-
-Let $k$ be any field and $K$ a field extension of $k.$ We then have the bijection of sets
-
-$$
-\mathbb{V}_{K}(f_1, \ldots, f_r) \cong \operatorname{Hom}_{k}(R, K)
-$$
-
-via the bijection
-
-$$
-\begin{aligned}
-F_{K} \colon & \mathbb{V}_{K}(f_1, \ldots, f_r) \rightarrow \operatorname{Hom}_{k}(R, K), \\
-& a \mapsto F_{K}(a) = \overline{\operatorname{ev}}_{a}
-\end{aligned}
-$$
-
-with inverse
-
-$$
-\begin{aligned}
-F^{-1}_{K} \colon \operatorname{Hom}_{k}(R, K) \rightarrow \mathbb{V}_{K}(f_1, \ldots, f_r), \\
-\varphi \mapsto F^{-1}_{K}(\varphi) = (\varphi(\bar x_1), \ldots, \bar x_n).
-\end{aligned}
-$$
-
-:::
-
-:::proof
-
-The proof is so similar to Corollary 2 that we leave it as an exercise. □
-
-:::
-
 The proof of Proposition 1 works verbatim with values in any field $K$ containing $k$: a point $a \in K^n$ solves $(1)$ if and only if $\bar{x}_i \mapsto a_i$ defines a $k$-algebra homomorphism $R \to K$, namely the evaluation $\operatorname{ev}_a$. Since every finite extension of $k$ fits inside an algebraic closure $\bar{k}$ of $k$, the natural candidate is the set $\mathbb{V}_{\bar{k}}(f_1, \ldots, f_r)$ of solutions in $\bar{k}$, such as $\mathbb{C}$ for $k = \mathbb{R}$. This is almost right, but now there are too many solutions. Complex conjugation fixes every polynomial with real coefficients, so it permutes the complex solutions of a real system, and the real polynomials that vanish at $i$ are exactly those that vanish at $-i$. The maximal ideals take care of exactly this.
  
 :::proposition{title="Maximal ideals are solutions up to conjugation"}
@@ -395,31 +361,41 @@ $$
 Only the first two of these points are solutions in $\mathbb{F}_2$. The polynomial $x^2 - x = x^2 + x$ from Example 11 vanishes at both of them, but not at the point $\langle x^2 + x + 1 \rangle$, where its value is $\bar{x}^2 + \bar{x} = 1 \neq 0$ in $\mathbb{F}_2[x]/\langle x^2 + x + 1 \rangle \cong \mathbb{F}_4$. So the maximal ideals see that $x^2 + x$ is not the zero function.
  
 :::
- 
-With maximal ideals as points, the theory from the algebraically closed case comes back. For instance, the Nullstellensatz now holds over every field.
- 
-:::theorem{title="The Nullstellensatz over any field"}
- 
-Let $k$ be any field and let $f \in k[x_1, \ldots, x_n]$.
- 
-1. The system $(1)$ has a solution in $\bar{k}$, or equivalently, $R$ has a maximal ideal, if and only if $1 \notin \langle f_1, \ldots, f_r \rangle$.
-2. The polynomial $f$ vanishes at every solution of $(1)$ in $\bar{k}$, or equivalently, $\bar{f}$ lies in every maximal ideal of $R$, if and only if $f^N \in \langle f_1, \ldots, f_r \rangle$ for some $N \geq 1$.
+
+:::corollary{title="Solutions in K are homomorphisms to K"}
+
+Let $k$ be any field and $K$ a field extension of $k.$ We then have the bijection of sets
+
+$$
+\mathbb{V}_{K}(f_1, \ldots, f_r) \cong \operatorname{Hom}_{k}(R, K)
+$$
+
+via the bijection
+
+$$
+\begin{aligned}
+F_{K} \colon & \mathbb{V}_{K}(f_1, \ldots, f_r) \rightarrow \operatorname{Hom}_{k}(R, K), \\
+& a \mapsto F_{K}(a) = \overline{\operatorname{ev}}_{a}
+\end{aligned}
+$$
+
+with inverse
+
+$$
+\begin{aligned}
+F^{-1}_{K} \colon \operatorname{Hom}_{k}(R, K) \rightarrow \mathbb{V}_{K}(f_1, \ldots, f_r), \\
+\varphi \mapsto F^{-1}_{K}(\varphi) = (\varphi(\bar x_1), \ldots, \bar x_n).
+\end{aligned}
+$$
+
 :::
- 
+
 :::proof
- 
-For part 1, if $1 = h_1 f_1 + \cdots + h_r f_r$, then a solution $a$ would give $1 = 0$. Conversely, if $1 \notin \langle f_1, \ldots, f_r \rangle$, then $R$ is not the zero ring, so it has a maximal ideal: for the Noetherian rings of [Part 3](https://antoniococan.github.io/blogcocan/posts/mathematics/intro-algebraic-geometry/intro-algebraic-geometry-3/) this follows from the ascending chain condition, and in general from Zorn's lemma. By Proposition 12, this maximal ideal is the kernel of a $k$-algebra homomorphism $R \to \bar{k}$, which is a solution in $\bar{k}$.
- 
-For part 2, if $f^N = h_1 f_1 + \cdots + h_r f_r$, then $f(a)^N = 0$, so $f(a) = 0$ at every solution $a$. Conversely, suppose that $f \neq 0$ vanishes at every solution in $\bar{k}$ (for $f = 0$ there is nothing to prove). Add a new variable $t$ and the equation $1 - tf = 0$ to the system. The enlarged system has no solution in $\bar{k}$, since $1 - t f(a) = 1$ at every solution $a$ of $(1)$. By part 1,
- 
-$$
-1 = h_1 f_1 + \cdots + h_r f_r + h \cdot (1 - tf)
-$$
- 
-for some polynomials $h_1, \ldots, h_r, h$ in $x_1, \ldots, x_n, t$. Substituting $t = 1/f$ and multiplying by a high enough power $f^N$ to clear the denominators gives $f^N \in \langle f_1, \ldots, f_r \rangle$. This is known as the Rabinowitsch trick. □
- 
+
+The proof is so similar to Corollary 2 that we leave it as an exercise. □
+
 :::
- 
+
 So over a field, the fix is to replace the solution set by $\operatorname{mSpec} R$, that is, by the solutions in $\bar{k}$ up to conjugation. Nothing is lost: the solutions in $k$ itself are still there, as the maximal ideals with $R/\mathfrak{m} = k$ (Corollary 6), such as the real points on the boundary of the half-plane in Figure 1. Maximal ideals also behave well under maps: a homomorphism between finitely generated $k$-algebras pulls maximal ideals back to maximal ideals (Exercise 5). As we will see next, over a ring even maximal ideals are not enough.
 
 :::takeaway
