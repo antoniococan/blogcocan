@@ -250,76 +250,11 @@ Let us now showcase where precisely the above ideas break. Let us try the same m
  
 :::
 
-So where are the missing solutions? The solutions are in a finite field extension of $k$ since, ...
+Does this mean that there is no interesting geometry going on, just because there are no solutions to the equations over a particular field? Certainly not: the ring is non-trivial and carries all the information of the system. So where are the missing solutions? The solutions are in a finite field extension of $k$ since, ...
 
 This suggests the fix:
  
 *allow solutions whose coordinates lie in a finite field extension of $k$.*
-
-:::example{title="No solutions, but a non-trivial ring"}
- 
-1. The equation $x^2 + 1 = 0$ has no real solutions, so $\mathbb{V}_{\mathbb{R}}(x^2 + 1) = \varnothing$. But the ring $\mathbb{R}[x]/\langle x^2 + 1 \rangle$ is far from the trivial ring $\langle 0 \rangle$. For instance, $\bar x = x + \langle x^2 + 1 \rangle$ is not $\bar 0 = 0 + \langle x^2 + 1 \rangle.$ We can actually compute $\mathbb{R}[x]/\langle x^2 + 1 \rangle$ using the First Isomorphism Theorem. Consider the homomorphism $\mathbb{R}[x] \to \mathbb{C}$, $x \mapsto i$. Division with remainder by $x^2 + 1$ shows that every polynomial is congruent modulo $x^2 + 1$ to some $a + bx$ with $a, b \in \mathbb{R}$, which is sent to $a + bi$. So the homomorphism is surjective, its kernel is $\langle x^2 + 1 \rangle.$ By the First Isomorphism Theorem we have that $\mathbb{R}[x]/\langle x^2 + 1 \rangle \cong \mathbb{C}$ is a field.
-2. The equation $x^2 + y^2 + 1 = 0$, a circle of radius $\sqrt{-1}$, has no real solutions either. Yet over $\mathbb{C}$, the substitution $(x, y) \mapsto (ix, iy)$ turns $x^2 + y^2 + 1$ into $-(x^2 + y^2 - 1)$, so over $\mathbb{C}$ it is just the unit circle in disguise.
-3. Compare this with the inconsistent system $1 = 0$. Its solution set is empty as well, but its ring is the zero ring.
-:::
-
-Does this mean that there is no interesting geometry going on, just because there are no solutions to the equations over a particular field? Certainly not: in the first two examples the ring is non-trivial and carries all the information of the system, just as for the unit circle. (If you know Krull dimension: the ring $\mathbb{R}[x, y]/\langle x^2 + y^2 + 1 \rangle$ has dimension $1$, the dimension of a curve, and not the dimension of the empty set.) Even when there are solutions, there can be too few of them.
-
-:::example{title="The same solutions, but different rings"}
- 
-Over $\mathbb{R}$, the equation $x^2 + y^2 = 0$ has the single solution $(0, 0)$, so
- 
-$$
-\mathbb{V}_{\mathbb{R}}(x^2 + y^2) = \{ (0, 0) \} = \mathbb{V}_{\mathbb{R}}(x, y).
-$$
- 
-But the two systems are very different. Over $\mathbb{C}$ we can factor $x^2 + y^2 = (x + iy)(x - iy)$, so the equation $x^2 + y^2 = 0$ describes the two lines $y = ix$ and $y = -ix$, which cross at the origin, while $x = y = 0$ describes a single point. The real solution set only sees the crossing point. In particular, the Nullstellensatz fails over $\mathbb{R}$: the polynomials vanishing on the real solution set form the ideal $\mathbb{I}(\mathbb{V}_{\mathbb{R}}(x^2 + y^2)) = \langle x, y \rangle$, yet no power of $x$ lies in $\langle x^2 + y^2 \rangle$, because $x^N$ does not vanish on the complex line $y = ix$.
- 
-:::
- 
-Whether there are solutions in $k$ at all can be a subtle question that has nothing to do with the shape of the geometric object.
-
-:::example{title="Rational points"}
- 
-Over $\mathbb{Q}$, compare the circles $x^2 + y^2 = 1$ and $x^2 + y^2 = 3$. Over $\mathbb{R}$ both are honest circles, and over $\mathbb{Q}(\sqrt{3})$ the substitution $(x, y) \mapsto (\sqrt{3}x, \sqrt{3}y)$ turns $x^2 + y^2 - 3$ into $3(x^2 + y^2 - 1)$. Geometrically, they are the same curve. Yet:
- 
-1. The unit circle has infinitely many rational points, for example $\left( \frac{1 - t^2}{1 + t^2}, \frac{2t}{1 + t^2} \right)$ for every $t \in \mathbb{Q}$.
-2. The circle $x^2 + y^2 = 3$ has no rational points at all. Suppose that $(a/c)^2 + (b/c)^2 = 3$ for integers $a, b, c$ with $c \neq 0$ and without a common prime factor. Then $a^2 + b^2 = 3c^2$. Every square is congruent to $0$ or $1$ modulo $3$, so $a^2 + b^2 \equiv 0 \bmod 3$ forces $3 \mid a$ and $3 \mid b$. But then $9$ divides $3c^2$, so $3 \mid c$, a contradiction.
-:::
- 
-Over finite fields, things get even worse.
- 
-:::example{title="Finite fields"}
- 
-Let $\mathbb{F}_q$ be a finite field with $q$ elements. Every solution set in $\mathbb{F}_q^n$ is finite, with at most $q^n$ points, so the solution set cannot tell a line from finitely many points. For instance, $a^q = a$ for every $a \in \mathbb{F}_q$, because the nonzero elements form a group of order $q - 1$. So the nonzero polynomial $x^q - x$ vanishes at every point:
- 
-$$
-\mathbb{V}_{\mathbb{F}_q}(x^q - x) = \mathbb{F}_q = \mathbb{V}_{\mathbb{F}_q}(0).
-$$
- 
-But $\mathbb{F}_q[x]/\langle x^q - x \rangle$ is a vector space of dimension $q$ over $\mathbb{F}_q$, while $\mathbb{F}_q[x]$, the ring of the whole line, is infinite-dimensional.
- 
-:::
-
-So the solution set is too naive a notion to capture geometry over fields that are not algebraically closed. But recall that over an algebraically closed field we had three ways to think about our geometric object. Is one of the other two the right notion here, $\operatorname{Hom}_k(R, k)$ or $\operatorname{mSpec} R$? To find out, let us retrace the proofs from the algebraically closed case and see where exactly they break.
- 
-Proposition 1 and Corollary 2 never used that $k$ is algebraically closed, so solutions in $k$ still correspond to $k$-algebra homomorphisms $R \to k$. In particular, $\operatorname{Hom}_k(R, k)$ is no better than the solution set: it is empty in Example 8. Proposition 5 survives too, except for its last sentence: the kernels of homomorphisms $R \to k$ are exactly the maximal ideals $\mathfrak{m}$ with $R/\mathfrak{m} = k$. Altogether,
-
-$$
-\mathbb{V}_k(f_1, \ldots, f_r) \longleftrightarrow \operatorname{Hom}_k(R, k) \longleftrightarrow \{ \mathfrak{m} \in \operatorname{mSpec} R : R/\mathfrak{m} = k \} \subseteq \operatorname{mSpec} R.
-$$
- 
-What fails is the last sentence of Proposition 5, that $R/\mathfrak{m} = k$ for every maximal ideal $\mathfrak{m}$. So let $\mathfrak{m}$ be any maximal ideal and let $\pi \colon R \to R/\mathfrak{m}$ be the quotient map. The argument that gave identity $(2)$ works for $\pi$ as well, so the point
- 
-$$
-a = \bigl( \pi(\bar{x}_1), \ldots, \pi(\bar{x}_n) \bigr) \in (R/\mathfrak{m})^n
-$$
- 
-satisfies $f_j(a) = \pi(\bar{f}_j) = \pi(0) = 0$ for all $j$. So every maximal ideal gives a solution of $(1)$, with coordinates in the field $R/\mathfrak{m}$. Over an algebraically closed field, Zariski's Lemma says that $R/\mathfrak{m} = k$, so this solution has coordinates in $k$. We were just lucky that evaluation lands in the ground field $k$. Over other fields this luck runs out: by Zariski's Lemma, $R/\mathfrak{m}$ is still a finite extension of $k$, but it need not be $k$ itself. For instance, $\mathbb{R}[x]/\langle x^2 + 1 \rangle \cong \mathbb{C}$ is a field, so its only maximal ideal is $\langle 0 \rangle$, and the corresponding solution of $x^2 + 1 = 0$ is the class $\bar{x}$, a square root of $-1$. Whether we call it $i$ or $-i$ depends on which isomorphism with $\mathbb{C}$ we choose.
- 
-So the maximal ideals do not see fewer solutions than the solution set. They see more: solutions with coordinates in finite extensions of $k$. This suggests the fix:
-
-*allow solutions whose coordinates lie in a bigger field*
 
 Thus let $K$ be a field extension of $k,$ which means that $k$ is a subfield of $K.$ We are then interested in a system of polynomials $f_1, \ldots, f_r \in k[x_1, \ldots, x_n]$ but with solutions in $K,$ that is, we wish to look for points in $K$ that solve
 
