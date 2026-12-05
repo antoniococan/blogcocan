@@ -263,6 +263,116 @@ Let $k$ be any field. A *solution* of $f_1, \ldots, f_r \in k[x_1, \ldots, x_n]$
 
 :::
 
+Let us return to the equation $x^3 - 1 = 0$ over $\mathbb{Q}$ and look at homomorphisms instead of points. Let $R = \mathbb{Q}[x]/\langle x^3 - 1 \rangle.$ By Proposition 12, the $\mathbb{Q}-$algebra homomorphisms $R \rightarrow K$ are the evaluations $\overline{\operatorname{ev}}_a$ at the solutions $a \in \mathbb{V}_{K}.$ For instance, $\operatorname{Hom}_{\mathbb{Q}}(R, \mathbb{Q}) = \{ \overline{\operatorname{ev}}_1 \}$ and $\operatorname{Hom}_{\mathbb{Q}}(R, \mathbb{Q}(i \sqrt{3})) = \{ \overline{\operatorname{ev}}_{1}, \overline{\operatorname{ev}}_{\frac{-1 + i \sqrt{3}}{2}}, \overline{\operatorname{ev}}_{\frac{-1 - i \sqrt{3}}{2}} \}.$
+
+The kernel of $\overline{\operatorname{ev}}_a$ consists of the $\bar g \in R$ with $g(a) = 0.$ Now $g(1) = 0$ exactly when $x - 1$ divides $g,$ and, as we saw before Definition 11, $g(a) = 0$ for a root $a$ of $x^2 + x + 1$ exactly when $x^2 + x + 1$ divides $g.$ Hence, in every finite extension $K$ of $\mathbb{Q},$
+
+$$
+\begin{gathered}
+\ker \overline{\operatorname{ev}}_1 = \langle \bar x - 1 \rangle = \mathfrak{m}_1, \\
+\ker \overline{\operatorname{ev}}_a = \langle \bar x^2 + \bar x + 1 \rangle = \mathfrak{m}_2,
+\end{gathered}
+$$
+
+where $a$ is a root of $x^2 + x + 1$ in $K.$ We notice three things.
+
+1. *Every kernel is a maximal ideal.* The maximal ideals of $R$ correspond to the irreducible factors of $x^3 - 1,$ so they are exactly $\mathfrak{m}_1$ and $\mathfrak{m}_2.$
+2. *Every maximal ideal is a kernel*, not only of an evaluation but also of the quotient map $\kappa_{\mathfrak{m}} \colon R \rightarrow R/\mathfrak{m},$ where $R/\mathfrak{m}_1 \cong \mathbb{Q}$ and $R/\mathfrak{m}_2 \cong \mathbb{Q}[x]/\langle x^2 + x + 1 \rangle \cong \mathbb{Q}(i \sqrt{3})$ are finite extensions of $\mathbb{Q}.$
+3. *Many homomorphisms have the same kernel.* The homomorphisms $\overline{\operatorname{ev}}_1 \colon R \rightarrow K,$ one for each $K,$ all have the kernel $\mathfrak{m}_1.$ Even the two different homomorphisms $\overline{\operatorname{ev}}_{\frac{-1 \pm i \sqrt{3}}{2}}$ into the same field $\mathbb{Q}(i \sqrt{3})$ have the same kernel $\mathfrak{m}_2.$
+
+So the homomorphisms are redundant in the same way as the solutions, and *we identify homomorphisms that have the same kernel*. In the example, $\operatorname{Hom}_{K/\mathbb{Q}}(R)$ then falls into exactly two classes, one for each maximal ideal,
+
+$$
+\begin{gathered}
+\{ (K, \overline{\operatorname{ev}}_1) : K/\mathbb{Q} \}, \\
+\{ (K, \overline{\operatorname{ev}}_a) : K/\mathbb{Q}, \ a^2 + a + 1 = 0 \},
+\end{gathered}
+$$
+
+where $K/\mathbb{Q}$ runs through the finite extensions of $\mathbb{Q}$ and $a$ through the elements of $K.$
+
+:::definition{title="Equivalent homomorphisms"}
+
+Let $k$ be any field, and let $K$ and $K'$ be finite field extensions of $k.$ Two pairs $(K, \varphi)$ and $(K', \varphi')$ with $\varphi \in \operatorname{Hom}_{k}(R, K)$ and $\varphi' \in \operatorname{Hom}_{k}(R, K')$ are *equivalent*, denoted $(K, \varphi) \sim (K', \varphi'),$ if $\ker \varphi = \ker \varphi'.$
+
+:::
+
+:::proposition{title="Homomorphisms and maximal ideals over any field"}
+
+Let $k$ be any field.
+
+1. For a finite field extension $K$ of $k,$ the kernel of a $k-$algebra homomorphism $\varphi \colon R \rightarrow K$ is a maximal ideal.
+
+2. Conversely, every maximal ideal $\mathfrak{m} \subset R$ is the kernel of the quotient map $\kappa_{\mathfrak{m}} \colon R \rightarrow R/\mathfrak{m},$ a homomorphism to the finite field extension $R/\mathfrak{m}$ of $k.$
+
+Consequently, $[K, \varphi] \mapsto \ker \varphi$ is a bijection with inverse $\mathfrak{m} \mapsto [R/\mathfrak{m}, \kappa_{\mathfrak{m}}],$
+
+$$
+\operatorname{Hom}_{K/k}(R) / \sim \; \longleftrightarrow \; \operatorname{mSpec} R.
+$$
+
+:::
+
+:::proof
+
+1. The First Isomorphism Theorem yields $R / \ker \varphi \cong \operatorname{im} \varphi.$ The image $\operatorname{im} \varphi$ is a subring of the field $K,$ hence an integral domain, and a $k-$subspace of $K,$ hence finite-dimensional over $k.$ Such a ring is a field: for $b \neq 0$ in $\operatorname{im} \varphi,$ multiplication by $b$ is an injective $k-$linear map $\operatorname{im} \varphi \rightarrow \operatorname{im} \varphi,$ hence also surjective, so $bc = 1$ for some $c \in \operatorname{im} \varphi.$ Thus $R / \ker \varphi$ is a field, and $\ker \varphi$ is maximal.
+
+2. The quotient map $\kappa_{\mathfrak{m}}$ is a $k-$algebra homomorphism with kernel $\mathfrak{m},$ and $R / \mathfrak{m}$ is a field since $\mathfrak{m}$ is maximal. As a quotient of the finitely generated $k-$algebra $k[x_1, \ldots, x_n],$ it is a finitely generated $k-$algebra, so it is a finite field extension of $k$ by Zariski's Lemma.
+
+By definition of $\sim,$ the map $[K, \varphi] \mapsto \ker \varphi$ is well defined and injective, and by part 1 it lands in $\operatorname{mSpec} R.$ By part 2 it sends $[R/\mathfrak{m}, \kappa_{\mathfrak{m}}]$ to $\mathfrak{m},$ so it is surjective, with inverse $\mathfrak{m} \mapsto [R/\mathfrak{m}, \kappa_{\mathfrak{m}}].$ □
+
+:::
+
+Finally, let us go from points to maximal ideals directly, without passing through homomorphisms. A solution $(K, a)$ determines the ideal of all equations it satisfies,
+
+$$
+\mathfrak{m}_a = \{ \bar f \in R : f(a) = 0 \}.
+$$
+
+By Definition 11, two solutions are equivalent exactly when they have the same ideal, that is, $(K, a) \sim (K', a')$ if and only if $\mathfrak{m}_a = \mathfrak{m}_{a'}.$ In the example, the computation above gives $\mathfrak{m}_a = \mathfrak{m}_1$ if $a = 1$ and $\mathfrak{m}_a = \mathfrak{m}_2$ if $a^2 + a + 1 = 0.$ Hence the two classes of solutions
+
+$$
+\begin{gathered}
+\{ (K, 1) : K/\mathbb{Q} \}, \\
+\{ (K, a) : K/\mathbb{Q}, \ a^2 + a + 1 = 0 \}
+\end{gathered}
+$$
+
+give the two maximal ideals $\mathfrak{m}_1$ and $\mathfrak{m}_2.$
+
+Conversely, can we recover a solution from a maximal ideal? Take $\mathfrak{m}_2.$ In the field $R/\mathfrak{m}_2,$ the element $a_{\mathfrak{m}_2} = \bar x + \mathfrak{m}_2$ satisfies $a_{\mathfrak{m}_2}^2 + a_{\mathfrak{m}_2} + 1 = 0,$ because $\bar x^2 + \bar x + 1 \in \mathfrak{m}_2.$ So $(R/\mathfrak{m}_2, a_{\mathfrak{m}_2})$ is a solution. Since $g(a_{\mathfrak{m}_2}) = \bar g + \mathfrak{m}_2$ for every $g \in \mathbb{Q}[x],$ its ideal is $\mathfrak{m}_{a_{\mathfrak{m}_2}} = \mathfrak{m}_2.$ It is the solution $\frac{-1 + i \sqrt{3}}{2}$ in disguise: the isomorphism $R/\mathfrak{m}_2 \rightarrow \mathbb{Q}(i \sqrt{3})$ given by $\bar x + \mathfrak{m}_2 \mapsto \frac{-1 + i \sqrt{3}}{2}$ carries one to the other. But $\bar x + \mathfrak{m}_2 \mapsto \frac{-1 - i \sqrt{3}}{2}$ gives an isomorphism too, so it is just as much the solution $\frac{-1 - i \sqrt{3}}{2}$ in disguise, as it should be. Likewise, $a_{\mathfrak{m}_1} = \bar x + \mathfrak{m}_1$ is the solution $1$ in $R/\mathfrak{m}_1 \cong \mathbb{Q}.$
+
+:::proposition{title="Points and maximal ideals over any field"}
+
+Let $k$ be any field.
+
+1. For a finite field extension $K$ of $k$ and a solution $a \in \mathbb{V}_{K}(f_1, \ldots, f_r),$ the ideal $\mathfrak{m}_{a} = \{ \bar f \in R : f(a) = 0 \}$ is maximal.
+
+2. Conversely, every maximal ideal $\mathfrak{m} \subset R$ is $\mathfrak{m}_{a_{\mathfrak{m}}}$ for the solution $a_{\mathfrak{m}} = (\bar x_1 + \mathfrak{m}, \ldots, \bar x_n + \mathfrak{m})$ in the finite field extension $R / \mathfrak{m}$ of $k.$
+
+Consequently, $[K, a] \mapsto \mathfrak{m}_a$ is a bijection with inverse $\mathfrak{m} \mapsto [R/\mathfrak{m}, a_{\mathfrak{m}}],$
+
+$$
+\mathbb{V}_{K/k}(f_1, \ldots, f_r) / \sim \; \longleftrightarrow \; \operatorname{mSpec} R.
+$$
+
+:::
+
+:::proof
+
+1. The map $R \rightarrow K,$ $\bar f \mapsto f(a)$ is well defined since $a$ is a solution, and it is a $k-$algebra homomorphism with kernel $\mathfrak{m}_a.$ Its image is the subring $k[a_1, \ldots, a_n]$ of $K,$ an integral domain that is finite-dimensional over $k$ and hence a field, as in the proof of Proposition 14. So $R / \mathfrak{m}_a \cong k[a_1, \ldots, a_n]$ is a field, and $\mathfrak{m}_a$ is maximal.
+
+2. By Zariski's Lemma, $R / \mathfrak{m}$ is a finite field extension of $k,$ as in the proof of Proposition 14. The map $k[x_1, \ldots, x_n] \rightarrow R / \mathfrak{m},$ $f \mapsto \bar f + \mathfrak{m}$ is a $k-$algebra homomorphism sending $x_i$ to $\bar x_i + \mathfrak{m},$ so it is the evaluation at $a_{\mathfrak{m}},$ that is, $f(a_{\mathfrak{m}}) = \bar f + \mathfrak{m}.$ In particular $f_i(a_{\mathfrak{m}}) = 0,$ since $\bar f_i = 0$ in $R,$ so $a_{\mathfrak{m}}$ is a solution. Moreover $f(a_{\mathfrak{m}}) = 0$ if and only if $\bar f \in \mathfrak{m},$ that is, $\mathfrak{m}_{a_{\mathfrak{m}}} = \mathfrak{m}.$
+
+Since $(K, a) \sim (K', a')$ means exactly $\mathfrak{m}_a = \mathfrak{m}_{a'},$ the map $[K, a] \mapsto \mathfrak{m}_a$ is well defined and injective, and by part 1 it lands in $\operatorname{mSpec} R.$ By part 2 it sends $[R/\mathfrak{m}, a_{\mathfrak{m}}]$ to $\mathfrak{m},$ so it is surjective, with inverse $\mathfrak{m} \mapsto [R/\mathfrak{m}, a_{\mathfrak{m}}].$ □
+
+:::
+
+The two bijections fit with the one of Proposition 12. The kernel of $\overline{\operatorname{ev}}_a$ is $\mathfrak{m}_a,$ so $(K, a) \sim (K', a')$ if and only if $(K, \overline{\operatorname{ev}}_a) \sim (K', \overline{\operatorname{ev}}_{a'}),$ and the three descriptions of a point match: $[K, a] \leftrightarrow [K, \overline{\operatorname{ev}}_a] \leftrightarrow \mathfrak{m}_a.$ In the example, the two points are $[\mathbb{Q}, 1] \leftrightarrow [\mathbb{Q}, \overline{\operatorname{ev}}_1] \leftrightarrow \mathfrak{m}_1$ and $[\mathbb{Q}(i \sqrt{3}), \frac{-1 + i \sqrt{3}}{2}] \leftrightarrow [\mathbb{Q}(i \sqrt{3}), \overline{\operatorname{ev}}_{\frac{-1 + i \sqrt{3}}{2}}] \leftrightarrow \mathfrak{m}_2.$
+
+
+
+
 $\mathbb{Q}[x]/\langle x^3 - 1 \rangle$ has the two maximal ideals $\mathfrak{m}_1 = \langle \bar x - 1 \rangle$ and $\mathfrak{m}_2 = \langle \bar x^2 + \bar x + 1 \rangle.$
 
 The first comes from the solution $1,$ the second from no rational solution.
