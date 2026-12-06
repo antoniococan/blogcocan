@@ -265,6 +265,61 @@ Let $k$ be any field. A *solution* of $f_1, \ldots, f_r \in k[x_1, \ldots, x_n]$
 
 :::
 
+Let $K$ be a field extension of $k,$ which means that $k$ is a subfield of $K.$ To convey that $K$ is a field extension of $k,$ we write $K/k.$ We are then interested in a system of polynomials $f_1, \ldots, f_r \in k[x_1, \ldots, x_n]$ but with solutions in $K,$ that is, we wish to look for points in $K$ that solve
+
+$$
+\tag{2}
+	\begin{cases}
+		f_{1}(x_{1}, \ldots, x_{n}) = 0 \\
+		\vdots \\
+		f_{r}(x_{1}, \ldots, x_{n}) = 0.
+	\end{cases}
+$$
+
+Write $\mathbb{V}_{K}(f_1, \ldots, f_r),$ or simply $\mathbb{V}_K,$ for all points in $K^n$ that solve $(2).$ As before, we write $R = k[x_1, \ldots, x_n] / \langle f_1, \ldots, f_r \rangle.$ Instead of the collection of all $k-$algebra homomorphisms $R \rightarrow k,$ we consider the collection $\operatorname{Hom}_{k}(R, K)$ of all $k-$algebra homomorphisms $R \rightarrow K.$ We then collect all solution sets and all homomorphism sets in
+
+$$
+\begin{gathered}
+\mathbb{V}_{K/k}(f_1, \ldots, f_r) = \{ (K, a) : a \in \mathbb{V}_{K} \} \\
+\operatorname{Hom}_{K/k}(R) = \{ (K, \varphi) : \varphi \in \operatorname{Hom}_{k}(R, K) \}
+\end{gathered}
+$$
+
+where $K/k$ runs through the finite field extensions of $k.$ We record the field $K$ together with the point $a$ because the same point can be a solution in several fields.
+
+Let us compare points with homomorphisms in our example, one field at a time. Let $R = \mathbb{Q}[x]/\langle x^3 - 1 \rangle.$ Every element of $R$ is a polynomial in $\bar x$ with rational coefficients, so a $\mathbb{Q}-$algebra homomorphism $\varphi \colon R \rightarrow K$ is determined by the single value $a = \varphi(\bar x).$ This value is a solution, because $a^3 - 1 = \varphi(\bar x^3 - 1) = \varphi(0) = 0.$ Conversely, every solution $a \in \mathbb{V}_K$ gives the evaluation $\overline{\operatorname{ev}}_a \colon R \rightarrow K,$ $\bar g \mapsto g(a).$ It is well defined: if $\bar g = \bar h,$ then $g - h$ is a multiple of $x^3 - 1,$ which vanishes at $a.$ So in every field $K$ the solutions and the homomorphisms match one to one. For instance, $\mathbb{V}_{\mathbb{Q}} = \{ 1 \}$ gives $\operatorname{Hom}_{\mathbb{Q}}(R, \mathbb{Q}) = \{ \overline{\operatorname{ev}}_1 \},$ and the three solutions in $\mathbb{Q}(i \sqrt{3})$ give $\operatorname{Hom}_{\mathbb{Q}}(R, \mathbb{Q}(i \sqrt{3})) = \{ \overline{\operatorname{ev}}_{1}, \overline{\operatorname{ev}}_{\frac{-1 + i \sqrt{3}}{2}}, \overline{\operatorname{ev}}_{\frac{-1 - i \sqrt{3}}{2}} \}.$
+
+Recording the field as well, $(K, a) \mapsto (K, \overline{\operatorname{ev}}_a)$ matches all solutions with all homomorphisms, $\mathbb{V}_{K/\mathbb{Q}}(x^3 - 1) \longleftrightarrow \operatorname{Hom}_{K/\mathbb{Q}}(R).$ Nothing breaks here: the argument is that of Proposition 1, with $K$ in place of $k.$ But the redundancy of the solutions carries over to the homomorphisms: $(\mathbb{Q}, 1), (\mathbb{Q}(i \sqrt{3}), 1), \ldots$ correspond to $(\mathbb{Q}, \overline{\operatorname{ev}}_1), (\mathbb{Q}(i \sqrt{3}), \overline{\operatorname{ev}}_1),$ and so on.
+
+:::proposition{title="Points and homomorphisms over any field"}
+
+Let $k$ be any field and $K$ a field extension of $k.$ For $a \in K^n$ the following are equivalent.
+
+1. The point $a$ is a solution in $K,$ that is, $a \in \mathbb{V}_{K}(f_1, \ldots, f_r).$
+2. There is a $k-$algebra homomorphism $\overline{\operatorname{ev}}_{a} \colon R \rightarrow K$ given by $\bar f \mapsto f(a),$ with $\overline{\operatorname{ev}}_{a}(\bar x_i) = a_i$ for $i = 1, \ldots, n.$
+
+Moreover, every $k-$algebra homomorphism $\varphi \colon R \rightarrow K$ arises uniquely in this way, from the point $a = (\varphi(\bar x_1), \ldots, \varphi(\bar x_n)).$ Consequently, $a \mapsto \overline{\operatorname{ev}}_a$ is a bijection with inverse $\varphi \mapsto (\varphi(\bar x_1), \ldots, \varphi(\bar x_n)),$
+
+$$
+\mathbb{V}_{K}(f_1, \ldots, f_r) \longleftrightarrow \operatorname{Hom}_{k}(R, K),
+$$
+
+and $(K, a) \mapsto (K, \overline{\operatorname{ev}}_a)$ is a bijection $\mathbb{V}_{K/k}(f_1, \ldots, f_r) \longleftrightarrow \operatorname{Hom}_{K/k}(R).$
+
+:::
+
+:::proof
+
+$(\Rightarrow)$ Let $a \in K^n$ be a solution. The evaluation $\operatorname{ev}_a \colon k[x_1, \ldots, x_n] \rightarrow K,$ $f \mapsto f(a)$ is a $k-$algebra homomorphism. If $\bar f = \bar g,$ then $f - g = \sum_{i = 1}^{r} h_i f_i$ for some $h_i \in k[x_1, \ldots, x_n],$ so $f(a) - g(a) = \sum_{i = 1}^{r} h_i(a) f_i(a) = 0.$ Hence $\overline{\operatorname{ev}}_a(\bar f) = f(a)$ is well defined, it is a $k-$algebra homomorphism because $\operatorname{ev}_a$ is one, and $\overline{\operatorname{ev}}_a(\bar x_i) = a_i.$
+
+$(\Leftarrow)$ For every $i$ we have $f_i(a) = \overline{\operatorname{ev}}_a(\bar f_i) = \overline{\operatorname{ev}}_a(0) = 0,$ since $\bar f_i = 0$ in $R.$
+
+For the last part, let $\varphi \colon R \rightarrow K$ be a $k-$algebra homomorphism and put $a = (\varphi(\bar x_1), \ldots, \varphi(\bar x_n)).$ Since $\varphi$ preserves constants, sums and products, $\varphi(\bar f) = f(\varphi(\bar x_1), \ldots, \varphi(\bar x_n)) = f(a)$ for every $f \in k[x_1, \ldots, x_n].$ In particular $f_i(a) = \varphi(\bar f_i) = 0,$ so $a$ is a solution and $\varphi = \overline{\operatorname{ev}}_a.$ The point is unique, because $\overline{\operatorname{ev}}_a(\bar x_i) = a_i$ recovers it from the homomorphism. So the two maps are inverse to each other, and recording the field $K$ alongside gives the bijection of the collections. □
+
+:::
+
+Next, let us compare homomorphisms with maximal ideals, again in our example. By Proposition 12, the homomorphisms $R \rightarrow K$ are the evaluations $\overline{\operatorname{ev}}_a$ at the solutions $a \in \mathbb{V}_{K},$ so we compute their kernels.
+
 Let us return to the equation $x^3 - 1 = 0$ over $\mathbb{Q}$ and look at homomorphisms instead of points. Let $R = \mathbb{Q}[x]/\langle x^3 - 1 \rangle.$ By Proposition 12, the $\mathbb{Q}-$algebra homomorphisms $R \rightarrow K$ are the evaluations $\overline{\operatorname{ev}}_a$ at the solutions $a \in \mathbb{V}_{K}.$ For instance, $\operatorname{Hom}_{\mathbb{Q}}(R, \mathbb{Q}) = \{ \overline{\operatorname{ev}}_1 \}$ and $\operatorname{Hom}_{\mathbb{Q}}(R, \mathbb{Q}(i \sqrt{3})) = \{ \overline{\operatorname{ev}}_{1}, \overline{\operatorname{ev}}_{\frac{-1 + i \sqrt{3}}{2}}, \overline{\operatorname{ev}}_{\frac{-1 - i \sqrt{3}}{2}} \}.$
 
 The kernel of $\overline{\operatorname{ev}}_a$ consists of the $\bar g \in R$ with $g(a) = 0.$ Now $g(1) = 0$ exactly when $x - 1$ divides $g,$ and, as we saw before Definition 11, $g(a) = 0$ for a root $a$ of $x^2 + x + 1$ exactly when $x^2 + x + 1$ divides $g.$ Hence, in every finite extension $K$ of $\mathbb{Q},$
@@ -414,6 +469,8 @@ So over a field, the fix is to replace the solution set by $\operatorname{mSpec}
 Over any field, a point is a solution in some finite field extension of $k,$ where two solutions count as the same point when they satisfy the same equations over $k.$ With this notion of point, the three descriptions match again: $[K, a] \leftrightarrow [K, \overline{\operatorname{ev}}_a] \leftrightarrow \mathfrak{m}_a.$
  
 :::
+
+So over a field, the fix is to replace the solution set by $\operatorname{mSpec} R$, that is, by the solutions in finite extensions of $k$ up to equivalence. Nothing is lost: the solutions in $k$ itself are still there, as the maximal ideals with $R/\mathfrak{m} = k$ (Proposition 15). Maximal ideals also behave well under maps: a homomorphism between finitely generated $k$-algebras pulls maximal ideals back to maximal ideals (Exercise 5). As we will see next, over a ring even maximal ideals are not enough.
 
 ## Systems Of Polynomials Over Rings
  
