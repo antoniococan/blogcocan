@@ -1,0 +1,368 @@
+
+---
+title: "Motivating Schemes - 4"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-02T23:34:00+02:00
+modDatetime: 2026-12-02T23:35:00+02:00
+description: "Motivating schemes. Part 4."
+tags:
+  - mathematics
+  - algebraic-geometry
+featured: false
+draft: false
+---
+
+## Introduction
+
+One of the fundamental problems in algebraic geometry is to understand the solutions of systems of polynomial equations. We thus study the solutions of a system of polynomial equations
+ 
+$$
+\tag{1}
+	\begin{cases}
+		f_{1}(x_{1}, \ldots, x_{n}) = 0 \\
+		\vdots \\
+		f_{r}(x_{1}, \ldots, x_{n}) = 0.
+	\end{cases}
+$$
+
+over an algebraically closed field $k$, such as $\mathbb{C}$. The solution set $\mathbb{V}(f_1, \ldots, f_r)$ to system $(1)$ is our *geometric object* of interest. In this post I want to argue that *schemes* are forced on us by three modest wishes:
+
+We now seek to generalize the theory to accommodate systems of polynomials over arbitrary fields, and more generally, over arbitrary rings. In each case we first look for the places where the theory breaks, with examples, and then see how to fix it.
+
+## Systems Of Polynomials Over Arbitrary Fields
+
+We now let $k$ be any field, not necessarily algebraically closed, such as $\mathbb{R}$. We want to solve a system $(1)$ whose polynomials $f_1, \ldots, f_r$ have coefficients in $k$. As before we write $R = k[x_1, \ldots, x_n]/\langle f_1, \ldots, f_r \rangle$, and we write $\mathbb{V}_k(f_1, \ldots, f_r) \subseteq k^n$ for the set of solutions with coordinates in $k$.
+
+Let us now showcase where precisely the above ideas break. Let us try the same method as before and take the solution set $\mathbb{V}_k(f_1, \ldots, f_r)$ as our geometric object. We immediately run into problems, namely, we may have no solutions, or too few solutions in our ground field $k.$ But first, let us recall that any non-zero ring has at least one maximal ideal.
+
+:::theorem{title="Krull's Lemma"}
+
+Every non-zero ring with a multiplicative identity has at least one maximal ideal.
+
+:::
+
+:::proof
+
+Use Zorn's Lemma.
+
+:::
+
+**(No solutions)** Consider $k = \mathbb{R}$ and $f(x) = x^2 + 1 = (x + i)(x - i)$ which has solutions $i, -i$. Hence $\mathbb{V}_{\mathbb{R}}(x^2 + 1) = \varnothing.$
+
+Does this mean that there is no interesting geometry going on, just because there are no solutions to the equations over a particular field? Certainly not: the ring is non-trivial and carries all the information of the system.
+
+By Krull's Lemma, since $\mathbb{R}[x] / \langle x^2 + 1 \rangle \neq \langle 0 \rangle,$ it follows that $\operatorname{mSpec}(\mathbb{R}[x] / \langle x^2 + 1 \rangle) \neq \varnothing.$
+
+Notice also that there are no $k$-algebra homomorphisms $\mathbb{R}[x] / \langle x^2 + 1 \rangle \rightarrow \mathbb{R}.$
+
+Where are the solutions? They are in $\mathbb{C}$ and hence $\mathbb{V}_{\mathbb{C}}(x^2 + 1) = \{ i, -i \}.$
+
+This suggests that:
+
+   **We should allow solutions in larger fields containing $k.$**
+
+**(Too few solutions)** Consider $k = \mathbb{Q}$ and $f(x) = x^3 - 1 = (x - 1)(x^2 + x + 1).$ The roots are $x = 1, \frac{-1 + i \sqrt{3}}{2}, \frac{-1 - i \sqrt{3}}{2}.$ Hence $\mathbb{V}_{\mathbb{Q}} = \{ 1 \}.$ But where are the other solutions? They live in $\mathbb{C},$ and $\mathbb{V}_{\mathbb{C}} = \{ 1, \frac{-1 + i \sqrt{3}}{2}, \frac{-1 - i \sqrt{3}}{2} \}.$ Notice that $\mathbb{Q}$ is a subfield of $\mathbb{C},$ and hence the remaining solutions live in a field larger than $\mathbb{Q}.$
+
+Are there other fields that contain the the solutions to our system besides $\mathbb{C}$? Is $\mathbb{C}$ the smallest field containing $\mathbb{Q}$ and the solutions $\frac{-1 + i \sqrt{3}}{2}, \frac{-1 - i \sqrt{3}}{2}?$ Certainly not, since we can adjoin $i \sqrt{3}$ to $\mathbb{Q}$ and get $\mathbb{Q}(i \sqrt{3}),$ which is the smallest field containing $\mathbb{Q}$ and $i \sqrt{3}.$ Then $\frac{-1 + i \sqrt{3}}{2}, \frac{-1 - i \sqrt{3}}{2} \in \mathbb{Q}(i \sqrt{3}),$ and hence $\mathbb{V}_{\mathbb{Q}(i \sqrt{3})} = \{ 1, \frac{-1 + i \sqrt{3}}{2}, \frac{-1 - i \sqrt{3}}{2} \}.$ Unlike $\mathbb{C},$ the field $\mathbb{Q}(i \sqrt{3})$ is a finite extension of $\mathbb{Q}.$
+
+This suggests that *we should consider all solution sets* $\mathbb{V}_{K}$ for finite field extensions $K$ of $k.$
+
+However, there are infinitely many fields in which all three solutions exist, such as $\mathbb{Q}(i \sqrt{3}, \sqrt{p})$ for every prime $p.$ Among the subfields of $\mathbb{C}$ there are even uncountably many, such as $\mathbb{Q}(i \sqrt{3}, t)$ with $t$ transcendental, but only countably many of them are finite extensions of $\mathbb{Q}.$
+
+As long as we have all the solutions, it does not really matter in which field they live. That is only a matter of choice: the solution $1$ is the same whether we view it in $\mathbb{Q},$ in $\mathbb{Q}(i \sqrt{3})$ or in $\mathbb{C}.$ This suggests that we should regard solutions in different fields as *the same*, or *equivalent*, if they satisfy the same equations with coefficients in $\mathbb{Q}.$
+
+This suggests that we should not only consider all solution sets for finite field extensions $K$ of $k,$ but *we should also identify solutions that satisfy the same equations*.
+
+To do this, let $K$ be a field extension of $k,$ which means that $k$ is a subfield of $K.$ To convey that $K$ is a field extension of $k,$ we write $K/k.$ We are then interested in a system of polynomials $f_1, \ldots, f_r \in k[x_1, \ldots, x_n]$ but with solutions in $K,$ that is, we wish to look for points in $K$ that solve
+
+$$
+\tag{2}
+	\begin{cases}
+		f_{1}(x_{1}, \ldots, x_{n}) = 0 \\
+		\vdots \\
+		f_{r}(x_{1}, \ldots, x_{n}) = 0.
+	\end{cases}
+$$
+
+Write $\mathbb{V}_{K}(f_1, \ldots, f_r),$ or simply $\mathbb{V}_K,$ for all points in $K^n$ that solve $(2).$ As before, we write $R = k[x_1, \ldots, x_n] / \langle f_1, \ldots, f_r \rangle.$
+
+:::definition{title="Solutions over finite field extensions"}
+ 
+Let $k$ be any field and let $f_1, \ldots, f_r \in k[x_1, \ldots, x_n].$
+ 
+A *solution over a finite field extension of* $k$ is a pair $(K, a),$ where $K/k$ is a finite field extension of $k$ and $a \in K^n$ satisfies $f_1(a) = \cdots = f_r(a) = 0.$ We call the point $a$ a $K-$*valued solution* or a $K-$*rational point* of the system.
+
+We denote the collection of all such solutions by $\mathbb{V}_{K/k}(f_1, \ldots, f_r) = \{ (K, a) : K/k, \ a \in \mathbb{V}_{K} \}.$
+ 
+Two solutions $(K, a)$ and $(K', a')$ are *equivalent*, denoted $(K, a) \sim (K', a'),$ if for all $f \in k[x_1, \ldots, x_n]$ we have $f(a) = 0$ if and only if $f(a') = 0.$ We write $[K, a]$ for the equivalence class of $(K, a).$
+
+We call an equivalence class $[K, a]$ a *point of the system over* $k$ and denote the collection of all equivalence classes by $\mathbb{V}_{K/k}(f_1, \ldots, f_r) / {\sim} = \{ [K, a] : (K, a) \in \mathbb{V}_{K/k} \}.$
+ 
+:::
+
+:::proposition
+
+$\sim$ is an equivalence relation.
+
+:::
+
+:::proof
+
+Exercise.
+
+:::
+
+Instead of the collection of all $k-$algebra homomorphisms $R \rightarrow k,$ we consider the collection $\operatorname{Hom}_{k}(R, K)$ of all $k-$algebra homomorphisms $R \rightarrow K.$ The homomorphisms have the same redundancy as the solutions, and we remove it in the same way. For a solution $a,$ the equations it satisfies are the $\bar f \in R$ with $f(a) = 0.$ For a homomorphism $\varphi \colon R \rightarrow K,$ the analogue is the set of $\bar f \in R$ with $\varphi(\bar f) = 0,$ that is, the kernel of $\varphi.$ So *we identify homomorphisms that have the same kernel*.
+ 
+:::definition{title="Equivalent homomorphisms"}
+ 
+Let $k$ be any field.
+ 
+We denote the collection of all pairs $(K, \varphi),$ where $K$ is a finite field extension of $k$ and $\varphi \in \operatorname{Hom}_{k}(R, K),$ by $\operatorname{Hom}_{K/k}(R) = \{ (K, \varphi) : K/k, \ \varphi \in \operatorname{Hom}_{k}(R, K) \}.$
+ 
+Two pairs $(K, \varphi)$ and $(K', \varphi')$ are *equivalent*, denoted $(K, \varphi) \sim (K', \varphi'),$ if $\ker \varphi = \ker \varphi'.$ We write $[K, \varphi]$ for the equivalence class of $(K, \varphi),$ and denote the collection of all equivalence classes by $\operatorname{Hom}_{K/k}(R) / {\sim} = \{ [K, \varphi] : (K, \varphi) \in \operatorname{Hom}_{K/k}(R) \}.$
+ 
+:::
+ 
+:::proposition
+ 
+$\sim$ is an equivalence relation.
+ 
+:::
+ 
+:::proof
+ 
+Exercise.
+ 
+:::
+ 
+Let us compare points with homomorphisms in our example, one field at a time. Let $R = \mathbb{Q}[x]/\langle x^3 - 1 \rangle.$ Every element of $R$ is a polynomial in $\bar x$ with rational coefficients, so a $\mathbb{Q}-$algebra homomorphism $\varphi \colon R \rightarrow K$ is determined by the single value $a = \varphi(\bar x).$ This value is a solution, because $a^3 - 1 = \varphi(\bar x^3 - 1) = \varphi(0) = 0.$ Conversely, every solution $a \in \mathbb{V}_K$ gives the evaluation $\overline{\operatorname{ev}}_a \colon R \rightarrow K,$ $\bar g \mapsto g(a).$ It is well defined: if $\bar g = \bar h,$ then $g - h$ is a multiple of $x^3 - 1,$ which vanishes at $a.$ So in every field $K$ the solutions and the homomorphisms match one to one. For instance, $\mathbb{V}_{\mathbb{Q}} = \{ 1 \}$ gives $\operatorname{Hom}_{\mathbb{Q}}(R, \mathbb{Q}) = \{ \overline{\operatorname{ev}}_1 \},$ and the three solutions in $\mathbb{Q}(i \sqrt{3})$ give $\operatorname{Hom}_{\mathbb{Q}}(R, \mathbb{Q}(i \sqrt{3})) = \{ \overline{\operatorname{ev}}_{1}, \overline{\operatorname{ev}}_{\frac{-1 + i \sqrt{3}}{2}}, \overline{\operatorname{ev}}_{\frac{-1 - i \sqrt{3}}{2}} \}.$ Nothing breaks here: the argument is that of Proposition 1, with $K$ in place of $k.$
+ 
+:::proposition{title="Points and homomorphisms in a field extension"}
+ 
+Let $k$ be any field and $K$ a field extension of $k.$ For $a \in K^n$ the following are equivalent.
+ 
+1. The point $a$ is a solution in $K,$ that is, $a \in \mathbb{V}_{K}(f_1, \ldots, f_r).$
+2. There is a $k-$algebra homomorphism $\overline{\operatorname{ev}}_{a} \colon R \rightarrow K$ given by $\bar f \mapsto f(a),$ with $\overline{\operatorname{ev}}_{a}(\bar x_i) = a_i$ for $i = 1, \ldots, n.$
+ 
+   Moreover, every $k-$algebra homomorphism $\varphi \colon R \rightarrow K$ arises uniquely in this way, from the point $a = (\varphi(\bar x_1), \ldots, \varphi(\bar x_n)).$ 
+
+Consequently, we have a bijection of sets $\mathbb{V}_{K}(f_1, \ldots, f_r) \longleftrightarrow \operatorname{Hom}_{k}(R, K)$ given by a bijection
+
+$$
+\begin{aligned}
+F \colon & \mathbb{V}_{K}(f_1, \ldots, f_r) \rightarrow \operatorname{Hom}_{k}(R, K), \\
+& a \mapsto F(a) = \overline{\operatorname{ev}}_a
+\end{aligned}
+$$
+
+with inverse
+
+$$
+\begin{aligned}
+F^{-1} \colon & \operatorname{Hom}_{k}(R, K) \rightarrow \mathbb{V}_{K}(f_1, \ldots, f_r), \\
+& \varphi \mapsto F^{-1}(\varphi) = (\varphi(\bar x_1), \ldots, \varphi(\bar x_n)).
+\end{aligned}
+$$
+
+ 
+:::
+ 
+:::proof
+ 
+$(\Rightarrow)$ Let $a \in K^n$ be a solution. The evaluation $\operatorname{ev}_a \colon k[x_1, \ldots, x_n] \rightarrow K,$ $f \mapsto f(a)$ is a $k-$algebra homomorphism. If $\bar f = \bar g,$ then $f - g = \sum_{i = 1}^{r} h_i f_i$ for some $h_i \in k[x_1, \ldots, x_n],$ so $f(a) - g(a) = \sum_{i = 1}^{r} h_i(a) f_i(a) = 0.$ Hence $\overline{\operatorname{ev}}_a(\bar f) = f(a)$ is well defined, it is a $k-$algebra homomorphism because $\operatorname{ev}_a$ is one, and $\overline{\operatorname{ev}}_a(\bar x_i) = a_i.$
+ 
+$(\Leftarrow)$ For every $i$ we have $f_i(a) = \overline{\operatorname{ev}}_a(\bar f_i) = \overline{\operatorname{ev}}_a(0) = 0,$ since $\bar f_i = 0$ in $R.$
+ 
+For the last part, let $\varphi \colon R \rightarrow K$ be a $k-$algebra homomorphism and put $a = (\varphi(\bar x_1), \ldots, \varphi(\bar x_n)).$ Since $\varphi$ preserves constants, sums and products, $\varphi(\bar f) = f(\varphi(\bar x_1), \ldots, \varphi(\bar x_n)) = f(a)$ for every $f \in k[x_1, \ldots, x_n].$ In particular $f_i(a) = \varphi(\bar f_i) = 0,$ so $a$ is a solution and $\varphi = \overline{\operatorname{ev}}_a.$ The point is unique, because $\overline{\operatorname{ev}}_a(\bar x_i) = a_i$ recovers it from the homomorphism. So the two maps are inverse to each other. □
+ 
+:::
+ 
+Now let the field vary. Recording the field as well, $(K, a) \mapsto (K, \overline{\operatorname{ev}}_a)$ matches $\mathbb{V}_{K/k}(f_1, \ldots, f_r)$ with $\operatorname{Hom}_{K/k}(R).$ Do the two equivalence relations match too? The kernel of $\overline{\operatorname{ev}}_a$ consists of the $\bar f \in R$ with $f(a) = 0,$ which are exactly the equations that $a$ satisfies. So two solutions are equivalent exactly when their evaluations are. In our example, the solutions $(\mathbb{Q}, 1), (\mathbb{Q}(i \sqrt{3}), 1), \ldots$ correspond to the equivalent homomorphisms $(\mathbb{Q}, \overline{\operatorname{ev}}_1), (\mathbb{Q}(i \sqrt{3}), \overline{\operatorname{ev}}_1), \ldots,$ and the two equivalent solutions $\frac{-1 \pm i \sqrt{3}}{2}$ in $\mathbb{Q}(i \sqrt{3})$ correspond to the two equivalent homomorphisms $\overline{\operatorname{ev}}_{\frac{-1 \pm i \sqrt{3}}{2}} \colon R \rightarrow \mathbb{Q}(i \sqrt{3}).$
+ 
+:::corollary{title="Points and homomorphisms up to equivalence"}
+ 
+Let $k$ be any field.
+
+Then $(K, a) \sim (K', a')$ if and only if $(K, \overline{\operatorname{ev}}_a) \sim (K', \overline{\operatorname{ev}}_{a'}).$
+
+Moreover, we have a bijection of sets $\mathbb{V}_{K/k}(f_1, \ldots, f_r) \longleftrightarrow \operatorname{Hom}_{K/k}(R)$ given by
+
+$$
+\begin{aligned}
+F \colon & \mathbb{V}_{K/k}(f_1, \ldots, f_r) \rightarrow \operatorname{Hom}_{K/k}(R), \\
+&(K, a) \mapsto F(K, a) = (K, \overline{\operatorname{ev}}_a)
+\end{aligned}
+$$
+
+with inverse
+
+$$
+\begin{aligned}
+F^{-1} \colon & \operatorname{Hom}_{K/k}(R) \rightarrow \mathbb{V}_{K/k}(f_1, \ldots, f_r), \\
+& \varphi \mapsto F^{-1}(\varphi) = (K, (\varphi(\bar x_1), \ldots, \varphi(\bar x_n))).
+\end{aligned}
+$$
+
+Consequently, this induces a bijection of sets $\mathbb{V}_{K/k} / {\sim} \; \longleftrightarrow \; \operatorname{Hom}_{K/k}(R) / {\sim}$ via
+
+$$
+\begin{aligned}
+\bar F \colon &\mathbb{V}_{K/k} / {\sim} \rightarrow \operatorname{Hom}_{K/k}(R) / {\sim}, \\
+& [K, a] \mapsto \bar{F}([K, a]) = [K, \overline{\operatorname{ev}}_a]
+\end{aligned}
+$$
+
+with inverse
+
+$$
+\begin{aligned}
+\bar{F}^{-1} \colon & \operatorname{Hom}_{K/k}(R) / {\sim} \rightarrow \mathbb{V}_{K/k} / {\sim}, \\
+&[K, \varphi] \mapsto \bar{F}^{-1}([K, \varphi]) = [K, (\varphi(\bar x_1), \ldots, \varphi(\bar x_n))].
+\end{aligned}
+$$
+
+:::
+ 
+:::proof
+ 
+The first bijection is Proposition 15 for each finite extension $K$ of $k,$ with the field recorded. Since $\overline{\operatorname{ev}}_a(\bar f) = f(a),$ the kernel of $\overline{\operatorname{ev}}_a$ is $\{ \bar f \in R : f(a) = 0 \}.$ Hence $\ker \overline{\operatorname{ev}}_a = \ker \overline{\operatorname{ev}}_{a'}$ if and only if $f(a) = 0 \iff f(a') = 0$ for all $f \in k[x_1, \ldots, x_n],$ which is Definition 11. So the bijection and its inverse send equivalent pairs to equivalent pairs, and they induce inverse bijections between the equivalence classes. □
+ 
+:::
+ 
+Next, let us compare homomorphisms with maximal ideals, again in our example and first in a fixed field. By Proposition 15, the homomorphisms $R \rightarrow K$ are the evaluations $\overline{\operatorname{ev}}_a$ at the solutions $a \in \mathbb{V}_K.$ The kernel of $\overline{\operatorname{ev}}_a$ consists of the $\bar g \in R$ with $g(a) = 0.$ Now $g(1) = 0$ exactly when $x - 1$ divides $g,$ and, as we saw before Definition 11, $g(a) = 0$ for a root $a$ of $x^2 + x + 1$ exactly when $x^2 + x + 1$ divides $g.$ Hence
+ 
+$$
+\begin{gathered}
+\ker \overline{\operatorname{ev}}_1 = \langle \bar x - 1 \rangle = \mathfrak{m}_1, \\
+\ker \overline{\operatorname{ev}}_a = \langle \bar x^2 + \bar x + 1 \rangle = \mathfrak{m}_2,
+\end{gathered}
+$$
+ 
+where $a$ is a root of $x^2 + x + 1$ in $K.$ The maximal ideals of $R$ correspond to the irreducible factors of $x^3 - 1,$ so $\mathfrak{m}_1$ and $\mathfrak{m}_2$ are all of them, and every kernel is a maximal ideal. But in a fixed field, kernels and maximal ideals do not match one to one. In $\mathbb{Q},$ the maximal ideal $\mathfrak{m}_2$ is the kernel of no homomorphism, and in $\mathbb{Q}(i \sqrt{3})$ it is the kernel of two, namely $\overline{\operatorname{ev}}_{\frac{-1 + i \sqrt{3}}{2}}$ and $\overline{\operatorname{ev}}_{\frac{-1 - i \sqrt{3}}{2}}.$
+ 
+To see why, note that every homomorphism $\varphi \colon R \rightarrow K$ with kernel $\mathfrak{m}$ factors as $\varphi = \iota \circ \kappa_{\mathfrak{m}},$ where $\kappa_{\mathfrak{m}} \colon R \rightarrow R/\mathfrak{m}$ is the quotient map and $\iota \colon R/\mathfrak{m} \rightarrow K$ sends $\bar g + \mathfrak{m}$ to $\varphi(\bar g).$ So the homomorphisms with kernel $\mathfrak{m}$ correspond to the embeddings of the field $R/\mathfrak{m}$ into $K.$ Here $R/\mathfrak{m}_1 \cong \mathbb{Q}$ embeds into every $K$ in exactly one way, while $R/\mathfrak{m}_2 \cong \mathbb{Q}[x]/\langle x^2 + x + 1 \rangle \cong \mathbb{Q}(i \sqrt{3})$ has no embedding into $\mathbb{Q}$ and two into $\mathbb{Q}(i \sqrt{3}),$ sending $\bar x + \mathfrak{m}_2$ to $\frac{-1 + i \sqrt{3}}{2}$ or to $\frac{-1 - i \sqrt{3}}{2}.$
+ 
+:::proposition{title="Homomorphisms and maximal ideals in a field extension"}
+ 
+Let $k$ be any field and $K$ a finite field extension of $k.$
+ 
+1. The kernel of every $k-$algebra homomorphism $\varphi \colon R \rightarrow K$ is a maximal ideal.
+ 
+2. Let $\mathfrak{m} \subset R$ be a maximal ideal. Then $R/\mathfrak{m}$ is a finite field extension of $k,$ and $\mathfrak{m}$ is the kernel of the quotient map $\kappa_{\mathfrak{m}} \colon R \rightarrow R/\mathfrak{m}.$ Moreover, the $k-$algebra homomorphisms $\varphi \colon R \rightarrow K$ with $\ker \varphi = \mathfrak{m}$ are exactly the compositions $\varphi = \iota \circ \kappa_{\mathfrak{m}},$ where $\iota \colon R/\mathfrak{m} \rightarrow K$ is a $k-$algebra homomorphism.
+ 
+:::
+ 
+:::proof
+ 
+1. The First Isomorphism Theorem yields $R / \ker \varphi \cong \operatorname{im} \varphi.$ The image $\operatorname{im} \varphi$ is a subring of the field $K,$ hence an integral domain, and a $k-$subspace of $K,$ hence finite-dimensional over $k.$ Such a ring is a field: for $b \neq 0$ in $\operatorname{im} \varphi,$ multiplication by $b$ is an injective $k-$linear map $\operatorname{im} \varphi \rightarrow \operatorname{im} \varphi,$ hence also surjective, so $bc = 1$ for some $c \in \operatorname{im} \varphi.$ Thus $R / \ker \varphi$ is a field, and $\ker \varphi$ is maximal.
+ 
+2. The ring $R / \mathfrak{m}$ is a field since $\mathfrak{m}$ is maximal. As a quotient of the finitely generated $k-$algebra $k[x_1, \ldots, x_n],$ it is a finitely generated $k-$algebra, so it is a finite field extension of $k$ by Zariski's Lemma. The kernel of $\kappa_{\mathfrak{m}}$ is $\mathfrak{m}$ by definition. If $\ker \varphi = \mathfrak{m},$ then $\iota \colon R/\mathfrak{m} \rightarrow K,$ $r + \mathfrak{m} \mapsto \varphi(r)$ is well defined, because $\varphi$ vanishes on $\mathfrak{m},$ and it is a $k-$algebra homomorphism with $\iota \circ \kappa_{\mathfrak{m}} = \varphi.$ Conversely, let $\iota \colon R/\mathfrak{m} \rightarrow K$ be a $k-$algebra homomorphism. Its kernel is an ideal of the field $R/\mathfrak{m}$ that does not contain $1,$ so it is zero and $\iota$ is injective. Hence $\ker (\iota \circ \kappa_{\mathfrak{m}}) = \ker \kappa_{\mathfrak{m}} = \mathfrak{m}.$ □
+ 
+:::
+ 
+So in a fixed field $K,$ a maximal ideal $\mathfrak{m}$ is the kernel of one homomorphism $R \rightarrow K$ for each embedding of $R/\mathfrak{m}$ into $K,$ so possibly of none or of several. If $k$ is algebraically closed and $K = k,$ then $R/\mathfrak{m} = k$ by Zariski's Lemma, there is exactly one embedding, and we recover part 2 of Proposition 3. Over an arbitrary field we let $K$ vary and forget the embedding, which is exactly what the equivalence of homomorphisms does. In the example, $\operatorname{Hom}_{K/\mathbb{Q}}(R)$ falls into exactly two classes, one for each maximal ideal,
+ 
+$$
+\begin{gathered}
+\{ (K, \overline{\operatorname{ev}}_1) : K/\mathbb{Q} \}, \\
+\{ (K, \overline{\operatorname{ev}}_a) : K/\mathbb{Q}, \ a^2 + a + 1 = 0 \},
+\end{gathered}
+$$
+ 
+where $K/\mathbb{Q}$ runs through the finite extensions of $\mathbb{Q}$ and $a$ through the elements of $K.$
+ 
+:::corollary{title="Homomorphisms and maximal ideals up to equivalence"}
+ 
+Let $k$ be any field. Then $[K, \varphi] \mapsto \ker \varphi$ is a bijection with inverse $\mathfrak{m} \mapsto [R/\mathfrak{m}, \kappa_{\mathfrak{m}}],$
+ 
+$$
+\operatorname{Hom}_{K/k}(R) / {\sim} \; \longleftrightarrow \; \operatorname{mSpec} R.
+$$
+ 
+:::
+ 
+:::proof
+ 
+By definition of $\sim,$ the map $[K, \varphi] \mapsto \ker \varphi$ is well defined and injective, and by part 1 of Proposition 17 it lands in $\operatorname{mSpec} R.$ By part 2, $R/\mathfrak{m}$ is a finite field extension of $k$ and $\ker \kappa_{\mathfrak{m}} = \mathfrak{m},$ so the map is surjective, with inverse $\mathfrak{m} \mapsto [R/\mathfrak{m}, \kappa_{\mathfrak{m}}].$ □
+ 
+:::
+ 
+Finally, let us go from points to maximal ideals directly, without passing through homomorphisms. A solution $a \in \mathbb{V}_K$ determines the ideal of all equations it satisfies,
+ 
+$$
+\mathfrak{m}_a = \{ \bar f \in R : f(a) = 0 \}.
+$$
+ 
+In the example, the computation above gives $\mathfrak{m}_a = \mathfrak{m}_1$ if $a = 1$ and $\mathfrak{m}_a = \mathfrak{m}_2$ if $a^2 + a + 1 = 0.$ Again, in a fixed field the match is not one to one: in $\mathbb{Q}$ no solution gives $\mathfrak{m}_2,$ and in $\mathbb{Q}(i \sqrt{3})$ two solutions do.
+ 
+Conversely, can we recover a solution from a maximal ideal? Take $\mathfrak{m}_2.$ In the field $R/\mathfrak{m}_2,$ the element $a_{\mathfrak{m}_2} = \bar x + \mathfrak{m}_2$ satisfies $a_{\mathfrak{m}_2}^2 + a_{\mathfrak{m}_2} + 1 = 0,$ because $\bar x^2 + \bar x + 1 \in \mathfrak{m}_2.$ So $(R/\mathfrak{m}_2, a_{\mathfrak{m}_2})$ is a solution. Since $g(a_{\mathfrak{m}_2}) = \bar g + \mathfrak{m}_2$ for every $g \in \mathbb{Q}[x],$ its ideal is $\mathfrak{m}_{a_{\mathfrak{m}_2}} = \mathfrak{m}_2.$ It is the solution $\frac{-1 + i \sqrt{3}}{2}$ in disguise: the isomorphism $R/\mathfrak{m}_2 \rightarrow \mathbb{Q}(i \sqrt{3})$ given by $\bar x + \mathfrak{m}_2 \mapsto \frac{-1 + i \sqrt{3}}{2}$ carries one to the other. But $\bar x + \mathfrak{m}_2 \mapsto \frac{-1 - i \sqrt{3}}{2}$ gives an isomorphism too, so it is just as much the solution $\frac{-1 - i \sqrt{3}}{2}$ in disguise, as it should be. Likewise, $a_{\mathfrak{m}_1} = \bar x + \mathfrak{m}_1$ is the solution $1$ in $R/\mathfrak{m}_1 \cong \mathbb{Q}.$
+ 
+:::proposition{title="Points and maximal ideals in a field extension"}
+ 
+Let $k$ be any field and $K$ a finite field extension of $k.$
+ 
+1. For every solution $a \in \mathbb{V}_{K}(f_1, \ldots, f_r),$ the ideal $\mathfrak{m}_{a} = \{ \bar f \in R : f(a) = 0 \}$ is maximal.
+ 
+2. Let $\mathfrak{m} \subset R$ be a maximal ideal. Then $a_{\mathfrak{m}} = (\bar x_1 + \mathfrak{m}, \ldots, \bar x_n + \mathfrak{m})$ is a solution in the finite field extension $R / \mathfrak{m}$ of $k$ with $\mathfrak{m}_{a_{\mathfrak{m}}} = \mathfrak{m}.$ Moreover, the solutions $a \in \mathbb{V}_{K}(f_1, \ldots, f_r)$ with $\mathfrak{m}_a = \mathfrak{m}$ are exactly the points $\iota(a_{\mathfrak{m}}) = (\iota(\bar x_1 + \mathfrak{m}), \ldots, \iota(\bar x_n + \mathfrak{m})),$ where $\iota \colon R/\mathfrak{m} \rightarrow K$ is a $k-$algebra homomorphism.
+ 
+:::
+ 
+:::proof
+ 
+1. The map $R \rightarrow K,$ $\bar f \mapsto f(a)$ is well defined since $a$ is a solution, and it is a $k-$algebra homomorphism with kernel $\mathfrak{m}_a.$ Its image is the subring $k[a_1, \ldots, a_n]$ of $K,$ an integral domain that is finite-dimensional over $k$ and hence a field, as in the proof of Proposition 17. So $R / \mathfrak{m}_a \cong k[a_1, \ldots, a_n]$ is a field, and $\mathfrak{m}_a$ is maximal.
+ 
+2. By Proposition 17, $R / \mathfrak{m}$ is a finite field extension of $k.$ The map $k[x_1, \ldots, x_n] \rightarrow R / \mathfrak{m},$ $f \mapsto \bar f + \mathfrak{m}$ is a $k-$algebra homomorphism sending $x_i$ to $\bar x_i + \mathfrak{m},$ so it is the evaluation at $a_{\mathfrak{m}},$ that is, $f(a_{\mathfrak{m}}) = \bar f + \mathfrak{m}.$ In particular $f_i(a_{\mathfrak{m}}) = 0,$ since $\bar f_i = 0$ in $R,$ so $a_{\mathfrak{m}}$ is a solution, and $f(a_{\mathfrak{m}}) = 0$ if and only if $\bar f \in \mathfrak{m},$ that is, $\mathfrak{m}_{a_{\mathfrak{m}}} = \mathfrak{m}.$
+ 
+Now let $\iota \colon R/\mathfrak{m} \rightarrow K$ be a $k-$algebra homomorphism. It is injective, as in the proof of Proposition 17, and since it preserves constants, sums and products, $f(\iota(a_{\mathfrak{m}})) = \iota(f(a_{\mathfrak{m}})) = \iota(\bar f + \mathfrak{m})$ for every $f \in k[x_1, \ldots, x_n].$ So $f(\iota(a_{\mathfrak{m}})) = 0$ if and only if $\bar f \in \mathfrak{m},$ that is, $\iota(a_{\mathfrak{m}})$ is a solution in $K$ with $\mathfrak{m}_{\iota(a_{\mathfrak{m}})} = \mathfrak{m}.$ Conversely, let $a \in \mathbb{V}_{K}(f_1, \ldots, f_r)$ with $\mathfrak{m}_a = \mathfrak{m}.$ The homomorphism $R \rightarrow K,$ $\bar f \mapsto f(a)$ from part 1 has kernel $\mathfrak{m}_a = \mathfrak{m},$ so it induces a $k-$algebra homomorphism $\iota \colon R/\mathfrak{m} \rightarrow K,$ $\bar f + \mathfrak{m} \mapsto f(a),$ and $\iota(a_{\mathfrak{m}}) = (\iota(\bar x_1 + \mathfrak{m}), \ldots, \iota(\bar x_n + \mathfrak{m})) = (a_1, \ldots, a_n) = a.$ □
+ 
+:::
+ 
+So in a fixed field $K,$ a maximal ideal $\mathfrak{m}$ comes from one solution in $K$ for each embedding of $R/\mathfrak{m}$ into $K,$ so possibly from none or from several. If $k$ is algebraically closed and $K = k,$ there is exactly one, and we recover the bijection between points and maximal ideals of the previous section. Over an arbitrary field we let $K$ vary and forget the embedding. By Definition 11, two solutions are equivalent exactly when they have the same ideal, that is, $(K, a) \sim (K', a')$ if and only if $\mathfrak{m}_a = \mathfrak{m}_{a'}.$ In the example, the two classes of solutions
+ 
+$$
+\begin{gathered}
+\{ (K, 1) : K/\mathbb{Q} \}, \\
+\{ (K, a) : K/\mathbb{Q}, \ a^2 + a + 1 = 0 \}
+\end{gathered}
+$$
+ 
+give the two maximal ideals $\mathfrak{m}_1$ and $\mathfrak{m}_2.$
+ 
+:::corollary{title="Points and maximal ideals up to equivalence"}
+ 
+Let $k$ be any field. Then $[K, a] \mapsto \mathfrak{m}_a$ is a bijection with inverse $\mathfrak{m} \mapsto [R/\mathfrak{m}, a_{\mathfrak{m}}],$
+ 
+$$
+\mathbb{V}_{K/k} / {\sim} \; \longleftrightarrow \; \operatorname{mSpec} R.
+$$
+ 
+:::
+ 
+:::proof
+ 
+Since $(K, a) \sim (K', a')$ means exactly $\mathfrak{m}_a = \mathfrak{m}_{a'},$ the map $[K, a] \mapsto \mathfrak{m}_a$ is well defined and injective, and by part 1 of Proposition 19 it lands in $\operatorname{mSpec} R.$ By part 2, $(R/\mathfrak{m}, a_{\mathfrak{m}})$ is a solution in a finite extension of $k$ with $\mathfrak{m}_{a_{\mathfrak{m}}} = \mathfrak{m},$ so the map is surjective, with inverse $\mathfrak{m} \mapsto [R/\mathfrak{m}, a_{\mathfrak{m}}].$ □
+ 
+:::
+ 
+The three bijections fit together. The kernel of $\overline{\operatorname{ev}}_a$ is $\mathfrak{m}_a,$ so following Corollary 16 by Corollary 18 gives Corollary 20, and the three descriptions of a point match: $[K, a] \leftrightarrow [K, \overline{\operatorname{ev}}_a] \leftrightarrow \mathfrak{m}_a.$ In the example, the two points are $[\mathbb{Q}, 1] \leftrightarrow [\mathbb{Q}, \overline{\operatorname{ev}}_1] \leftrightarrow \mathfrak{m}_1$ and $[\mathbb{Q}(i \sqrt{3}), \frac{-1 + i \sqrt{3}}{2}] \leftrightarrow [\mathbb{Q}(i \sqrt{3}), \overline{\operatorname{ev}}_{\frac{-1 + i \sqrt{3}}{2}}] \leftrightarrow \mathfrak{m}_2.$
+ 
+:::takeaway
+ 
+Over any field, a point is a solution in some finite field extension of $k,$ where two solutions count as the same point when they satisfy the same equations over $k.$ With this notion of point, the three descriptions match again: $[K, a] \leftrightarrow [K, \overline{\operatorname{ev}}_a] \leftrightarrow \mathfrak{m}_a.$
+ 
+:::
+ 
+So over a field, the fix is to replace the solution set by $\operatorname{mSpec} R$, that is, by the solutions in finite extensions of $k$ up to equivalence. Nothing is lost: the solutions in $k$ itself are still there, as the maximal ideals with $R/\mathfrak{m} = k$ (Proposition 19). Maximal ideals also behave well under maps: a homomorphism between finitely generated $k$-algebras pulls maximal ideals back to maximal ideals (Exercise 5). As we will see next, over a ring even maximal ideals are not enough.
+
+:::remark
+
+Note that $\mathbb{C}$ is not a finite extension of $\mathbb{Q},$ so $(\mathbb{C}, \frac{-1 + i \sqrt{3}}{2})$ is not a solution in this sense. Nothing is lost, however: the complex solution $\frac{-1 + i \sqrt{3}}{2}$ lies in the finite extension $\mathbb{Q}(i \sqrt{3}) \subset \mathbb{C},$ and more generally a complex solution $a$ whose coordinates are algebraic over $\mathbb{Q}$ lies in the finite extension $\mathbb{Q}(a_1, \ldots, a_n).$ Since equivalence only depends on the equations a solution satisfies, it does not matter in which field we record it. Complex solutions with transcendental coordinates, such as $(\pi, \pi^2)$ on the parabola $y = x^2,$ are left out on purpose: the only equations over $\mathbb{Q}$ that $(\pi, \pi^2)$ satisfies are the multiples of $y - x^2,$ so they form the ideal $\langle 0 \rangle$ of $\mathbb{Q}[x, y]/\langle y - x^2 \rangle,$ which is prime but not maximal. Such solutions return in the next section.
+
+:::
+
+## Outlook
+
+## Summary
+
+## Exercises
