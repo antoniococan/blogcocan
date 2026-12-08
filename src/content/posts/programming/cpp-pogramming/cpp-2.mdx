@@ -53,6 +53,26 @@ The `std::println()` function prints the specified text to the standard output s
 
 The difference between `std::print()` and `std::println()` is that the former does not append a new line at the end whereas the latter does. For ordinary console messages where each message should appear on its own line, `std::println()` is usually the more convenient choice.
 
+We can use multiple `{}` placeholders in a single format string. Each placeholder is replaced by the corresponding argument, in order. For instance
+
+```cpp
+#include <print>
+
+int main()
+{
+    std::println("My name is {} and I am {} years old.", "Claire", 19);
+
+    return 0;
+}
+```
+Output:
+
+```text
+My name is Claire and I am 19 years old.
+```
+
+The number and order of placeholders should match the arguments we provide.
+
 ## The Traditional Approach To Printing To Console
 
 Before C++23 introduced `std::print()` and `std::println()`, the traditional C++ approach to console output was to use `std::cout`. The `std::cout` object is provided by the `<iostream>` header and represents the standard output stream.
@@ -75,6 +95,13 @@ Although `std::cout` is the traditional approach, it is still part of modern C++
 However, for straightforward formatted console output, `std::print()` and `std::println()` offer a more convenient syntax.
 
 ## Summary
+
+In this article, we introduced console output using modern C++. We learned how to:
+
+- Include the `<print>` header.
+- Print text using `std::print()` and `std::println()`. The former does not add a new line, whereas the latter does.
+- Insert values into formatted strings using {} placeholders.
+- Use the traditional `std::cout` approach for printing to the terminal.
 
 ## Outlook
 
