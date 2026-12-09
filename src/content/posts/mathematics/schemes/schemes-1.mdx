@@ -1,0 +1,50 @@
+
+---
+title: "Schemes - 1"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-09T18:08:00+02:00
+modDatetime: 2026-12-09T18:09:00+02:00
+description: "We start constructing affine schemes."
+tags:
+  - mathematics
+  - algebraic-geometry
+featured: false
+draft: false
+---
+
+## Introduction
+
+In the [Motivating Schemes](https://antoniococan.github.io/blogcocan/posts/mathematics/schemes/motivating-schemes-1/) series we went through the same loop several times. We started with a system of polynomial equations, asked what a "solution" should be, saw where our answer broke down, and fixed it. Each fix moved us further from points with coordinates and closer to algebra:
+
+1. A
+2. B
+3. C
+
+So in principle we could build the whole theory on either one. Why does algebraic geometry then choose the prime ideals over equivalence classes of solutions?
+
+1. **A class of solution is unwieldy; a prime is just a subset.** The class of a solution contains a solution in every field extension without end. Such a class is not a set, but a proper class since there is no set of all fields. One can patch this by bounding the cardinality of $K$, but then the definition depends on an arbitrary bound. The prime ideal $\ker\varphi$ is just a subset of $R$, and $\operatorname{Spec} R$ is just a subset of the power set of $R$. No auxiliary fields, no choices.
+2. **Equality of classes is hard to check; equality of primes is not.** 
+3. **The solutions come back, without the quotient.** Finally, solutions are not abandoned in algebraic geometry, they reappear in a stronger form. If instead of taking equivalence classes we keep, for every field (or even every ring) $K$, the full set
+
+$$X(K) = \operatorname{Hom}(R, K)$$
+
+of $K$-valued solutions, we obtain the functor of points of $X = \operatorname{Spec} R$. This remembers more than $\operatorname{Spec} R$: for $R = \mathbb{R}[x]/\langle x^2 + 1\rangle$, $\operatorname{Spec} R$ has one point, but $X(\mathbb{R}) = \emptyset$ and $X(\mathbb{C})$ has two elements, $x \mapsto \pm i$. The functor of points is an essential tool, and we will meet it later in the series.
+
+So there are two good objects: the space $\operatorname{Spec} R$, where each point is counted once and named by a prime, and the functor of points, where all solutions in all rings are kept separately. The set (S) of equivalence classes sits uncomfortably in between: it has already forgotten how many $K$-solutions there are, like $\operatorname{Spec} R$, but it is much harder to compute with than $\operatorname{Spec} R$. That is why it appears in motivation, as it did in the previous posts, and nowhere in the definitions.
+
+## Spectrum As A Set
+
+:::definition
+
+Let $A$ be a ring. We define the *(prime) spectrum* $\operatorname{Spec} A$ of $A$ by
+
+$$
+\operatorname{Spec} A := \{ \mathfrak{p} \subset A : \mathfrak{p } is a prime ideal \}
+$$
+
+:::
+
+Since every maximal ideal is a prime ideal, we have that (as sets) $\operatorname{mSpec} A \subseteq \operatorname{Spec} A.$
+
+Let us show that $\operatorname{Spec} A$ is not empty, at least when the ring is not the trivial ring $\langle 0 \rangle.$
+
