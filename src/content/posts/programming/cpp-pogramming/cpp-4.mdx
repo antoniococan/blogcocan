@@ -114,6 +114,43 @@ The `%` operator works with integer operands, not floating-point values.
 
 We can combine multiple arithmetic operators in a single expression.
 
+```cpp
+#include <print>
+
+int main()
+{
+    int a{10};
+    int b{5};
+    int c{2};
+
+    int result{a + b * c};
+
+    std::println("Result: {}", result);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Result: 20
+```
+
+C++ follows operator precedence rules. Multiplication and division have higher precedence than addition and subtraction.
+
+So `a + b * c` means `a + (b * c)`, that is, first do multiplication and then add.
+
+We can change the order of evaluation using parentheses. If you change the above code to
+
+```cpp
+int result{(a + b) * c};
+```
+
+Then this tells the compiler to first add and then multiply giving the result `30`.
+
+A good practice is to use parentheses when they make expressions easier to understand.
+
 ## Assignment Operators
 
 ## A Few Things to Remember
