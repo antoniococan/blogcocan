@@ -78,13 +78,41 @@ int b {3};
 int result {a/b};
 ```
 
-The result is `3`. What happened? There is something important to understand about division in C++.
+The result is `3` and not `3.33333...`. What happened? There is something important to understand about division in C++.
 
-When both operands are integers, C++ performs integer division. The fractional part of the result is discarded.
+When both operands are integers, C++ performs integer division. The fractional part of the result is discarded. An `int` data type can only store integers. But `3.33` is not an integer.
+
+Instead we should be using a `double` data type when we perform division using floating-point values.
+
+```cpp
+int a {10};
+int b {3};
+
+double result {a/b};
+```
+
+The result is `3.33333`.
+
+We should avoid mixing data types when performing operations.
 
 ### Remainder %
 
+The remainder operator `%` returns the remainder of an integer division. Recall that we can divide two integers 
+
+```cpp
+int a {10};
+int b {3};
+
+int result {a % b};
+```
+
+The result is `1` since dividing `10` by `3` yields remainder `1` such that $10 = 3 \cdot 3 + 1.$
+
+The `%` operator works with integer operands, not floating-point values.
+
 ### Combining Arithmetic Operators
+
+We can combine multiple arithmetic operators in a single expression.
 
 ## Assignment Operators
 
