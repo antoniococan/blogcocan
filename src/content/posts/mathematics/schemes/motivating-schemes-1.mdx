@@ -320,6 +320,27 @@ We can also get the field-valued solution back by simply taking $a_{\mathfrak{p}
 
 Thus from a prime ideal $\mathfrak{p}$ we can construct a field-valued solution $(\operatorname{Frac}(R / \mathfrak{p}), a_{\mathfrak{p}}).$
 
+## Which Notion Of Solution To Use?
+
+Algebraic geometry uses the prime ideals $\operatorname{Spec}.$ But why? If we have three equivalent ways to view a *solution*, then why not uses the classes $[K, a]$ or $[K, \varphi]?$ Why use the prime ideals $\mathfrak{p}?$
+
+1. The equivalence classes aren't sets. There are fields of every size, so the pairs $(K, a).$ and even a single class $[K, a],$ form a collection too large to be a set. You can't put a topology on that or glue it. $\operatorname{Spec} A$ is an honest set. Choosing $\operatorname{Spec}$ amounts to choosing one canonical representative per class.
+
+2. By definition, two solutions are equivalent exactly when they satisfy the same polynomials, so the prime $\mathfrak{p}$ is the class with nothing extra attached. The pair $(K, a)$ carries a choice of field and a choice of conjugate, and the equivalence relation was built to forget both. Classes $[K, \varphi]$ have the same issue: a homomorphism class is determined by its kernel, so carrying $\varphi$ around is pure overhead.
+
+3. The point $(K, a)$ depends on coordinates, while a prime doesn't. A tuple $a \in K^n$ depends on the chosen variables $x_1, \ldots, x_n.$ Rewrite $A$ with different generators and every tuple changes, but the primes don't. (Homomorphism classes are also coordinate-free, which is why they serve as the bridge between the two descriptions, but they still have problem 1.)
+
+4. Everything you want to do with points is easy to say with primes.
+   - "$g$ vanishes at the point" means $g \in \mathfrak{p}.$
+   - "This point specializes to that one" (lies in its closure) means $\mathfrak{p} \subseteq \mathfrak{q}.$
+   - Etc.
+
+   With classes, each of these needs its own definition and a proof that it doesn't depend on the representative.
+
+5. The one alternative to classes fails in general. The only way to avoid equivalence classes without passing to primes is Weil's solution: fix one huge field $\Omega$ and use honest solutions in $\Omega^n$. That works over a field, but over $\mathbb{Z}$ it is impossible, because no field contains both $\mathbb{Q}$ and $\mathbb{F}_{p}.$ $\operatorname{Spec}$ works uniformly for every ring, including rings that aren't given by finitely many equations at all. This is the real historical reason, that Grothendieck's $\operatorname{Spec}$  replaced Weil's foundations.
+
+Nothing is lost by this choice. The field-valued solutions come back from $\operatorname{Spec}.$ For a field $K$, a map $\operatorname{Spec} K \rightarrow X$ is exactly a point $\mathfrak{p}$ together with an embedding $\kappa(\mathfrak{p}) \rightarrow K$, which is a representative of the class $[K, a]$. So the classes stay as the intuition behind points, and $\operatorname{Spec}$ is the set-theoretically honest way to work with them.
+
 ## Outlook
 
 In [Part 2](https://antoniococan.github.io/blogcocan/posts/mathematics/schemes/motivating-schemes-2/) we will seek to generalize the theory to accommodate systems of polynomials over arbitrary fields, and more generally, over arbitrary rings. In each case we first look for the places where the theory breaks, with examples, and then see how to fix it.
