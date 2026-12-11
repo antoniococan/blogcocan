@@ -1,9 +1,8 @@
-
 ---
 title: "Motivating Schemes - 3"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-02T23:34:00+02:00
-modDatetime: 2026-12-11T15:53:00+02:00
+modDatetime: 2026-12-12T00:30:00+02:00
 description: "Motivating schemes. Part 3."
 tags:
   - mathematics
@@ -11,17 +10,17 @@ tags:
 featured: false
 draft: false
 ---
-
+ 
 ## Introduction
-
+ 
 In [Part 2](https://antoniococan.github.io/blogcocan/posts/mathematics/schemes/motivating-schemes-2/) we looked at extending the notion of a solution to a system of polynomials from the case of an algebraically closed field to that of an arbitrary field.
-
-In this post we will look at how to extend these ideas to polynomial systems with coefficients in arbitrary rings.
-
+ 
+In this post we will look at how to extend these ideas to polynomial systems with coefficients in arbitrary rings. We will first collect the issues we run into, then draw all the lessons at once. We will see that there are two natural routes: looking for solutions in *fields*, and looking for solutions in *rings*. This post follows the first route. The next post follows the second.
+ 
 ## Systems Of Polynomials Over Arbitrary Rings
-
+ 
 Let $R$ be any commutative ring with multiplicative identity, such as $\mathbb{Z}.$ We are then interested in solving a system
-
+ 
 $$
 \begin{cases}
 f_1(x_1, \ldots, x_n) = 0 \\
@@ -29,90 +28,391 @@ f_1(x_1, \ldots, x_n) = 0 \\
 f_r(x_1, \ldots, x_n) = 0
 \end{cases}
 $$
-
+ 
 of polynomials $f_1, \ldots, f_r \in R[x_1, \ldots, x_n].$ We write $A = R[x_1, \ldots, x_n] / \langle f_1, \ldots, f_r \rangle$ and $\bar f$ for the coset (equivalence class) $f + \langle f_1, \ldots, f_r \rangle$ in $A.$
-
-### What Goes Wrong
-
-**(No solutions in the ring $R$)** Let $R = \mathbb{Z}$ and consider $f(x) = 2x - 1.$ Then $2x - 1 = 0$ has no solutions in $\mathbb{Z}.$ However, the system has solutions somwhere:
-
-- In $\mathbb{Q}$ we have the solution $1/2$ and also in $\mathbb{R}, \mathbb{C},$ etc. So again we should identify solutions that live in different fields.
+ 
+We also write $\iota \colon R \rightarrow A$ for the map $c \mapsto \bar c,$ which views an element $c \in R$ as a constant polynomial and then takes its class in $A.$ It is a ring homomorphism, being the composite of $R \rightarrow R[x_1, \ldots, x_n]$ and the quotient map. It need not be injective: for the system $2 = 0$ over $\mathbb{Z}$ we get $A = \mathbb{F}_2[x_1, \ldots, x_n]$ and $\iota(2) = 0.$
+ 
+## What Goes Wrong
+ 
+**(No solutions in the ring $R$)** Let $R = \mathbb{Z}$ and consider $f(x) = 2x - 1.$ Then $2x - 1 = 0$ has no solutions in $\mathbb{Z}.$ However, the system has solutions somewhere:
+ 
+- In $\mathbb{Q}$ we have the solution $1/2.$
 - In $\mathbb{F}_{3}$ the solution $2$ since $f(2) = 2 \cdot 2 - 1 = 3 \equiv 0 \pmod{3}.$
 - In $\mathbb{F}_{5}$ the solution $3$ since $f(3) = 5 \equiv 0 \pmod{5}.$
 - In $\mathbb{F}_{p}$ with odd prime $p$ the solution $\frac{p + 1}{2}.$
-
-   Notice that in these cases the fields in which solutions live are not necessarily field extensions.
-   However, we can push the coefficients from $R$ into the field $K$ via a homomorphism $R \rightarrow K.$ Simply apply the homomorphism to the coefficients.
-- 
-
+- In $\mathbb{F}_2$ there is no solution, since $2x - 1 \equiv 1 \pmod 2.$
+ 
+**(The same solution in many fields)** The solution $1/2$ of $2x - 1 = 0$ lives in $\mathbb{Q},$ but also in $\mathbb{R},$ in $\mathbb{C},$ in $\mathbb{Q}(\sqrt 2),$ and so on. As in Part 2, we do not want to count it once for every field containing it.
+ 
+**(The fields are not field extensions)** The fields $\mathbb{F}_3$ and $\mathbb{F}_5$ are not field extensions of $\mathbb{Z},$ since the maps $\mathbb{Z} \rightarrow \mathbb{F}_p$ are not injective. They are not extensions of each other, nor of $\mathbb{Q}.$ Yet the solutions modulo $p$ are exactly what a number theorist is interested in.
+ 
+What we actually need in order to ask whether $2x - 1 = 0$ has a solution in $\mathbb{F}_3$ is to *read the equation inside* $\mathbb{F}_3.$ That is, we need to turn the integer coefficients $2$ and $-1$ into elements of $\mathbb{F}_3,$ and the reduction map $\mathbb{Z} \rightarrow \mathbb{F}_3$ does exactly that.
+ 
+**(Several ways to read the equations in the same field)** Let $R = \mathbb{Z}[i]$ and consider $f(x) = x - i.$ There are two ring homomorphisms $\mathbb{Z}[i] \rightarrow \mathbb{C}$: one with $i \mapsto i$ and one with $i \mapsto -i.$ Reading the equation in $\mathbb{C}$ via the first gives $x - i = 0,$ with solution $x = i.$ Reading it via the second gives $x + i = 0,$ with solution $x = -i.$ So the statement "$x = i \in \mathbb{C}$ is a solution" is meaningless until we say *how* the coefficients were transported into $\mathbb{C}.$
+ 
+**(Parameters)** Let $R = \mathbb{Q}[t]$ and consider $f(x, y) = y^2 - x^3 - t,$ the family of curves $y^2 = x^3 + t$ with parameter $t.$ A ring homomorphism $\varphi \colon \mathbb{Q}[t] \rightarrow K$ is the same as a choice of an element $\varphi(t) \in K,$ i.e. a *value of the parameter.* Reading the equation via $\varphi$ gives the curve $y^2 = x^3 + \varphi(t)$ over $K$:
+ 
+- $\varphi(t) = 1,$ $K = \mathbb{Q}$: the curve $y^2 = x^3 + 1,$ with the solution $(2, 3).$
+- $\varphi(t) = 0,$ $K = \mathbb{Q}$: the cusp $y^2 = x^3.$
+- $\varphi(t) = t,$ $K = \mathbb{Q}(t)$: the *general member* $y^2 = x^3 + t$ of Part 1, over the field $\mathbb{Q}(t).$
+ 
+So the way we read the coefficients decides *which member of the family* we are solving.
+ 
+**(No common field)** The solutions $1/2 \in \mathbb{Q}$ and $3 \in \mathbb{F}_5$ of $2x - 1 = 0$ live in fields of characteristic $0$ and $5.$ A field has only one characteristic, so no field contains both. In Part 2 we could put all algebraic solutions into one algebraic closure $\bar k,$ and with Weil's universal domain even all solutions into one field $\Omega.$ Over $\mathbb{Z}$ this is impossible.
+ 
+**(The ring $R$ need not lie in any field)** Let $R = \mathbb{Z}/6$ and consider $x^2 - x = 0.$ Since $\mathbb{Z}/6$ has zero divisors ($2 \cdot 3 = 0$), it is not a subring of any field. The fields $K$ that admit a ring homomorphism $\mathbb{Z}/6 \rightarrow K$ are exactly those of characteristic $2$ or $3,$ because the kernel has to be a prime ideal of $\mathbb{Z}/6,$ i.e. $\langle 2 \rangle$ or $\langle 3 \rangle.$
+ 
+**(Conjugate solutions)** Let $R = \mathbb{Z}$ and $f(x) = x^2 + 1.$ In $\mathbb{C}$ there are the solutions $i$ and $-i.$ For $g \in \mathbb{Z}[x]$ we have $g(-i) = \overline{g(i)},$ so $g(i) = 0$ if and only if $g(-i) = 0.$ No equation with integer coefficients can tell $i$ and $-i$ apart, so they should count as the same solution. The same happens in $\mathbb{F}_9,$ where the two roots of $x^2 + 1$ are swapped by the Frobenius $u \mapsto u^3.$
+ 
 The above examples suggest several things:
-
-- Instead of looking for solutions to $f_1, \ldots, f_r \in R[x_1, \ldots, x_n]$ in the ring $R,$ we should look for solutions in a field $K.$ 
-- However, in general, the field $K$ in which solutions live does not contain the ring $R.$ So we should not require $K$ to be a field extension of $R.$
-- To look for solutions in a field $K,$ we simply need a ring homomorphism $\varphi \colon R \rightarrow K$ which we use to transport the equations $f_i \in R[x_1, \ldots, x_n]$ by applying $\varphi$ to the coefficients of $f_i$ so that we get a transported system $f_i \in K[x_1, \ldots, x_n].$
-- 
-
+ 
+- Instead of looking for solutions to $f_1, \ldots, f_r \in R[x_1, \ldots, x_n]$ in the ring $R,$ we should look for solutions in other rings, for instance in fields $K.$
+- However, in general, the field $K$ in which solutions live does not contain the ring $R,$ and sometimes no field contains $R$ at all. So we should not require $K$ to be a field extension of $R.$
+- To look for solutions in a field $K,$ we simply need a ring homomorphism $\varphi \colon R \rightarrow K,$ not necessarily injective, which we use to transport the equations $f_i \in R[x_1, \ldots, x_n]$ by applying $\varphi$ to the coefficients of $f_i,$ so that we get a transported system $f_i^{\varphi} \in K[x_1, \ldots, x_n].$
+- There may be several such homomorphisms for the same field $K,$ and they give different transported systems. So $\varphi$ is part of the data of a solution: a solution is a triple consisting of a field $K,$ a homomorphism $\varphi \colon R \rightarrow K$ and a point $a \in K^n.$
+- Since there is no common field, solutions can only be compared through the equations they satisfy. We should identify two solutions if exactly the same polynomials $g \in R[x_1, \ldots, x_n]$ vanish at them (after transporting $g$). This also identifies the same solution seen in different fields and conjugate solutions.
+ 
+## Fields Or Rings?
+ 
+Nothing in the transport of coefficients requires the target to be a field. Any ring homomorphism $\varphi \colon R \rightarrow B$ into any ring $B$ lets us transport the coefficients and look for $b \in B^n$ with $f_1^{\varphi}(b) = \ldots = f_r^{\varphi}(b) = 0.$ So there is a second route available: solutions in rings. Let us look at some examples.
+ 
+**(Solutions in $\mathbb{Z}[1/2]$ and in $\mathbb{Z}/9$)** The equation $2x - 1 = 0$ over $\mathbb{Z}$ has the solution $1/2$ in the ring $\mathbb{Z}[1/2],$ and the solution $5$ in $\mathbb{Z}/9,$ since $2 \cdot 5 - 1 = 9.$
+ 
+**(Solutions modulo $p^2$)** The equation $x^2 + 1 = 0$ over $\mathbb{Z}$ has the solutions $2$ and $3$ modulo $5.$ In the ring $\mathbb{Z}/25$ it has the solutions $7$ and $18,$ since $49 \equiv 324 \equiv -1 \pmod{25}.$ These carry more information than the solutions modulo $5$: they tell us how the solutions mod $5$ lift.
+ 
+**(Several points at once)** Over $R = \mathbb{Z}/6,$ the equation $x^2 = x$ has the solution $x = 3$ in the ring $\mathbb{Z}/6$ itself. By the Chinese remainder theorem $\mathbb{Z}/6 \cong \mathbb{F}_2 \times \mathbb{F}_3,$ and $3 \mapsto (1, 0).$ So the solution $x = 3$ is the solution $1$ in characteristic $2$ *together with* the solution $0$ in characteristic $3.$ A solution in a product of rings is a pair of solutions.
+ 
+**(Whole families)** Over $R = \mathbb{Q},$ the parabola $y - x^2 = 0$ has the solution $(t, t^2)$ in the ring $\mathbb{Q}[t].$ This is not one point: substituting $t = c$ gives the point $(c, c^2)$ for every $c.$ It is the whole parabola, parametrized by $t.$
+ 
+**(Infinitesimal solutions)** Over $R = \mathbb{Q},$ the equation $x^2 = 0$ has only the solution $0$ in every field. But in the ring $\mathbb{Q}[\varepsilon] / \langle \varepsilon^2 \rangle$ it has the solutions $c\varepsilon$ for every $c \in \mathbb{Q}.$ The equation $x = 0$ does not. So solutions in rings can distinguish $x^2 = 0$ from $x = 0,$ which no field can. Geometrically, $c\varepsilon$ is a tangent direction at $x = 0,$ not a new point.
+ 
+These examples show that the ring route is genuinely available and carries more information than the field route. But its solutions do not behave like single points: they can be several points at once, whole families of points, or infinitesimal directions. Fields avoid all of this. A field is not a product of two nonzero rings, it has no nonzero nilpotent elements, and, as we will see below, the polynomials vanishing at a solution in a field form a prime ideal: if $gh$ vanishes at the solution, then $g$ or $h$ does. This is what we expect of a single point.
+ 
+Note also that *ring extensions* $R \subseteq B$ are not an option: requiring $\varphi$ to be injective loses all solutions in characteristic $p$ when $R = \mathbb{Z},$ and leaves nothing at all when $R = \mathbb{Z}/6.$
+ 
+So we arrive at a fork:
+ 
+1. **Solutions in all fields.** Every solution is a single point, and after identifying equivalent solutions we will get the prime ideals of $A.$
+2. **Solutions in all rings.** Nothing is lost, but solutions are no longer points.
+ 
+In this post we follow the first route. The next post follows the second.
+ 
 :::remark
-
-
-
+ 
+Unlike in Part 2, there is no intermediate step with "finite" field extensions. The field $\mathbb{Q},$ which carries the most interesting solutions of Diophantine equations, is not finite over $\mathbb{Z}$ in any sense. Moreover, the solution $1/2 \in \mathbb{Q}$ of $2x - 1 = 0$ corresponds to the ideal $\langle 2x - 1 \rangle$ of $\mathbb{Z}[x],$ which is prime but not maximal, since $\mathbb{Z}[x] / \langle 2x - 1 \rangle \cong \mathbb{Z}[1/2]$ is not a field. So we take all fields at once, of every characteristic.
+ 
 :::
-
+ 
 ## Solutions In Fields
-
+ 
 :::definition
-
+ 
 Let $\varphi \colon R \rightarrow K$ be a ring homomorphism from a ring $R$ to a field $K.$ For a polynomial $f = \sum_{\alpha} c_{\alpha} x^{\alpha} \in R[x_1, \ldots, x_n],$ the *transported polynomial* is $f^{\varphi} = \sum_{\alpha} \varphi(c_{\alpha}) x^{\alpha} \in K[x_1, \ldots, x_n].$
-
+ 
 The map $\varphi_{\ast} \colon R[x_1, \ldots, x_n] \rightarrow K[x_1, \ldots, x_n]$ defined by $f \mapsto f^{\varphi}$ is called *the transport of coefficients along* $\varphi.$
-
+ 
 :::
-
+ 
+:::proposition
+ 
+The transport $\varphi_{\ast}$ is a ring homomorphism with $\varphi_{\ast}(c) = \varphi(c)$ for constants $c \in R$ and $\varphi_{\ast}(x_i) = x_i.$ Consequently, for every $a \in K^n$ the map
+ 
+$$
+\operatorname{ev}_{\varphi, a} \colon R[x_1, \ldots, x_n] \rightarrow K, \quad g \mapsto g^{\varphi}(a)
+$$
+ 
+is a ring homomorphism with $\operatorname{ev}_{\varphi, a}(c) = \varphi(c)$ for $c \in R$ and $\operatorname{ev}_{\varphi, a}(x_i) = a_i.$
+ 
+:::
+ 
+:::proof
+ 
+Sums and products of polynomials are computed from sums and products of their coefficients, and $\varphi$ preserves these. So $\varphi_{\ast}$ is a ring homomorphism. The map $\operatorname{ev}_{\varphi, a}$ is the composite of $\varphi_{\ast}$ with evaluation at $a$ on $K[x_1, \ldots, x_n],$ which is a ring homomorphism.
+ 
+:::
+ 
 :::definition
-
+ 
 A *field-valued solution* $(K, \varphi, a)$ to the system $f_1 = \ldots = f_r = 0$ consists of the following.
-
+ 
 1. A field $K.$
 2. A ring homomorphism $\varphi \colon R \rightarrow K.$
-3. A point $a \in K^n$ solving the transported system $f_{1}^{\varphi} = \ldots = f_{r}^{\varphi} = 0.$ Such a point is called a $K-$*rational point*.
-
+3. A point $a \in K^n$ solving the transported system $f_{1}^{\varphi} = \ldots = f_{r}^{\varphi} = 0.$ Such a point is called a $K$-*rational point*.
+ 
+For fixed $K$ and $\varphi$ we write $\mathbb{V}_{K, \varphi} = \{a \in K^n : f_1^{\varphi}(a) = \ldots = f_r^{\varphi}(a) = 0\}.$
+ 
 :::
-
+ 
+:::remark
+ 
+If $R = k$ is a field and $K \supseteq k$ is a field extension, then taking $\varphi$ to be the inclusion recovers the solutions of Parts 1 and 2. If $R = \mathbb{Z},$ there is exactly one ring homomorphism $\mathbb{Z} \rightarrow K$ for every field $K,$ so $\varphi$ is determined by $K.$
+ 
+:::
+ 
 :::definition
-
-Two field valued solutions $(K, \varphi, a)$ and $(K', \varphi', a')$ are *equivalent*, denoted by $(K, \varphi, a) \sim (K', \varphi', a'),$ if for all $g \in R[x_1, \ldots, x_n]$ we have that $g^{\varphi}(a) = 0$ if and only if $g^{\varphi'}(a') = 0.$
-
+ 
+Two field-valued solutions $(K, \varphi, a)$ and $(K', \varphi', a')$ are *equivalent*, denoted by $(K, \varphi, a) \sim (K', \varphi', a'),$ if for all $g \in R[x_1, \ldots, x_n]$ we have that $g^{\varphi}(a) = 0$ if and only if $g^{\varphi'}(a') = 0.$
+ 
 We denote such an equivalence class by $[K, \varphi, a].$
-
+ 
 :::
-
-:::definition
-
-Two pairs $(K, \varphi)$ and $(K', \varphi')$ where $K$ and $K'$ are fields and $\varphi \colon R \rightarrow K$ and $\varphi' \colon R \rightarrow K'$ are ring homomorphisms are *equivalent*, denoted by $(K, \varphi) \sim (K', \varphi'),$ if $\operatorname{ker} \varphi = \operatorname{ker} \varphi'.$
-
+ 
+:::remark
+ 
+Taking $g = c$ to be a constant, equivalent solutions satisfy $\varphi(c) = 0$ if and only if $\varphi'(c) = 0,$ i.e. $\operatorname{ker} \varphi = \operatorname{ker} \varphi'.$ For $R = \mathbb{Z}$ this says that equivalent solutions live in fields of the same characteristic. In the example with $R = \mathbb{Z}[i]$ and $f = x - i,$ the solutions $(\mathbb{C}, i \mapsto i, i)$ and $(\mathbb{C}, i \mapsto -i, -i)$ are equivalent, since complex conjugation carries one to the other.
+ 
 :::
-
+ 
+### Solutions And Homomorphisms
+ 
+In Parts 1 and 2 a solution $a$ gave the evaluation map $\bar g \mapsto g(a).$ Now evaluation includes the transport of coefficients.
+ 
 :::proposition
-
-The following are equivalent.
-
+ 
+Let $K$ be a field, $\varphi \colon R \rightarrow K$ a ring homomorphism and $a \in K^n.$ The following are equivalent.
+ 
 1. $a \in \mathbb{V}_{K, \varphi},$ i.e. $f_{1}^{\varphi}(a) = \ldots = f_{r}^{\varphi}(a) = 0.$
 2. The evaluation map $\overline{\operatorname{ev}}_{\varphi, a} \colon A \rightarrow K$ given by $\bar f \mapsto f^{\varphi}(a)$ is well-defined.
-
+ 
 Furthermore, $\overline{\operatorname{ev}}_{\varphi, a}$ is a ring homomorphism with $\overline{\operatorname{ev}}_{\varphi, a} \circ \iota = \varphi$ and $\overline{\operatorname{ev}}_{\varphi, a}(\bar x_i) = a_i.$
-
+ 
 :::
-
+ 
 :::proof
-
-
-
+ 
+The formula $\bar f \mapsto f^{\varphi}(a)$ is well-defined if and only if $f^{\varphi}(a) = g^{\varphi}(a)$ whenever $f - g \in \langle f_1, \ldots, f_r \rangle,$ i.e. if and only if the ring homomorphism $\operatorname{ev}_{\varphi, a}$ vanishes on the ideal $\langle f_1, \ldots, f_r \rangle.$ A ring homomorphism vanishes on an ideal if and only if it vanishes on its generators, i.e. if and only if $f_1^{\varphi}(a) = \ldots = f_r^{\varphi}(a) = 0.$
+ 
+In that case $\overline{\operatorname{ev}}_{\varphi, a}$ is a ring homomorphism because $\operatorname{ev}_{\varphi, a}$ is. Finally, $\overline{\operatorname{ev}}_{\varphi, a}(\iota(c)) = \operatorname{ev}_{\varphi, a}(c) = \varphi(c)$ and $\overline{\operatorname{ev}}_{\varphi, a}(\bar x_i) = \operatorname{ev}_{\varphi, a}(x_i) = a_i.$
+ 
 :::
-
-
-
+ 
+Conversely, every ring homomorphism out of $A$ into a field is a solution.
+ 
+:::proposition
+ 
+Let $K$ be a field and $\chi \colon A \rightarrow K$ any ring homomorphism. Put
+ 
+$$
+\varphi = \chi \circ \iota \colon R \rightarrow K, \qquad a = (\chi(\bar x_1), \ldots, \chi(\bar x_n)) \in K^n.
+$$
+ 
+Then $(K, \varphi, a)$ is a field-valued solution and $\chi = \overline{\operatorname{ev}}_{\varphi, a}.$
+ 
+:::
+ 
+:::proof
+ 
+Let $g = \sum_{\alpha} c_{\alpha} x^{\alpha} \in R[x_1, \ldots, x_n].$ Then $\bar g = \sum_{\alpha} \iota(c_{\alpha}) \bar x^{\alpha}$ in $A,$ and since $\chi$ is a ring homomorphism,
+ 
+$$
+\chi(\bar g) = \sum_{\alpha} \chi(\iota(c_{\alpha})) \, \chi(\bar x)^{\alpha} = \sum_{\alpha} \varphi(c_{\alpha}) \, a^{\alpha} = g^{\varphi}(a).
+$$
+ 
+For $g = f_j$ the left-hand side is $\chi(0) = 0,$ so $a \in \mathbb{V}_{K, \varphi}.$ The displayed formula also says that $\chi = \overline{\operatorname{ev}}_{\varphi, a}.$
+ 
+:::
+ 
+:::remark
+ 
+The homomorphism $\chi$ remembers both pieces of data of a solution: its values on the constants give the transport $\varphi,$ and its values on the variables give the point $a.$ This is why we need $\iota$: the elements of $R$ are not elements of $A,$ so to apply $\chi$ to $c \in R$ we first have to view $c$ as an element $\iota(c)$ of $A.$
+ 
+:::
+ 
+:::proposition
+ 
+For every field $K,$ the maps
+ 
+$$
+(\varphi, a) \mapsto \overline{\operatorname{ev}}_{\varphi, a}, \qquad \chi \mapsto (\chi \circ \iota, (\chi(\bar x_1), \ldots, \chi(\bar x_n)))
+$$
+ 
+are mutually inverse bijections between solutions in $K$ (pairs $(\varphi, a)$ with $a \in \mathbb{V}_{K, \varphi}$) and ring homomorphisms $A \rightarrow K.$
+ 
+:::
+ 
+:::proof
+ 
+Starting from $\chi,$ the previous proposition shows that we come back to $\chi.$ Starting from $(\varphi, a),$ the proposition before it gives $\overline{\operatorname{ev}}_{\varphi, a} \circ \iota = \varphi$ and $\overline{\operatorname{ev}}_{\varphi, a}(\bar x_i) = a_i,$ so we come back to $(\varphi, a).$
+ 
+:::
+ 
+Under this bijection, $g^{\varphi}(a) = 0$ if and only if $\bar g \in \operatorname{ker} \overline{\operatorname{ev}}_{\varphi, a}.$ So the equivalence of solutions becomes equality of kernels.
+ 
+:::definition
+ 
+Two pairs $(K, \chi)$ and $(K', \chi')$ where $K$ and $K'$ are fields and $\chi \colon A \rightarrow K$ and $\chi' \colon A \rightarrow K'$ are ring homomorphisms are *equivalent*, denoted by $(K, \chi) \sim (K', \chi'),$ if $\operatorname{ker} \chi = \operatorname{ker} \chi'.$
+ 
+:::
+ 
+:::proposition
+ 
+$(K, \varphi, a) \sim (K', \varphi', a')$ if and only if $\operatorname{ker} \overline{\operatorname{ev}}_{\varphi, a} = \operatorname{ker} \overline{\operatorname{ev}}_{\varphi', a'}.$ Hence $[K, \varphi, a] \mapsto [K, \overline{\operatorname{ev}}_{\varphi, a}]$ is a bijection between equivalence classes of field-valued solutions and equivalence classes of pairs $(K, \chi).$
+ 
+:::
+ 
+:::proof
+ 
+For $g \in R[x_1, \ldots, x_n]$ we have $g^{\varphi}(a) = \overline{\operatorname{ev}}_{\varphi, a}(\bar g),$ so the polynomials vanishing at $(K, \varphi, a)$ are exactly those with $\bar g \in \operatorname{ker} \overline{\operatorname{ev}}_{\varphi, a}.$ The bijection follows from the previous proposition.
+ 
+:::
+ 
+### Homomorphisms And Prime Ideals
+ 
+:::proposition
+ 
+If $\chi \colon A \rightarrow K$ is a ring homomorphism into a field, then $\operatorname{ker} \chi$ is a prime ideal of $A.$
+ 
+:::
+ 
+:::proof
+ 
+We have $A / \operatorname{ker} \chi \cong \chi(A),$ which is a subring of the field $K$ and hence an integral domain. An ideal is prime if and only if the quotient by it is an integral domain.
+ 
+:::
+ 
+In words: if $\bar g \bar h$ vanishes at a solution in a field, then $\bar g$ or $\bar h$ does. This is exactly what fails for solutions in rings such as $\mathbb{Z}/6.$
+ 
+To go back from a prime ideal to a homomorphism, we need a field in which $A / \mathfrak{p}$ lives. There is a smallest one.
+ 
+:::definition
+ 
+For a prime ideal $\mathfrak{p} \subset A,$ the *residue field* at $\mathfrak{p}$ is $\kappa(\mathfrak{p}) = \operatorname{Frac}(A / \mathfrak{p}),$ and the *tautological homomorphism* at $\mathfrak{p}$ is the composite
+ 
+$$
+\tau_{\mathfrak{p}} \colon A \rightarrow A / \mathfrak{p} \hookrightarrow \kappa(\mathfrak{p}).
+$$
+ 
+:::
+ 
+:::proposition
+ 
+For every prime ideal $\mathfrak{p} \subset A,$ the map $\tau_{\mathfrak{p}}$ is a ring homomorphism into a field with $\operatorname{ker} \tau_{\mathfrak{p}} = \mathfrak{p}.$ Consequently, the maps
+ 
+$$
+[K, \chi] \mapsto \operatorname{ker} \chi, \qquad \mathfrak{p} \mapsto [\kappa(\mathfrak{p}), \tau_{\mathfrak{p}}]
+$$
+ 
+are mutually inverse bijections between equivalence classes of pairs $(K, \chi)$ and $\operatorname{Spec} A,$ the set of prime ideals of $A.$
+ 
+:::
+ 
+:::proof
+ 
+The kernel of $A \rightarrow A / \mathfrak{p}$ is $\mathfrak{p},$ and $A / \mathfrak{p} \rightarrow \kappa(\mathfrak{p})$ is injective. The map $[K, \chi] \mapsto \operatorname{ker} \chi$ is well-defined and injective by the definition of the equivalence, it lands in $\operatorname{Spec} A$ by the previous proposition, and it is surjective since $\operatorname{ker} \tau_{\mathfrak{p}} = \mathfrak{p}.$
+ 
+:::
+ 
+The residue field is the most economical field for a point: every other representative is the tautological one placed inside a bigger field.
+ 
+:::proposition
+ 
+If $\chi \colon A \rightarrow K$ is a ring homomorphism into a field with kernel $\mathfrak{p},$ then there is a unique field homomorphism $\bar \chi \colon \kappa(\mathfrak{p}) \rightarrow K$ with $\chi = \bar \chi \circ \tau_{\mathfrak{p}}.$
+ 
+:::
+ 
+:::proof
+ 
+The map $\chi$ induces an injective ring homomorphism $A / \mathfrak{p} \rightarrow K.$ It sends nonzero elements to nonzero elements of $K,$ which are units, so it extends to fractions by $u/s \mapsto \chi(u) \chi(s)^{-1}.$ This is the only possible extension, since a ring homomorphism must send $s^{-1}$ to $\chi(s)^{-1}.$
+ 
+:::
+ 
+### Solutions And Prime Ideals
+ 
+Composing the two bijections, we can also go directly between solutions and prime ideals.
+ 
+:::proposition
+ 
+1. For a field-valued solution $(K, \varphi, a),$ the set $\mathfrak{p}_{(K, \varphi, a)} = \{\bar g \in A : g^{\varphi}(a) = 0\}$ is a prime ideal of $A,$ equal to $\operatorname{ker} \overline{\operatorname{ev}}_{\varphi, a}.$
+2. For a prime ideal $\mathfrak{p} \subset A,$ put $\varphi_{\mathfrak{p}} = \tau_{\mathfrak{p}} \circ \iota \colon R \rightarrow \kappa(\mathfrak{p})$ and $a_{\mathfrak{p}} = (\bar x_1 \bmod \mathfrak{p}, \ldots, \bar x_n \bmod \mathfrak{p}) \in \kappa(\mathfrak{p})^n.$ Then $(\kappa(\mathfrak{p}), \varphi_{\mathfrak{p}}, a_{\mathfrak{p}})$ is a field-valued solution whose prime ideal is $\mathfrak{p}.$
+ 
+Hence $[K, \varphi, a] \mapsto \mathfrak{p}_{(K, \varphi, a)}$ and $\mathfrak{p} \mapsto [\kappa(\mathfrak{p}), \varphi_{\mathfrak{p}}, a_{\mathfrak{p}}]$ are mutually inverse bijections between equivalence classes of field-valued solutions and $\operatorname{Spec} A.$
+ 
+:::
+ 
+:::proof
+ 
+The first statement follows from the definition and the fact that kernels of homomorphisms into fields are prime. For the second, $(\kappa(\mathfrak{p}), \varphi_{\mathfrak{p}}, a_{\mathfrak{p}})$ is the solution belonging to $\tau_{\mathfrak{p}},$ so $g^{\varphi_{\mathfrak{p}}}(a_{\mathfrak{p}}) = \tau_{\mathfrak{p}}(\bar g) = \bar g \bmod \mathfrak{p}.$ This is $0$ for $g = f_j,$ and in general it is $0$ if and only if $\bar g \in \mathfrak{p}.$
+ 
+Finally, a solution $(K, \varphi, a)$ and the tautological solution of its prime ideal satisfy the same equations, so they are equivalent. Hence the two maps are inverse to each other.
+ 
+:::
+ 
+To summarize:
+ 
+$$
+\{(K, \varphi, a)\} / \sim \;\; \longleftrightarrow \;\; \{(K, \chi)\} / \sim \;\; \longleftrightarrow \;\; \operatorname{Spec} A,
+$$
+ 
+$$
+[K, \varphi, a] \mapsto [K, \overline{\operatorname{ev}}_{\varphi, a}] \mapsto \{\bar g : g^{\varphi}(a) = 0\},
+$$
+ 
+$$
+\mathfrak{p} \mapsto [\kappa(\mathfrak{p}), \tau_{\mathfrak{p}}] \mapsto [\kappa(\mathfrak{p}), \varphi_{\mathfrak{p}}, a_{\mathfrak{p}}].
+$$
+ 
+### Examples
+ 
+**(The integers)** Take the empty system with no variables, so $A = \mathbb{Z}.$ A solution is just a field $K$ with its unique homomorphism $\mathbb{Z} \rightarrow K,$ and its class is determined by the kernel: $\langle p \rangle$ if $K$ has characteristic $p,$ and $\langle 0 \rangle$ if $K$ has characteristic $0.$ So
+ 
+$$
+\operatorname{Spec} \mathbb{Z} = \{\langle 2 \rangle, \langle 3 \rangle, \langle 5 \rangle, \ldots\} \cup \{\langle 0 \rangle\},
+$$
+ 
+one point for every characteristic, with residue fields $\mathbb{F}_p$ and $\mathbb{Q}.$
+ 
+**(The affine line over $\mathbb{Z}$)** Take the empty system in one variable, so $A = \mathbb{Z}[x].$ Here are some solutions and their prime ideals.
+ 
+| solution $(K, a)$ | characteristic | prime ideal | residue field | maximal? |
+| --- | --- | --- | --- | --- |
+| $(\mathbb{Q}, 1/2)$ | $0$ | $\langle 2x - 1 \rangle$ | $\mathbb{Q}$ | no |
+| $(\mathbb{Q}(i), i)$ | $0$ | $\langle x^2 + 1 \rangle$ | $\mathbb{Q}(i)$ | no |
+| $(\mathbb{Q}(t), t)$ | $0$ | $\langle 0 \rangle$ | $\mathbb{Q}(x)$ | no |
+| $(\mathbb{F}_5, 3)$ | $5$ | $\langle 5, x - 3 \rangle$ | $\mathbb{F}_5$ | yes |
+| $(\mathbb{F}_9, i)$ with $i^2 = -1$ | $3$ | $\langle 3, x^2 + 1 \rangle$ | $\mathbb{F}_9$ | yes |
+| $(\mathbb{F}_7(t), t)$ | $7$ | $\langle 7 \rangle$ | $\mathbb{F}_7(x)$ | no |
+ 
+For instance, $g \in \mathbb{Z}[x]$ vanishes at $3 \in \mathbb{F}_5$ if and only if $g(3) \equiv 0 \pmod 5,$ if and only if $g \in \langle 5, x - 3 \rangle$ (expand $g$ around $3$).
+ 
+**(The Gaussian integers)** Take $R = \mathbb{Z}$ and $x^2 + 1 = 0,$ so $A = \mathbb{Z}[x] / \langle x^2 + 1 \rangle \cong \mathbb{Z}[i].$ Sorting the solutions by characteristic:
+ 
+- characteristic $0$: $x = \pm i,$ which are conjugate, so one point $\langle 0 \rangle$ with residue field $\mathbb{Q}(i)$;
+- characteristic $p \equiv 1 \pmod 4$: $-1 = c^2$ in $\mathbb{F}_p,$ giving two points $\langle p, \bar x - c \rangle$ and $\langle p, \bar x + c \rangle$ with residue field $\mathbb{F}_p$;
+- characteristic $p \equiv 3 \pmod 4$: the two roots are conjugate in $\mathbb{F}_{p^2},$ giving one point $\langle p \rangle$ with residue field $\mathbb{F}_{p^2}$;
+- characteristic $2$: $x^2 + 1 = (x + 1)^2,$ giving one point $\langle 2, \bar x + 1 \rangle,$ where the two roots collide.
+ 
+This is the splitting of primes in $\mathbb{Z}[i],$ seen as counting the solutions of $x^2 = -1$ modulo $p.$
+ 
+:::remark
+ 
+In every example, a solution in characteristic $p$ and a solution in characteristic $0$ are different points, and the characteristic of a point $\mathfrak{p}$ can be read off as $\iota^{-1}(\mathfrak{p}) \subset R.$ More generally, the map $\mathfrak{p} \mapsto \iota^{-1}(\mathfrak{p})$ sends a point to the kernel of the transport $\varphi$ of any of its representatives. The points lying over a prime $\mathfrak{q}$ of $R$ are exactly the solutions of the system read over the field $\kappa(\mathfrak{q}) = \operatorname{Frac}(R / \mathfrak{q}),$ which is the situation of Part 2.
+ 
+:::
+ 
 ## Summary
-
+ 
+- Over a ring $R,$ a system may have no solutions in $R,$ and its solutions live in fields of different characteristics that are not extensions of $R$ or of each other.
+- To read a system in a field $K$ we transport its coefficients along a ring homomorphism $\varphi \colon R \rightarrow K.$ Since there may be several such homomorphisms, a solution is a triple $(K, \varphi, a).$
+- Since there is no common field, solutions are compared through the equations they satisfy.
+- Transport works just as well into rings, but solutions in rings are not single points. This gives a fork: solutions in fields, or solutions in rings. We followed the first route.
+- Field-valued solutions $(K, \varphi, a)$ are the same as ring homomorphisms $A \rightarrow K,$ with $\varphi$ recovered on constants via $\iota$ and $a$ recovered on the variables.
+- Up to equivalence, they are the same as prime ideals of $A$:
+ 
+$$
+\{(K, \varphi, a)\} / \sim \;\; \longleftrightarrow \;\; \{(K, \chi)\} / \sim \;\; \longleftrightarrow \;\; \operatorname{Spec} A.
+$$
+ 
 ## Outlook
-
+ 
+In the next post we follow the second route: solutions in arbitrary rings. Exactly as above, a solution in a ring $B$ is a ring homomorphism $A \rightarrow B.$ These solutions are not points, but they carry information that points forget, such as tangent directions, solutions modulo $p^2,$ and the difference between $x = 0$ and $x^2 = 0.$ We will see that the ring $A$ is determined by its solutions in all rings, and that maps between systems correspond to ring homomorphisms in the reverse direction. After that, we will see how the two routes meet again in the notion of a scheme.
+ 
 ## Exercises
+ 
+1. Let $R = \mathbb{Z}/6$ and consider $x^2 = x.$ Find all field-valued solutions up to equivalence and show that $\operatorname{Spec} A$ has four points. Express each of the four solutions of $x^2 = x$ in the ring $\mathbb{Z}/6$ in terms of these points.
+2. Let $R = \mathbb{Z}[i]$ and consider $x^2 = i.$ Describe the solutions in $\mathbb{C}$ for both homomorphisms $\mathbb{Z}[i] \rightarrow \mathbb{C},$ and determine which of them are equivalent.
+3. Let $R = \mathbb{Q}[t]$ and consider $xy = t.$ Describe the points of $\operatorname{Spec} A$ lying over $\langle t - c \rangle$ for $c \in \mathbb{Q},$ and over $\langle 0 \rangle.$
+4. Let $A = \mathbb{Z}[x] / \langle x^2 - 5 \rangle.$ Describe the points of $\operatorname{Spec} A$ in characteristic $p$ for every prime $p.$ What happens at $p = 2$ and $p = 5$?
+5. Show that $x^2 + y^2 = 3$ has no solutions in $\mathbb{Q},$ but has solutions in $\mathbb{F}_p$ for every prime $p.$
+6. Let $(K, \varphi, a)$ be a field-valued solution and $\sigma$ an automorphism of $K.$ Show that $(K, \sigma \circ \varphi, \sigma(a))$ is equivalent to $(K, \varphi, a),$ but that $(K, \varphi, \sigma(a))$ need not even be a solution. Illustrate with $R = \mathbb{Z}[i]$ and $f = x - i.$
+ 
