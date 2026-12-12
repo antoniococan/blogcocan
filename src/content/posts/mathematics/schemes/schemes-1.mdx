@@ -3,137 +3,28 @@
 title: "Schemes - 1"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-09T18:08:00+02:00
-modDatetime: 2026-12-09T18:09:00+02:00
+modDatetime: 2026-12-12T03:54:00+02:00
 description: "We start constructing affine schemes."
 tags:
   - mathematics
   - algebraic-geometry
 featured: false
-draft: true
+draft: false
 ---
 
 ## Introduction
 
-In the [Motivating Schemes](https://antoniococan.github.io/blogcocan/posts/mathematics/schemes/motivating-schemes-1/) series we went through the same loop several times. We started with a system of polynomial equations, asked what a "solution" should be, saw where our answer broke down, and fixed it. Each fix moved us further from points with coordinates and closer to algebra:
-
-1. Over an algebraically closed field $k$, a solution of a system $f_1, \dots, f_r$ is the same as a $k$-algebra homomorphism $R \to k$, or a maximal ideal of $R = k[x_1, \dots, x_n]/\langle f_1, \dots, f_r \rangle$
-2. Over an arbitrary field $k$ we had to allow solutions in field extensions $K/k$ and identify solutions that "satisfy the same equations". The equivalence classes still matched the maximal ideals of $R$.
-3. Over an arbitrary ring $A$ (the integers $\mathbb{Z}$ being the main example), we allowed solutions in any field $K$, and the equivalence classes now matched the prime ideals of $R = A[x_1, \dots, x_n]/\langle f_1, \dots, f_r \rangle$.
-
-### Why Prime Ideals And Not Equivalence Classes Of Solutions?
-
-Recall the punchline of the previous post. Let $R$ be any ring. A field-valued point (or solution) of $R$ is a ring homomorphism $\varphi : R \to K$ with $K$ a field. If $R = A[x_1, \dots, x_n]/\langle f_1, \dots, f_r\rangle$, this is the same as a field $K$, a homomorphism $A \to K$, and a tuple $a \in K^n$ at which all the $f_i$ vanish. Two solutions $\varphi : R \to K$ and $\psi : R \to L$ are equivalent if there is a third field $M$ with embeddings $K \hookrightarrow M$ and $L \hookrightarrow M$ such that the two composites $R \to M$ agree (and we take the equivalence relation this generates).
-
-So we have two descriptions of the same set:
-
-- equivalence classes of solutions of $R$ in all fields;
-- prime ideals of $R$.
-
-So in principle we could build the whole theory on either one. Why does algebraic geometry then choose the prime ideals over equivalence classes of solutions?
-
-1. **A class of solution is unwieldy; a prime is just a subset.** The class of a solution contains a solution in every field extension without end. Such a class is not a set, but a proper class since there is no set of all fields. One can patch this by bounding the cardinality of $K$, but then the definition depends on an arbitrary bound. The prime ideal $\ker\varphi$ is just a subset of $R$, and $\operatorname{Spec} R$ is just a subset of the power set of $R$. No auxiliary fields, no choices.
-2. **Equality of classes is hard to check; equality of primes is not.** 
-3. **The solutions come back, without the quotient.** Finally, solutions are not abandoned in algebraic geometry, they reappear in a stronger form. If instead of taking equivalence classes we keep, for every field (or even every ring) $K$, the full set
-
-$$X(K) = \operatorname{Hom}(R, K)$$
-
-of $K$-valued solutions, we obtain the functor of points of $X = \operatorname{Spec} R$. This remembers more than $\operatorname{Spec} R$: for $R = \mathbb{R}[x]/\langle x^2 + 1\rangle$, $\operatorname{Spec} R$ has one point, but $X(\mathbb{R}) = \emptyset$ and $X(\mathbb{C})$ has two elements, $x \mapsto \pm i$. The functor of points is an essential tool, and we will meet it later in the series.
-
-So there are two good objects: the space $\operatorname{Spec} R$, where each point is counted once and named by a prime, and the functor of points, where all solutions in all rings are kept separately. The set (S) of equivalence classes sits uncomfortably in between: it has already forgotten how many $K$-solutions there are, like $\operatorname{Spec} R$, but it is much harder to compute with than $\operatorname{Spec} R$. That is why it appears in motivation, as it did in the previous posts, and nowhere in the definitions.
-
-## Spectrum As A Set
+## The Spectrum As A Set
 
 :::definition
 
 Let $A$ be a ring. We define the *(prime) spectrum* $\operatorname{Spec} A$ of $A$ by
 
 $$
-\operatorname{Spec} A := \{ \mathfrak{p} \subset A : \mathfrak{p} \text{ is a prime ideal} \}
+\operatorname{Spec} A := \{ \mathfrak{p} \subset A : \mathfrak{p} \text{ is a prime ideal} \}.
 $$
 
 :::
-
-Since every maximal ideal is a prime ideal, we have that (as sets) $\operatorname{mSpec} A \subseteq \operatorname{Spec} A.$
-
-Let us show that $\operatorname{Spec} A$ is not empty, at least when the ring is not the trivial ring $\langle 0 \rangle.$ For this we will need Zorn's Lemma.
-
-:::lemma{title="Zorn's Lemma"}
-
-Let $S \neq \varnothing$ be a partially ordered set. Suppose that any totally ordered subset has an upper bound in $S.$ Then $S$ contains a maximal element.
-
-:::
-
-:::theorem
-
-Every non-zero ring with a multiplicative identity has at least one maximal ideal.
-
-:::
-
-:::proof
-
-The proof relies on Zorn's Lemma.
-
-Suppose that $A \neq \langle 0 \rangle.$ Apply Zorn's Lemma to
-
-$$
-S = \{ \mathfrak{a} \subset A : \mathfrak{a} \text{ is a propder ideal} \},
-$$
-
-where the partial order on $S$ is given by inclusion of sets. Take a totally ordered chain of ideals of $S$ and because they're totally ordered, the union of these ideals will be an upper bound. Apply Zorn's Lemma then.
-:::
-
-:::corollary
-
-We have that $\operatorname{Spec} A = \varnothing$ if and only if $\langle 0 \rangle.$
-
-:::
-
-:::proof
-
-Exercise.
-:::
-
-:::examples
-
-Let us compute some spectra directly from the definition.
-
-1. Let $k$ be any field. Any field has only two ideals, namely, $\langle 0 \rangle$ and itself $k.$ Since a prime ideal cannot be the entire ring, we have that $k$ is not a prime ideal. Since any field is an integral domain, it follows that $\langle 0 \rangle$ is a prime ideal. Consequently,
-
-$$
-\operatorname{Spec} k = \{ \langle 0 \rangle \}.
-$$
-
-2. Let $A = \mathbb{Z}.$ 
-
-:::
-
-## Computing Prime Ideals
-
-There is no algorithm that lists the primes of an arbitrary ring. What we have is a set of techniques, each of which reduces $\operatorname{Spec} A$ to the spectrum of a simpler ring. In general, we cannot list all primes. Already in $\mathbb{C}[x, y, z]$ there is a prime for every irreducible curve and every irreducible surface in $\mathbb{C}^3$, and there is no useful "list" of those.
-
-Fortunately, we rarely need to. Scheme theory is set up so that we prove things about all points without listing them, by working with the ring. Here is a first example, which also tells us exactly which functions are invisible to points.
-
-## Functions On $\operatorname{Spec} A$
-
-:::definition
-
-Let $\mathfrak{p} \in \operatorname{Spec} A$. The *residue field* of $\mathfrak{p}$ is
-
-$$
-\kappa(\mathfrak{p}) = \operatorname{Frac}(A/\mathfrak{p}).
-$$
-
-The *value of* $f \in A$ at $\mathfrak{p}$ is the image of $f$ under
-
-$$
-A \to A/\mathfrak{p} \hookrightarrow \kappa(\mathfrak{p}),
-$$
-
-written $f(\mathfrak{p})$.
-
-:::
-
-Notice that if $\mathfrak{p}$ is maximal, $A/\mathfrak{p}$ is already a field and $\kappa(\mathfrak{p}) = A/\mathfrak{p}$. 
 
 
 
