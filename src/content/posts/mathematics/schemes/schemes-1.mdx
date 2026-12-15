@@ -185,6 +185,64 @@ are inverse to each other. They preserve inclusion in both directions and
 Exercise.
 :::
 
+In practice one moves between the two descriptions as follows. If $\mathfrak{p} = \langle g_1, \ldots, g_s \rangle$ is a prime ideal of $A$ containing $I$, then, since $\phi$ is surjective,
+
+$$
+\mathfrak{p}/I = \langle \bar{g}_1, \ldots, \bar{g}_s \rangle,
+$$
+
+so going *down* to $A/I$ means putting bars on generators. Conversely, if $\mathfrak{q} = \langle \bar{g}_1, \ldots, \bar{g}_s \rangle$ is a prime ideal of $A/I$, then
+
+$$
+\phi^{-1}(\mathfrak{q}) = \langle g_1, \ldots, g_s \rangle + I,
+$$
+
+so going *up* to $A$ means removing the bars and adding the generators of $I$. Strictly speaking, the prime ideals of $A/I$ are sets of cosets, so the bijection is not an equality. However, it preserves inclusions, and by the third isomorphism theorem $(A/I)/(\mathfrak{p}/I) \cong A/\mathfrak{p}$, so nothing is lost by passing from one side to the other. One therefore usually identifies the two sides and writes
+
+$$
+\operatorname{Spec}(A/I) = \{ \mathfrak{p} \in \operatorname{Spec} A : I \subseteq \mathfrak{p} \},
+$$
+
+switching to barred generators only when computing inside $A/I$.
+
+:::examples
+
+1. Let $n \geq 2$ be an integer. The prime ideals of $\mathbb{Z}$ are $\langle 0 \rangle$ and $\langle p \rangle$ for primes $p$, and $\langle n \rangle \subseteq \langle p \rangle$ if and only if $p \mid n$. Hence
+
+   $$
+   \operatorname{Spec}(\mathbb{Z}/\langle n \rangle) = \{ \langle p \rangle : p \text{ prime}, \ p \mid n \}.
+   $$
+
+   For instance, $\operatorname{Spec}(\mathbb{Z}/\langle 6 \rangle) = \{ \langle 2 \rangle, \langle 3 \rangle \}$; literally, these are the ideals $\langle \bar{2} \rangle = \{ \bar{0}, \bar{2}, \bar{4} \}$ and $\langle \bar{3} \rangle = \{ \bar{0}, \bar{3} \}$ of $\mathbb{Z}/\langle 6 \rangle$. Note that $\operatorname{Spec}(\mathbb{Z}/\langle 12 \rangle) = \{ \langle 2 \rangle, \langle 3 \rangle \}$ as well: the repeated prime factor of $12$ is invisible to the set of prime ideals.
+
+2. Let $k$ be an algebraically closed field and $f \in k[x]$ a polynomial of degree at least $1$, factored as $f = c(x - a_1)^{e_1} \cdots (x - a_m)^{e_m}$ with $a_1, \ldots, a_m$ distinct. By our computation of $\operatorname{Spec} k[x]$, a prime ideal containing $f$ is $\langle x - a \rangle$ with $(x - a) \mid f$, that is, $a \in \{ a_1, \ldots, a_m \}$; the zero ideal does not contain $f$. Hence
+
+   $$
+   \operatorname{Spec}(k[x]/\langle f \rangle) = \{ \langle x - a_1 \rangle, \ldots, \langle x - a_m \rangle \},
+   $$
+
+   one point for each distinct root of $f$, with the multiplicities $e_i$ forgotten. For example, $\operatorname{Spec}(k[x]/\langle x(x - 1) \rangle)$ has two points, while $\operatorname{Spec}(k[x]/\langle x^2 \rangle)$ has the single point $\langle x \rangle$.
+
+3. Let $k$ be an algebraically closed field and consider the parabola $A = k[x, y]/\langle y - x^2 \rangle$. By our computation of $\operatorname{Spec} k[x, y]$, the prime ideals containing $y - x^2$ are $\langle y - x^2 \rangle$ itself (an irreducible polynomial generates no other prime of the form $\langle f \rangle$ containing it) and the maximal ideals $\langle x - a, y - b \rangle$ with $b - a^2 = 0$, that is, $\langle x - a, y - a^2 \rangle$ for $a \in k$. Hence
+
+   $$
+   \operatorname{Spec} A = \{ \langle y - x^2 \rangle \} \cup \{ \langle x - a, y - a^2 \rangle : a \in k \}.
+   $$
+
+   Literally, going down by putting bars on generators, these are the ideals $\langle \overline{y - x^2} \rangle = \langle 0 \rangle$ and $\langle \bar{x} - a, \bar{y} - a^2 \rangle = \langle \bar{x} - a \rangle$ of $A$, where the last equality holds because $\bar{y} - a^2 = \bar{x}^2 - a^2 = (\bar{x} - a)(\bar{x} + a)$. Note that the ideal $I = \langle y - x^2 \rangle$ itself becomes the zero ideal of $A$. Alternatively, the isomorphism $A \cong k[t]$, $\bar{x} \mapsto t$, $\bar{y} \mapsto t^2$, identifies these with the prime ideals $\langle 0 \rangle$ and $\langle t - a \rangle$ of $k[t]$: the parabola has the same points as a line.
+
+4. Let $k$ be an algebraically closed field and consider the union of the two coordinate axes, $A = k[x, y]/\langle xy \rangle$. A prime ideal containing $xy$ contains $x$ or $y$. The prime ideals containing $x$ correspond, by Proposition 5 applied to $k[x, y]/\langle x \rangle \cong k[y]$, to the prime ideals $\langle 0 \rangle$ and $\langle y - b \rangle$ of $k[y]$; going up, these are $\langle x \rangle$ and $\langle x, y - b \rangle$. Similarly, the prime ideals containing $y$ are $\langle y \rangle$ and $\langle x - a, y \rangle$. Hence
+
+   $$
+   \operatorname{Spec} A = \{ \langle x \rangle, \langle y \rangle \} \cup \{ \langle x, y - b \rangle : b \in k \} \cup \{ \langle x - a, y \rangle : a \in k \},
+   $$
+
+   where the origin $\langle x, y \rangle$ appears in both families. The points $\langle x \rangle$ and $\langle y \rangle$ correspond to the two axes as a whole, and the others to the classical points on the axes.
+
+5. Consider $A = \mathbb{R}[x]/\langle x^2 + 1 \rangle$. Since $x^2 + 1$ is irreducible over $\mathbb{R}$, the only prime ideal of $\mathbb{R}[x]$ containing it is $\langle x^2 + 1 \rangle$, so $\operatorname{Spec} A = \{ \langle x^2 + 1 \rangle \}$ is a single point. Literally this is the zero ideal of $A$, which is consistent with $A \cong \mathbb{C}$, $\bar{x} \mapsto i$, being a field.
+
+:::
+
 ## Spectra Of Ring Localizations
 
 Given a multiplicative subset $S \subseteq A$ we can view $\operatorname{Spec} S^{-1}A$ as a subset of $\operatorname{Spec} A$ in the following way.
