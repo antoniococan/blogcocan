@@ -295,13 +295,65 @@ Let $A$ be a ring.
 Exercise.
 :::
 
+As for quotients, one moves between the two descriptions using generators, but with one extra point of care. If $\mathfrak{p} = \langle g_1, \ldots, g_s \rangle$ is a prime ideal of $A$ with $\mathfrak{p} \cap S = \varnothing$, then
+
+$$
+S^{-1}\mathfrak{p} = \Big\langle \frac{g_1}{1}, \ldots, \frac{g_s}{1} \Big\rangle,
+$$
+
+so going *down* to $S^{-1}A$ means writing the generators as fractions. Going *up*, a prime ideal $\mathfrak{q}$ of $S^{-1}A$ is sent to $\iota^{-1}(\mathfrak{q}) = \{ a \in A : \frac{a}{1} \in \mathfrak{q} \}$. Here one cannot simply clear denominators from arbitrary generators: in $\mathbb{Z}[\frac{1}{2}]$ we have $\langle \frac{6}{1} \rangle = \langle \frac{3}{1} \rangle$, since $\frac{2}{1}$ is a unit, and $\iota^{-1}$ of this ideal is $\langle 3 \rangle$, not $\langle 6 \rangle$. The safe recipe is to write $\mathfrak{q} = S^{-1}\mathfrak{p}$ with $\mathfrak{p}$ a prime of $A$ disjoint from $S$, which Proposition 6 guarantees is possible; then $\iota^{-1}(\mathfrak{q}) = \mathfrak{p}$.
+
+Again the bijection is not an equality: the prime ideals of $S^{-1}A$ consist of fractions. But it preserves inclusions, and the residue fields agree. Indeed, $S^{-1}A/S^{-1}\mathfrak{p}$ is the localization of the domain $A/\mathfrak{p}$ at the image of $S$, which lies between $A/\mathfrak{p}$ and its fraction field, so both have fraction field $\operatorname{Frac}(A/\mathfrak{p})$. One therefore usually identifies the two sides and writes
+
+$$
+\operatorname{Spec}(S^{-1}A) = \{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \}.
+$$
+
 :::examples
 
-1. Let $A = \mathbb{C}[x, y]$ and $f(x, y) = y - x^2.$ Then $\operatorname{Spec} A_f = \{ \mathfrak{p} \in \operatorname{Spec} A : f(\mathfrak{p}) \neq 0 \},$ that is, all points in the plane without the parabola.
+1. Let $A = \mathbb{Z}$ and $f = 2$, so $A_f = \mathbb{Z}[\frac{1}{2}]$. By Corollary 7, its prime ideals correspond to the primes of $\mathbb{Z}$ not containing $2$, so
 
-2. 
+   $$
+   \operatorname{Spec} \mathbb{Z}[\tfrac{1}{2}] = \{ \langle 0 \rangle \} \cup \{ \langle p \rangle : p \text{ an odd prime} \}.
+   $$
 
-3. 
+   Inverting $2$ removes exactly the point $\langle 2 \rangle$. Literally, the point $\langle p \rangle$ is the ideal $\langle \frac{p}{1} \rangle = \{ \frac{pa}{2^n} : a \in \mathbb{Z}, n \geq 0 \}$ of $\mathbb{Z}[\frac{1}{2}]$. Similarly, $\operatorname{Spec} \mathbb{Z}[\frac{1}{6}]$ is $\operatorname{Spec} \mathbb{Z}$ with the two points $\langle 2 \rangle$ and $\langle 3 \rangle$ removed.
+
+2. Let $A = \mathbb{Z}$ and $\mathfrak{p} = \langle p \rangle$ for a prime $p$, so $A_{\mathfrak{p}} = \mathbb{Z}_{\langle p \rangle} = \{ \frac{a}{s} : p \nmid s \}$. By Corollary 7, its prime ideals correspond to the primes of $\mathbb{Z}$ contained in $\langle p \rangle$, so
+
+   $$
+   \operatorname{Spec} \mathbb{Z}_{\langle p \rangle} = \{ \langle 0 \rangle, \langle p \rangle \}.
+   $$
+
+   Literally, these are the zero ideal and $p\mathbb{Z}_{\langle p \rangle} = \{ \frac{pa}{s} : p \nmid s \}$, the unique maximal ideal. Localizing at $\langle p \rangle$ keeps only the point $\langle p \rangle$ and the points that lie "around" it.
+
+3. Let $A = \mathbb{Z}$ and $S = \mathbb{Z} \setminus \{ 0 \}$, which is $A \setminus \mathfrak{p}$ for the prime $\mathfrak{p} = \langle 0 \rangle$. Then $S^{-1}\mathbb{Z} = \mathbb{Q}$, and the only prime of $\mathbb{Z}$ contained in $\langle 0 \rangle$ is $\langle 0 \rangle$ itself, so $\operatorname{Spec} \mathbb{Q} = \{ \langle 0 \rangle \}$, as it must be for a field. Note that $\langle 0 \rangle$ is maximal in $\mathbb{Q}$ but not in $\mathbb{Z}$: unlike for quotients, maximal ideals need not correspond to maximal ideals under localization.
+
+4. Let $k$ be an algebraically closed field, $A = k[x]$ and $f = x$, so $A_x = k[x, \frac{1}{x}]$. By our computation of $\operatorname{Spec} k[x]$ and Corollary 7,
+
+   $$
+   \operatorname{Spec} k[x, \tfrac{1}{x}] = \{ \langle 0 \rangle \} \cup \{ \langle x - a \rangle : a \in k, \ a \neq 0 \},
+   $$
+
+   the line with the origin removed. Localizing instead at $\mathfrak{p} = \langle x \rangle$ gives $\operatorname{Spec} k[x]_{\langle x \rangle} = \{ \langle 0 \rangle, \langle x \rangle \}$: only the origin and the generic point survive.
+
+5. Let $k$ be an algebraically closed field, $A = k[x, y]$ and $f = y - x^2$. By our computation of $\operatorname{Spec} k[x, y]$ and Corollary 7, the points of $\operatorname{Spec} A_f$ are the primes of $k[x, y]$ not containing $y - x^2$:
+
+   - $\langle 0 \rangle$;
+   - $\langle g \rangle$ for $g$ irreducible and not a constant multiple of $y - x^2$;
+   - $\langle x - a, y - b \rangle$ with $b \neq a^2$, since $y - x^2 \in \langle x - a, y - b \rangle$ if and only if $b - a^2 = 0$.
+
+   So $\operatorname{Spec} A_f$ is the plane with the parabola removed: both the classical points $(a, a^2)$ and the point $\langle y - x^2 \rangle$ are thrown out. Curves crossing the parabola, such as the $x$-axis $\langle y \rangle$, survive as points; only their intersection points with the parabola disappear.
+
+6. Let $k$ be an algebraically closed field, $A = k[x, y]$ and $\mathfrak{p} = \langle x, y \rangle$, the origin. By Corollary 7, the points of $\operatorname{Spec} A_{\mathfrak{p}}$ are the primes contained in $\langle x, y \rangle$:
+
+   - $\langle 0 \rangle$;
+   - $\langle g \rangle$ for $g$ irreducible with $g(0, 0) = 0$;
+   - $\langle x, y \rangle$ itself.
+
+   These are the whole plane, the irreducible curves through the origin, and the origin. All other points are thrown out: $A_{\mathfrak{p}}$ only sees what passes through the origin.
+
+7. Localization can be combined with quotients. Let $k$ be an algebraically closed field, $A = k[x, y]/\langle xy \rangle$, the union of the two axes, and $f = \bar{x}$. By our computation of $\operatorname{Spec} A$ in the examples on quotients, the primes not containing $\bar{x}$ are $\langle y \rangle$ and $\langle x - a, y \rangle$ with $a \neq 0$. These are the $x$-axis with the origin removed, which matches $\operatorname{Spec} k[x, \frac{1}{x}]$ from Example 4. Indeed, in $A_{\bar{x}}$ we have $\frac{\bar{y}}{1} = \frac{\bar{x}\bar{y}}{\bar{x}} = 0$, and one checks that $A_{\bar{x}} \cong k[x, \frac{1}{x}]$. Inverting $x$ kills the $y$-axis, even though $\bar{x}$ is a zero divisor in $A$.
 
 :::
 
