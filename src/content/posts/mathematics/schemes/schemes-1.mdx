@@ -401,45 +401,94 @@ $$
 
 ## Maps Of Rings Induce Maps Of Spectra
 
-We now make the observation that ring homomorphisms induce maps on spectra.
+A ring homomorphism $\phi \colon A \rightarrow B$ lets us pull prime ideals of $B$ back to prime ideals of $A$. This gives a map of spectra in the opposite direction, from $\operatorname{Spec} B$ to $\operatorname{Spec} A$.
 
 :::proposition
 
-If $\phi \colon A \rightarrow B$ is a ring homomorphism and $\mathfrak{q} \subset B$ is a prime ideal, then the pre-image $\phi^{-1}(\mathfrak{q}) \subset A$ is a prime ideal.
-
-Consequently, we have a well-defined map $\operatorname{Spec}_{\phi} \colon \operatorname{Spec} B \rightarrow \operatorname{Spec} A.$
+Let $\phi \colon A \rightarrow B$ be a ring homomorphism and $\mathfrak{q} \subseteq B$ a prime ideal. Then the preimage $\phi^{-1}(\mathfrak{q}) \subseteq A$ is a prime ideal.
 
 :::
 
 :::proof
-Exercise.
+
+The preimage of an ideal under a ring homomorphism is an ideal. It is proper, since $\phi(1) = 1 \notin \mathfrak{q}$. If $ab \in \phi^{-1}(\mathfrak{q})$, then $\phi(a)\phi(b) = \phi(ab) \in \mathfrak{q}$, so $\phi(a) \in \mathfrak{q}$ or $\phi(b) \in \mathfrak{q}$ because $\mathfrak{q}$ is prime; that is, $a \in \phi^{-1}(\mathfrak{q})$ or $b \in \phi^{-1}(\mathfrak{q})$.
+
 :::
 
-Notice that the map on spectra reverses direction. This gives a contravariant functor from the category of rings to the category of sets.
+Note that the proof uses $\phi(1) = 1$; this is why we require ring homomorphisms to preserve $1$.
 
 :::definition
 
+Let $\phi \colon A \rightarrow B$ be a ring homomorphism. The *induced map* on spectra is
 
+$$
+\begin{aligned}
+\operatorname{Spec}_{\phi} \colon \operatorname{Spec} B &\rightarrow \operatorname{Spec} A, \\
+\mathfrak{q} &\mapsto \phi^{-1}(\mathfrak{q}).
+\end{aligned}
+$$
 
 :::
 
-:::proposition{title="Contravariant properties"}
+The induced map goes in the opposite direction to $\phi$, and it is compatible with composition in the following sense.
+
+:::proposition{title="Properties of induced maps"}
+
+1. For the identity $\mathrm{id}_A \colon A \rightarrow A$ we have $\operatorname{Spec}_{\mathrm{id}_A} = \mathrm{id}_{\operatorname{Spec} A}$.
+2. For ring homomorphisms $\phi \colon A \rightarrow B$ and $\psi \colon B \rightarrow C$ we have
+
+   $$
+   \operatorname{Spec}_{\psi \circ \phi} = \operatorname{Spec}_{\phi} \circ \operatorname{Spec}_{\psi} \colon \operatorname{Spec} C \rightarrow \operatorname{Spec} A.
+   $$
+
+3. If $\phi \colon A \rightarrow B$ is an isomorphism, then $\operatorname{Spec}_{\phi}$ is a bijection with inverse $\operatorname{Spec}_{\phi^{-1}}$.
 
 :::
 
 :::proof
-Exercise.
+
+(1) $\mathrm{id}_A^{-1}(\mathfrak{p}) = \mathfrak{p}$. (2) For $\mathfrak{r} \in \operatorname{Spec} C$ we have $(\psi \circ \phi)^{-1}(\mathfrak{r}) = \phi^{-1}(\psi^{-1}(\mathfrak{r}))$. (3) Apply (1) and (2) to $\phi^{-1} \circ \phi = \mathrm{id}_A$ and $\phi \circ \phi^{-1} = \mathrm{id}_B$.
+
 :::
+
+In particular, isomorphic rings have spectra in canonical bijection, which justifies computing $\operatorname{Spec}$ up to isomorphism, as we did for the parabola $k[x, y]/\langle y - x^2 \rangle \cong k[t]$.
 
 :::examples
 
-1. Let $I \subseteq A$ be an ideal and consider the quotient map $\pi \colon A \rightarrow A/I$ defined by $a \mapsto \pi(a) = \bar a = a + I.$ Then the induced map is $\operatorname{Spec}_{\pi} \colon \operatorname{Spec}(A/I) \rightarrow \operatorname{Spec}(A)$ given by $\mathfrak{q} \mapsto \operatorname{Spec}_{\pi}(\mathfrak{q}) = \pi^{-1}(\mathfrak{q}).$
+1. Let $I \subseteq A$ be an ideal and $\pi \colon A \rightarrow A/I$, $a \mapsto \bar{a} = a + I$, the quotient map. The induced map is
 
-   Notice that this is exactly the first map in the correspondence theorem for quotients.
+   $$
+   \operatorname{Spec}_{\pi} \colon \operatorname{Spec}(A/I) \rightarrow \operatorname{Spec} A, \qquad \mathfrak{q} \mapsto \pi^{-1}(\mathfrak{q}),
+   $$
 
-2. Let $S \subseteq A$ be a multiplicative subset and consider the localization map $\iota \colon A \rightarrow S^{-1}A$ defined by $a \mapsto \iota(a) = \frac{a}{1}.$ Then the induced map is $\operatorname{Spec}_{\iota} \colon \operatorname{Spec}(S^{-1}A) \rightarrow \operatorname{Spec}(A)$ given by $\mathfrak{q} \mapsto \operatorname{Spec}_{\iota}(\mathfrak{q}) = \iota^{-1}(\mathfrak{q}).$
+   which is exactly the first map in the correspondence theorem for quotients. Hence $\operatorname{Spec}_{\pi}$ is injective with image $\{ \mathfrak{p} \in \operatorname{Spec} A : I \subseteq \mathfrak{p} \}$: the identification of $\operatorname{Spec}(A/I)$ with a subset of $\operatorname{Spec} A$ is the map induced by $\pi$.
 
-   Notice that this is exactly the first map in the correspondence theorem for localization.
+2. Let $S \subseteq A$ be a multiplicative subset and $\iota \colon A \rightarrow S^{-1}A$, $a \mapsto \frac{a}{1}$, the localization map. The induced map is
+
+   $$
+   \operatorname{Spec}_{\iota} \colon \operatorname{Spec}(S^{-1}A) \rightarrow \operatorname{Spec} A, \qquad \mathfrak{q} \mapsto \iota^{-1}(\mathfrak{q}),
+   $$
+
+   which is exactly the first map in the correspondence theorem for localizations. Hence $\operatorname{Spec}_{\iota}$ is injective with image $\{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \}$.
+
+3. Induced maps need not send maximal ideals to maximal ideals. For the inclusion $\phi \colon \mathbb{Z} \rightarrow \mathbb{Q}$, the only point $\langle 0 \rangle$ of $\operatorname{Spec} \mathbb{Q}$ is a maximal ideal of $\mathbb{Q}$, but $\operatorname{Spec}_{\phi}(\langle 0 \rangle) = \mathbb{Z} \cap \langle 0 \rangle = \langle 0 \rangle$ is not maximal in $\mathbb{Z}$. This is one reason why $\operatorname{Spec}$ uses all prime ideals and not only the maximal ones: preimages of maximal ideals are prime, but not necessarily maximal.
+
+4. Let $k$ be an algebraically closed field and $\phi \colon k[x] \rightarrow k[x, y]$ the inclusion. Then $\operatorname{Spec}_{\phi}(\mathfrak{q}) = \mathfrak{q} \cap k[x]$, and using our computation of $\operatorname{Spec} k[x, y]$:
+
+   - $\operatorname{Spec}_{\phi}(\langle x - a, y - b \rangle) = \langle x - a \rangle$, since a polynomial in $x$ alone lies in $\langle x - a, y - b \rangle$ if and only if it vanishes at $a$. So the point $(a, b)$ is sent to the point $a$.
+   - $\operatorname{Spec}_{\phi}(\langle x - a \rangle) = \langle x - a \rangle$: the vertical line $x = a$ is sent to the point $a$.
+   - $\operatorname{Spec}_{\phi}(\langle f \rangle) = \langle 0 \rangle$ for every other irreducible $f$, for instance $f = y - x^2$, since then no nonzero polynomial in $x$ alone is divisible by $f$.
+   - $\operatorname{Spec}_{\phi}(\langle 0 \rangle) = \langle 0 \rangle$.
+
+   On classical points, $\operatorname{Spec}_{\phi}$ is the projection $(a, b) \mapsto a$ of the plane onto the $x$-axis.
+
+5. Let $\phi \colon \mathbb{R}[x] \rightarrow \mathbb{C}[x]$ be the inclusion. For $z \in \mathbb{C}$, the preimage $\operatorname{Spec}_{\phi}(\langle x - z \rangle) = \mathbb{R}[x] \cap \langle x - z \rangle$ consists of the real polynomials vanishing at $z$. If $z \in \mathbb{R}$ this is $\langle x - z \rangle$; otherwise it is $\langle (x - z)(x - \bar{z}) \rangle$, generated by a real polynomial of degree two. In particular,
+
+   $$
+   \operatorname{Spec}_{\phi}(\langle x - i \rangle) = \operatorname{Spec}_{\phi}(\langle x + i \rangle) = \langle x^2 + 1 \rangle,
+   $$
+
+   so the two complex points $\pm i$ are sent to the single point $\langle x^2 + 1 \rangle$ of $\operatorname{Spec} \mathbb{R}[x]$. Induced maps need not be injective.
 
 :::
 
