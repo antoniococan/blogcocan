@@ -106,6 +106,23 @@ In practice, we rarely find prime ideals by testing the definition directly. Ins
 
 5. In two variables the prime ideals are still listable.
 
+   Let $k$ be an algebraically closed field and consider the ring $k[x, y]$. We find all its prime ideals in the same way as before: first we narrow down what a prime ideal must look like, then we check the candidates.
+
+   Suppose $\mathfrak{p} \subseteq k[x, y]$ is a prime ideal with $\mathfrak{p} \neq \langle 0 \rangle$. Pick a nonzero $g \in \mathfrak{p}$. Since $k[x, y]$ is a unique factorization domain, $g$ is a product of a nonzero constant and irreducible polynomials, and since $\mathfrak{p}$ is prime, one of the irreducible factors $f$ lies in $\mathfrak{p}$. Hence $\langle f \rangle \subseteq \mathfrak{p}$. If $\mathfrak{p} = \langle f \rangle$ we are done, so suppose $\langle f \rangle \subsetneq \mathfrak{p}$ and pick $g \in \mathfrak{p} \setminus \langle f \rangle$. Since $f$ is irreducible and does not divide $g$, the polynomials $f$ and $g$ have no common factor.
+
+   We now use the following fact: *if $f, g \in k[x, y]$ have no common factor, then $\langle f, g \rangle$ contains a nonzero polynomial $h(x) \in k[x]$.* Indeed, by Gauss's lemma $f$ and $g$ have no common factor in $k(x)[y]$, which is a principal ideal domain, so $af + bg = 1$ for some $a, b \in k(x)[y]$. Multiplying by a common denominator $h(x)$ of the coefficients of $a$ and $b$ gives $h(x) = a'f + b'g \in \langle f, g \rangle$ with $a', b' \in k[x, y]$.
+
+   So $h(x) \in \mathfrak{p}$. Factoring $h(x)$ into linear factors and using that $\mathfrak{p}$ is prime, we get $x - a \in \mathfrak{p}$ for some $a \in k$. By the same argument with the roles of $x$ and $y$ exchanged, $y - b \in \mathfrak{p}$ for some $b \in k$. Evaluation at $(a, b)$ is a surjective ring homomorphism $k[x, y] \rightarrow k$ with kernel $\langle x - a, y - b \rangle$, so $k[x, y]/\langle x - a, y - b \rangle \cong k$ is a field and $\langle x - a, y - b \rangle$ is maximal. Since $\langle x - a, y - b \rangle \subseteq \mathfrak{p}$ and $\mathfrak{p}$ is proper, $\mathfrak{p} = \langle x - a, y - b \rangle$.
+
+   Conversely, all candidates are prime: $\langle 0 \rangle$ because $k[x, y]$ is an integral domain, $\langle f \rangle$ for $f$ irreducible because $k[x, y]$ is a unique factorization domain, and $\langle x - a, y - b \rangle$ because it is maximal. Consequently,
+
+   $$
+   \operatorname{Spec} k[x, y] = \{ \langle 0 \rangle \} \cup \{ \langle f \rangle : f \text{ irreducible} \} \cup \{ \langle x - a, y - b \rangle : a, b \in k \}.
+   $$
+
+   Geometrically, $\langle 0 \rangle$ corresponds to the whole plane, $\langle f \rangle$ to the irreducible curve $f = 0$, and $\langle x - a, y - b \rangle$ to the classical point $(a, b)$.
+
+
 6. In three variables the prime ideals are not listable but describable.
 
 
