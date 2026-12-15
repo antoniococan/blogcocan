@@ -177,16 +177,16 @@ Computing $\operatorname{Spec}$ from scratch quickly becomes hard, as the last e
 
 ## Spectra Of Quotient Rings
 
-Given an ideal $I$ of a ring $A$ we can show that $\operatorname{Spec}(A/I)$ is in bijection with $\{ \mathfrak{p} \in \operatorname{Spec} A : I \subseteq \mathfrak{p} \}$ using the following proposition.
+Let $I$ be an ideal of a ring $A$. We show that the prime ideals of $A/I$ correspond to the prime ideals of $A$ containing $I$. In fact, the correspondence holds for all ideals.
 
-:::proposition
+:::proposition{title="Correspondence theorem for quotients"}
 
-Let $A$ be a ring and $I \subseteq A$ an ideal. Then the maps
+Let $A$ be a ring, $I \subseteq A$ an ideal and $\phi \colon A \rightarrow A/I$, $a \mapsto \bar{a} = a + I$, the quotient map. Then the maps
 
 $$
 \begin{aligned}
 & \{ \text{ideals of } A/I \} \rightarrow \{ \text{ideals } \mathfrak{a} \subseteq A : I \subseteq \mathfrak{a} \} \\
-&J \mapsto \phi^{-1}(J) = \{ a \in A : \bar a \in J \}
+& J \mapsto \phi^{-1}(J) = \{ a \in A : \bar{a} \in J \}
 \end{aligned}
 $$
 
@@ -195,20 +195,22 @@ and
 $$
 \begin{aligned}
 & \{ \text{ideals } \mathfrak{a} \subseteq A : I \subseteq \mathfrak{a} \} \rightarrow \{ \text{ideals of } A/I \} \\
-& \mathfrak{a} \mapsto \mathfrak{a}/I = \{ \bar a \in A/I : a \in \mathfrak{a} \}
+& \mathfrak{a} \mapsto \mathfrak{a}/I = \{ \bar{a} \in A/I : a \in \mathfrak{a} \}
 \end{aligned}
 $$
 
-are inverse to each other. They preserve inclusion in both directions and
+are inverse to each other. They preserve inclusion in both directions, and
 
-- $\mathfrak{a}$ is maximal if and only if $\mathfrak{a}/I$ is maximal.
-- $\mathfrak{a}$ is prime if and only if $\mathfrak{a}/I$ is prime.
+- $\mathfrak{a}$ is prime if and only if $\mathfrak{a}/I$ is prime,
+- $\mathfrak{a}$ is maximal if and only if $\mathfrak{a}/I$ is maximal,
 - $\mathfrak{a}$ is radical if and only if $\mathfrak{a}/I$ is radical.
+
+In particular, $\mathfrak{q} \mapsto \phi^{-1}(\mathfrak{q})$ is a bijection from $\operatorname{Spec}(A/I)$ onto $\{ \mathfrak{p} \in \operatorname{Spec} A : I \subseteq \mathfrak{p} \}$, with inverse $\mathfrak{p} \mapsto \mathfrak{p}/I$.
 
 :::
 
 :::proof
-Exercise.
+Exercise. (Hint: the key step is that for an ideal $\mathfrak{a} \supseteq I$ we have $a \in \mathfrak{a} \iff \bar{a} \in \mathfrak{a}/I$, for *every* $a \in A$. Indeed, if $\bar{a} = \bar{b}$ with $b \in \mathfrak{a}$, then $a - b \in I \subseteq \mathfrak{a}$. All three bullet points follow from this, since $\overline{ab} = \bar{a}\bar{b}$ and $\overline{a^n} = \bar{a}^n$.)
 :::
 
 In practice one moves between the two descriptions as follows. If $\mathfrak{p} = \langle g_1, \ldots, g_s \rangle$ is a prime ideal of $A$ containing $I$, then, since $\phi$ is surjective,
