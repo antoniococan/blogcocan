@@ -273,9 +273,17 @@ switching to barred generators only when computing inside $A/I$.
 
 ## Spectra Of Ring Localizations
 
-Given a multiplicative subset $S \subseteq A$ we can view $\operatorname{Spec} S^{-1}A$ as a subset of $\operatorname{Spec} A$ in the following way.
+Recall that a subset $S \subseteq A$ is *multiplicative* if $1 \in S$ and $st \in S$ for all $s, t \in S$. The *localization* $S^{-1}A$ is the set of pairs $(a, s) \in A \times S$ modulo the equivalence relation
 
-:::proposition
+$$
+(a, s) \sim (b, t) \iff u(at - bs) = 0 \text{ for some } u \in S,
+$$
+
+where we write $\frac{a}{s}$ for the class of $(a, s)$. It is a ring under $\frac{a}{s} + \frac{b}{t} = \frac{ta + sb}{st}$ and $\frac{a}{s} \cdot \frac{b}{t} = \frac{ab}{st}$, and it comes with the *localization map* $\iota \colon A \rightarrow S^{-1}A$, $a \mapsto \frac{a}{1}$. Every element $\frac{s}{1}$ with $s \in S$ is a unit, with inverse $\frac{1}{s}$. For an ideal $\mathfrak{a} \subseteq A$ we write $S^{-1}\mathfrak{a} = \{ \frac{a}{s} : a \in \mathfrak{a}, s \in S \}$.
+
+We show that the prime ideals of $S^{-1}A$ correspond to the prime ideals of $A$ that do not meet $S$.
+
+:::proposition{title="Correspondence theorem for localizations"}
 
 Let $A$ be a ring, $S \subseteq A$ a multiplicative subset and $\iota \colon A \rightarrow S^{-1}A$ the localization map. Then the maps
 
@@ -295,32 +303,38 @@ $$
 \end{aligned}
 $$
 
-are inverse to each other and preserve inclusion in both directions. In particular, $\iota^* \colon \operatorname{Spec} S^{-1}A \rightarrow \operatorname{Spec} A$ is injective with image $\{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \}$.
+are inverse to each other and preserve inclusion in both directions.
 
 :::
 
 :::proof
-Exercise. (Hint: the key step is that for a prime $\mathfrak{p}$ with $\mathfrak{p} \cap S = \varnothing$ we have $\frac{a}{s} \in S^{-1}\mathfrak{p} \iff a \in \mathfrak{p}$, for *every* representative $\frac{a}{s}$.)
+Exercise. (Hint: $\iota^{-1}(\mathfrak{q})$ does not meet $S$, since $\frac{s}{1}$ is a unit and $\mathfrak{q}$ is proper. The key step in the other direction is that for a prime $\mathfrak{p}$ with $\mathfrak{p} \cap S = \varnothing$ we have $\frac{a}{s} \in S^{-1}\mathfrak{p} \iff a \in \mathfrak{p}$, for *every* representative $\frac{a}{s}$: if $\frac{a}{s} = \frac{b}{t}$ with $b \in \mathfrak{p}$, then $uta = usb \in \mathfrak{p}$ for some $u \in S$, and $ut \notin \mathfrak{p}$.)
 :::
 
-The two most important applications will be to the multiplicative subsets $S_{f} = \{ 1, f, f^2, f^3, \ldots \}$ for any $f \in A$ and $S_{\mathfrak{p}} = A \setminus \mathfrak{p}.$
+Unlike the correspondence theorem for quotients, this one concerns only prime ideals. For arbitrary ideals the map $\mathfrak{a} \mapsto S^{-1}\mathfrak{a}$ is not injective, even on ideals disjoint from $S$: with $A = \mathbb{Z}$ and $S = \{ 1, 2, 4, \ldots \}$ we have $S^{-1}\langle 6 \rangle = S^{-1}\langle 3 \rangle$.
 
-Notice that $\mathfrak{p} \cap S_f = \varnothing \iff f^n \not \in \mathfrak{p}$ for all $n \geq 0 \iff f \not \in \mathfrak{p}.$
+The two most important multiplicative subsets are $S_f = \{ 1, f, f^2, \ldots \}$ for $f \in A$, and $S_{\mathfrak{p}} = A \setminus \mathfrak{p}$ for a prime ideal $\mathfrak{p}$. The latter is multiplicative precisely because $\mathfrak{p}$ is prime. We write
 
-Notice that for a prime $\mathfrak{q}$ we have $\mathfrak{q} \cap S_{\mathfrak{p}} = \varnothing \iff \mathfrak{q} \subseteq \mathfrak{p}.$
+$$
+A_f := S_f^{-1}A, \qquad A_{\mathfrak{p}} := S_{\mathfrak{p}}^{-1}A.
+$$
 
 :::corollary
 
 Let $A$ be a ring.
 
-1. For $f \in A,$ let $S_{f} = \{ 1, f, f^2, f^3, \ldots \}.$ Then $\operatorname{Spec} S_{f}^{-1}A \cong \{ \mathfrak{p} \in \operatorname{Spec} A : f \not \in \mathfrak{p} \}.$ 
-
-2. For a prime ideal $\mathfrak{p} \subset A,$ let $S_{\mathfrak{p}} = A \setminus \mathfrak{p}.$ Then $\operatorname{Spec} S_{\mathfrak{p}}^{-1}A \cong \{ \mathfrak{q} \in \operatorname{Spec} A : \mathfrak{q} \subseteq \mathfrak{p} \}.$ 
+1. For $f \in A$, the map $\mathfrak{q} \mapsto \iota^{-1}(\mathfrak{q})$ is a bijection from $\operatorname{Spec} A_f$ onto $\{ \mathfrak{p} \in \operatorname{Spec} A : f \notin \mathfrak{p} \}$, with inverse $\mathfrak{p} \mapsto \{ \frac{a}{f^n} : a \in \mathfrak{p}, n \geq 0 \}$.
+2. For a prime ideal $\mathfrak{p} \subseteq A$, the map $\mathfrak{Q} \mapsto \iota^{-1}(\mathfrak{Q})$ is a bijection from $\operatorname{Spec} A_{\mathfrak{p}}$ onto $\{ \mathfrak{q} \in \operatorname{Spec} A : \mathfrak{q} \subseteq \mathfrak{p} \}$, with inverse $\mathfrak{q} \mapsto \mathfrak{q}A_{\mathfrak{p}} = \{ \frac{a}{s} : a \in \mathfrak{q}, s \notin \mathfrak{p} \}$.
 
 :::
 
 :::proof
-Exercise.
+
+By the correspondence theorem for localizations it suffices to identify the primes disjoint from $S$.
+
+1. For a prime $\mathfrak{p}$ we have $\mathfrak{p} \cap S_f = \varnothing$ if and only if $f^n \notin \mathfrak{p}$ for all $n \geq 0$, if and only if $f \notin \mathfrak{p}$. Indeed, $f^0 = 1 \notin \mathfrak{p}$ since $\mathfrak{p}$ is proper, and $f^n \in \mathfrak{p}$ implies $f \in \mathfrak{p}$ since $\mathfrak{p}$ is prime.
+2. For a prime $\mathfrak{q}$ we have $\mathfrak{q} \cap (A \setminus \mathfrak{p}) = \varnothing$ if and only if every element of $\mathfrak{q}$ lies in $\mathfrak{p}$, that is, $\mathfrak{q} \subseteq \mathfrak{p}$.
+
 :::
 
 As for quotients, one moves between the two descriptions using generators, but with one extra point of care. If $\mathfrak{p} = \langle g_1, \ldots, g_s \rangle$ is a prime ideal of $A$ with $\mathfrak{p} \cap S = \varnothing$, then
