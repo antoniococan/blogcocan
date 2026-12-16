@@ -1,0 +1,301 @@
+---
+title: "Commutative Algebra - 4"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-16T15:08:00+02:00
+modDatetime: 2026-12-16T15:09:00+02:00
+description: "Prime ideals, maximal ideals and local rings."
+tags:
+  - mathematics
+  - commutative-algebra
+featured: false
+draft: false
+---
+
+## Introduction
+
+In [Part 3](https://antoniococan.github.io/blogcocan/posts/mathematics/algebra/commutative-algebra/commutative-algebra-3/) we met integral domains and fields, and we saw that fields can be characterized by their ideals. In this post we ask the reverse question: which ideals $\mathfrak{a}$ have the property that the quotient $A/\mathfrak{a}$ is an integral domain, or a field? The answer leads to *prime ideals* and *maximal ideals*.
+
+Prime ideals are fundamental to the whole of commutative algebra and algebraic geometry. The *spectrum* of a ring, the basic building block of a scheme, is by definition the set of its prime ideals. In this post we define prime and maximal ideals, show that every nonzero ring has a maximal ideal (using Zorn's lemma), and introduce *local rings*, which are rings with exactly one maximal ideal.
+
+As always, every ring is commutative with an identity element $1$.
+
+## Prime Ideals and Maximal Ideals
+
+### Motivation
+
+Recall how a prime number $p$ can be characterized: $p > 1$, and whenever $p$ divides a product $ab$, it divides $a$ or $b$. In the language of ideals, "$p$ divides $a$" means $a \in (p)$, so this says
+$$
+ab \in (p) \implies a \in (p) \text{ or } b \in (p).
+$$
+This statement makes sense for any ideal of any ring, which suggests the definition of a prime ideal.
+
+There is also a second motivation, coming from quotients. If $\mathfrak{a}$ is an ideal of $A$, then $[x][y] = 0$ in $A/\mathfrak{a}$ means $xy \in \mathfrak{a}$, and $[x] = 0$ means $x \in \mathfrak{a}$. So the condition above, for the ideal $\mathfrak{a}$, says exactly that $A/\mathfrak{a}$ has no nonzero zero-divisors. Prime ideals will turn out to be exactly the ideals whose quotient is an integral domain.
+
+### Definitions
+
+:::definition{title="Prime Ideal"}
+Let $A$ be a ring. An ideal $\mathfrak{p}$ of $A$ is *prime* if:
+
+1. $\mathfrak{p} \neq (1)$.
+2. For all $x, y \in A$, if $xy \in \mathfrak{p}$, then $x \in \mathfrak{p}$ or $y \in \mathfrak{p}$.
+:::
+
+:::definition{title="Maximal Ideal"}
+Let $A$ be a ring. An ideal $\mathfrak{m}$ of $A$ is *maximal* if:
+
+1. $\mathfrak{m} \neq (1)$.
+2. There is no ideal $\mathfrak{a}$ of $A$ with $\mathfrak{m} \subsetneq \mathfrak{a} \subsetneq (1)$. Equivalently, if $\mathfrak{a}$ is an ideal with $\mathfrak{m} \subseteq \mathfrak{a}$, then $\mathfrak{a} = \mathfrak{m}$ or $\mathfrak{a} = (1)$.
+:::
+
+In other words, a maximal ideal is a maximal element of the set of proper ideals of $A$, ordered by inclusion.
+
+### Characterization by Quotients
+
+:::proposition{title="Prime Ideals and Integral Domains"}
+Let $\mathfrak{p}$ be an ideal of $A$. Then $\mathfrak{p}$ is prime if and only if $A/\mathfrak{p}$ is an integral domain.
+:::
+
+:::proof
+We compare the two conditions in each definition.
+
+First, $\mathfrak{p} \neq (1)$ if and only if $1 \notin \mathfrak{p}$, which happens if and only if $[1] \neq [0]$ in $A/\mathfrak{p}$.
+
+Second, since $[x][y] = [xy]$ and $[z] = 0$ if and only if $z \in \mathfrak{p}$, the statement
+$$
+[x][y] = 0 \implies [x] = 0 \text{ or } [y] = 0 \quad \text{for all } x, y \in A
+$$
+is the same as the statement
+$$
+xy \in \mathfrak{p} \implies x \in \mathfrak{p} \text{ or } y \in \mathfrak{p} \quad \text{for all } x, y \in A.
+$$
+Since every element of $A/\mathfrak{p}$ has the form $[x]$, the first statement says exactly that $A/\mathfrak{p}$ has no nonzero zero-divisors.
+:::
+
+:::proposition{title="Maximal Ideals and Fields"}
+Let $\mathfrak{m}$ be an ideal of $A$. Then $\mathfrak{m}$ is maximal if and only if $A/\mathfrak{m}$ is a field.
+:::
+
+:::proof
+As in the previous proof, $\mathfrak{m} \neq (1)$ if and only if $A/\mathfrak{m} \neq 0$. Assume this holds.
+
+By the correspondence theorem from Part 2, the ideals of $A/\mathfrak{m}$ correspond, preserving inclusions, to the ideals $\mathfrak{a}$ of $A$ with $\mathfrak{m} \subseteq \mathfrak{a}$. Under this correspondence, the zero ideal of $A/\mathfrak{m}$ corresponds to $\mathfrak{m}$, and the ideal $(1)$ of $A/\mathfrak{m}$ corresponds to $(1)$. So $\mathfrak{m}$ is maximal if and only if the only ideals of $A/\mathfrak{m}$ are $0$ and $(1)$. By the characterization of fields from Part 3, this happens if and only if $A/\mathfrak{m}$ is a field.
+:::
+
+Since every field is an integral domain, we get the following.
+
+:::proposition{title="Maximal Ideals Are Prime"}
+Every maximal ideal is a prime ideal.
+:::
+
+:::proof
+If $\mathfrak{m}$ is maximal, then $A/\mathfrak{m}$ is a field, hence an integral domain, so $\mathfrak{m}$ is prime.
+:::
+
+The converse is false in general. For example, $A/0 \cong A$, so the zero ideal of $A$ is prime if and only if $A$ is an integral domain, and it is maximal if and only if $A$ is a field. In $\mathbb{Z}$, the zero ideal is prime but not maximal, since $0 \subsetneq (2) \subsetneq (1)$.
+
+### Preimages of Prime Ideals
+
+Prime ideals behave well under ring homomorphisms. This is one of the reasons why the spectrum of a ring is defined using prime ideals rather than maximal ideals.
+
+:::proposition{title="Preimages of Prime Ideals"}
+Let $f \colon A \to B$ be a ring homomorphism and let $\mathfrak{q}$ be a prime ideal of $B$. Then $f^{-1}(\mathfrak{q})$ is a prime ideal of $A$.
+:::
+
+:::proof
+Let $\pi \colon B \to B/\mathfrak{q}$ be the quotient map, and consider the composition $\pi \circ f \colon A \to B/\mathfrak{q}$. For $x \in A$, we have $(\pi \circ f)(x) = 0$ if and only if $f(x) \in \mathfrak{q}$, so
+$$
+\ker(\pi \circ f) = f^{-1}(\mathfrak{q}).
+$$
+By the first isomorphism theorem, $A/f^{-1}(\mathfrak{q})$ is isomorphic to the image of $\pi \circ f$, which is a subring of $B/\mathfrak{q}$. Since $\mathfrak{q}$ is prime, $B/\mathfrak{q}$ is an integral domain, and every subring of an integral domain is an integral domain. Hence $A/f^{-1}(\mathfrak{q})$ is an integral domain, so $f^{-1}(\mathfrak{q})$ is prime.
+:::
+
+The same is not true for maximal ideals. If $\mathfrak{n}$ is a maximal ideal of $B$, the argument above only shows that $A/f^{-1}(\mathfrak{n})$ is isomorphic to a subring of a field, and a subring of a field need not be a field. So all we can say is that $f^{-1}(\mathfrak{n})$ is prime.
+
+For example, let $f \colon \mathbb{Z} \to \mathbb{Q}$ be the inclusion and let $\mathfrak{n} = 0$, which is maximal in $\mathbb{Q}$ because $\mathbb{Q}$ is a field. Then $f^{-1}(0) = 0$ is prime in $\mathbb{Z}$ but not maximal.
+
+## Existence of Maximal Ideals
+
+Prime ideals are fundamental to the whole of commutative algebra, so we need to know that there are enough of them. The main result of this section says that every nonzero ring has a maximal ideal, and therefore a prime ideal. The proof uses Zorn's lemma.
+
+### Zorn's Lemma
+
+:::definition{title="Partially Ordered Set"}
+A *partially ordered set* is a set $S$ together with a relation $\leq$ on $S$ such that, for all $x, y, z \in S$:
+
+1. $\leq$ is reflexive: $x \leq x$.
+2. $\leq$ is transitive: if $x \leq y$ and $y \leq z$, then $x \leq z$.
+3. $\leq$ is antisymmetric: if $x \leq y$ and $y \leq x$, then $x = y$.
+:::
+
+:::definition{title="Chains, Upper Bounds and Maximal Elements"}
+Let $S$ be a partially ordered set.
+
+1. A subset $T \subseteq S$ is a *chain* if any two elements of $T$ are comparable: for all $x, y \in T$, we have $x \leq y$ or $y \leq x$.
+2. An element $u \in S$ is an *upper bound* of a subset $T \subseteq S$ if $t \leq u$ for all $t \in T$.
+3. An element $m \in S$ is a *maximal element* of $S$ if there is no $x \in S$ with $m \leq x$ and $m \neq x$.
+:::
+
+Note that a maximal element does not need to be larger than every other element. It only needs to have no element strictly above it.
+
+:::proposition{title="Zorn's Lemma"}
+Let $S$ be a nonempty partially ordered set. If every chain in $S$ has an upper bound in $S$, then $S$ has at least one maximal element.
+:::
+
+We do not prove Zorn's lemma here. It is equivalent to the axiom of choice and to the well-ordering principle, and we take it as an axiom of set theory. For a proof of these equivalences, see for example P. R. Halmos, *Naive Set Theory*.
+
+### Every Nonzero Ring Has a Maximal Ideal
+
+:::proposition{title="Existence of Maximal Ideals"}
+Every ring $A \neq 0$ has at least one maximal ideal.
+:::
+
+:::proof
+Let $\Sigma$ be the set of all ideals $\mathfrak{a}$ of $A$ with $\mathfrak{a} \neq (1)$, partially ordered by inclusion. The maximal elements of $\Sigma$ are exactly the maximal ideals of $A$. Since $A \neq 0$, we have $1 \neq 0$, so $0 \in \Sigma$ and $\Sigma$ is nonempty.
+
+To apply Zorn's lemma, we show that every chain in $\Sigma$ has an upper bound in $\Sigma$. The empty chain has the upper bound $0 \in \Sigma$. So let $(\mathfrak{a}_\alpha)_{\alpha \in I}$ be a nonempty chain in $\Sigma$. This means that for any two indices $\alpha, \beta \in I$, we have $\mathfrak{a}_\alpha \subseteq \mathfrak{a}_\beta$ or $\mathfrak{a}_\beta \subseteq \mathfrak{a}_\alpha$. Let
+$$
+\mathfrak{a} = \bigcup_{\alpha \in I} \mathfrak{a}_\alpha.
+$$
+Then $\mathfrak{a}$ is an ideal of $A$ (see the exercise below). Moreover, $1 \notin \mathfrak{a}$, because $1 \notin \mathfrak{a}_\alpha$ for every $\alpha$. So $\mathfrak{a} \in \Sigma$, and $\mathfrak{a}$ is an upper bound of the chain.
+
+By Zorn's lemma, $\Sigma$ has a maximal element, which is a maximal ideal of $A$.
+:::
+
+:::proposition{title="Unions of Chains of Ideals"}
+Let $(\mathfrak{a}_\alpha)_{\alpha \in I}$ be a nonempty chain of ideals of $A$. Then $\bigcup_{\alpha \in I} \mathfrak{a}_\alpha$ is an ideal of $A$.
+:::
+
+:::proof
+Exercise. *Hint:* if $x \in \mathfrak{a}_\alpha$ and $y \in \mathfrak{a}_\beta$, then both lie in the larger of $\mathfrak{a}_\alpha$ and $\mathfrak{a}_\beta$. Note that a union of two ideals that are not a chain is usually not an ideal: $(2) \cup (3)$ in $\mathbb{Z}$ contains $2$ and $3$ but not $5$.
+:::
+
+:::proposition{title="Maximal Ideals Containing a Given Ideal"}
+If $\mathfrak{a} \neq (1)$ is an ideal of $A$, then there is a maximal ideal of $A$ containing $\mathfrak{a}$.
+:::
+
+:::proof
+Exercise. *Hint:* since $\mathfrak{a} \neq (1)$, the ring $A/\mathfrak{a}$ is nonzero, so it has a maximal ideal. Use the correspondence theorem to pull it back to $A$. Alternatively, repeat the proof above with $\Sigma$ replaced by the set of proper ideals containing $\mathfrak{a}$.
+:::
+
+:::proposition{title="Non-Units Lie in Maximal Ideals"}
+Every non-unit of $A$ is contained in a maximal ideal.
+:::
+
+:::proof
+Exercise. *Hint:* if $x$ is not a unit, then $(x) \neq (1)$.
+:::
+
+In particular, an element of $A$ is a unit if and only if it lies in no maximal ideal.
+
+When $A$ is *Noetherian*, a class of rings we will study later in the series, we can avoid Zorn's lemma. In a Noetherian ring, every nonempty set of ideals has a maximal element, and in particular the set of proper ideals does.
+
+## Local Rings
+
+Some rings have exactly one maximal ideal. Fields are the simplest example, since their only proper ideal is $0$.
+
+:::definition{title="Local Ring"}
+A ring $A$ is a *local ring* if it has exactly one maximal ideal $\mathfrak{m}$. In this case, the field $k = A/\mathfrak{m}$ is called the *residue field* of $A$. We often write $(A, \mathfrak{m})$ or $(A, \mathfrak{m}, k)$ for a local ring.
+:::
+
+:::definition{title="Semi-Local Ring"}
+A ring $A$ is a *semi-local ring* if it has only finitely many maximal ideals.
+:::
+
+The name comes from geometry. The ring of functions defined near a single point of a variety is a local ring, and its maximal ideal consists of the functions that vanish at that point. Local rings let us study a geometric object one point at a time.
+
+To recognize local rings, we need the ideal generated by an ideal and one extra element.
+
+:::proposition{title="Adding an Element to an Ideal"}
+Let $\mathfrak{a}$ be an ideal of $A$ and let $x \in A$. Then
+$$
+\mathfrak{a} + (x) = \{ t + ax : t \in \mathfrak{a},\ a \in A \}
+$$
+is an ideal of $A$. It is the smallest ideal of $A$ containing $\mathfrak{a}$ and $x$.
+:::
+
+:::proof
+Exercise.
+:::
+
+:::proposition{title="Recognizing Local Rings"}
+Let $A$ be a ring.
+
+1. Let $\mathfrak{m} \neq (1)$ be an ideal of $A$ such that every $x \in A \setminus \mathfrak{m}$ is a unit. Then $A$ is a local ring with maximal ideal $\mathfrak{m}$.
+2. Let $\mathfrak{m}$ be a maximal ideal of $A$ such that every element of $1 + \mathfrak{m} = \{ 1 + x : x \in \mathfrak{m} \}$ is a unit. Then $A$ is a local ring.
+:::
+
+:::proof
+1. Let $\mathfrak{a} \neq (1)$ be an ideal of $A$. Then $\mathfrak{a}$ contains no units, since an ideal containing a unit is $(1)$. By hypothesis, every element outside $\mathfrak{m}$ is a unit, so $\mathfrak{a} \subseteq \mathfrak{m}$. Applying this to a maximal ideal $\mathfrak{a}$ gives $\mathfrak{a} = \mathfrak{m}$, since $\mathfrak{m} \neq (1)$. Applying it to $\mathfrak{m}$ itself shows that $\mathfrak{m}$ is maximal: any ideal $\mathfrak{a} \supseteq \mathfrak{m}$ with $\mathfrak{a} \neq (1)$ satisfies $\mathfrak{a} \subseteq \mathfrak{m}$. So $\mathfrak{m}$ is the only maximal ideal of $A$.
+
+2. Let $x \in A \setminus \mathfrak{m}$. Then $\mathfrak{m} + (x)$ is an ideal strictly containing $\mathfrak{m}$, so it equals $(1)$ by maximality of $\mathfrak{m}$. Hence there are $y \in A$ and $t \in \mathfrak{m}$ with $t + xy = 1$. Then $xy = 1 - t$ lies in $1 + \mathfrak{m}$, since $-t \in \mathfrak{m}$, so $xy$ is a unit. It follows that $x$ is a unit, with inverse $y(xy)^{-1}$. So every element outside $\mathfrak{m}$ is a unit, and $A$ is local by part 1.
+:::
+
+For example, if $k$ is a field and $n \geq 1$, then $k[x]/(x^n)$ is a local ring with maximal ideal $(x)$ and residue field $k$. Similarly, for a prime $p$, the ring $\mathbb{Z}/p^n\mathbb{Z}$ is local with maximal ideal $(p)$ and residue field $\mathbb{F}_p$. (Exercise: use part 1 of the proposition.)
+
+## Examples
+
+### The Integers
+
+Every ideal of $\mathbb{Z}$ is of the form $(m) = m\mathbb{Z}$ for a unique integer $m \geq 0$. (Exercise: if $\mathfrak{a} \neq 0$, let $m$ be the smallest positive element of $\mathfrak{a}$ and use division with remainder.)
+
+:::proposition{title="Prime and Maximal Ideals of the Integers"}
+Let $m \geq 0$ be an integer.
+
+1. The ideal $(m)$ of $\mathbb{Z}$ is prime if and only if $m = 0$ or $m$ is a prime number.
+2. The ideal $(m)$ is maximal if and only if $m$ is a prime number.
+:::
+
+:::proof
+Exercise. *Hint:* use the result from Part 3 that $\mathbb{Z}/n\mathbb{Z}$ is a field if and only if it is an integral domain, if and only if $n$ is prime.
+:::
+
+So for a prime number $p$, the quotient $\mathbb{Z}/(p) = \mathbb{F}_p$ is the field with $p$ elements. The prime ideals of $\mathbb{Z}$ are $0$ and the ideals $(p)$, and all of them except $0$ are maximal.
+
+### Polynomial Rings
+
+Let $k$ be a field and $A = k[x_1, \ldots, x_n]$. The ring $A$ has unique factorization: every nonzero non-unit is a product of irreducible polynomials, unique up to order and multiplication by nonzero constants. We will not prove this here.
+
+:::proposition{title="Irreducible Polynomials Give Prime Ideals"}
+Let $f \in k[x_1, \ldots, x_n]$ be an irreducible polynomial. Then the principal ideal $(f)$ is prime.
+:::
+
+:::proof
+Exercise. *Hint:* by unique factorization, if $f$ divides $gh$, then $f$ appears in the factorization of $g$ or of $h$.
+:::
+
+When $n = 1$, the situation is the same as for $\mathbb{Z}$: every ideal of $k[x]$ is principal, and the nonzero prime ideals $(f)$, with $f$ irreducible, are all maximal. We will see why in the next subsection.
+
+When $n > 1$, things are different. Consider the evaluation homomorphism
+$$
+\operatorname{ev}_0 \colon k[x_1, \ldots, x_n] \to k, \qquad f \mapsto f(0, \ldots, 0).
+$$
+It is surjective, and its kernel is the ideal $\mathfrak{m} = (x_1, \ldots, x_n)$ of polynomials with zero constant term. By the first isomorphism theorem, $A/\mathfrak{m} \cong k$, which is a field, so $\mathfrak{m}$ is maximal. However:
+
+- $\mathfrak{m}$ is not a principal ideal when $n > 1$. In fact, it needs at least $n$ generators.
+- The ideal $(x_1)$ is prime, since $x_1$ is irreducible, but it is not maximal, since $(x_1) \subsetneq \mathfrak{m} \subsetneq (1)$.
+
+Geometrically, $\mathfrak{m}$ corresponds to the origin in $k^n$, while $(x_1)$ corresponds to the hyperplane $x_1 = 0$, which contains the origin. Larger prime ideals correspond to smaller geometric objects.
+
+### Principal Ideal Domains
+
+:::definition{title="Principal Ideal Domain"}
+A *principal ideal domain* (PID) is an integral domain in which every ideal is principal.
+:::
+
+Examples are $\mathbb{Z}$ and $k[x]$ for a field $k$. The polynomial ring $k[x_1, \ldots, x_n]$ with $n > 1$ is not a PID, as we saw above.
+
+:::proposition{title="Nonzero Primes in a PID Are Maximal"}
+Let $A$ be a principal ideal domain. Then every nonzero prime ideal of $A$ is maximal.
+:::
+
+:::proof
+Let $(x) \neq 0$ be a prime ideal of $A$, and let $(y)$ be an ideal with $(x) \subseteq (y)$. Every ideal of $A$ has this form, since $A$ is a PID. We show that $(y) = (x)$ or $(y) = (1)$.
+
+Since $x \in (y)$, we can write $x = yz$ for some $z \in A$. Then $yz = x \in (x)$, and since $(x)$ is prime, $y \in (x)$ or $z \in (x)$.
+
+If $y \in (x)$, then $(y) \subseteq (x)$, so $(y) = (x)$.
+
+If $z \in (x)$, write $z = tx$ for some $t \in A$. Then $x = yz = ytx$, so $x(1 - yt) = 0$. Since $x \neq 0$ and $A$ is an integral domain, $yt = 1$. So $y$ is a unit and $(y) = (1)$.
+:::
+
+So in a principal ideal domain such as $\mathbb{Z}$ or $k[x]$, the prime ideals are $0$ and the maximal ideals, and nothing else.
