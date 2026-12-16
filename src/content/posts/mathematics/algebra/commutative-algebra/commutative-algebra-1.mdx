@@ -52,3 +52,36 @@ $$
 :::
 
 In commutative algebra and algebraic geometry, the word *ring* always means a *commutative unital ring*. Unless stated otherwise, every ring $A$ is assumed to be commutative and to have an identity element $1$. A ring homomorphism $f \colon A \to B$ is also assumed to preserve identities: $f(1_A) = 1_B$.
+
+:::definition{title="Ring Homomorphism"}
+Let $A$ and $B$ be rings. A *ring homomorphism* is a map $f \colon A \to B$ such that, for all $x, y \in A$:
+
+1. $f$ respects addition: $f(x + y) = f(x) + f(y)$.
+2. $f$ respects multiplication: $f(xy) = f(x)f(y)$.
+3. $f$ respects the identity: $f(1) = 1$.
+:::
+
+In other words, $f$ respects addition, multiplication and the identity element. Condition 1 says that $f$ is a homomorphism of abelian groups $(A, +) \to (B, +)$, so $f$ also satisfies
+$$
+f(0) = 0, \qquad f(-x) = -f(x), \qquad f(x - y) = f(x) - f(y)
+$$
+for all $x, y \in A$. Indeed, $f(0) = f(0 + 0) = f(0) + f(0)$, and adding $-f(0)$ to both sides gives $f(0) = 0$. Then $f(x) + f(-x) = f(x + (-x)) = f(0) = 0$, so $f(-x) = -f(x)$. Finally, $f(x - y) = f(x) + f(-y) = f(x) - f(y)$.
+
+:::definition{title="Subring"}
+Let $A$ be a ring. A subset $S \subseteq A$ is a *subring* of $A$ if:
+
+1. $S$ is closed under addition: $x + y \in S$ for all $x, y \in S$.
+2. $S$ is closed under additive inverses: $-x \in S$ for all $x \in S$.
+3. $S$ is closed under multiplication: $xy \in S$ for all $x, y \in S$.
+4. $S$ contains the identity element of $A$: $1 \in S$.
+:::
+
+A subring $S$ is itself a ring under the operations it inherits from $A$, and the inclusion map $\iota \colon S \to A$, $\iota(x) = x$, is a ring homomorphism.
+
+:::proposition{title="Composition of Ring Homomorphisms"}
+If $f \colon A \to B$ and $g \colon B \to C$ are ring homomorphisms, then their composition $g \circ f \colon A \to C$ is a ring homomorphism.
+:::
+
+:::proof
+Exercise.
+:::
