@@ -1,0 +1,231 @@
+---
+title: "Commutative Algebra - 3"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-16T15:01:00+02:00
+modDatetime: 2026-12-16T15:02:00+02:00
+description: "Zero-divisors, nilpotent elements, units and fields."
+tags:
+  - mathematics
+  - commutative-algebra
+featured: false
+draft: false
+---
+
+## Introduction
+
+In [Part 2](https://antoniococan.github.io/blogcocan/posts/mathematics/algebra/commutative-algebra/commutative-algebra-2/) we introduced ideals and quotient rings. Quotient rings can behave very differently from the rings we know best. In $\mathbb{Z}$, a product of two nonzero integers is never zero, but in $\mathbb{Z}/6\mathbb{Z}$ we have $[2] \cdot [3] = [6] = [0]$. In $\mathbb{Z}/4\mathbb{Z}$, the nonzero element $[2]$ even satisfies $[2]^2 = [0]$.
+
+In this post we give names to these phenomena: *zero-divisors*, *nilpotent elements* and *units*. They lead to the two most important classes of rings, *integral domains* and *fields*. We finish with a characterization of fields in terms of their ideals, which shows that ideals are the right tool for studying rings.
+
+Throughout, as always, every ring is commutative with an identity element $1$.
+
+## Zero-Divisors and Integral Domains
+
+In $\mathbb{Z}$, and in any field, we can cancel nonzero factors: if $ax = ay$ and $a \neq 0$, then $x = y$. This is equivalent to the statement that a product of nonzero elements is nonzero, since $ax = ay$ means $a(x - y) = 0$. Many basic arguments, such as solving equations by factoring, depend on this property. The example of $\mathbb{Z}/6\mathbb{Z}$ shows that it fails in general, so we isolate the elements that cause it to fail.
+
+:::definition{title="Zero-Divisor"}
+Let $A$ be a ring. An element $x \in A$ is a *zero-divisor* if it "divides $0$", that is, if there is an element $y \in A$ with $y \neq 0$ and
+$$
+xy = 0.
+$$
+:::
+
+If $A \neq 0$, then $0$ is always a zero-divisor, since $0 \cdot 1 = 0$ and $1 \neq 0$. The interesting question is whether $A$ has any *nonzero* zero-divisors. For example, $[2]$ and $[3]$ are nonzero zero-divisors in $\mathbb{Z}/6\mathbb{Z}$.
+
+:::definition{title="Integral Domain"}
+A ring $A$ is an *integral domain* (or simply a *domain*) if:
+
+1. $1 \neq 0$ in $A$.
+2. $A$ has no nonzero zero-divisors: for all $x, y \in A$, if $xy = 0$, then $x = 0$ or $y = 0$.
+:::
+
+The condition $1 \neq 0$ excludes the zero ring. Note that $1 = 0$ in $A$ if and only if $A = 0$, since then $x = x \cdot 1 = x \cdot 0 = 0$ for every $x \in A$.
+
+:::proposition{title="Cancellation Law"}
+Let $A$ be a ring with $1 \neq 0$. Then $A$ is an integral domain if and only if the cancellation law holds: for all $a, x, y \in A$ with $a \neq 0$,
+$$
+ax = ay \implies x = y.
+$$
+:::
+
+:::proof
+Exercise.
+:::
+
+Here are some examples.
+
+- $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$ and $\mathbb{C}$ are integral domains.
+- If $k$ is a field and $x_1, \ldots, x_n$ are indeterminates, then the polynomial ring $k[x_1, \ldots, x_n]$ is an integral domain.
+- $\mathbb{Z}/6\mathbb{Z}$ is not an integral domain, and neither is the product ring $\mathbb{Z} \times \mathbb{Z}$, where $(1, 0) \cdot (0, 1) = (0, 0)$.
+
+:::proposition{title="Polynomial Rings over a Domain"}
+If $A$ is an integral domain, then so is $A[x]$. Consequently, $A[x_1, \ldots, x_n]$ is an integral domain for every $n$.
+:::
+
+:::proof
+Exercise. *Hint:* if $f, g \in A[x]$ are nonzero with leading coefficients $a$ and $b$, then the leading coefficient of $fg$ is $ab \neq 0$. For several variables, use induction and $A[x_1, \ldots, x_n] = A[x_1, \ldots, x_{n-1}][x_n]$.
+:::
+
+:::proposition{title="Subrings of Domains"}
+Every subring of an integral domain is an integral domain.
+:::
+
+:::proof
+Exercise.
+:::
+
+## Nilpotent Elements
+
+In $\mathbb{Z}/4\mathbb{Z}$, the element $[2]$ is nonzero but $[2]^2 = 0$. Elements like this are an extreme form of zero-divisor.
+
+:::definition{title="Nilpotent Element"}
+Let $A$ be a ring. An element $x \in A$ is *nilpotent* if $x^n = 0$ for some integer $n > 0$.
+:::
+
+For example, $[2] \in \mathbb{Z}/4\mathbb{Z}$ is nilpotent, and so is the class of $x$ in $k[x]/(x^n)$. An integral domain has no nonzero nilpotent elements: if $x^n = 0$ with $n$ minimal and $n \geq 2$, then $x \cdot x^{n-1} = 0$ with both factors nonzero.
+
+From the point of view of algebraic geometry, nilpotent elements are very important. In the ring of functions on a variety, a function that vanishes everywhere is zero. A nilpotent element behaves like a nonzero function whose values are all zero. For example, in $k[\varepsilon] = k[x]/(x^2)$ we can think of $\varepsilon$ as an "infinitesimal": it is nonzero, but $\varepsilon^2 = 0$. Rings with nilpotent elements are allowed in the theory of schemes, and they are one of the main reasons why schemes are more flexible than varieties.
+
+:::proposition{title="Nilpotent Elements Are Zero-Divisors"}
+Let $A \neq 0$ be a ring. Then every nilpotent element of $A$ is a zero-divisor.
+:::
+
+:::proof
+Let $x \in A$ be nilpotent, and let $n > 0$ be the smallest integer with $x^n = 0$. If $n = 1$, then $x = 0$, which is a zero-divisor since $A \neq 0$. If $n \geq 2$, then $y = x^{n-1}$ is nonzero by minimality of $n$, and $xy = x^n = 0$. So $x$ is a zero-divisor.
+:::
+
+The converse is false in general. In $\mathbb{Z}/6\mathbb{Z}$ the element $[2]$ is a zero-divisor, since $[2] \cdot [3] = 0$, but it is not nilpotent, since $[2]^n = [2^n]$ and $6$ never divides $2^n$.
+
+## Units
+
+In $\mathbb{Z}$, the only elements that divide $1$ are $1$ and $-1$. In $\mathbb{Q}$, every nonzero element divides $1$. Elements that divide $1$ are the ones we can divide by.
+
+:::definition{title="Unit"}
+Let $A$ be a ring. An element $x \in A$ is a *unit* if it "divides $1$", that is, if there is an element $y \in A$ with
+$$
+xy = 1.
+$$
+:::
+
+:::proposition{title="Inverses Are Unique"}
+Let $x \in A$ be a unit. Then there is exactly one $y \in A$ with $xy = 1$.
+:::
+
+:::proof
+Suppose $xy = 1$ and $xy' = 1$. Then
+$$
+y = y \cdot 1 = y(xy') = (yx)y' = 1 \cdot y' = y'.
+$$
+:::
+
+We call this element the *inverse* of $x$ and write it as $x^{-1}$.
+
+:::proposition{title="The Group of Units"}
+Let $A$ be a ring. The set of units of $A$,
+$$
+A^\times = \{ x \in A : x \text{ is a unit} \},
+$$
+is an abelian group under multiplication.
+:::
+
+:::proof
+Exercise. *Hint:* check that $1 \in A^\times$, that $xy \in A^\times$ with $(xy)^{-1} = y^{-1}x^{-1}$ when $x, y \in A^\times$, and that $x^{-1} \in A^\times$ when $x \in A^\times$.
+:::
+
+Here are some examples.
+
+- $\mathbb{Z}^\times = \{1, -1\}$.
+- If $k$ is a field, then $k[x]^\times = k^\times$: the units of $k[x]$ are the nonzero constant polynomials. (Exercise: compare degrees.)
+- $(\mathbb{Z}/n\mathbb{Z})^\times = \{ [a] : \gcd(a, n) = 1 \}$. (Exercise: use Bézout's identity.)
+- In $k[x]/(x^2)$, the element $1 + \varepsilon$ is a unit with inverse $1 - \varepsilon$, since $(1 + \varepsilon)(1 - \varepsilon) = 1 - \varepsilon^2 = 1$.
+
+:::proposition{title="Units Are Not Zero-Divisors"}
+Let $A \neq 0$ be a ring. Then no unit of $A$ is a zero-divisor.
+:::
+
+:::proof
+Exercise.
+:::
+
+### Units and Principal Ideals
+
+Recall from the previous post that for $x \in A$, the *principal ideal* generated by $x$ is the set of multiples of $x$,
+$$
+(x) = Ax = \{ ax : a \in A \}.
+$$
+In particular, $(1) = A$, and the zero ideal $(0) = \{0\}$ is usually denoted by $0$. Units can be recognized from the ideals they generate.
+
+:::proposition{title="Units and Principal Ideals"}
+Let $x \in A$. Then $x$ is a unit if and only if $(x) = (1) = A$.
+:::
+
+:::proof
+Exercise. *Hint:* $(x) = A$ if and only if $1 \in (x)$.
+:::
+
+This is a first example of a general theme: properties of elements can often be expressed as properties of ideals. Ideals are easier to work with, because they behave well under homomorphisms and quotients.
+
+## Fields
+
+:::definition{title="Field"}
+A ring $A$ is a *field* if:
+
+1. $1 \neq 0$ in $A$.
+2. Every nonzero element of $A$ is a unit: for each $x \in A$ with $x \neq 0$, there is a $y \in A$ with $xy = 1$.
+:::
+
+Equivalently, $A$ is a field if $A^\times = A \setminus \{0\}$ and $A \neq 0$. Examples are $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$ and $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$ for a prime $p$.
+
+:::proposition{title="Fields Are Integral Domains"}
+Every field is an integral domain.
+:::
+
+:::proof
+Exercise. *Hint:* use the proposition that units are not zero-divisors.
+:::
+
+The converse is false: $\mathbb{Z}$ is an integral domain but not a field, since $2$ has no inverse in $\mathbb{Z}$. For finite rings, however, the two notions agree.
+
+:::proposition{title="Finite Integral Domains"}
+Every finite integral domain is a field.
+:::
+
+:::proof
+Exercise. *Hint:* for $a \neq 0$, the map $A \to A$, $x \mapsto ax$, is injective by the cancellation law, hence surjective because $A$ is finite. So $ax = 1$ for some $x$.
+:::
+
+:::proposition{title="Quotients of the Integers"}
+Let $n \geq 2$. The following are equivalent:
+
+1. $\mathbb{Z}/n\mathbb{Z}$ is a field.
+2. $\mathbb{Z}/n\mathbb{Z}$ is an integral domain.
+3. $n$ is prime.
+:::
+
+:::proof
+Exercise.
+:::
+
+## A Characterization of Fields
+
+A field has very few ideals, and this property characterizes fields. It also has strong consequences for homomorphisms out of a field.
+
+:::proposition{title="Characterization of Fields"}
+Let $A \neq 0$ be a ring. Then the following are equivalent:
+
+1. $A$ is a field.
+2. The only ideals of $A$ are $0$ and $(1)$.
+3. Every ring homomorphism from $A$ to a nonzero ring $B$ is injective.
+:::
+
+:::proof
+1 $\Rightarrow$ 2. Let $\mathfrak{a} \neq 0$ be an ideal of $A$. Then $\mathfrak{a}$ contains some nonzero element $x$. Since $A$ is a field, $x$ is a unit, so $(1) = (x) \subseteq \mathfrak{a}$. Hence $\mathfrak{a} = (1)$.
+
+2 $\Rightarrow$ 3. Let $\phi \colon A \to B$ be a ring homomorphism, with $B \neq 0$. Then $\phi(1) = 1 \neq 0$ in $B$, so $1 \notin \ker \phi$, and therefore $\ker \phi \neq (1)$. Since $\ker \phi$ is an ideal of $A$, statement 2 gives $\ker \phi = 0$. Hence $\phi$ is injective.
+
+3 $\Rightarrow$ 1. Let $x \in A$ be an element that is not a unit. We show that $x = 0$. Since $x$ is not a unit, $(x) \neq (1)$, so $B = A/(x)$ is not the zero ring. Let $\phi \colon A \to B$ be the quotient map, which has kernel $(x)$. By statement 3, $\phi$ is injective, so $(x) = \ker \phi = 0$. Hence $x = 0$. So every nonzero element of $A$ is a unit, and since $A \neq 0$, $A$ is a field.
+:::
+
+Statement 3 has a useful consequence. If $k$ is a field and $\phi \colon k \to B$ is a ring homomorphism to a nonzero ring, then $\phi$ identifies $k$ with the subring $\phi(k) \subseteq B$. For example, every homomorphism from one field to another is injective, so it can be viewed as a field extension.
+
+The proof of 3 $\Rightarrow$ 1 is a typical use of quotient rings. To show that $x = 0$, we build the ring $A/(x)$ in which $x$ becomes zero, and use the hypothesis on this ring.
