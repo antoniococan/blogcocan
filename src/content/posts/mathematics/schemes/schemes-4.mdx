@@ -71,7 +71,25 @@ for all open subsets $V \subseteq U,$ with the restriction maps of $\mathscr{O}_
 
 :::
 
-Since an open subset of $U$ is also open in $X,$ this makes sense. Moreover, the stalks do not change: $(\mathscr{O}_X|_U)_x = \mathscr{O}_{X, x}$ for all $x \in U.$ In particular, if $(X, \mathscr{O}_X)$ is a locally ringed space, then so is $(U, \mathscr{O}_X|_U).$
+Since an open subset of $U$ is also open in $X,$ this makes sense.
+
+:::lemma
+
+Let $(X, \mathscr{O}_X)$ be a ringed space, $U \subseteq X$ open and $x \in U.$ Then the stalks agree,
+
+$$
+(\mathscr{O}_X|_U)_x = \mathscr{O}_{X, x}.
+$$
+
+In particular, if $(X, \mathscr{O}_X)$ is a locally ringed space, then so is $(U, \mathscr{O}_X|_U).$
+
+:::
+
+:::proof
+
+Germs in $(\mathscr{O}_X|_U)_x$ are classes of pairs $(V, s)$ with $x \in V \subseteq U$ open, and germs in $\mathscr{O}_{X, x}$ are classes of pairs $(V, s)$ with $x \in V \subseteq X$ open. Every pair of the second kind is equivalent to a pair of the first kind, namely $(V \cap U, s|_{V \cap U}),$ and two pairs of the first kind are equivalent in $(\mathscr{O}_X|_U)_x$ if and only if they are equivalent in $\mathscr{O}_{X, x},$ since in both cases this means that they agree on some smaller open neighbourhood of $x,$ which we may take inside $U.$ So the map $[(V, s)] \mapsto [(V, s)]$ is a bijection, and it is clearly a ring homomorphism.
+
+:::
 
 :::definition
 
@@ -89,3 +107,117 @@ A *morphism of schemes* $(f, f^{\#}) \colon (X, \mathscr{O}_X) \rightarrow (Y, \
 
 :::
 
+
+## Open Subschemes
+
+By definition, a scheme is covered by affine open subsets. In this section we show that much more is true: every open subset of a scheme is again a scheme, and the affine open subsets form a base of the topology. The key point is that a distinguished open subset $\mathbb{D}(f)$ of an affine scheme $\operatorname{Spec} A$ is itself affine, namely isomorphic to $\operatorname{Spec} A_f.$ In [Part 2](https://antoniococan.github.io/blogcocan/posts/mathematics/schemes/schemes-2/) we showed this on the level of topological spaces, and now we add the structure sheaves.
+
+Recall from [Part 3](https://antoniococan.github.io/blogcocan/posts/mathematics/schemes/schemes-3/) that $\mathbb{D}(g) \subseteq \mathbb{D}(f)$ if and only if $g^m = fb$ for some $m \geq 1$ and $b \in A,$ and that in this case the restriction map is
+
+$$
+\rho^{\mathbb{D}(f)}_{\mathbb{D}(g)} \colon A_f \rightarrow A_g, \qquad \frac{a}{f^n} \mapsto \frac{ab^n}{g^{mn}}.
+$$
+
+:::lemma
+
+Let $A$ be a ring and $f, g \in A$ with $\mathbb{D}(g) \subseteq \mathbb{D}(f),$ say $g^m = fb.$ Then
+
+$$
+\beta \colon A_g \rightarrow (A_f)_{g/1}, \qquad \frac{a}{g^j} \mapsto \frac{a/1}{(g/1)^j}
+$$
+
+is an isomorphism of rings, with inverse
+
+$$
+\alpha \colon (A_f)_{g/1} \rightarrow A_g, \qquad \frac{a/f^i}{(g/1)^j} \mapsto \frac{ab^i}{g^{mi + j}}.
+$$
+
+:::
+
+:::proof
+
+The ring homomorphism $A \rightarrow (A_f)_{g/1},$ $a \mapsto (a/1)/1,$ sends $g$ to a unit, so it induces the ring homomorphism $\beta$ by the universal property of the localization $A_g.$ Similarly, the restriction map $\rho = \rho^{\mathbb{D}(f)}_{\mathbb{D}(g)} \colon A_f \rightarrow A_g$ is a ring homomorphism sending $g/1$ to the unit $g/1$ of $A_g,$ so it induces a ring homomorphism $(A_f)_{g/1} \rightarrow A_g,$ which is $\alpha,$ since $\alpha((a/f^i)/(g/1)^j) = \rho(a/f^i) \cdot g^{-j}.$
+
+We check that they are inverse to each other. First,
+
+$$
+\alpha \Big( \beta \Big( \frac{a}{g^j} \Big) \Big) = \alpha \Big( \frac{a/1}{(g/1)^j} \Big) = \frac{a}{g^j}.
+$$
+
+Second,
+
+$$
+\beta \Big( \alpha \Big( \frac{a/f^i}{(g/1)^j} \Big) \Big) = \frac{ab^i/1}{(g/1)^{mi + j}},
+$$
+
+and this equals $\frac{a/f^i}{(g/1)^j}$ in $(A_f)_{g/1},$ because in $A_f$ we have
+
+$$
+\frac{a}{f^i} \cdot \frac{g^{mi}}{1} = \frac{a (fb)^i}{f^i} = \frac{ab^i}{1}.
+$$
+
+:::
+
+:::theorem
+
+Let $A$ be a ring, $f \in A$ and $\iota \colon A \rightarrow A_f$ the localization map. Then $\operatorname{Spec}_{\iota}$ induces an isomorphism of locally ringed spaces
+
+$$
+(\operatorname{Spec} A_f, \mathscr{O}_{\operatorname{Spec} A_f}) \cong (\mathbb{D}(f), \mathscr{O}_{\operatorname{Spec} A}|_{\mathbb{D}(f)}).
+$$
+
+In particular, every distinguished open subset $\mathbb{D}(f)$ of $\operatorname{Spec} A$ is an affine open subset.
+
+:::
+
+:::proof
+
+Write $h = \operatorname{Spec}_{\iota}.$ By Part 2, $h$ is a homeomorphism of $\operatorname{Spec} A_f$ onto $\mathbb{D}(f),$ since the primes of $A$ disjoint from $\{ 1, f, f^2, \ldots \}$ are exactly those not containing $f.$ Moreover, $h^{-1}(\mathbb{D}(g)) = \mathbb{D}(g/1)$ for every $g \in A.$
+
+The distinguished open subsets $\mathbb{D}(g) \subseteq \mathbb{D}(f)$ form a base of the topology of $\mathbb{D}(f).$ For each of them the lemma gives a ring isomorphism
+
+$$
+\beta_g \colon \mathscr{O}_{\operatorname{Spec} A}(\mathbb{D}(g)) = A_g \rightarrow (A_f)_{g/1} = \mathscr{O}_{\operatorname{Spec} A_f}(\mathbb{D}(g/1)) = \mathscr{O}_{\operatorname{Spec} A_f}(h^{-1}(\mathbb{D}(g))).
+$$
+
+These isomorphisms are compatible with the restriction maps. Indeed, let $\mathbb{D}(g') \subseteq \mathbb{D}(g) \subseteq \mathbb{D}(f)$ with $g'^l = gc.$ Restricting first and then applying $\beta_{g'}$ sends $a/g^j$ to $\frac{ac^j/1}{(g'/1)^{lj}}.$ Applying $\beta_g$ first and then restricting in $A_f,$ where $(g'/1)^l = (g/1)(c/1),$ sends $a/g^j$ to the same element.
+
+So the $\beta_g$ form an isomorphism between the two sheaves on the base of distinguished open subsets of $\mathbb{D}(f).$ Since a sheaf is determined by its values on a base, as in Part 3, we obtain for every open $W \subseteq \mathbb{D}(f)$ a ring isomorphism
+
+$$
+\mathscr{O}_{\operatorname{Spec} A}(W) \cong \mathscr{O}_{\operatorname{Spec} A_f}(h^{-1}(W)),
+$$
+
+compatible with the restriction maps. Together with the homeomorphism $h,$ this is an isomorphism of ringed spaces. On stalks it induces isomorphisms, and an isomorphism of local rings is a local homomorphism, so it is an isomorphism of locally ringed spaces.
+
+:::
+
+:::corollary
+
+Let $X$ be a scheme.
+
+1. The affine open subsets of $X$ form a base of the topology of $X.$
+
+2. For every open subset $U \subseteq X,$ the locally ringed space $(U, \mathscr{O}_X|_U)$ is a scheme.
+
+:::
+
+:::proof
+
+1. Let $W \subseteq X$ be open and $x \in W.$ Choose an affine open subset $U$ containing $x$ and an isomorphism $\varphi \colon (U, \mathscr{O}_X|_U) \rightarrow (\operatorname{Spec} A, \mathscr{O}_{\operatorname{Spec} A}).$ The set $\varphi(W \cap U)$ is open and contains $\varphi(x),$ so it contains some distinguished open set $\mathbb{D}(f)$ with $\varphi(x) \in \mathbb{D}(f).$ Then $V := \varphi^{-1}(\mathbb{D}(f))$ is an open neighbourhood of $x$ contained in $W,$ and $\varphi$ restricts to an isomorphism
+
+   $$
+   (V, \mathscr{O}_X|_V) \cong (\mathbb{D}(f), \mathscr{O}_{\operatorname{Spec} A}|_{\mathbb{D}(f)}) \cong (\operatorname{Spec} A_f, \mathscr{O}_{\operatorname{Spec} A_f})
+   $$
+
+   by the theorem. So $V$ is an affine open subset with $x \in V \subseteq W.$
+
+2. $(U, \mathscr{O}_X|_U)$ is a locally ringed space by the lemma on stalks. By 1., every point of $U$ has an affine open neighbourhood $V \subseteq U,$ and $(\mathscr{O}_X|_U)|_V = \mathscr{O}_X|_V.$
+
+:::
+
+:::definition
+
+Let $X$ be a scheme and $U \subseteq X$ an open subset. The scheme $(U, \mathscr{O}_X|_U)$ is called an *open subscheme* of $X.$
+
+:::
