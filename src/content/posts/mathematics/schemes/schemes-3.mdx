@@ -1,10 +1,9 @@
-
 ---
-title: "Schemes - 3"
+title: "Schemes - 2"
 author: "Antonio Cocan"
-pubDatetime: 2026-12-13T18:13:00+02:00
-modDatetime: 2026-12-13T18:15:00+02:00
-description: "Adding sheaf of rings on Spec."
+pubDatetime: 2026-12-13T18:11:00+02:00
+modDatetime: 2026-12-13T18:12:00+02:00
+description: "Placing the Zariski topology onto Spec."
 tags:
   - mathematics
   - algebraic-geometry
@@ -14,150 +13,493 @@ draft: false
 
 ## Introduction
 
-In [Part 2](https://antoniococan.github.io/blogcocan/posts/mathematics/schemes/schemes-2/) we 
+In [Part 1](https://antoniococan.github.io/blogcocan/posts/mathematics/schemes/schemes-1/) we started building the spectrum of a ring $A.$ Thus far this is a set $\operatorname{Spec} A$ which is the collection of all prime ideals of $A.$
 
-## The Spectrum As A Ringed Space
+In this post we will place a topology onto $\operatorname{Spec} A,$ known as the *Zariski topology*. For motivation, let us consider as analogy the case when we are solving a system of polynomials $f_1, \ldots, f_r \in k[x_1, \ldots, x_n]$ over an algebraically closed field $k.$ In this setting, a closed subset of $k^n$ is the set of all points such that $f_1 = \ldots = f_r = 0.$
 
-Since a sheaf on a base of the topology determines a sheaf on the whole space, unique up to unique isomorphism, it suffices to define a sheaf on its base. Since the distinguished open subsets $\mathbb{D}(f)$ are a topological base for the Zariski topology on $\operatorname{Spec} A,$ we are going to define the sheaf on the base.
+Thus the functions are in the ring $k[x_1, \ldots, x_n].$ This inspires us to think of elements of an arbitrary ring $A$ as functions on $\operatorname{Spec} A.$ We then ought to define the closed subsets to be vanishing sets of elements of $A.$ But what does it mean for a *function* in $A$ to vanish at a point in $\operatorname{Spec} A?$
 
-For the motivation of the definition, consider the case of rational functions $g/s$ on an open subset $U.$ We should be allowed to divide by any function that is nowhere zero on $U,$ since $g/s$ makes sense at every point of $U$ exactly when $s$ doesn't vanish there.
+In the classical setting, a polynomial $f$ vanishes 
 
-Thus we want fractions $g/s$ so that $g, s \in A$ but $s$ does not vanish on $\mathbb{D}(f),$ i.e. we want to be able to divide by $s$ on $\mathbb{D}(f).$ For this consider the multiplicative subset $S_{\mathbb{D}(f)} = \{ s \in A : s \text{ is nowhere zero on } \mathbb{D}(f) \}.$
+## The Spectrum As A Topological Space
+
+Recall that an ideal $\mathfrak{p} \subset A$ is prime if and only if $A / \mathfrak{p}$ is an integral domain. Further, the ring of fractions of an integral domain is a field. Consequently, for a prime $\mathfrak{p}$ we have that $\operatorname{Frac} A/\mathfrak{p}$ is a field. This will be the field in which we evaluate functions.
 
 :::definition
 
-Let $A$ be a ring. We define the *structure sheaf of* $\operatorname{Spec} A$ on distinguished open sets $\mathbb{D}(f)$ to be the localization
+For $\mathfrak{p} \in \operatorname{Spec} A$ we define the *residue field* $\kappa(\mathfrak{p})$ by
 
 $$
-\mathscr{O}_{\operatorname{Spec} A}(\mathbb{D}(f)) := S_{\mathbb{D}(f)}^{-1}A = \Big \{ \frac{a}{s} : a \in A, s \in S_{\mathbb{D}(f)} \Big \}
+\kappa(\mathfrak{p}) := \operatorname{Frac} A/\mathfrak{p}.
 $$
 
-at the multiplicative subset $S_{\mathbb{D}(f)} = \{ s \in A : s(\mathfrak{p}) \neq 0, \forall \mathfrak{p} \in \mathbb{D}(f) \}.$
-
-:::
-
-:::proposition
-
-Let $f, s \in A.$ The following are equivalent.
-
-1. $s$ does not vanish on $\mathbb{D}(f).$
-
-2. $\mathbb{D}(f) \subseteq \mathbb{D}(s).$
-
-3. $f \in \sqrt{\langle s \rangle}.$
-
-4. $s/1$ is invertible in $A_f = S^{-1}_{f}A.$
-
-:::
-
-:::proof
-
-:::
-
-:::proposition
-
-We have that
-
-$$
-\mathscr{O}_{\operatorname{Spec} A}(\mathbb{D}(f)) \cong A_{f}
-$$
-
-via isomorphism $\iota \colon A_f \rightarrow \mathscr{O}_{\operatorname{Spec} A}(\mathbb{D}(f))$ given by $g/f^{m} \mapsto g/f^{m}.$
-
-:::
-
-:::proof
-
-:::
-
-Henceforth we identify
-
-$$
-\boxed{\mathscr{O}_{\operatorname{Spec} A}(\mathbb{D}(f)) = A_f}
-$$
-
-We now want to define restriction morphisms. Let $\mathbb{D}(g) \subseteq \mathbb{D}(f)$ and we want to define $\rho^{\mathbb{D}(f)}_{\mathbb{D}(g)} \colon A_f \rightarrow A_g.$ Recall that $\mathbb{D}(g) \subseteq \mathbb{D}(f) \iff g \in \sqrt{\langle f \rangle} \iff g^m = fb.$
-
-Hence we define
+For any $f \in A$ we define *the value* $f(\mathfrak{p})$ of $f$ at $\mathfrak{p}$ to be the image of $f$ under the composite ring homomorphism
 
 $$
 \begin{aligned}
-\rho^{\mathbb{D}(f)}_{\mathbb{D}(g)} \colon & A_f \rightarrow A_g, \\
-& \frac{a}{f^n} \mapsto \rho^{\mathbb{D}(f)}_{\mathbb{D}(g)} \Big ( \frac{a}{f^n} \Big ) = \frac{ab^n}{g^{mn}}.
+&A \rightarrow A/\mathfrak{p} \rightarrow \operatorname{Frac} A/\mathfrak{p} \\
+& f \mapsto \bar f = f + \mathfrak{p} \mapsto \frac{\bar f}{\bar 1} = \frac{f + \mathfrak{p}}{1 + \mathfrak{p}}.
 \end{aligned}
 $$
 
-To prove that the above is a sheaf on $\operatorname{Spec} A$ we will use a tool which is the algebraic analogue of partitions of unity.
-
-:::proposition{title="Algebraic Partitions of Unity"}
-
-Let $f \in A$ and $f_i \in A$ for $i \in I$. Then
-
-$$\mathbb D(f) \subseteq \bigcup_{i \in I} \mathbb D(f_i) \iff f \in \sqrt{\langle f_i : i \in I \rangle}.$$
-
-In that case, for every $k \geq 1$ there exist a finite subset $F \subseteq I$, an integer $M \geq 1$ and elements $t_i \in A$ such that
-
-$$f^M = \sum_{i \in F} t_i f_i^k .$$
-
-In particular, $\mathbb D(f) = \bigcup_{i \in F} \mathbb D(f_i)$ if also $\mathbb D(f_i) \subseteq \mathbb D(f)$ for all $i$, and in $A_f$ we have $1 = \sum_{i \in F} \frac{t_i}{f^M} f_i^k$.
-
-:::
-
-:::proof
-
-:::
-
-:::remark{title="Why partitions of unity"}
-
-In differential geometry, a partition of unity subordinate to an open cover $M = \bigcup_i U_i$ of a manifold is a family of smooth functions $\varphi_i$ such that:
-
-each $\varphi_i$ vanishes outside $U_i$;
-$\sum_i \varphi_i = 1$, with the sum finite near each point.
-
-It is used to pass from local to global information. If $s$ is a function with $s|_{U_i} = 0$ for all $i$, then each $\varphi_i s$ is zero, because $\varphi_i$ vanishes outside $U_i$ and $s$ vanishes on $U_i$. Hence
-
-$$s = \Big( \sum_i \varphi_i \Big) s = \sum_i \varphi_i s = 0.$$
-
-More generally, local pieces $s_i$ on $U_i$ can be patched together into $\sum_i \varphi_i s_i$.
-
-On $\operatorname{Spec} A$ there are no bump functions, but the proposition provides a substitute. Suppose $\mathbb D(f) = \bigcup_{i \in I} \mathbb D(f_i)$. Then in $A_f$, the ring of functions on $\mathbb D(f)$, we have
-
-$$1 = \sum_{i \in F} \varphi_i, \qquad \varphi_i := \frac{t_i}{f^M}\, f_i^k .$$
-
-This sum is finite, and each $\varphi_i$ vanishes outside $\mathbb D(f_i)$: at a point $\mathfrak p \notin \mathbb D(f_i)$ we have $f_i \in \mathfrak p$, so $\varphi_i(\mathfrak p) = 0$ by Proposition 5. So the $\varphi_i$ form an algebraic partition of unity subordinate to the cover $\{\mathbb D(f_i)\}_{i \in F}$. The identity axiom below is the argument $s = \sum_i \varphi_i s = 0$, and gluability will patch local sections together using the $\varphi_i$.
-
-For $f = 1$ the statement reads: $\operatorname{Spec} A = \bigcup_{i \in I} \mathbb D(f_i)$ if and only if $1 = \sum_{i \in F} t_i f_i^k$ for some finite $F \subseteq I$. That is literally a partition of $1$ in $A$.
+We call $f$ a *(global) function* on $\operatorname{Spec} A.$
 
 :::
 
 :::proposition
 
-The structure sheaf $\mathscr{O}_{\operatorname{Spec} A}(\mathbb{D}(f))$ is a sheaf of rings on the base of distinguished open subsets, and hence determines a sheaf on the topological space $\operatorname{Spec} A.$
+We have $f(\mathfrak{p}) = 0$ if and only if $f \in \mathfrak{p}.$
+
+:::
+
+:::proof
+Exercise.
+:::
+
+Our goal is to define the Zariski topology on $\operatorname{Spec} A$ as the unique topology whose closed sets are those sets given by the vanishing of functions. In other words, if $S \subseteq A$ is a collection of *functions*, we then want to consider the set of all points such that all functions in $S$ vanish. Since vanishing means containment, we arrive at
+
+$$
+\begin{aligned}
+\mathbb{V}(S) &= \{ \mathfrak{p} \in \operatorname{Spec} A : f(\mathfrak{p}) = 0, \forall f \in S \} \\
+&= \{ \mathfrak{p} \in \operatorname{Spec} A : f \in \mathfrak{p}, \forall f \in S \} \\
+&= \{ \mathfrak{p} \in \operatorname{Spec} A : S \subseteq \mathfrak{p} \}.
+\end{aligned}
+$$
+
+Recall that the ideal generated by a set $S$ is $\langle S \rangle = \{ \sum_{i = 1}^{r} a_i s_i : r \geq 0, a_i \in A, s_i \in S \}.$ This is the smallest ideal containing $S.$ Note that
+
+$$
+\mathbb{V}(S) = \mathbb{V}(\langle S \rangle).
+$$
+
+Consequently, when defining vanishing sets, we may restrict attention to ideals of $A.$
+
+:::definition
+
+Let $\mathfrak{a} \subseteq A$ be an ideal of a ring $A.$ We define the *vanishing set* $\mathbb{V}(\mathfrak{a})$ of $\mathfrak{a}$ to be
+
+$$
+\mathbb{V}(\mathfrak{a}) := \{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{a} \subseteq \mathfrak{p} \}.
+$$
+
+:::
+
+When the set is finite $S = \{ f_1, \ldots, f_r \}$ we write $\mathbb{V}(f_1, \ldots, f_r)$ instead of $\mathbb{V}(\{ f_1, \ldots, f_r \}).$
+
+The following statement tells us that the vanishing sets form a topology of closed sets on $\operatorname{Spec} A.$
+
+:::proposition
+
+1. We have that $\mathbb{V}(A) = \varnothing$ and $\mathbb{V}(\langle 0 \rangle) = \operatorname{Spec} A.$
+
+2. For ideals $\mathfrak{a}_{i} \subseteq A$ we have
+
+$$
+\bigcap_{i \in I} \mathbb{V}(\mathfrak{a}_{i}) = \mathbb{V} \Big ( \sum_{i \in I} \mathfrak{a}_{i} \Big ) = \mathbb{V} \Big ( \bigcup_{i \in I} \mathfrak{a}_{i} \Big ),
+$$
+
+   where $\sum_{i \in I} \mathfrak{a}_{i} = \{ \sum_{i = 1}^{r} a_i : r \geq 0, a_i \in \mathfrak{a}_{i} \}.$
+
+3. For ideals $\mathfrak{a}, \mathfrak{b} \subseteq A$ we have that
+
+   $$
+   \mathbb{V}(\mathfrak{a}) \cup \mathbb{V}(\mathfrak{b}) = \mathbb{V}(\mathfrak{a} \cdot \mathfrak{b}) = \mathbb{V}(\mathfrak{a} \cap \mathfrak{b}),
+   $$
+
+   where $\mathfrak{a} \cdot \mathfrak{b} = \{ \sum_{i = 1}^{n} a_i b_i : a_i \in \mathfrak{a}, b_i \in \mathfrak{b}  \}.$
+
+:::
+
+:::proof
+Exercise.
+:::
+
+:::definition
+
+Let $A$ be a ring. We define the *Zariski* or *spectral topology* on $\operatorname{Spec} A$ to be the topology whose closed sets are the sets $\mathbb{V}(\mathfrak{a}),$ where $\mathfrak{a}$ runs through the set of ideals of $A.$
+
+The *Zariski closure* of a subset is the topological closure in the Zariski topology.
+
+:::
+
+We have the following properties of $\mathbb{V}(\cdot).$
+
+:::proposition
+
+1. If $\mathfrak{a} \subseteq \mathfrak{b},$ then $\mathbb{V}(\mathfrak{a}) \supseteq \mathbb{V}(\mathfrak{b}).$
+
+2. $\mathbb{V}(\mathfrak{a}) = \mathbb{V}(\sqrt{\mathfrak{a}}),$ where the radical is defined to be $\sqrt{\mathfrak{a}} = \{ a \in A : a^m \in \mathfrak{a}, \text{m > 0} \}.$
+
+3. $\mathbb{V}(\mathfrak{a}) \subseteq \mathbb{V}(\mathfrak{b})$ if and only if $\sqrt{\mathfrak{a}} \supseteq \sqrt{\mathfrak{b}}.$ In particular $\mathbb{V}(\mathfrak{a}) = \mathbb{V}(\mathfrak{b})$ if and only if $\sqrt{\mathfrak{a}} = \sqrt{\mathfrak{b}}.$
 
 :::
 
 :::proof
 
-**(Presheaf)** Exercise.
+:::
 
-**(Sheaf)**
+## A Base For The Zariski Topology
 
-**Identity Axiom.** Let $\mathbb D(f) = \bigcup_{i \in I} \mathbb D(f_i)$, and let $s = \frac a{f^n} \in A_f$ with $\rho^{\mathbb D(f)}_{\mathbb D(f_i)}(s) = 0$ for all $i \in I$. We show $s = 0$.
+:::definition
 
-Step 1. Since $\rho^{\mathbb D(f)}_{\mathbb D(f_i)}(s) = \frac a1 \big(\frac f1\big)^{-n}$ and $\frac f1$ is a unit in $A_{f_i}$, we get $\frac a1 = 0$ in $A_{f_i}$. That is, $f_i^{k_i} a = 0$ for some $k_i \geq 0$.
+Let $A$ be a ring and $f \in A.$ We define the *distinguished open set* $\mathbb{D}(f)$ to be the complement of $\mathbb{V}(f) = \mathbb{V}(\langle f \rangle),$
 
-Step 2. By Algebraic Partitions of Unity with $k = 1$, there is a finite $F \subseteq I$ with $f \in \sqrt{\langle f_i : i \in F \rangle}$. Let $k = \max\big(1, \max_{i \in F} k_i\big)$. Then $f_i^k a = 0$ for all $i \in F$.
+$$
+\mathbb{D}(f) := \operatorname{Spec} A \setminus \mathbb{V}(f) = \{ \mathfrak{p} \in \operatorname{Spec} A : f(\mathfrak{p}) \neq 0 \} = \{ \mathfrak{p} \in \operatorname{Spec} A : f \notin \mathfrak{p} \}.
+$$
 
-Step 3. Apply Algebraic Partitions of Unity to the finite family $\{f_i\}_{i \in F}$ with this $k$. It gives $M \geq 1$ and $t_i \in A$ with
+So $\mathbb{D}(f)$ is the set of points where the function $f$ does not vanish. It is open, since $\mathbb{V}(f)$ is closed.
 
-$$f^M = \sum_{i \in F} t_i f_i^k .$$
+:::
 
-Step 4. Then
+Recall that a *base* of a topology on a set $X$ is a collection $\mathcal{B}$ of open sets such that every open set of $X$ is a union of members of $\mathcal{B}.$ Equivalently, for every open set $U \subseteq X$ and every point $x \in U$ there is some $B \in \mathcal{B}$ with $x \in B \subseteq U.$ A base tells us everything about the topology: to check that a property holds "near a point", it is enough to check it on the members of the base containing that point.
 
-$$f^M a = \sum_{i \in F} t_i \,(f_i^k a) = 0,$$
+:::proposition
 
-so $f^M(a \cdot 1 - 0 \cdot f^n) = 0$, and $s = \frac a{f^n} = 0$ in $A_f$ by the definition of equality in a localization.
+Let $A$ be a ring.
 
-**Gluability**
+1. The distinguished open sets $\mathbb{D}(f),$ $f \in A,$ form a base of the Zariski topology on $\operatorname{Spec} A.$ More precisely, for every ideal $\mathfrak{a} \subseteq A$ we have
+
+   $$
+   \operatorname{Spec} A \setminus \mathbb{V}(\mathfrak{a}) = \bigcup_{f \in \mathfrak{a}} \mathbb{D}(f).
+   $$
+
+2. For $f, g \in A$ we have
+
+   $$
+   \mathbb{D}(f) \cap \mathbb{D}(g) = \mathbb{D}(fg).
+   $$
+
+3. $\mathbb{D}(1) = \operatorname{Spec} A$ and $\mathbb{D}(0) = \varnothing.$
+
+:::
+
+:::proof
+
+1. A prime ideal $\mathfrak{p}$ fails to contain $\mathfrak{a}$ if and only if there is some $f \in \mathfrak{a}$ with $f \notin \mathfrak{p},$ that is, with $\mathfrak{p} \in \mathbb{D}(f).$ This is exactly the displayed equality. Since every open set is of the form $\operatorname{Spec} A \setminus \mathbb{V}(\mathfrak{a}),$ every open set is a union of distinguished open sets.
+
+2. Since $\mathfrak{p}$ is prime, $fg \in \mathfrak{p}$ if and only if $f \in \mathfrak{p}$ or $g \in \mathfrak{p}.$ Taking the negation, $fg \notin \mathfrak{p}$ if and only if $f \notin \mathfrak{p}$ and $g \notin \mathfrak{p}.$
+
+3. No prime ideal contains $1,$ and every prime ideal contains $0.$
+
+:::
+
+In particular, by 2. the base of distinguished open sets is closed under finite intersections.
+
+## Ideals Of Vanishing Functions
+
+For a subset $Y \subseteq \operatorname{Spec} A$ we write $\mathbb{I}(Y) := \bigcap_{\mathfrak{p} \in Y} \mathfrak{p}$ for the ideal of functions vanishing on all of $Y.$
+
+:::lemma
+
+Let $Y \subseteq \operatorname{Spec} A.$ The Zariski closure of $Y$ is $\overline{Y} = \mathbb{V}(\mathbb{I}(Y)).$
+
+:::
+
+:::proof
+
+Every $\mathfrak{p} \in Y$ contains $\mathbb{I}(Y),$ so $Y \subseteq \mathbb{V}(\mathbb{I}(Y)),$ which is closed. Conversely, let $\mathbb{V}(\mathfrak{a})$ be a closed set containing $Y.$ Then $\mathfrak{a} \subseteq \mathfrak{p}$ for every $\mathfrak{p} \in Y,$ so $\mathfrak{a} \subseteq \mathbb{I}(Y)$ and hence $\mathbb{V}(\mathbb{I}(Y)) \subseteq \mathbb{V}(\mathfrak{a}).$ So $\mathbb{V}(\mathbb{I}(Y))$ is the smallest closed set containing $Y.$
+
+:::
+
+## Continuity
+
+Recall that for a ring homomorphism $\varphi \colon A \rightarrow B$ we have a map of sets $\operatorname{Spec}_{\varphi} \colon \operatorname{Spec} B \rightarrow \operatorname{Spec} A,$ $\mathfrak{q} \mapsto \varphi^{-1}(\mathfrak{q}).$ We are now going to show that $\operatorname{Spec}_{\varphi}$ is continuous in the Zariski topology.
+
+:::proposition
+
+Let $\varphi \colon A \rightarrow B$ be a ring homomorphism.
+
+1. *(Preimages.)* For every ideal $\mathfrak{a} \subseteq A$ we have
+
+   $$
+   \operatorname{Spec}_{\varphi}^{-1}(\mathbb{V}(\mathfrak{a})) = \mathbb{V}(\langle \varphi(\mathfrak{a}) \rangle).
+   $$
+
+   In particular for $f \in A$ we have that
+
+   $$
+   \operatorname{Spec}_{\varphi}^{-1}(\mathbb{D}(f)) = \mathbb{D}(\varphi(f)).
+   $$
+
+2. *(Images.)* For every ideal $\mathfrak{b} \subseteq B$ we have
+
+   $$
+   \overline{\operatorname{Spec}_{\varphi}(\mathbb{V}(\mathfrak{b}))} = \mathbb{V}(\varphi^{-1}(\mathfrak{b})).
+   $$
+
+:::
+
+:::proof
+
+1. For $\mathfrak{q} \in \operatorname{Spec} B$ we have
+
+   $$
+   \mathfrak{a} \subseteq \varphi^{-1}(\mathfrak{q}) \iff \varphi(\mathfrak{a}) \subseteq \mathfrak{q} \iff \langle \varphi(\mathfrak{a}) \rangle \subseteq \mathfrak{q},
+   $$
+
+   which is the first equality. Similarly $f \notin \varphi^{-1}(\mathfrak{q})$ if and only if $\varphi(f) \notin \mathfrak{q},$ which is the second.
+
+2. By the previous lemma, the left hand side is $\mathbb{V}(\mathfrak{c})$ with
+
+   $$
+   \mathfrak{c} = \bigcap_{\mathfrak{q} \supseteq \mathfrak{b}} \varphi^{-1}(\mathfrak{q}) = \varphi^{-1} \Big( \bigcap_{\mathfrak{q} \supseteq \mathfrak{b}} \mathfrak{q} \Big) = \varphi^{-1}(\sqrt{\mathfrak{b}}),
+   $$
+
+   using that the intersection of all prime ideals containing $\mathfrak{b}$ is $\sqrt{\mathfrak{b}}.$ Now $a \in \varphi^{-1}(\sqrt{\mathfrak{b}})$ if and only if $\varphi(a)^n = \varphi(a^n) \in \mathfrak{b}$ for some $n,$ so $\varphi^{-1}(\sqrt{\mathfrak{b}}) = \sqrt{\varphi^{-1}(\mathfrak{b})}.$ Since vanishing sets do not change under taking radicals, $\mathbb{V}(\mathfrak{c}) = \mathbb{V}(\varphi^{-1}(\mathfrak{b})).$
+
+:::
+
+:::corollary
+
+Let $\varphi \colon A \rightarrow B$ be a ring homomorphism. Then $\operatorname{Spec}_{\varphi} \colon \operatorname{Spec} B \rightarrow \operatorname{Spec} A$ is continuous with respect to the Zariski topologies.
+
+:::
+
+:::proof
+
+*Via preimages.* By 1. of the proposition, the preimage of every closed set $\mathbb{V}(\mathfrak{a})$ is the closed set $\mathbb{V}(\langle \varphi(\mathfrak{a}) \rangle).$ Equivalently, the preimage of every basic open set $\mathbb{D}(f)$ is the basic open set $\mathbb{D}(\varphi(f)),$ and since every open set is a union of basic open sets, preimages of open sets are open.
+
+*Via images.* A map $g \colon X \rightarrow Y$ of topological spaces is continuous if and only if $g(\overline{Z}) \subseteq \overline{g(Z)}$ for all subsets $Z \subseteq X.$ Let $Z \subseteq \operatorname{Spec} B$ and put $\mathfrak{b} := \mathbb{I}(Z),$ so that $\overline{Z} = \mathbb{V}(\mathfrak{b})$ by the lemma. On the one hand, by 2. of the proposition,
+
+$$
+\operatorname{Spec}_{\varphi}(\overline{Z}) \subseteq \overline{\operatorname{Spec}_{\varphi}(\mathbb{V}(\mathfrak{b}))} = \mathbb{V}(\varphi^{-1}(\mathfrak{b})).
+$$
+
+On the other hand, by the lemma again,
+
+$$
+\mathbb{I}(\operatorname{Spec}_{\varphi}(Z)) = \bigcap_{\mathfrak{q} \in Z} \varphi^{-1}(\mathfrak{q}) = \varphi^{-1} \Big( \bigcap_{\mathfrak{q} \in Z} \mathfrak{q} \Big) = \varphi^{-1}(\mathfrak{b}), \qquad \text{so} \qquad \overline{\operatorname{Spec}_{\varphi}(Z)} = \mathbb{V}(\varphi^{-1}(\mathfrak{b})).
+$$
+
+Together, $\operatorname{Spec}_{\varphi}(\overline{Z}) \subseteq \overline{\operatorname{Spec}_{\varphi}(Z)}.$
+
+:::
+
+## Quotients And Localizations
+
+Recall from [Part 1](https://antoniococan.github.io/blogcocan/posts/mathematics/schemes/schemes-1/) the two basic examples of the map $\operatorname{Spec}_{\varphi}.$
+
+1. *Quotients.* Let $\mathfrak{a} \subseteq A$ be an ideal and $\pi \colon A \rightarrow A/\mathfrak{a},$ $a \mapsto \bar a = a + \mathfrak{a},$ the quotient map. Then
+
+   $$
+   \operatorname{Spec}_{\pi} \colon \operatorname{Spec} A/\mathfrak{a} \rightarrow \operatorname{Spec} A, \qquad \mathfrak{q} \mapsto \pi^{-1}(\mathfrak{q}),
+   $$
+
+   is exactly the first map in the correspondence theorem for quotients. It is injective with image $\{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{a} \subseteq \mathfrak{p} \} = \mathbb{V}(\mathfrak{a}).$
+
+2. *Localizations.* Let $S \subseteq A$ be a multiplicative subset and $\iota \colon A \rightarrow S^{-1}A,$ $a \mapsto a/1,$ the localization map. Then
+
+   $$
+   \operatorname{Spec}_{\iota} \colon \operatorname{Spec} S^{-1}A \rightarrow \operatorname{Spec} A, \qquad \mathfrak{q} \mapsto \iota^{-1}(\mathfrak{q}),
+   $$
+
+   is exactly the first map in the correspondence theorem for localizations. It is injective with image $\{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \}.$
+
+   The most important case is $S = A \setminus \mathfrak{p}$ for a prime ideal $\mathfrak{p},$ where we write $A_{\mathfrak{p}} := S^{-1}A.$ A prime ideal is disjoint from $A \setminus \mathfrak{p}$ if and only if it is contained in $\mathfrak{p},$ so the image of $\operatorname{Spec}_{\iota}$ is $\{ \mathfrak{p}' \in \operatorname{Spec} A : \mathfrak{p}' \subseteq \mathfrak{p} \}.$
+
+In Part 1 these were statements about *sets*. Now that $\operatorname{Spec}$ carries a topology, we upgrade them to statements about *topological spaces*: $\operatorname{Spec} A/\mathfrak{a}$ is not merely in bijection with $\mathbb{V}(\mathfrak{a}),$ it *is* $\mathbb{V}(\mathfrak{a})$ as a topological space, and similarly for $S^{-1}A.$
+
+Recall that if $Y \subseteq X$ is a subset of a topological space, the *subspace topology* on $Y$ has as closed sets the sets $C \cap Y$ with $C \subseteq X$ closed. A map $g \colon X' \rightarrow X$ is a *homeomorphism onto its image* if it is a homeomorphism $X' \rightarrow g(X')$ when $g(X')$ carries the subspace topology. If $g$ is injective and continuous, this holds if and only if $g$ maps closed sets of $X'$ to closed sets of $g(X').$
+
+The key point is that, for quotients and localizations, an ideal of the target ring is determined by its preimage in $A.$
+
+:::lemma
+
+Let $\varphi \colon A \rightarrow B$ be either the quotient map $\pi \colon A \rightarrow A/\mathfrak{a}$ or the localization map $\iota \colon A \rightarrow S^{-1}A.$
+
+1. For every ideal $\mathfrak{b} \subseteq B$ we have $\mathfrak{b} = \langle \varphi(\varphi^{-1}(\mathfrak{b})) \rangle.$
+
+2. For every ideal $\mathfrak{b} \subseteq B$ and every $\mathfrak{q} \in \operatorname{Spec} B$ we have
+
+   $$
+   \mathfrak{b} \subseteq \mathfrak{q} \iff \varphi^{-1}(\mathfrak{b}) \subseteq \varphi^{-1}(\mathfrak{q}).
+   $$
+
+:::
+
+:::proof
+
+1. The inclusion $\supseteq$ holds for any ring homomorphism. For $\subseteq$: if $\varphi = \pi$ is the quotient map, then every element of $\mathfrak{b}$ is of the form $\bar a$ with $a \in \pi^{-1}(\mathfrak{b}),$ since $\pi$ is surjective. If $\varphi = \iota$ is the localization map and $a/s \in \mathfrak{b},$ then $a/1 = (s/1) \cdot (a/s) \in \mathfrak{b},$ so $a \in \iota^{-1}(\mathfrak{b}),$ and $a/s = (1/s) \cdot \iota(a) \in \langle \iota(\iota^{-1}(\mathfrak{b})) \rangle.$
+
+2. The direction $\Rightarrow$ holds for any ring homomorphism. Conversely, if $\varphi^{-1}(\mathfrak{b}) \subseteq \varphi^{-1}(\mathfrak{q}),$ then $\varphi(\varphi^{-1}(\mathfrak{b})) \subseteq \varphi(\varphi^{-1}(\mathfrak{q})) \subseteq \mathfrak{q},$ and since $\mathfrak{q}$ is an ideal, 1. gives $\mathfrak{b} = \langle \varphi(\varphi^{-1}(\mathfrak{b})) \rangle \subseteq \mathfrak{q}.$
+
+:::
+
+:::proposition
+
+Let $A$ be a ring.
+
+1. Let $\mathfrak{a} \subseteq A$ be an ideal. Then $\operatorname{Spec}_{\pi} \colon \operatorname{Spec} A/\mathfrak{a} \rightarrow \operatorname{Spec} A$ is a homeomorphism onto the closed subset $\mathbb{V}(\mathfrak{a}).$
+
+2. Let $S \subseteq A$ be a multiplicative subset. Then $\operatorname{Spec}_{\iota} \colon \operatorname{Spec} S^{-1}A \rightarrow \operatorname{Spec} A$ is a homeomorphism onto the subspace $\{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \}.$
+
+   In particular, for a prime ideal $\mathfrak{p} \subset A,$ the space $\operatorname{Spec} A_{\mathfrak{p}}$ is homeomorphic to the subspace $\{ \mathfrak{p}' \in \operatorname{Spec} A : \mathfrak{p}' \subseteq \mathfrak{p} \}.$
+
+:::
+
+:::proof
+
+Let $\varphi$ be $\pi$ or $\iota.$ By Part 1, $\operatorname{Spec}_{\varphi}$ is injective with the stated image, and by the corollary of the previous section it is continuous. It remains to show that $\operatorname{Spec}_{\varphi}$ maps closed sets to closed sets of its image. We claim that for every ideal $\mathfrak{b} \subseteq B$
+
+$$
+\operatorname{Spec}_{\varphi}(\mathbb{V}(\mathfrak{b})) = \mathbb{V}(\varphi^{-1}(\mathfrak{b})) \cap \operatorname{Im}(\operatorname{Spec}_{\varphi}),
+$$
+
+which is closed in the image by definition of the subspace topology.
+
+For $\subseteq$: if $\mathfrak{q} \supseteq \mathfrak{b},$ then $\varphi^{-1}(\mathfrak{q}) \supseteq \varphi^{-1}(\mathfrak{b}).$ For $\supseteq$: let $\mathfrak{p} = \varphi^{-1}(\mathfrak{q})$ be a point of the image with $\mathfrak{p} \supseteq \varphi^{-1}(\mathfrak{b}).$ By 2. of the lemma, $\mathfrak{q} \supseteq \mathfrak{b},$ so $\mathfrak{p} \in \operatorname{Spec}_{\varphi}(\mathbb{V}(\mathfrak{b})).$
+
+In the quotient case we even have $\varphi^{-1}(\mathfrak{b}) \supseteq \pi^{-1}(0) = \mathfrak{a},$ so $\mathbb{V}(\pi^{-1}(\mathfrak{b})) \subseteq \mathbb{V}(\mathfrak{a})$ and $\operatorname{Spec}_{\pi}(\mathbb{V}(\mathfrak{b})) = \mathbb{V}(\pi^{-1}(\mathfrak{b}))$ is closed in $\operatorname{Spec} A$ itself.
+
+:::
+
+Compare this with 2. of the proposition in the previous section: for an arbitrary $\varphi$ we only know that the *closure* of $\operatorname{Spec}_{\varphi}(\mathbb{V}(\mathfrak{b}))$ is $\mathbb{V}(\varphi^{-1}(\mathfrak{b})).$ For quotients and localizations no closure is needed, up to intersecting with the image.
+
+We can think of the two operations as filters on the prime ideals of $A$:
+
+- *localizing at $\mathfrak{p}$* keeps exactly the prime ideals *contained in* $\mathfrak{p},$
+- *taking the quotient by $\mathfrak{q}$* keeps exactly the prime ideals *containing* $\mathfrak{q}.$
+
+Doing both keeps the prime ideals in between.
+
+:::proposition
+
+Let $\mathfrak{q} \subseteq \mathfrak{p}$ be prime ideals of $A.$
+
+1. There is an isomorphism of rings
+
+   $$
+   A_{\mathfrak{p}} / \mathfrak{q}A_{\mathfrak{p}} \xrightarrow{\ \sim\ } (A/\mathfrak{q})_{\mathfrak{p}/\mathfrak{q}}, \qquad \frac{a}{s} + \mathfrak{q}A_{\mathfrak{p}} \mapsto \frac{\bar a}{\bar s},
+   $$
+
+   so localizing and taking quotients commute.
+
+2. $\operatorname{Spec} A_{\mathfrak{p}} / \mathfrak{q}A_{\mathfrak{p}}$ is homeomorphic to the subspace
+
+   $$
+   \{ \mathfrak{r} \in \operatorname{Spec} A : \mathfrak{q} \subseteq \mathfrak{r} \subseteq \mathfrak{p} \}.
+   $$
+
+:::
+
+:::proof
+
+1. Exercise. (Check that the map is well defined, using that $\bar s \notin \mathfrak{p}/\mathfrak{q}$ for $s \notin \mathfrak{p},$ and write down the inverse $\bar a / \bar s \mapsto a/s + \mathfrak{q}A_{\mathfrak{p}}.$)
+
+2. By 1. of the previous proposition, applied to the ring $A_{\mathfrak{p}}$ and its ideal $\mathfrak{q}A_{\mathfrak{p}},$ the space $\operatorname{Spec} A_{\mathfrak{p}}/\mathfrak{q}A_{\mathfrak{p}}$ is homeomorphic to $\mathbb{V}(\mathfrak{q}A_{\mathfrak{p}}) \subseteq \operatorname{Spec} A_{\mathfrak{p}}.$ By 2. of the previous proposition, $\operatorname{Spec}_{\iota}$ identifies $\operatorname{Spec} A_{\mathfrak{p}}$ with the primes $\mathfrak{r} \subseteq \mathfrak{p}.$ By 1. of the lemma, every prime of $A_{\mathfrak{p}}$ is of the form $\mathfrak{r}A_{\mathfrak{p}}$ with $\mathfrak{r} = \iota^{-1}(\mathfrak{r}A_{\mathfrak{p}}),$ and by Part 1 also $\iota^{-1}(\mathfrak{q}A_{\mathfrak{p}}) = \mathfrak{q}.$ So a prime $\mathfrak{r}A_{\mathfrak{p}}$ contains $\mathfrak{q}A_{\mathfrak{p}}$ if and only if $\mathfrak{r} = \iota^{-1}(\mathfrak{r}A_{\mathfrak{p}}) \supseteq \iota^{-1}(\mathfrak{q}A_{\mathfrak{p}}) = \mathfrak{q},$ by 2. of the lemma. Since a homeomorphism restricts to a homeomorphism between corresponding subspaces, the claim follows.
+
+:::
+
+For $\mathfrak{q} = \mathfrak{p}$ only a single prime ideal survives, and we recover the residue field.
+
+:::corollary
+
+Let $\mathfrak{p} \subset A$ be a prime ideal. Then $A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}}$ is a field, and
+
+$$
+A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}} \cong \operatorname{Frac} A/\mathfrak{p} = \kappa(\mathfrak{p}).
+$$
+
+In particular, $A_{\mathfrak{p}}$ is a local ring with maximal ideal $\mathfrak{p}A_{\mathfrak{p}}$ and residue field $\kappa(\mathfrak{p}).$
+
+:::
+
+:::proof
+
+By 1. of the previous proposition with $\mathfrak{q} = \mathfrak{p}$ we have $A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}} \cong (A/\mathfrak{p})_{\mathfrak{p}/\mathfrak{p}}.$ Now $\mathfrak{p}/\mathfrak{p} = 0$ in the integral domain $A/\mathfrak{p},$ and the elements $\bar s$ with $s \notin \mathfrak{p}$ are exactly the nonzero elements of $A/\mathfrak{p}.$ Localizing an integral domain at all nonzero elements gives its field of fractions, so $(A/\mathfrak{p})_{\mathfrak{p}/\mathfrak{p}} = \operatorname{Frac} A/\mathfrak{p}.$
+
+For the last statement: by 1. of the lemma, every prime ideal of $A_{\mathfrak{p}}$ is of the form $\mathfrak{r}A_{\mathfrak{p}}$ with $\mathfrak{r} = \iota^{-1}(\mathfrak{r}A_{\mathfrak{p}}) \subseteq \mathfrak{p},$ hence contained in $\mathfrak{p}A_{\mathfrak{p}}.$ So $\mathfrak{p}A_{\mathfrak{p}}$ is the unique maximal ideal, and the quotient by it is $\kappa(\mathfrak{p})$ as just shown.
+
+:::
+
+## Examples
+
+:::examples
+
+1. Let $A = \mathbb{Z}.$ Then $\operatorname{Spec} \mathbb{Z} = \{ \langle 0 \rangle \} \cup \{ \langle p \rangle : p \text{ is a prime number} \}.$
+
+   If $\mathfrak{p} = \langle p \rangle,$ then $\kappa(\langle p \rangle) = \mathbb{Z} / \langle p \rangle.$ For each $n \in \mathbb{Z}$ we then have $n(\langle p \rangle) = n + \langle p \rangle$ which is simply computing $n \mod p.$
+
+   If $\mathfrak{p} = \langle 0 \rangle,$ then $\kappa(\langle 0 \rangle) = \mathbb{Q}.$ For each $n \in \mathbb{Z}$ we then have $n(\langle 0 \rangle) = n + \langle 0 \rangle$ which is simply $n.$
+
+2. 
+
+3. 
+
+:::
+
+:::examples
+
+1. *A sphere and its equator.* Let $A = \mathbb{R}[x, y, z]$ and consider the ideals
+
+   $$
+   \mathfrak{q} := \langle x^2 + y^2 + z^2 - 1 \rangle, \qquad \mathfrak{p} := \langle x^2 + y^2 - 1, \ z \rangle.
+   $$
+
+   So $\mathfrak{q}$ is generated by the single polynomial $x^2 + y^2 + z^2 - 1$ cutting out the unit sphere, and $\mathfrak{p}$ is generated by the two polynomials $x^2 + y^2 - 1$ and $z$ cutting out the equator circle $\{ x^2 + y^2 = 1, \ z = 0 \}.$ Both are prime ideals:
+
+   - $A/\mathfrak{q}$ is an integral domain, since $x^2 + y^2 + z^2 - 1$ is irreducible. If it were a product of two linear factors, its quadratic part $x^2 + y^2 + z^2$ would be a product of two linear forms, which is impossible over $\mathbb{R}.$
+   - $A/\mathfrak{p} \cong \mathbb{R}[x, y]/\langle x^2 + y^2 - 1 \rangle$ by setting $z = 0,$ and this is an integral domain since $x^2 + y^2 - 1$ is irreducible by the same argument.
+
+   Since $x^2 + y^2 + z^2 - 1 = (x^2 + y^2 - 1) + z \cdot z \in \mathfrak{p},$ we have
+
+   $$
+   \mathfrak{q} \subseteq \mathfrak{p}.
+   $$
+
+   Note the reversal: the circle is *smaller* than the sphere, but its ideal is *bigger*, because more functions vanish on a smaller set. In general $\mathfrak{r} \subseteq \mathfrak{r}'$ means that the shape of $\mathfrak{r}$ contains the shape of $\mathfrak{r}'.$ For example $\mathfrak{p} = \mathfrak{q} + \langle z \rangle$ is the sphere intersected with the plane $z = 0.$
+
+   We now apply the results of the section on quotients and localizations.
+
+   - *Quotient by $\mathfrak{q}$: restrict to the sphere.* $\operatorname{Spec} A/\mathfrak{q}$ is homeomorphic to $\mathbb{V}(\mathfrak{q}),$ the primes containing $\mathfrak{q}.$ These are the irreducible shapes *lying on* the sphere: the sphere $\mathfrak{q}$ itself, curves on it such as the circle $\mathfrak{p}$ or the meridian $\langle x, \ y^2 + z^2 - 1 \rangle,$ and points on it such as $\langle x - 1, y, z \rangle$ or the north pole $\langle x, y, z - 1 \rangle.$
+
+   - *Localization at $\mathfrak{p}$: zoom in on the circle.* $\operatorname{Spec} A_{\mathfrak{p}}$ is homeomorphic to the primes contained in $\mathfrak{p}.$ These are the irreducible shapes *containing* the whole circle: the circle $\mathfrak{p}$ itself, the sphere $\mathfrak{q},$ the plane $\langle z \rangle,$ the cylinder $\langle x^2 + y^2 - 1 \rangle,$ and $\langle 0 \rangle,$ which is all of $\mathbb{R}^3.$ The individual points of the circle are thrown away: the ideal $\langle x - 1, y, z \rangle$ of the point $(1, 0, 0)$ contains $\mathfrak{p}$ and is strictly bigger, so it is not contained in $\mathfrak{p}.$ In $A_{\mathfrak{p}}$ we may divide by every function which does not vanish identically on the circle, so we only see what happens near the circle as a whole.
+
+   - *Both: the sphere near the circle.* $\operatorname{Spec} A_{\mathfrak{p}}/\mathfrak{q}A_{\mathfrak{p}}$ is homeomorphic to the primes $\mathfrak{r}$ with $\mathfrak{q} \subseteq \mathfrak{r} \subseteq \mathfrak{p},$ the irreducible shapes between the circle and the sphere. There are only two of them, $\mathfrak{q}$ and $\mathfrak{p}.$ Indeed, chains of prime ideals in $\mathbb{R}[x, y, z]$ have length at most $3,$ and a prime $\mathfrak{r}$ with $\mathfrak{q} \subsetneq \mathfrak{r} \subsetneq \mathfrak{p}$ would give the chain
+
+     $$
+     \langle 0 \rangle \subsetneq \mathfrak{q} \subsetneq \mathfrak{r} \subsetneq \mathfrak{p} \subsetneq \langle x - 1, y, z \rangle
+     $$
+
+     of length $4.$ Geometrically: nothing irreducible fits strictly between a surface and a curve. So $\operatorname{Spec} A_{\mathfrak{p}}/\mathfrak{q}A_{\mathfrak{p}}$ has exactly two points, the sphere and the circle.
+
+   - *The residue field: $\mathfrak{q} = \mathfrak{p}.$* Only the single point $\mathfrak{p}$ survives, and by the corollary
+
+     $$
+     \kappa(\mathfrak{p}) = A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}} \cong \operatorname{Frac} A/\mathfrak{p} \cong \operatorname{Frac} \mathbb{R}[x, y]/\langle x^2 + y^2 - 1 \rangle,
+     $$
+
+     the field of rational functions on the circle. The value $f(\mathfrak{p})$ of a function $f \in A$ is its restriction to the circle, viewed as a rational function there. For example $z(\mathfrak{p}) = 0$ and $(x^2 + y^2)(\mathfrak{p}) = 1,$ while $x(\mathfrak{p}) = \bar x$ is a nonconstant function on the circle. Unlike the value at a closed point such as $(1, 0, 0),$ which is a real number, the value at $\mathfrak{p}$ is a whole function.
+
+   In short: *taking the quotient restricts to a shape, localizing zooms in on a shape*, and doing both at the same shape leaves only the functions on that shape, the residue field.
+
+2. 
+
+3. Let $k$ be a field and consider the ring of *dual numbers* $k[\epsilon]/(\epsilon^2)$. Dividing any polynomial $g \in k[\epsilon]$ by $\epsilon^2$ gives $g = q\epsilon^2 + a + b\epsilon$ with $a, b \in k$, so every element of $k[\epsilon]/(\epsilon^2)$ can be written uniquely as
+
+$$
+a + b\epsilon, \qquad a, b \in k,
+$$
+
+with multiplication
+
+$$
+(a + b\epsilon)(c + d\epsilon) = ac + (ad + bc)\epsilon,
+$$
+
+since $\epsilon^2 = 0$. Uniqueness holds because a nonzero polynomial of degree at most $1$ cannot be divisible by $\epsilon^2$.
+
+We compute $\operatorname{Spec} k[\epsilon]/(\epsilon^2)$. By the correspondence theorem for quotients, its prime ideals correspond to the prime ideals of $k[\epsilon]$ containing $\epsilon^2$. Since $k[\epsilon]$ is a principal ideal domain, its prime ideals are $\langle 0 \rangle$ and $\langle g \rangle$ with $g$ irreducible. The ideal $\langle 0 \rangle$ does not contain $\epsilon^2$, and $\epsilon^2 \in \langle g \rangle$ means $g \mid \epsilon^2$, which forces $g = \epsilon$ up to a unit. Hence
+
+$$
+\operatorname{Spec} k[\epsilon]/(\epsilon^2) = \{ \langle \epsilon \rangle \},
+$$
+
+a single point, with residue field $k[\epsilon]/\langle \epsilon \rangle \cong k$.
+
+Now consider the function $\epsilon$. Since $\epsilon \in \langle \epsilon \rangle$, we have $\epsilon(\langle \epsilon \rangle) = 0$, so $\epsilon$ vanishes at every point of $\operatorname{Spec} k[\epsilon]/(\epsilon^2)$. But $\epsilon \neq 0$ in the ring.
+
+The example shows that *a function is not determined by its values at points*. As sets, $\operatorname{Spec} k$ and $\operatorname{Spec} k[\epsilon]/(\epsilon^2)$ are both a single point with residue field $k$, yet the rings are different: the second carries the nonzero nilpotent function $\epsilon$, which is invisible at the level of points. This is one reason a scheme will have to remember more than its underlying set. One may picture $\operatorname{Spec} k[\epsilon]/(\epsilon^2)$ as a point together with a tiny "fuzz" in one direction.
 
 :::
