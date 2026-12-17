@@ -276,6 +276,143 @@ Together, $\operatorname{Spec}_{\varphi}(\overline{Z}) \subseteq \overline{\oper
 
 :::
 
+## Quotients And Localizations
+
+Recall from [Part 1](https://antoniococan.github.io/blogcocan/posts/mathematics/schemes/schemes-1/) the two basic examples of the map $\operatorname{Spec}_{\varphi}.$
+
+1. *Quotients.* Let $\mathfrak{a} \subseteq A$ be an ideal and $\pi \colon A \rightarrow A/\mathfrak{a},$ $a \mapsto \bar a = a + \mathfrak{a},$ the quotient map. Then
+
+   $$
+   \operatorname{Spec}_{\pi} \colon \operatorname{Spec} A/\mathfrak{a} \rightarrow \operatorname{Spec} A, \qquad \mathfrak{q} \mapsto \pi^{-1}(\mathfrak{q}),
+   $$
+
+   is exactly the first map in the correspondence theorem for quotients. It is injective with image $\{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{a} \subseteq \mathfrak{p} \} = \mathbb{V}(\mathfrak{a}).$
+
+2. *Localizations.* Let $S \subseteq A$ be a multiplicative subset and $\iota \colon A \rightarrow S^{-1}A,$ $a \mapsto a/1,$ the localization map. Then
+
+   $$
+   \operatorname{Spec}_{\iota} \colon \operatorname{Spec} S^{-1}A \rightarrow \operatorname{Spec} A, \qquad \mathfrak{q} \mapsto \iota^{-1}(\mathfrak{q}),
+   $$
+
+   is exactly the first map in the correspondence theorem for localizations. It is injective with image $\{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \}.$
+
+   The most important case is $S = A \setminus \mathfrak{p}$ for a prime ideal $\mathfrak{p},$ where we write $A_{\mathfrak{p}} := S^{-1}A.$ A prime ideal is disjoint from $A \setminus \mathfrak{p}$ if and only if it is contained in $\mathfrak{p},$ so the image of $\operatorname{Spec}_{\iota}$ is $\{ \mathfrak{p}' \in \operatorname{Spec} A : \mathfrak{p}' \subseteq \mathfrak{p} \}.$
+
+In Part 1 these were statements about *sets*. Now that $\operatorname{Spec}$ carries a topology, we upgrade them to statements about *topological spaces*: $\operatorname{Spec} A/\mathfrak{a}$ is not merely in bijection with $\mathbb{V}(\mathfrak{a}),$ it *is* $\mathbb{V}(\mathfrak{a})$ as a topological space, and similarly for $S^{-1}A.$
+
+Recall that if $Y \subseteq X$ is a subset of a topological space, the *subspace topology* on $Y$ has as closed sets the sets $C \cap Y$ with $C \subseteq X$ closed. A map $g \colon X' \rightarrow X$ is a *homeomorphism onto its image* if it is a homeomorphism $X' \rightarrow g(X')$ when $g(X')$ carries the subspace topology. If $g$ is injective and continuous, this holds if and only if $g$ maps closed sets of $X'$ to closed sets of $g(X').$
+
+The key point is that, for quotients and localizations, an ideal of the target ring is determined by its preimage in $A.$
+
+:::lemma
+
+Let $\varphi \colon A \rightarrow B$ be either the quotient map $\pi \colon A \rightarrow A/\mathfrak{a}$ or the localization map $\iota \colon A \rightarrow S^{-1}A.$
+
+1. For every ideal $\mathfrak{b} \subseteq B$ we have $\mathfrak{b} = \langle \varphi(\varphi^{-1}(\mathfrak{b})) \rangle.$
+
+2. For every ideal $\mathfrak{b} \subseteq B$ and every $\mathfrak{q} \in \operatorname{Spec} B$ we have
+
+   $$
+   \mathfrak{b} \subseteq \mathfrak{q} \iff \varphi^{-1}(\mathfrak{b}) \subseteq \varphi^{-1}(\mathfrak{q}).
+   $$
+
+:::
+
+:::proof
+
+1. The inclusion $\supseteq$ holds for any ring homomorphism. For $\subseteq$: if $\varphi = \pi$ is the quotient map, then every element of $\mathfrak{b}$ is of the form $\bar a$ with $a \in \pi^{-1}(\mathfrak{b}),$ since $\pi$ is surjective. If $\varphi = \iota$ is the localization map and $a/s \in \mathfrak{b},$ then $a/1 = (s/1) \cdot (a/s) \in \mathfrak{b},$ so $a \in \iota^{-1}(\mathfrak{b}),$ and $a/s = (1/s) \cdot \iota(a) \in \langle \iota(\iota^{-1}(\mathfrak{b})) \rangle.$
+
+2. The direction $\Rightarrow$ holds for any ring homomorphism. Conversely, if $\varphi^{-1}(\mathfrak{b}) \subseteq \varphi^{-1}(\mathfrak{q}),$ then $\varphi(\varphi^{-1}(\mathfrak{b})) \subseteq \varphi(\varphi^{-1}(\mathfrak{q})) \subseteq \mathfrak{q},$ and since $\mathfrak{q}$ is an ideal, 1. gives $\mathfrak{b} = \langle \varphi(\varphi^{-1}(\mathfrak{b})) \rangle \subseteq \mathfrak{q}.$
+
+:::
+
+:::proposition
+
+Let $A$ be a ring.
+
+1. Let $\mathfrak{a} \subseteq A$ be an ideal. Then $\operatorname{Spec}_{\pi} \colon \operatorname{Spec} A/\mathfrak{a} \rightarrow \operatorname{Spec} A$ is a homeomorphism onto the closed subset $\mathbb{V}(\mathfrak{a}).$
+
+2. Let $S \subseteq A$ be a multiplicative subset. Then $\operatorname{Spec}_{\iota} \colon \operatorname{Spec} S^{-1}A \rightarrow \operatorname{Spec} A$ is a homeomorphism onto the subspace $\{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \}.$
+
+   In particular, for a prime ideal $\mathfrak{p} \subset A,$ the space $\operatorname{Spec} A_{\mathfrak{p}}$ is homeomorphic to the subspace $\{ \mathfrak{p}' \in \operatorname{Spec} A : \mathfrak{p}' \subseteq \mathfrak{p} \}.$
+
+:::
+
+:::proof
+
+Let $\varphi$ be $\pi$ or $\iota.$ By Part 1, $\operatorname{Spec}_{\varphi}$ is injective with the stated image, and by the corollary of the previous section it is continuous. It remains to show that $\operatorname{Spec}_{\varphi}$ maps closed sets to closed sets of its image. We claim that for every ideal $\mathfrak{b} \subseteq B$
+
+$$
+\operatorname{Spec}_{\varphi}(\mathbb{V}(\mathfrak{b})) = \mathbb{V}(\varphi^{-1}(\mathfrak{b})) \cap \operatorname{Im}(\operatorname{Spec}_{\varphi}),
+$$
+
+which is closed in the image by definition of the subspace topology.
+
+For $\subseteq$: if $\mathfrak{q} \supseteq \mathfrak{b},$ then $\varphi^{-1}(\mathfrak{q}) \supseteq \varphi^{-1}(\mathfrak{b}).$ For $\supseteq$: let $\mathfrak{p} = \varphi^{-1}(\mathfrak{q})$ be a point of the image with $\mathfrak{p} \supseteq \varphi^{-1}(\mathfrak{b}).$ By 2. of the lemma, $\mathfrak{q} \supseteq \mathfrak{b},$ so $\mathfrak{p} \in \operatorname{Spec}_{\varphi}(\mathbb{V}(\mathfrak{b})).$
+
+In the quotient case we even have $\varphi^{-1}(\mathfrak{b}) \supseteq \pi^{-1}(0) = \mathfrak{a},$ so $\mathbb{V}(\pi^{-1}(\mathfrak{b})) \subseteq \mathbb{V}(\mathfrak{a})$ and $\operatorname{Spec}_{\pi}(\mathbb{V}(\mathfrak{b})) = \mathbb{V}(\pi^{-1}(\mathfrak{b}))$ is closed in $\operatorname{Spec} A$ itself.
+
+:::
+
+Compare this with 2. of the proposition in the previous section: for an arbitrary $\varphi$ we only know that the *closure* of $\operatorname{Spec}_{\varphi}(\mathbb{V}(\mathfrak{b}))$ is $\mathbb{V}(\varphi^{-1}(\mathfrak{b})).$ For quotients and localizations no closure is needed, up to intersecting with the image.
+
+We can think of the two operations as filters on the prime ideals of $A$:
+
+- *localizing at $\mathfrak{p}$* keeps exactly the prime ideals *contained in* $\mathfrak{p},$
+- *taking the quotient by $\mathfrak{q}$* keeps exactly the prime ideals *containing* $\mathfrak{q}.$
+
+Doing both keeps the prime ideals in between.
+
+:::proposition
+
+Let $\mathfrak{q} \subseteq \mathfrak{p}$ be prime ideals of $A.$
+
+1. There is an isomorphism of rings
+
+   $$
+   A_{\mathfrak{p}} / \mathfrak{q}A_{\mathfrak{p}} \xrightarrow{\ \sim\ } (A/\mathfrak{q})_{\mathfrak{p}/\mathfrak{q}}, \qquad \frac{a}{s} + \mathfrak{q}A_{\mathfrak{p}} \mapsto \frac{\bar a}{\bar s},
+   $$
+
+   so localizing and taking quotients commute.
+
+2. $\operatorname{Spec} A_{\mathfrak{p}} / \mathfrak{q}A_{\mathfrak{p}}$ is homeomorphic to the subspace
+
+   $$
+   \{ \mathfrak{r} \in \operatorname{Spec} A : \mathfrak{q} \subseteq \mathfrak{r} \subseteq \mathfrak{p} \}.
+   $$
+
+:::
+
+:::proof
+
+1. Exercise. (Check that the map is well defined, using that $\bar s \notin \mathfrak{p}/\mathfrak{q}$ for $s \notin \mathfrak{p},$ and write down the inverse $\bar a / \bar s \mapsto a/s + \mathfrak{q}A_{\mathfrak{p}}.$)
+
+2. By 1. of the previous proposition, applied to the ring $A_{\mathfrak{p}}$ and its ideal $\mathfrak{q}A_{\mathfrak{p}},$ the space $\operatorname{Spec} A_{\mathfrak{p}}/\mathfrak{q}A_{\mathfrak{p}}$ is homeomorphic to $\mathbb{V}(\mathfrak{q}A_{\mathfrak{p}}) \subseteq \operatorname{Spec} A_{\mathfrak{p}}.$ By 2. of the previous proposition, $\operatorname{Spec}_{\iota}$ identifies $\operatorname{Spec} A_{\mathfrak{p}}$ with the primes $\mathfrak{r} \subseteq \mathfrak{p}.$ By 1. of the lemma, every prime of $A_{\mathfrak{p}}$ is of the form $\mathfrak{r}A_{\mathfrak{p}}$ with $\mathfrak{r} = \iota^{-1}(\mathfrak{r}A_{\mathfrak{p}}),$ and by Part 1 also $\iota^{-1}(\mathfrak{q}A_{\mathfrak{p}}) = \mathfrak{q}.$ So a prime $\mathfrak{r}A_{\mathfrak{p}}$ contains $\mathfrak{q}A_{\mathfrak{p}}$ if and only if $\mathfrak{r} = \iota^{-1}(\mathfrak{r}A_{\mathfrak{p}}) \supseteq \iota^{-1}(\mathfrak{q}A_{\mathfrak{p}}) = \mathfrak{q},$ by 2. of the lemma. Since a homeomorphism restricts to a homeomorphism between corresponding subspaces, the claim follows.
+
+:::
+
+For $\mathfrak{q} = \mathfrak{p}$ only a single prime ideal survives, and we recover the residue field.
+
+:::corollary
+
+Let $\mathfrak{p} \subset A$ be a prime ideal. Then $A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}}$ is a field, and
+
+$$
+A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}} \cong \operatorname{Frac} A/\mathfrak{p} = \kappa(\mathfrak{p}).
+$$
+
+In particular, $A_{\mathfrak{p}}$ is a local ring with maximal ideal $\mathfrak{p}A_{\mathfrak{p}}$ and residue field $\kappa(\mathfrak{p}).$
+
+:::
+
+:::proof
+
+By 1. of the previous proposition with $\mathfrak{q} = \mathfrak{p}$ we have $A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}} \cong (A/\mathfrak{p})_{\mathfrak{p}/\mathfrak{p}}.$ Now $\mathfrak{p}/\mathfrak{p} = 0$ in the integral domain $A/\mathfrak{p},$ and the elements $\bar s$ with $s \notin \mathfrak{p}$ are exactly the nonzero elements of $A/\mathfrak{p}.$ Localizing an integral domain at all nonzero elements gives its field of fractions, so $(A/\mathfrak{p})_{\mathfrak{p}/\mathfrak{p}} = \operatorname{Frac} A/\mathfrak{p}.$
+
+For the last statement: by 1. of the lemma, every prime ideal of $A_{\mathfrak{p}}$ is of the form $\mathfrak{r}A_{\mathfrak{p}}$ with $\mathfrak{r} = \iota^{-1}(\mathfrak{r}A_{\mathfrak{p}}) \subseteq \mathfrak{p},$ hence contained in $\mathfrak{p}A_{\mathfrak{p}}.$ So $\mathfrak{p}A_{\mathfrak{p}}$ is the unique maximal ideal, and the quotient by it is $\kappa(\mathfrak{p})$ as just shown.
+
+:::
+
 ## Examples
 
 :::examples
