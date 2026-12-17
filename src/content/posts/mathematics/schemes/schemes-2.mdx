@@ -1,4 +1,3 @@
-
 ---
 title: "Schemes - 2"
 author: "Antonio Cocan"
@@ -189,12 +188,6 @@ In particular, by 2. the base of distinguished open sets is closed under finite 
 
 ## Ideals Of Vanishing Functions
 
-## Continuity
-
-
-Recall that for a ring homomorphism $\varphi \colon A \rightarrow B$ we have a map o set $\operatorname{Spec}_{\varphi} \colon \operatorname{Spec} B \rightarrow \operatorname{Spec} A, \qquad \mathfrak{q} \mapsto \varphi^{-1}(\mathfrak{q}).$ We are now going to show that $\operatorname{Spec}_{\varphi}$ is continuous in the Zariski topology.
-
-
 For a subset $Y \subseteq \operatorname{Spec} A$ we write $\mathbb{I}(Y) := \bigcap_{\mathfrak{p} \in Y} \mathfrak{p}$ for the ideal of functions vanishing on all of $Y.$
 
 :::lemma
@@ -209,11 +202,15 @@ Every $\mathfrak{p} \in Y$ contains $\mathbb{I}(Y),$ so $Y \subseteq \mathbb{V}(
 
 :::
 
+## Continuity
+
+Recall that for a ring homomorphism $\varphi \colon A \rightarrow B$ we have a map of sets $\operatorname{Spec}_{\varphi} \colon \operatorname{Spec} B \rightarrow \operatorname{Spec} A,$ $\mathfrak{q} \mapsto \varphi^{-1}(\mathfrak{q}).$ We are now going to show that $\operatorname{Spec}_{\varphi}$ is continuous in the Zariski topology.
+
 :::proposition
 
 Let $\varphi \colon A \rightarrow B$ be a ring homomorphism.
 
-1. *(Preimages.)* For every ideal $\mathfrak{a} \subseteq A$ and every $f \in A$ we have
+1. *(Preimages.)* For every ideal $\mathfrak{a} \subseteq A$ we have
 
    $$
    \operatorname{Spec}_{\varphi}^{-1}(\mathbb{V}(\mathfrak{a})) = \mathbb{V}(\langle \varphi(\mathfrak{a}) \rangle).
@@ -228,7 +225,7 @@ Let $\varphi \colon A \rightarrow B$ be a ring homomorphism.
 2. *(Images.)* For every ideal $\mathfrak{b} \subseteq B$ we have
 
    $$
-   \overline{\operatorname{Spec}_{\varphi} \, (\mathbb{V}(\mathfrak{b}))} = \mathbb{V}(\varphi^{-1}(\mathfrak{b})).
+   \overline{\operatorname{Spec}_{\varphi}(\mathbb{V}(\mathfrak{b}))} = \mathbb{V}(\varphi^{-1}(\mathfrak{b})).
    $$
 
 :::
@@ -238,7 +235,7 @@ Let $\varphi \colon A \rightarrow B$ be a ring homomorphism.
 1. For $\mathfrak{q} \in \operatorname{Spec} B$ we have
 
    $$
-   \mathfrak{a} \subseteq \varphi^{-1}(\mathfrak{q}) \iff \varphi(\mathfrak{a}) \subseteq \mathfrak{q} \iff \varphi(\mathfrak{a})B \subseteq \mathfrak{q},
+   \mathfrak{a} \subseteq \varphi^{-1}(\mathfrak{q}) \iff \varphi(\mathfrak{a}) \subseteq \mathfrak{q} \iff \langle \varphi(\mathfrak{a}) \rangle \subseteq \mathfrak{q},
    $$
 
    which is the first equality. Similarly $f \notin \varphi^{-1}(\mathfrak{q})$ if and only if $\varphi(f) \notin \mathfrak{q},$ which is the second.
@@ -255,27 +252,27 @@ Let $\varphi \colon A \rightarrow B$ be a ring homomorphism.
 
 :::corollary
 
-Let $\varphi \colon A \rightarrow B$ be a ring homomorphism. Then $\operatorname{Spec} \varphi \colon \operatorname{Spec} B \rightarrow \operatorname{Spec} A$ is continuous with respect to the Zariski topologies.
+Let $\varphi \colon A \rightarrow B$ be a ring homomorphism. Then $\operatorname{Spec}_{\varphi} \colon \operatorname{Spec} B \rightarrow \operatorname{Spec} A$ is continuous with respect to the Zariski topologies.
 
 :::
 
 :::proof
 
-*Via preimages.* By 1. of the proposition, the preimage of every closed set $\mathbb{V}(\mathfrak{a})$ is the closed set $\mathbb{V}(\varphi(\mathfrak{a})B).$ Equivalently, the preimage of every basic open set $\mathbb{D}(f)$ is the basic open set $\mathbb{D}(\varphi(f)),$ and since every open set is a union of basic open sets, preimages of open sets are open.
+*Via preimages.* By 1. of the proposition, the preimage of every closed set $\mathbb{V}(\mathfrak{a})$ is the closed set $\mathbb{V}(\langle \varphi(\mathfrak{a}) \rangle).$ Equivalently, the preimage of every basic open set $\mathbb{D}(f)$ is the basic open set $\mathbb{D}(\varphi(f)),$ and since every open set is a union of basic open sets, preimages of open sets are open.
 
 *Via images.* A map $g \colon X \rightarrow Y$ of topological spaces is continuous if and only if $g(\overline{Z}) \subseteq \overline{g(Z)}$ for all subsets $Z \subseteq X.$ Let $Z \subseteq \operatorname{Spec} B$ and put $\mathfrak{b} := \mathbb{I}(Z),$ so that $\overline{Z} = \mathbb{V}(\mathfrak{b})$ by the lemma. On the one hand, by 2. of the proposition,
 
 $$
-\operatorname{Spec} \varphi \, (\overline{Z}) \subseteq \overline{\operatorname{Spec} \varphi \, (\mathbb{V}(\mathfrak{b}))} = \mathbb{V}(\varphi^{-1}(\mathfrak{b})).
+\operatorname{Spec}_{\varphi}(\overline{Z}) \subseteq \overline{\operatorname{Spec}_{\varphi}(\mathbb{V}(\mathfrak{b}))} = \mathbb{V}(\varphi^{-1}(\mathfrak{b})).
 $$
 
 On the other hand, by the lemma again,
 
 $$
-\mathbb{I}(\operatorname{Spec} \varphi \, (Z)) = \bigcap_{\mathfrak{q} \in Z} \varphi^{-1}(\mathfrak{q}) = \varphi^{-1} \Big( \bigcap_{\mathfrak{q} \in Z} \mathfrak{q} \Big) = \varphi^{-1}(\mathfrak{b}), \qquad \text{so} \qquad \overline{\operatorname{Spec} \varphi \, (Z)} = \mathbb{V}(\varphi^{-1}(\mathfrak{b})).
+\mathbb{I}(\operatorname{Spec}_{\varphi}(Z)) = \bigcap_{\mathfrak{q} \in Z} \varphi^{-1}(\mathfrak{q}) = \varphi^{-1} \Big( \bigcap_{\mathfrak{q} \in Z} \mathfrak{q} \Big) = \varphi^{-1}(\mathfrak{b}), \qquad \text{so} \qquad \overline{\operatorname{Spec}_{\varphi}(Z)} = \mathbb{V}(\varphi^{-1}(\mathfrak{b})).
 $$
 
-Together, $\operatorname{Spec} \varphi \, (\overline{Z}) \subseteq \overline{\operatorname{Spec} \varphi \, (Z)}.$
+Together, $\operatorname{Spec}_{\varphi}(\overline{Z}) \subseteq \overline{\operatorname{Spec}_{\varphi}(Z)}.$
 
 :::
 
@@ -328,5 +325,3 @@ Now consider the function $\epsilon$. Since $\epsilon \in \langle \epsilon \rang
 The example shows that *a function is not determined by its values at points*. As sets, $\operatorname{Spec} k$ and $\operatorname{Spec} k[\epsilon]/(\epsilon^2)$ are both a single point with residue field $k$, yet the rings are different: the second carries the nonzero nilpotent function $\epsilon$, which is invisible at the level of points. This is one reason a scheme will have to remember more than its underlying set. One may picture $\operatorname{Spec} k[\epsilon]/(\epsilon^2)$ as a point together with a tiny "fuzz" in one direction.
 
 :::
-
-
