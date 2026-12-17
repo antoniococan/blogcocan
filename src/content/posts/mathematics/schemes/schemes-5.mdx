@@ -2,7 +2,7 @@
 title: "Schemes - 5"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-17T17:05:00+02:00
-modDatetime: 2026-12-17T17:40:00+02:00
+modDatetime: 2026-12-17T18:00:00+02:00
 description: "Topological properties of schemes."
 tags:
   - mathematics
@@ -305,7 +305,7 @@ is a finite union of distinguished open sets, hence quasi-compact.
 
 :::
 
-To check quasi-separatedness for a general scheme we use the following fact, which we will prove in a later post: if $U \subseteq X$ is an affine open subset with $U \cong \operatorname{Spec} A,$ then for every $f \in A$ the open subset $\mathbb{D}(f) \subseteq U$ is again an affine scheme, isomorphic to $\operatorname{Spec} A_f.$ Since the $\mathbb{D}(f)$ form a base of $U,$ it follows that *the affine open subsets of a scheme form a base of its topology*.
+To check quasi-separatedness for a general scheme we use that *the affine open subsets of a scheme form a base of its topology*, which we proved in [Part 4](https://antoniococan.github.io/blogcocan/posts/mathematics/schemes/schemes-4/).
 
 :::proposition
 
@@ -355,7 +355,11 @@ By Part 2, $\overline{\{ \mathfrak{p} \}} = \mathbb{V}(\mathbb{I}(\{ \mathfrak{p
 
 Since every nonzero ring has a maximal ideal, every nonempty affine scheme has a closed point. For general schemes this can fail, but it holds under a quasi-compactness assumption, see below.
 
-The closed points are the points we know from classical algebraic geometry. For example, if $k$ is algebraically closed, Hilbert's Nullstellensatz says that the maximal ideals of $k[x_1, \ldots, x_n]$ are exactly the ideals $\langle x_1 - a_1, \ldots, x_n - a_n \rangle$ with $(a_1, \ldots, a_n) \in k^n.$ So the closed points of $\operatorname{Spec} k[x_1, \ldots, x_n]$ are the points of $k^n,$ and the other points of the spectrum are new. Moreover, if $A$ is a finitely generated algebra over a field, one can show using the Nullstellensatz that the closed points of $\operatorname{Spec} A$ are dense. This is not true for arbitrary rings.
+:::remark{title="Classical points"}
+
+The closed points are the points we know from classical algebraic geometry. For example, if $k$ is algebraically closed, Hilbert's Nullstellensatz says that the maximal ideals of $k[x_1, \ldots, x_n]$ are exactly the ideals $\langle x_1 - a_1, \ldots, x_n - a_n \rangle$ with $(a_1, \ldots, a_n) \in k^n.$ So the closed points of $\operatorname{Spec} k[x_1, \ldots, x_n]$ are the points of $k^n,$ and the other points of the spectrum are new. Moreover, if $A$ is a finitely generated algebra over a field, one can show using the Nullstellensatz that the closed points of $\operatorname{Spec} A$ are dense. This is not true for arbitrary rings. We will not need these facts here.
+
+:::
 
 ### Specialization And Generization
 
@@ -797,7 +801,117 @@ and each $U \cap V \cap \operatorname{Spec} A_k$ is an open subset of the Noethe
 
 :::
 
-The definition of locally Noetherian refers to *some* affine cover. One would hope that then *every* affine open subset $\operatorname{Spec} B \subseteq X$ has $B$ Noetherian, and in particular that $\operatorname{Spec} A$ is locally Noetherian if and only if $A$ is Noetherian. This is true, but it needs a tool for comparing two affine covers, the *affine communication lemma*, which we will discuss in a later post.
+### The Affine Communication Lemma
+
+The definition of locally Noetherian refers to *some* affine cover. We now show that it does not matter which cover we use: then *every* affine open subset $\operatorname{Spec} B \subseteq X$ has $B$ Noetherian. The tool for comparing two affine covers is the *affine communication lemma*. It applies to many other properties as well, which is why we state it in general.
+
+To compare two affine open subsets we need to talk about where a function vanishes, independently of a chosen isomorphism with a spectrum.
+
+:::definition
+
+Let $X$ be a scheme, $W \subseteq X$ open, $s \in \mathscr{O}_X(W)$ and $x \in W.$ We say that $s$ *vanishes at* $x$ if its germ $s_x$ lies in the maximal ideal $\mathfrak{m}_x$ of $\mathscr{O}_{X, x}.$ We write
+
+$$
+W_s := \{ x \in W : s \text{ does not vanish at } x \}.
+$$
+
+:::
+
+Germs do not change under restriction, so $W_s \cap W' = W'_{s|_{W'}}$ for open $W' \subseteq W.$ An isomorphism of locally ringed spaces induces isomorphisms of local rings on stalks, which map maximal ideals to maximal ideals, so it maps the sets $W_s$ to the corresponding sets for the image of $s.$ For $X = \operatorname{Spec} A$ and $f \in A = \mathscr{O}_{\operatorname{Spec} A}(\operatorname{Spec} A)$ we recover the distinguished open sets:
+
+$$
+(\operatorname{Spec} A)_f = \mathbb{D}(f).
+$$
+
+Indeed, the germ of $f$ at $\mathfrak{p}$ is $f/1 \in A_{\mathfrak{p}},$ and $f/1 \in \mathfrak{p}A_{\mathfrak{p}}$ if and only if $f \in \mathfrak{p}$: if $f/1 = a/s$ with $a \in \mathfrak{p}$ and $s \notin \mathfrak{p},$ then $u(fs - a) = 0$ for some $u \notin \mathfrak{p},$ so $fsu = au \in \mathfrak{p}$ and hence $f \in \mathfrak{p}.$ This agrees with Part 2, where $f(\mathfrak{p}) = 0$ if and only if $f \in \mathfrak{p}.$
+
+If $U \subseteq X$ is an affine open subset with an isomorphism $U \cong \operatorname{Spec} A,$ we view elements of $A$ as sections over $U,$ and we call the open subsets $U_f,$ $f \in A,$ the *distinguished open subsets of* $U.$ They correspond to the sets $\mathbb{D}(f).$
+
+:::lemma
+
+Let $X$ be a scheme and $U \cong \operatorname{Spec} A,$ $V \cong \operatorname{Spec} B$ affine open subsets. Then $U \cap V$ is a union of open subsets which are simultaneously distinguished in $U$ and in $V.$
+
+:::
+
+:::proof
+
+Let $x \in U \cap V.$ Choose $f \in A$ with $x \in U_f \subseteq U \cap V,$ and then $g \in B$ with $x \in V_g \subseteq U_f.$ By Part 4, $U_f$ is affine with ring of sections $A_f,$ so the restriction $g|_{U_f}$ corresponds to an element $a/f^n \in A_f.$ Since $V_g \subseteq U_f,$ we have
+
+$$
+V_g = (U_f)_{g|_{U_f}},
+$$
+
+the set of points of $U_f \cong \operatorname{Spec} A_f$ where $a/f^n$ does not vanish. As $f/1$ is a unit in $A_f,$ this is the distinguished open set $\mathbb{D}(a/1) \subseteq \operatorname{Spec} A_f,$ which by Part 2 corresponds to $\mathbb{D}(a) \cap \mathbb{D}(f) = \mathbb{D}(af)$ in $\operatorname{Spec} A.$ Hence $V_g = U_{af}$ is distinguished in both $U$ and $V.$
+
+:::
+
+:::theorem
+
+*(Affine communication lemma.)* Let $P$ be a property of rings such that:
+
+1. if $A \cong A'$ and $A$ has $P,$ then $A'$ has $P,$
+
+2. if $A$ has $P,$ then $A_f$ has $P$ for every $f \in A,$
+
+3. if $\langle f_1, \ldots, f_n \rangle = A$ and every $A_{f_i}$ has $P,$ then $A$ has $P.$
+
+Let $X$ be a scheme covered by affine open subsets $U_i \cong \operatorname{Spec} A_i$ such that every $A_i$ has $P.$ Then for every affine open subset $V \cong \operatorname{Spec} B$ of $X,$ the ring $B$ has $P.$
+
+:::
+
+:::proof
+
+Let $x \in V,$ say $x \in U_i.$ By the lemma there is an open neighbourhood $W$ of $x$ with $W = V_g = (U_i)_h$ for some $g \in B$ and $h \in A_i.$ By Part 4,
+
+$$
+B_g \cong \mathscr{O}_X(W) \cong (A_i)_h.
+$$
+
+By 2., $(A_i)_h$ has $P,$ so $B_g$ has $P$ by 1. Hence $V$ is covered by distinguished open subsets $V_g$ with $B_g$ having $P.$ Since $\operatorname{Spec} B$ is quasi-compact, finitely many of them suffice, say $V_{g_1}, \ldots, V_{g_n}.$ Then $\mathbb{V}(g_1, \ldots, g_n) = \varnothing$ in $\operatorname{Spec} B,$ so $\langle g_1, \ldots, g_n \rangle = B.$ By 3., $B$ has $P.$
+
+:::
+
+We apply this to the property of being Noetherian. Condition 1. is clear, and condition 2. was shown above, since localizations of Noetherian rings are Noetherian. It remains to check 3.
+
+:::proposition
+
+Let $A$ be a ring and $f_1, \ldots, f_n \in A$ with $\langle f_1, \ldots, f_n \rangle = A.$ If every $A_{f_i}$ is Noetherian, then $A$ is Noetherian.
+
+:::
+
+:::proof
+
+For an ideal $\mathfrak{a} \subseteq A$ write $\mathfrak{a}A_{f_i} = \{ a/f_i^l : a \in \mathfrak{a}, l \geq 0 \}$ for the ideal generated by $\mathfrak{a}$ in $A_{f_i}.$
+
+We first show: if $\mathfrak{a} \subseteq \mathfrak{b}$ are ideals with $\mathfrak{a}A_{f_i} = \mathfrak{b}A_{f_i}$ for all $i,$ then $\mathfrak{a} = \mathfrak{b}.$ Let $b \in \mathfrak{b}.$ For each $i$ we have $b/1 = a_i/f_i^{l}$ with $a_i \in \mathfrak{a},$ so $f_i^r(f_i^l b - a_i) = 0$ for some $r,$ and hence $f_i^{r + l} b = f_i^r a_i \in \mathfrak{a}.$ Taking the largest exponent $k$ over the finitely many $i,$ we get $f_i^k b \in \mathfrak{a}$ for all $i.$ Since $\mathbb{V}(f_1^k, \ldots, f_n^k) = \mathbb{V}(f_1, \ldots, f_n) = \varnothing,$ also $\langle f_1^k, \ldots, f_n^k \rangle = A,$ so $1 = \sum_i t_i f_i^k$ for some $t_i \in A.$ Then
+
+$$
+b = \sum_{i = 1}^{n} t_i f_i^k b \in \mathfrak{a}.
+$$
+
+Now let $\mathfrak{a}_1 \subseteq \mathfrak{a}_2 \subseteq \cdots$ be a chain of ideals of $A.$ For each $i$ the chain $\mathfrak{a}_1 A_{f_i} \subseteq \mathfrak{a}_2 A_{f_i} \subseteq \cdots$ becomes stationary, and since there are finitely many $i,$ there is an $r$ such that all of them are stationary from $r$ on. By the first step, $\mathfrak{a}_j = \mathfrak{a}_r$ for all $j \geq r.$
+
+:::
+
+:::corollary
+
+1. If $X$ is a locally Noetherian scheme, then every affine open subset $V \cong \operatorname{Spec} B$ of $X$ has $B$ Noetherian. Every open subscheme of a locally Noetherian scheme is locally Noetherian.
+
+2. A scheme is Noetherian if and only if it is quasi-compact and every affine open subset is the spectrum of a Noetherian ring.
+
+3. For a ring $A,$ the scheme $\operatorname{Spec} A$ is locally Noetherian if and only if it is Noetherian, if and only if $A$ is Noetherian.
+
+:::
+
+:::proof
+
+1. The first statement is the affine communication lemma applied to the property of being Noetherian. For the second, an open subscheme $U$ is covered by affine open subsets of $X$ contained in $U,$ since these form a base, and their rings are Noetherian.
+
+2. This follows from 1. and the definition.
+
+3. $\operatorname{Spec} A$ is quasi-compact, so locally Noetherian and Noetherian agree. If $A$ is Noetherian, the cover by $\operatorname{Spec} A$ itself shows that $\operatorname{Spec} A$ is Noetherian. Conversely, if $\operatorname{Spec} A$ is locally Noetherian, then 1. applied to the affine open subset $\operatorname{Spec} A$ shows that $A$ is Noetherian.
+
+:::
 
 ## Examples
 
@@ -809,7 +923,7 @@ The definition of locally Noetherian refers to *some* affine cover. One would ho
    \operatorname{Spec} A = \mathbb{D}(e_1) \cup \mathbb{D}(e_2)
    $$
 
-   is a union of two disjoint nonempty open subsets, and $\operatorname{Spec} A$ is not connected. One can show that $\mathbb{D}(e_1) \cong \operatorname{Spec} A_1$ and $\mathbb{D}(e_2) \cong \operatorname{Spec} A_2.$ Conversely, $\operatorname{Spec} A$ is disconnected if and only if $A$ contains an *idempotent* $e = e^2$ with $e \neq 0, 1,$ if and only if $A$ is a product of two nonzero rings.
+   is a union of two disjoint nonempty open subsets, and $\operatorname{Spec} A$ is not connected. Moreover, $\mathbb{D}(e_1) \cong \operatorname{Spec} A_{e_1}$ by Part 4, and $A_{e_1} \cong A_1$: the projection $A \rightarrow A_1$ sends $e_1$ to $1,$ so it induces a map $A_{e_1} \rightarrow A_1,$ with inverse $a_1 \mapsto (a_1, 0)/1.$ This is inverse because $(a_1, a_2)/1 = (a_1, 0)/1$ in $A_{e_1},$ as $e_1 \cdot (0, a_2) = 0.$ So $\mathbb{D}(e_1) \cong \operatorname{Spec} A_1$ and similarly $\mathbb{D}(e_2) \cong \operatorname{Spec} A_2.$ Conversely, one can show that $\operatorname{Spec} A$ is disconnected if and only if $A$ contains an *idempotent* $e = e^2$ with $e \neq 0, 1,$ if and only if $A$ is a product of two nonzero rings.
 
 2. *Connected but reducible.* Let $k$ be a field and $A = k[x, y]/\langle xy \rangle,$ the two coordinate axes. The prime ideals of $A$ correspond to the primes of $k[x, y]$ containing $xy,$ hence containing $x$ or $y.$ So the minimal prime ideals are $\langle x \rangle$ and $\langle y \rangle,$ and the irreducible components are the two axes $\mathbb{V}(x)$ and $\mathbb{V}(y).$ Hence $\operatorname{Spec} A$ is reducible. It is connected: both axes are irreducible, hence connected, and they share the point $\langle x, y \rangle,$ the origin.
 
