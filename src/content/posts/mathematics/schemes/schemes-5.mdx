@@ -65,8 +65,6 @@ Let $X$ be a topological space.
 
 3. A subset $Z \subseteq X$ is irreducible if and only if its closure $\overline{Z}$ in $X$ is irreducible.
 
-4. Every irreducible topological space is connected.
-
 :::
 
 :::proof
@@ -109,6 +107,92 @@ A scheme $X$ is *quasi-compact* if its underlying topological space is quasi-com
 
 :::
 
-The word *quasi*-compact is used because many authors require a compact space to also be Hausdorff. The Zariski topology is almost never Hausdorff, so we avoid the word compact.
+Quasi-compactness is a finiteness condition: it lets us reduce statements about all of $X$ to finitely many open pieces. If you know compactness from analysis, this is the same definition, except that we do not ask for the space to be Hausdorff (some authors include this in the word *compact*). The Zariski topology is almost never Hausdorff, which is why we say *quasi*-compact.
+
+Be careful not to think of quasi-compactness as the algebro-geometric version of "compact". For example, we will see below that the affine line $\operatorname{Spec} \mathbb{C}[x]$ is quasi-compact, even though it should certainly not count as compact, being a copy of $\mathbb{C}.$ The right analogue of compactness is a different notion, called *properness*, which we will meet later.
+
+:::proposition
+
+Let $X$ be a topological space.
+
+1. If $X = X_1 \cup \ldots \cup X_n$ is a finite union of quasi-compact subsets $X_k$ (with the subspace topology), then $X$ is quasi-compact.
+
+2. If $X$ is quasi-compact, then every closed subset $Z \subseteq X$ is quasi-compact.
+
+:::
+
+:::proof
+
+1. Let $X = \bigcup_{i \in I} U_i$ be an open cover. For each $k,$ the sets $U_i \cap X_k$ form an open cover of $X_k,$ so there is a finite $J_k \subseteq I$ with $X_k = \bigcup_{i \in J_k} U_i \cap X_k.$ Then $J = J_1 \cup \ldots \cup J_n$ is finite and $X = \bigcup_{i \in J} U_i.$
+
+2. Every open cover of $Z$ is of the form $Z = \bigcup_{i \in I} (V_i \cap Z)$ with $V_i \subseteq X$ open. Since $Z$ is closed, $X \setminus Z$ is open, and
+
+   $$
+   X = (X \setminus Z) \cup \bigcup_{i \in I} V_i.
+   $$
+
+   By quasi-compactness of $X$ finitely many of these sets cover $X,$ so finitely many $V_i \cap Z$ cover $Z.$
+
+:::
+
+:::proposition
+
+Let $A$ be a ring. Then $\operatorname{Spec} A$ is quasi-compact. In particular, every affine scheme is quasi-compact.
+
+:::
+
+:::proof
+
+Let $\operatorname{Spec} A = \bigcup_{i \in I} U_i$ be an open cover. Since the distinguished open sets form a base, each $U_i$ is a union of distinguished open sets, so we get a cover
+
+$$
+\operatorname{Spec} A = \bigcup_{f \in S} \mathbb{D}(f)
+$$
+
+for some subset $S \subseteq A,$ where each $\mathbb{D}(f)$ is contained in some $U_i.$ It suffices to show that finitely many $\mathbb{D}(f)$ already cover $\operatorname{Spec} A.$
+
+Taking complements, the cover says $\mathbb{V}(\langle S \rangle) = \bigcap_{f \in S} \mathbb{V}(f) = \varnothing.$ Every proper ideal is contained in a maximal ideal, which is prime, so $\mathbb{V}(\langle S \rangle) = \varnothing$ means $\langle S \rangle = A.$ Hence $1 \in \langle S \rangle,$ so
+
+$$
+1 = a_1 f_1 + \ldots + a_n f_n
+$$
+
+for finitely many $f_1, \ldots, f_n \in S$ and $a_1, \ldots, a_n \in A.$ Thus $\langle f_1, \ldots, f_n \rangle = A,$ so $\mathbb{V}(f_1, \ldots, f_n) = \varnothing$ and
+
+$$
+\operatorname{Spec} A = \mathbb{D}(f_1) \cup \ldots \cup \mathbb{D}(f_n).
+$$
+
+Choosing for each $\mathbb{D}(f_j)$ some $U_{i_j}$ containing it gives the finite subcover $U_{i_1}, \ldots, U_{i_n}.$ An affine scheme is homeomorphic to some $\operatorname{Spec} A,$ so it is quasi-compact as well.
+
+:::
+
+:::corollary
+
+A scheme $X$ is quasi-compact if and only if it is a finite union of affine open subsets.
+
+:::
+
+:::proof
+
+If $X$ is quasi-compact, cover it by affine open subsets, which is possible by definition of a scheme, and pass to a finite subcover. Conversely, a finite union of affine open subsets is a finite union of quasi-compact subsets by the previous proposition, hence quasi-compact.
+
+:::
+
+Even though $\operatorname{Spec} A$ is always quasi-compact, its open subsets need not be. So an open subset of a quasi-compact scheme can fail to be quasi-compact.
+
+:::examples
+
+1. Let $k$ be a field, let $A = k[x_1, x_2, x_3, \ldots]$ be the polynomial ring in infinitely many variables, and let $\mathfrak{m} = \langle x_1, x_2, x_3, \ldots \rangle.$ Consider the open subset
+
+   $$
+   U := \operatorname{Spec} A \setminus \mathbb{V}(\mathfrak{m}) = \bigcup_{i \geq 1} \mathbb{D}(x_i).
+   $$
+
+   This cover of $U$ has no finite subcover. Indeed, for every $n,$ the ideal $\mathfrak{p}_n = \langle x_1, \ldots, x_n \rangle$ is prime, since $A/\mathfrak{p}_n \cong k[x_{n+1}, x_{n+2}, \ldots]$ is an integral domain. It does not contain $x_{n+1},$ so $\mathfrak{p}_n \in \mathbb{D}(x_{n+1}) \subseteq U.$ But it contains $x_1, \ldots, x_n,$ so $\mathfrak{p}_n \notin \mathbb{D}(x_1) \cup \ldots \cup \mathbb{D}(x_n).$ Hence $U$ is not quasi-compact.
+
+   For *Noetherian* rings this cannot happen: there every open subset of $\operatorname{Spec} A$ is quasi-compact. We will come back to this.
+
+:::
 
 ## Points And Specialization
