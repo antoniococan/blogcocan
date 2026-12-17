@@ -1,0 +1,505 @@
+---
+title: "Schemes - Fibered Products"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-18T00:30:00+02:00
+modDatetime: 2026-12-18T00:31:00+02:00
+description: "Fibered products of schemes: tensor products, base change, fibers and intersections."
+tags:
+  - mathematics
+  - algebraic-geometry
+featured: false
+draft: false
+---
+
+## Introduction
+
+Many constructions in algebraic geometry turn out to be one and the same construction, the *fibered product* (also called *fiber product*). It does at least four jobs:
+
+1. *Products.* The product of two schemes, for example $\mathbb{A}^1 \times \mathbb{A}^1 = \mathbb{A}^2.$
+
+2. *Fibers.* The fiber of a morphism $\pi \colon X \rightarrow Y$ over a point $y,$ as a *scheme*, not just as a set.
+
+3. *Base change.* Pulling back a family of schemes along a map, for example substituting $t = uv$ into a family of curves depending on a parameter $t,$ or reading equations over $\mathbb{R}$ as equations over $\mathbb{C}.$
+
+4. *Intersections.* The intersection of two closed subschemes, which remembers more than the intersection of sets, for example that a tangent line meets a parabola "twice" at one point.
+
+For affine schemes the fibered product is computed by the *tensor product* of rings. We do not assume that the reader knows tensor products. We define them concretely, by generators and relations, and collect the computational rules we need in one proposition without proof. With these rules, computing fibered products becomes a matter of manipulating equations.
+
+The material follows Vakil's *The Rising Sea*, Chapter 10. We assume the definition of schemes and of morphisms of schemes. All examples are collected in the last section.
+
+## Fibered Products Of Sets
+
+Before turning to schemes, we look at sets, where everything is explicit and the four jobs above become transparent.
+
+:::definition
+
+Let $\alpha \colon X \rightarrow Z$ and $\beta \colon Y \rightarrow Z$ be maps of sets. The *fibered product* of $X$ and $Y$ over $Z$ is
+
+$$
+X \times_Z Y := \{ (x, y) \in X \times Y : \alpha(x) = \beta(y) \},
+$$
+
+together with the two projections $X \times_Z Y \rightarrow X$ and $X \times_Z Y \rightarrow Y.$
+
+:::
+
+The four jobs are special cases:
+
+1. *Products.* If $Z = \{ \ast \}$ is a point, then the condition $\alpha(x) = \beta(y)$ is empty, and $X \times_Z Y = X \times Y.$
+
+2. *Fibers.* If $Y = \{ z \}$ is a single point of $Z$ and $\beta$ is the inclusion, then $X \times_Z \{ z \} = \{ x : \alpha(x) = z \} = \alpha^{-1}(z),$ the fiber of $\alpha$ over $z.$
+
+3. *Base change.* Think of $\alpha \colon X \rightarrow Z$ as a family of sets $\alpha^{-1}(z)$ parametrized by $z \in Z.$ Given any map $\beta \colon Y \rightarrow Z,$ the projection $X \times_Z Y \rightarrow Y$ has fiber over $y$ equal to $\alpha^{-1}(\beta(y)).$ So it is the family *pulled back* to $Y$: over $y$ we put the member of the family sitting over $\beta(y).$
+
+4. *Intersections.* If $X, Y \subseteq Z$ are subsets and $\alpha, \beta$ are the inclusions, then $X \times_Z Y = \{ (x, x) : x \in X \cap Y \},$ which is the intersection $X \cap Y.$
+
+The fibered product of sets is characterized by a *universal property*: giving a map $W \rightarrow X \times_Z Y$ is the same as giving maps $f \colon W \rightarrow X$ and $g \colon W \rightarrow Y$ with $\alpha \circ f = \beta \circ g,$ namely $w \mapsto (f(w), g(w)).$ For schemes we will take this property as the definition.
+
+## The Universal Property
+
+:::definition
+
+Let $\alpha \colon X \rightarrow Z$ and $\beta \colon Y \rightarrow Z$ be morphisms of schemes. A *fibered product* of $X$ and $Y$ over $Z$ is a scheme $X \times_Z Y$ together with morphisms
+
+$$
+p \colon X \times_Z Y \rightarrow X, \qquad q \colon X \times_Z Y \rightarrow Y
+$$
+
+with $\alpha \circ p = \beta \circ q,$ such that the following holds: for every scheme $W$ and all morphisms $f \colon W \rightarrow X$ and $g \colon W \rightarrow Y$ with $\alpha \circ f = \beta \circ g,$ there is a *unique* morphism $h \colon W \rightarrow X \times_Z Y$ with $p \circ h = f$ and $q \circ h = g.$
+
+:::
+
+We draw this as a commutative square
+
+$$
+\begin{array}{ccc}
+X \times_Z Y & \xrightarrow{\ q\ } & Y \\
+{\scriptstyle p} \downarrow & & \downarrow {\scriptstyle \beta} \\
+X & \xrightarrow{\ \alpha\ } & Z
+\end{array}
+$$
+
+and call such a square *Cartesian*. In words: *a morphism into $X \times_Z Y$ is the same as a pair of morphisms into $X$ and $Y$ which agree over $Z$.*
+
+:::proposition
+
+A fibered product is unique up to unique isomorphism: if $(P, p, q)$ and $(P', p', q')$ are both fibered products of $X$ and $Y$ over $Z,$ then there is a unique isomorphism $h \colon P \rightarrow P'$ with $p' \circ h = p$ and $q' \circ h = q.$
+
+:::
+
+:::proof
+
+By the universal property of $P'$ applied to $(p, q),$ there is a unique $h \colon P \rightarrow P'$ with $p' \circ h = p$ and $q' \circ h = q.$ Similarly there is a unique $h' \colon P' \rightarrow P$ with $p \circ h' = p'$ and $q \circ h' = q'.$ Then $h' \circ h \colon P \rightarrow P$ satisfies $p \circ (h' \circ h) = p$ and $q \circ (h' \circ h) = q.$ The identity of $P$ also does, so by the uniqueness part of the universal property of $P$ we get $h' \circ h = \operatorname{id}_P.$ Similarly $h \circ h' = \operatorname{id}_{P'}.$
+
+:::
+
+So we may speak of *the* fibered product. Note that the definition says nothing about the points of $X \times_Z Y.$ This is on purpose: we will see that the points of a fibered product of schemes are *not* the pairs of points agreeing in $Z.$ What does behave like pairs are morphisms. For a scheme $W$ call a morphism $W \rightarrow X$ a *$W$-valued point* of $X.$ The universal property says exactly
+
+$$
+\{ W\text{-valued points of } X \times_Z Y \} = \{ (f, g) : f \text{ a } W\text{-valued point of } X, \ g \text{ a } W\text{-valued point of } Y, \ \alpha \circ f = \beta \circ g \},
+$$
+
+which is the formula for fibered products of sets, one level up.
+
+:::remark{title="Notation"}
+
+If $Z = \operatorname{Spec} C$ is affine, one often writes $X \times_C Y$ for $X \times_{\operatorname{Spec} C} Y.$ If $X$ is a $k$-scheme and $K \supseteq k$ a field extension, one writes $X_K$ or $X \times_k K$ for $X \times_{\operatorname{Spec} k} \operatorname{Spec} K.$
+
+:::
+
+## Tensor Products
+
+To construct fibered products of affine schemes we need an operation on rings, the tensor product. Throughout this section $C$ is a ring and $A, B$ are *$C$-algebras*, that is, rings together with ring homomorphisms $C \rightarrow A$ and $C \rightarrow B.$
+
+### The Definition
+
+Every $C$-algebra can be written as a quotient of a polynomial ring over $C$: choose generators, possibly infinitely many, and the relations between them. So write
+
+$$
+A = C[x_i : i \in I]/\mathfrak{a}, \qquad B = C[y_j : j \in J]/\mathfrak{b}.
+$$
+
+:::definition
+
+The *tensor product* of $A$ and $B$ over $C$ is the $C$-algebra
+
+$$
+A \otimes_C B := C[x_i, y_j : i \in I, j \in J]/(\mathfrak{a} + \mathfrak{b}),
+$$
+
+where $\mathfrak{a} + \mathfrak{b}$ denotes the ideal generated by $\mathfrak{a}$ and $\mathfrak{b}$ in the polynomial ring in both sets of variables.
+
+:::
+
+In words: *take the generators of $A$ and the generators of $B$ as separate variables, and impose the relations of $A$ and the relations of $B.$* The ring $A \otimes_C B$ comes with homomorphisms
+
+$$
+A \rightarrow A \otimes_C B, \quad x_i \mapsto x_i, \qquad B \rightarrow A \otimes_C B, \quad y_j \mapsto y_j,
+$$
+
+which agree on $C.$ For $a \in A$ and $b \in B$ one writes $a \otimes b$ for the product of the images of $a$ and $b$ in $A \otimes_C B.$ So
+
+$$
+(a \otimes b)(a' \otimes b') = aa' \otimes bb', \qquad (a + a') \otimes b = a \otimes b + a' \otimes b, \qquad ca \otimes b = a \otimes cb
+$$
+
+for $c \in C,$ and every element of $A \otimes_C B$ is a finite sum $\sum_i a_i \otimes b_i.$
+
+For example,
+
+$$
+k[x_1, x_2]/\langle x_1^2 - x_2 \rangle \otimes_k k[y_1, y_2]/\langle y_1^3 + y_2^3 \rangle = k[x_1, x_2, y_1, y_2]/\langle x_1^2 - x_2, \ y_1^3 + y_2^3 \rangle.
+$$
+
+### The Properties We Use
+
+The following proposition collects everything we use about tensor products. We do not prove it; all of it is standard commutative algebra, and the proofs are not hard once one knows the usual construction of the tensor product.
+
+:::proposition
+
+Let $C$ be a ring and $A, B$ be $C$-algebras.
+
+1. *(Well-defined.)* $A \otimes_C B$ does not depend on the chosen presentations of $A$ and $B,$ up to unique isomorphism compatible with the maps from $A$ and $B.$
+
+2. *(Universal property.)* For every ring $R,$ giving a ring homomorphism $A \otimes_C B \rightarrow R$ is the same as giving ring homomorphisms $A \rightarrow R$ and $B \rightarrow R$ which agree on $C.$
+
+3. *(Unit, symmetry.)* $A \otimes_C C \cong A$ and $A \otimes_C B \cong B \otimes_C A.$
+
+4. *(Adding variables.)* $A \otimes_C C[t_1, \ldots, t_n] \cong A[t_1, \ldots, t_n].$
+
+5. *(Quotients.)* For an ideal $\mathfrak{c} \subseteq C,$ we have $A \otimes_C C/\mathfrak{c} \cong A/\mathfrak{c}A,$ where $\mathfrak{c}A$ is the ideal of $A$ generated by the image of $\mathfrak{c}.$
+
+6. *(Localizations.)* For a multiplicative subset $S \subseteq C,$ we have $A \otimes_C S^{-1}C \cong S^{-1}A,$ the localization of $A$ at the image of $S.$
+
+7. *(Products.)* $A \otimes_C (B_1 \times B_2) \cong (A \otimes_C B_1) \times (A \otimes_C B_2).$
+
+8. *(Field extensions.)* If $C = k$ is a field and $B = K \supseteq k$ is a field extension, then $A \rightarrow A \otimes_k K$ is injective, and the induced map $\operatorname{Spec}(A \otimes_k K) \rightarrow \operatorname{Spec} A$ is surjective.
+
+:::
+
+Several of these are visible directly from the definition. For 2., a homomorphism out of a polynomial ring modulo relations is a choice of images of the variables satisfying the relations, and the variables and relations of $A \otimes_C B$ are those of $A$ together with those of $B.$ For 4., $C[t_1, \ldots, t_n]$ has the variables $t_i$ and no relations, so we just add the variables to $A.$ For 5., $C/\mathfrak{c}$ has no new variables and the relations $\mathfrak{c},$ so we just add the relations $\mathfrak{c}$ to $A.$ The rules say:
+
+| Tensoring $A$ with | gives |
+|---|---|
+| $C[t_1, \ldots, t_n]$ | add variables: $A[t_1, \ldots, t_n]$ |
+| $C/\mathfrak{c}$ | add equations: $A/\mathfrak{c}A$ |
+| $S^{-1}C$ | invert elements: $S^{-1}A$ |
+| a field extension $K \supseteq k$ | same equations over $K$ |
+
+Since every $C$-algebra is built from $C$ by adding variables and imposing relations, these rules let us compute any tensor product in principle, and in practice localization is a useful shortcut.
+
+## Fibered Products Of Schemes
+
+### The Affine Case
+
+We use the following standard fact about morphisms to affine schemes: for a scheme $W$ and a ring $A,$ giving a morphism $W \rightarrow \operatorname{Spec} A$ is the same as giving a ring homomorphism $A \rightarrow \mathscr{O}_W(W).$ In particular, morphisms $\operatorname{Spec} B \rightarrow \operatorname{Spec} A$ correspond to ring homomorphisms $A \rightarrow B.$
+
+:::theorem
+
+Let $C \rightarrow A$ and $C \rightarrow B$ be ring homomorphisms. Then
+
+$$
+\operatorname{Spec}(A \otimes_C B) = \operatorname{Spec} A \times_{\operatorname{Spec} C} \operatorname{Spec} B,
+$$
+
+with the projections induced by $A \rightarrow A \otimes_C B$ and $B \rightarrow A \otimes_C B.$
+
+:::
+
+:::proof
+
+Let $W$ be a scheme and $R = \mathscr{O}_W(W).$ Morphisms $W \rightarrow \operatorname{Spec}(A \otimes_C B)$ correspond to ring homomorphisms $A \otimes_C B \rightarrow R.$ By the universal property of the tensor product, these correspond to pairs of homomorphisms $A \rightarrow R$ and $B \rightarrow R$ agreeing on $C,$ which in turn correspond to pairs of morphisms $W \rightarrow \operatorname{Spec} A$ and $W \rightarrow \operatorname{Spec} B$ agreeing on $\operatorname{Spec} C.$ All correspondences are compatible with the projections, which is the universal property of the fibered product.
+
+:::
+
+So, by the remark after the definition: *the fibered product of affine schemes is cut out by the equations of both factors, in separate variables, over the common base.* The tensor product is the "fibered coproduct" of rings, and $\operatorname{Spec}$ turns it into the fibered product of schemes, because $\operatorname{Spec}$ reverses arrows.
+
+### The General Case
+
+:::theorem
+
+Fibered products exist for all morphisms of schemes $\alpha \colon X \rightarrow Z$ and $\beta \colon Y \rightarrow Z.$
+
+:::
+
+We only sketch the proof. Schemes are glued from affine schemes, and morphisms of schemes can be glued from morphisms on an open cover. Cover $Z$ by affine open subsets $Z_i,$ cover $\alpha^{-1}(Z_i)$ and $\beta^{-1}(Z_i)$ by affine open subsets, take the affine fibered products of the pieces, and glue them. The universal property of the glued scheme follows from the universal property of the pieces, together with the fact that morphisms glue. The only real work is bookkeeping: one checks that the pieces fit together on overlaps, which they do because each piece is characterized by a universal property.
+
+The construction also shows that fibered products are *local*: if $Z' \subseteq Z,$ $X' \subseteq \alpha^{-1}(Z')$ and $Y' \subseteq \beta^{-1}(Z')$ are open, then $X' \times_{Z'} Y'$ is an open subscheme of $X \times_Z Y,$ namely the preimage of $X'$ and $Y'$ under the projections. In practice we compute on affine pieces.
+
+:::proposition
+
+Let $\alpha \colon X \rightarrow Z$ be a morphism and $V \subseteq Z$ an open subscheme. Then $X \times_Z V$ is the open subscheme $\alpha^{-1}(V)$ of $X.$
+
+:::
+
+:::proof
+
+A morphism $f \colon W \rightarrow X$ factors through the open subscheme $\alpha^{-1}(V)$ if and only if its image lies in $\alpha^{-1}(V),$ and then uniquely. So giving $f \colon W \rightarrow X$ and $g \colon W \rightarrow V$ with $\alpha \circ f = g$ is the same as giving a morphism $W \rightarrow \alpha^{-1}(V)$: the morphism $g$ is determined by $f.$ This is the universal property.
+
+:::
+
+### Warning: Points Are Not Pairs
+
+The underlying set of $X \times_Z Y$ is in general *not* the fibered product of the underlying sets. Two examples, worked out at the end:
+
+- $\mathbb{A}^1_k \times_k \mathbb{A}^1_k = \operatorname{Spec} k[x] \otimes_k k[y] = \operatorname{Spec} k[x, y] = \mathbb{A}^2_k.$ Besides the pairs of points, the plane has many more points, for example the generic points of curves such as $y = x^2,$ which are not "horizontal" or "vertical".
+
+- $\operatorname{Spec} \mathbb{C} \times_{\mathbb{R}} \operatorname{Spec} \mathbb{C}$ consists of *two* points, although $\operatorname{Spec} \mathbb{C}$ has one point.
+
+What is true is that there is a *surjective* map from the points of $X \times_Z Y$ onto the set-theoretic fibered product of the underlying sets: every pair $(x, y)$ with $\alpha(x) = \beta(y)$ comes from at least one point, and possibly from many.
+
+## Computing Fibered Products In Practice
+
+By locality we can compute fibered products on affine pieces, where they are tensor products. The rules for tensor products translate as follows. Let $X = \operatorname{Spec} A$ be a scheme over $Z = \operatorname{Spec} C.$
+
+1. *Open subschemes.* $X \times_Z V = \alpha^{-1}(V).$ For a distinguished open subset $V = \mathbb{D}(c),$ this is $\operatorname{Spec} A_c,$ in accordance with the localization rule.
+
+2. *Adding variables.* $X \times_C \mathbb{A}^n_C = \operatorname{Spec} A[t_1, \ldots, t_n].$ This is *affine space over $X$*, written $\mathbb{A}^n_X.$
+
+3. *Closed subschemes, i.e. adding equations.* For an ideal $\mathfrak{c} \subseteq C,$
+
+   $$
+   X \times_C \operatorname{Spec} C/\mathfrak{c} = \operatorname{Spec} A/\mathfrak{c}A.
+   $$
+
+   This is the part of $X$ lying over $\mathbb{V}(\mathfrak{c}),$ cut out by the pulled back equations. So the fibered product with a closed subscheme is a closed subscheme.
+
+4. *Localizations.* For a multiplicative subset $S \subseteq C,$
+
+   $$
+   X \times_C \operatorname{Spec} S^{-1}C = \operatorname{Spec} S^{-1}A.
+   $$
+
+   Important cases are $C \rightarrow C_c,$ distinguished open sets, $C \rightarrow C_{\mathfrak{p}},$ "near a point", and for an integral domain $C \rightarrow \operatorname{Frac} C,$ "at the generic point".
+
+5. *Products over a field.* For $k$-algebras given by equations,
+
+   $$
+   \operatorname{Spec} k[x_i]/\mathfrak{a} \times_k \operatorname{Spec} k[y_j]/\mathfrak{b} = \operatorname{Spec} k[x_i, y_j]/(\mathfrak{a} + \mathfrak{b}).
+   $$
+
+   In particular $\mathbb{A}^m_k \times_k \mathbb{A}^n_k = \mathbb{A}^{m + n}_k.$
+
+## Base Change
+
+### Pulling Back Families
+
+We think of a morphism $\pi \colon X \rightarrow Z$ as a *family of schemes parametrized by $Z$*: over each point $z$ sits the fiber of $\pi$ over $z.$ Given another morphism $\psi \colon Z' \rightarrow Z,$ the fibered product gives a family over $Z'$:
+
+$$
+\begin{array}{ccc}
+X \times_Z Z' & \longrightarrow & X \\
+\downarrow & & \downarrow {\scriptstyle \pi} \\
+Z' & \xrightarrow{\ \psi\ } & Z
+\end{array}
+$$
+
+:::definition
+
+The morphism $X \times_Z Z' \rightarrow Z'$ is called the *base change* or *pullback* of $\pi$ along $\psi.$ The scheme $X \times_Z Z'$ is also called the *pullback* of $X$ to $Z'.$
+
+:::
+
+For affine schemes, base change is *substitution*. Consider the family of curves
+
+$$
+y^2 = x^3 + tx
+$$
+
+parametrized by $t,$ that is, $\pi \colon \operatorname{Spec} k[x, y, t]/\langle y^2 - x^3 - tx \rangle \rightarrow \operatorname{Spec} k[t].$
+
+- Pulling back along $\operatorname{Spec} k[u, v] \rightarrow \operatorname{Spec} k[t],$ $t \mapsto uv,$ gives the family $y^2 = x^3 + uvx$ over the $uv$-plane: we substitute $t = uv.$
+
+- Pulling back along $\operatorname{Spec} k \rightarrow \operatorname{Spec} k[t],$ $t \mapsto 3,$ gives the single curve $y^2 = x^3 + 3x$: we substitute $t = 3.$ This is the fiber of the family over $t = 3.$
+
+Both follow from the rules: $k[x, y, t]/\langle y^2 - x^3 - tx \rangle \otimes_{k[t]} k[u, v] = k[x, y, u, v]/\langle y^2 - x^3 - uvx \rangle,$ by adding the variables $u, v$ and the relation $t = uv,$ and similarly for $t = 3.$
+
+### Extending The Base Field
+
+An important special case is *extending the base field*. Let $X$ be a $k$-scheme, that is, a scheme with a morphism $X \rightarrow \operatorname{Spec} k,$ and let $K \supseteq k$ be a field extension. Then
+
+$$
+X_K := X \times_k K = X \times_{\operatorname{Spec} k} \operatorname{Spec} K
+$$
+
+is a $K$-scheme. For $X = \operatorname{Spec} k[x_i]/\mathfrak{a}$ the rules give
+
+$$
+X_K = \operatorname{Spec} K[x_i]/\mathfrak{a}K[x_i],
+$$
+
+so *$X_K$ is cut out by the same equations as $X,$ read over the bigger field $K.$* For example $\operatorname{Spec} \mathbb{R}[x, y]/\langle x^2 + y^2 \rangle$ becomes $\operatorname{Spec} \mathbb{C}[x, y]/\langle x^2 + y^2 \rangle,$ which is the union of the two lines $x = \pm iy.$ By 8. of the proposition on tensor products, the projection $X_K \rightarrow X$ is surjective, and for affine $X$ the ring of $X$ is a subring of the ring of $X_K.$
+
+Over a non-algebraically closed field one often proves things by passing to $X_{\bar k}$ and showing that the property *descends* back to $X.$ This is the origin of the adjective *geometrically*: a $k$-scheme is geometrically $P$ if $X_{\bar k}$ has $P.$
+
+## Fibers
+
+### Fibers Of Morphisms
+
+Let $Z$ be a scheme and $z \in Z$ a point with residue field $\kappa(z).$ There is a canonical morphism
+
+$$
+\operatorname{Spec} \kappa(z) \rightarrow Z
+$$
+
+sending the unique point to $z.$ On an affine open $\operatorname{Spec} C \ni z,$ where $z$ is a prime $\mathfrak{p},$ it corresponds to the ring homomorphism $C \rightarrow C_{\mathfrak{p}}/\mathfrak{p}C_{\mathfrak{p}} = \kappa(\mathfrak{p}),$ a localization followed by a quotient.
+
+:::definition
+
+Let $\pi \colon X \rightarrow Z$ be a morphism and $z \in Z.$ The *fiber* of $\pi$ over $z$ is the $\kappa(z)$-scheme
+
+$$
+X_z := X \times_Z \operatorname{Spec} \kappa(z).
+$$
+
+If $Z$ is irreducible with generic point $\eta,$ the fiber $X_\eta$ is called the *generic fiber* of $\pi.$
+
+:::
+
+In the affine case $\pi \colon \operatorname{Spec} A \rightarrow \operatorname{Spec} C$ and $z = \mathfrak{p},$ the rules for localizations and quotients give
+
+$$
+X_{\mathfrak{p}} = \operatorname{Spec} \big( A \otimes_C \kappa(\mathfrak{p}) \big) = \operatorname{Spec} \big( A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}} \big),
+$$
+
+where $A_{\mathfrak{p}}$ is the localization of $A$ at the image of $C \setminus \mathfrak{p}.$ In practice: *substitute the point into the equations, allowing coefficients in $\kappa(\mathfrak{p})$.*
+
+The fiber as a scheme has the expected underlying set. We use the standard facts that for an ideal $\mathfrak{a}$ the primes of $A/\mathfrak{a}$ correspond to the primes of $A$ containing $\mathfrak{a},$ and for a multiplicative subset $S$ the primes of $S^{-1}A$ correspond to the primes of $A$ disjoint from $S,$ both homeomorphically onto subspaces of $\operatorname{Spec} A.$
+
+:::proposition
+
+The projection $X_z \rightarrow X$ is a homeomorphism onto the preimage $\pi^{-1}(z),$ with the subspace topology.
+
+:::
+
+:::proof
+
+We check this in the affine case. The map $\operatorname{Spec} A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}} \rightarrow \operatorname{Spec} A$ is the composite of the maps for a quotient and a localization, hence a homeomorphism onto its image. Localizing keeps the primes $\mathfrak{P}$ of $A$ disjoint from the image of $C \setminus \mathfrak{p},$ that is, with $\pi(\mathfrak{P}) \subseteq \mathfrak{p}.$ Taking the quotient keeps among these the primes containing the image of $\mathfrak{p},$ that is, with $\pi(\mathfrak{P}) \supseteq \mathfrak{p}.$ Together: $\pi(\mathfrak{P}) = \mathfrak{p}.$
+
+:::
+
+So the fiber has the right points, but it carries more information than the set $\pi^{-1}(z)$: nilpotents, which record multiplicities, and residue fields, which record points that are "bigger" than $\kappa(z).$ The parabola example at the end shows all of this at once.
+
+Fibers are compatible with base change: if $X' = X \times_Z Z' \rightarrow Z'$ is the base change of $\pi$ along $\psi \colon Z' \rightarrow Z$ and $z' \in Z',$ then the fiber of $X'$ over $z'$ is the fiber $X_{\psi(z')}$ with its base field extended from $\kappa(\psi(z'))$ to $\kappa(z')$:
+
+$$
+X'_{z'} \cong X_{\psi(z')} \times_{\kappa(\psi(z'))} \kappa(z').
+$$
+
+This follows from the universal property, since both sides are fibered products of the same diagram.
+
+### Geometric Fibers
+
+The residue field $\kappa(z)$ is usually not algebraically closed. For example, at the generic point of $\operatorname{Spec} k[t]$ it is $k(t).$ A fiber over such a field can hide points, just as $\operatorname{Spec} \mathbb{R}[x]/\langle x^2 + 1 \rangle$ is one point over $\mathbb{R}$ but two points over $\mathbb{C}.$
+
+:::definition
+
+A *geometric point* of $Z$ is a morphism $\operatorname{Spec} K \rightarrow Z$ with $K$ algebraically closed. The *geometric fiber* of $\pi \colon X \rightarrow Z$ over it is $X \times_Z \operatorname{Spec} K.$
+
+:::
+
+A geometric point is the same as a point $z \in Z$ together with an embedding $\kappa(z) \hookrightarrow K,$ and by the compatibility of fibers with base change the geometric fiber is $X_z \times_{\kappa(z)} K,$ the fiber over $z$ read over an algebraically closed field.
+
+## Intersections
+
+Let $Z = \operatorname{Spec} C$ and consider two closed subschemes $X = \operatorname{Spec} C/\mathfrak{a}$ and $Y = \operatorname{Spec} C/\mathfrak{b},$ with the morphisms to $Z$ given by the quotient maps. By the rule for quotients,
+
+$$
+X \times_Z Y = \operatorname{Spec} C/\mathfrak{a} \otimes_C C/\mathfrak{b} = \operatorname{Spec} C/(\mathfrak{a} + \mathfrak{b}).
+$$
+
+:::definition
+
+The *scheme-theoretic intersection* of the closed subschemes $\operatorname{Spec} C/\mathfrak{a}$ and $\operatorname{Spec} C/\mathfrak{b}$ of $\operatorname{Spec} C$ is their fibered product over $\operatorname{Spec} C,$ the closed subscheme
+
+$$
+\operatorname{Spec} C/(\mathfrak{a} + \mathfrak{b}).
+$$
+
+:::
+
+In words: *the intersection is cut out by the equations of both.* Its underlying set is the set-theoretic intersection $\mathbb{V}(\mathfrak{a}) \cap \mathbb{V}(\mathfrak{b}) = \mathbb{V}(\mathfrak{a} + \mathfrak{b}),$ but the scheme structure remembers *how* the two meet. A line meeting a parabola transversally gives two reduced points, while the tangent line gives one point with a nilpotent, a "double point"; see the examples. This is the scheme-theoretic beginning of intersection multiplicities. The same definition, $X \times_Z Y,$ makes sense for closed subschemes of an arbitrary scheme $Z,$ and more generally for open and locally closed subschemes; for two open subschemes it gives their intersection as open sets.
+
+## Examples
+
+:::examples
+
+1. *The plane is a product.* By the rule for products over a field,
+
+   $$
+   \mathbb{A}^1_k \times_k \mathbb{A}^1_k = \operatorname{Spec} k[x] \otimes_k k[y] = \operatorname{Spec} k[x, y] = \mathbb{A}^2_k.
+   $$
+
+   Let $k$ be algebraically closed. The closed points of $\mathbb{A}^2_k$ are the pairs $(a, b) \in k^2,$ so on closed points the product behaves like a product of sets. But $\mathbb{A}^2_k$ has more points: the generic point $\langle 0 \rangle$ and the generic point $\langle y - x^2 \rangle$ of the parabola both lie over the generic point of each factor. So the points of a product are not pairs of points.
+
+2. *Two points from one.* We compute $\mathbb{C} \otimes_{\mathbb{R}} \mathbb{C}$ with the rules:
+
+   $$
+   \begin{aligned}
+   \mathbb{C} \otimes_{\mathbb{R}} \mathbb{C} &\cong \mathbb{C} \otimes_{\mathbb{R}} \mathbb{R}[x]/\langle x^2 + 1 \rangle \\
+   &\cong \mathbb{C}[x]/\langle x^2 + 1 \rangle \\
+   &= \mathbb{C}[x]/\langle (x - i)(x + i) \rangle \\
+   &\cong \mathbb{C}[x]/\langle x - i \rangle \times \mathbb{C}[x]/\langle x + i \rangle \\
+   &\cong \mathbb{C} \times \mathbb{C},
+   \end{aligned}
+   $$
+
+   using adding variables and adding equations, and the Chinese remainder theorem. So $\operatorname{Spec} \mathbb{C} \times_{\mathbb{R}} \operatorname{Spec} \mathbb{C}$ consists of two points, although each factor has one point. The two points correspond to the two ways of matching the "$i$" of one copy of $\mathbb{C}$ with the other copy: $x = i$ or $x = -i.$ More generally, for a finite Galois extension $L \supseteq K$ with Galois group $G,$ the ring $L \otimes_K L$ is a product of $|G|$ copies of $L.$
+
+3. *Fibers of a parabola over the rationals.* Consider the projection of the parabola $y^2 = x$ to the $x$-axis over $\mathbb{Q},$
+
+   $$
+   \pi \colon \operatorname{Spec} \mathbb{Q}[x, y]/\langle y^2 - x \rangle \rightarrow \operatorname{Spec} \mathbb{Q}[x].
+   $$
+
+   We compute fibers by substituting the point into the equations.
+
+   - *Over $x = 1$:* $\mathbb{Q}[y]/\langle y^2 - 1 \rangle \cong \mathbb{Q}[y]/\langle y - 1 \rangle \times \mathbb{Q}[y]/\langle y + 1 \rangle,$ two reduced points $y = \pm 1.$
+   - *Over $x = 0$:* $\mathbb{Q}[y]/\langle y^2 \rangle,$ one point with a nilpotent, a double point.
+   - *Over $x = -1$:* $\mathbb{Q}[y]/\langle y^2 + 1 \rangle \cong \mathbb{Q}(i),$ one reduced point, but with residue field of degree $2$ over $\mathbb{Q}.$ Over $\mathbb{C}$ it splits into the two points $y = \pm i.$
+   - *Over the generic point, with $\kappa = \mathbb{Q}(x)$:* we localize at all nonzero polynomials in $x = y^2,$ which gives $\mathbb{Q}[y] \otimes_{\mathbb{Q}[y^2]} \mathbb{Q}(y^2).$ Every nonzero polynomial $f(y)$ becomes invertible, since $\frac{1}{f(y)} = \frac{f(-y)}{f(y) f(-y)}$ and $f(y) f(-y)$ is a polynomial in $y^2.$ So the generic fiber is $\operatorname{Spec} \mathbb{Q}(y),$ one point with residue field of degree $2$ over $\mathbb{Q}(x).$
+
+   In each case the ring of the fiber is a $2$-dimensional vector space over $\kappa(\text{point}).$ The fiber "has size $2$" every time, but this shows up as two points, as a nilpotent, or as a degree $2$ field extension. The set-theoretic fiber only sees the first.
+
+4. *Gaussian integers over the integers.* Consider $\operatorname{Spec} \mathbb{Z}[i] \rightarrow \operatorname{Spec} \mathbb{Z},$ with $\mathbb{Z}[i] = \mathbb{Z}[x]/\langle x^2 + 1 \rangle.$ The fiber over a prime $p$ is $\operatorname{Spec} \mathbb{F}_p[x]/\langle x^2 + 1 \rangle.$
+
+   - *$p = 2$:* $x^2 + 1 = (x + 1)^2$ over $\mathbb{F}_2,$ so the fiber is a double point $\mathbb{F}_2[x]/\langle (x + 1)^2 \rangle.$
+   - *$p \equiv 1 \bmod 4$:* $-1$ is a square mod $p,$ so $x^2 + 1$ splits into two distinct linear factors and the fiber is two reduced points.
+   - *$p \equiv 3 \bmod 4$:* $x^2 + 1$ is irreducible over $\mathbb{F}_p,$ so the fiber is one point $\operatorname{Spec} \mathbb{F}_{p^2}.$
+   - *Generic point:* the fiber is $\operatorname{Spec} \mathbb{Q}[x]/\langle x^2 + 1 \rangle = \operatorname{Spec} \mathbb{Q}(i).$
+
+   These are the four behaviors of the previous example, and they are the familiar splitting of primes in $\mathbb{Z}[i]$: ramified, split and inert.
+
+5. *Pulling back a family.* For the family $y^2 = x^3 + tx$ over $\operatorname{Spec} k[t],$ the base change along $t \mapsto uv$ is $\operatorname{Spec} k[x, y, u, v]/\langle y^2 - x^3 - uvx \rangle$ over the $uv$-plane, and the fiber over $t = 3$ is the curve $\operatorname{Spec} k[x, y]/\langle y^2 - x^3 - 3x \rangle.$
+
+6. *Intersecting a parabola with lines.* In $\mathbb{A}^2_k = \operatorname{Spec} k[x, y]$ let $X = \mathbb{V}(y - x^2)$ be the parabola.
+
+   - With the line $y = 1$:
+
+     $$
+     k[x, y]/\langle y - x^2, y - 1 \rangle \cong k[x]/\langle x^2 - 1 \rangle \cong k \times k
+     $$
+
+     for $\operatorname{char} k \neq 2,$ two reduced points $(\pm 1, 1).$
+   - With the tangent line $y = 0$:
+
+     $$
+     k[x, y]/\langle y - x^2, y \rangle \cong k[x]/\langle x^2 \rangle,
+     $$
+
+     one point with a nilpotent. The intersection "counts the origin twice", reflecting tangency.
+   - With the line $y = -1$ over $\mathbb{R}$: $\mathbb{R}[x]/\langle x^2 + 1 \rangle \cong \mathbb{C},$ one point of degree $2,$ although the real line and the real parabola do not meet.
+
+   In all three cases the intersection has a ring of dimension $2$ over $k,$ as Bézout's theorem predicts for a conic and a line.
+
+7. *A fibered product with two components.* Let $\operatorname{char} k \neq 2$ and $\pi \colon \operatorname{Spec} k[t] \rightarrow \operatorname{Spec} k[u],$ $u \mapsto t^2.$ Then
+
+   $$
+   \operatorname{Spec} k[t] \times_{k[u]} \operatorname{Spec} k[t] = \operatorname{Spec} k[t_1, t_2]/\langle t_1^2 - t_2^2 \rangle = \operatorname{Spec} k[t_1, t_2]/\langle (t_1 - t_2)(t_1 + t_2) \rangle,
+   $$
+
+   the union of the two lines $t_1 = t_2$ and $t_1 = -t_2.$ These are the pairs of points of the parabola with the same image: either equal, or swapped by $t \mapsto -t.$
+
+8. *A product of two points with infinitely many points.* Let $A = k(x) \otimes_k k(y).$ Since $k(x)$ is the localization of $k[x]$ at all nonzero polynomials, the localization rule shows that $A$ is the localization of $k[x, y]$ at all products $f(x) g(y)$ of nonzero polynomials in one variable each. So $A$ is an integral domain, and its primes are $\langle 0 \rangle$ together with the primes $\langle h \rangle$ for irreducible $h(x, y)$ involving both variables, such as $\langle x - y \rangle.$ So $\operatorname{Spec} k(x) \times_k \operatorname{Spec} k(y),$ a product of two one-point schemes, has infinitely many points.
+
+:::
