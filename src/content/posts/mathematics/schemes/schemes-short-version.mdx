@@ -1,9 +1,8 @@
-
 ---
 title: "Schemes - The Short Version"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-16T00:05:00+02:00
-modDatetime: 2026-12-16T00:06:00+02:00
+modDatetime: 2026-12-17T14:30:00+02:00
 description: "This is a short version of schemes."
 tags:
   - mathematics
@@ -11,110 +10,293 @@ tags:
 featured: false
 draft: false
 ---
-
+ 
 ## Introduction
-
+ 
 In this post, we will arrive at the definition of a scheme as fast as possible. This means we will not have any examples.
-
+ 
 ## Affine Schemes
-
+ 
 :::definition
-
+ 
 Let $A$ be a ring. We define the *(prime) spectrum* $\operatorname{Spec} A$ of $A$ by
-
+ 
 $$
 \operatorname{Spec} A := \{ \mathfrak{p} \subset A : \mathfrak{p} \text{ is a prime ideal} \}.
 $$
-
+ 
 :::
-
+ 
 :::definition
-
+ 
 For $\mathfrak{p} \in \operatorname{Spec} A$ we define the *residue field* $\kappa(\mathfrak{p})$ by
-
+ 
 $$
 \kappa(\mathfrak{p}) := \operatorname{Frac} A/\mathfrak{p}.
 $$
-
+ 
 For any $f \in A$ we define *the value* $f(\mathfrak{p})$ of $f$ at $\mathfrak{p}$ to be the image of $f$ under the composite ring homomorphism
-
+ 
 $$
 \begin{aligned}
 &A \rightarrow A/\mathfrak{p} \rightarrow \operatorname{Frac} A/\mathfrak{p} \\
 & f \mapsto \bar f = f + \mathfrak{p} \mapsto \frac{\bar f}{\bar 1} = \frac{f + \mathfrak{p}}{1 + \mathfrak{p}}.
 \end{aligned}
 $$
-
+ 
 We call $f$ a *(global) function* on $\operatorname{Spec} A.$
-
+ 
 :::
-
+ 
 :::definition
-
+ 
 Let $\mathfrak{a} \subseteq A$ be an ideal of a ring $A.$ We define the *vanishing set* $\mathbb{V}(\mathfrak{a})$ of $\mathfrak{a}$ to be
-
+ 
 $$
 \mathbb{V}(\mathfrak{a}) := \{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{a} \subseteq \mathfrak{p} \}.
 $$
-
+ 
 :::
-
+ 
 :::proposition
-
+ 
 1. We have that $\mathbb{V}(A) = \varnothing$ and $\mathbb{V}(\langle 0 \rangle) = \operatorname{Spec} A.$
-
+ 
 2. For ideals $\mathfrak{a}_{i} \subseteq A$ we have
-
-$$
-\bigcap_{i \in I} \mathbb{V}(\mathfrak{a}_{i}) = \mathbb{V} \Big ( \sum_{i \in I} \mathfrak{a}_{i} \Big ),
-$$
-
-   where $\sum_{i \in I} \mathfrak{a}_{i} = \{ \sum_{i = 1}^{r} a_i : r \geq 0, a_i \in \mathfrak{a}_{i} \}.$
-
+ 
+   $$
+   \bigcap_{i \in I} \mathbb{V}(\mathfrak{a}_{i}) = \mathbb{V} \Big ( \sum_{i \in I} \mathfrak{a}_{i} \Big ),
+   $$
+ 
+   where $\sum_{i \in I} \mathfrak{a}_{i}$ is the set of all finite sums $a_{i_1} + \dots + a_{i_r}$ with $r \geq 0$ and $a_{i_k} \in \mathfrak{a}_{i_k}.$
+ 
 3. For ideals $\mathfrak{a}, \mathfrak{b} \subseteq A$ we have that
-
+ 
    $$
    \mathbb{V}(\mathfrak{a}) \cup \mathbb{V}(\mathfrak{b}) = \mathbb{V}(\mathfrak{a} \cdot \mathfrak{b}),
    $$
-
-   where $\mathfrak{a} \cdot \mathfrak{b} = \{ \sum_{i = 1}^{n} a_i b_i : a_i \in \mathfrak{a}, b_i \in \mathfrak{b}  \}.$
-
+ 
+   where $\mathfrak{a} \cdot \mathfrak{b} = \{ \sum_{i = 1}^{n} a_i b_i : n \geq 0, a_i \in \mathfrak{a}, b_i \in \mathfrak{b}  \}.$
+ 
 :::
-
+ 
 :::definition
-
+ 
 Let $A$ be a ring. We define the *Zariski* or *spectral topology* on $\operatorname{Spec} A$ to be the topology whose closed sets are the sets $\mathbb{V}(\mathfrak{a}),$ where $\mathfrak{a}$ runs through the set of ideals of $A.$
-
+ 
 The *Zariski closure* of a subset is the topological closure in the Zariski topology.
-
+ 
 :::
-
+ 
 :::definition
-
+ 
+For $f \in A$ we define the *distinguished open set* $\mathbb{D}(f)$ to be
+ 
+$$
+\mathbb{D}(f) := \operatorname{Spec} A \setminus \mathbb{V}(\langle f \rangle) = \{ \mathfrak{p} \in \operatorname{Spec} A : f(\mathfrak{p}) \neq 0 \} = \{ \mathfrak{p} \in \operatorname{Spec} A : f \notin \mathfrak{p} \}.
+$$
+ 
+:::
+ 
+:::lemma
+ 
+The distinguished open sets $\mathbb{D}(f),$ $f \in A,$ form a basis of the Zariski topology on $\operatorname{Spec} A,$ and $\mathbb{D}(f) \cap \mathbb{D}(g) = \mathbb{D}(fg).$
+ 
+:::
+ 
+:::definition
+ 
 Let $A$ be a ring. We define the *structure sheaf of* $\operatorname{Spec} A$ on distinguished open sets $\mathbb{D}(f)$ to be the localization
-
+ 
 $$
 \mathscr{O}_{\operatorname{Spec} A}(\mathbb{D}(f)) := S_{\mathbb{D}(f)}^{-1}A = \Big \{ \frac{a}{s} : a \in A, s \in S_{\mathbb{D}(f)} \Big \}
 $$
-
-at the multiplicative subset $S_{\mathbb{D}(f)} = \{ s \in A : s(\mathfrak{p}) \neq 0, \forall \mathfrak{p} \in \mathbb{D}(f) \}.$
-
+ 
+at the multiplicative subset $S_{\mathbb{D}(f)} = \{ s \in A : s(\mathfrak{p}) \neq 0, \forall \mathfrak{p} \in \mathbb{D}(f) \}.$ For $\mathbb{D}(g) \subseteq \mathbb{D}(f)$ we have $S_{\mathbb{D}(f)} \subseteq S_{\mathbb{D}(g)},$ and the restriction map is the natural map $S_{\mathbb{D}(f)}^{-1}A \rightarrow S_{\mathbb{D}(g)}^{-1}A,$ $a/s \mapsto a/s.$
+ 
 :::
-
+ 
 :::proposition
-
+ 
 We have that
-
+ 
 $$
 \mathscr{O}_{\operatorname{Spec} A}(\mathbb{D}(f)) \cong A_{f}
 $$
-
+ 
 via isomorphism $\iota \colon A_f \rightarrow \mathscr{O}_{\operatorname{Spec} A}(\mathbb{D}(f))$ given by $g/f^{m} \mapsto g/f^{m}.$
-
+ 
 :::
-
+ 
 Henceforth we identify
-
+ 
 $$
 \boxed{\mathscr{O}_{\operatorname{Spec} A}(\mathbb{D}(f)) = A_f}
 $$
+ 
+:::definition
+ 
+Let $U \subseteq \operatorname{Spec} A$ be an open set. We define $\mathscr{O}_{\operatorname{Spec} A}(U)$ to be the set of families
+ 
+$$
+s = (s_f)_{\mathbb{D}(f) \subseteq U}, \qquad s_f \in A_f,
+$$
+ 
+with one element $s_f \in A_f$ for every distinguished open set $\mathbb{D}(f) \subseteq U,$ which are *compatible*: whenever $\mathbb{D}(g) \subseteq \mathbb{D}(f) \subseteq U,$ the restriction of $s_f$ to $\mathbb{D}(g)$ equals $s_g.$ Addition and multiplication are defined componentwise. For open sets $V \subseteq U$ the restriction map sends $(s_f)_{\mathbb{D}(f) \subseteq U}$ to the subfamily $(s_f)_{\mathbb{D}(f) \subseteq V}.$
+ 
+:::
+ 
+:::theorem
+ 
+$\mathscr{O}_{\operatorname{Spec} A}$ is a sheaf of rings on $\operatorname{Spec} A,$ called the *structure sheaf*. Moreover, for $U = \mathbb{D}(f)$ the map
+ 
+$$
+\mathscr{O}_{\operatorname{Spec} A}(\mathbb{D}(f)) \rightarrow A_f, \qquad s \mapsto s_f
+$$
+ 
+is an isomorphism, so this agrees with the earlier definition on distinguished open sets.
+ 
+:::
+ 
+:::definition
+ 
+Let $\mathscr{F}$ be a sheaf of rings on a topological space $X$ and let $x \in X.$ Consider the set of pairs $(U, s),$ where $U$ is an open neighbourhood of $x$ and $s \in \mathscr{F}(U).$ We define the relation
+ 
+$$
+(U, s) \sim (V, t) \quad :\Longleftrightarrow \quad s|_W = t|_W \text{ for some open neighbourhood } W \subseteq U \cap V \text{ of } x.
+$$
+ 
+This is an equivalence relation. We define the *stalk* $\mathscr{F}_x$ of $\mathscr{F}$ at $x$ to be the set of equivalence classes
+ 
+$$
+\mathscr{F}_x := \{ (U, s) : x \in U \text{ open}, \ s \in \mathscr{F}(U) \} / \sim.
+$$
+ 
+The class of $(U, s)$ is denoted $[(U, s)]$ and called the *germ* of $s$ at $x.$ The stalk is a ring via
+ 
+$$
+[(U, s)] + [(V, t)] := [(U \cap V, s|_{U \cap V} + t|_{U \cap V})], \qquad [(U, s)] \cdot [(V, t)] := [(U \cap V, s|_{U \cap V} \cdot t|_{U \cap V})].
+$$
+ 
+:::
+ 
+:::proposition
+ 
+Let $A$ be a ring and $\mathfrak{p} \in \operatorname{Spec} A.$ The stalk of $\mathscr{O}_{\operatorname{Spec} A}$ at $\mathfrak{p}$ is canonically isomorphic to the localization $A_{\mathfrak{p}},$
+ 
+$$
+\mathscr{O}_{\operatorname{Spec} A, \mathfrak{p}} \xrightarrow{\ \sim\ } A_{\mathfrak{p}}, \qquad \Big [ \Big ( \mathbb{D}(f), \frac{a}{f^m} \Big ) \Big ] \mapsto \frac{a}{f^m}.
+$$
+ 
+Here every germ has a representative of the form $(\mathbb{D}(f), a/f^m)$ with $\mathfrak{p} \in \mathbb{D}(f),$ since the distinguished open sets form a basis, and $a/f^m$ makes sense in $A_{\mathfrak{p}}$ since $\mathfrak{p} \in \mathbb{D}(f)$ means exactly $f \notin \mathfrak{p}.$
+ 
+:::
+ 
+## Ringed Spaces
+ 
+:::definition
+ 
+A *ringed space* is a pair $(X, \mathscr{O}_X)$ consisting of a topological space $X$ and a sheaf of rings $\mathscr{O}_X$ on $X.$ We call $\mathscr{O}_X$ the *structure sheaf* of $X.$
+ 
+:::
+ 
+:::definition
+ 
+Let $f \colon X \rightarrow Y$ be a continuous map and $\mathscr{F}$ a sheaf on $X.$ The *pushforward* $f_* \mathscr{F}$ is the sheaf on $Y$ given by
+ 
+$$
+(f_* \mathscr{F})(V) := \mathscr{F}(f^{-1}(V))
+$$
+ 
+for open sets $V \subseteq Y,$ with the restriction maps of $\mathscr{F}.$
+ 
+:::
+ 
+:::definition
+ 
+A *morphism of ringed spaces* $(f, f^{\#}) \colon (X, \mathscr{O}_X) \rightarrow (Y, \mathscr{O}_Y)$ consists of
+ 
+1. a continuous map $f \colon X \rightarrow Y$ and
+ 
+2. a morphism of sheaves of rings $f^{\#} \colon \mathscr{O}_Y \rightarrow f_* \mathscr{O}_X$ on $Y,$ that is, ring homomorphisms
+ 
+   $$
+   f^{\#}_V \colon \mathscr{O}_Y(V) \rightarrow \mathscr{O}_X(f^{-1}(V))
+   $$
+ 
+   for all open $V \subseteq Y$ that are compatible with the restriction maps.
+ 
+Given a further morphism $(g, g^{\#}) \colon (Y, \mathscr{O}_Y) \rightarrow (Z, \mathscr{O}_Z),$ the composite is $(g \circ f, (g \circ f)^{\#}),$ where $(g \circ f)^{\#}_W := f^{\#}_{g^{-1}(W)} \circ g^{\#}_W$ for open $W \subseteq Z.$ An *isomorphism* of ringed spaces is a morphism that has a two-sided inverse.
+ 
+:::
+ 
+:::lemma
+ 
+Let $(f, f^{\#}) \colon (X, \mathscr{O}_X) \rightarrow (Y, \mathscr{O}_Y)$ be a morphism of ringed spaces and $x \in X.$ Then
+ 
+$$
+f^{\#}_x \colon \mathscr{O}_{Y, f(x)} \rightarrow \mathscr{O}_{X, x}, \qquad [(V, s)] \mapsto [(f^{-1}(V), f^{\#}_V(s))]
+$$
+ 
+is a well-defined ring homomorphism, the *induced map on stalks*.
+ 
+:::
+ 
+## Locally Ringed Spaces
+ 
+:::definition
+ 
+A *locally ringed space* is a ringed space $(X, \mathscr{O}_X)$ such that for every $x \in X$ the stalk $\mathscr{O}_{X, x}$ is a local ring. We write $\mathfrak{m}_x$ for its maximal ideal and $\kappa(x) := \mathscr{O}_{X, x}/\mathfrak{m}_x$ for its *residue field*.
+ 
+:::
+ 
+:::corollary
+ 
+Let $A$ be a ring. Then $(\operatorname{Spec} A, \mathscr{O}_{\operatorname{Spec} A})$ is a locally ringed space: the stalk $\mathscr{O}_{\operatorname{Spec} A, \mathfrak{p}} = A_{\mathfrak{p}}$ is a local ring with maximal ideal $\mathfrak{p}A_{\mathfrak{p}}.$ Moreover, its residue field agrees with the residue field defined earlier,
+ 
+$$
+A_{\mathfrak{p}} / \mathfrak{p}A_{\mathfrak{p}} \cong \operatorname{Frac} A/\mathfrak{p} = \kappa(\mathfrak{p}).
+$$
+ 
+:::
+ 
+:::definition
+ 
+A *morphism of locally ringed spaces* $(f, f^{\#}) \colon (X, \mathscr{O}_X) \rightarrow (Y, \mathscr{O}_Y)$ is a morphism of ringed spaces such that for every $x \in X$ the induced map on stalks
+ 
+$$
+f^{\#}_x \colon \mathscr{O}_{Y, f(x)} \rightarrow \mathscr{O}_{X, x}
+$$
+ 
+is a *local homomorphism*, that is,
+ 
+$$
+f^{\#}_x(\mathfrak{m}_{f(x)}) \subseteq \mathfrak{m}_x,
+$$
+ 
+or equivalently $(f^{\#}_x)^{-1}(\mathfrak{m}_x) = \mathfrak{m}_{f(x)}.$ An *isomorphism of locally ringed spaces* is a morphism of locally ringed spaces that has a two-sided inverse which is also a morphism of locally ringed spaces.
+ 
+:::
+ 
+## Schemes
+ 
+:::definition
+ 
+An *affine scheme* is a locally ringed space $(X, \mathscr{O}_X)$ that is isomorphic, as a locally ringed space, to $(\operatorname{Spec} A, \mathscr{O}_{\operatorname{Spec} A})$ for some ring $A.$
+ 
+:::
+ 
+:::definition
+ 
+Let $(X, \mathscr{O}_X)$ be a ringed space and $U \subseteq X$ an open subset. The *restriction* $\mathscr{O}_X|_U$ is the sheaf on $U$ given by $\mathscr{O}_X|_U(V) := \mathscr{O}_X(V)$ for open $V \subseteq U.$
+ 
+:::
+ 
+:::definition
+ 
+A *scheme* is a locally ringed space $(X, \mathscr{O}_X)$ such that every point $x \in X$ has an open neighbourhood $U$ for which $(U, \mathscr{O}_X|_U)$ is an affine scheme.
+ 
+A *morphism of schemes* is a morphism of locally ringed spaces.
+ 
+:::
+ 
