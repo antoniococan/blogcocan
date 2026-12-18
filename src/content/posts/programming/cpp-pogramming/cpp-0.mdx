@@ -118,7 +118,7 @@ There is a problem, though. Every program we compile is called `a.out`, and each
 ## Naming The Output With `-o`
 
 ```bash
-g++ main.cpp -o main
+g++ -o main main.cpp
 ```
 
 Now the executable is called `main`:
@@ -132,13 +132,13 @@ Now the executable is called `main`:
 
 **Output.** `-o` expects one value right after it: the name of the file to write.
 
-The position of `-o` in the command doesn't matter, so this works just as well:
+What matters is that the name comes **directly after** `-o`. Where `-o` itself goes doesn't matter, so you will often see it at the end instead:
 
 ```bash
-g++ -o main main.cpp
+g++ main.cpp -o main
 ```
 
-What matters is that the name comes **directly after** `-o`.
+Both commands do exactly the same thing. In this series we put `-o` before the source files, for reasons we will see in the next section.
 
 > ⚠️ Never put your source file after `-o`. A command like `g++ -o main.cpp main.cpp` asks the compiler to write the program over your code.
 
@@ -155,10 +155,12 @@ g++ [options] source-files...
 - **Source files** are the `.cpp` files to compile. We can list more than one:
 
 ```bash
-g++ main.cpp math.cpp -o app
+g++ -o app main.cpp math.cpp
 ```
 
 Every flag in the rest of this post fits into this pattern.
+
+This is also why we write `-o main` before the source files. `-o main` is just another option, so it goes with the other options. The source files always come last, which keeps a clear split: everything before them says *how* to compile, and the files say *what* to compile. And when a project grows, adding another file is as easy as adding it to the end of the command.
 
 ## Choosing A C++ Standard
 
@@ -169,7 +171,7 @@ If we don't say which standard we want, `g++` picks a default, and that default 
 The fix is to choose the standard explicitly:
 
 ```bash
-g++ -std=c++23 main.cpp -o main
+g++ -std=c++23 -o main main.cpp
 ```
 
 - **`-std=`** means "use this language standard".
@@ -208,7 +210,7 @@ int main() {
 There are a few things here we haven't covered yet, such as functions and `std::vector`. That's fine. Just watch what the compiler says about them.
 
 ```bash
-g++ -std=c++23 main.cpp -o main
+g++ -std=c++23 -o main main.cpp
 ```
 
 Silence. It compiles, so everything is fine... right?
@@ -216,7 +218,7 @@ Silence. It compiles, so everything is fine... right?
 ### `-Wall`
 
 ```bash
-g++ -std=c++23 -Wall main.cpp -o main
+g++ -std=c++23 -Wall -o main main.cpp
 ```
 
 Now the compiler speaks up. You will see messages like these, although the exact wording depends on your GCC version:
@@ -234,7 +236,7 @@ Despite its name, **`-Wall` does not turn on all warnings**. It turns on a well-
 ### `-Wextra`
 
 ```bash
-g++ -std=c++23 -Wall -Wextra main.cpp -o main
+g++ -std=c++23 -Wall -Wextra -o main main.cpp
 ```
 
 `-Wextra` adds more warnings on top of `-Wall`. Now we also get:
@@ -248,7 +250,7 @@ The function `square` takes a value it never uses. Again, not an error, but wort
 ### `-Wpedantic`
 
 ```bash
-g++ -std=c++23 -Wall -Wextra -Wpedantic main.cpp -o main
+g++ -std=c++23 -Wall -Wextra -Wpedantic -o main main.cpp
 ```
 
 `-Wpedantic` warns whenever we use something that isn't standard C++, even if GCC accepts it. A classic example is an array whose size is a variable:
@@ -278,10 +280,14 @@ main.cpp:10:9: warning: unused variable 'total' [-Wunused-variable]
 This is the command we will use throughout the series:
 
 ```bash
-g++ -std=c++23 -Wall -Wextra -Wpedantic main.cpp -o main
+g++ -std=c++23 -Wall -Wextra -Wpedantic -o main main.cpp
 ```
 
-Read from left to right, it says: compile `main.cpp` as standard C++23, warn me about anything suspicious, and call the result `main`.
+Read from left to right, it says: use standard C++23, warn me about anything suspicious, call the result `main`, and build it from `main.cpp`. If the program grows to several files, we just list them at the end:
+
+```bash
+g++ -std=c++23 -Wall -Wextra -Wpedantic -o main main.cpp other.cpp
+```
 
 ## Summary
 
