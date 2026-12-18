@@ -1,0 +1,297 @@
+---
+title: C++ Programming - 0
+pubDatetime: 2026-12-19T00:30:00+02:00
+featured: false
+draft: false
+tags:
+  - programming
+  - cpp-programming
+description: Compiling C++ programs with g++.
+---
+
+## Introduction
+
+Before we write any real C++, we need a way to turn our code into a program the computer can run. That's the compiler's job. Many editors hide it behind a "Run" button, but it pays to understand what's going on underneath.
+
+In this post we will look at which C++ compilers exist, set up `g++`, and then build up a compile command one piece at a time until we have one we can use for the rest of this series. Everything here assumes Linux or macOS.
+
+## C++ Compilers
+
+C++ is defined by a **standard**, a document that describes how the language works. A **compiler** is a program that implements that standard and translates our code into machine code. There are several of them, and the most widely used are:
+
+- **GCC** (GNU Compiler Collection). Free and open source, and the default compiler on most Linux distributions. Its C++ compiler is called `g++`.
+- **Clang**. Also free and open source, part of the LLVM project. Its C++ compiler is called `clang++`. Apple ships Clang as the default compiler on macOS.
+- **MSVC** (Microsoft Visual C++). Microsoft's compiler, used on Windows through Visual Studio. It is called `cl` and uses quite different command-line options (for example `/std:c++latest` and `/W4`).
+
+There are others too, such as Intel's `icpx`, but these three cover almost everything you will see in practice.
+
+Because they all implement the same standard, correct C++ code should compile with any of them. They differ in how quickly they adopt new features, in the wording of their error messages, and in their command-line options. Luckily, `g++` and `clang++` accept nearly the same options, so almost everything in this post works with `clang++` as well.
+
+**In this series we will use `g++`.** It is free, available on both Linux and macOS, and has good support for modern C++.
+
+### Installing `g++`
+
+On **Linux**, install it with your package manager:
+
+```bash
+# Debian / Ubuntu
+sudo apt install g++
+
+# Fedora
+sudo dnf install gcc-c++
+
+# Arch
+sudo pacman -S gcc
+```
+
+On **macOS**, there is a catch. Running `g++` after installing Apple's command line tools (`xcode-select --install`) does work, but it's actually Clang in disguise. You can see this for yourself:
+
+```bash
+g++ --version
+# Apple clang version ...
+```
+
+To get the real GCC, install it with [Homebrew](https://brew.sh):
+
+```bash
+brew install gcc
+```
+
+Homebrew installs it with the version number in its name, for example `g++-15`, so that it doesn't clash with Apple's `g++`. You can find the exact name with:
+
+```bash
+ls $(brew --prefix)/bin/g++-*
+```
+
+On macOS, use that name everywhere this post writes `g++`. (If you don't, the commands will still mostly work, but you'll be using Clang and its messages will look different from the ones shown here.)
+
+Whichever system you're on, check that everything works:
+
+```bash
+g++ --version
+```
+
+## Our First Program
+
+Create a file called `main.cpp`:
+
+```cpp
+#include <print>
+
+int main() {
+    std::println("Hello, World!");
+}
+```
+
+Don't worry about what each line means yet. We will look at the structure of a program in Part 1 and at printing in Part 2. For now, all we need is a file to compile.
+
+## The Simplest Command
+
+```bash
+g++ main.cpp
+```
+
+`g++` reads `main.cpp`, compiles it and produces an executable. But what is it called? Let's list the files in the folder:
+
+```bash
+ls
+# a.out  main.cpp
+```
+
+A new file called `a.out` has appeared. We can run it like this:
+
+```bash
+./a.out
+# Hello, World!
+```
+
+The `./` tells the shell to look for the program in the current folder.
+
+The name `a.out` is historical: it stands for "assembler output" and dates back to early Unix. Compilers still use it when we don't choose a name ourselves.
+
+There is a problem, though. Every program we compile is called `a.out`, and each one overwrites the previous one. Let's take control of the name.
+
+> If this command gives you an error about `<print>`, keep reading. We will fix it in the section on C++ standards.
+
+## Naming The Output With `-o`
+
+```bash
+g++ main.cpp -o main
+```
+
+Now the executable is called `main`:
+
+```bash
+./main
+# Hello, World!
+```
+
+### What Does `-o` Stand For?
+
+**Output.** `-o` expects one value right after it: the name of the file to write.
+
+The position of `-o` in the command doesn't matter, so this works just as well:
+
+```bash
+g++ -o main main.cpp
+```
+
+What matters is that the name comes **directly after** `-o`.
+
+> ⚠️ Never put your source file after `-o`. A command like `g++ -o main.cpp main.cpp` asks the compiler to write the program over your code.
+
+## The General Syntax
+
+We've now seen enough to spot the pattern:
+
+```text
+g++ [options] source-files...
+```
+
+- **`g++`** is the program we run, the compiler itself.
+- **Options** start with a dash (`-`). Some are switches on their own, like `-Wall`, which we will meet soon. Others take a value, like `-o main` or `-std=c++23`.
+- **Source files** are the `.cpp` files to compile. We can list more than one:
+
+```bash
+g++ main.cpp math.cpp -o app
+```
+
+Every flag in the rest of this post fits into this pattern.
+
+## Choosing A C++ Standard
+
+C++ evolves in versions of the standard, named after the year they were finished: C++98, C++11, C++14, C++17, C++20 and C++23. Each one adds new features to the language and its standard library.
+
+If we don't say which standard we want, `g++` picks a default, and that default depends on the installed version of GCC. So the same code can compile on one machine and fail on another. Our program is a good example: `<print>` and `std::println()` only exist since **C++23**, so with an older default the compiler won't find them.
+
+The fix is to choose the standard explicitly:
+
+```bash
+g++ -std=c++23 main.cpp -o main
+```
+
+- **`-std=`** means "use this language standard".
+- **`c++23`** is the standard we want.
+
+This series uses modern C++, so we will compile with `-std=c++23` from now on. Note that `<print>` also needs a fairly recent compiler, GCC 14 or newer. Check your version with `g++ --version`, and update if it's older.
+
+### `c++23` vs `gnu++23`
+
+Sometimes you will see `-std=gnu++23` in other people's commands. The `gnu` variants also allow GCC-specific extensions that aren't part of standard C++. While learning, we stick to plain `c++23` so that we write portable, standard code.
+
+## Turning On Warnings
+
+By default, `g++` only complains when code is actually **wrong**, meaning it cannot be compiled. But a lot of code compiles fine and is still probably a mistake. **Warnings** point that kind of code out.
+
+Let's try this program:
+
+```cpp
+#include <print>
+#include <vector>
+
+int square(int x, int unused) {
+    return x * x;
+}
+
+int main() {
+    std::vector<int> numbers{1, 2, 3};
+    int total;
+
+    for (int i = 0; i < numbers.size(); ++i) {
+        std::println("{}", square(numbers[i], 0));
+    }
+}
+```
+
+There are a few things here we haven't covered yet, such as functions and `std::vector`. That's fine. Just watch what the compiler says about them.
+
+```bash
+g++ -std=c++23 main.cpp -o main
+```
+
+Silence. It compiles, so everything is fine... right?
+
+### `-Wall`
+
+```bash
+g++ -std=c++23 -Wall main.cpp -o main
+```
+
+Now the compiler speaks up. You will see messages like these, although the exact wording depends on your GCC version:
+
+```text
+main.cpp:10:9: warning: unused variable 'total' [-Wunused-variable]
+main.cpp:12:23: warning: comparison of integer expressions of different signedness: 'int' and 'std::vector<int>::size_type' [-Wsign-compare]
+```
+
+- We declared `total` but never used it. Did we forget something?
+- We compared a signed `int` with the unsigned value `numbers.size()`, which can behave unexpectedly.
+
+Despite its name, **`-Wall` does not turn on all warnings**. It turns on a well-chosen set of common, useful ones.
+
+### `-Wextra`
+
+```bash
+g++ -std=c++23 -Wall -Wextra main.cpp -o main
+```
+
+`-Wextra` adds more warnings on top of `-Wall`. Now we also get:
+
+```text
+main.cpp:4:23: warning: unused parameter 'unused' [-Wunused-parameter]
+```
+
+The function `square` takes a value it never uses. Again, not an error, but worth a second look.
+
+### `-Wpedantic`
+
+```bash
+g++ -std=c++23 -Wall -Wextra -Wpedantic main.cpp -o main
+```
+
+`-Wpedantic` warns whenever we use something that isn't standard C++, even if GCC accepts it. A classic example is an array whose size is a variable:
+
+```cpp
+int n = 5;
+int arr[n]; // GCC accepts this, but standard C++ does not
+```
+
+Combined with `-std=c++23`, this keeps our code standard and portable.
+
+### Reading A Warning
+
+Every warning has the same shape:
+
+```text
+main.cpp:10:9: warning: unused variable 'total' [-Wunused-variable]
+```
+
+- `main.cpp` is the file.
+- `10:9` is the line and column: line 10, column 9.
+- Then comes a plain-language description of the problem.
+- `[-Wunused-variable]` is the name of the warning. Searching for it is a quick way to learn more.
+
+## Putting It All Together
+
+This is the command we will use throughout the series:
+
+```bash
+g++ -std=c++23 -Wall -Wextra -Wpedantic main.cpp -o main
+```
+
+Read from left to right, it says: compile `main.cpp` as standard C++23, warn me about anything suspicious, and call the result `main`.
+
+## Summary
+
+In this post we learned how to compile a C++ program with `g++`:
+
+- The main C++ compilers are GCC (`g++`), Clang (`clang++`) and MSVC (`cl`). We use `g++`, and on macOS that means installing the real GCC with Homebrew.
+- `g++ main.cpp` compiles a program and names the result `a.out`.
+- `-o` stands for **output** and lets us choose the executable's name.
+- The general form is `g++ [options] source-files...`.
+- `-std=c++23` selects the C++ standard, which we need for features like `<print>`.
+- `-Wall`, `-Wextra` and `-Wpedantic` turn on warnings that catch likely mistakes and non-standard code.
+
+## Outlook
+
+Now that we know how to compile, we can look at the code itself. In [Part 1](/blogcocan/posts/programming/cpp-pogramming/cpp-1/) we will take apart the simplest possible C++ program and see what every line does.
