@@ -1,0 +1,345 @@
+---
+title: C++ Programming - Iterators
+author: "Antonio Cocan"
+pubDatetime: 2026-12-19T23:00:00+02:00
+modDatetime: 2026-12-19T23:02:00+02:00
+featured: false
+draft: false
+tags:
+  - programming
+  - cpp-programming
+description: Introducing iterators through std::sort and std::find.
+---
+
+## Introduction
+
+In the post on [vectors](/blogcocan/posts/programming/cpp-pogramming/cpp-vectors/) we wrote our own loops to add up elements, find the largest one, and count matches. That works, but these tasks come up so often that the C++ standard library already has ready-made functions for them, called **algorithms**.
+
+Two of the most useful are `std::sort`, which puts elements in order, and `std::find`, which searches for an element. To use them, though, we first need to understand **iterators**, because that's how we tell an algorithm which elements to work on.
+
+In this post we will start from zero: what an iterator is, how to use one, and then how iterators let us sort and search a vector.
+
+## The Problem
+
+Imagine we want to sort a vector of scores. A sorting function needs to know *which elements* to sort. We could just hand it the whole vector, but what if we only want to sort part of it? Or what if our data isn't in a vector at all, but in some other container?
+
+C++ solves this by describing a group of elements with two positions: **where to start** and **where to stop**. These positions are iterators.
+
+## What Is An Iterator?
+
+An **iterator** is an object that points to an element in a container and can move from one element to the next.
+
+A good way to picture it is a bookmark in a book. A bookmark marks one page. We can look at that page, and we can move the bookmark forward to the next page. An iterator does the same for the elements of a vector.
+
+## `begin()` And `end()`
+
+Every vector gives us two iterators:
+
+- `begin()` points to the **first** element.
+- `end()` points **one past the last** element.
+
+```text
+scores:   [ 10 | 20 | 30 ]
+            ^              ^
+         begin()          end()
+```
+
+The second one often surprises people. `end()` does **not** point to the last element. It points to the position just after it, where there is no element at all. Think of it as an "end of the line" marker. We will soon see why this is so useful.
+
+> ⚠️ Since there is no element at `end()`, we must never read from it.
+
+## Using An Iterator
+
+There are three basic things we can do with an iterator:
+
+```cpp
+#include <print>
+#include <vector>
+
+int main() {
+    std::vector<int> scores{10, 20, 30};
+
+    auto it = scores.begin();  // it points to 10
+
+    std::println("{}", *it);   // 10
+
+    ++it;                      // move to the next element
+    std::println("{}", *it);   // 20
+
+    *it = 25;                  // change the element it points to
+    std::println("{}", scores[1]); // 25
+}
+```
+
+- **`*it`** gives us the element the iterator points to. The `*` means "the element at this position". We can read it or assign to it.
+- **`++it`** moves the iterator forward to the next element.
+- **`it == other`** and **`it != other`** check whether two iterators point to the same position.
+
+Why `auto`? The real type of `it` is `std::vector<int>::iterator`, which is a mouthful. The compiler already knows the type from `scores.begin()`, so `auto` lets it fill in the type for us.
+
+## Looping With Iterators
+
+With these three operations, we can walk through an entire vector:
+
+```cpp
+std::vector<int> scores{10, 20, 30};
+
+for (auto it = scores.begin(); it != scores.end(); ++it) {
+    std::println("{}", *it);
+}
+```
+
+Output:
+
+```text
+10
+20
+30
+```
+
+We can read the loop as: start at the first element, continue as long as we haven't reached the end marker, and move one step forward each time.
+
+Now we can see why `end()` points *past* the last element. After visiting `30`, `++it` moves the iterator onto the end marker, `it != scores.end()` becomes `false`, and the loop stops, right after the last element.
+
+This also handles empty vectors for free. In an empty vector, `begin()` and `end()` are the same position, so the loop never runs.
+
+### We've Been Using Iterators All Along
+
+Look at the range-based for loop from the vectors post:
+
+```cpp
+for (int score : scores) {
+    std::println("{}", score);
+}
+```
+
+Behind the scenes, the compiler turns this into an iterator loop very much like the one above. So we've been using iterators the whole time. The range-based loop just hides them.
+
+## Sorting With `std::sort`
+
+Now we're ready for our first algorithm. `std::sort` lives in the `<algorithm>` header and puts elements in ascending order. We give it two iterators: where to start, and where to stop.
+
+```cpp
+#include <algorithm>
+#include <print>
+#include <vector>
+
+int main() {
+    std::vector<int> scores{42, 7, 19, 88, 3};
+
+    std::sort(scores.begin(), scores.end());
+
+    for (int score : scores) {
+        std::println("{}", score);
+    }
+}
+```
+
+Output:
+
+```text
+3
+7
+19
+42
+88
+```
+
+`scores.begin(), scores.end()` means "everything from the first element up to the end marker", in other words, the whole vector. Note that `std::sort` changes the vector itself. It doesn't create a new one.
+
+### Sorting Only Part Of A Vector
+
+Because we pass the start and stop positions ourselves, we can also sort just a part of the vector. With a vector, we can move an iterator several steps at once by adding a number to it:
+
+```cpp
+std::vector<int> numbers{9, 8, 7, 6, 5};
+
+std::sort(numbers.begin(), numbers.begin() + 3);
+// numbers is now [7, 8, 9, 6, 5]
+```
+
+`numbers.begin() + 3` points to the element at index 3. Just like `end()`, the stop position is **not** included, so only the first three elements, at indexes 0, 1 and 2, are sorted.
+
+### Sorting In Descending Order
+
+By default, `std::sort` sorts from smallest to largest. To sort from largest to smallest, we pass a third argument, `std::greater{}`, which tells it to compare with `>` instead of `<`:
+
+```cpp
+#include <functional>
+
+std::sort(scores.begin(), scores.end(), std::greater{});
+// scores is now [88, 42, 19, 7, 3]
+```
+
+`std::greater` lives in the `<functional>` header.
+
+### Sorting Strings
+
+`std::sort` works with any type that can be compared, including `std::string`, which is sorted alphabetically:
+
+```cpp
+std::vector<std::string> names{"Cleo", "Ana", "Ben"};
+
+std::sort(names.begin(), names.end());
+// names is now ["Ana", "Ben", "Cleo"]
+```
+
+## Searching With `std::find`
+
+Our second algorithm, `std::find`, also from `<algorithm>`, searches for a value. Like `std::sort`, it takes a start and a stop position, plus the value to look for:
+
+```cpp
+auto it = std::find(scores.begin(), scores.end(), 19);
+```
+
+What does it return? Not `true` or `false`, but an **iterator**:
+
+- If the value is found, the iterator points to it.
+- If the value is **not** found, the iterator is `end()`.
+
+This is the second big reason `end()` is so useful: since it never points to a real element, it can mean "not found". So after searching, we always compare the result with `end()`:
+
+```cpp
+#include <algorithm>
+#include <print>
+#include <vector>
+
+int main() {
+    std::vector<int> scores{42, 7, 19, 88, 3};
+
+    auto it = std::find(scores.begin(), scores.end(), 19);
+
+    if (it != scores.end()) {
+        std::println("Found {}", *it);
+    } else {
+        std::println("Not found");
+    }
+}
+```
+
+Output:
+
+```text
+Found 19
+```
+
+> ⚠️ Never use `*it` without checking `it != scores.end()` first. If the value wasn't found, `it` is the end marker, and reading from it is undefined behaviour.
+
+### Getting The Index
+
+Sometimes we want to know *where* the value was found, not just that it exists. For a vector, we can subtract `begin()` from the result to get the index:
+
+```cpp
+auto it = std::find(scores.begin(), scores.end(), 19);
+
+if (it != scores.end()) {
+    auto index = it - scores.begin();
+    std::println("Found at index {}", index); // Found at index 2
+}
+```
+
+This works because the difference between two positions is the number of steps between them.
+
+### Changing The Found Element
+
+Since `it` points into the vector itself, we can change the element through it:
+
+```cpp
+auto it = std::find(scores.begin(), scores.end(), 7);
+
+if (it != scores.end()) {
+    *it = 70;  // scores is now [42, 70, 19, 88, 3]
+}
+```
+
+## A Word Of Caution: Invalidated Iterators
+
+An iterator points to a position in the vector's memory. When a vector grows, for example with `push_back()`, it sometimes needs to move all of its elements to a new, bigger block of memory. Any iterator we were holding then points to the old memory, which is no longer valid. This is called **iterator invalidation**:
+
+```cpp
+std::vector<int> numbers{1, 2, 3};
+auto it = numbers.begin();
+
+numbers.push_back(4);    // the elements may move to new memory
+
+std::println("{}", *it); // ⚠️ undefined behaviour: it may be invalid
+```
+
+The simple rule: **after changing the size of a vector, don't use iterators from before. Get new ones.**
+
+## Putting Everything Together
+
+Let's build a small leaderboard for a game:
+
+```cpp
+#include <algorithm>
+#include <functional>
+#include <print>
+#include <vector>
+
+int main() {
+    std::vector<int> scores{1200, 850, 2300, 400, 1750};
+
+    // Sort from highest to lowest
+    std::sort(scores.begin(), scores.end(), std::greater{});
+
+    std::println("Leaderboard:");
+    int rank{1};
+    for (auto it = scores.begin(); it != scores.end(); ++it) {
+        std::println("{}. {}", rank, *it);
+        ++rank;
+    }
+
+    // Find out where a particular score ended up
+    int const myScore{1200};
+    auto it = std::find(scores.begin(), scores.end(), myScore);
+
+    if (it != scores.end()) {
+        auto position = it - scores.begin() + 1;
+        std::println("Your score of {} is in place {}.", myScore, position);
+    } else {
+        std::println("Your score is not on the leaderboard.");
+    }
+}
+```
+
+Output:
+
+```text
+Leaderboard:
+1. 2300
+2. 1750
+3. 1200
+4. 850
+5. 400
+Your score of 1200 is in place 3.
+```
+
+Compile and run it with the usual command:
+
+```bash
+g++ -std=c++23 -Wall -Wextra -Wpedantic -o main main.cpp
+./main
+```
+
+## A Few Things To Remember
+
+- `begin()` points to the first element, but `end()` points **one past** the last one.
+- Never read from `end()`.
+- A range of elements is described by a start position and a stop position. The stop position is not included.
+- `std::find` returns `end()` when the value isn't found, so always check the result before using it.
+- After changing a vector's size, get new iterators instead of reusing old ones.
+
+## Summary
+
+In this post we learned what iterators are and how algorithms use them:
+
+- An iterator points to an element in a container and can move to the next one.
+- `*it` gives us the element, `++it` moves forward, and `==` and `!=` compare positions.
+- `begin()` and `end()` describe the whole vector. Range-based for loops use them behind the scenes.
+- `std::sort` puts a range of elements in order, ascending by default or descending with `std::greater{}`.
+- `std::find` searches a range and returns an iterator to the element, or `end()` if it isn't there.
+
+## Outlook
+
+`std::sort` and `std::find` are only two of the many algorithms in `<algorithm>`. Others count elements, find the largest one, or check whether any element matches a condition, all things we wrote by hand in the vectors post. Iterators also let us insert and remove elements in the middle of a vector. We will look at these next.
