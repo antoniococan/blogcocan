@@ -2,7 +2,7 @@
 title: C++ Programming - Vectors
 author: "Antonio Cocan"
 pubDatetime: 2026-12-19T22:10:00+02:00
-modDatetime: 2026-12-19T22:11:00+02:00
+modDatetime: 2026-12-19T22:26:00+02:00
 featured: false
 draft: false
 tags:
@@ -17,7 +17,7 @@ So far, every variable we've created has held exactly one value: one `int`, one 
 
 We could create a separate variable for each one, but that quickly gets out of hand, and it doesn't work at all when we don't know in advance how many values there will be.
 
-In this post we will look at `std::vector`, the most commonly used container in C++. A vector stores a list of values and can grow and shrink while our program runs.
+In this post we will look at `std::vector`, the most commonly used container in C++. A vector stores a list of values and can grow and shrink while our program runs. Combined with loops and `if` statements, it lets us write programs that work with any amount of data.
 
 ## Creating A Vector
 
@@ -33,7 +33,7 @@ int main() {
 
 The type between the angle brackets (`< >`) says what kind of values the vector holds. Here, `std::vector<int>` is a vector of integers. Every element in a vector must have this same type.
 
-The vector `numbers` above starts out empty. We can also give it values right away using brace initialization, just like we did with variables in Part 3:
+The vector `numbers` above starts out empty. We can also give it values right away using brace initialization:
 
 ```cpp
 #include <string>
@@ -102,31 +102,22 @@ std::vector<int> scores{10, 20, 30};
 
 scores[1] = 25;    // scores is now [10, 25, 30]
 scores.at(0) = 15; // scores is now [15, 25, 30]
-```
-
-The compound assignment operators from Part 4 work too:
-
-```cpp
 scores[2] += 5;    // scores is now [15, 25, 35]
 ```
 
 ## The Size Of A Vector
 
-To find out how many elements a vector has, we use `size()`:
+To find out how many elements a vector has, we use `size()`. To check whether it has no elements at all, we use `empty()`, which returns a `bool`:
 
 ```cpp
 std::vector<int> scores{10, 20, 30};
-
-std::println("{}", scores.size()); // 3
-```
-
-To check whether a vector has no elements at all, we use `empty()`. It returns a `bool`:
-
-```cpp
 std::vector<int> numbers;
 
+std::println("{}", scores.size());   // 3
 std::println("{}", numbers.empty()); // true
 ```
+
+`empty()` is especially useful in `if` statements and loops, as we will see shortly.
 
 ## Adding Elements With `push_back`
 
@@ -140,7 +131,16 @@ numbers.push_back(8);      // [5, 8]
 numbers.push_back(2);      // [5, 8, 2]
 ```
 
-The vector grows automatically. We never have to say in advance how big it will be.
+The vector grows automatically. We never have to say in advance how big it will be. This makes `push_back()` a natural fit for loops, for example to fill a vector with the first ten square numbers:
+
+```cpp
+std::vector<int> squares;
+
+for (int i = 1; i <= 10; ++i) {
+    squares.push_back(i * i);
+}
+// squares is now [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]
+```
 
 ## Removing Elements With `pop_back`
 
@@ -156,15 +156,40 @@ numbers.pop_back();        // [5]
 Note that `pop_back()` doesn't give us the removed value. If we need it, we read it with `back()` first:
 
 ```cpp
-std::vector<int> numbers{5, 8, 2};
-
-int const last{numbers.back()}; // 2
-numbers.pop_back();             // [5, 8]
+int const last{numbers.back()};
+numbers.pop_back();
 ```
 
-> ⚠️ Never call `pop_back()` on an empty vector. Just like using an index that doesn't exist, this is undefined behaviour. Once we've covered `if` statements, we will be able to check `empty()` first.
+> ⚠️ Never call `pop_back()`, `front()` or `back()` on an empty vector. Just like using an index that doesn't exist, this is undefined behaviour.
 
-Since both functions work at the end of the vector, we can picture it as a stack of plates: `push_back()` puts a plate on top, and `pop_back()` takes the top plate off.
+So before removing an element, we check that there is one:
+
+```cpp
+if (!numbers.empty()) {
+    numbers.pop_back();
+}
+```
+
+Since both functions work at the end of the vector, we can picture it as a stack of plates: `push_back()` puts a plate on top, and `pop_back()` takes the top plate off. A `while` loop can keep taking plates until none are left:
+
+```cpp
+std::vector<int> stack{1, 2, 3};
+
+while (!stack.empty()) {
+    std::println("Removing {}", stack.back());
+    stack.pop_back();
+}
+```
+
+Output:
+
+```text
+Removing 3
+Removing 2
+Removing 1
+```
+
+The last element that went in is the first one to come out.
 
 ### Removing All Elements
 
@@ -176,32 +201,90 @@ std::vector<int> numbers{5, 8, 2};
 numbers.clear();           // []
 ```
 
-## Going Through All Elements
+## Looping Over A Vector
 
-Very often we want to do something with every element of a vector, for example print it. We will look at loops in detail in a later post, but here is a quick preview, because vectors and loops go hand in hand:
+Very often we want to do something with every element of a vector. There are two common ways to do this.
+
+### Range-Based For Loop
+
+The simplest way is a **range-based for loop**:
 
 ```cpp
-#include <print>
-#include <vector>
+std::vector<int> scores{10, 20, 30};
 
-int main() {
-    std::vector<int> scores{10, 20, 30};
+for (int score : scores) {
+    std::println("{}", score);
+}
+```
 
-    for (int score : scores) {
-        std::println("{}", score);
-    }
+We can read it as "for each `score` in `scores`". In each round, `score` holds the next element. This is the loop to reach for whenever we just need the values themselves.
+
+Note that `score` is a **copy** of the element. Changing `score` inside the loop does not change the vector.
+
+### Loop With An Index
+
+When we also need the position of each element, or want to change the elements, we use a regular `for` loop with an index:
+
+```cpp
+std::vector<int> scores{10, 20, 30};
+
+for (std::size_t i = 0; i < scores.size(); ++i) {
+    scores[i] *= 2;
+    std::println("Score {}: {}", i, scores[i]);
 }
 ```
 
 Output:
 
 ```text
-10
-20
-30
+Score 0: 20
+Score 1: 40
+Score 2: 60
 ```
 
-This is called a **range-based for loop**. We can read it as "for each `score` in `scores`, run the code between the braces". In each round, `score` holds the next element of the vector.
+Why `std::size_t` instead of `int`? `size()` returns an unsigned type, `std::size_t`, which can't be negative. Comparing it with a signed `int` triggers the `-Wsign-compare` warning we saw in [Part 0](/blogcocan/posts/programming/cpp-pogramming/cpp-0/). Using `std::size_t` for the index avoids the warning.
+
+## Common Patterns
+
+With loops and `if` statements, a few patterns come up again and again.
+
+**Adding up all elements:**
+
+```cpp
+std::vector<int> scores{12, 7, 25, 18};
+
+int total{0};
+for (int score : scores) {
+    total += score;
+}
+// total is 62
+```
+
+**Finding the largest element:**
+
+```cpp
+int highest{scores.front()};
+for (int score : scores) {
+    if (score > highest) {
+        highest = score;
+    }
+}
+// highest is 25
+```
+
+We start with the first element rather than `0`, so this also works when every element is negative. (And as always with `front()`, the vector must not be empty.)
+
+**Counting elements that match a condition:**
+
+```cpp
+int passed{0};
+for (int score : scores) {
+    if (score >= 15) {
+        ++passed;
+    }
+}
+// passed is 2
+```
 
 ## Putting Everything Together
 
@@ -213,25 +296,37 @@ Let's use what we've learned to manage a small game inventory:
 #include <vector>
 
 int main() {
-    std::vector<std::string> inventory;
+    std::vector<std::string> inventory{"sword", "shield"};
 
-    inventory.push_back("sword");
-    inventory.push_back("shield");
+    // Pick up some items
     inventory.push_back("potion");
+    inventory.push_back("map");
 
-    std::println("You are carrying {} items.", inventory.size());
-    std::println("Your first item is a {}.", inventory.front());
-
-    // Drink the potion
-    std::println("You drink the {}.", inventory.back());
-    inventory.pop_back();
+    std::println("You are carrying {} items:", inventory.size());
+    for (std::size_t i = 0; i < inventory.size(); ++i) {
+        std::println("{}. {}", i + 1, inventory[i]);
+    }
 
     // Upgrade the sword
     inventory.at(0) = "magic sword";
 
-    std::println("You are now carrying:");
+    // Count how many times a potion appears
+    int potions{0};
     for (std::string item : inventory) {
-        std::println("- {}", item);
+        if (item == "potion") {
+            ++potions;
+        }
+    }
+    std::println("Potions: {}", potions);
+
+    // Drop everything, last item first
+    while (!inventory.empty()) {
+        std::println("You drop the {}.", inventory.back());
+        inventory.pop_back();
+    }
+
+    if (inventory.empty()) {
+        std::println("Your inventory is empty.");
     }
 }
 ```
@@ -239,12 +334,17 @@ int main() {
 Output:
 
 ```text
-You are carrying 3 items.
-Your first item is a sword.
-You drink the potion.
-You are now carrying:
-- magic sword
-- shield
+You are carrying 4 items:
+1. sword
+2. shield
+3. potion
+4. map
+Potions: 1
+You drop the map.
+You drop the potion.
+You drop the shield.
+You drop the magic sword.
+Your inventory is empty.
 ```
 
 Compile and run it with the command from Part 0:
@@ -259,8 +359,9 @@ g++ -std=c++23 -Wall -Wextra -Wpedantic -o main main.cpp
 - Indexes start at **0**. The last element is at index `size() - 1`.
 - Square brackets don't check the index. Use `at()` if you want the program to stop with an error instead of silently misbehaving.
 - `pop_back()` removes the last element but doesn't return it. Read it with `back()` first if you need it.
-- Never call `pop_back()`, `front()` or `back()` on an empty vector.
-- All elements of a vector have the same type.
+- Check `empty()` before calling `pop_back()`, `front()` or `back()`.
+- In a range-based for loop, the loop variable is a copy. Use an index loop to change elements.
+- Use `std::size_t` for indexes to avoid sign-compare warnings.
 
 ## Summary
 
@@ -270,8 +371,9 @@ In this post we learned how to store lists of values with `std::vector`:
 - Elements are accessed by index with `[]` or `at()`, and the first and last with `front()` and `back()`.
 - `size()` tells us how many elements there are, and `empty()` whether there are none.
 - `push_back()` adds an element to the end, `pop_back()` removes the last one, and `clear()` removes them all.
-- A range-based for loop lets us go through every element.
+- Range-based for loops go through every element, and index loops give us the position as well.
+- Loops and `if` statements let us sum, search and count the elements of a vector.
 
 ## Outlook
 
-We've already had a first look at loops and seen why we need a way to check things like `empty()` before acting. In the next part we will look at how programs make decisions with `if` statements.
+Vectors are only the first of many containers in the C++ standard library. Later we will see how to insert and remove elements in the middle of a vector, and how standard algorithms such as `std::sort` can do much of the looping work for us.
