@@ -1,0 +1,266 @@
+---
+title: "Linear Algebra - 4"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-20T22:55:00+02:00
+modDatetime: 2026-12-20T22:55:00+02:00
+description: "Linear combinations, span, finite-dimensional spaces, linear independence, and the theorem that independent lists are never longer than spanning lists."
+tags:
+  - mathematics
+  - linear-algebra
+featured: false
+draft: false
+---
+
+## Introduction
+
+In [Part 1](/blogcocan/posts/mathematics/algebra/linear-algebra/linear-algebra-1/) we described lines and planes through the origin as the sets $\{tv\}$ and $\{su + tv\}$, and noted that $u$ and $v$ must be "not parallel" for the second to be a plane. In this post we make both ideas precise: the first becomes the **span** of a list of vectors, and the second becomes **linear independence**. The main result is that, in a finite-dimensional space, a linearly independent list is never longer than a spanning list. This is the key step towards the definition of dimension.
+
+Throughout, $V$ is a vector space over a field $\mathbb{F}$.
+
+A **list** of vectors $v_1, \dots, v_m$ is a finite sequence. Order matters, and repetitions are allowed. The number $m$ is the **length** of the list, and we allow the **empty list**, of length $0$.
+
+## Linear Combinations and Span
+
+:::definition{title="Linear combination"}
+A **linear combination** of the list $v_1, \dots, v_m$ is a vector of the form
+
+$$
+a_1 v_1 + \dots + a_m v_m, \qquad a_1, \dots, a_m \in \mathbb{F}.
+$$
+:::
+
+:::example
+In $\mathbb{R}^3$, the vector $(17, -4, 2)$ is a linear combination of $(2, 1, -3)$ and $(1, -2, 4)$, since
+
+$$
+(17, -4, 2) = 6(2, 1, -3) + 5(1, -2, 4).
+$$
+
+But $(17, -4, 5)$ is not. If $a(2, 1, -3) + b(1, -2, 4) = (17, -4, 5)$, the first two coordinates give $2a + b = 17$ and $a - 2b = -4$, so $a = 6$ and $b = 5$. But then the third coordinate is $-18 + 20 = 2 \neq 5$.
+:::
+
+:::definition{title="Span"}
+The **span** of $v_1, \dots, v_m$ is the set of all their linear combinations:
+
+$$
+\operatorname{span}(v_1, \dots, v_m) = \{ a_1 v_1 + \dots + a_m v_m : a_1, \dots, a_m \in \mathbb{F} \}.
+$$
+
+The span of the empty list is defined to be $\{0\}$.
+:::
+
+:::proposition{title="The span is the smallest subspace containing the list"}
+$\operatorname{span}(v_1, \dots, v_m)$ is a subspace of $V$. It contains each $v_j$, and it is contained in every subspace of $V$ that contains all the $v_j$.
+:::
+
+:::proof
+Writing $\mathbb{F} v_j = \{ a v_j : a \in \mathbb{F} \}$ for the line through $v_j$, we have
+
+$$
+\operatorname{span}(v_1, \dots, v_m) = \mathbb{F} v_1 + \dots + \mathbb{F} v_m.
+$$
+
+Each $\mathbb{F} v_j$ is a subspace, so this is a sum of subspaces, and the claims follow from the corresponding proposition about sums in [Part 3](/blogcocan/posts/mathematics/algebra/linear-algebra/linear-algebra-3/). For the empty list, $\{0\}$ is contained in every subspace.
+:::
+
+:::definition{title="Spanning list"}
+If $\operatorname{span}(v_1, \dots, v_m) = V$, we say that $v_1, \dots, v_m$ **spans** $V$.
+:::
+
+:::examples
+- The **standard basis vectors**
+
+  $$
+  e_1 = (1, 0, \dots, 0), \quad e_2 = (0, 1, 0, \dots, 0), \quad \dots, \quad e_n = (0, \dots, 0, 1)
+  $$
+
+  span $\mathbb{F}^n$, since $(x_1, \dots, x_n) = x_1 e_1 + \dots + x_n e_n$.
+- The list $1, x, x^2, \dots, x^m$ spans $\mathcal{P}_m(\mathbb{F})$, by the definition of a polynomial of degree at most $m$.
+- The list $(1, 0), (0, 1), (1, 1)$ spans $\mathbb{F}^2$. Adding a vector to a spanning list keeps it spanning.
+:::
+
+## Finite-Dimensional Vector Spaces
+
+:::definition{title="Finite-dimensional vector space"}
+$V$ is **finite-dimensional** if some list of vectors in $V$ spans $V$. Otherwise, $V$ is **infinite-dimensional**.
+:::
+
+We haven't defined dimension yet. That happens in Part 6, after we have shown that the notion makes sense. For now, "finite-dimensional" is just a name for "spanned by a finite list".
+
+:::example{title="Finite-dimensional spaces"}
+$\mathbb{F}^n$, $\mathcal{P}_m(\mathbb{F})$ and $M_{m \times n}(\mathbb{F})$ are finite-dimensional. The third is spanned by the $mn$ matrices with a single entry $1$ and all other entries $0$.
+:::
+
+:::proposition{title="$\mathcal{P}(\mathbb{F})$ is infinite-dimensional"}
+No finite list spans $\mathcal{P}(\mathbb{F})$.
+:::
+
+:::proof
+Let $p_1, \dots, p_m$ be any list in $\mathcal{P}(\mathbb{F})$, and let $d$ be the largest degree among the nonzero $p_j$ (or $d = 0$ if all of them are zero). Every linear combination of $p_1, \dots, p_m$ is zero or has degree at most $d$. So $x^{d + 1} \notin \operatorname{span}(p_1, \dots, p_m)$.
+:::
+
+:::remark{title="Spans of arbitrary sets"}
+In an infinite-dimensional space, it is useful to take spans of infinite sets. If $S \subseteq V$ is any subset, $\operatorname{span}(S)$ is the set of all linear combinations of *finitely many* elements of $S$, with $\operatorname{span}(\emptyset) = \{0\}$. It is again the smallest subspace containing $S$. For example, $\mathcal{P}(\mathbb{F}) = \operatorname{span}(\{1, x, x^2, \dots\})$. There are no infinite sums here: linear algebra without a topology only ever adds finitely many vectors.
+:::
+
+## Linear Independence
+
+![A plane through the origin containing u, v and w, and a vector r pointing out of the plane](./linear-algebra-4-figures/span-independence.svg)
+
+*Figure 1. $w$ lies in the plane $\operatorname{span}(u, v)$, so $u, v, w$ is linearly dependent: $w = au + bv$ for some $a, b$. The vector $r$ points out of the plane, and $u, v, r$ is linearly independent.*
+
+:::definition{title="Linear independence"}
+A list $v_1, \dots, v_m$ is **linearly independent** if the only choice of $a_1, \dots, a_m \in \mathbb{F}$ with
+
+$$
+a_1 v_1 + \dots + a_m v_m = 0
+$$
+
+is $a_1 = \dots = a_m = 0$. Otherwise, the list is **linearly dependent**. The empty list is declared to be linearly independent.
+:::
+
+So a list is dependent exactly when some nontrivial linear combination of it is $0$.
+
+:::examples
+- $e_1, \dots, e_n$ is linearly independent in $\mathbb{F}^n$, since $x_1 e_1 + \dots + x_n e_n = (x_1, \dots, x_n)$ is $0$ only when every $x_j = 0$.
+- $1, x, \dots, x^m$ is linearly independent in $\mathcal{P}(\mathbb{F})$, because a polynomial is zero only when all its coefficients are zero.
+- $(2, 3, 1), (1, -1, 2), (7, 3, 8)$ is linearly dependent in $\mathbb{R}^3$, since
+
+  $$
+  2(2, 3, 1) + 3(1, -1, 2) - (7, 3, 8) = 0.
+  $$
+- Any list containing $0$ is dependent, since $1 \cdot 0 = 0$.
+- Any list with a repeated vector is dependent, since $v - v = 0$.
+:::
+
+:::proposition{title="Short lists"}
+1. A list $v$ of length one is linearly independent if and only if $v \neq 0$.
+2. A list $u, v$ of length two is linearly independent if and only if neither vector is a scalar multiple of the other.
+:::
+
+:::proof
+1. If $v = 0$, then $1 \cdot v = 0$. If $v \neq 0$ and $av = 0$, then $a = 0$ by the "no torsion" lemma of [Part 2](/blogcocan/posts/mathematics/algebra/linear-algebra/linear-algebra-2/).
+2. If $u = cv$, then $u - cv = 0$ is a nontrivial combination, and similarly if $v = cu$. Conversely, suppose $au + bv = 0$ with, say, $a \neq 0$. Then $u = -\tfrac{b}{a} v$ is a multiple of $v$. If instead $b \neq 0$, then $v$ is a multiple of $u$.
+:::
+
+The second part is the precise meaning of "not parallel" from Part 1.
+
+:::remark{title="Independence depends on the field"}
+$\mathbb{C}$ is a vector space over both $\mathbb{R}$ and $\mathbb{C}$. Over $\mathbb{R}$, the list $1, i$ is linearly independent, since $a + bi = 0$ with $a, b \in \mathbb{R}$ forces $a = b = 0$. Over $\mathbb{C}$, it is dependent: $i \cdot 1 + (-1) \cdot i = 0$.
+
+The characteristic of the field matters too. In $\mathbb{F}^2$, the list $(1, 1), (1, -1)$ is independent when $2 \neq 0$ in $\mathbb{F}$. Over $\mathbb{F}_2$, we have $-1 = 1$, so the two vectors are equal and the list is dependent.
+:::
+
+The next proposition explains the name "linearly independent" and connects it to the direct sums of Part 3.
+
+:::proposition{title="Independence and unique representation"}
+For a list $v_1, \dots, v_m$, the following are equivalent:
+
+1. $v_1, \dots, v_m$ is linearly independent.
+2. Every $v \in \operatorname{span}(v_1, \dots, v_m)$ can be written as $a_1 v_1 + \dots + a_m v_m$ in exactly one way.
+3. Every $v_j$ is nonzero and the sum $\mathbb{F} v_1 + \dots + \mathbb{F} v_m$ is direct.
+:::
+
+:::proof
+(1 ⇒ 2) If $v = \sum a_j v_j = \sum b_j v_j$, then $\sum (a_j - b_j) v_j = 0$, so every $a_j = b_j$.
+
+(2 ⇒ 1) The vector $0 = 0 v_1 + \dots + 0 v_m$ has only this representation, which is exactly the definition of independence.
+
+(1 ⇔ 3) By the criterion for direct sums in Part 3, the sum $\mathbb{F} v_1 + \dots + \mathbb{F} v_m$ is direct if and only if $a_1 v_1 + \dots + a_m v_m = 0$ forces each $a_j v_j = 0$. If every $v_j \neq 0$, then $a_j v_j = 0$ is equivalent to $a_j = 0$. So, given that every $v_j$ is nonzero, the sum is direct if and only if the list is independent. And an independent list has no zero vectors.
+:::
+
+So, for a linearly independent list,
+
+$$
+\operatorname{span}(v_1, \dots, v_m) = \mathbb{F} v_1 \oplus \dots \oplus \mathbb{F} v_m.
+$$
+
+## The Linear Dependence Lemma
+
+If a list is dependent, then one of its vectors is redundant: we can remove it without making the span smaller. The next lemma makes this precise, and it is the engine behind the rest of this post.
+
+:::lemma{title="Linear dependence lemma"}
+Suppose $v_1, \dots, v_m$ is linearly dependent. Then there is an index $k \in \{1, \dots, m\}$ such that
+
+$$
+v_k \in \operatorname{span}(v_1, \dots, v_{k - 1}).
+$$
+
+Moreover, for any such $k$, removing $v_k$ from the list doesn't change its span.
+:::
+
+:::proof
+Since the list is dependent, there are scalars, not all zero, with $a_1 v_1 + \dots + a_m v_m = 0$. Let $k$ be the largest index with $a_k \neq 0$. Then $a_1 v_1 + \dots + a_k v_k = 0$, so
+
+$$
+v_k = -\frac{a_1}{a_k} v_1 - \dots - \frac{a_{k - 1}}{a_k} v_{k - 1} \in \operatorname{span}(v_1, \dots, v_{k - 1}).
+$$
+
+(If $k = 1$, this says $v_1 = 0$, which lies in the span of the empty list.)
+
+For the second statement, suppose $v_k = c_1 v_1 + \dots + c_{k - 1} v_{k - 1}$. Any linear combination $b_1 v_1 + \dots + b_m v_m$ can be rewritten without $v_k$ by substituting this expression for $v_k$. So every vector in the span of the original list is in the span of the shorter list. The reverse inclusion is clear.
+:::
+
+## Independent Lists Are Shorter Than Spanning Lists
+
+We can now prove the main theorem of this post.
+
+:::theorem{title="Length of independent lists ≤ length of spanning lists"}
+Suppose $V$ is finite-dimensional, $u_1, \dots, u_m$ is linearly independent in $V$, and $w_1, \dots, w_n$ spans $V$. Then $m \leq n$.
+:::
+
+:::proof
+We exchange the $w$'s for the $u$'s one at a time, keeping a spanning list of length $n$ at every step.
+
+*Step 1.* Since $w_1, \dots, w_n$ spans $V$, the vector $u_1$ is in its span, so the list
+
+$$
+u_1, w_1, \dots, w_n
+$$
+
+is linearly dependent. By the linear dependence lemma, some vector in this list is in the span of the vectors before it. It isn't $u_1$, since $u_1 \neq 0$. So it is one of the $w$'s, and removing it gives a list of length $n$ that consists of $u_1$ and $n - 1$ of the $w$'s and still spans $V$.
+
+*Step $k$, for $k = 2, \dots, m$.* After step $k - 1$, we have a spanning list of length $n$ consisting of $u_1, \dots, u_{k - 1}$ and $n - k + 1$ of the $w$'s. Insert $u_k$ right after $u_{k - 1}$:
+
+$$
+u_1, \dots, u_{k - 1}, u_k, \text{(remaining } w\text{'s)}.
+$$
+
+This list is dependent, since $u_k$ is in the span of the others. By the linear dependence lemma, some vector in it is in the span of the vectors before it. That vector cannot be any of $u_1, \dots, u_k$, since they form a linearly independent list. So it is one of the $w$'s. In particular, at least one $w$ is still left. Removing it gives a spanning list of length $n$ consisting of $u_1, \dots, u_k$ and $n - k$ of the $w$'s.
+
+Each step removes one $w$, and step $k$ is only possible if at least one $w$ remains, so $k \leq n$ for every $k \leq m$. Taking $k = m$ gives $m \leq n$.
+:::
+
+This is the **Steinitz exchange lemma** in Axler's formulation. It already has useful consequences.
+
+:::examples
+- The list $(1, 2, 3), (4, 5, 8), (9, 6, 7), (-3, 2, 8)$ is linearly dependent in $\mathbb{R}^3$. It has length $4$, but $e_1, e_2, e_3$ spans $\mathbb{R}^3$ with length $3$. We know this without computing anything.
+- No list of length $3$ spans $\mathbb{F}^4$, since $e_1, \dots, e_4$ is linearly independent with length $4$.
+:::
+
+:::proposition{title="Subspaces of finite-dimensional spaces"}
+Every subspace of a finite-dimensional vector space is finite-dimensional.
+:::
+
+:::proof
+Let $U$ be a subspace of $V$, and let $V$ be spanned by a list of length $n$. We build a spanning list of $U$ step by step.
+
+If $U = \{0\}$, it is spanned by the empty list. Otherwise, choose a nonzero $u_1 \in U$. If $U = \operatorname{span}(u_1)$, stop. Otherwise, choose $u_2 \in U$ with $u_2 \notin \operatorname{span}(u_1)$. Continue in this way: at step $k$, if $U = \operatorname{span}(u_1, \dots, u_{k - 1})$, stop, and otherwise choose $u_k \in U$ outside this span.
+
+At each stage, the list $u_1, \dots, u_k$ is linearly independent. If it weren't, the linear dependence lemma would give some $u_j$ in the span of $u_1, \dots, u_{j - 1}$, which is impossible by the choice of $u_j$ (and $u_1 \neq 0$). By the theorem, an independent list in $V$ has length at most $n$, so the process stops after at most $n$ steps. When it stops, $u_1, \dots, u_k$ spans $U$.
+:::
+
+## What's Next
+
+A list that is both linearly independent and spanning is called a **basis**. In Part 5 we show that every spanning list can be shrunk to a basis, and that every independent list can be extended to one. In Part 6, the theorem above will show that all bases of a finite-dimensional space have the same length, which we will call its **dimension**.
+
+## Exercises
+
+1. Show that $(3, 1, 4), (2, -3, 5), (5, 9, t)$ is linearly dependent in $\mathbb{R}^3$ if and only if $t = 2$.
+2. Suppose $v_1, v_2, v_3, v_4$ is linearly independent. Show that $v_1 - v_2,\ v_2 - v_3,\ v_3 - v_4,\ v_4$ is also linearly independent.
+3. Suppose $v_1, \dots, v_m$ is linearly independent and $w \in V$. Show that if $v_1 + w, \dots, v_m + w$ is linearly dependent, then $w \in \operatorname{span}(v_1, \dots, v_m)$.
+4. Show that $\mathbb{F}^\infty$ is infinite-dimensional. *Hint:* find, for every $m$, a linearly independent list of length $m$.
+5. Is $1 + i, 1 - i$ linearly independent in $\mathbb{C}$ as a real vector space? As a complex vector space?
+6. Show that if $p_0, p_1, \dots, p_m \in \mathcal{P}(\mathbb{F})$ and each $p_j$ has degree exactly $j$, then $p_0, \dots, p_m$ is linearly independent.
+7. Find three vectors in $\mathbb{F}_2^2$ such that any two of them form a linearly independent list, but all three together form a dependent list.
+8. Show that the real vector space of continuous functions $[0, 1] \to \mathbb{R}$ is infinite-dimensional.
