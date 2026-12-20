@@ -1,0 +1,210 @@
+---
+title: "Linear Algebra - 5"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-20T23:05:00+02:00
+modDatetime: 2026-12-20T23:05:00+02:00
+description: "Bases, coordinates, reducing spanning lists and extending independent lists to bases, and the existence of complements."
+tags:
+  - mathematics
+  - linear-algebra
+featured: false
+draft: false
+---
+
+## Introduction
+
+In [Part 4](/blogcocan/posts/mathematics/algebra/linear-algebra/linear-algebra-4/) we studied spanning lists, which are big enough to reach every vector, and linearly independent lists, which are small enough to have no redundancy. A list that is both is called a basis. In this post we show that bases exist in every finite-dimensional space, that every spanning list can be shrunk to a basis, and that every independent list can be extended to one. As an application, we prove that every subspace has a complement, which was left open in [Part 3](/blogcocan/posts/mathematics/algebra/linear-algebra/linear-algebra-3/).
+
+Throughout, $V$ is a vector space over a field $\mathbb{F}$.
+
+## Bases
+
+:::definition{title="Basis"}
+A **basis** of $V$ is a list of vectors in $V$ that is linearly independent and spans $V$.
+:::
+
+:::examples
+- The standard basis $e_1, \dots, e_n$ is a basis of $\mathbb{F}^n$.
+- $(1, 2), (3, 5)$ is a basis of $\mathbb{F}^2$, for any field $\mathbb{F}$. Solving $a(1, 2) + b(3, 5) = (x, y)$ gives the unique solution $a = -5x + 3y$, $b = 2x - y$.
+- $1, x, \dots, x^m$ is a basis of $\mathcal{P}_m(\mathbb{F})$.
+- The $mn$ matrices $E_{ij}$, with a $1$ in position $(i, j)$ and $0$ elsewhere, form a basis of $M_{m \times n}(\mathbb{F})$.
+- $1, i$ is a basis of $\mathbb{C}$ as a real vector space, and the single vector $1$ is a basis of $\mathbb{C}$ as a complex vector space.
+- The empty list is a basis of $\{0\}$.
+:::
+
+:::example{title="A basis of a subspace"}
+Let $U = \{(x, y, z) \in \mathbb{F}^3 : x + y + z = 0\}$. Every vector of $U$ has the form
+
+$$
+(x, y, -x - y) = x(1, 0, -1) + y(0, 1, -1),
+$$
+
+so $(1, 0, -1), (0, 1, -1)$ spans $U$. Neither vector is a multiple of the other, so the list is linearly independent. Hence it is a basis of $U$.
+:::
+
+:::examples{title="Non-examples"}
+- $(1, 2), (3, 6)$ is not a basis of $\mathbb{R}^2$. It is dependent, and its span is only the line through $(1, 2)$.
+- $(1, 0, 0), (0, 1, 0)$ is not a basis of $\mathbb{F}^3$. It is independent but doesn't span, since $e_3$ is not a combination of it.
+- $e_1, e_2, (1, 1)$ is not a basis of $\mathbb{F}^2$. It spans but is dependent.
+:::
+
+## Coordinates
+
+The next result is a restatement of the unique representation criterion from Part 4, and it is what makes bases useful.
+
+:::proposition{title="Unique representation"}
+A list $v_1, \dots, v_n$ of vectors in $V$ is a basis of $V$ if and only if every $v \in V$ can be written uniquely as
+
+$$
+v = a_1 v_1 + \dots + a_n v_n, \qquad a_1, \dots, a_n \in \mathbb{F}.
+$$
+:::
+
+:::proof
+"Every $v$ can be written in this form" says that the list spans $V$. "In at most one way" is equivalent to linear independence, by the unique representation criterion of Part 4.
+:::
+
+:::definition{title="Coordinates"}
+If $v_1, \dots, v_n$ is a basis of $V$ and $v = a_1 v_1 + \dots + a_n v_n$, the scalars $a_1, \dots, a_n$ are the **coordinates** of $v$ with respect to this basis.
+:::
+
+So a basis of $V$ lets us describe every vector by a list of $n$ scalars, that is, by an element of $\mathbb{F}^n$. We will see in the posts on linear maps that $v \mapsto (a_1, \dots, a_n)$ is an isomorphism $V \to \mathbb{F}^n$.
+
+Coordinates depend on the basis, and so on the *order* of the vectors in it. This is why we work with lists, not sets. It is also the precise version of the remark in [Part 1](/blogcocan/posts/mathematics/algebra/linear-algebra/linear-algebra-1/) that coordinates depend on the choice of axes, while vectors don't.
+
+![The same vector v drawn on two grids: on the left v = 3e1 + e2 in the standard basis, on the right v = 2b1 + b2 in the basis b1 = (1, 1), b2 = (1, -1)](./linear-algebra-5-figures/bases-coordinates.svg)
+
+*Figure 1. The vector $v = (3, 1)$ has coordinates $(3, 1)$ with respect to $e_1, e_2$, but coordinates $(2, 1)$ with respect to $b_1 = (1, 1)$, $b_2 = (1, -1)$, since $2(1, 1) + (1, -1) = (3, 1)$.*
+
+## Reducing a Spanning List to a Basis
+
+:::theorem{title="Every spanning list contains a basis"}
+Every list that spans $V$ can be reduced to a basis of $V$ by removing some of its vectors.
+:::
+
+:::proof
+Let $v_1, \dots, v_n$ span $V$. Go through the list from left to right, and for each $j$:
+
+- if $v_j$ is in the span of the vectors before it that are still in the list, remove $v_j$;
+- otherwise, keep $v_j$.
+
+(In particular, $v_1$ is removed exactly when $v_1 = 0$.) Call the resulting list $B$.
+
+$B$ still spans $V$, because each removed vector was in the span of vectors kept before it, so removing it doesn't change the span (linear dependence lemma, Part 4).
+
+$B$ is linearly independent. If it weren't, the linear dependence lemma would give a vector of $B$ in the span of the vectors of $B$ before it. But a vector like that would have been removed when we reached it.
+:::
+
+:::example
+Reduce the list $(1, 2), (3, 6), (4, 7), (5, 9)$, which spans $\mathbb{R}^2$:
+
+- Keep $(1, 2)$, since it is nonzero.
+- Remove $(3, 6) = 3(1, 2)$.
+- Keep $(4, 7)$, since it is not a multiple of $(1, 2)$.
+- Remove $(5, 9)$, since $(1, 2), (4, 7)$ already spans $\mathbb{R}^2$.
+
+So $(1, 2), (4, 7)$ is a basis of $\mathbb{R}^2$. To see that $(1, 2), (4, 7)$ spans $\mathbb{R}^2$, note that $e_1 = -7(1, 2) + 2(4, 7)$ and $e_2 = 4(1, 2) - (4, 7)$.
+:::
+
+:::corollary{title="Existence of bases"}
+Every finite-dimensional vector space has a basis.
+:::
+
+:::proof
+By definition, a finite-dimensional space has a spanning list. Reduce it to a basis.
+:::
+
+## Extending an Independent List to a Basis
+
+:::theorem{title="Every independent list extends to a basis"}
+Suppose $V$ is finite-dimensional. Every linearly independent list in $V$ can be extended to a basis of $V$ by adding vectors to the end of it.
+:::
+
+:::proof
+Let $u_1, \dots, u_m$ be linearly independent, and let $w_1, \dots, w_n$ be a basis of $V$. The list
+
+$$
+u_1, \dots, u_m, w_1, \dots, w_n
+$$
+
+spans $V$, since the $w$'s already do. Reduce it to a basis using the procedure from the previous theorem. None of the $u_j$ are removed, since $u_j$ is not in the span of $u_1, \dots, u_{j - 1}$ (the list of $u$'s is independent). So the resulting basis consists of $u_1, \dots, u_m$ followed by some of the $w$'s.
+:::
+
+:::example
+Extend $(1, 1, 0), (0, 1, 1)$ to a basis of $\mathbb{R}^3$. Apply the procedure to
+
+$$
+(1, 1, 0),\ (0, 1, 1),\ e_1,\ e_2,\ e_3.
+$$
+
+The span of the first two vectors is $\{(a, a + b, b)\}$, which doesn't contain $e_1$, so we keep $e_1$. Next, $e_2 = (1, 1, 0) - e_1$, so we remove $e_2$, and $e_3 = (0, 1, 1) - (1, 1, 0) + e_1$, so we remove $e_3$. The result is the basis $(1, 1, 0), (0, 1, 1), e_1$.
+:::
+
+## Complements
+
+In Part 3 we saw that complements are not unique. We can now show that they always exist.
+
+:::corollary{title="Every subspace has a complement"}
+Suppose $V$ is finite-dimensional and $U$ is a subspace of $V$. Then there is a subspace $W$ of $V$ with $V = U \oplus W$.
+:::
+
+:::proof
+By Part 4, $U$ is finite-dimensional, so it has a basis $u_1, \dots, u_m$. This list is linearly independent in $V$, so we can extend it to a basis $u_1, \dots, u_m, w_1, \dots, w_n$ of $V$. Let $W = \operatorname{span}(w_1, \dots, w_n)$.
+
+To show $V = U + W$: every $v \in V$ can be written as
+
+$$
+v = \underbrace{a_1 u_1 + \dots + a_m u_m}_{\in U} + \underbrace{b_1 w_1 + \dots + b_n w_n}_{\in W}.
+$$
+
+To show $U \cap W = \{0\}$: if $v \in U \cap W$, then $v = a_1 u_1 + \dots + a_m u_m = b_1 w_1 + \dots + b_n w_n$, so
+
+$$
+a_1 u_1 + \dots + a_m u_m - b_1 w_1 - \dots - b_n w_n = 0.
+$$
+
+Since $u_1, \dots, u_m, w_1, \dots, w_n$ is linearly independent, all the $a_j$ and $b_k$ are $0$, so $v = 0$. By the criterion for direct sums of two subspaces in Part 3, $V = U \oplus W$.
+:::
+
+In the example above, $U = \operatorname{span}((1, 1, 0), (0, 1, 1))$ has the complement $W = \operatorname{span}(e_1)$ in $\mathbb{R}^3$.
+
+:::remark
+The same argument shows something slightly more general. If $v_1, \dots, v_n$ is a basis of $V$ and we split it into two parts, then $V$ is the direct sum of the spans of the two parts. More generally, splitting a basis into $k$ parts writes $V$ as a direct sum of $k$ subspaces.
+:::
+
+## Infinite-Dimensional Spaces
+
+Everything above was for finite-dimensional spaces, where bases are finite lists. For infinite-dimensional spaces, we use sets instead: a subset $B \subseteq V$ is **linearly independent** if every finite list of distinct elements of $B$ is linearly independent, and a **basis** if it is also spanning (using finite linear combinations, as in Part 4). These are sometimes called **Hamel bases**.
+
+:::example
+$\{1, x, x^2, \dots\}$ is a basis of $\mathcal{P}(\mathbb{F})$. On the other hand, $\{e_1, e_2, \dots\}$ is *not* a basis of $\mathbb{F}^\infty$. It is linearly independent, but its span consists only of the sequences with finitely many nonzero terms. For example, $(1, 1, 1, \dots)$ is not in it.
+:::
+
+:::theorem{title="Every vector space has a basis"}
+Every vector space $V$ has a basis. More precisely, every linearly independent subset of $V$ is contained in a basis.
+:::
+
+:::proof
+If you know Zorn's lemma, here is the argument. Let $S \subseteq V$ be linearly independent, and let $\mathcal{L}$ be the set of linearly independent subsets of $V$ that contain $S$, partially ordered by inclusion. It is nonempty, since $S \in \mathcal{L}$.
+
+If $\mathcal{C} \subseteq \mathcal{L}$ is a nonempty chain, then $\bigcup \mathcal{C}$ is linearly independent. Any finitely many elements of it lie in a single member of the chain, which is independent. So every nonempty chain has an upper bound in $\mathcal{L}$, and the empty chain is bounded by $S$, and by Zorn's lemma, $\mathcal{L}$ has a maximal element $B$.
+
+Suppose $B$ doesn't span $V$, and choose $v \notin \operatorname{span}(B)$. Then $B \cup \{v\}$ is still linearly independent. Indeed, if $a v + \sum_j a_j b_j = 0$ with $a \neq 0$, then $v \in \operatorname{span}(B)$, so $a = 0$, and then all $a_j = 0$ since $B$ is independent. This contradicts the maximality of $B$. So $B$ spans $V$, and it is a basis.
+:::
+
+The proof gives no way to write the basis down. For example, $\mathbb{F}^\infty$ and $\mathbb{R}$ (as a vector space over $\mathbb{Q}$) both have bases, but nobody can describe one explicitly. In fact, the statement that every vector space has a basis is equivalent to the axiom of choice. For the rest of the series we will mostly work with finite-dimensional spaces, where none of this is needed.
+
+## What's Next
+
+In Part 6 we use the theorem from Part 4 to show that any two bases of a finite-dimensional space have the same length. That length is the **dimension** of the space, and we will prove its basic properties, including the formula for the dimension of a sum of subspaces.
+
+## Exercises
+
+1. Find a basis of $U = \{x \in \mathbb{F}^5 : x_1 = 3x_2,\ x_3 = 7x_4\}$, then extend it to a basis of $\mathbb{F}^5$, and find a complement of $U$.
+2. Suppose $v_1, v_2, v_3, v_4$ is a basis of $V$. Show that $v_1 + v_2,\ v_2 + v_3,\ v_3 + v_4,\ v_4$ is also a basis of $V$.
+3. Let $U = \{p \in \mathcal{P}_4(\mathbb{F}) : p(6) = 0\}$. Show that $x - 6, (x - 6)^2, (x - 6)^3, (x - 6)^4$ is a basis of $U$.
+4. True or false: there is a basis $p_0, p_1, p_2, p_3$ of $\mathcal{P}_3(\mathbb{F})$ in which no polynomial has degree $2$.
+5. Suppose $V = U \oplus W$, with $u_1, \dots, u_m$ a basis of $U$ and $w_1, \dots, w_n$ a basis of $W$. Show that $u_1, \dots, u_m, w_1, \dots, w_n$ is a basis of $V$.
+6. Find a basis of $\mathbb{C}^2$ as a real vector space.
+7. Find the coordinates of $(x, y) \in \mathbb{F}^2$ with respect to the basis $(1, 1), (1, -1)$, assuming $2 \neq 0$ in $\mathbb{F}$. What goes wrong over $\mathbb{F}_2$?
+8. Give an example of a vector space $V$ and a subspace $U$ with two different complements, and a vector $v \in V$ whose $U$-component is different in the two resulting decompositions.
