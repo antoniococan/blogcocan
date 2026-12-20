@@ -1,0 +1,204 @@
+---
+title: "Linear Algebra - 2"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-20T22:30:00+02:00
+modDatetime: 2026-12-20T22:30:00+02:00
+description: "The definition of a vector space over a field, the basic examples, and the first consequences of the axioms."
+tags:
+  - mathematics
+  - linear-algebra
+featured: false
+draft: false
+---
+
+## Introduction
+
+In [Part 1](/blogcocan/posts/mathematics/algebra/linear-algebra/linear-algebra-1/) we saw that arrows in the plane can be added and scaled, and that these operations satisfy eight rules. We also saw that polynomials, functions and solutions of homogeneous equations satisfy the same rules. In this post we turn those rules into a definition.
+
+The scalars don't need to be real numbers. All we use about $\mathbb{R}$ is that we can add, subtract, multiply and divide by nonzero elements, so we start by recalling what a field is.
+
+## Fields
+
+**Definition 1.** A **field** is a set $\mathbb{F}$ with two operations, addition $+$ and multiplication $\cdot$, and two distinct elements $0 \neq 1$, such that for all $a, b, c \in \mathbb{F}$:
+
+1. $a + b = b + a$ and $ab = ba$;
+2. $(a + b) + c = a + (b + c)$ and $(ab)c = a(bc)$;
+3. $a + 0 = a$ and $1a = a$;
+4. there is $-a \in \mathbb{F}$ with $a + (-a) = 0$;
+5. if $a \neq 0$, there is $a^{-1} \in \mathbb{F}$ with $a a^{-1} = 1$;
+6. $a(b + c) = ab + ac$.
+
+The main examples are $\mathbb{Q}$, $\mathbb{R}$ and $\mathbb{C}$, and the finite fields $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$ for $p$ prime. The smallest field is $\mathbb{F}_2 = \{0, 1\}$, where $1 + 1 = 0$. The integers $\mathbb{Z}$ are not a field, since $2$ has no multiplicative inverse in $\mathbb{Z}$.
+
+From now on, $\mathbb{F}$ denotes an arbitrary field, and its elements are called **scalars**. Readers who prefer to think concretely can take $\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$ throughout. Nothing in this post depends on that choice.
+
+## Vector Spaces
+
+**Definition 2.** A **vector space** over $\mathbb{F}$ is a set $V$ together with
+
+- an **addition** $V \times V \to V$, $(u, v) \mapsto u + v$, and
+- a **scalar multiplication** $\mathbb{F} \times V \to V$, $(a, v) \mapsto av$,
+
+such that the following hold for all $u, v, w \in V$ and all $a, b \in \mathbb{F}$:
+
+1. **(Commutativity)** $u + v = v + u$.
+2. **(Associativity)** $(u + v) + w = u + (v + w)$.
+3. **(Additive identity)** There is an element $0 \in V$ such that $v + 0 = v$ for all $v \in V$.
+4. **(Additive inverses)** For every $v \in V$ there is $w \in V$ such that $v + w = 0$.
+5. **(Multiplicative identity)** $1v = v$.
+6. **(Compatibility)** $(ab)v = a(bv)$.
+7. **(Distributivity over vector addition)** $a(u + v) = au + av$.
+8. **(Distributivity over scalar addition)** $(a + b)v = av + bv$.
+
+The elements of $V$ are called **vectors** or **points**. A vector space over $\mathbb{R}$ is called a **real vector space**, and one over $\mathbb{C}$ a **complex vector space**.
+
+These are exactly the eight rules from Part 1. A vector no longer has to be an arrow. It is anything that can be added and scaled in a way that satisfies the axioms.
+
+**Remark 3.** Axioms 1 to 4 say that $(V, +)$ is an abelian group, and axioms 5 to 8 say how $\mathbb{F}$ acts on it. In the language of the [commutative algebra series](/blogcocan/topics/mathematics/algebra/), a vector space over $\mathbb{F}$ is exactly an $\mathbb{F}$-module. Much of linear algebra is the study of modules over a ring that happens to be a field, and we will see below (Lemma 18) one reason fields behave so much better than general rings.
+
+## Examples
+
+**Example 4 ($\mathbb{F}^n$).** For $n \geq 1$, let
+
+$$
+\mathbb{F}^n = \{ (x_1, \dots, x_n) : x_1, \dots, x_n \in \mathbb{F} \}
+$$
+
+be the set of lists of length $n$, with componentwise operations
+
+$$
+(x_1, \dots, x_n) + (y_1, \dots, y_n) = (x_1 + y_1, \dots, x_n + y_n), \qquad a(x_1, \dots, x_n) = (ax_1, \dots, ax_n).
+$$
+
+Each axiom reduces to the corresponding property of $\mathbb{F}$, applied in each coordinate. For example, for axiom 8,
+
+$$
+(a + b)(x_1, \dots, x_n) = ((a + b)x_1, \dots, (a + b)x_n) = (ax_1 + bx_1, \dots, ax_n + bx_n) = a(x_1, \dots, x_n) + b(x_1, \dots, x_n).
+$$
+
+The zero vector is $(0, \dots, 0)$, and the additive inverse of $(x_1, \dots, x_n)$ is $(-x_1, \dots, -x_n)$. The case $\mathbb{R}^2$ is the plane from Part 1, and $\mathbb{R}^3$ is space.
+
+**Example 5 ($\mathbb{F}^S$).** Let $S$ be any set, and let $\mathbb{F}^S$ be the set of all functions $f : S \to \mathbb{F}$. Define the operations pointwise:
+
+$$
+(f + g)(s) = f(s) + g(s), \qquad (af)(s) = a f(s).
+$$
+
+Again every axiom follows from the corresponding property of $\mathbb{F}$, now applied at each point $s \in S$. The zero vector is the function that is identically $0$.
+
+This one example contains several others:
+
+- If $S = \{1, \dots, n\}$, a function $S \to \mathbb{F}$ is the same thing as the list of its values $(f(1), \dots, f(n))$, so $\mathbb{F}^S$ is $\mathbb{F}^n$.
+- If $S = \{1, 2, 3, \dots\}$, then $\mathbb{F}^S$ is the space $\mathbb{F}^\infty$ of infinite sequences $(x_1, x_2, \dots)$.
+- If $S = \mathbb{R}$ and $\mathbb{F} = \mathbb{R}$, we get the space of all functions $\mathbb{R} \to \mathbb{R}$.
+
+**Example 6 (Matrices).** The set $M_{m \times n}(\mathbb{F})$ of $m \times n$ matrices with entries in $\mathbb{F}$ is a vector space under entrywise addition and scalar multiplication. In fact, it is $\mathbb{F}^S$ for $S = \{1, \dots, m\} \times \{1, \dots, n\}$, since a matrix is just the function $(i, j) \mapsto A_{ij}$.
+
+**Example 7 (Polynomials).** A **polynomial** with coefficients in $\mathbb{F}$ is a formal expression
+
+$$
+p = a_0 + a_1 x + a_2 x^2 + \dots + a_m x^m, \qquad a_0, \dots, a_m \in \mathbb{F}.
+$$
+
+Two polynomials are equal if all their coefficients are equal. Let $\mathcal{P}(\mathbb{F})$ be the set of all polynomials, with coefficientwise addition and scalar multiplication. This is a vector space. More precisely, a polynomial is the same thing as its sequence of coefficients $(a_0, a_1, a_2, \dots)$, which has only finitely many nonzero terms.
+
+For $m \geq 0$, let $\mathcal{P}_m(\mathbb{F})$ be the set of polynomials of degree at most $m$, together with the zero polynomial. It is again a vector space, since adding two such polynomials or scaling one doesn't raise the degree.
+
+**Remark 8.** Some books define polynomials as *functions* $\mathbb{F} \to \mathbb{F}$ of the form $x \mapsto a_0 + a_1 x + \dots + a_m x^m$. Over $\mathbb{R}$ or $\mathbb{C}$, the two definitions agree, because a nonzero polynomial has only finitely many roots. Over a finite field they don't agree. In $\mathbb{F}_2$, the polynomial $x^2 + x$ is nonzero, but $0^2 + 0 = 0$ and $1^2 + 1 = 0$, so it gives the zero function. That is why we use formal polynomials here.
+
+**Example 9 (Field extensions).** If $\mathbb{F} \subseteq \mathbb{K}$ are fields, then $\mathbb{K}$ is a vector space over $\mathbb{F}$, using the addition of $\mathbb{K}$ and multiplication by elements of $\mathbb{F}$. For example, $\mathbb{C}$ is a real vector space, and $\mathbb{R}$ is a vector space over $\mathbb{Q}$. The same set can be a vector space over different fields, and the choice of field matters. We will see in the post on dimension that $\mathbb{C}$ has dimension $1$ over $\mathbb{C}$ but dimension $2$ over $\mathbb{R}$.
+
+**Example 10 (An unusual one).** Let $V = \mathbb{R}_{>0}$ be the set of positive real numbers, and define
+
+$$
+x \oplus y = xy, \qquad a \odot x = x^a \qquad (x, y \in V,\ a \in \mathbb{R}).
+$$
+
+Then $V$ is a real vector space. Its "zero vector" is the number $1$, and the "additive inverse" of $x$ is $1/x$. For example, axiom 8 holds because $(a + b) \odot x = x^{a + b} = x^a x^b = (a \odot x) \oplus (b \odot x)$. So the symbols $+$ and $0$ in the axioms are just names for an operation and an element: they don't have to be ordinary addition and the number zero.
+
+**Example 11 (The zero space).** The set $\{0\}$ with $0 + 0 = 0$ and $a0 = 0$ is a vector space, the **zero space**. It is the smallest possible vector space, since axiom 3 says a vector space contains at least one element.
+
+**Non-examples.**
+
+- $\mathbb{Z}^2$ with the operations of $\mathbb{R}^2$ is not a real vector space, because scalar multiplication leaves it: $\tfrac12 (1, 0) = (\tfrac12, 0) \notin \mathbb{Z}^2$.
+- $\mathbb{R}^2$ with the usual addition and the scalar multiplication $a(x, y) = (ax, 0)$ satisfies every axiom except axiom 5: $1(0, 1) = (0, 0) \neq (0, 1)$. So axiom 5 is not redundant.
+- The solutions of $x - y + 2z = 1$ do not form a vector space with the operations of $\mathbb{R}^3$, since the sum of two solutions is a solution of $x - y + 2z = 2$.
+
+## First Consequences of the Axioms
+
+We now prove some basic facts that hold in every vector space. All of them are "obvious" in $\mathbb{R}^n$. The point is that they follow from the axioms alone, so they hold in every example above, including Example 10. Throughout, $V$ is a vector space over $\mathbb{F}$.
+
+**Lemma 12.** The additive identity of $V$ is unique.
+
+**Proof.** Suppose $0$ and $0'$ are both additive identities. Then
+
+$$
+0 = 0 + 0' = 0' + 0 = 0',
+$$
+
+where the first equality uses that $0'$ is an additive identity, the second uses commutativity, and the third uses that $0$ is an additive identity. $\blacksquare$
+
+**Lemma 13.** Every $v \in V$ has a unique additive inverse.
+
+**Proof.** Suppose $w$ and $w'$ are both additive inverses of $v$. Then
+
+$$
+w = w + 0 = w + (v + w') = (w + v) + w' = 0 + w' = w'. \qquad \blacksquare
+$$
+
+Because of Lemma 13, we can write $-v$ for the additive inverse of $v$ without ambiguity, and we define $w - v = w + (-v)$.
+
+**Lemma 14 (Cancellation).** If $u + w = v + w$, then $u = v$.
+
+**Proof.** Add $-w$ to both sides and use associativity: $u = u + (w + (-w)) = (u + w) + (-w) = (v + w) + (-w) = v$. $\blacksquare$
+
+The next two lemmas use two different zeros: the scalar $0 \in \mathbb{F}$ and the vector $0 \in V$. Context always makes clear which one is meant.
+
+**Lemma 15.** For every $v \in V$, we have $0v = 0$.
+
+**Proof.** By axiom 8,
+
+$$
+0v = (0 + 0)v = 0v + 0v.
+$$
+
+So $0 + 0v = 0v + 0v$, and cancellation (Lemma 14) gives $0 = 0v$. $\blacksquare$
+
+**Lemma 16.** For every $a \in \mathbb{F}$, we have $a0 = 0$.
+
+**Proof.** By axiom 7, $0 + a0 = a0 = a(0 + 0) = a0 + a0$, and cancellation gives $a0 = 0$. $\blacksquare$
+
+**Lemma 17.** For every $v \in V$, we have $(-1)v = -v$.
+
+**Proof.** Using axioms 5 and 8 and Lemma 15,
+
+$$
+v + (-1)v = 1v + (-1)v = (1 + (-1))v = 0v = 0.
+$$
+
+So $(-1)v$ is an additive inverse of $v$, and by Lemma 13 it is *the* additive inverse $-v$. $\blacksquare$
+
+**Lemma 18.** Let $a \in \mathbb{F}$ and $v \in V$. If $av = 0$, then $a = 0$ or $v = 0$.
+
+**Proof.** Suppose $av = 0$ and $a \neq 0$. Since $\mathbb{F}$ is a field, $a$ has an inverse $a^{-1}$, and
+
+$$
+v = 1v = (a^{-1}a)v = a^{-1}(av) = a^{-1}0 = 0,
+$$
+
+using axioms 5 and 6 and Lemma 16. $\blacksquare$
+
+**Remark 19.** Lemma 18 is the first place where we used that the scalars form a field rather than just a ring. It fails for modules over general rings. For example, $\mathbb{Z}/6\mathbb{Z}$ is a $\mathbb{Z}$-module, and $2 \cdot \bar{3} = \bar{0}$ although $2 \neq 0$ and $\bar{3} \neq \bar{0}$. Elements like $\bar{3}$ are called *torsion* elements. Lemma 18 says vector spaces have no torsion, and this is a large part of why their theory is so much simpler than that of modules.
+
+## What's Next
+
+In Part 3 we look at **subspaces**: subsets of a vector space that are vector spaces in their own right, such as the lines and planes through the origin from Part 1. We will also see how to combine subspaces using sums and direct sums.
+
+## Exercises
+
+1. Prove that $-(-v) = v$ and $(-a)v = -(av) = a(-v)$ for all $a \in \mathbb{F}$ and $v \in V$.
+2. Show that in a vector space over $\mathbb{F}_2$, every vector satisfies $v + v = 0$.
+3. Check the remaining axioms for Example 10.
+4. Show that axiom 1 (commutativity) follows from the other seven. *Hint:* expand $(1 + 1)(u + v)$ in two ways.
+5. Let $V = \mathbb{R}^2$ with the usual scalar multiplication and the addition $(x_1, y_1) + (x_2, y_2) = (x_1 + x_2, 0)$. Which axioms fail?
+6. Let $S$ be a set. Is the set of functions $f : S \to \mathbb{R}$ with $f(s) \geq 0$ for all $s$ a real vector space under the pointwise operations? Why or why not?
