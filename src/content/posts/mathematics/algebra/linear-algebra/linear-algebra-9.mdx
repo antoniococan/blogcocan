@@ -1,0 +1,288 @@
+---
+title: "Linear Algebra - 9"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-20T23:45:00+02:00
+modDatetime: 2026-12-20T23:45:00+02:00
+description: "The matrix of a linear map with respect to bases, matrix multiplication as composition, coordinate vectors, and the dimension of the space of linear maps."
+tags:
+  - mathematics
+  - linear-algebra
+featured: false
+draft: false
+---
+
+## Introduction
+
+In [Part 7](/blogcocan/posts/mathematics/algebra/linear-algebra/linear-algebra-7/) we saw that a linear map is determined by what it does to a basis, and that every linear map $\mathbb{F}^n \to \mathbb{F}^m$ is given by an array of scalars $A_{ij}$. In this post we do the same for linear maps between any two finite-dimensional spaces. Once bases are chosen, a linear map becomes a **matrix**, and composition of maps becomes **matrix multiplication**. This explains where the (at first sight strange) rule for multiplying matrices comes from.
+
+Throughout, all vector spaces are finite-dimensional over a field $\mathbb{F}$.
+
+## Matrices
+
+:::definition{title="Matrix"}
+For positive integers $m$ and $n$, an $m \times n$ **matrix** $A$ is a rectangular array of elements of $\mathbb{F}$ with $m$ rows and $n$ columns:
+
+$$
+A = \begin{pmatrix} A_{11} & \cdots & A_{1n} \\ \vdots & & \vdots \\ A_{m1} & \cdots & A_{mn} \end{pmatrix}.
+$$
+
+The entry in row $j$ and column $k$ is $A_{jk}$. The set of all $m \times n$ matrices is $M_{m \times n}(\mathbb{F})$, and we write $M_n(\mathbb{F}) = M_{n \times n}(\mathbb{F})$.
+:::
+
+We write $A_{j, \cdot}$ for the $j$-th row of $A$ (a $1 \times n$ matrix) and $A_{\cdot, k}$ for its $k$-th column (an $m \times 1$ matrix). We identify $\mathbb{F}^n$ with the space $M_{n \times 1}(\mathbb{F})$ of **column vectors**.
+
+## The Matrix of a Linear Map
+
+:::definition{title="Matrix of a linear map"}
+Let $T \in \mathcal{L}(V, W)$, let $v_1, \dots, v_n$ be a basis of $V$, and let $w_1, \dots, w_m$ be a basis of $W$. The **matrix of $T$** with respect to these bases is the $m \times n$ matrix $\mathcal{M}(T)$ whose entries are defined by
+
+$$
+T v_k = A_{1k} w_1 + \dots + A_{mk} w_m, \qquad k = 1, \dots, n.
+$$
+
+When the bases are not clear from context, we write $\mathcal{M}\big(T, (v_1, \dots, v_n), (w_1, \dots, w_m)\big)$.
+:::
+
+In words: **the $k$-th column of $\mathcal{M}(T)$ is the list of coordinates of $Tv_k$ with respect to $w_1, \dots, w_m$.** This is the one thing to remember. A useful picture is
+
+$$
+\begin{array}{c c}
+& \begin{array}{ccccc} v_1 & \cdots & v_k & \cdots & v_n \end{array} \\
+\begin{array}{c} w_1 \\ \vdots \\ w_m \end{array} &
+\left( \begin{array}{ccccc} & & A_{1k} & & \\ & & \vdots & & \\ & & A_{mk} & & \end{array} \right)
+\end{array}
+$$
+
+with the domain basis along the top and the target basis down the side.
+
+By the theorem of Part 7, $T$ is determined by the vectors $Tv_1, \dots, Tv_n$, and these are determined by the matrix. So, once the bases are fixed, the matrix determines $T$.
+
+(Friedberg, Insel and Spence write $[T]_\beta^\gamma$ for this matrix, where $\beta$ and $\gamma$ are the two bases.)
+
+:::example{title="A map between coordinate spaces"}
+Let $T : \mathbb{F}^2 \to \mathbb{F}^3$, $T(x, y) = (x + 3y,\ 2x + 5y,\ 7x + 9y)$. With respect to the standard bases, $Te_1 = (1, 2, 7)$ and $Te_2 = (3, 5, 9)$, so
+
+$$
+\mathcal{M}(T) = \begin{pmatrix} 1 & 3 \\ 2 & 5 \\ 7 & 9 \end{pmatrix}.
+$$
+
+For maps between coordinate spaces with the standard bases, this is the array $A_{ij}$ from Part 7.
+:::
+
+:::example{title="Differentiation"}
+Let $D : \mathcal{P}_3(\mathbb{R}) \to \mathcal{P}_2(\mathbb{R})$ be differentiation, with the bases $1, x, x^2, x^3$ and $1, x, x^2$. Since $D1 = 0$, $Dx = 1$, $Dx^2 = 2x$ and $Dx^3 = 3x^2$,
+
+$$
+\mathcal{M}(D) = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3 \end{pmatrix}.
+$$
+:::
+
+:::example{title="The matrix depends on the bases"}
+Let $T$ be the operator on $\mathbb{F}^2$ that swaps the coordinates, $T(x, y) = (y, x)$. With respect to the standard basis (used for both domain and target),
+
+$$
+\mathcal{M}(T) = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.
+$$
+
+With respect to the basis $b_1 = (1, 1)$, $b_2 = (1, -1)$, we have $Tb_1 = b_1$ and $Tb_2 = (-1, 1) = -b_2$, so
+
+$$
+\mathcal{M}(T) = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+$$
+
+The second matrix is much simpler, and it shows at a glance what $T$ does: it fixes the line through $b_1$ and reflects across it. Finding a basis in which an operator has a simple matrix is one of the main themes of the rest of the series.
+:::
+
+## Addition and Scalar Multiplication
+
+Matrices in $M_{m \times n}(\mathbb{F})$ are added and scaled entrywise (Part 2). This matches the operations on linear maps.
+
+:::proposition{title="The matrix of a sum and of a scalar multiple"}
+For $S, T \in \mathcal{L}(V, W)$ and $a \in \mathbb{F}$, with fixed bases,
+
+$$
+\mathcal{M}(S + T) = \mathcal{M}(S) + \mathcal{M}(T), \qquad \mathcal{M}(aT) = a\,\mathcal{M}(T).
+$$
+:::
+
+:::proof
+If $Sv_k = \sum_j A_{jk} w_j$ and $Tv_k = \sum_j C_{jk} w_j$, then $(S + T)v_k = \sum_j (A_{jk} + C_{jk}) w_j$ and $(aT)v_k = \sum_j a A_{jk} w_j$.
+:::
+
+## Matrix Multiplication
+
+We now *define* the product of matrices so that it corresponds to composition of maps.
+
+:::definition{title="Matrix multiplication"}
+If $A$ is an $m \times n$ matrix and $C$ is an $n \times p$ matrix, their product $AC$ is the $m \times p$ matrix with entries
+
+$$
+(AC)_{jk} = \sum_{r = 1}^n A_{jr} C_{rk}.
+$$
+
+The product is only defined when the number of columns of $A$ equals the number of rows of $C$.
+:::
+
+So the $(j, k)$ entry of $AC$ is row $j$ of $A$ "times" column $k$ of $C$: multiply the corresponding entries and add.
+
+:::example
+$$
+\begin{pmatrix} 1 & 2 \\ 3 & 4 \\ 5 & 6 \end{pmatrix}
+\begin{pmatrix} 6 & 5 & 4 & 3 \\ 2 & 1 & 0 & -1 \end{pmatrix}
+=
+\begin{pmatrix} 10 & 7 & 4 & 1 \\ 26 & 19 & 12 & 5 \\ 42 & 31 & 20 & 9 \end{pmatrix}.
+$$
+
+For example, the $(2, 1)$ entry is $3 \cdot 6 + 4 \cdot 2 = 26$.
+:::
+
+:::theorem{title="The matrix of a composition"}
+Let $T \in \mathcal{L}(U, V)$ and $S \in \mathcal{L}(V, W)$, and fix bases $u_1, \dots, u_p$ of $U$, $v_1, \dots, v_n$ of $V$ and $w_1, \dots, w_m$ of $W$. Then
+
+$$
+\mathcal{M}(ST) = \mathcal{M}(S)\,\mathcal{M}(T).
+$$
+:::
+
+:::proof
+Let $A = \mathcal{M}(S)$ and $C = \mathcal{M}(T)$. For each $k$,
+
+$$
+(ST)u_k = S\Big( \sum_{r = 1}^n C_{rk} v_r \Big) = \sum_{r = 1}^n C_{rk}\,S v_r = \sum_{r = 1}^n C_{rk} \sum_{j = 1}^m A_{jr} w_j = \sum_{j = 1}^m \Big( \sum_{r = 1}^n A_{jr} C_{rk} \Big) w_j.
+$$
+
+So the $(j, k)$ entry of $\mathcal{M}(ST)$ is $\sum_r A_{jr} C_{rk} = (AC)_{jk}$.
+:::
+
+This explains the definition of matrix multiplication, and it gives the algebraic rules for free. Matrix multiplication is associative and distributes over addition, because composition of linear maps does (Part 7). It is not commutative, because composition isn't:
+
+$$
+\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \qquad \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}.
+$$
+
+The matrix of the identity operator on $V$, using the same basis for domain and target, is the **identity matrix** $I_n$, with $1$'s on the diagonal and $0$'s elsewhere. Using two *different* bases, the identity operator has a different matrix. This is the change-of-basis matrix of Part 10.
+
+## Rows and Columns
+
+The entry formula is not the only useful way to think about matrix products. The following descriptions are often more illuminating, and they all follow directly from the formula.
+
+:::proposition{title="Products by columns and rows"}
+Let $A$ be $m \times n$ and $C$ be $n \times p$.
+
+1. Column $k$ of $AC$ is $A$ times column $k$ of $C$: $(AC)_{\cdot, k} = A\,C_{\cdot, k}$.
+2. Row $j$ of $AC$ is row $j$ of $A$ times $C$: $(AC)_{j, \cdot} = A_{j, \cdot}\,C$.
+3. For a column vector $c \in \mathbb{F}^n$,
+
+   $$
+   Ac = c_1 A_{\cdot, 1} + \dots + c_n A_{\cdot, n}.
+   $$
+
+   That is, $Ac$ is a linear combination of the columns of $A$, with coefficients the entries of $c$.
+:::
+
+:::proof
+All three follow by comparing entries. For example, in (3) the $j$-th entry of $Ac$ is $\sum_k A_{jk} c_k$, which is also the $j$-th entry of $\sum_k c_k A_{\cdot, k}$.
+:::
+
+Part (3) explains a fact from Part 8: the image of the map $x \mapsto Ax$ is the span of the columns of $A$. Its dimension is called the **column rank** of $A$. We will show in Part 12 that it equals the **row rank**, the dimension of the span of the rows.
+
+## Coordinates
+
+Matrices also act on coordinates.
+
+:::definition{title="Coordinate vector"}
+Let $v_1, \dots, v_n$ be a basis of $V$. The **coordinate vector** of $v = c_1 v_1 + \dots + c_n v_n$ is the column vector
+
+$$
+\mathcal{M}(v) = \begin{pmatrix} c_1 \\ \vdots \\ c_n \end{pmatrix} \in \mathbb{F}^n.
+$$
+:::
+
+This is the list of coordinates from Part 5, written as a column.
+
+:::theorem{title="Matrices act on coordinates"}
+Let $T \in \mathcal{L}(V, W)$, with bases fixed for $V$ and $W$. Then for every $v \in V$,
+
+$$
+\mathcal{M}(Tv) = \mathcal{M}(T)\,\mathcal{M}(v).
+$$
+:::
+
+:::proof
+Write $v = \sum_k c_k v_k$ and $A = \mathcal{M}(T)$. Then
+
+$$
+Tv = \sum_k c_k\,T v_k = \sum_k c_k \sum_j A_{jk} w_j = \sum_j \Big( \sum_k A_{jk} c_k \Big) w_j,
+$$
+
+so the $j$-th coordinate of $Tv$ is $\sum_k A_{jk} c_k$, which is the $j$-th entry of $A\,\mathcal{M}(v)$.
+:::
+
+![A commutative square: T maps V to W along the top, the coordinate maps go down to F^n and F^m, and multiplication by M(T) maps F^n to F^m along the bottom](./linear-algebra-9-figures/matrix-square.svg)
+
+*Figure 1. Taking coordinates turns $T$ into multiplication by its matrix. Going right then down gives the same result as going down then right.*
+
+:::example
+With $T(x, y) = (x + 3y,\ 2x + 5y,\ 7x + 9y)$ as above and $v = (2, -1)$,
+
+$$
+\begin{pmatrix} 1 & 3 \\ 2 & 5 \\ 7 & 9 \end{pmatrix} \begin{pmatrix} 2 \\ -1 \end{pmatrix} = \begin{pmatrix} -1 \\ -1 \\ 5 \end{pmatrix},
+$$
+
+and indeed $T(2, -1) = (2 - 3,\ 4 - 5,\ 14 - 9) = (-1, -1, 5)$.
+:::
+
+So, once bases are chosen, *every* question about a linear map between finite-dimensional spaces becomes a question about a matrix acting on column vectors. The price is that the answer may depend on the choice of bases, and part of the art of linear algebra is choosing them well.
+
+## The Dimension of $\mathcal{L}(V, W)$
+
+:::theorem{title="Linear maps and matrices"}
+Let $\dim V = n$ and $\dim W = m$, and fix bases of $V$ and $W$. Then
+
+$$
+\mathcal{M} : \mathcal{L}(V, W) \to M_{m \times n}(\mathbb{F}), \qquad T \mapsto \mathcal{M}(T),
+$$
+
+is a linear bijection. In particular, $\dim \mathcal{L}(V, W) = mn = (\dim V)(\dim W)$.
+:::
+
+:::proof
+$\mathcal{M}$ is linear by the proposition on sums and scalar multiples.
+
+It is injective: if $\mathcal{M}(T) = 0$, then $Tv_k = 0$ for every basis vector $v_k$, so $T = 0$.
+
+It is surjective: given any $m \times n$ matrix $A$, Part 7 gives a linear map $T$ with $Tv_k = \sum_j A_{jk} w_j$ for each $k$, and then $\mathcal{M}(T) = A$.
+
+Finally, a linear bijection sends a basis to a basis (the image of a basis under a linear bijection is independent and spanning), so $\dim \mathcal{L}(V, W) = \dim M_{m \times n}(\mathbb{F}) = mn$.
+:::
+
+In Part 10 we will call a linear bijection an **isomorphism**, and this theorem says $\mathcal{L}(V, W) \cong M_{m \times n}(\mathbb{F})$. Combined with the theorem on compositions, it also says that $\mathcal{L}(V) \cong M_n(\mathbb{F})$ as algebras: addition, scalar multiplication *and* composition correspond to the matrix operations.
+
+## The Transpose
+
+One more operation on matrices will be important later, especially in Part 12 on duality.
+
+:::definition{title="Transpose"}
+The **transpose** of an $m \times n$ matrix $A$ is the $n \times m$ matrix $A^{T}$ with $(A^{T})_{jk} = A_{kj}$. Its rows are the columns of $A$, and vice versa.
+:::
+
+:::proposition{title="Properties of the transpose"}
+$(A + C)^{T} = A^{T} + C^{T}$, $(aA)^{T} = aA^{T}$, and, when the product is defined, $(AC)^{T} = C^{T} A^{T}$.
+:::
+
+The first two are immediate. The third is Exercise 6. Notice that the order of the factors is reversed.
+
+## What's Next
+
+In Part 10 we study **invertible** linear maps and **isomorphisms**, prove that every $n$-dimensional space is isomorphic to $\mathbb{F}^n$, and work out how the matrix of a map changes when we change bases. This leads to the notion of **similar** matrices.
+
+## Exercises
+
+1. Find the matrix of $D : \mathcal{P}_3(\mathbb{R}) \to \mathcal{P}_3(\mathbb{R})$ with respect to the basis $1, x, x^2, x^3$, and with respect to the basis $1, (x - 1), (x - 1)^2, (x - 1)^3$. What do you notice?
+2. Find the matrix of $T : \mathcal{P}_2(\mathbb{R}) \to \mathbb{R}^3$, $Tp = (p(0), p(1), p(2))$, with respect to the standard bases.
+3. Let $R_\theta$ be rotation of $\mathbb{R}^2$ by the angle $\theta$. Find $\mathcal{M}(R_\theta)$ with respect to the standard basis. Use $R_\alpha R_\beta = R_{\alpha + \beta}$ to derive the addition formulas for $\sin$ and $\cos$.
+4. Suppose $T \in \mathcal{L}(V, W)$ has rank $r$. Show that there are bases of $V$ and $W$ with respect to which $\mathcal{M}(T)$ has $1$ in the entries $(1, 1), \dots, (r, r)$ and $0$ everywhere else. *Hint:* use the proof of rank–nullity.
+5. Prove that matrix multiplication is associative using linear maps, without writing out any sums.
+6. Prove that $(AC)^{T} = C^{T} A^{T}$.
+7. Find $2 \times 2$ matrices $A$ and $C$ with $AC = 0$ but $CA \neq 0$.
+8. Show that the matrices $A \in M_2(\mathbb{F})$ that commute with every matrix in $M_2(\mathbb{F})$ are exactly the scalar multiples of $I_2$. *Hint:* test against the matrices $E_{ij}$.
