@@ -1,0 +1,251 @@
+---
+title: "Linear Algebra - 8"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-20T23:35:00+02:00
+modDatetime: 2026-12-20T23:35:00+02:00
+description: "The kernel and image of a linear map, injectivity and surjectivity, the rank–nullity theorem, and applications to linear equations and interpolation."
+tags:
+  - mathematics
+  - linear-algebra
+featured: false
+draft: false
+---
+
+## Introduction
+
+Every linear map $T : V \to W$ comes with two subspaces: its **kernel**, the vectors $T$ sends to $0$, which lives in $V$, and its **image**, the vectors $T$ actually reaches, which lives in $W$. The kernel measures how far $T$ is from being injective, and the image how far it is from being surjective. The main result of this post, the rank–nullity theorem, says that their dimensions always add up to $\dim V$.
+
+Throughout, $V$ and $W$ are vector spaces over a field $\mathbb{F}$, and $T \in \mathcal{L}(V, W)$.
+
+## The Kernel
+
+:::definition{title="Kernel"}
+The **kernel** (or **null space**) of $T$ is
+
+$$
+\ker T = \{ v \in V : Tv = 0 \}.
+$$
+:::
+
+:::proposition{title="The kernel is a subspace"}
+$\ker T$ is a subspace of $V$.
+:::
+
+:::proof
+$T0 = 0$, so $0 \in \ker T$. If $u, v \in \ker T$ and $a \in \mathbb{F}$, then $T(au + v) = a\,Tu + Tv = 0$, so $au + v \in \ker T$. By the one-step subspace test of Part 3, $\ker T$ is a subspace.
+:::
+
+:::examples
+- The kernel of the zero map $V \to W$ is $V$, and the kernel of the identity is $\{0\}$.
+- The kernel of differentiation $D : \mathcal{P}(\mathbb{R}) \to \mathcal{P}(\mathbb{R})$ is the set of constant polynomials.
+- The kernel of multiplication by $x^2$ on $\mathcal{P}(\mathbb{F})$ is $\{0\}$.
+- The kernel of the backward shift on $\mathbb{F}^\infty$ is $\{(a, 0, 0, \dots) : a \in \mathbb{F}\}$.
+- The kernel of $T : \mathbb{F}^3 \to \mathbb{F}^2$, $T(x, y, z) = (x + y,\ y + z)$, is $\operatorname{span}((1, -1, 1))$. Indeed, $Tv = 0$ means $x = -y$ and $z = -y$.
+- The kernel of evaluation $p \mapsto p(c)$ on $\mathcal{P}(\mathbb{F})$ is the set of polynomials with a root at $c$, which are exactly the multiples of $x - c$.
+- The kernel of a map $\mathbb{F}^n \to \mathbb{F}^m$ given by scalars $A_{ij}$ is the solution set of the homogeneous system $\sum_j A_{ij} x_j = 0$ for $i = 1, \dots, m$.
+:::
+
+:::proposition{title="Injectivity and the kernel"}
+$T$ is injective if and only if $\ker T = \{0\}$.
+:::
+
+:::proof
+Suppose $T$ is injective and $v \in \ker T$. Then $Tv = 0 = T0$, so $v = 0$.
+
+Conversely, suppose $\ker T = \{0\}$ and $Tu = Tv$. Then $T(u - v) = Tu - Tv = 0$, so $u - v \in \ker T = \{0\}$, so $u = v$.
+:::
+
+So to check injectivity, it's enough to check that only $0$ maps to $0$. The proof shows more: $Tu = Tv$ exactly when $u - v \in \ker T$. We return to this below.
+
+## The Image
+
+:::definition{title="Image"}
+The **image** (or **range**) of $T$ is
+
+$$
+\operatorname{im} T = \{ Tv : v \in V \}.
+$$
+:::
+
+:::proposition{title="The image is a subspace"}
+$\operatorname{im} T$ is a subspace of $W$.
+:::
+
+:::proof
+$0 = T0 \in \operatorname{im} T$. If $Tu, Tv \in \operatorname{im} T$ and $a \in \mathbb{F}$, then $a\,Tu + Tv = T(au + v) \in \operatorname{im} T$.
+:::
+
+:::examples
+- The image of the zero map is $\{0\}$, and the image of the identity on $V$ is $V$.
+- The image of $D : \mathcal{P}(\mathbb{R}) \to \mathcal{P}(\mathbb{R})$ is all of $\mathcal{P}(\mathbb{R})$, since every polynomial has an antiderivative. As a map $\mathcal{P}_m(\mathbb{R}) \to \mathcal{P}_m(\mathbb{R})$, its image is $\mathcal{P}_{m - 1}(\mathbb{R})$.
+- The image of $T : \mathbb{R}^2 \to \mathbb{R}^3$, $T(x, y) = (2x,\ 5y,\ x + y)$, is the plane spanned by $T e_1 = (2, 0, 1)$ and $T e_2 = (0, 5, 1)$.
+- More generally, if $v_1, \dots, v_n$ spans $V$, then $\operatorname{im} T = \operatorname{span}(Tv_1, \dots, Tv_n)$. In particular, the image of a map $\mathbb{F}^n \to \mathbb{F}^m$ is the span of the columns $T e_1, \dots, T e_n$.
+:::
+
+By definition, $T$ is surjective if and only if $\operatorname{im} T = W$.
+
+## The Rank–Nullity Theorem
+
+:::definition{title="Rank and nullity"}
+If $\operatorname{im} T$ is finite-dimensional, its dimension is the **rank** of $T$. If $\ker T$ is finite-dimensional, its dimension is the **nullity** of $T$.
+:::
+
+:::theorem{title="Rank–nullity theorem"}
+Suppose $V$ is finite-dimensional. Then $\operatorname{im} T$ is finite-dimensional, and
+
+$$
+\dim V = \dim \ker T + \dim \operatorname{im} T.
+$$
+:::
+
+:::proof
+$\ker T$ is a subspace of the finite-dimensional space $V$, so it has a basis $u_1, \dots, u_k$. Extend it to a basis
+
+$$
+u_1, \dots, u_k, v_1, \dots, v_n
+$$
+
+of $V$, so $\dim V = k + n$ and $\dim \ker T = k$. We show that $Tv_1, \dots, Tv_n$ is a basis of $\operatorname{im} T$. This proves both claims, since then $\dim \operatorname{im} T = n$.
+
+*Spanning.* Every $v \in V$ can be written as $v = \sum_i a_i u_i + \sum_j b_j v_j$. Since $T u_i = 0$,
+
+$$
+Tv = \sum_j b_j\,T v_j.
+$$
+
+So every vector of $\operatorname{im} T$ is a linear combination of $Tv_1, \dots, Tv_n$.
+
+*Independence.* Suppose $\sum_j c_j\,T v_j = 0$. Then $T\big(\sum_j c_j v_j\big) = 0$, so $\sum_j c_j v_j \in \ker T$, and we can write
+
+$$
+\sum_j c_j v_j = \sum_i d_i u_i
+$$
+
+for some scalars $d_i$. Moving everything to one side gives a linear combination of $u_1, \dots, u_k, v_1, \dots, v_n$ equal to $0$. Since this list is a basis, all the coefficients vanish, and in particular every $c_j = 0$.
+:::
+
+This theorem is also called the **fundamental theorem of linear maps**. Note that $W$ doesn't need to be finite-dimensional.
+
+:::example
+For $D : \mathcal{P}_m(\mathbb{R}) \to \mathcal{P}_m(\mathbb{R})$, the kernel is the constants (dimension $1$) and the image is $\mathcal{P}_{m - 1}(\mathbb{R})$ (dimension $m$). Indeed, $1 + m = m + 1 = \dim \mathcal{P}_m(\mathbb{R})$.
+:::
+
+:::remark
+If you know the first isomorphism theorem for groups or modules, rank–nullity is its dimension-count. We will prove in Part 11 that $V / \ker T \cong \operatorname{im} T$, and that $\dim V / U = \dim V - \dim U$.
+:::
+
+## Consequences
+
+:::corollary{title="Maps to smaller spaces are not injective"}
+Suppose $V$ and $W$ are finite-dimensional with $\dim V > \dim W$. Then no linear map $V \to W$ is injective.
+:::
+
+:::proof
+$\dim \ker T = \dim V - \dim \operatorname{im} T \geq \dim V - \dim W > 0$, so $\ker T \neq \{0\}$.
+:::
+
+:::corollary{title="Maps to larger spaces are not surjective"}
+Suppose $V$ and $W$ are finite-dimensional with $\dim V < \dim W$. Then no linear map $V \to W$ is surjective.
+:::
+
+:::proof
+$\dim \operatorname{im} T = \dim V - \dim \ker T \leq \dim V < \dim W$, so $\operatorname{im} T \neq W$.
+:::
+
+:::corollary{title="Injective is equivalent to surjective in equal dimensions"}
+Suppose $\dim V = \dim W < \infty$. Then $T$ is injective if and only if it is surjective.
+:::
+
+:::proof
+$T$ is injective $\iff \dim \ker T = 0 \iff \dim \operatorname{im} T = \dim V = \dim W \iff \operatorname{im} T = W$. The last step uses that a subspace of $W$ with the same dimension as $W$ is all of $W$ (Part 6).
+:::
+
+This last corollary is the linear-algebra version of the fact that a map between finite sets of the same size is injective if and only if it is surjective. It fails in infinite dimensions: the forward shift on $\mathbb{F}^\infty$ is injective but not surjective, and the backward shift is surjective but not injective.
+
+## Linear Equations
+
+Translating the corollaries for maps $\mathbb{F}^n \to \mathbb{F}^m$ gives two classical facts about systems of linear equations. Consider the system
+
+$$
+\sum_{j = 1}^n A_{ij} x_j = b_i, \qquad i = 1, \dots, m,
+$$
+
+of $m$ equations in $n$ unknowns. It says $Tx = b$, where $T : \mathbb{F}^n \to \mathbb{F}^m$ is the linear map given by the $A_{ij}$ and $b = (b_1, \dots, b_m)$.
+
+:::corollary{title="More unknowns than equations"}
+If $n > m$, the homogeneous system ($b = 0$) has a nonzero solution.
+:::
+
+:::proof
+The solutions of the homogeneous system are the kernel of $T$, and $T$ is not injective since $n > m$.
+:::
+
+:::corollary{title="More equations than unknowns"}
+If $m > n$, there is some $b \in \mathbb{F}^m$ for which the system has no solution.
+:::
+
+:::proof
+The system has a solution exactly when $b \in \operatorname{im} T$, and $T$ is not surjective since $n < m$.
+:::
+
+When a solution does exist, the kernel describes all of them.
+
+![On the left, the kernel of a linear map from the plane to the plane, which is a line, and parallel lines that are the preimages of points; on the right, the image line, with each point coloured like its preimage](./linear-algebra-8-figures/kernel-fibers.svg)
+
+*Figure 1. The map $T(x, y) = (x + y,\ \tfrac12(x + y))$ collapses the plane onto a line. Its kernel is the line $x + y = 0$. Every other point $w$ of the image has as preimage a line parallel to the kernel, namely a translate of $\ker T$.*
+
+:::proposition{title="Solutions are a translate of the kernel"}
+Let $w \in W$ and suppose $v_0 \in V$ satisfies $Tv_0 = w$. Then
+
+$$
+\{ v \in V : Tv = w \} = v_0 + \ker T = \{ v_0 + u : u \in \ker T \}.
+$$
+:::
+
+:::proof
+$Tv = w = Tv_0$ if and only if $T(v - v_0) = 0$, that is, if and only if $v - v_0 \in \ker T$.
+:::
+
+In words: *the general solution is a particular solution plus the general solution of the homogeneous equation.* This is the precise version of what we saw in Part 1, where the solutions of $x - y + 2z = 1$ form a plane parallel to the subspace $x - y + 2z = 0$. The same principle governs linear differential equations, where it is often learned first.
+
+## Two Applications
+
+:::example{title="Lagrange interpolation"}
+Let $c_0, \dots, c_m \in \mathbb{F}$ be distinct, and let $b_0, \dots, b_m \in \mathbb{F}$ be arbitrary. Then there is a unique $p \in \mathcal{P}_m(\mathbb{F})$ with $p(c_i) = b_i$ for all $i$.
+
+To see this, consider
+
+$$
+T : \mathcal{P}_m(\mathbb{F}) \to \mathbb{F}^{m + 1}, \qquad Tp = (p(c_0), \dots, p(c_m)).
+$$
+
+It is linear. Its kernel consists of polynomials of degree at most $m$ with $m + 1$ distinct roots. A nonzero polynomial of degree at most $m$ has at most $m$ roots, so $\ker T = \{0\}$. Both spaces have dimension $m + 1$, so $T$ is also surjective, and hence bijective. That is exactly the claim.
+
+Notice that we proved existence without constructing anything: uniqueness plus a dimension count gave it for free. (The explicit formula, $p = \sum_i b_i \prod_{j \neq i} \frac{x - c_j}{c_i - c_j}$, can be checked directly.)
+:::
+
+:::example{title="A differential equation with polynomial solutions"}
+For every $q \in \mathcal{P}(\mathbb{R})$, there is $p \in \mathcal{P}(\mathbb{R})$ with
+
+$$
+\big( (x^2 + 5x + 7)\,p \big)'' = q.
+$$
+
+Let $m = \deg q$ and define $T : \mathcal{P}_m(\mathbb{R}) \to \mathcal{P}_m(\mathbb{R})$ by $Tp = ((x^2 + 5x + 7)p)''$. Multiplying by a quadratic raises the degree by $2$, and differentiating twice lowers it by $2$, so $T$ does map $\mathcal{P}_m(\mathbb{R})$ to itself. If $Tp = 0$, then $(x^2 + 5x + 7)p$ has degree at most $1$, which forces $p = 0$. So $T$ is injective, hence surjective, and in particular $q \in \operatorname{im} T$.
+:::
+
+## What's Next
+
+In Part 9 we attach a **matrix** to a linear map between finite-dimensional spaces, once bases are chosen. We will see that matrix multiplication is exactly composition of linear maps, and prove that $\dim \mathcal{L}(V, W) = \dim V \cdot \dim W$.
+
+## Exercises
+
+1. Show that there is no linear map $T : \mathbb{R}^5 \to \mathbb{R}^2$ with $\ker T = \{x : x_1 = 3x_2,\ x_3 = x_4 = x_5\}$.
+2. Suppose $T \in \mathcal{L}(\mathbb{F}^4, \mathbb{F}^2)$ and $\ker T = \{x : x_1 = 5x_2,\ x_3 = 7x_4\}$. Show that $T$ is surjective.
+3. Find an operator $T$ on $\mathbb{R}^4$ with $\ker T = \operatorname{im} T$. Show that no such operator exists on $\mathbb{R}^5$.
+4. Find the kernel and image of the difference operator $\Delta : \mathcal{P}_3(\mathbb{R}) \to \mathcal{P}_3(\mathbb{R})$, $(\Delta p)(x) = p(x + 1) - p(x)$, and check rank–nullity.
+5. Let $p$ be a prime. Find the kernel and image of the formal derivative $D : \mathcal{P}_p(\mathbb{F}_p) \to \mathcal{P}_p(\mathbb{F}_p)$, and check rank–nullity. How is this different from $\mathbb{R}$?
+6. Suppose $V$ is finite-dimensional. Show that there is a subspace $U$ of $V$ with $U \cap \ker T = \{0\}$ and $\operatorname{im} T = \{Tu : u \in U\}$.
+7. Suppose $T \in \mathcal{L}(U, V)$ and $S \in \mathcal{L}(V, W)$, with all spaces finite-dimensional. Show that $\operatorname{rank}(ST) \leq \min(\operatorname{rank} S, \operatorname{rank} T)$.
+8. Suppose $T \in \mathcal{L}(\mathcal{P}(\mathbb{R}))$ satisfies $\deg Tp = \deg p - 1$ for every nonconstant $p$. Show that $T$ is surjective.
+9. Suppose $V$ is finite-dimensional and $T \in \mathcal{L}(V, W)$ is surjective. Show that $\dim W \leq \dim V$, and that $\dim \ker T = \dim V - \dim W$.
