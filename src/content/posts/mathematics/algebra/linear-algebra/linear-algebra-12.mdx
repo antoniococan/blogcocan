@@ -1,0 +1,278 @@
+---
+title: "Linear Algebra - 12"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-21T00:15:00+02:00
+modDatetime: 2026-12-21T00:15:00+02:00
+description: "Linear functionals, the dual space and dual bases, annihilators, the dual of a linear map, row rank equals column rank, and the double dual."
+tags:
+  - mathematics
+  - linear-algebra
+featured: false
+draft: false
+---
+
+## Introduction
+
+The simplest linear maps are those with values in the field itself, such as $(x, y, z) \mapsto 4x - 5y + 2z$ or $p \mapsto \int_0^1 p$. They are called **linear functionals**, and together they form a new vector space, the **dual space** $V^*$. Duality is a powerful tool: every linear map $T : V \to W$ has a dual map $T' : W^* \to V^*$ going the other way, and comparing the two gives quick proofs of facts that are otherwise mysterious. The highlight of this post is that the row rank of a matrix equals its column rank.
+
+Throughout, $V$ and $W$ are vector spaces over a field $\mathbb{F}$.
+
+## Linear Functionals and the Dual Space
+
+:::definition{title="Linear functional and dual space"}
+A **linear functional** on $V$ is a linear map $\varphi : V \to \mathbb{F}$. The **dual space** of $V$ is the vector space of all linear functionals on $V$:
+
+$$
+V^* = \mathcal{L}(V, \mathbb{F}).
+$$
+:::
+
+Axler writes $V'$ for the dual space. Friedberg, Insel and Spence write $V^*$, as we do.
+
+:::examples
+- $\varphi : \mathbb{F}^3 \to \mathbb{F}$, $\varphi(x, y, z) = 4x - 5y + 2z$. More generally, every linear functional on $\mathbb{F}^n$ has the form $x \mapsto a_1 x_1 + \dots + a_n x_n$ (Part 7, with $m = 1$).
+- Integration $p \mapsto \int_0^1 p(x)\,dx$ on $\mathcal{P}(\mathbb{R})$.
+- Evaluation at a point: $p \mapsto p(c)$ on $\mathcal{P}(\mathbb{F})$.
+- The trace $A \mapsto \operatorname{tr} A$ on $M_n(\mathbb{F})$.
+- The $j$-th coordinate with respect to a basis, $v \mapsto c_j$ where $v = c_1 v_1 + \dots + c_n v_n$.
+:::
+
+![Parallel level lines of the functional x + y in the plane, with the kernel through the origin highlighted, and a vector v = (2, 1) ending on the level line φ = 3](./linear-algebra-12-figures/functional-level-lines.svg)
+
+*Figure 1. A nonzero linear functional $\varphi$ on $\mathbb{R}^2$ can be pictured by its level sets $\{\varphi = c\}$, a family of evenly spaced parallel lines. The level $\varphi = 0$ is the kernel, a line through the origin. To evaluate $\varphi(v)$, see which level line the tip of $v$ lands on.*
+
+The picture generalises: the kernel of a nonzero functional on an $n$-dimensional space has dimension $n - 1$ by rank–nullity, and the level sets are the translates of it.
+
+By Part 9, if $V$ is finite-dimensional, then
+
+$$
+\dim V^* = \dim \mathcal{L}(V, \mathbb{F}) = (\dim V)(\dim \mathbb{F}) = \dim V.
+$$
+
+So $V^* \cong V$. But, as we will see, there is no natural isomorphism between them.
+
+## Dual Bases
+
+:::definition{title="Dual basis"}
+Let $v_1, \dots, v_n$ be a basis of $V$. The **dual basis** is the list $\varphi_1, \dots, \varphi_n \in V^*$ defined by
+
+$$
+\varphi_j(v_k) = \begin{cases} 1 & \text{if } j = k, \\ 0 & \text{if } j \neq k. \end{cases}
+$$
+:::
+
+Each $\varphi_j$ exists and is unique by Part 7, since we have specified it on a basis. Explicitly, $\varphi_j$ is the $j$-th coordinate functional: if $v = c_1 v_1 + \dots + c_n v_n$, then $\varphi_j(v) = c_j$.
+
+:::proposition{title="The dual basis is a basis"}
+The dual basis $\varphi_1, \dots, \varphi_n$ is a basis of $V^*$. Moreover, for every $v \in V$ and $\varphi \in V^*$,
+
+$$
+v = \varphi_1(v)\,v_1 + \dots + \varphi_n(v)\,v_n, \qquad \varphi = \varphi(v_1)\,\varphi_1 + \dots + \varphi(v_n)\,\varphi_n.
+$$
+:::
+
+:::proof
+The first formula holds because $\varphi_j(v)$ is the $j$-th coordinate of $v$. For the second, both sides are linear functionals, and they agree on each $v_k$: the right side gives $\sum_j \varphi(v_j)\varphi_j(v_k) = \varphi(v_k)$. So they are equal.
+
+The second formula shows that $\varphi_1, \dots, \varphi_n$ spans $V^*$. It is a list of length $n = \dim V^*$, so it is a basis (Part 6).
+:::
+
+:::examples
+- The dual basis of the standard basis $e_1, \dots, e_n$ of $\mathbb{F}^n$ consists of the coordinate functionals $e_j^*(x) = x_j$.
+- The dual basis of $(1, 1), (1, -1)$ in $\mathbb{F}^2$ (with $2 \neq 0$) is $\varphi_1(x, y) = \tfrac12(x + y)$, $\varphi_2(x, y) = \tfrac12(x - y)$. These are the coordinates we computed in Part 10.
+- In $\mathcal{P}_m(\mathbb{R})$ with basis $1, x, \dots, x^m$, the dual basis is $\varphi_j(p) = \dfrac{p^{(j)}(0)}{j!}$, the $j$-th Taylor coefficient at $0$.
+:::
+
+Note that $\varphi_j$ depends on the *whole* basis, not just on $v_j$. For example, in $\mathbb{F}^2$, the first dual basis vector of $e_1, e_2$ is $(x, y) \mapsto x$, but that of $e_1, e_1 + e_2$ is $(x, y) \mapsto x - y$.
+
+## Annihilators
+
+:::definition{title="Annihilator"}
+For a subset $U \subseteq V$, the **annihilator** of $U$ is
+
+$$
+U^0 = \{ \varphi \in V^* : \varphi(u) = 0 \text{ for all } u \in U \}.
+$$
+:::
+
+It is a subspace of $V^*$ (Exercise 5). Geometrically, if $U$ is a line in $\mathbb{R}^2$, then $U^0$ consists of the functionals whose level lines are parallel to $U$, together with $0$.
+
+:::example
+Let $U = \operatorname{span}(e_1, e_2) \subseteq \mathbb{F}^5$. Then $U^0 = \operatorname{span}(e_3^*, e_4^*, e_5^*)$. Indeed, $\varphi = \sum_j a_j e_j^*$ vanishes on $U$ exactly when $a_1 = \varphi(e_1) = 0$ and $a_2 = \varphi(e_2) = 0$.
+:::
+
+:::proposition{title="Dimension of the annihilator"}
+Suppose $V$ is finite-dimensional and $U$ is a subspace of $V$. Then
+
+$$
+\dim U^0 = \dim V - \dim U.
+$$
+:::
+
+:::proof
+Let $u_1, \dots, u_m$ be a basis of $U$, extend it to a basis $u_1, \dots, u_m, v_{m + 1}, \dots, v_n$ of $V$, and let $\varphi_1, \dots, \varphi_n$ be the dual basis. Write a functional as $\varphi = \sum_j c_j \varphi_j$, where $c_j$ is the value of $\varphi$ on the $j$-th basis vector. Then $\varphi$ vanishes on $U$ if and only if $c_1 = \dots = c_m = 0$. So $U^0 = \operatorname{span}(\varphi_{m + 1}, \dots, \varphi_n)$, which has dimension $n - m$.
+:::
+
+The annihilator turns "big" subspaces into "small" ones: $\{0\}^0 = V^*$ and $V^0 = \{0\}$.
+
+## The Dual Map
+
+:::definition{title="Dual map"}
+The **dual map** (or **transpose**) of $T \in \mathcal{L}(V, W)$ is the map $T' : W^* \to V^*$ defined by
+
+$$
+T'(\psi) = \psi \circ T.
+$$
+:::
+
+If $\psi$ is a functional on $W$, then $\psi \circ T$ is a functional on $V$, so $T'$ does go from $W^*$ to $V^*$. Note the reversal of direction. $T'$ is linear, since $(a\psi_1 + \psi_2) \circ T = a(\psi_1 \circ T) + \psi_2 \circ T$.
+
+:::example
+Let $D : \mathcal{P}(\mathbb{R}) \to \mathcal{P}(\mathbb{R})$ be differentiation and $\psi(p) = p(3)$. Then $D'(\psi)$ is the functional $p \mapsto (Dp)(3) = p'(3)$.
+:::
+
+:::proposition{title="Algebraic properties of the dual map"}
+$(S + T)' = S' + T'$ and $(aT)' = aT'$ for $S, T \in \mathcal{L}(V, W)$, and $(ST)' = T'S'$ for $T \in \mathcal{L}(U, V)$, $S \in \mathcal{L}(V, W)$.
+:::
+
+:::proof
+For the last one, $(ST)'(\psi) = \psi \circ S \circ T = T'(\psi \circ S) = T'(S'(\psi))$. The others are similar.
+:::
+
+### The Matrix of the Dual Map
+
+:::proposition{title="The matrix of the dual map is the transpose"}
+Let $v_1, \dots, v_n$ and $w_1, \dots, w_m$ be bases of $V$ and $W$, with dual bases $\varphi_1, \dots, \varphi_n$ and $\psi_1, \dots, \psi_m$. Then, with respect to the dual bases,
+
+$$
+\mathcal{M}(T') = \mathcal{M}(T)^{T}.
+$$
+:::
+
+:::proof
+Let $A = \mathcal{M}(T)$, so $Tv_k = \sum_i A_{ik} w_i$. By the formula for $\varphi$ in terms of the dual basis,
+
+$$
+T'(\psi_j) = \sum_k (\psi_j \circ T)(v_k)\,\varphi_k = \sum_k \psi_j\Big( \sum_i A_{ik} w_i \Big) \varphi_k = \sum_k A_{jk}\,\varphi_k.
+$$
+
+So the $j$-th column of $\mathcal{M}(T')$ has entries $A_{j1}, \dots, A_{jn}$, which is the $j$-th row of $A$.
+:::
+
+This explains why the dual map is also called the transpose, and why $(AC)^{T} = C^{T} A^{T}$ (Part 9): it is the matrix form of $(ST)' = T'S'$.
+
+## Kernel and Image of the Dual Map
+
+:::theorem{title="Kernel and image of the dual map"}
+Suppose $V$ and $W$ are finite-dimensional and $T \in \mathcal{L}(V, W)$. Then
+
+1. $\ker T' = (\operatorname{im} T)^0$;
+2. $\operatorname{im} T' = (\ker T)^0$;
+3. $\dim \operatorname{im} T' = \dim \operatorname{im} T$.
+:::
+
+:::proof
+(1) $T'(\psi) = 0$ means $\psi(Tv) = 0$ for all $v$, that is, $\psi$ vanishes on $\operatorname{im} T$.
+
+(3) By (1) and the dimension of annihilators,
+
+$$
+\dim \operatorname{im} T' = \dim W^* - \dim \ker T' = \dim W - (\dim W - \dim \operatorname{im} T) = \dim \operatorname{im} T.
+$$
+
+(2) If $\varphi = \psi \circ T \in \operatorname{im} T'$ and $v \in \ker T$, then $\varphi(v) = \psi(0) = 0$. So $\operatorname{im} T' \subseteq (\ker T)^0$. Both have the same dimension, since $\dim (\ker T)^0 = \dim V - \dim \ker T = \dim \operatorname{im} T = \dim \operatorname{im} T'$. So they are equal.
+:::
+
+:::corollary{title="Injectivity and surjectivity of the dual map"}
+Under the same hypotheses, $T$ is surjective if and only if $T'$ is injective, and $T$ is injective if and only if $T'$ is surjective.
+:::
+
+:::proof
+$T'$ is injective $\iff (\operatorname{im} T)^0 = \{0\} \iff \dim \operatorname{im} T = \dim W \iff T$ is surjective. The second statement is similar, using (2).
+:::
+
+## Row Rank Equals Column Rank
+
+:::definition{title="Row rank and column rank"}
+For $A \in M_{m \times n}(\mathbb{F})$, the **column rank** is the dimension of the span of its columns in $\mathbb{F}^m$, and the **row rank** is the dimension of the span of its rows in $\mathbb{F}^n$ (as row vectors).
+:::
+
+The row rank of $A$ is the column rank of $A^{T}$. It is not at all obvious that the two numbers should be equal: the rows and the columns live in different spaces.
+
+:::example
+$$
+A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \end{pmatrix}.
+$$
+
+The rows span a line in $\mathbb{F}^3$ (the second row is twice the first), so the row rank is $1$. The columns $(1, 2), (2, 4), (3, 6)$ are all multiples of $(1, 2)$, so the column rank is also $1$.
+:::
+
+:::lemma{title="Rank of a map equals the column rank of its matrix"}
+If $T \in \mathcal{L}(V, W)$, then $\dim \operatorname{im} T$ equals the column rank of $\mathcal{M}(T)$, for any choice of bases.
+:::
+
+:::proof
+The coordinate isomorphism $W \to \mathbb{F}^m$ sends $Tv_k$ to the $k$-th column of $\mathcal{M}(T)$. So it sends $\operatorname{im} T = \operatorname{span}(Tv_1, \dots, Tv_n)$ isomorphically onto the span of the columns.
+:::
+
+:::theorem{title="Row rank equals column rank"}
+For every $A \in M_{m \times n}(\mathbb{F})$, the row rank of $A$ equals the column rank of $A$.
+:::
+
+:::proof
+Let $T : \mathbb{F}^n \to \mathbb{F}^m$, $Tx = Ax$, so $\mathcal{M}(T) = A$ with respect to the standard bases. Then
+
+$$
+\text{column rank of } A = \dim \operatorname{im} T = \dim \operatorname{im} T' = \text{column rank of } \mathcal{M}(T') = \text{column rank of } A^{T} = \text{row rank of } A,
+$$
+
+using the lemma, the theorem on the dual map, the lemma again, and the matrix of the dual map.
+:::
+
+The common value is simply called the **rank** of $A$. In Part 13 we will see how to compute it by row reduction.
+
+## The Double Dual
+
+The dual of $V^*$ is $V^{**} = (V^*)^*$, the space of linear functionals on linear functionals. Every vector $v \in V$ gives one: "evaluate at $v$".
+
+:::definition{title="Evaluation map"}
+The **evaluation map** $\Lambda : V \to V^{**}$ is defined by
+
+$$
+(\Lambda v)(\varphi) = \varphi(v).
+$$
+:::
+
+:::theorem{title="The double dual"}
+$\Lambda$ is linear and injective. If $V$ is finite-dimensional, it is an isomorphism $V \cong V^{**}$.
+:::
+
+:::proof
+$\Lambda$ is linear, since $(\Lambda(av + w))(\varphi) = \varphi(av + w) = a\varphi(v) + \varphi(w)$.
+
+Suppose $v \neq 0$. Extend $v$ to a basis of $V$ (using the theorem from Part 5 that every vector space has a basis, if $V$ is infinite-dimensional), and let $\varphi$ be the functional that sends $v$ to $1$ and the other basis vectors to $0$. Then $(\Lambda v)(\varphi) = 1 \neq 0$, so $\Lambda v \neq 0$. So $\Lambda$ is injective.
+
+If $V$ is finite-dimensional, then $\dim V^{**} = \dim V^* = \dim V$, so the injective map $\Lambda$ is an isomorphism (Part 8).
+:::
+
+:::remark{title="Natural and unnatural isomorphisms"}
+Both $V \cong V^*$ and $V \cong V^{**}$ hold for finite-dimensional $V$, but they are very different. To write down an isomorphism $V \to V^*$, we have to choose something, such as a basis (sending $v_j$ to $\varphi_j$), and different choices give different isomorphisms. The isomorphism $\Lambda : V \to V^{**}$ requires no choices at all. It is **natural**, and that is why we can safely identify $V$ with $V^{**}$. (If you know category theory, "natural" here has a precise meaning: $\Lambda$ is a natural transformation from the identity functor to the double-dual functor, and no such natural isomorphism to the dual exists.)
+:::
+
+In infinite dimensions, the dual is genuinely bigger. For example, a functional on $\mathcal{P}(\mathbb{F})$ is determined by its values on $1, x, x^2, \dots$, and these values can be arbitrary, so $\mathcal{P}(\mathbb{F})^* \cong \mathbb{F}^\infty$. But $\mathcal{P}(\mathbb{F})$ has a countable basis, while $\mathbb{F}^\infty$ doesn't (when $\mathbb{F}$ is, for instance, $\mathbb{R}$). So $\mathcal{P}(\mathbb{F}) \not\cong \mathcal{P}(\mathbb{F})^*$, and $\Lambda$ is not surjective.
+
+## What's Next
+
+In Part 13 we turn to computation: **row reduction**. We will see that elementary row operations are multiplication by invertible matrices, reduce any matrix to reduced row echelon form, and use this to solve linear systems, compute ranks and invert matrices.
+
+## Exercises
+
+1. Find the dual basis of the basis $(2, 1), (3, 2)$ of $\mathbb{R}^2$.
+2. Suppose $\varphi \in V^*$ is nonzero. Show that $\varphi$ is surjective, and that $V = \ker \varphi \oplus \operatorname{span}(v)$ for any $v$ with $\varphi(v) \neq 0$.
+3. Suppose $\varphi, \psi \in V^*$ and $\ker \varphi \subseteq \ker \psi$. Show that $\psi = c\varphi$ for some $c \in \mathbb{F}$.
+4. Let $c_0, \dots, c_m \in \mathbb{F}$ be distinct, and let $\varepsilon_i(p) = p(c_i)$. Show that $\varepsilon_0, \dots, \varepsilon_m$ is a basis of $\mathcal{P}_m(\mathbb{F})^*$. Find the basis $p_0, \dots, p_m$ of $\mathcal{P}_m(\mathbb{F})$ whose dual basis is $\varepsilon_0, \dots, \varepsilon_m$. (Compare with Lagrange interpolation in Part 8.)
+5. Show that $U^0$ is a subspace of $V^*$ for every subset $U \subseteq V$, and that $U^0 = (\operatorname{span} U)^0$.
+6. Suppose $V$ is finite-dimensional and $U, W$ are subspaces. Show that $(U + W)^0 = U^0 \cap W^0$ and $(U \cap W)^0 = U^0 + W^0$.
+7. Suppose $V$ is finite-dimensional and $U$ is a subspace. Show that $\Lambda(U) = (U^0)^0$, where $(U^0)^0 \subseteq V^{**}$.
+8. Show that the dual of the inclusion $U \hookrightarrow V$ is the restriction map $V^* \to U^*$, and that it induces an isomorphism $V^*/U^0 \cong U^*$.
+9. Let $T : \mathbb{R}^3 \to \mathbb{R}^2$, $T(x, y, z) = (x + 2y,\ 3y - z)$. Compute $T'(\psi_1)$ and $T'(\psi_2)$, where $\psi_1, \psi_2$ is the dual basis of the standard basis, and check that $\mathcal{M}(T') = \mathcal{M}(T)^T$.
