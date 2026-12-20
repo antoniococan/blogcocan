@@ -1,0 +1,254 @@
+---
+title: "Linear Algebra - 13"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-21T00:25:00+02:00
+modDatetime: 2026-12-21T00:25:00+02:00
+description: "Elementary row operations and elementary matrices, reduced row echelon form, solving linear systems, computing ranks, and inverting matrices."
+tags:
+  - mathematics
+  - linear-algebra
+featured: false
+draft: false
+---
+
+## Introduction
+
+The last few posts were conceptual. This one is computational. We have a lot of questions about a matrix $A$ that we can now *ask*: what is its rank, what are its kernel and image, is it invertible, does $Ax = b$ have a solution? **Row reduction** (Gaussian elimination) answers all of them with one algorithm. We will also see why it works: each row operation is multiplication by an invertible matrix, so it changes the matrix but not the information we care about.
+
+This post follows Chapter 3 of Friedberg, Insel and Spence. Throughout, $\mathbb{F}$ is a field and $A \in M_{m \times n}(\mathbb{F})$. Everything works over any field, including $\mathbb{F}_2$.
+
+## Elementary Row Operations
+
+:::definition{title="Elementary row operations"}
+The **elementary row operations** on a matrix are:
+
+1. **(Swap)** interchange two rows;
+2. **(Scale)** multiply a row by a *nonzero* scalar;
+3. **(Replace)** add a scalar multiple of one row to a different row.
+:::
+
+Each operation can be undone by an operation of the same type: swap the rows back, scale by the inverse scalar, or subtract the multiple that was added.
+
+:::definition{title="Elementary matrix"}
+An $m \times m$ **elementary matrix** is a matrix obtained from $I_m$ by a single elementary row operation.
+:::
+
+:::example
+For $m = 3$, the following are elementary matrices, obtained from $I_3$ by swapping rows $1$ and $2$, scaling row $3$ by $c \neq 0$, and adding $a$ times row $1$ to row $3$:
+
+$$
+\begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad
+\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & c \end{pmatrix}, \qquad
+\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ a & 0 & 1 \end{pmatrix}.
+$$
+:::
+
+:::proposition{title="Row operations are left multiplication"}
+Let $E$ be the elementary matrix obtained from $I_m$ by some elementary row operation. Then for every $A \in M_{m \times n}(\mathbb{F})$, the matrix $EA$ is the result of applying the same operation to $A$. Moreover, $E$ is invertible, and $E^{-1}$ is an elementary matrix of the same type.
+:::
+
+:::proof
+By the row description of matrix products in Part 9, row $j$ of $EA$ is (row $j$ of $E$) $\cdot A$, which is the linear combination of the rows of $A$ with coefficients from row $j$ of $E$. For each type of operation, this is exactly the effect of the operation. For example, if $E$ is $I_m$ with $a$ times row $1$ added to row $3$, then row $3$ of $E$ is $a e_1^{T} + e_3^{T}$, so row $3$ of $EA$ is $a\,(\text{row } 1 \text{ of } A) + (\text{row } 3 \text{ of } A)$, and the other rows are unchanged.
+
+If $E'$ is the elementary matrix of the inverse operation, then $E'E$ is the result of applying the operation and then undoing it to $I_m$, which is $I_m$. Similarly $EE' = I_m$.
+:::
+
+Similarly, **elementary column operations** correspond to multiplying on the *right* by elementary matrices. We will mostly use rows.
+
+## What Row Operations Preserve
+
+Two matrices are **row equivalent** if one can be obtained from the other by a sequence of elementary row operations, that is, if $B = E_k \cdots E_1 A$ for some elementary matrices $E_j$. Since each $E_j$ is invertible, row equivalent matrices satisfy $B = QA$ with $Q$ invertible.
+
+:::proposition{title="Invariants of row operations"}
+Suppose $B = QA$ with $Q \in M_m(\mathbb{F})$ invertible. Then:
+
+1. $\ker B = \ker A$, so $Ax = 0$ and $Bx = 0$ have the same solutions;
+2. $A$ and $B$ have the same row space (the span of the rows);
+3. $A$ and $B$ have the same rank;
+4. the columns of $A$ and of $B$ satisfy the same linear relations: $\sum_k c_k A_{\cdot, k} = 0$ if and only if $\sum_k c_k B_{\cdot, k} = 0$.
+:::
+
+:::proof
+(1) $Bx = 0 \iff QAx = 0 \iff Ax = 0$, since $Q$ is invertible.
+
+(2) Each row of $B = QA$ is a linear combination of rows of $A$, so the row space of $B$ is contained in that of $A$. Since $A = Q^{-1}B$, the reverse inclusion also holds.
+
+(3) By (1) and rank–nullity, $\operatorname{rank} A = n - \dim \ker A = n - \dim \ker B = \operatorname{rank} B$.
+
+(4) $\sum_k c_k A_{\cdot, k} = Ac$, where $c = (c_1, \dots, c_n)$. So this is (1) again.
+:::
+
+Note what is *not* preserved: the column space. Row operations change the columns, but by (4) they preserve every linear relation among them.
+
+## Reduced Row Echelon Form
+
+:::definition{title="Reduced row echelon form"}
+A matrix is in **reduced row echelon form** (RREF) if
+
+1. every zero row lies below every nonzero row;
+2. the first nonzero entry of each nonzero row, called its **pivot**, is $1$, and it lies strictly to the right of the pivot of the row above;
+3. each column containing a pivot has all its other entries equal to $0$.
+:::
+
+![A 5 by 7 matrix in reduced row echelon form, with pivots equal to 1 on a staircase, zeros below the staircase and in the pivot columns, and arbitrary entries marked with stars](./linear-algebra-13-figures/rref-staircase.svg)
+
+*Figure 1. The shape of a matrix in reduced row echelon form. The pivots ($1$) form a staircase. Everything below the staircase is $0$, the pivot columns are otherwise $0$, and the entries marked $\ast$ can be anything.*
+
+The columns containing pivots are the **pivot columns**. The number of pivots equals the number of nonzero rows.
+
+:::theorem{title="Gaussian elimination"}
+Every matrix is row equivalent to a matrix in reduced row echelon form.
+:::
+
+:::proof
+We describe an algorithm. If $A = 0$, it is already in RREF. Otherwise:
+
+1. Find the leftmost column with a nonzero entry. Swap rows to bring a nonzero entry of that column to the top, and scale that row so the entry becomes $1$. This is the first pivot.
+2. Use replacement operations to make every other entry in the pivot column $0$.
+3. Ignore the first row, and repeat steps 1 and 2 on the rows below it (using only columns to the right of the previous pivot). When clearing a new pivot column in step 2, clear the entries *above* the pivot as well as below.
+
+Each pass produces one more pivot, strictly to the right of the previous ones, and clearing a new column doesn't disturb earlier pivot columns, since the row used for clearing has zeros in them. The process stops when the remaining rows are zero, and the result is in RREF.
+:::
+
+The RREF is unique, which makes it a useful normal form.
+
+:::theorem{title="Uniqueness of the RREF"}
+Each matrix $A$ is row equivalent to exactly one matrix in reduced row echelon form.
+:::
+
+:::proof
+Let $R$ be in RREF and row equivalent to $A$. We show that $R$ is determined by the linear relations among the columns of $A$, which by property (4) above are the same as those among the columns of $R$.
+
+In $R$, the pivot columns are standard basis vectors $e_1, e_2, \dots$ in order. So column $k$ of $R$ is a pivot column if and only if it is *not* a linear combination of the earlier columns. And a non-pivot column $k$ is the combination $\sum_i R_{ik}\,e_i$ of the pivot columns to its left, with coefficients given by its own entries.
+
+Both of these facts are statements about linear relations among columns. So the positions of the pivots, and every entry of every non-pivot column, are determined by the linear relations among the columns of $A$. Hence two RREFs of $A$ must be equal.
+:::
+
+## Reading Off the Answers
+
+Once $A$ is in RREF $R$, a lot of information can be read off.
+
+:::proposition{title="What the RREF tells us"}
+Let $R$ be the RREF of $A$, with $r$ pivots. Then:
+
+1. $\operatorname{rank} A = r$;
+2. the nonzero rows of $R$ form a basis of the row space of $A$;
+3. the pivot columns *of $A$* (not of $R$) form a basis of the column space of $A$;
+4. $\dim \ker A = n - r$, the number of non-pivot columns.
+:::
+
+:::proof
+(2) The row spaces of $A$ and $R$ agree, the nonzero rows of $R$ span it, and they are independent because each has a $1$ in a pivot position where all the other rows have $0$. So (1) follows, since row rank equals rank (Part 12).
+
+(3) In $R$, the pivot columns are $e_1, \dots, e_r$, which are independent and span the column space of $R$ (every column of $R$ has zeros below row $r$). So the pivot columns of $R$ form a basis of its column space. By property (4), the same columns of $A$ are independent, and every other column of $A$ is a combination of them with the same coefficients. So they form a basis of the column space of $A$.
+
+(4) Rank–nullity.
+:::
+
+## Solving Linear Systems
+
+To solve $Ax = b$, we row reduce the **augmented matrix** $(A \mid b)$, the $m \times (n + 1)$ matrix with $b$ as an extra column. Row operations on $(A \mid b)$ replace the system by an equivalent one: if $Q$ is invertible, then $Ax = b \iff QAx = Qb$.
+
+Let $(R \mid c)$ be the RREF of $(A \mid b)$.
+
+- If the last column is a pivot column, the corresponding row reads $0 = 1$, and the system has **no solution**.
+- Otherwise, the system is **consistent**. The variables corresponding to pivot columns are the **basic variables**, and the others are the **free variables**. Each nonzero row of $R$ expresses one basic variable in terms of the free ones. Choosing the free variables arbitrarily gives all the solutions.
+
+This matches Part 8 exactly. Setting all free variables to $0$ gives a particular solution $x_0$. Setting $c = 0$ gives the kernel of $A$, with one basis vector for each free variable. And the general solution is $x_0 + \ker A$.
+
+:::example
+Solve
+
+$$
+\begin{aligned}
+x_1 + 2x_2 - x_3 + 3x_4 &= 2, \\
+2x_1 + 4x_2 - x_3 + 7x_4 &= 5, \\
+-x_1 - 2x_2 + 2x_3 - 2x_4 &= -1.
+\end{aligned}
+$$
+
+Row reduce the augmented matrix. Subtract $2$ times row $1$ from row $2$, and add row $1$ to row $3$:
+
+$$
+\left( \begin{array}{cccc|c} 1 & 2 & -1 & 3 & 2 \\ 2 & 4 & -1 & 7 & 5 \\ -1 & -2 & 2 & -2 & -1 \end{array} \right)
+\to
+\left( \begin{array}{cccc|c} 1 & 2 & -1 & 3 & 2 \\ 0 & 0 & 1 & 1 & 1 \\ 0 & 0 & 1 & 1 & 1 \end{array} \right).
+$$
+
+Then subtract row $2$ from row $3$, and add row $2$ to row $1$:
+
+$$
+\to
+\left( \begin{array}{cccc|c} 1 & 2 & 0 & 4 & 3 \\ 0 & 0 & 1 & 1 & 1 \\ 0 & 0 & 0 & 0 & 0 \end{array} \right).
+$$
+
+The pivot columns are $1$ and $3$, so $x_1, x_3$ are basic and $x_2, x_4$ are free. The equations are $x_1 = 3 - 2x_2 - 4x_4$ and $x_3 = 1 - x_4$. Writing $x_2 = s$, $x_4 = t$, the general solution is
+
+$$
+x = \begin{pmatrix} 3 \\ 0 \\ 1 \\ 0 \end{pmatrix} + s \begin{pmatrix} -2 \\ 1 \\ 0 \\ 0 \end{pmatrix} + t \begin{pmatrix} -4 \\ 0 \\ -1 \\ 1 \end{pmatrix}, \qquad s, t \in \mathbb{F}.
+$$
+
+So $\operatorname{rank} A = 2$ and $\dim \ker A = 2$. If we change the right-hand side of the third equation from $-1$ to $1$, the last row becomes $(0\ 0\ 0\ 0 \mid 2)$, and the system has no solution.
+:::
+
+## Inverting Matrices
+
+:::theorem{title="Invertibility and row reduction"}
+For $A \in M_n(\mathbb{F})$, the following are equivalent:
+
+1. $A$ is invertible;
+2. the RREF of $A$ is $I_n$;
+3. $A$ is a product of elementary matrices.
+:::
+
+:::proof
+(1 ⇒ 2) If $A$ is invertible, its rank is $n$, so its RREF has $n$ pivots in an $n \times n$ matrix. The only such RREF is $I_n$.
+
+(2 ⇒ 3) If $E_k \cdots E_1 A = I_n$, then $A = E_1^{-1} \cdots E_k^{-1}$, and each $E_j^{-1}$ is elementary.
+
+(3 ⇒ 1) A product of invertible matrices is invertible.
+:::
+
+This gives an algorithm. Row reduce the $n \times 2n$ matrix $(A \mid I_n)$. If the left half becomes $I_n$, then the operations performed amount to multiplying by $Q = E_k \cdots E_1$ with $QA = I_n$, so the right half has become $Q I_n = Q = A^{-1}$. If the left half does not become $I_n$, then $A$ is not invertible.
+
+:::example
+Let $A = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix}$ over $\mathbb{Q}$. Subtract row $1$ from row $3$, then add $2$ times row $2$ to row $3$:
+
+$$
+\left( \begin{array}{ccc|ccc} 1 & 2 & 0 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 & 1 & 0 \\ 1 & 0 & 1 & 0 & 0 & 1 \end{array} \right)
+\to
+\left( \begin{array}{ccc|ccc} 1 & 2 & 0 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 & 1 & 0 \\ 0 & 0 & 3 & -1 & 2 & 1 \end{array} \right).
+$$
+
+Divide row $3$ by $3$, subtract row $3$ from row $2$, and subtract $2$ times row $2$ from row $1$:
+
+$$
+\to
+\left( \begin{array}{ccc|ccc} 1 & 0 & 0 & \tfrac13 & -\tfrac23 & \tfrac23 \\ 0 & 1 & 0 & \tfrac13 & \tfrac13 & -\tfrac13 \\ 0 & 0 & 1 & -\tfrac13 & \tfrac23 & \tfrac13 \end{array} \right).
+$$
+
+So $A^{-1} = \dfrac13 \begin{pmatrix} 1 & -2 & 2 \\ 1 & 1 & -1 \\ -1 & 2 & 1 \end{pmatrix}$, as you can check by multiplying. Over $\mathbb{F}_3$ the same matrix is *not* invertible: the step "divide row $3$ by $3$" is impossible, since $3 = 0$ there, and the left half stops at rank $2$.
+:::
+
+## Row Reduction and the Theory
+
+It is worth comparing row reduction with the theory of the previous posts.
+
+- The algorithm proves, in a different way, several results we already know. For example, it shows directly that a homogeneous system with more unknowns than equations has a nonzero solution: there are at most $m$ pivots, so with $n > m$ there is at least one free variable.
+- In the other direction, the theory explains *why* the algorithm works. Row operations are invertible linear maps on $\mathbb{F}^m$, and invertible maps preserve kernels and linear relations.
+- Row reduction is a tool for matrices. It is not a substitute for choosing good bases. Much of the rest of the series is about operators, where the right question is not "what is the RREF of this matrix" but "in which basis is this operator simple", and the answer comes from eigenvalues rather than from row operations.
+
+## What's Next
+
+This ends the second arc, on linear maps. In Part 14 we start the third: **eigenvalues and eigenvectors**. We focus on operators $T \in \mathcal{L}(V)$ and look for subspaces that $T$ maps into themselves, starting with lines.
+
+## Exercises
+
+1. Find the RREF of $\begin{pmatrix} 1 & 1 & 2 & 1 \\ 2 & 2 & 5 & 3 \\ 1 & 1 & 3 & 2 \end{pmatrix}$, and use it to find the rank and bases of the row space, the column space and the kernel.
+2. For which $a \in \mathbb{R}$ does the system $x + y + z = 1$, $x + 2y + az = 3$, $x + 4y + a^2 z = 9$ have no solutions, exactly one solution, or infinitely many?
+3. Invert $\begin{pmatrix} 2 & 1 & 0 \\ 1 & 2 & 1 \\ 0 & 1 & 2 \end{pmatrix}$ by row reduction. For which primes $p$ is this matrix invertible over $\mathbb{F}_p$?
+4. Solve the system $x_1 + x_2 + x_3 = 1$, $x_1 + x_3 = 0$, $x_2 + x_3 = 1$ over $\mathbb{F}_2$.
+5. Show that a swap of two rows can be obtained by a sequence of scale and replace operations.
+6. Write $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ as a product of elementary matrices.
+7. Show that two matrices in $M_{m \times n}(\mathbb{F})$ are row equivalent if and only if they have the same kernel. *Hint:* the row space is the annihilator of the kernel, after identifying row vectors with functionals (Part 12).
+8. Show that every $A \in M_{m \times n}(\mathbb{F})$ of rank $r$ can be written as $A = P \begin{pmatrix} I_r & 0 \\ 0 & 0 \end{pmatrix} Q$ with $P, Q$ invertible, using row *and* column operations. Compare with Exercise 4 of Part 9.
