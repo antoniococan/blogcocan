@@ -1,0 +1,212 @@
+---
+title: "Linear Algebra - 14"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-21T00:35:00+02:00
+modDatetime: 2026-12-21T00:35:00+02:00
+description: "Invariant subspaces, eigenvalues and eigenvectors, restriction and quotient operators, and the linear independence of eigenvectors with distinct eigenvalues."
+tags:
+  - mathematics
+  - linear-algebra
+featured: false
+draft: false
+---
+
+## Introduction
+
+From now on we focus on **operators**, linear maps $T \in \mathcal{L}(V)$ from a vector space to itself. The guiding question is the one from Part 10: in which basis does $T$ have the simplest possible matrix?
+
+One way to attack this is to break $V$ into pieces that $T$ maps into themselves. If $V = U_1 \oplus \dots \oplus U_m$ and $T$ maps each $U_j$ into $U_j$, then understanding $T$ comes down to understanding its behaviour on each smaller piece. The smallest possible pieces are lines, and a line mapped into itself is spanned by an **eigenvector**. In this post we define invariant subspaces, eigenvalues and eigenvectors, and prove their basic properties. In this arc we do not use determinants at all, following Axler.
+
+Throughout, $V$ is a vector space over a field $\mathbb{F}$ and $T \in \mathcal{L}(V)$.
+
+## Invariant Subspaces
+
+:::definition{title="Invariant subspace"}
+A subspace $U$ of $V$ is **invariant under $T$** if $Tu \in U$ for every $u \in U$, that is, if $T(U) \subseteq U$.
+:::
+
+:::examples
+- $\{0\}$ and $V$ are invariant under every operator.
+- $\ker T$ is invariant under $T$: if $Tu = 0$, then $T(Tu) = T0 = 0$, so $Tu \in \ker T$.
+- $\operatorname{im} T$ is invariant under $T$: if $u \in \operatorname{im} T$, then $Tu \in \operatorname{im} T$ by definition.
+- Every subspace is invariant under a scalar multiple of the identity, $T = cI$.
+- For differentiation $D$ on $\mathcal{P}(\mathbb{R})$, each $\mathcal{P}_m(\mathbb{R})$ is invariant, since differentiation doesn't raise degrees.
+- For the rotation of $\mathbb{R}^2$ by $90^\circ$, the only invariant subspaces are $\{0\}$ and $\mathbb{R}^2$, since every line through the origin is rotated to a different line.
+:::
+
+If $U$ is invariant under $T$, then $T$ induces two smaller operators: one on $U$ and one on $V/U$.
+
+:::definition{title="Restriction and quotient operators"}
+Let $U$ be invariant under $T$.
+
+- The **restriction** $T|_U \in \mathcal{L}(U)$ is $T|_U(u) = Tu$.
+- The **quotient operator** $T/U \in \mathcal{L}(V/U)$ is $(T/U)(v + U) = Tv + U$.
+:::
+
+The restriction makes sense because $Tu \in U$. The quotient operator is well defined because if $v + U = w + U$, then $v - w \in U$, so $Tv - Tw = T(v - w) \in U$, and therefore $Tv + U = Tw + U$. Linearity of both is immediate.
+
+:::remark{title="Invariant subspaces and block matrices"}
+Let $u_1, \dots, u_k$ be a basis of an invariant subspace $U$, and extend it to a basis $u_1, \dots, u_k, v_{k + 1}, \dots, v_n$ of $V$. Since each $Tu_j$ lies in $U$, it is a combination of $u_1, \dots, u_k$ only. So the matrix of $T$ has the block form
+
+$$
+\mathcal{M}(T) = \begin{pmatrix} A & B \\ 0 & C \end{pmatrix},
+$$
+
+where $A = \mathcal{M}(T|_U)$ is $k \times k$, and $C$ is the matrix of $T/U$ with respect to the basis $v_{k + 1} + U, \dots, v_n + U$ of $V/U$. If the complement $\operatorname{span}(v_{k + 1}, \dots, v_n)$ is also invariant, then $B = 0$ and the matrix is **block diagonal**. Finding invariant subspaces is the same as finding bases that produce zeros in the matrix.
+:::
+
+## Eigenvalues and Eigenvectors
+
+The simplest nonzero invariant subspaces are the $1$-dimensional ones. A line $\operatorname{span}(v)$, with $v \neq 0$, is invariant under $T$ if and only if $Tv \in \operatorname{span}(v)$, that is, $Tv = \lambda v$ for some scalar $\lambda$.
+
+:::definition{title="Eigenvalue and eigenvector"}
+A scalar $\lambda \in \mathbb{F}$ is an **eigenvalue** of $T$ if there is a *nonzero* vector $v \in V$ with
+
+$$
+Tv = \lambda v.
+$$
+
+Such a $v$ is called an **eigenvector** of $T$ corresponding to $\lambda$.
+:::
+
+The condition $v \neq 0$ matters, since $T0 = \lambda 0$ for every $\lambda$. So $T$ has a $1$-dimensional invariant subspace if and only if it has an eigenvalue. The word comes from German *eigen*, meaning "own": an eigenvector is mapped along its own line.
+
+![The unit circle and its image ellipse under the operator T(x, y) = (2x + y, x + 2y), with eigenvector v1 stretched by 3 along its line, eigenvector v2 fixed, and a vector w whose image Tw points in a different direction](./linear-algebra-14-figures/eigenvectors.svg)
+
+*Figure 1. The operator $T(x, y) = (2x + y,\ x + 2y)$ on $\mathbb{R}^2$ maps the unit circle to an ellipse. The vectors $v_1$ on the line $y = x$ and $v_2$ on the line $y = -x$ stay on their lines: $Tv_1 = 3v_1$ and $Tv_2 = v_2$. A generic vector such as $w = e_1$ is turned to a different direction. So $T$ has eigenvalues $3$ and $1$.*
+
+Since $Tv = \lambda v$ means $(T - \lambda I)v = 0$, the eigenvectors for $\lambda$ are the nonzero vectors in $\ker(T - \lambda I)$.
+
+:::definition{title="Eigenspace"}
+For $\lambda \in \mathbb{F}$, the **eigenspace** of $T$ for $\lambda$ is
+
+$$
+E(\lambda, T) = \ker(T - \lambda I).
+$$
+
+So $\lambda$ is an eigenvalue of $T$ if and only if $E(\lambda, T) \neq \{0\}$, and then $E(\lambda, T)$ consists of the eigenvectors for $\lambda$ together with $0$.
+:::
+
+Each eigenspace is invariant under $T$, and $T$ acts on it as multiplication by $\lambda$. In finite dimensions, we get several equivalent descriptions of eigenvalues, using the theorem on invertibility of operators from Part 10.
+
+:::proposition{title="Characterisations of eigenvalues"}
+Suppose $V$ is finite-dimensional and $\lambda \in \mathbb{F}$. The following are equivalent:
+
+1. $\lambda$ is an eigenvalue of $T$;
+2. $T - \lambda I$ is not injective;
+3. $T - \lambda I$ is not surjective;
+4. $T - \lambda I$ is not invertible.
+:::
+
+## Examples
+
+:::example{title="Diagonal matrices"}
+Let $T(x, y, z) = (2x, 5y, 8z)$ on $\mathbb{F}^3$. Then $Te_1 = 2e_1$, $Te_2 = 5e_2$ and $Te_3 = 8e_3$, so $2, 5, 8$ are eigenvalues. There are no others: if $T(x, y, z) = \lambda(x, y, z)$ with $(x, y, z) \neq 0$, then some coordinate is nonzero, and that coordinate forces $\lambda \in \{2, 5, 8\}$.
+
+More generally, if $\mathcal{M}(T)$ is diagonal with respect to a basis $v_1, \dots, v_n$, then each $v_j$ is an eigenvector, with eigenvalue the $j$-th diagonal entry. Conversely, a basis consisting of eigenvectors makes the matrix diagonal. We study such operators in Part 17.
+:::
+
+:::example{title="The operator in Figure 1"}
+For $T(x, y) = (2x + y,\ x + 2y)$, we have $T(1, 1) = (3, 3) = 3(1, 1)$ and $T(1, -1) = (1, -1)$. So $3$ and $1$ are eigenvalues, with eigenvectors $(1, 1)$ and $(1, -1)$. In the basis $(1, 1), (1, -1)$, the matrix of $T$ is $\begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix}$.
+:::
+
+:::example{title="Rotation: eigenvalues depend on the field"}
+Let $T(x, y) = (-y, x)$, the rotation by $90^\circ$. Over $\mathbb{R}$, $T$ has no eigenvalues: no line through the origin is mapped to itself.
+
+Now consider the same formula on $\mathbb{C}^2$, $T(w, z) = (-z, w)$. If $T(w, z) = \lambda(w, z)$, then $-z = \lambda w$ and $w = \lambda z$, so $w = -\lambda^2 w$ and $z = -\lambda^2 z$. Since $(w, z) \neq 0$, this gives $\lambda^2 = -1$, so $\lambda = \pm i$. And indeed
+
+$$
+T(1, -i) = (i, 1) = i\,(1, -i), \qquad T(1, i) = (-i, 1) = -i\,(1, i).
+$$
+
+So over $\mathbb{C}$, $T$ has eigenvalues $i$ and $-i$. In Part 15 we will show that *every* operator on a finite-dimensional complex vector space (other than $\{0\}$) has an eigenvalue.
+:::
+
+:::example{title="Projections, reflections and shears"}
+In $\mathbb{R}^2$:
+
+- the projection $(x, y) \mapsto (x, 0)$ has eigenvalues $1$ (eigenvectors on the $x$-axis) and $0$ (eigenvectors on the $y$-axis);
+- the reflection $(x, y) \mapsto (x, -y)$ has eigenvalues $1$ and $-1$;
+- the shear $(x, y) \mapsto (x + y, y)$ has only the eigenvalue $1$, with eigenspace the $x$-axis. It has too few eigenvectors to form a basis.
+:::
+
+:::example{title="Infinite-dimensional examples"}
+- Differentiation $D$ on $\mathcal{P}(\mathbb{R})$ has only the eigenvalue $0$, with the constants as eigenspace. If $Dp = \lambda p$ with $\lambda \neq 0$ and $p \neq 0$, the two sides have different degrees.
+- On the space of differentiable functions $\mathbb{R} \to \mathbb{R}$, every $\lambda \in \mathbb{R}$ is an eigenvalue of differentiation, with eigenvector $e^{\lambda x}$.
+- The forward shift on $\mathbb{F}^\infty$ has no eigenvalues, while for the backward shift every $\lambda \in \mathbb{F}$ is an eigenvalue, with eigenvector $(1, \lambda, \lambda^2, \dots)$ (Exercise 6).
+:::
+
+## Eigenvectors for Distinct Eigenvalues
+
+The main theorem of this post says that eigenvectors for different eigenvalues point in genuinely different directions.
+
+:::theorem{title="Eigenvectors for distinct eigenvalues are independent"}
+Let $\lambda_1, \dots, \lambda_m$ be distinct eigenvalues of $T$, with corresponding eigenvectors $v_1, \dots, v_m$. Then $v_1, \dots, v_m$ is linearly independent.
+:::
+
+:::proof
+Suppose not. By the linear dependence lemma (Part 4), there is a smallest $k$ with $v_k \in \operatorname{span}(v_1, \dots, v_{k - 1})$. Write
+
+$$
+v_k = a_1 v_1 + \dots + a_{k - 1} v_{k - 1}.
+$$
+
+By the choice of $k$, the list $v_1, \dots, v_{k - 1}$ is linearly independent. Apply $T$ to both sides:
+
+$$
+\lambda_k v_k = a_1 \lambda_1 v_1 + \dots + a_{k - 1} \lambda_{k - 1} v_{k - 1}.
+$$
+
+Multiply the first equation by $\lambda_k$ and subtract the second:
+
+$$
+0 = a_1 (\lambda_k - \lambda_1) v_1 + \dots + a_{k - 1} (\lambda_k - \lambda_{k - 1}) v_{k - 1}.
+$$
+
+Since $v_1, \dots, v_{k - 1}$ is independent, every $a_j(\lambda_k - \lambda_j) = 0$. The eigenvalues are distinct, so every $a_j = 0$. But then $v_k = 0$, which is impossible for an eigenvector.
+:::
+
+:::corollary{title="Number of eigenvalues"}
+If $V$ is finite-dimensional, then $T$ has at most $\dim V$ distinct eigenvalues.
+:::
+
+:::proof
+Choosing one eigenvector for each distinct eigenvalue gives a linearly independent list, whose length is at most $\dim V$ by Part 4.
+:::
+
+:::corollary{title="The sum of eigenspaces is direct"}
+If $\lambda_1, \dots, \lambda_m$ are distinct, then the sum $E(\lambda_1, T) + \dots + E(\lambda_m, T)$ is direct. In particular, if $V$ is finite-dimensional,
+
+$$
+\dim E(\lambda_1, T) + \dots + \dim E(\lambda_m, T) \leq \dim V.
+$$
+:::
+
+:::proof
+Suppose $u_1 + \dots + u_m = 0$ with $u_j \in E(\lambda_j, T)$. The nonzero $u_j$ are eigenvectors for distinct eigenvalues, and their sum is $0$. By the theorem, there can't be any nonzero ones, so every $u_j = 0$. By the criterion of Part 3, the sum is direct. The inequality follows from Part 6.
+:::
+
+So an operator on an $n$-dimensional space has at most $n$ eigenvalues, and if it has exactly $n$ distinct eigenvalues, then the corresponding eigenvectors form a basis, in which its matrix is diagonal. In Part 17 we will see what happens when there are fewer.
+
+## Eigenvalues and Matrices
+
+For a square matrix $A \in M_n(\mathbb{F})$, the eigenvalues and eigenvectors of $A$ are those of the operator $x \mapsto Ax$ on $\mathbb{F}^n$. If $\mathcal{M}(T) = A$ with respect to some basis, then $T$ and $A$ have the same eigenvalues, and the eigenvectors correspond via the coordinate map. In particular, similar matrices have the same eigenvalues, since they represent the same operator (Part 10).
+
+Without determinants, the most direct way to find the eigenvalues of a matrix by hand is to solve $(A - \lambda I)x = 0$ by row reduction, treating $\lambda$ as an unknown, and see for which $\lambda$ there are nonzero solutions. This is what we did in the rotation example. In Part 26 we will see the familiar shortcut $\det(A - \lambda I) = 0$.
+
+## What's Next
+
+In Part 15 we plug operators into polynomials. This lets us define the **minimal polynomial** of an operator, whose roots are exactly its eigenvalues, and prove that every operator on a nonzero finite-dimensional complex vector space has an eigenvalue.
+
+## Exercises
+
+1. Find all eigenvalues and eigenvectors of $T(x, y) = (x + 2y,\ 3x + 2y)$ on $\mathbb{R}^2$, and of $T(x, y, z) = (2y,\ 0,\ 5z)$ on $\mathbb{F}^3$.
+2. Suppose every nonzero vector of $V$ is an eigenvector of $T$. Show that $T = cI$ for some $c \in \mathbb{F}$.
+3. Suppose $S, T \in \mathcal{L}(V)$ commute, that is, $ST = TS$. Show that $\ker S$, $\operatorname{im} S$ and every eigenspace of $S$ are invariant under $T$.
+4. Suppose $T$ is invertible. Show that $\lambda$ is an eigenvalue of $T$ if and only if $\lambda \neq 0$ and $1/\lambda$ is an eigenvalue of $T^{-1}$.
+5. Suppose $V$ is finite-dimensional and $S, T \in \mathcal{L}(V)$. Show that $ST$ and $TS$ have the same eigenvalues. *Hint:* treat $\lambda = 0$ separately.
+6. Find all eigenvalues and eigenvectors of the forward and backward shifts on $\mathbb{F}^\infty$.
+7. Suppose $V$ is finite-dimensional and $U$ is invariant under $T$. Show that the annihilator $U^0$ is invariant under the dual map $T'$ (Part 12). Deduce that $T$ and $T'$ have the same eigenvalues.
+8. Find an operator on $\mathbb{R}^n$ with exactly $n$ distinct eigenvalues, and one with none (for $n$ even).
+9. Suppose $U$ is invariant under $T$ and $\lambda$ is an eigenvalue of $T/U$. Show that $\lambda$ is an eigenvalue of $T$ if $V$ is finite-dimensional. *Hint:* consider $(T - \lambda I)|_U$.
+10. Show that the operator on $\mathbb{F}_2^2$ given by $T(x, y) = (y,\ x + y)$ has no eigenvalues. Over which fields $\mathbb{F}_p$ does the same formula have an eigenvalue?
