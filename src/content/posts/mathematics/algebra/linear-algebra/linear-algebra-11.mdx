@@ -1,0 +1,263 @@
+---
+title: "Linear Algebra - 11"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-21T00:05:00+02:00
+modDatetime: 2026-12-21T00:05:00+02:00
+description: "Products of vector spaces, translates of subspaces, quotient spaces, and the first isomorphism theorem."
+tags:
+  - mathematics
+  - linear-algebra
+featured: false
+draft: false
+---
+
+## Introduction
+
+In this post we build new vector spaces out of old ones in two ways. The **product** $V \times W$ puts two spaces side by side. The **quotient** $V/U$ collapses a subspace $U$ to a point, identifying vectors that differ by an element of $U$. Quotients are less intuitive at first, but they are one of the most useful constructions in algebra. The main result is the **first isomorphism theorem**: every linear map $T$ induces an isomorphism $V / \ker T \cong \operatorname{im} T$.
+
+Throughout, all vector spaces are over a field $\mathbb{F}$.
+
+## Products of Vector Spaces
+
+:::definition{title="Product of vector spaces"}
+The **product** of vector spaces $V_1, \dots, V_m$ is the set
+
+$$
+V_1 \times \dots \times V_m = \{ (v_1, \dots, v_m) : v_1 \in V_1, \dots, v_m \in V_m \},
+$$
+
+with componentwise operations
+
+$$
+(u_1, \dots, u_m) + (v_1, \dots, v_m) = (u_1 + v_1, \dots, u_m + v_m), \qquad a(v_1, \dots, v_m) = (av_1, \dots, av_m).
+$$
+:::
+
+Each axiom holds in the product because it holds in each $V_j$, exactly as for $\mathbb{F}^n$ in Part 2. The zero vector is $(0, \dots, 0)$. In fact, $\mathbb{F}^n$ is the product $\mathbb{F} \times \dots \times \mathbb{F}$ of $n$ copies of $\mathbb{F}$.
+
+:::example
+An element of $\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3$ is a pair such as $(5 - 6x + 4x^2,\ (3, 8, 7))$. The vectors $(1, 0), (x, 0), (x^2, 0), (0, e_1), (0, e_2), (0, e_3)$ form a basis, so this product has dimension $6 = 3 + 3$.
+:::
+
+:::proposition{title="Dimension of a product"}
+If $V_1, \dots, V_m$ are finite-dimensional, then so is their product, and
+
+$$
+\dim(V_1 \times \dots \times V_m) = \dim V_1 + \dots + \dim V_m.
+$$
+:::
+
+:::proof
+Choose a basis of each $V_j$. For each basis vector $v$ of $V_j$, consider the element of the product with $v$ in position $j$ and $0$ elsewhere. The resulting list has length $\dim V_1 + \dots + \dim V_m$. It spans the product, since $(v_1, \dots, v_m) = (v_1, 0, \dots, 0) + \dots + (0, \dots, 0, v_m)$ and each term is a combination of the list. It is linearly independent, since a combination equal to $0$ is $0$ in each coordinate, and each coordinate only involves the basis of the corresponding $V_j$.
+:::
+
+## Products and Direct Sums
+
+Products are closely related to the direct sums of Part 3. The difference is that a direct sum is built from subspaces of a single space $V$, while a product can be formed from any spaces at all.
+
+:::proposition{title="Products and sums"}
+Let $U_1, \dots, U_m$ be subspaces of $V$, and define
+
+$$
+\Gamma : U_1 \times \dots \times U_m \to U_1 + \dots + U_m, \qquad \Gamma(u_1, \dots, u_m) = u_1 + \dots + u_m.
+$$
+
+Then $\Gamma$ is linear and surjective, and $\Gamma$ is injective if and only if the sum $U_1 + \dots + U_m$ is direct.
+:::
+
+:::proof
+Linearity and surjectivity are clear from the definitions. The kernel of $\Gamma$ is the set of $(u_1, \dots, u_m)$ with $u_1 + \dots + u_m = 0$. So $\Gamma$ is injective if and only if $0$ has only the trivial decomposition, which is the criterion for a direct sum from Part 3.
+:::
+
+So a direct sum $U_1 \oplus \dots \oplus U_m$ is isomorphic to the product $U_1 \times \dots \times U_m$. For this reason the product $V \times W$ is often written $V \oplus W$ and called the **external direct sum**, as opposed to the **internal** direct sum of subspaces.
+
+:::corollary
+Let $U_1, \dots, U_m$ be finite-dimensional subspaces of $V$. Then $U_1 + \dots + U_m$ is direct if and only if
+
+$$
+\dim(U_1 + \dots + U_m) = \dim U_1 + \dots + \dim U_m.
+$$
+:::
+
+:::proof
+$\Gamma$ is surjective, so by rank–nullity, $\dim(U_1 + \dots + U_m) = \dim(U_1 \times \dots \times U_m) - \dim \ker \Gamma$. The product has dimension $\sum \dim U_j$, so equality holds if and only if $\ker \Gamma = \{0\}$, that is, if and only if the sum is direct.
+:::
+
+This is a second proof of the proposition on dimensions of direct sums in Part 6.
+
+## Translates of Subspaces
+
+In Part 8 we saw that the solutions of $Tv = w$, if there are any, form a set $v_0 + \ker T$: a subspace shifted by a vector. Such sets are the building blocks of quotient spaces.
+
+:::definition{title="Translate"}
+For $v \in V$ and a subspace $U$ of $V$, the **translate** of $U$ by $v$ is
+
+$$
+v + U = \{ v + u : u \in U \}.
+$$
+
+Sets of this form are also called **affine subsets** of $V$ (parallel to $U$), or **cosets** of $U$.
+:::
+
+:::examples
+- In $\mathbb{R}^2$, if $U$ is a line through the origin, the translates of $U$ are the lines parallel to $U$.
+- In $\mathbb{R}^3$, if $U$ is a plane through the origin, the translates of $U$ are the planes parallel to $U$. For example, $\{x - y + 2z = 1\}$ from Part 1 is a translate of $\{x - y + 2z = 0\}$.
+- $0 + U = U$, and $u + U = U$ for every $u \in U$.
+:::
+
+:::lemma{title="When two translates are equal"}
+Let $U$ be a subspace of $V$ and $v, w \in V$. The following are equivalent:
+
+1. $v - w \in U$;
+2. $v + U = w + U$;
+3. $(v + U) \cap (w + U) \neq \emptyset$.
+:::
+
+:::proof
+(1 ⇒ 2) If $v - w \in U$, then for every $u \in U$, $v + u = w + \big((v - w) + u\big) \in w + U$. So $v + U \subseteq w + U$, and by symmetry ($w - v \in U$ too) the two sets are equal.
+
+(2 ⇒ 3) $v + U$ is nonempty, since it contains $v$.
+
+(3 ⇒ 1) If $v + u_1 = w + u_2$ with $u_1, u_2 \in U$, then $v - w = u_2 - u_1 \in U$.
+:::
+
+So two translates of $U$ are either equal or disjoint. The translates of $U$ partition $V$ into pieces, each a parallel copy of $U$. In other words, they are the equivalence classes of the relation $v \sim w \iff v - w \in U$.
+
+## Quotient Spaces
+
+The idea is to treat each translate of $U$ as a single point, and make the set of all translates into a vector space.
+
+:::definition{title="Quotient space"}
+Let $U$ be a subspace of $V$. The **quotient space** $V/U$ is the set of all translates of $U$:
+
+$$
+V/U = \{ v + U : v \in V \},
+$$
+
+with the operations
+
+$$
+(v + U) + (w + U) = (v + w) + U, \qquad a(v + U) = av + U.
+$$
+:::
+
+There is something to check here. The same translate can be written as $v + U$ for many different $v$, and the operations must not depend on that choice.
+
+:::proposition{title="The quotient is a vector space"}
+The operations on $V/U$ are well defined, and they make $V/U$ a vector space with zero vector $0 + U = U$.
+:::
+
+:::proof
+Suppose $v + U = v' + U$ and $w + U = w' + U$, so $v - v' \in U$ and $w - w' \in U$. Then
+
+$$
+(v + w) - (v' + w') = (v - v') + (w - w') \in U, \qquad av - av' = a(v - v') \in U,
+$$
+
+so $(v + w) + U = (v' + w') + U$ and $av + U = av' + U$. So the operations are well defined.
+
+The axioms now follow from those of $V$. For example, $\big((u + U) + (v + U)\big) + (w + U) = ((u + v) + w) + U = (u + (v + w)) + U = (u + U) + \big((v + U) + (w + U)\big)$. The additive identity is $0 + U$, and the additive inverse of $v + U$ is $(-v) + U$.
+:::
+
+:::definition{title="Quotient map"}
+The **quotient map** $\pi : V \to V/U$ is $\pi(v) = v + U$.
+:::
+
+:::proposition{title="Properties of the quotient map"}
+$\pi$ is linear and surjective, and $\ker \pi = U$. If $V$ is finite-dimensional, then
+
+$$
+\dim V/U = \dim V - \dim U.
+$$
+:::
+
+:::proof
+Linearity is the definition of the operations on $V/U$. Surjectivity is clear. $\pi(v) = 0 + U$ if and only if $v - 0 \in U$, so $\ker \pi = U$. The dimension formula is rank–nullity applied to $\pi$.
+:::
+
+![On the left, a line U through the origin in the plane and lines parallel to it, one of which is v + U, containing v and v′; on the right, the quotient V/U drawn as a line whose points correspond to the parallel lines](./linear-algebra-11-figures/quotient-lines.svg)
+
+*Figure 1. For a line $U$ in $\mathbb{R}^2$, the quotient $\mathbb{R}^2/U$ is the set of lines parallel to $U$. Two vectors $v, v'$ on the same line differ by an element of $U$, so $v + U = v' + U$. Each line becomes a single point of $V/U$, and $V/U$ is $1$-dimensional.*
+
+:::examples
+- If $U$ is a line through the origin in $\mathbb{R}^2$, then $\mathbb{R}^2/U$ is the set of lines parallel to $U$, and it has dimension $2 - 1 = 1$.
+- If $U$ is a plane through the origin in $\mathbb{R}^3$, then $\mathbb{R}^3/U$ is the set of planes parallel to $U$, and it has dimension $1$.
+- $V/V$ has a single element, so $V/V = \{0\}$. And $\pi : V \to V/\{0\}$ is an isomorphism.
+- Let $U \subseteq \mathcal{P}(\mathbb{R})$ be the subspace of multiples of $x^2 + 1$. Every polynomial can be divided by $x^2 + 1$ with remainder, $p = q(x^2 + 1) + (a + bx)$, so $p + U = (a + bx) + U$. It follows that $1 + U, x + U$ is a basis of $\mathcal{P}(\mathbb{R})/U$, which is $2$-dimensional even though $\mathcal{P}(\mathbb{R})$ is infinite-dimensional. (If you know some ring theory, $\mathbb{R}[x]/(x^2 + 1) \cong \mathbb{C}$, and this example is the underlying vector space.)
+:::
+
+## The First Isomorphism Theorem
+
+The main use of quotients is to turn a map that isn't injective into one that is, by collapsing its kernel.
+
+:::theorem{title="Maps out of a quotient"}
+Let $U$ be a subspace of $V$, and let $T \in \mathcal{L}(V, W)$ with $U \subseteq \ker T$. Then there is a unique linear map $\tilde T : V/U \to W$ with $\tilde T \circ \pi = T$, namely
+
+$$
+\tilde T(v + U) = Tv.
+$$
+:::
+
+:::proof
+*Well defined.* If $v + U = v' + U$, then $v - v' \in U \subseteq \ker T$, so $Tv = Tv'$.
+
+*Linear.* $\tilde T\big(a(v + U) + (w + U)\big) = \tilde T\big((av + w) + U\big) = T(av + w) = a\,Tv + Tw$.
+
+*Unique.* Any $S$ with $S \circ \pi = T$ must satisfy $S(v + U) = S(\pi(v)) = Tv$, since every element of $V/U$ has the form $\pi(v)$.
+:::
+
+In words, a linear map out of $V/U$ is the same thing as a linear map out of $V$ that kills $U$. This is called the **universal property** of the quotient.
+
+:::theorem{title="First isomorphism theorem"}
+Let $T \in \mathcal{L}(V, W)$. Then $\tilde T : V / \ker T \to \operatorname{im} T$, $v + \ker T \mapsto Tv$, is an isomorphism. So
+
+$$
+V / \ker T \cong \operatorname{im} T.
+$$
+:::
+
+:::proof
+By the previous theorem with $U = \ker T$, $\tilde T$ is a well-defined linear map. Its image is $\{Tv : v \in V\} = \operatorname{im} T$, so it is surjective onto $\operatorname{im} T$. If $\tilde T(v + \ker T) = 0$, then $Tv = 0$, so $v \in \ker T$ and $v + \ker T = 0 + \ker T$. So $\tilde T$ is injective.
+:::
+
+If $V$ is finite-dimensional, taking dimensions gives $\dim V - \dim \ker T = \dim \operatorname{im} T$, which is rank–nullity again. But the isomorphism theorem says more, and it holds in infinite dimensions too. If you know groups, rings or modules, this is the same theorem you have seen there, and the proofs are identical.
+
+:::example
+Let $D : \mathcal{P}(\mathbb{R}) \to \mathcal{P}(\mathbb{R})$ be differentiation. Its kernel is the constants and it is surjective, so
+
+$$
+\mathcal{P}(\mathbb{R}) / \{\text{constants}\} \cong \mathcal{P}(\mathbb{R}).
+$$
+
+The isomorphism sends $p + \{\text{constants}\}$ to $p'$. This is the precise sense in which "a polynomial up to an additive constant" is determined by its derivative.
+:::
+
+## Quotients and Complements
+
+If $V = U \oplus W$, then $W$ and $V/U$ should be "the same", since both describe what is left of $V$ after removing $U$.
+
+:::proposition{title="Complements are isomorphic to the quotient"}
+If $V = U \oplus W$, then $W \to V/U$, $w \mapsto w + U$, is an isomorphism.
+:::
+
+:::proof
+This is the restriction of $\pi$ to $W$, so it is linear. Its kernel is $W \cap \ker \pi = W \cap U = \{0\}$. It is surjective: any $v \in V$ can be written as $v = u + w$ with $u \in U$, $w \in W$, and then $v + U = w + U$.
+:::
+
+So all complements of $U$ are isomorphic to each other. But there is an important difference between the two notions. A complement requires a choice, and there are many of them (Part 3). The quotient $V/U$ requires no choices: it is determined by $U$ alone. This is why quotients, rather than complements, are the right notion in more general settings. For modules over a ring, for example, a submodule often has no complement at all, but the quotient always exists.
+
+## What's Next
+
+In Part 12 we study the **dual space** $V^* = \mathcal{L}(V, \mathbb{F})$ of linear functionals on $V$. We will define dual bases and the transpose of a linear map, and prove that the row rank of a matrix equals its column rank.
+
+## Exercises
+
+1. Show that $\mathcal{L}(V_1 \times V_2, W) \cong \mathcal{L}(V_1, W) \times \mathcal{L}(V_2, W)$.
+2. Show that $\mathcal{L}(V, W_1 \times W_2) \cong \mathcal{L}(V, W_1) \times \mathcal{L}(V, W_2)$.
+3. Show that $\mathbb{F}^\infty \times \mathbb{F}^\infty \cong \mathbb{F}^\infty$. So, in infinite dimensions, a space can be isomorphic to a proper part of itself.
+4. Show that $v + U$ is a subspace of $V$ if and only if $v \in U$.
+5. Let $V = \mathbb{F}^4$ and $U = \{x : x_1 = x_2,\ x_3 = x_4\}$. Find a basis of $V/U$.
+6. Suppose $\varphi \in \mathcal{L}(V, \mathbb{F})$ is nonzero. Show that $\dim V / \ker \varphi = 1$, even if $V$ is infinite-dimensional.
+7. Let $A \subseteq \mathbb{R}^n$ be nonempty. Show that $A$ is a translate of a subspace if and only if $\lambda v + (1 - \lambda) w \in A$ for all $v, w \in A$ and $\lambda \in \mathbb{R}$.
+8. **(Second isomorphism theorem.)** Let $U, W$ be subspaces of $V$. Show that $(U + W)/W \cong U/(U \cap W)$. Deduce the formula for $\dim(U + W)$ from Part 6.
+9. **(Third isomorphism theorem.)** Let $U \subseteq W$ be subspaces of $V$. Show that $W/U$ is a subspace of $V/U$, and that $(V/U)/(W/U) \cong V/W$.
