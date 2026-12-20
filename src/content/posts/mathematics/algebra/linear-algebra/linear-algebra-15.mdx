@@ -1,0 +1,259 @@
+---
+title: "Linear Algebra - 15"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-20T23:51:00+02:00
+modDatetime: 2026-12-20T23:51:00+02:00
+description: "Polynomials applied to operators, existence of eigenvalues on complex vector spaces, the minimal polynomial, and invariant subspaces of real operators."
+tags:
+  - mathematics
+  - linear-algebra
+featured: false
+draft: false
+---
+
+## Introduction
+
+An operator can be composed with itself, so we can form $T^2$, $T^3$, and more generally $p(T)$ for any polynomial $p$. This simple idea is surprisingly powerful. In this post we use it to prove that every operator on a nonzero finite-dimensional complex vector space has an eigenvalue, and to define the **minimal polynomial** of an operator, the smallest polynomial that kills it. Its roots are exactly the eigenvalues, and in later posts it will tell us whether an operator is diagonalisable or upper-triangular.
+
+Throughout, $V$ is a vector space over a field $\mathbb{F}$ and $T \in \mathcal{L}(V)$.
+
+## Polynomials Applied to Operators
+
+:::definition{title="Powers of an operator"}
+Define $T^0 = I$ and $T^m = T \circ T^{m - 1}$ for $m \geq 1$. If $T$ is invertible, define $T^{-m} = (T^{-1})^m$.
+:::
+
+Clearly $T^m T^n = T^{m + n}$ and $(T^m)^n = T^{mn}$.
+
+:::definition{title="Polynomial of an operator"}
+For a polynomial $p = a_0 + a_1 z + \dots + a_m z^m \in \mathcal{P}(\mathbb{F})$, define
+
+$$
+p(T) = a_0 I + a_1 T + \dots + a_m T^m \in \mathcal{L}(V).
+$$
+:::
+
+:::example
+Let $D$ be differentiation on $\mathcal{P}(\mathbb{R})$ and $p = z^2 + 2z + 1$. Then $p(D)f = f'' + 2f' + f$. Linear differential equations with constant coefficients are exactly equations of the form $p(D)f = g$.
+:::
+
+:::proposition{title="Polynomials of an operator multiply and commute"}
+The map $p \mapsto p(T)$ from $\mathcal{P}(\mathbb{F})$ to $\mathcal{L}(V)$ is linear, and for all $p, q \in \mathcal{P}(\mathbb{F})$,
+
+$$
+(pq)(T) = p(T)\,q(T) = q(T)\,p(T).
+$$
+:::
+
+:::proof
+Linearity is clear from the definition. For multiplicativity, write $p = \sum_j a_j z^j$ and $q = \sum_k b_k z^k$. Then $pq = \sum_{j, k} a_j b_k z^{j + k}$, so
+
+$$
+(pq)(T) = \sum_{j, k} a_j b_k T^{j + k} = \Big( \sum_j a_j T^j \Big) \Big( \sum_k b_k T^k \Big) = p(T)\,q(T).
+$$
+
+The second equality follows by exchanging $p$ and $q$, since $pq = qp$.
+:::
+
+So any two polynomials in $T$ commute, even though operators in general don't. (If you know some algebra: $p \mapsto p(T)$ is a ring homomorphism $\mathbb{F}[z] \to \mathcal{L}(V)$, and its image is a commutative subalgebra.)
+
+:::proposition{title="Kernels and images of polynomials in T are invariant"}
+For every $p \in \mathcal{P}(\mathbb{F})$, the subspaces $\ker p(T)$ and $\operatorname{im} p(T)$ are invariant under $T$.
+:::
+
+:::proof
+If $p(T)u = 0$, then $p(T)(Tu) = T(p(T)u) = 0$, since $p(T)$ commutes with $T$. If $u = p(T)v$, then $Tu = p(T)(Tv) \in \operatorname{im} p(T)$.
+:::
+
+## Background on Polynomials
+
+We need a few facts about polynomials over a field. They are standard, and we only sketch the proofs.
+
+:::lemma{title="Division with remainder"}
+If $p, s \in \mathcal{P}(\mathbb{F})$ with $s \neq 0$, there are unique $q, r \in \mathcal{P}(\mathbb{F})$ with $p = sq + r$ and $\deg r < \deg s$ (or $r = 0$).
+:::
+
+:::lemma{title="Roots and linear factors"}
+$\lambda \in \mathbb{F}$ is a root of $p$ (that is, $p(\lambda) = 0$) if and only if $p = (z - \lambda)q$ for some polynomial $q$. A nonzero polynomial of degree $m$ has at most $m$ roots.
+:::
+
+:::proof
+Divide $p$ by $z - \lambda$: $p = (z - \lambda)q + r$ with $r$ constant, and evaluating at $\lambda$ gives $r = p(\lambda)$. For the second claim, each root splits off a linear factor and lowers the degree by one.
+:::
+
+:::theorem{title="Fundamental theorem of algebra"}
+Every nonconstant polynomial with complex coefficients has a root in $\mathbb{C}$. Consequently, every nonconstant $p \in \mathcal{P}(\mathbb{C})$ factors as $p = c(z - \lambda_1) \cdots (z - \lambda_m)$.
+:::
+
+This is a theorem of analysis or topology rather than algebra, and we take it as known. Over $\mathbb{R}$ it implies that every nonconstant real polynomial factors into real linear factors and real quadratic factors $z^2 + bz + c$ with $b^2 < 4c$ (the non-real roots come in conjugate pairs).
+
+## Eigenvalues on Complex Vector Spaces
+
+The rotation of $\mathbb{R}^2$ by $90^\circ$ has no eigenvalues (Part 14). Over $\mathbb{C}$, this can't happen.
+
+![The vectors v, Tv, T²v and T³v for the rotation T by 90 degrees, forming a square: T²v = −v](./linear-algebra-15-figures/rotation-krylov.svg)
+
+*Figure 1. For the rotation $T$ by $90^\circ$, the vectors $v, Tv$ are independent, but $T^2 v = -v$. So the polynomial $z^2 + 1$ satisfies $(T^2 + I)v = 0$. Over $\mathbb{R}$ it has no roots, which is why $T$ has no eigenvalues. Over $\mathbb{C}$ it factors as $(z - i)(z + i)$, and the proof below produces an eigenvector from this factorisation.*
+
+:::theorem{title="Existence of eigenvalues"}
+Every operator on a nonzero finite-dimensional complex vector space has an eigenvalue.
+:::
+
+:::proof
+Let $n = \dim V > 0$ and choose $v \neq 0$. The $n + 1$ vectors
+
+$$
+v, Tv, T^2 v, \dots, T^n v
+$$
+
+are linearly dependent, so there is a nonzero polynomial $p$ of degree at most $n$ with $p(T)v = 0$. Choose such a $p$ of smallest possible degree. It is not constant, since $cv \neq 0$ for $c \neq 0$.
+
+By the fundamental theorem of algebra, $p$ has a root $\lambda$, so $p = (z - \lambda)q$ with $\deg q < \deg p$. Then
+
+$$
+0 = p(T)v = (T - \lambda I)\big(q(T)v\big).
+$$
+
+By the minimality of $\deg p$, $q(T)v \neq 0$. So $q(T)v$ is an eigenvector of $T$ with eigenvalue $\lambda$.
+:::
+
+The same proof works over any field in which every nonconstant polynomial has a root, that is, any **algebraically closed** field.
+
+## The Minimal Polynomial
+
+A polynomial is **monic** if its leading coefficient is $1$.
+
+:::theorem{title="Existence and uniqueness of the minimal polynomial"}
+Suppose $V$ is finite-dimensional. There is a unique monic polynomial $p \in \mathcal{P}(\mathbb{F})$ of smallest degree with $p(T) = 0$. Moreover, $\deg p \leq \dim V$.
+:::
+
+:::proof
+*Existence, with the degree bound.* We show by induction on $n = \dim V$ that some monic polynomial of degree at most $n$ kills $T$. If $n = 0$, then $T = 0$ on $V = \{0\}$, and the constant polynomial $1$ works.
+
+Suppose $n > 0$, and choose $u \neq 0$. The list $u, Tu, \dots, T^n u$ is dependent, so there is a smallest $m \geq 1$ with $T^m u \in \operatorname{span}(u, Tu, \dots, T^{m - 1} u)$. Writing $T^m u$ as such a combination gives a monic polynomial $q$ of degree $m$ with $q(T)u = 0$. Then also $q(T)(T^k u) = T^k q(T)u = 0$ for every $k$, so $q(T)$ vanishes on $\operatorname{span}(u, \dots, T^{m - 1}u)$, which has dimension $m$ (by the choice of $m$). Hence $\dim \ker q(T) \geq m$ and
+
+$$
+\dim \operatorname{im} q(T) \leq n - m < n.
+$$
+
+The subspace $W = \operatorname{im} q(T)$ is invariant under $T$. By induction there is a monic polynomial $s$ of degree at most $n - m$ with $s(T|_W) = 0$. Then for every $v \in V$, $(sq)(T)v = s(T)\big(q(T)v\big) = 0$, since $q(T)v \in W$. So $sq$ is a monic polynomial of degree at most $n$ with $(sq)(T) = 0$.
+
+Among all monic polynomials killing $T$, choose one of smallest degree. Its degree is at most $n$.
+
+*Uniqueness.* If $p_1, p_2$ are both monic of the smallest degree $d$ with $p_j(T) = 0$, then $p_1 - p_2$ kills $T$ and has degree less than $d$. If it were nonzero, dividing by its leading coefficient would give a monic polynomial of degree less than $d$ killing $T$, a contradiction. So $p_1 = p_2$.
+:::
+
+:::definition{title="Minimal polynomial"}
+The **minimal polynomial** of $T$ is the unique monic polynomial of smallest degree that satisfies $p(T) = 0$.
+:::
+
+:::proposition{title="Polynomials that kill T"}
+Suppose $V$ is finite-dimensional, $p$ is the minimal polynomial of $T$, and $q \in \mathcal{P}(\mathbb{F})$. Then $q(T) = 0$ if and only if $p$ divides $q$.
+:::
+
+:::proof
+If $q = ps$, then $q(T) = p(T)s(T) = 0$. Conversely, divide: $q = ps + r$ with $\deg r < \deg p$ or $r = 0$. Then $r(T) = q(T) - p(T)s(T) = 0$. By minimality of $p$, $r = 0$.
+:::
+
+(In ring-theoretic language: the polynomials that kill $T$ form an ideal of $\mathbb{F}[z]$, and the minimal polynomial is its monic generator.)
+
+## Computing Minimal Polynomials
+
+:::examples
+- If $T = cI$ and $V \neq \{0\}$, the minimal polynomial is $z - c$.
+- If $T(x, y, z) = (2x, 5y, 8z)$, then $(T - 2I)(T - 5I)(T - 8I)$ kills each standard basis vector, hence is $0$. No polynomial of smaller degree works, since the minimal polynomial must vanish at every eigenvalue (see below). So the minimal polynomial is $(z - 2)(z - 5)(z - 8)$.
+- For the shear $T(x, y) = (x + y, y)$, we have $T - I = \big((x, y) \mapsto (y, 0)\big) \neq 0$ but $(T - I)^2 = 0$. So the minimal polynomial is $(z - 1)^2$.
+- For the rotation $T(x, y) = (-y, x)$, we have $T^2 = -I$, and no polynomial of degree $1$ kills $T$ (that would make $T$ a multiple of $I$). So the minimal polynomial is $z^2 + 1$, over $\mathbb{R}$ or over $\mathbb{C}$.
+- For a **projection**, that is, an operator with $P^2 = P$, the minimal polynomial divides $z^2 - z = z(z - 1)$. It equals $z$ if $P = 0$, $z - 1$ if $P = I$, and $z^2 - z$ otherwise.
+:::
+
+In general, the minimal polynomial can be computed with linear algebra: it is determined by the first power $T^m$ that is a linear combination of $I, T, \dots, T^{m - 1}$. Often a single well-chosen vector is enough.
+
+:::example{title="A companion matrix"}
+Let $T \in \mathcal{L}(\mathbb{F}^5)$ have matrix
+
+$$
+A = \begin{pmatrix} 0 & 0 & 0 & 0 & -3 \\ 1 & 0 & 0 & 0 & 6 \\ 0 & 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0 \end{pmatrix}.
+$$
+
+Then $Te_1 = e_2$, $Te_2 = e_3$, $Te_3 = e_4$, $Te_4 = e_5$ and $Te_5 = -3e_1 + 6e_2$. So $e_k = T^{k - 1} e_1$ and
+
+$$
+T^5 e_1 = Te_5 = -3e_1 + 6Te_1, \qquad \text{that is,} \qquad (T^5 - 6T + 3I)e_1 = 0.
+$$
+
+Applying $T^{k - 1}$ shows that $T^5 - 6T + 3I$ kills every $e_k$, so it is $0$. No polynomial of degree less than $5$ can kill $e_1$, since $e_1, Te_1, \dots, T^4 e_1$ is the standard basis, which is independent. So the minimal polynomial is $z^5 - 6z + 3$.
+
+The same argument shows that every monic polynomial of degree $n$ is the minimal polynomial of some operator on $\mathbb{F}^n$, namely the one given by its **companion matrix**.
+:::
+
+## Eigenvalues Are the Roots of the Minimal Polynomial
+
+:::theorem{title="Eigenvalues and the minimal polynomial"}
+Suppose $V$ is finite-dimensional. The eigenvalues of $T$ are exactly the roots in $\mathbb{F}$ of its minimal polynomial.
+:::
+
+:::proof
+Let $p$ be the minimal polynomial.
+
+If $\lambda$ is an eigenvalue with eigenvector $v$, then $T^k v = \lambda^k v$ for all $k$, so $p(T)v = p(\lambda)v$. Since $p(T) = 0$ and $v \neq 0$, we get $p(\lambda) = 0$.
+
+Conversely, suppose $p(\lambda) = 0$, so $p = (z - \lambda)q$ with $q$ monic of smaller degree. By minimality, $q(T) \neq 0$, so there is $v$ with $w = q(T)v \neq 0$. Then $(T - \lambda I)w = p(T)v = 0$, so $w$ is an eigenvector with eigenvalue $\lambda$.
+:::
+
+This gives another proof that an operator on an $n$-dimensional space has at most $n$ eigenvalues, since its minimal polynomial has degree at most $n$.
+
+:::corollary{title="Invertibility and the constant term"}
+Suppose $V$ is finite-dimensional, and let $p = z^m + a_{m - 1} z^{m - 1} + \dots + a_0$ be the minimal polynomial of $T$. Then $T$ is invertible if and only if $a_0 \neq 0$, and in that case
+
+$$
+T^{-1} = -\frac{1}{a_0}\big( T^{m - 1} + a_{m - 1} T^{m - 2} + \dots + a_1 I \big).
+$$
+:::
+
+:::proof
+$T$ is not invertible $\iff 0$ is an eigenvalue $\iff p(0) = 0 \iff a_0 = 0$. If $a_0 \neq 0$, the equation $p(T) = 0$ can be rewritten as $T\big(T^{m - 1} + \dots + a_1 I\big) = -a_0 I$, which gives the formula.
+:::
+
+So the inverse of an invertible operator is always a polynomial in the operator.
+
+:::proposition{title="Restrictions"}
+If $U$ is invariant under $T$, then the minimal polynomial of $T|_U$ divides the minimal polynomial of $T$.
+:::
+
+:::proof
+If $p$ is the minimal polynomial of $T$, then $p(T|_U) = p(T)|_U = 0$. Apply the proposition on polynomials that kill an operator to $T|_U$.
+:::
+
+## Invariant Subspaces on Real Vector Spaces
+
+Over $\mathbb{R}$, an operator may have no eigenvalues, so no invariant lines. But it always has an invariant subspace of dimension $1$ or $2$.
+
+:::theorem{title="Small invariant subspaces over the reals"}
+Every operator on a nonzero finite-dimensional real vector space has an invariant subspace of dimension $1$ or $2$.
+:::
+
+:::proof
+Let $p$ be the minimal polynomial. It has degree at least $1$, so it has an irreducible real factor $r$ of degree $1$ or $2$: $p = rs$. By minimality $s(T) \neq 0$, so there is $v$ with $w = s(T)v \neq 0$, and $r(T)w = p(T)v = 0$.
+
+If $r = z - \lambda$, then $w$ is an eigenvector and $\operatorname{span}(w)$ is invariant. If $r = z^2 + bz + c$, then $T^2 w = -bTw - cw$, so $\operatorname{span}(w, Tw)$ is invariant under $T$, and it has dimension $1$ or $2$.
+:::
+
+The plane spanned by $v$ and $Tv$ in Figure 1 is an example: there $r = z^2 + 1$.
+
+## What's Next
+
+In Part 16 we show that every operator on a finite-dimensional complex vector space has an **upper-triangular** matrix with respect to some basis, and we characterise, over any field, the operators that do in terms of the minimal polynomial.
+
+## Exercises
+
+1. Find the minimal polynomial of the operator on $\mathbb{F}^3$ with matrix $\begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix}$.
+2. Suppose $T^2 = I$ and $2 \neq 0$ in $\mathbb{F}$. Show that $V = E(1, T) \oplus E(-1, T)$. *Hint:* $v = \tfrac12(v + Tv) + \tfrac12(v - Tv)$. What goes wrong over $\mathbb{F}_2$?
+3. Suppose $T$ is invertible with minimal polynomial $p$ of degree $m$. Show that the minimal polynomial of $T^{-1}$ is $\frac{1}{p(0)} z^m p(1/z)$.
+4. Show that $\dim \operatorname{span}(I, T, T^2, \dots)$ equals the degree of the minimal polynomial of $T$.
+5. Show that $T$ and its dual $T'$ (Part 12) have the same minimal polynomial.
+6. Find the minimal polynomial of differentiation on $\mathcal{P}_m(\mathbb{R})$. Then find the minimal polynomial of the formal derivative on $\mathcal{P}_m(\mathbb{F}_p)$. *Hint:* the $p$-th derivative of $x^k$ is $k(k - 1)\cdots(k - p + 1)\,x^{k - p}$.
+7. Find an operator on $\mathbb{R}^4$ with no (real) eigenvalues. What are the possible minimal polynomials of such an operator?
+8. Show that every operator on an odd-dimensional real vector space has an eigenvalue. *Hint:* argue by induction using the theorem on small invariant subspaces and the quotient operator.
+9. Suppose $\mathbb{F} = \mathbb{C}$, $T^4 = I$ and $T$ has no eigenvalue equal to $1$ or $-1$. Show that $T^2 = -I$.
+10. Show that the minimal polynomial of the companion matrix of $a_0 + a_1 z + \dots + a_{n - 1} z^{n - 1} + z^n$ is that polynomial.
