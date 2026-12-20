@@ -1,0 +1,162 @@
+---
+title: "Linear Algebra - 1"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-20T22:00:00+02:00
+modDatetime: 2026-12-20T22:00:00+02:00
+description: "Geometric vectors: arrows in the plane and in space, and the rules that lead to the definition of a vector space."
+tags:
+  - mathematics
+  - linear-algebra
+featured: false
+draft: false
+---
+
+## Introduction
+
+This is the first post in a series on linear algebra, at roughly the level of Axler's *Linear Algebra Done Right*, Friedberg, Insel and Spence's *Linear Algebra*, and Treil's *Linear Algebra Done Wrong*. We will mostly follow Axler's order of topics, working over an arbitrary field wherever possible.
+
+Before giving any abstract definitions, this post looks at the objects that motivate them: vectors as arrows in the plane and in space. Everything here is informal. The goal is to see where the axioms of a vector space come from, so that when we state them in Part 2 they look like a list of facts we already know rather than an arbitrary list of rules.
+
+## Table of contents
+
+## Arrows
+
+A **geometric vector** in the plane (or in space) is a directed line segment, an arrow, determined by two pieces of data: a *length* and a *direction*. Displacements, velocities and forces are the standard physical examples: "move 3 metres north-east" or "push with 10 newtons straight down".
+
+The important convention is that an arrow does not remember where it starts. Two arrows with the same length and the same direction represent the *same* vector, wherever they are drawn.
+
+![Three parallel arrows of equal length labelled v, and a fourth arrow w pointing in a different direction](./linear-algebra-1-figures/geometric-vectors-arrows.svg)
+
+*Figure 1. The three orange arrows are all the same vector $v$. The blue arrow $w$ is a different vector.*
+
+Because of this, we can always slide a vector so that it starts at a fixed point $O$, the origin. Its tip is then a point, and conversely every point $P$ determines the vector $\overrightarrow{OP}$. If we also choose coordinate axes, each vector in the plane gets coordinates $(a, b)$, and each vector in space gets coordinates $(a, b, c)$.
+
+Note that the coordinates depend on the choice of axes, but the arrow does not. This distinction between a vector and its coordinates comes back later in the series, when we discuss bases and change of basis.
+
+## Adding Vectors
+
+To add $u$ and $v$, put the tail of $v$ at the tip of $u$. The sum $u + v$ is the arrow from the tail of $u$ to the tip of $v$. Equivalently, draw $u$ and $v$ from the same point and complete the parallelogram: $u + v$ is its diagonal. This is the **parallelogram law**, and it is exactly how forces acting on an object combine.
+
+![Parallelogram with sides u and v starting at O, and the diagonal u + v](./linear-algebra-1-figures/geometric-vectors-parallelogram.svg)
+
+*Figure 2. The parallelogram law. Going along $u$ then $v$, or along $v$ then $u$, ends at the same point.*
+
+In coordinates, addition is done componentwise:
+
+$$
+(a_1, a_2) + (b_1, b_2) = (a_1 + b_1,\, a_2 + b_2).
+$$
+
+## Scaling Vectors
+
+Given a real number $t$ and a vector $v$, the **scalar multiple** $tv$ is the vector whose length is $|t|$ times the length of $v$. It points in the same direction as $v$ if $t > 0$ and in the opposite direction if $t < 0$, and $0v$ is the zero vector.
+
+![Arrows v, 2v, one half v and minus v, all parallel](./linear-algebra-1-figures/geometric-vectors-scaling.svg)
+
+*Figure 3. Scalar multiples of $v$. Multiplying by $2$ doubles the length, by $\tfrac12$ halves it, and by $-1$ reverses the direction.*
+
+In coordinates, $t(a_1, a_2) = (ta_1, ta_2)$.
+
+## The Rules
+
+The two operations satisfy the following rules, for all vectors $u, v, w$ and all real numbers $a, b$:
+
+1. $u + v = v + u$.
+2. $(u + v) + w = u + (v + w)$.
+3. There is a vector $0$ with $v + 0 = v$ for every $v$.
+4. For every $v$ there is a vector $-v$ with $v + (-v) = 0$.
+5. $1v = v$.
+6. $(ab)v = a(bv)$.
+7. $a(u + v) = au + av$.
+8. $(a + b)v = av + bv$.
+
+Each rule has a geometric reason:
+
+- **Rule 1** is the parallelogram law (Figure 2). The two routes around the parallelogram end at the same corner.
+- **Rule 2** says that when we place three arrows tip to tail, the arrow from start to finish doesn't depend on how we group them. That is why we can write $u + v + w$ without brackets (Figure 4).
+- **Rule 3**: the zero vector is the arrow of length zero, a single point.
+- **Rule 4**: $-v$ is $v$ with its direction reversed. Going along $v$ and then back along $-v$ returns to the start.
+- **Rules 5 and 6** say that stretching by $b$ and then by $a$ is the same as stretching by $ab$, and that stretching by $1$ does nothing.
+- **Rule 7** says that scaling a whole parallelogram by $a$ gives the parallelogram on $au$ and $av$. This is similar triangles.
+- **Rule 8** says that placing $av$ and $bv$ tip to tail along the same line gives $(a + b)v$.
+
+![Three arrows u, v, w placed tip to tail, with the partial sums u + v and v + w dashed and the total u + v + w](./linear-algebra-1-figures/geometric-vectors-associativity.svg)
+
+*Figure 4. Associativity. Whether we first form $u + v$ and then add $w$, or first form $v + w$ and then add it to $u$, the result is the same arrow $u + v + w$.*
+
+In coordinates, each rule reduces to a property of real numbers. For example, Rule 7 in the plane is
+
+$$
+a\big((u_1, u_2) + (v_1, v_2)\big) = (a(u_1 + v_1),\, a(u_2 + v_2)) = (au_1 + av_1,\, au_2 + av_2) = a(u_1, u_2) + a(v_1, v_2),
+$$
+
+which is just the distributive law in $\mathbb{R}$, used once in each coordinate.
+
+These eight rules will become the axioms of a vector space in Part 2.
+
+## Lines and Planes Through the Origin
+
+Addition and scaling are already enough to describe the most basic geometric objects.
+
+**Lines.** If $v \neq 0$, the set of all multiples of $v$,
+
+$$
+\{\, tv : t \in \mathbb{R} \,\},
+$$
+
+is the line through the origin in the direction of $v$. Translating it by a vector $p$ gives the line $\{\, p + tv : t \in \mathbb{R} \,\}$ through the tip of $p$, parallel to the first.
+
+![A line through the origin made of multiples of v, and a parallel dashed line through the point p](./linear-algebra-1-figures/geometric-vectors-lines.svg)
+
+*Figure 5. The line through $O$ in the direction of $v$, and the parallel line through $p$.*
+
+**Planes.** If $u$ and $v$ are vectors in space that are not parallel, then
+
+$$
+\{\, su + tv : s, t \in \mathbb{R} \,\}
+$$
+
+is the plane through the origin containing $u$ and $v$. Each point of the plane is reached by going $s$ units along $u$ and then $t$ units along $v$.
+
+![A plane through the origin in three-dimensional space, containing the vectors u and v and the point su + tv](./linear-algebra-1-figures/geometric-vectors-plane.svg)
+
+*Figure 6. The plane spanned by $u$ and $v$. Every point of it has the form $su + tv$.*
+
+**Example.** Consider the plane $x - y + 2z = 0$ in $\mathbb{R}^3$. The vectors $u = (1, 1, 0)$ and $v = (-2, 0, 1)$ both lie in it, and they are not parallel. Every point of the plane can be written as
+
+$$
+s(1, 1, 0) + t(-2, 0, 1) = (s - 2t,\, s,\, t).
+$$
+
+To see this, note that a point $(x, y, z)$ on the plane satisfies $x = y - 2z$, so it equals $(y - 2z, y, z)$, which is the expression above with $s = y$ and $t = z$.
+
+A few ideas from later posts are already visible here:
+
+- **Span.** The line and the plane are the sets of all combinations of a few given vectors. This is the *span* of those vectors, covered in Part 4.
+- **Independence.** The condition "not parallel" is what makes $u$ and $v$ give a plane instead of collapsing to a line. In general this is *linear independence*.
+- **Dimension.** A line needs one parameter and a plane needs two. Making this count precise is the theory of *dimension*.
+- **Subspaces.** A line or plane *through the origin* is closed under addition and scaling: sums and multiples of vectors in it stay in it. The parallel line $\{\, p + tv \,\}$ is not, since it doesn't even contain $0$. Sets closed under the operations will be called *subspaces*.
+
+## Beyond Arrows
+
+Arrows aren't the only objects that can be added and scaled in a way that satisfies the eight rules:
+
+- **Lists of numbers.** $\mathbb{R}^n$, the set of $n$-tuples $(a_1, \dots, a_n)$, with componentwise operations. For $n \geq 4$ there is no picture, but the rules hold exactly as in the plane.
+- **Polynomials.** We can add $x^2 + 1$ and $2x - 3$ to get $x^2 + 2x - 2$, and we can multiply a polynomial by a number.
+- **Functions.** For $f, g : \mathbb{R} \to \mathbb{R}$, define $(f + g)(x) = f(x) + g(x)$ and $(tf)(x) = t f(x)$.
+- **Solutions of homogeneous linear equations.** If $(x, y, z)$ and $(x', y', z')$ both satisfy $x - y + 2z = 0$, so do their sum and every multiple of them. This fails for $x - y + 2z = 1$.
+- **Solutions of linear differential equations.** If $f'' + f = 0$ and $g'' + g = 0$, then $(af + bg)'' + (af + bg) = 0$. So every function $a \sin x + b \cos x$ is a solution.
+
+None of these objects have an obvious length or direction, but almost everything we will prove depends only on the eight rules. That is the reason to abstract. In Part 2 we will define a **vector space** as any set with an addition and a scalar multiplication satisfying the eight rules, and then everything we prove applies to all of these examples at once.
+
+Two things are deliberately left out of the definition:
+
+- **Lengths and angles.** Arrows have them, and the dot product measures them, but most of linear algebra doesn't need them. They return as *inner products* in the later part of the series.
+- **The real numbers.** Nothing in the eight rules needs the scalars to be real. They make sense for scalars in $\mathbb{Q}$, $\mathbb{C}$, or a finite field $\mathbb{F}_p$, so in Part 2 the scalars will come from an arbitrary field $\mathbb{F}$.
+
+## Exercises
+
+1. Using coordinates, check Rules 2 and 8 for vectors in $\mathbb{R}^2$.
+2. Draw a picture explaining Rule 7 using similar triangles.
+3. Write the plane $2x + y - z = 0$ in the form $\{\, su + tv : s, t \in \mathbb{R} \,\}$.
+4. Show that the set of solutions of $x - y + 2z = 1$ is not closed under addition, but that the difference of two solutions always lies in the plane $x - y + 2z = 0$.
