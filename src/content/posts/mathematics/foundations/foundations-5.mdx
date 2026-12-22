@@ -1,0 +1,292 @@
+---
+title: "Foundations - 5"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-22T17:05:00+02:00
+modDatetime: 2026-12-22T17:05:00+02:00
+description: "Images and preimages of subsets, how they behave under unions, intersections and complements, and the fibers of a map."
+tags:
+  - mathematics
+  - foundations
+featured: false
+draft: false
+---
+
+## Introduction
+
+A map $f \colon X \to Y$ sends elements of $X$ to elements of $Y$. In this post we let it act on *subsets*. A subset of $X$ can be pushed forward to $Y$, which gives its image, and a subset of $Y$ can be pulled back to $X$, which gives its preimage.
+
+The two operations look symmetric, but they aren't. Preimages respect unions, intersections and complements, while images in general only respect unions. At the end we look at the preimages of single elements, the fibers, which cut $X$ into disjoint pieces.
+
+## Images and Preimages
+
+:::definition{title="Image and preimage"}
+Let $f \colon X \to Y$ be a map.
+
+1. The **image** of a subset $A \subseteq X$ is
+$$
+f(A) = \{ f(x) : x \in A \} \subseteq Y.
+$$
+2. The **preimage** of a subset $B \subseteq Y$ is
+$$
+f^{-1}(B) = \{ x \in X : f(x) \in B \} \subseteq X.
+$$
+
+The set $f(X)$ of all values of $f$ is called the **image of $f$**.
+:::
+
+Written out in terms of elements, the definitions say:
+
+$$
+\begin{aligned}
+y \in f(A) &\iff \text{there is an } x \in A \text{ with } f(x) = y, \\
+x \in f^{-1}(B) &\iff f(x) \in B.
+\end{aligned}
+$$
+
+![Two copies of a map from four elements to four elements: on the left a subset A of X and its image, on the right a subset B of Y and its preimage](./foundations-5-figures/images-definition.svg)
+
+*Figure 1. Left: the image $f(A)$ consists of the endpoints of the arrows that start in $A$. Right: the preimage $f^{-1}(B)$ consists of the starting points of the arrows that end in $B$. Not every element of $B$ needs to be hit.*
+
+:::remark{title="Notation"}
+The preimage $f^{-1}(B)$ is defined for *every* map $f$. The notation doesn't mean that $f$ has an inverse. If $f$ is bijective, then $f^{-1}(B)$ could also mean the image of $B$ under the inverse map $f^{-1} \colon Y \to X$. Fortunately, both readings give the same set (Exercise 3).
+:::
+
+:::example{title="Squaring"}
+Let $f \colon \mathbb{R} \to \mathbb{R}$, $f(x) = x^2$. Then:
+
+- $f([-1, 2]) = [0, 4]$. This is not the interval between $f(-1) = 1$ and $f(2) = 4$, since $0 \in [-1, 2]$ has the value $0$.
+- $f^{-1}([1, 4]) = [-2, -1] \cup [1, 2]$.
+- $f^{-1}([-4, -1]) = \emptyset$, although $[-4, -1] \neq \emptyset$.
+- $f(\mathbb{R}) = \{ y \in \mathbb{R} : y \geq 0 \}$.
+:::
+
+![The parabola y = x squared, with the interval from 1 to 4 on the vertical axis and its preimage, two intervals, on the horizontal axis](./foundations-5-figures/images-square.svg)
+
+*Figure 2. The preimage of $[1, 4]$ under $x \mapsto x^2$ consists of two intervals.*
+
+A map $f \colon X \to Y$ is surjective exactly when $f(X) = Y$. If it isn't surjective, we can make it so by shrinking the codomain.
+
+:::proposition{title="Factoring through the image"}
+Every map $f \colon X \to Y$ is a composition $f = \iota \circ p$, where $p \colon X \to f(X)$ is surjective and $\iota \colon f(X) \to Y$ is injective.
+:::
+
+:::proof
+Let $p(x) = f(x)$, and let $\iota$ be the inclusion map $\iota(y) = y$. Then $\iota(p(x)) = f(x)$ for all $x \in X$. The map $p$ is surjective by the definition of $f(X)$, and the inclusion $\iota$ is injective.
+:::
+
+## Going Back and Forth
+
+The following observation connects images and preimages, and it makes many proofs short.
+
+:::lemma{title="Moving between X and Y"}
+Let $f \colon X \to Y$ be a map, and let $A \subseteq X$ and $B \subseteq Y$. Then
+
+$$
+f(A) \subseteq B \iff A \subseteq f^{-1}(B).
+$$
+:::
+
+:::proof
+Both sides say that $f(x) \in B$ for every $x \in A$.
+:::
+
+Both operations also preserve inclusions. If $A \subseteq A' \subseteq X$, then $f(A) \subseteq f(A')$, and if $B \subseteq B' \subseteq Y$, then $f^{-1}(B) \subseteq f^{-1}(B')$.
+
+What happens if we push a subset forward and then pull it back, or the other way around? We don't always return to where we started.
+
+:::proposition{title="Image of a preimage, preimage of an image"}
+Let $f \colon X \to Y$ be a map, and let $A \subseteq X$ and $B \subseteq Y$. Then:
+
+1. $A \subseteq f^{-1}(f(A))$.
+2. $f(f^{-1}(B)) = B \cap f(X)$. In particular, $f(f^{-1}(B)) \subseteq B$.
+:::
+
+:::proof
+1. We have $f(A) \subseteq f(A)$. By the lemma, with $B = f(A)$, this says that $A \subseteq f^{-1}(f(A))$.
+2. Let $y \in f(f^{-1}(B))$. Then $y = f(x)$ for some $x \in f^{-1}(B)$. So $y = f(x) \in B$, and also $y \in f(X)$. Conversely, let $y \in B \cap f(X)$. Then $y = f(x)$ for some $x \in X$. Since $f(x) = y \in B$, we have $x \in f^{-1}(B)$, so $y \in f(f^{-1}(B))$.
+:::
+
+![A map where the subset A of X has two elements, and a third element outside A has the same value as one of them](./foundations-5-figures/images-back-and-forth.svg)
+
+*Figure 3. The set $f^{-1}(f(A))$ can be larger than $A$. It also contains every element that has the same value as some element of $A$.*
+
+Equality holds for all subsets exactly when the map is injective or surjective, respectively.
+
+:::proposition{title="Injective and surjective maps"}
+Let $f \colon X \to Y$ be a map. Then:
+
+1. $f$ is injective if and only if $f^{-1}(f(A)) = A$ for every $A \subseteq X$.
+2. $f$ is surjective if and only if $f(f^{-1}(B)) = B$ for every $B \subseteq Y$.
+:::
+
+:::proof
+1. Suppose $f$ is injective, and let $x \in f^{-1}(f(A))$. Then $f(x) \in f(A)$, so $f(x) = f(a)$ for some $a \in A$. Since $f$ is injective, $x = a \in A$. This shows $f^{-1}(f(A)) \subseteq A$, and the other inclusion always holds.
+
+   Conversely, suppose the equality holds for every $A$, and let $f(x) = f(x')$. Take $A = \{x\}$. Then $f(x') = f(x) \in f(A)$, so $x' \in f^{-1}(f(A)) = \{x\}$. So $x' = x$.
+2. If $f$ is surjective, then $f(X) = Y$, so $f(f^{-1}(B)) = B \cap Y = B$. Conversely, suppose the equality holds for every $B$, and take $B = Y$. Then $Y = f(f^{-1}(Y)) = f(X)$, so $f$ is surjective.
+:::
+
+## Unions, Intersections and Complements
+
+Preimages respect all the operations on sets.
+
+:::theorem{title="Preimages and set operations"}
+Let $f \colon X \to Y$ be a map, let $B \subseteq Y$, and let $(B_i)_{i \in I}$ be a family of subsets of $Y$ with $I \neq \emptyset$. Then:
+
+1. $\displaystyle f^{-1}\Big( \bigcup_{i \in I} B_i \Big) = \bigcup_{i \in I} f^{-1}(B_i)$.
+2. $\displaystyle f^{-1}\Big( \bigcap_{i \in I} B_i \Big) = \bigcap_{i \in I} f^{-1}(B_i)$.
+3. $f^{-1}(Y \setminus B) = X \setminus f^{-1}(B)$.
+:::
+
+:::proof
+Let $x \in X$. In each case we translate the condition on $x$ into a condition on $f(x)$ and back.
+
+1. $x$ lies in the left-hand side if and only if $f(x) \in B_i$ for some $i$, that is, $x \in f^{-1}(B_i)$ for some $i$.
+2. $x$ lies in the left-hand side if and only if $f(x) \in B_i$ for all $i$, that is, $x \in f^{-1}(B_i)$ for all $i$.
+3. $x$ lies in the left-hand side if and only if $f(x) \notin B$, that is, $x \notin f^{-1}(B)$.
+:::
+
+For images, only the statement about unions survives.
+
+:::theorem{title="Images and set operations"}
+Let $f \colon X \to Y$ be a map, let $A \subseteq X$, and let $(A_i)_{i \in I}$ be a family of subsets of $X$ with $I \neq \emptyset$. Then:
+
+1. $\displaystyle f\Big( \bigcup_{i \in I} A_i \Big) = \bigcup_{i \in I} f(A_i)$.
+2. $\displaystyle f\Big( \bigcap_{i \in I} A_i \Big) \subseteq \bigcap_{i \in I} f(A_i)$.
+3. $f(X) \setminus f(A) \subseteq f(X \setminus A)$.
+:::
+
+:::proof
+1. An element $y$ lies in the left-hand side if and only if $y = f(x)$ for some $x$ that lies in some $A_i$. This says exactly that $y \in f(A_i)$ for some $i$.
+2. Let $y = f(x)$ with $x \in \bigcap_{i \in I} A_i$. Then $x \in A_i$ for every $i$, so $y \in f(A_i)$ for every $i$.
+3. Let $y \in f(X) \setminus f(A)$. Then $y = f(x)$ for some $x \in X$. If $x$ were in $A$, then $y$ would be in $f(A)$. So $x \in X \setminus A$, and $y \in f(X \setminus A)$.
+:::
+
+:::example{title="The inclusions can be strict"}
+Let $X = \{1, 2\}$ and $Y = \{y\}$, and let $f \colon X \to Y$ be the only possible map. Let $A_1 = \{1\}$ and $A_2 = \{2\}$. Then
+
+$$
+f(A_1 \cap A_2) = f(\emptyset) = \emptyset, \qquad f(A_1) \cap f(A_2) = \{y\} \cap \{y\} = \{y\}.
+$$
+
+Similarly, $f(X) \setminus f(A_1) = \emptyset$, but $f(X \setminus A_1) = f(\{2\}) = \{y\}$.
+:::
+
+![Two elements 1 and 2 in disjoint subsets A1 and A2 of X, both sent to the same element y](./foundations-5-figures/images-intersection.svg)
+
+*Figure 4. The sets $A_1$ and $A_2$ are disjoint, but their images are not.*
+
+The difference between the two theorems comes from the definitions. To decide whether $x \in f^{-1}(B)$, we look at the single element $f(x)$. To decide whether $y \in f(A)$, we have to find *some* $x \in A$ with $f(x) = y$. If $y$ lies in both $f(A_1)$ and $f(A_2)$, the two sets may provide different elements $x_1$ and $x_2$, and neither needs to lie in $A_1 \cap A_2$. For an injective map this can't happen.
+
+:::proposition{title="Injective maps and intersections"}
+A map $f \colon X \to Y$ is injective if and only if
+
+$$
+f(A_1 \cap A_2) = f(A_1) \cap f(A_2) \qquad \text{for all } A_1, A_2 \subseteq X.
+$$
+:::
+
+:::proof
+Suppose $f$ is injective, and let $y \in f(A_1) \cap f(A_2)$. Then $y = f(x_1) = f(x_2)$ with $x_1 \in A_1$ and $x_2 \in A_2$. Since $f$ is injective, $x_1 = x_2$, and this element lies in $A_1 \cap A_2$. So $y \in f(A_1 \cap A_2)$. The other inclusion always holds.
+
+Conversely, suppose the equality holds for all subsets, and let $x_1 \neq x_2$ in $X$. Take $A_1 = \{x_1\}$ and $A_2 = \{x_2\}$. Then $\{f(x_1)\} \cap \{f(x_2)\} = f(\emptyset) = \emptyset$, so $f(x_1) \neq f(x_2)$.
+:::
+
+Finally, both operations are compatible with composition. Note that the order is reversed for preimages.
+
+:::proposition{title="Composition"}
+Let $f \colon X \to Y$ and $g \colon Y \to Z$ be maps, and let $A \subseteq X$ and $C \subseteq Z$. Then
+
+$$
+(g \circ f)(A) = g(f(A)), \qquad (g \circ f)^{-1}(C) = f^{-1}(g^{-1}(C)).
+$$
+:::
+
+:::proof
+The first set consists of all $g(f(x))$ with $x \in A$, and so does $g(f(A))$. For the second,
+
+$$
+x \in (g \circ f)^{-1}(C) \iff g(f(x)) \in C \iff f(x) \in g^{-1}(C) \iff x \in f^{-1}(g^{-1}(C)).
+$$
+:::
+
+## Fibers
+
+:::definition{title="Fiber"}
+Let $f \colon X \to Y$ be a map and let $y \in Y$. The **fiber** of $f$ over $y$ is the preimage of $\{y\}$,
+
+$$
+f^{-1}(y) = \{ x \in X : f(x) = y \}.
+$$
+:::
+
+We write $f^{-1}(y)$ instead of $f^{-1}(\{y\})$. It is a subset of $X$, and in general not an element.
+
+![A set X drawn above a set Y of four elements, with the elements of X grouped in columns over the element they are sent to](./foundations-5-figures/images-fibers.svg)
+
+*Figure 5. The fibers of a map $f \colon X \to Y$. The fiber over $y_3$ is empty, since $y_3$ is not a value of $f$.*
+
+The three basic properties of maps are statements about the size of the fibers.
+
+:::proposition{title="Fibers and the three properties"}
+A map $f \colon X \to Y$ is
+
+1. injective if and only if every fiber has at most one element;
+2. surjective if and only if every fiber has at least one element;
+3. bijective if and only if every fiber has exactly one element.
+:::
+
+:::proof
+1. Two different elements of the same fiber are two different elements of $X$ with the same value. So $f$ is injective exactly when no fiber contains two different elements.
+2. The fiber over $y$ is nonempty exactly when $y = f(x)$ for some $x \in X$.
+3. This follows from 1 and 2.
+:::
+
+Figure 5 also suggests that the fibers divide $X$ into separate pieces.
+
+:::proposition{title="The fibers cut up the domain"}
+Let $f \colon X \to Y$ be a map. Then every element of $X$ lies in exactly one fiber of $f$. In other words,
+
+$$
+X = \bigcup_{y \in Y} f^{-1}(y),
+$$
+
+and $f^{-1}(y) \cap f^{-1}(y') = \emptyset$ if $y \neq y'$.
+:::
+
+:::proof
+An element $x \in X$ lies in the fiber over $y$ if and only if $f(x) = y$. So it lies in the fiber over $f(x)$ and in no other.
+:::
+
+If $X$ and $Y$ are finite, it follows that the number of elements of $X$ is the sum of the numbers of elements of the fibers. This is a useful way to count: sort the elements by their value, and count each group.
+
+:::examples{title="Fibers"}
+- Let $p \colon X \times Y \to X$, $p(x, y) = x$, be the projection. The fiber over $x$ is $\{x\} \times Y$, a copy of $Y$.
+- Let $f \colon \mathbb{Z} \to \{0, 1\}$ send even numbers to $0$ and odd numbers to $1$. The fibers are the set of even numbers and the set of odd numbers.
+- Let $f \colon \mathbb{R}^2 \to \mathbb{R}$, $f(a, b) = a^2 + b^2$. For $r > 0$, the fiber over $r^2$ is the circle of radius $r$ around the origin. The fiber over $0$ is $\{(0, 0)\}$, and the fibers over negative numbers are empty.
+:::
+
+![Concentric circles around the origin in the plane, labelled with the values 1, 4 and 9](./foundations-5-figures/images-circles.svg)
+
+*Figure 6. Some fibers of $f(a, b) = a^2 + b^2$. Every point other than the origin lies on exactly one circle of this kind.*
+
+Every preimage is built from fibers: for $B \subseteq Y$ we have
+
+$$
+f^{-1}(B) = \bigcup_{y \in B} f^{-1}(y).
+$$
+
+This follows from the theorem on preimages, since $B$ is the union of the sets $\{y\}$ with $y \in B$. If $B = \emptyset$, both sides are empty.
+
+## Exercises
+
+1. Let $f \colon \{1, 2, 3, 4\} \to \{a, b, c\}$ be given by $f(1) = f(2) = a$, $f(3) = b$ and $f(4) = a$. Find $f(\{1, 3\})$, $f^{-1}(\{a, c\})$, $f^{-1}(f(\{1\}))$ and all fibers of $f$.
+2. Let $f \colon \mathbb{R} \to \mathbb{R}$, $f(x) = |x - 1|$. Find $f([0, 3])$, $f^{-1}([1, 2])$ and $f^{-1}(0)$.
+3. Let $f \colon X \to Y$ be bijective with inverse $g$, and let $B \subseteq Y$. Show that the preimage of $B$ under $f$ equals the image of $B$ under $g$.
+4. Show that $f(A) = \emptyset$ if and only if $A = \emptyset$. For which $B$ is $f^{-1}(B) = \emptyset$?
+5. Show that $f(A \cap f^{-1}(B)) = f(A) \cap B$ for all $A \subseteq X$ and $B \subseteq Y$.
+6. Show that $f(f^{-1}(f(A))) = f(A)$ and $f^{-1}(f(f^{-1}(B))) = f^{-1}(B)$.
+7. Show that $f$ is bijective if and only if $f(X \setminus A) = Y \setminus f(A)$ for every $A \subseteq X$.
+8. Show that $f^{-1}(f(A))$ is the union of all fibers of $f$ that contain an element of $A$.
+9. Describe the fibers of the maps $\mathbb{R}^2 \to \mathbb{R}$ given by $(a, b) \mapsto a - b$ and $(a, b) \mapsto ab$. Draw a few of them.
+10. A map $f \colon X \to Y$ gives maps $f_* \colon \mathcal{P}(X) \to \mathcal{P}(Y)$, $f_*(A) = f(A)$, and $f^* \colon \mathcal{P}(Y) \to \mathcal{P}(X)$, $f^*(B) = f^{-1}(B)$. Show that the following are equivalent: (a) $f$ is surjective, (b) $f_*$ is surjective, (c) $f^*$ is injective.
