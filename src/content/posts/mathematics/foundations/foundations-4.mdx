@@ -1,0 +1,334 @@
+---
+title: "Foundations - 4"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-22T16:50:00+02:00
+modDatetime: 2026-12-22T16:50:00+02:00
+description: "Maps between sets, graphs, composition, injective, surjective and bijective maps, inverses, and one-sided inverses."
+tags:
+  - mathematics
+  - foundations
+featured: false
+draft: false
+---
+
+## Introduction
+
+Sets on their own are static. To compare two sets, or to move from one to the other, we use maps. In this post we define maps and their composition, and then study three properties a map can have: being injective, surjective or bijective. The main result is that the bijective maps are exactly the maps that can be undone.
+
+## Maps
+
+:::definition{title="Map"}
+Let $X$ and $Y$ be sets. A **map** (or **function**) $f \colon X \to Y$ assigns to every element $x \in X$ exactly one element $f(x) \in Y$. The set $X$ is the **domain** of $f$, and $Y$ is the **codomain**. We write $x \mapsto f(x)$ to say what $f$ does to an element.
+:::
+
+There are two requirements here: every $x \in X$ gets a value, and it gets only one. Nothing is required of the elements of $Y$. Some may be hit several times and others not at all.
+
+![Three arrow diagrams from a set X to a set Y: a map, a diagram where one element of X has no arrow, and a diagram where one element of X has two arrows](./foundations-4-figures/maps-definition.svg)
+
+*Figure 1. Left: a map. Middle: not a map, since one element of $X$ has no value. Right: not a map, since one element of $X$ has two values.*
+
+:::examples{title="Basic maps"}
+Let $X$ and $Y$ be sets.
+
+- The **identity map** $\operatorname{id}_X \colon X \to X$ is given by $\operatorname{id}_X(x) = x$.
+- If $A \subseteq X$, the **inclusion map** $\iota \colon A \to X$ is given by $\iota(a) = a$.
+- For a fixed $y_0 \in Y$, the **constant map** $X \to Y$ is given by $x \mapsto y_0$.
+- The **projections** $X \times Y \to X$ and $X \times Y \to Y$ are given by $(x, y) \mapsto x$ and $(x, y) \mapsto y$.
+- If $f \colon X \to Y$ is a map and $A \subseteq X$, the **restriction** $f|_A \colon A \to Y$ is given by $f|_A(a) = f(a)$.
+:::
+
+:::examples{title="Non-examples"}
+- The rule $x \mapsto \frac1x$ is not a map $\mathbb{R} \to \mathbb{R}$, since $0$ gets no value. It is a map $\mathbb{R} \setminus \{0\} \to \mathbb{R}$.
+- The rule $\frac{a}{b} \mapsto a$ is not a map $\mathbb{Q} \to \mathbb{Z}$. Since $\frac12 = \frac24$, the same element would get both values $1$ and $2$.
+:::
+
+The word "assigns" in the definition is informal. We can make it precise using only sets, by recording all the pairs $(x, f(x))$.
+
+:::definition{title="Graph"}
+The **graph** of a map $f \colon X \to Y$ is the set
+
+$$
+\Gamma_f = \{ (x, y) \in X \times Y : y = f(x) \}.
+$$
+:::
+
+For every $x \in X$ there is exactly one $y \in Y$ with $(x, y) \in \Gamma_f$. Conversely, every subset $\Gamma \subseteq X \times Y$ with this property is the graph of exactly one map, namely the one sending $x$ to that unique $y$. So we could *define* a map as such a subset, together with the sets $X$ and $Y$.
+
+![A grid with columns 1 to 4 and rows a, b, c, with exactly one highlighted point in each column](./foundations-4-figures/maps-graph.svg)
+
+*Figure 2. The graph of the map $f \colon \{1, 2, 3, 4\} \to \{a, b, c\}$ with $f(1) = a$, $f(2) = c$, $f(3) = a$ and $f(4) = b$. Each column contains exactly one point of the graph.*
+
+:::definition{title="Equality of maps"}
+Two maps $f$ and $g$ are **equal** if they have the same domain $X$, the same codomain, and $f(x) = g(x)$ for every $x \in X$.
+:::
+
+So a map is not the same thing as a formula. The maps $\{0, 1\} \to \{0, 1\}$ given by $x \mapsto x$ and $x \mapsto x^2$ are equal, although the formulas are different. On the other hand, $x \mapsto x^2$ defines different maps $\mathbb{R} \to \mathbb{R}$ and $\mathbb{N} \to \mathbb{R}$. The domain and the codomain are part of the map.
+
+:::definition{title="Set of maps"}
+The set of all maps $X \to Y$ is written $Y^X$.
+:::
+
+The notation comes from counting. If $X$ has $m$ elements and $Y$ has $n$ elements, then a map $X \to Y$ consists of $m$ choices with $n$ options each, so $Y^X$ has $n^m$ elements.
+
+:::remark{title="The empty set"}
+For every set $Y$ there is exactly one map $\emptyset \to Y$. There are no elements that need a value, so its graph is $\emptyset$. If $X \neq \emptyset$, there is no map $X \to \emptyset$, since an element of $X$ has nowhere to go.
+:::
+
+## Composition
+
+:::definition{title="Composition"}
+Let $f \colon X \to Y$ and $g \colon Y \to Z$ be maps. Their **composition** is the map
+
+$$
+g \circ f \colon X \to Z, \qquad (g \circ f)(x) = g(f(x)).
+$$
+:::
+
+We read $g \circ f$ from right to left: first $f$, then $g$. The composition only makes sense because the codomain of $f$ is the domain of $g$.
+
+![Three sets X, Y and Z with arrows for f from X to Y and for g from Y to Z, and the path of one element x highlighted](./foundations-4-figures/maps-composition.svg)
+
+*Figure 3. To find $(g \circ f)(x)$, follow the arrow of $f$ starting at $x$, and then the arrow of $g$.*
+
+:::proposition{title="Properties of composition"}
+Let $f \colon X \to Y$, $g \colon Y \to Z$ and $h \colon Z \to W$ be maps. Then:
+
+1. $h \circ (g \circ f) = (h \circ g) \circ f$.
+2. $f \circ \operatorname{id}_X = f$ and $\operatorname{id}_Y \circ f = f$.
+:::
+
+:::proof
+In each case the maps have the same domain and the same codomain, so we compare values. Let $x \in X$.
+
+1. Both sides send $x$ to $h(g(f(x)))$.
+2. We have $f(\operatorname{id}_X(x)) = f(x)$ and $\operatorname{id}_Y(f(x)) = f(x)$.
+:::
+
+So we can write $h \circ g \circ f$ without brackets. The order of the maps does matter, however.
+
+:::example{title="Composition is not commutative"}
+Let $f, g \colon \mathbb{R} \to \mathbb{R}$ be given by $f(x) = x + 1$ and $g(x) = x^2$. Then
+
+$$
+(g \circ f)(x) = (x + 1)^2, \qquad (f \circ g)(x) = x^2 + 1.
+$$
+
+These differ at $x = 1$, where the values are $4$ and $2$. So $g \circ f \neq f \circ g$.
+:::
+
+## Injective, Surjective and Bijective Maps
+
+:::definition{title="Injective, surjective, bijective"}
+Let $f \colon X \to Y$ be a map.
+
+1. $f$ is **injective** if different elements have different values: for all $x, x' \in X$, if $x \neq x'$, then $f(x) \neq f(x')$.
+2. $f$ is **surjective** if every element of $Y$ is a value: for every $y \in Y$ there is an $x \in X$ with $f(x) = y$.
+3. $f$ is **bijective** if it is both injective and surjective.
+:::
+
+In terms of arrows, consider how many arrows end at each $y \in Y$. The map is injective if there is *at most one*, surjective if there is *at least one*, and bijective if there is *exactly one*.
+
+![Four arrow diagrams: injective but not surjective, surjective but not injective, bijective, and neither](./foundations-4-figures/maps-types.svg)
+
+*Figure 4. The four possibilities for a map.*
+
+To prove that $f$ is injective, we usually use the condition in the equivalent form
+
+$$
+f(x) = f(x') \Rightarrow x = x'.
+$$
+
+This is the **contrapositive** of the condition in the definition. "If $P$, then $Q$" and "if not $Q$, then not $P$" always mean the same thing. The second form is easier to use, since it starts from an equation. To prove that $f$ is surjective, we take an arbitrary $y \in Y$ and find an $x$ with $f(x) = y$.
+
+:::example{title="A bijective map"}
+Let $f \colon \mathbb{R} \to \mathbb{R}$ be given by $f(x) = 2x + 3$.
+
+*Injective.* If $2x + 3 = 2x' + 3$, then $2x = 2x'$, so $x = x'$.
+
+*Surjective.* Let $y \in \mathbb{R}$. We want $2x + 3 = y$, so we take $x = \frac{y - 3}{2}$. Then $f(x) = y$.
+
+The same formula gives a map $\mathbb{Z} \to \mathbb{Z}$ that is injective but not surjective, since all its values are odd.
+:::
+
+Whether a map is injective or surjective depends on the domain and the codomain, and not only on the formula.
+
+:::example{title="Squaring"}
+Let $\mathbb{R}_{\geq 0} = \{ x \in \mathbb{R} : x \geq 0 \}$. The rule $x \mapsto x^2$ gives four maps with different properties:
+
+- $\mathbb{R} \to \mathbb{R}$ is neither injective, since $(-1)^2 = 1^2$, nor surjective, since $-1$ is not a square.
+- $\mathbb{R} \to \mathbb{R}_{\geq 0}$ is surjective but not injective.
+- $\mathbb{R}_{\geq 0} \to \mathbb{R}$ is injective but not surjective.
+- $\mathbb{R}_{\geq 0} \to \mathbb{R}_{\geq 0}$ is bijective.
+:::
+
+![The parabola y = x squared, with one horizontal line meeting it in two points and another horizontal line below it meeting it in none](./foundations-4-figures/maps-square.svg)
+
+*Figure 5. The map $\mathbb{R} \to \mathbb{R}$, $x \mapsto x^2$. The line at height $y_1$ meets the graph twice, so the map is not injective. The line at height $y_2$ doesn't meet it, so the map is not surjective.*
+
+These properties behave well under composition.
+
+:::proposition{title="Composition and the three properties"}
+Let $f \colon X \to Y$ and $g \colon Y \to Z$ be maps.
+
+1. If $f$ and $g$ are injective, then $g \circ f$ is injective.
+2. If $f$ and $g$ are surjective, then $g \circ f$ is surjective.
+3. If $f$ and $g$ are bijective, then $g \circ f$ is bijective.
+4. If $g \circ f$ is injective, then $f$ is injective.
+5. If $g \circ f$ is surjective, then $g$ is surjective.
+:::
+
+:::proof
+1. Suppose $g(f(x)) = g(f(x'))$. Since $g$ is injective, $f(x) = f(x')$. Since $f$ is injective, $x = x'$.
+2. Let $z \in Z$. Since $g$ is surjective, there is a $y \in Y$ with $g(y) = z$. Since $f$ is surjective, there is an $x \in X$ with $f(x) = y$. Then $g(f(x)) = z$.
+3. This follows from 1 and 2.
+4. Suppose $f(x) = f(x')$. Applying $g$ gives $g(f(x)) = g(f(x'))$. Since $g \circ f$ is injective, $x = x'$.
+5. Let $z \in Z$. There is an $x \in X$ with $g(f(x)) = z$. So $y = f(x)$ is an element of $Y$ with $g(y) = z$.
+:::
+
+In 4 nothing follows about $g$, and in 5 nothing follows about $f$ (Exercise 5).
+
+## Inverses
+
+:::definition{title="Inverse"}
+Let $f \colon X \to Y$ be a map. An **inverse** of $f$ is a map $g \colon Y \to X$ such that
+
+$$
+g \circ f = \operatorname{id}_X \qquad \text{and} \qquad f \circ g = \operatorname{id}_Y.
+$$
+
+If $f$ has an inverse, we call $f$ **invertible**.
+:::
+
+The two conditions say that $g$ undoes $f$, and that $f$ undoes $g$.
+
+:::lemma{title="Uniqueness of the inverse"}
+A map $f \colon X \to Y$ has at most one inverse.
+:::
+
+:::proof
+Let $g$ and $h$ be inverses of $f$. Then
+
+$$
+g = g \circ \operatorname{id}_Y = g \circ (f \circ h) = (g \circ f) \circ h = \operatorname{id}_X \circ h = h.
+$$
+:::
+
+So we can speak of *the* inverse of $f$, and we write it as $f^{-1}$.
+
+:::theorem{title="Bijective means invertible"}
+A map $f \colon X \to Y$ is bijective if and only if it has an inverse.
+:::
+
+:::proof
+Suppose $f$ has an inverse $g$. If $f(x) = f(x')$, then $x = g(f(x)) = g(f(x')) = x'$, so $f$ is injective. If $y \in Y$, then $f(g(y)) = y$, so $f$ is surjective.
+
+Conversely, suppose $f$ is bijective. Let $y \in Y$. Since $f$ is surjective, there is an $x \in X$ with $f(x) = y$, and since $f$ is injective, there is only one. So we can define a map $g \colon Y \to X$ by letting $g(y)$ be this unique $x$. By definition $f(g(y)) = y$ for all $y \in Y$. For $x \in X$, the element $g(f(x))$ is the unique element that $f$ sends to $f(x)$, and this is $x$ itself. So $g(f(x)) = x$, and $g$ is an inverse of $f$.
+:::
+
+![A bijective map f from X to Y on the left, and on the right the same arrows reversed](./foundations-4-figures/maps-inverse.svg)
+
+*Figure 6. Reversing the arrows of a bijective map gives its inverse. Surjectivity makes sure that every $y$ gets a value, and injectivity that it gets only one.*
+
+The theorem gives a practical way to show that a map is bijective: write down a candidate for the inverse and check the two compositions.
+
+:::proposition{title="Inverses and composition"}
+Let $f \colon X \to Y$ and $g \colon Y \to Z$ be bijective. Then:
+
+1. $f^{-1}$ is bijective, and $(f^{-1})^{-1} = f$.
+2. $g \circ f$ is bijective, and $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$.
+:::
+
+:::proof
+1. The two conditions in the definition of an inverse are symmetric in $f$ and $g$, so $f$ is an inverse of $f^{-1}$.
+2. We check the two compositions:
+
+$$
+(f^{-1} \circ g^{-1}) \circ (g \circ f) = f^{-1} \circ (g^{-1} \circ g) \circ f = f^{-1} \circ f = \operatorname{id}_X,
+$$
+
+and in the same way $(g \circ f) \circ (f^{-1} \circ g^{-1}) = \operatorname{id}_Z$.
+:::
+
+The order is reversed, as with socks and shoes: we put on the socks first, but we take off the shoes first.
+
+:::example{title="Subsets as maps"}
+Let $X$ be a set. For a subset $A \subseteq X$, define its **characteristic map** by
+
+$$
+\chi_A \colon X \to \{0, 1\}, \qquad \chi_A(x) = \begin{cases} 1 & \text{if } x \in A, \\ 0 & \text{if } x \notin A. \end{cases}
+$$
+
+This gives a map $\mathcal{P}(X) \to \{0, 1\}^X$, $A \mapsto \chi_A$, from the power set of $X$ to the set of maps $X \to \{0, 1\}$. It is bijective, and its inverse sends a map $h \colon X \to \{0, 1\}$ to the subset $\{ x \in X : h(x) = 1 \}$.
+
+To check this, start with a subset $A$. Then $\{ x \in X : \chi_A(x) = 1 \} = A$. Now start with a map $h$ and let $A = \{ x \in X : h(x) = 1 \}$. Then $\chi_A(x) = 1$ exactly when $h(x) = 1$. Since $0$ is the only other possible value, $\chi_A = h$.
+:::
+
+## One-Sided Inverses
+
+An inverse has to satisfy two conditions. What happens if we ask for only one of them?
+
+:::definition{title="Left and right inverses"}
+Let $f \colon X \to Y$ be a map.
+
+1. A **left inverse** of $f$ is a map $g \colon Y \to X$ with $g \circ f = \operatorname{id}_X$.
+2. A **right inverse** of $f$ is a map $h \colon Y \to X$ with $f \circ h = \operatorname{id}_Y$.
+:::
+
+:::theorem{title="One-sided inverses"}
+Let $f \colon X \to Y$ be a map.
+
+1. If $X \neq \emptyset$, then $f$ is injective if and only if it has a left inverse.
+2. $f$ is surjective if and only if it has a right inverse.
+:::
+
+:::proof
+1. If $g \circ f = \operatorname{id}_X$, then $g \circ f$ is injective, so $f$ is injective. Conversely, suppose $f$ is injective, and fix some $x_0 \in X$. Let $y \in Y$. If $y$ is a value of $f$, there is exactly one $x$ with $f(x) = y$, and we set $g(y) = x$. If $y$ is not a value of $f$, we set $g(y) = x_0$. Then $g(f(x)) = x$ for every $x \in X$.
+2. If $f \circ h = \operatorname{id}_Y$, then $f \circ h$ is surjective, so $f$ is surjective. Conversely, suppose $f$ is surjective. For every $y \in Y$ there is at least one $x \in X$ with $f(x) = y$. Choose one of them and call it $h(y)$. Then $f(h(y)) = y$ for every $y \in Y$.
+:::
+
+![On the left an injective map with a left inverse drawn as dashed arrows, on the right a surjective map with a right inverse drawn as dashed arrows](./foundations-4-figures/maps-one-sided.svg)
+
+*Figure 7. Left: for an injective $f$, the left inverse $g$ goes back along the arrows, and an element that isn't hit can be sent anywhere. Right: for a surjective $f$, the right inverse $h$ picks one of the arrows ending at each $y$.*
+
+One-sided inverses are usually not unique. For the left inverse we could choose where to send the elements that aren't hit, and for the right inverse we could choose among the arrows.
+
+:::remark{title="Making choices"}
+In the proof of 2 we chose an element $h(y)$ for every $y \in Y$ at the same time. If $Y$ is infinite and there is no rule telling us which element to take, the existence of such a map $h$ is an extra assumption, called the **axiom of choice**. We assume it. In the proof of 1 we made only one choice, that of $x_0$, and this needs no extra assumption.
+:::
+
+## Maps Between Finite Sets
+
+For a map from a finite set to itself, it is enough to check one of the two properties.
+
+:::proposition{title="Maps from a finite set to itself"}
+Let $X$ be a finite set and let $f \colon X \to X$ be a map. Then $f$ is injective if and only if it is surjective.
+:::
+
+:::proof
+Let $n$ be the number of elements of $X$, and let $V = \{ f(x) : x \in X \} \subseteq X$ be the set of values of $f$.
+
+If $f$ is injective, then the $n$ elements of $X$ have $n$ different values, so $V$ has $n$ elements. A subset of $X$ with $n$ elements is all of $X$, so $f$ is surjective.
+
+If $f$ is not injective, then two different elements have the same value, so $V$ has at most $n - 1$ elements. So $V \neq X$, and $f$ is not surjective.
+:::
+
+:::example{title="Infinite sets are different"}
+The map $\mathbb{N} \to \mathbb{N}$, $n \mapsto n + 1$, is injective but not surjective, since $0$ is not a value. The map $\mathbb{N} \to \mathbb{N}$ given by $0 \mapsto 0$ and $n \mapsto n - 1$ for $n \geq 1$ is surjective but not injective, since $0$ and $1$ have the same value.
+:::
+
+## Exercises
+
+1. Which of the following rules define maps? For those that do, decide whether they are injective or surjective.
+   1. $\mathbb{Z} \to \mathbb{Z}$, $n \mapsto 3n$
+   2. $\mathbb{N} \to \mathbb{N}$, $n \mapsto n - 1$
+   3. $\mathbb{Q} \to \mathbb{Q}$, $\frac{a}{b} \mapsto \frac{a + 1}{b}$
+   4. $\mathbb{Z} \times \mathbb{Z} \to \mathbb{Z}$, $(m, n) \mapsto m + n$
+2. List all maps $\{1, 2\} \to \{a, b, c\}$. How many are injective? How many are surjective?
+3. Show that $f \colon \mathbb{R} \setminus \{1\} \to \mathbb{R} \setminus \{1\}$, $f(x) = \frac{x + 1}{x - 1}$, is its own inverse. Conclude that it is bijective.
+4. Describe, in terms of the graph $\Gamma_f \subseteq X \times Y$, what it means for $f$ to be injective, and what it means for $f$ to be surjective. If $f$ is bijective, how are the graphs of $f$ and $f^{-1}$ related?
+5. Find maps $f$ and $g$ such that $g \circ f$ is bijective, but $g$ is not injective and $f$ is not surjective.
+6. Let $f \colon X \to Y$ be a map with a left inverse $g$ and a right inverse $h$. Show that $g = h$, and that $f$ is bijective.
+7. Let $f \colon X \to Y$ be a map. Show that $f$ is injective if and only if, for every set $W$ and all maps $a, b \colon W \to X$, the equation $f \circ a = f \circ b$ implies $a = b$.
+8. State and prove the corresponding result for surjective maps, using maps $a, b \colon Y \to Z$ and the equation $a \circ f = b \circ f$.
+9. Let $X$, $Y$ and $W$ be sets. Find a bijective map $(X \times Y)^W \to X^W \times Y^W$, and describe its inverse.
+10. Show that there is no surjective map $f \colon X \to \mathcal{P}(X)$, for any set $X$. *Hint:* consider $A = \{ x \in X : x \notin f(x) \}$.
