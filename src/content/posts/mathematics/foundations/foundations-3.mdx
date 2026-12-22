@@ -1,0 +1,324 @@
+---
+title: "Foundations - 3"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-22T15:45:00+02:00
+modDatetime: 2026-12-22T15:45:00+02:00
+description: "Sets and subsets, unions, intersections and complements, indexed families and De Morgan's laws, products, power sets, and Russell's paradox."
+tags:
+  - mathematics
+  - foundations
+featured: false
+draft: false
+---
+
+## Introduction
+
+Almost every object in mathematics is described as a set with some extra structure. A vector space is a set with an addition and a scalar multiplication, a ring is a set with two operations, and a topological space is a set with a chosen collection of subsets. In this post we look at the sets themselves, before any structure is added: how to describe them, how to compare them, and how to build new sets from old ones.
+
+The definitions are short, and many of the statements may look obvious. What matters most is the method of proof. Nearly every proof here follows one pattern, *take an element and see where it goes*, and that pattern returns in every later post.
+
+We use a few standard abbreviations. For statements $P$ and $Q$:
+
+- $P \Rightarrow Q$ means "if $P$, then $Q$";
+- $P \iff Q$ means "$P$ if and only if $Q$", that is, both $P \Rightarrow Q$ and $Q \Rightarrow P$;
+- "$P$ or $Q$" is inclusive: it allows both to be true.
+
+## Sets and Elements
+
+A **set** is a collection of objects, called its **elements**. We write $x \in A$ if $x$ is an element of $A$, and $x \notin A$ if it isn't. This is a description rather than a definition, since we haven't said what a "collection" is. We come back to this in the last section.
+
+There are two common ways to describe a set:
+
+- **By listing its elements:** $A = \{1, 2, 3\}$.
+- **By a condition:** $A = \{ x \in X : P(x) \}$ is the set of all elements $x$ of $X$ for which the statement $P(x)$ is true. For example, $\{ x \in \mathbb{R} : x^2 = 2 \} = \{ \sqrt{2}, -\sqrt{2} \}$.
+
+We use the standard names for the sets of numbers:
+
+$$
+\mathbb{N} = \{0, 1, 2, \dots\}, \qquad \mathbb{Z} = \{\dots, -1, 0, 1, \dots\}, \qquad \mathbb{Q}, \qquad \mathbb{R}, \qquad \mathbb{C}.
+$$
+
+Note that $0 \in \mathbb{N}$ in this series. Some authors start at $1$.
+
+:::definition{title="Equality of sets"}
+Two sets $A$ and $B$ are **equal**, written $A = B$, if they have the same elements: for every $x$,
+
+$$
+x \in A \iff x \in B.
+$$
+:::
+
+So a set is determined by its elements and by nothing else. The order in which we list them doesn't matter, and neither do repetitions:
+
+$$
+\{1, 2, 3\} = \{3, 1, 2\} = \{1, 1, 2, 3\}.
+$$
+
+:::definition{title="Empty set"}
+The **empty set** $\emptyset$ is the set with no elements.
+:::
+
+We can say *the* empty set, because two sets with no elements have the same elements, so they are equal.
+
+:::remark
+The elements of a set can themselves be sets. An element $x$ and the set $\{x\}$ are different things. For example, $\emptyset$ has no elements, while $\{\emptyset\}$ has exactly one element, namely $\emptyset$. So $\emptyset \neq \{\emptyset\}$.
+:::
+
+## Subsets
+
+:::definition{title="Subset"}
+A set $A$ is a **subset** of a set $B$, written $A \subseteq B$, if every element of $A$ is an element of $B$. If also $A \neq B$, then $A$ is a **proper** subset of $B$, written $A \subset B$.
+:::
+
+For example, $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R} \subset \mathbb{C}$.
+
+The symbols $\in$ and $\subseteq$ are easy to mix up. If $A = \{1, 2, 3\}$, then $1 \in A$ and $\{1\} \subseteq A$, but $\{1\} \notin A$.
+
+:::proposition{title="Basic properties of inclusion"}
+Let $A$, $B$ and $C$ be sets. Then:
+
+1. $\emptyset \subseteq A$ and $A \subseteq A$.
+2. If $A \subseteq B$ and $B \subseteq C$, then $A \subseteq C$.
+3. $A = B$ if and only if $A \subseteq B$ and $B \subseteq A$.
+:::
+
+:::proof
+1. If $\emptyset \subseteq A$ were false, there would be an element of $\emptyset$ that is not in $A$. But $\emptyset$ has no elements. The inclusion $A \subseteq A$ is clear.
+2. Let $x \in A$. Since $A \subseteq B$, we have $x \in B$. Since $B \subseteq C$, we have $x \in C$.
+3. Having the same elements means that every element of $A$ is in $B$ and every element of $B$ is in $A$. These are the two inclusions.
+:::
+
+Statement 3 is called **double inclusion**, and it is the standard way to prove that two sets are equal. We show $A \subseteq B$ by taking an arbitrary $x \in A$ and proving $x \in B$. Then we show $B \subseteq A$ in the same way.
+
+:::example{title="A double inclusion"}
+Let $A = \{ 4m + 6n : m, n \in \mathbb{Z} \}$ and let $B = \{ 2k : k \in \mathbb{Z} \}$ be the set of even integers. We show that $A = B$.
+
+*$A \subseteq B$.* Let $x \in A$, say $x = 4m + 6n$. Then $x = 2(2m + 3n)$, so $x \in B$.
+
+*$B \subseteq A$.* Let $x \in B$, say $x = 2k$. Then $x = 4(-k) + 6k$, so $x \in A$.
+:::
+
+This is a first case of Bézout's identity from Part 10, since $2$ is the greatest common divisor of $4$ and $6$.
+
+## Unions, Intersections and Complements
+
+:::definition{title="Union, intersection and difference"}
+Let $A$ and $B$ be sets.
+
+1. The **union** is $A \cup B = \{ x : x \in A \text{ or } x \in B \}$.
+2. The **intersection** is $A \cap B = \{ x : x \in A \text{ and } x \in B \}$.
+3. The **difference** is $A \setminus B = \{ x \in A : x \notin B \}$.
+
+The sets $A$ and $B$ are **disjoint** if $A \cap B = \emptyset$. If $A \subseteq X$, the difference $X \setminus A$ is called the **complement** of $A$ in $X$.
+:::
+
+The complement always depends on the surrounding set $X$. The complement of $\mathbb{N}$ in $\mathbb{Z}$ is the set of negative integers, while the complement of $\mathbb{N}$ in $\mathbb{R}$ is much larger.
+
+Union and intersection are commutative and associative, because "or" and "and" are. The two operations also interact.
+
+:::proposition{title="Distributive laws"}
+Let $A$, $B$ and $C$ be sets. Then
+
+$$
+A \cap (B \cup C) = (A \cap B) \cup (A \cap C), \qquad A \cup (B \cap C) = (A \cup B) \cap (A \cup C).
+$$
+:::
+
+:::proof
+We prove the first law by double inclusion. The second is Exercise 3.
+
+Let $x \in A \cap (B \cup C)$. Then $x \in A$, and $x \in B$ or $x \in C$. If $x \in B$, then $x \in A \cap B$. If $x \in C$, then $x \in A \cap C$. In both cases $x \in (A \cap B) \cup (A \cap C)$.
+
+Conversely, let $x \in (A \cap B) \cup (A \cap C)$. If $x \in A \cap B$, then $x \in A$ and $x \in B \subseteq B \cup C$. If $x \in A \cap C$, then $x \in A$ and $x \in C \subseteq B \cup C$. In both cases $x \in A \cap (B \cup C)$.
+:::
+
+![Three overlapping circles A, B and C, with the part of A that meets B or C shaded](./foundations-3-figures/sets-distributive.svg)
+
+*Figure 1. The shaded region is $A \cap (B \cup C)$. It is also the union of $A \cap B$ and $A \cap C$.*
+
+A picture like this is a good way to guess an identity and to remember it, but the proof is the argument with elements.
+
+## Indexed Families
+
+We often need unions and intersections of more than two sets, possibly of infinitely many. Let $I$ be a set, and suppose that for each $i \in I$ we are given a set $A_i$. We call this an **indexed family** of sets, written $(A_i)_{i \in I}$, and we call $I$ the **index set**.
+
+:::definition{title="Unions and intersections of families"}
+Let $(A_i)_{i \in I}$ be a family of sets. Its **union** is
+
+$$
+\bigcup_{i \in I} A_i = \{ x : x \in A_i \text{ for some } i \in I \}.
+$$
+
+If $I \neq \emptyset$, its **intersection** is
+
+$$
+\bigcap_{i \in I} A_i = \{ x : x \in A_i \text{ for all } i \in I \}.
+$$
+:::
+
+For $I = \{1, 2\}$ these are $A_1 \cup A_2$ and $A_1 \cap A_2$.
+
+:::examples{title="Infinite families"}
+- $\displaystyle\bigcup_{n \geq 1} \left[0, 1 - \tfrac1n\right] = [0, 1)$. The number $1$ lies in none of the intervals. If $0 \leq x < 1$, then $x \leq 1 - \frac1n$ as soon as $n \geq \frac{1}{1 - x}$.
+- $\displaystyle\bigcap_{n \geq 1} \left(0, \tfrac1n\right) = \emptyset$, although each of the intervals is nonempty and each contains the next. If $x > 0$, then $x \notin \left(0, \frac1n\right)$ as soon as $n \geq \frac1x$.
+- For an integer $n$, write $n\mathbb{Z} = \{ nk : k \in \mathbb{Z} \}$ for the set of multiples of $n$. Then $\displaystyle\bigcap_{n \geq 1} n\mathbb{Z} = \{0\}$, since a nonzero integer $m$ is not a multiple of $|m| + 1$.
+:::
+
+:::remark{title="The empty family"}
+Why do we need $I \neq \emptyset$ for intersections? If there are no sets $A_i$, then the condition "$x \in A_i$ for all $i \in I$" holds for every $x$, and we would get a set containing everything. If all the $A_i$ are subsets of a fixed set $X$, we avoid this by collecting only elements of $X$. The empty intersection is then $X$, and the empty union is $\emptyset$.
+:::
+
+Complements exchange unions and intersections.
+
+:::theorem{title="De Morgan's laws"}
+Let $X$ be a set and let $(A_i)_{i \in I}$ be a family of subsets of $X$. Then
+
+$$
+X \setminus \bigcup_{i \in I} A_i = \bigcap_{i \in I} (X \setminus A_i), \qquad X \setminus \bigcap_{i \in I} A_i = \bigcup_{i \in I} (X \setminus A_i).
+$$
+:::
+
+:::proof
+Let $x \in X$. For the first law,
+
+$$
+\begin{aligned}
+x \in X \setminus \bigcup_{i \in I} A_i &\iff \text{there is no } i \in I \text{ with } x \in A_i \\
+&\iff x \notin A_i \text{ for all } i \in I \\
+&\iff x \in \bigcap_{i \in I} (X \setminus A_i).
+\end{aligned}
+$$
+
+For the second law,
+
+$$
+\begin{aligned}
+x \in X \setminus \bigcap_{i \in I} A_i &\iff \text{it is not true that } x \in A_i \text{ for all } i \in I \\
+&\iff x \notin A_i \text{ for some } i \in I \\
+&\iff x \in \bigcup_{i \in I} (X \setminus A_i).
+\end{aligned}
+$$
+:::
+
+So De Morgan's laws are really statements about negation: the negation of "for some" is "for all not", and the negation of "for all" is "for some not".
+
+:::example{title="Zero sets"}
+For a set $S$ of polynomials in $x$ and $y$ with real coefficients, let
+
+$$
+\mathbb{V}(S) = \{ (a, b) \in \mathbb{R}^2 : f(a, b) = 0 \text{ for all } f \in S \}
+$$
+
+be the set of common solutions. The words "for all" tell us that $\mathbb{V}(S)$ is an intersection, with $S$ itself as the index set:
+
+$$
+\mathbb{V}(S) = \bigcap_{f \in S} \mathbb{V}(\{f\}).
+$$
+
+By De Morgan, its complement is a union: the points where *some* $f \in S$ is nonzero. In algebraic geometry the sets $\mathbb{V}(S)$ are the closed sets of the Zariski topology, and their complements are the open sets. See [Introduction to Algebraic Geometry - 4](/blogcocan/posts/mathematics/intro-algebraic-geometry/intro-algebraic-geometry-4/).
+:::
+
+## Products
+
+In a set, order doesn't matter: $\{a, b\} = \{b, a\}$. For coordinates we need an **ordered pair** $(a, b)$, where the order does matter:
+
+$$
+(a, b) = (a', b') \iff a = a' \text{ and } b = b'.
+$$
+
+This is the only property of ordered pairs that we ever use.
+
+:::definition{title="Cartesian product"}
+The **(Cartesian) product** of two sets $A$ and $B$ is
+
+$$
+A \times B = \{ (a, b) : a \in A, \ b \in B \}.
+$$
+
+In the same way, $A_1 \times \dots \times A_n$ is the set of $n$-tuples $(a_1, \dots, a_n)$ with $a_i \in A_i$ for every $i$. We write $A^n$ for the product of $n$ copies of $A$.
+:::
+
+For example, $\mathbb{R}^2 = \mathbb{R} \times \mathbb{R}$ is the plane. If $A$ has $m$ elements and $B$ has $n$ elements, then $A \times B$ has $mn$ elements.
+
+:::proposition{title="Products and intersections"}
+Let $A$, $B$, $C$ and $D$ be sets. Then
+
+$$
+(A \times B) \cap (C \times D) = (A \cap C) \times (B \cap D).
+$$
+:::
+
+:::proof
+A pair $(x, y)$ lies in the left-hand side if and only if $x \in A$, $y \in B$, $x \in C$ and $y \in D$. This says exactly that $x \in A \cap C$ and $y \in B \cap D$.
+:::
+
+The corresponding statement for unions is false. In general we only have
+
+$$
+(A \times B) \cup (C \times D) \subseteq (A \cup C) \times (B \cup D).
+$$
+
+![Two overlapping rectangles A x B and C x D, with their intersection shaded, inside a larger dashed rectangle](./foundations-3-figures/sets-products.svg)
+
+*Figure 2. The two rectangles meet in the rectangle $(A \cap C) \times (B \cap D)$. Their union is not a rectangle: it misses two corners of the dashed rectangle $(A \cup C) \times (B \cup D)$.*
+
+## Power Sets
+
+:::definition{title="Power set"}
+The **power set** $\mathcal{P}(X)$ of a set $X$ is the set of all subsets of $X$.
+:::
+
+So $A \in \mathcal{P}(X)$ means the same as $A \subseteq X$. For example,
+
+$$
+\mathcal{P}(\{1, 2\}) = \{ \emptyset, \{1\}, \{2\}, \{1, 2\} \}, \qquad \mathcal{P}(\emptyset) = \{\emptyset\}.
+$$
+
+:::proposition{title="Number of subsets"}
+If $X$ has $n$ elements, then $\mathcal{P}(X)$ has $2^n$ elements.
+:::
+
+:::proof
+To choose a subset $A \subseteq X$, we decide for each of the $n$ elements of $X$ whether it belongs to $A$ or not. These are $n$ independent choices with two options each, so there are $2^n$ subsets. Different choices give different subsets, since a set is determined by its elements.
+:::
+
+In Part 9 we turn this kind of counting argument into a precise statement about bijections.
+
+## Russell's Paradox
+
+We described sets by conditions, always in the form $\{ x \in X : P(x) \}$, where the elements are taken from a set $X$ that we already have. It is tempting to drop $X$ and allow $\{ x : P(x) \}$ for any condition $P$. This goes wrong.
+
+:::theorem{title="Russell"}
+For every set $X$ there is a set that is not an element of $X$. In particular, there is no set of all sets.
+:::
+
+:::proof
+Let $R = \{ x \in X : x \text{ is a set and } x \notin x \}$. Suppose that $R \in X$. Then, by the definition of $R$,
+
+$$
+R \in R \iff R \notin R,
+$$
+
+which is a contradiction. So $R \notin X$.
+:::
+
+If we drop $X$ and form $R = \{ x : x \text{ is a set and } x \notin x \}$, the same argument gives a contradiction with nothing left to blame except the assumption that $R$ is a set. This is **Russell's paradox**. Axiomatic set theory avoids it by listing exactly which constructions of sets are allowed. The ones in this post are all allowed: subsets given by a condition, unions, products and power sets.
+
+In practice this rarely causes trouble. It is the reason we speak of the *class*, or the *category*, of all vector spaces, and not of the set of all vector spaces.
+
+## What's Next
+
+So far our sets don't interact. In Part 4 we introduce **maps** between sets, and the properties of being injective, surjective and bijective. Maps also make precise some notions we used informally here, such as an indexed family and the number of elements of a set.
+
+## Exercises
+
+1. Decide which of the following are true: $\emptyset \in \emptyset$, $\emptyset \subseteq \emptyset$, $\emptyset \in \{\emptyset\}$, $\emptyset \subseteq \{\emptyset\}$, $\{1\} \in \{1, \{1\}\}$, $\{1\} \subseteq \{1, \{1\}\}$.
+2. Show that the following are equivalent for sets $A$ and $B$: (a) $A \subseteq B$, (b) $A \cap B = A$, (c) $A \cup B = B$.
+3. Prove the second distributive law $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$.
+4. Prove that $A \setminus (B \setminus C) = (A \setminus B) \cup (A \cap C)$. When is $A \setminus (B \setminus C) = (A \setminus B) \setminus C$?
+5. The **symmetric difference** of $A$ and $B$ is $A \mathbin{\triangle} B = (A \setminus B) \cup (B \setminus A)$. Show that $A \mathbin{\triangle} B = (A \cup B) \setminus (A \cap B)$, and that $A \mathbin{\triangle} B = \emptyset$ if and only if $A = B$.
+6. Show that $\{ 6m + 10n : m, n \in \mathbb{Z} \} = 2\mathbb{Z}$.
+7. Find $\bigcup_{n \geq 1} \left[\frac1n, n\right]$ and $\bigcap_{n \geq 1} \left(-\frac1n, 1 + \frac1n\right)$.
+8. Show that $B \cap \bigcup_{i \in I} A_i = \bigcup_{i \in I} (B \cap A_i)$ for every set $B$ and every family $(A_i)_{i \in I}$.
+9. Show that $A \times B = \emptyset$ if and only if $A = \emptyset$ or $B = \emptyset$. When is $A \times B = B \times A$?
+10. Show that $\mathcal{P}(A) \cap \mathcal{P}(B) = \mathcal{P}(A \cap B)$. Show also that $\mathcal{P}(A) \cup \mathcal{P}(B) \subseteq \mathcal{P}(A \cup B)$, with equality if and only if $A \subseteq B$ or $B \subseteq A$. Compare this with the lemma on unions of subspaces in [Linear Algebra - 3](/blogcocan/posts/mathematics/algebra/linear-algebra/linear-algebra-3/).
