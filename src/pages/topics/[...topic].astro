@@ -6,103 +6,50 @@ import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Main from "@/components/Main.astro";
-import Card from "@/components/Card.astro";
-import Pagination from "@/components/Pagination.astro";
 
 import { getSortedPosts } from "@/utils/getSortedPosts";
 
 import {
   getTopicTree,
   formatTopicName,
+  getSeriesSlug,
+  sortForReading,
   type TopicNode,
 } from "@/utils/getTopicTree";
 
+import { getPostUrl } from "@/utils/getPostPaths";
 import config from "@/config";
 
-
 export async function getStaticPaths() {
-  const posts = await getCollection(
-    "posts",
-    ({ data }) => !data.draft
-  );
+  const posts = await getCollection("posts", ({ data }) => !data.draft);
 
   const sortedPosts = getSortedPosts(posts);
   const topics = getTopicTree(sortedPosts);
 
   function flatten(nodes: TopicNode[]): TopicNode[] {
-    return nodes.flatMap(node => [
-      node,
-      ...flatten(node.children),
-    ]);
+    return nodes.flatMap(node => [node, ...flatten(node.children)]);
   }
 
-  const pageSize = config.posts.perPage;
-
-  return flatten(topics).flatMap(topic => {
-    const lastPage = Math.ceil(
-      topic.posts.length / pageSize
-    );
-
-    return Array.from({ length: lastPage }, (_, index) => {
-      const currentPage = index + 1;
-
-      return {
-        params: {
-          topic:
-            currentPage === 1
-              ? topic.slug
-              : `${topic.slug}/page/${currentPage}`,
-        },
-        props: {
-          topic,
-          currentPage,
-          lastPage,
-          posts: topic.posts.slice(
-            index * pageSize,
-            (index + 1) * pageSize
-          ),
-        },
-      };
-    });
-  });
+  return flatten(topics).map(topic => ({
+    params: { topic: topic.slug },
+    props: {
+      topic,
+      // Subtopics have their own pages, so list only this topic's own posts.
+      posts: sortForReading(
+        topic.posts.filter(post => getSeriesSlug(post) === topic.slug)
+      ),
+    },
+  }));
 }
 
 interface Props {
   topic: TopicNode;
-  currentPage: number;
-  lastPage: number;
   posts: TopicNode["posts"];
 }
 
-
-const { topic, currentPage, lastPage, posts } = Astro.props;
+const { topic, posts } = Astro.props;
 
 const locale = Astro.currentLocale ?? config.site.lang;
-
-
-const pagination = {
-  currentPage,
-  lastPage,
-
-  prevUrl:
-    currentPage > 1
-      ? getRelativeLocaleUrl(
-          locale,
-          currentPage === 2
-            ? `topics/${topic.slug}`
-            : `topics/${topic.slug}/page/${currentPage - 1}`
-        )
-      : undefined,
-
-  nextUrl:
-    currentPage < lastPage
-      ? getRelativeLocaleUrl(
-          locale,
-          `topics/${topic.slug}/page/${currentPage + 1}`
-        )
-      : undefined,
-};
-
 
 const topicSegments = topic.slug.split("/");
 
@@ -112,7 +59,9 @@ const breadcrumbs = topicSegments.map((segment, index) => ({
 }));
 
 const description =
-  `Browse ${topic.posts.length} articles about ${topic.name} and its subtopics.`;
+  topic.children.length > 0
+    ? `${topic.posts.length} posts in ${topic.children.length} subtopics.`
+    : `${topic.posts.length} ${topic.posts.length === 1 ? "post" : "posts"}, in reading order.`;
 ---
 
 <Layout
@@ -121,123 +70,94 @@ const description =
 >
   <Header />
 
-
-<Main
-  pageTitle={topic.name}
-  pageDesc={description}
-  class="pt-8"
->
+  <Main pageTitle={topic.name} pageDesc={description} class="pt-8">
     <!-- Breadcrumb navigation -->
 
-<nav
-  class="border-border mb-8 border-b pb-4 text-sm"
-  aria-label="Breadcrumb"
->
-  <ol class="flex flex-wrap items-center gap-2">
-
-    <li>
-      <a
-        href={getRelativeLocaleUrl(locale, "topics")}
-        class="text-accent hover:underline"
-      >
-        All Topics
-      </a>
-    </li>
-
-    {
-      breadcrumbs.map((crumb, index) => (
-        <>
-          <li
-            class="text-foreground/40"
-            aria-hidden="true"
+    <nav
+      class="border-border mb-8 border-b pb-4 text-sm"
+      aria-label="Breadcrumb"
+    >
+      <ol class="flex flex-wrap items-center gap-2">
+        <li>
+          <a
+            href={getRelativeLocaleUrl(locale, "topics")}
+            class="text-accent hover:underline"
           >
-            /
-          </li>
+            All Topics
+          </a>
+        </li>
 
-          <li>
-            {
-              index === breadcrumbs.length - 1 ? (
-                <span
-                  class="font-semibold"
-                  aria-current="page"
-                >
-                  {crumb.name}
-                </span>
-              ) : (
-                <a
-                  href={getRelativeLocaleUrl(
-                    locale,
-                    `topics/${crumb.slug}`
-                  )}
-                  class="text-accent hover:underline"
-                >
-                  {crumb.name}
-                </a>
-              )
-            }
-          </li>
-        </>
-      ))
-    }
+        {
+          breadcrumbs.map((crumb, index) => (
+            <>
+              <li class="text-foreground/40" aria-hidden="true">
+                /
+              </li>
 
-  </ol>
-</nav>
+              <li>
+                {index === breadcrumbs.length - 1 ? (
+                  <span class="font-semibold" aria-current="page">
+                    {crumb.name}
+                  </span>
+                ) : (
+                  <a
+                    href={getRelativeLocaleUrl(locale, `topics/${crumb.slug}`)}
+                    class="text-accent hover:underline"
+                  >
+                    {crumb.name}
+                  </a>
+                )}
+              </li>
+            </>
+          ))
+        }
+      </ol>
+    </nav>
 
-<div class="mb-8">
-  <a
-    href={
-      breadcrumbs.length > 1
-        ? getRelativeLocaleUrl(
-            locale,
-            `topics/${breadcrumbs[breadcrumbs.length - 2].slug}`
-          )
-        : getRelativeLocaleUrl(locale, "topics")
-    }
-    class="inline-flex items-center gap-2 text-sm text-accent hover:underline"
-  >
-    <span aria-hidden="true">←</span>
-    Back to {
-      breadcrumbs.length > 1
-        ? breadcrumbs[breadcrumbs.length - 2].name
-        : "All Topics"
-    }
-  </a>
-</div>
-
-
+    <div class="mb-8">
+      <a
+        href={breadcrumbs.length > 1
+          ? getRelativeLocaleUrl(
+              locale,
+              `topics/${breadcrumbs[breadcrumbs.length - 2].slug}`
+            )
+          : getRelativeLocaleUrl(locale, "topics")}
+        class="text-accent inline-flex items-center gap-2 text-sm hover:underline"
+      >
+        <span aria-hidden="true">←</span>
+        Back to {
+          breadcrumbs.length > 1
+            ? breadcrumbs[breadcrumbs.length - 2].name
+            : "All Topics"
+        }
+      </a>
+    </div>
 
     <!-- Subtopics -->
 
     {
       topic.children.length > 0 && (
         <section class="mb-10">
-          <h2
-            class="mb-4 text-xl font-semibold"
-            style="color: #154734;"
-          >
+          <h2 class="mb-4 text-xl font-semibold" style="color: var(--accent);">
             Subtopics
           </h2>
 
           <div class="grid gap-3 sm:grid-cols-2">
             {topic.children.map(child => (
               <a
-                href={getRelativeLocaleUrl(
-                  locale,
-                  `topics/${child.slug}`
-                )}
+                href={getRelativeLocaleUrl(locale, `topics/${child.slug}`)}
                 class="border-border hover:border-accent rounded-lg border p-4 transition-colors"
               >
                 <div class="flex items-center justify-between gap-3">
-                  <h3 class="font-semibold">
-                    {child.name}
-                  </h3>
+                  <h3 class="font-semibold">{child.name}</h3>
 
-                  <span class="text-sm text-foreground/50">
-                    {child.posts.length} articles
+                  <span class="text-foreground/50 text-sm">
+                    {child.posts.length}{" "}
+                    {child.posts.length === 1 ? "post" : "posts"}
                   </span>
                 </div>
 
-                <p class="mt-1 text-sm text-foreground/60">
+                <p class="text-foreground/60 mt-1 text-sm">
                   Browse {child.name} articles
                 </p>
               </a>
@@ -247,33 +167,27 @@ const description =
       )
     }
 
-    <!-- Articles -->
+    <!-- Articles, from the first part to the last -->
 
-    <section>
-      <h2
-        class="mb-4 text-xl font-semibold"
-        style="color: #154734;"
-      >
-        Articles
-      </h2>
-
-{
-  posts.length > 0 ? (
-    <ul>
-      {posts.map(post => (
-        <Card variant="h3" {...post} />
-      ))}
-    </ul>
-  ) : (
-    <p class="text-foreground/60">
-      No articles in this topic yet.
-    </p>
-  )
-}
-    </section>
-
-<Pagination pagination={pagination} />
-
+    {
+      posts.length > 0 && (
+        <ol class="border-border border-t">
+          {posts.map(post => (
+            <li class="border-border border-b">
+              <a
+                href={getPostUrl(post.id, post.filePath, locale)}
+                class="group grid gap-x-8 py-4 sm:grid-cols-[15rem_minmax(0,1fr)]"
+              >
+                <span class="text-accent font-semibold group-hover:underline">
+                  {post.data.title}
+                </span>
+                <span>{post.data.description}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      )
+    }
   </Main>
 
   <Footer />
