@@ -1,4 +1,3 @@
-
 const environments = {
   theorem: "Theorem",
   lemma: "Lemma",
@@ -12,7 +11,7 @@ const environments = {
 };
 
 export default function remarkTheorem() {
-  return (tree) => {
+  return tree => {
     let counter = 0;
     let exerciseCounter = 0;
 
@@ -28,11 +27,12 @@ export default function remarkTheorem() {
           child.type === "containerDirective" &&
           (environments[child.name] || isExercise || isProof || isTakeaway)
         ) {
-          const number = isProof || isTakeaway
-            ? null
-            : isExercise
-              ? ++exerciseCounter
-              : ++counter;
+          const number =
+            isProof || isTakeaway
+              ? null
+              : isExercise
+                ? ++exerciseCounter
+                : ++counter;
 
           const name = isProof
             ? "Proof"
@@ -47,17 +47,13 @@ export default function remarkTheorem() {
           child.data = child.data || {};
           child.data.hName = "div";
           child.data.hProperties = {
-            className: [
-              "theorem-env",
-              `theorem-${child.name}`,
-            ],
+            className: ["theorem-env", `theorem-${child.name}`],
           };
 
-          const heading = isProof || isTakeaway
-            ? `${name}${title ? ` (${title})` : ""}`
-            : `${name} ${number}${
-                title ? ` (${title})` : ""
-              }`;
+          const heading =
+            isProof || isTakeaway
+              ? `${name}${title ? ` (${title})` : ""}`
+              : `${name} ${number}${title ? ` (${title})` : ""}`;
 
           child.children.unshift({
             type: "paragraph",

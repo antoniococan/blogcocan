@@ -1,4 +1,3 @@
-
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
 import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
@@ -18,39 +17,31 @@ const t = useTranslations(locale);
 const mainSite = "https://antoniococan.github.io";
 ---
 
-<a
-  id="skip-to-content"
-  href="#main-content"
-  class="skip-link"
->
+<a id="skip-to-content" href="#main-content" class="skip-link">
   {t.a11y.skipToContent}
 </a>
 
 <header id="mainNav">
   <div class="senli-container">
-
     <!-- Brand + Search -->
-<div class="senli-brand-group">
-  <a
-    href={`${mainSite}/#page-top`}
-    class="senli-brand"
-  >
-    {site.title}
-  </a>
+    <div class="senli-brand-group">
+      <a href={`${mainSite}/#page-top`} class="senli-brand">
+        {site.title}
+      </a>
 
-  {
-    features.search !== false && (
-      <LinkButton
-        href={getRelativeLocaleUrl(locale, "search")}
-        class="focus-outline control-button search-brand"
-        title={t.nav.search}
-        aria-label={t.nav.search}
-      >
-        <IconSearch class="size-5" />
-      </LinkButton>
-    )
-  }
-</div>
+      {
+        features.search !== false && (
+          <LinkButton
+            href={getRelativeLocaleUrl(locale, "search")}
+            class="focus-outline control-button search-brand"
+            title={t.nav.search}
+            aria-label={t.nav.search}
+          >
+            <IconSearch class="size-5" />
+          </LinkButton>
+        )
+      }
+    </div>
 
     <!-- Mobile menu button -->
     <button
@@ -70,32 +61,25 @@ const mainSite = "https://antoniococan.github.io";
     <!-- Navigation -->
     <nav id="nav-menu" aria-label="Main navigation">
       <ul id="menu-items" class="senli-nav-list">
+        <li>
+          <a class="senli-nav-link" href={`${mainSite}/#page-top`}> Home </a>
+        </li>
 
         <li>
-          <a class="senli-nav-link"
-             href={`${mainSite}/#page-top`}>
-            HOME
+          <a class="senli-nav-link" href={`${mainSite}/#publications`}>
+            Publications
           </a>
         </li>
 
         <li>
-          <a class="senli-nav-link"
-             href={`${mainSite}/#publications`}>
-            PUBLICATIONS
+          <a class="senli-nav-link" href={`${mainSite}/#talks`}>
+            Conferences &amp; talks
           </a>
         </li>
 
         <li>
-          <a class="senli-nav-link"
-             href={`${mainSite}/#talks`}>
-            CONFERENCES &amp; TALKS
-          </a>
-        </li>
-
-        <li>
-          <a class="senli-nav-link"
-             href={`${mainSite}/#teaching`}>
-            TEACHING
+          <a class="senli-nav-link" href={`${mainSite}/#teaching`}>
+            Teaching
           </a>
         </li>
 
@@ -105,7 +89,7 @@ const mainSite = "https://antoniococan.github.io";
             href={getRelativeLocaleUrl(locale, "")}
             aria-current="page"
           >
-            BLOG
+            Blog
           </a>
         </li>
 
@@ -121,12 +105,11 @@ const mainSite = "https://antoniococan.github.io";
                 aria-live="polite"
               >
                 <IconMoon class="size-6 dark:hidden" />
-                <IconSunHigh class="size-6 hidden dark:block" />
+                <IconSunHigh class="hidden size-6 dark:block" />
               </button>
             </li>
           )
         }
-
       </ul>
     </nav>
   </div>
@@ -161,7 +144,7 @@ const mainSite = "https://antoniococan.github.io";
 </script>
 
 <style>
-  @import url("https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&family=Mulish:wght@400;500;600;700&display=swap");
+  @import url("https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&display=swap");
 
   /* Navbar */
 
@@ -171,8 +154,8 @@ const mainSite = "https://antoniococan.github.io";
     width: 100%;
     z-index: 10000;
     padding: 1rem 0;
-    background-color: #ffffff;
-    border-bottom: 2px solid #154734;
+    background-color: var(--header-background);
+    border-bottom: 2px solid var(--accent);
     box-shadow: 0 0.125rem 0.25rem rgb(0 0 0 / 8%);
   }
 
@@ -182,8 +165,8 @@ const mainSite = "https://antoniococan.github.io";
     width: 100%;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 3rem;
-    padding-right: 3rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -191,48 +174,49 @@ const mainSite = "https://antoniococan.github.io";
   }
 
   @media (min-width: 992px) {
-  .senli-container {
-    max-width: min(1150px, 80vw);
+    .senli-container {
+      max-width: 1148px;
+      padding-inline: 24px;
+    }
   }
-}
 
   /* Brand */
 
-/* Brand + Search */
+  /* Brand + Search */
 
-.senli-brand-group {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  flex-shrink: 0;
-}
+  .senli-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-shrink: 0;
+  }
 
-.search-brand {
-  width: 2rem;
-  height: 2rem;
-  text-decoration: none;
-  color: var(--foreground);
-}
+  .search-brand {
+    width: 2rem;
+    height: 2rem;
+    text-decoration: none;
+    color: var(--foreground);
+  }
 
-.search-brand:hover {
-  color: #154734;
-}
+  .search-brand:hover {
+    color: var(--accent);
+  }
 
-.senli-brand {
-  display: inline-block;
-  padding: 0.3125rem 0;
-  margin-right: 0.5rem;
-  font-family: "Kanit", sans-serif;
-  font-size: 1.25rem;
-  font-weight: 500;
-  line-height: inherit;
-  white-space: nowrap;
-  text-decoration: none;
-  color: var(--foreground);
-}
+  .senli-brand {
+    display: inline-block;
+    padding: 0.3125rem 0;
+    margin-right: 0.5rem;
+    font-family: "Newsreader", serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: inherit;
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--foreground);
+  }
 
   .senli-brand:hover {
-    color: #154734;
+    color: var(--accent);
   }
 
   /* Mobile menu button */
@@ -286,7 +270,7 @@ const mainSite = "https://antoniococan.github.io";
 
   .senli-nav-link:hover,
   .senli-nav-link.active-link {
-    color: #154734;
+    color: var(--accent);
   }
 
   /* Search and theme controls */
@@ -307,7 +291,7 @@ const mainSite = "https://antoniococan.github.io";
   }
 
   .control-button:hover {
-    color: #154734;
+    color: var(--accent);
   }
 
   /* Desktop: Bootstrap navbar-expand-lg */
@@ -331,12 +315,12 @@ const mainSite = "https://antoniococan.github.io";
       display: flex;
       flex-direction: row;
       align-items: center;
-      margin: 0 1.5rem 0 auto;
+      margin: 0 0 0 auto;
     }
 
     .senli-nav-link {
-      padding: 0.5rem;
-      margin-right: 1rem;
+      padding: 0.5rem 0;
+      margin-left: 1.75rem;
     }
 
     .nav-control {
@@ -353,7 +337,7 @@ const mainSite = "https://antoniococan.github.io";
     z-index: 10001;
     padding: 0.5rem 0.75rem;
     background: var(--background);
-    color: #154734;
+    color: var(--accent);
   }
 
   .skip-link:focus {
