@@ -1,0 +1,70 @@
+/* Visual refresh. Loaded after main.css; remove the <link> to revert the styling. */
+
+/* Header: name, links and news in the first screen */
+.profile-header { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center;
+    padding: 124px max(24px, calc((100vw - 1100px) / 2)) 56px; text-align: left; }
+.profile-container { display: grid; grid-template-columns: 132px minmax(0, 1fr); column-gap: 28px; margin: 0; max-width: none; }
+.profile-photo { grid-row: 1 / span 4; width: 132px; height: 132px; margin: 6px 0 0; }
+.profile-header h1 { font-size: clamp(2.2rem, 4vw, 3rem); line-height: 1.05; margin-bottom: 10px; }
+.profile-role { font-size: 1.125rem; margin-bottom: 4px; }
+.profile-affiliation { font-size: 1rem; line-height: 1.5; color: #4a4a4a; margin-bottom: 14px; }
+.profile-links { justify-content: flex-start; gap: 4px 22px; font-size: 1rem; }
+.profile-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-weight: 600; }
+.profile-news { border-left: 1px solid #dccfc4; padding-left: 32px; }
+.profile-news h2 { font-size: 1.25rem; margin: 0 0 10px; }
+.profile-news ul { list-style: none; margin: 0; padding: 0; }
+.profile-news li { display: grid; grid-template-columns: 88px minmax(0, 1fr); padding: 6px 0; line-height: 1.45; }
+.profile-news span { color: #5f5852; }
+.profile-news a { color: #292929; text-decoration-color: #A51C30; text-underline-offset: 3px; }
+
+/* Navigation lines up with the content */
+#mainNav .container { max-width: 1148px; padding: 0 24px !important; }
+#mainNav .navbar-nav { margin-right: 0 !important; }
+#mainNav .nav-item:last-child .nav-link { margin-right: 0 !important; padding-right: 0; }
+.navbar-brand { font-family: "Newsreader", Georgia, serif !important; font-size: 1.35rem; }
+
+/* Sections: title in a left column, content beside it */
+#sections section { padding: 64px 0; }
+#sections .container { display: grid; grid-template-columns: 210px minmax(0, 1fr); column-gap: 48px; max-width: 1148px; padding: 0 24px !important; }
+section header h2 { font-family: "Newsreader", Georgia, serif !important; font-weight: 600; font-size: 1.85rem; line-height: 1.15; margin: 0; }
+@media (min-width: 992px) { #sections header { position: sticky; top: 100px; align-self: start; } }
+
+/* Text: regular weight, closer lines, readable measure */
+section .main-body { font-size: 1.0625rem; font-weight: 500; line-height: 1.6; color: #2b2b2b; }
+.main-body > p { max-width: 68ch; }
+.main-body h4 { font-size: 1.3rem; margin: 36px 0 12px; }
+.main-body > h4:first-child { margin-top: 2px; }
+.main-body strong, .main-body b, .main-body .when + a { font-weight: 700; }
+.main-body strong, .main-body .when + a, .profile-news a { text-wrap: balance; }
+.main-body strong, .main-body .when + a { display: inline-block; }
+.main-body .plain strong { display: inline; }
+.main-body a { color: #A51C30; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* Entries: date in its own column */
+.main-body ul { list-style: none; margin: 0; padding: 0; }
+.main-body li { position: relative; padding: 0 0 16px 124px; max-width: 780px; }
+.main-body li:not(:has(.when)) { padding-left: 0; }
+.main-body .when { position: absolute; left: 0; color: #5f5852; }
+.main-body .compact ul { columns: 2; column-gap: 40px; }
+.main-body .compact li { break-inside: avoid; padding-bottom: 10px; line-height: 1.45; }
+
+/* Footer: readable contrast */
+footer .text-white-50 { color: #fff !important; font-size: 1rem; }
+footer a { color: #fff; }
+
+@media (max-width: 991px) {
+    .profile-header { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 104px 20px 36px; }
+    .profile-news { border-left: 0; border-top: 1px solid #dccfc4; padding: 20px 0 0; }
+    #mainNav .container { padding: 0 20px !important; }
+    #sections section { padding: 40px 0; }
+    #sections .container { grid-template-columns: minmax(0, 1fr); row-gap: 16px; padding: 0 20px !important; }
+}
+@media (max-width: 600px) {
+    .profile-container { grid-template-columns: 84px minmax(0, 1fr); column-gap: 16px; }
+    .profile-photo { width: 84px; height: 84px; grid-row: 1 / span 3; border-width: 3px; }
+    .profile-header h1 { font-size: 2.1rem; }
+    .profile-links { grid-column: 1 / -1; margin-top: 4px; }
+    .main-body li { padding-left: 0; }
+    .main-body .when { position: static; display: block; font-size: .9375rem; }
+    .main-body .compact ul { columns: 1; }
+}
