@@ -1,4 +1,3 @@
-
 ---
 import type { Page } from "astro";
 import type { CollectionEntry } from "astro:content";
@@ -21,17 +20,13 @@ type Props = {
 
 const { page, pagination } = Astro.props;
 
-const currentPage =
-  page?.currentPage ?? pagination?.currentPage ?? 1;
+const currentPage = page?.currentPage ?? pagination?.currentPage ?? 1;
 
-const lastPage =
-  page?.lastPage ?? pagination?.lastPage ?? 1;
+const lastPage = page?.lastPage ?? pagination?.lastPage ?? 1;
 
-const prevUrl =
-  page?.url.prev ?? pagination?.prevUrl;
+const prevUrl = page?.url.prev ?? pagination?.prevUrl;
 
-const nextUrl =
-  page?.url.next ?? pagination?.nextUrl;
+const nextUrl = page?.url.next ?? pagination?.nextUrl;
 
 const t = useTranslations(Astro.currentLocale);
 ---
@@ -52,9 +47,7 @@ const t = useTranslations(Astro.currentLocale);
         <IconArrowLeft class="inline-block rtl:rotate-180" />
         {t.pagination.prev}
       </LinkButton>
-
       {currentPage} / {lastPage}
-
       <LinkButton
         disabled={!nextUrl}
         href={nextUrl as string}
