@@ -15,10 +15,7 @@ import config from "@/config";
 
 const locale = Astro.currentLocale ?? config.site.lang;
 
-const posts = await getCollection(
-  "posts",
-  ({ data }) => !data.draft
-);
+const posts = await getCollection("posts", ({ data }) => !data.draft);
 
 const sortedPosts = getSortedPosts(posts);
 const topics = getTopicTree(sortedPosts);
@@ -30,7 +27,7 @@ const topics = getTopicTree(sortedPosts);
 >
   <Header />
 
-<Main
+  <Main
     pageTitle="Explore by Topic"
     pageDesc="Browse articles organized by subject and subtopic."
     class="pt-8"
@@ -38,7 +35,7 @@ const topics = getTopicTree(sortedPosts);
     <div class="mb-8">
       <a
         href={getRelativeLocaleUrl(locale, "")}
-        class="inline-flex items-center gap-2 text-sm text-accent hover:underline"
+        class="text-accent inline-flex items-center gap-2 text-sm hover:underline"
       >
         <IconArrowRight class="inline-block rotate-180" />
         Back to Blog
@@ -50,47 +47,40 @@ const topics = getTopicTree(sortedPosts);
         topics.map(topic => (
           <section class="border-border border-b pb-6">
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <h2
-                class="text-2xl font-semibold"
-                style="color: #154734;"
-              >
+              <h2 class="text-2xl font-semibold" style="color: var(--accent);">
                 {topic.name}
               </h2>
 
-              <span class="text-sm text-foreground/60">
-                {topic.posts.length} articles
+              <span class="text-foreground/60 text-sm">
+                {topic.posts.length}{" "}
+                {topic.posts.length === 1 ? "post" : "posts"}
               </span>
             </div>
 
-            {
-              topic.children.length > 0 && (
-                <ul class="mt-4 flex flex-wrap gap-3">
-                  {topic.children.map(child => (
-                    <li>
-                      <a
-                        href={getRelativeLocaleUrl(
-                          locale,
-                          `topics/${child.slug}`
-                        )}
-                        class="border-border hover:border-accent rounded-lg border px-4 py-2 text-sm transition-colors hover:text-accent"
-                      >
-                        {child.name}
-                        <span class="ms-1 text-foreground/50">
-                          ({child.posts.length})
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )
-            }
+            {topic.children.length > 0 && (
+              <ul class="mt-4 flex flex-wrap gap-3">
+                {topic.children.map(child => (
+                  <li>
+                    <a
+                      href={getRelativeLocaleUrl(
+                        locale,
+                        `topics/${child.slug}`
+                      )}
+                      class="border-border hover:border-accent hover:text-accent inline-block rounded-lg border px-4 py-2 text-sm transition-colors"
+                    >
+                      {child.name}
+                      <span class="text-foreground/50 ms-1">
+                        ({child.posts.length})
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
 
             <div class="mt-4">
               <LinkButton
-                href={getRelativeLocaleUrl(
-                  locale,
-                  `topics/${topic.slug}`
-                )}
+                href={getRelativeLocaleUrl(locale, `topics/${topic.slug}`)}
               >
                 Browse {topic.name}
                 <IconArrowRight class="inline-block rtl:-rotate-180" />

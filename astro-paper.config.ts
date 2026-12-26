@@ -4,16 +4,17 @@ export default defineAstroPaperConfig({
   site: {
     url: "https://antoniococan.github.io",
     title: "Antonio Cocan",
-    description: "A minimal, responsive and SEO-friendly Astro blog theme.",
-    author: "Sat Naing",
-    profile: "https://satna.ing",
-    ogImage: "default-og.jpg",
+    description:
+      "Antonio Cocan's blog: notes on algebra, algebraic geometry and C++, and posts on research and academic life.",
+    author: "Antonio Cocan",
+    profile: "https://antoniococan.github.io/",
+    ogImage: "og.png",
     lang: "en",
     timezone: "Europe/Helsinki",
     dir: "ltr",
   },
   posts: {
-    perPage: 4,
+    perPage: 10,
     perIndex: 3,
   },
   features: {
@@ -23,7 +24,7 @@ export default defineAstroPaperConfig({
     showBackButton: true,
     editPost: {
       enabled: true,
-      url: "https://github.com/satnaing/astro-paper/edit/main/",
+      url: "https://github.com/antoniococan/blogcocan/edit/main/",
     },
     search: "pagefind",
     toc: true,

@@ -1,90 +1,58 @@
-
 ---
 import type { HTMLAttributes } from "astro/types";
+import { getCollection } from "astro:content";
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
+import timezone from "dayjs/plugin/timezone";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+import config from "@/config";
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 type Props = {
   noMarginTop?: boolean;
 } & HTMLAttributes<"footer">;
 
 const { noMarginTop = false, class: className, ...attrs } = Astro.props;
+
+const now = dayjs().tz(config.site.timezone);
+
+// The newest post decides the date, so it never needs editing by hand.
+const [latest] = getSortedPosts(await getCollection("posts"));
+const updated =
+  latest &&
+  dayjs(latest.data.modDatetime ?? latest.data.pubDatetime)
+    .tz(config.site.timezone)
+    .format("D MMMM YYYY");
 ---
 
 <footer
   class:list={["senli-footer", { "mt-auto": !noMarginTop }, className]}
   {...attrs}
 >
-  <div class="senli-footer-container">
-    <div id="copyright-text"></div>
-    <div id="last-updated" class="last-updated"></div>
+  <div>
+    <div>© {config.site.author} {now.year()}. All Rights Reserved.</div>
+    {updated && <div class="last-updated">Last updated: {updated}</div>}
 
     <div class="footer-links">
-      <a id="github-link" href="https://github.com/username">
-        Github
-      </a>
+      <a href="https://github.com/antoniococan">GitHub</a>
       <span>·</span>
-      <a
-        id="license-link"
-        href="https://github.com/username/username.github.io/blob/main/LICENSE"
-      >
+      <a href="https://github.com/antoniococan/blogcocan/blob/main/LICENSE">
         License
       </a>
     </div>
   </div>
 </footer>
 
-<script>
-  async function updateFooter() {
-    try {
-      // Read the SAME config.yml used by the original website
-      const response = await fetch("/contents/config.yml");
-
-      if (!response.ok) {
-        throw new Error("Could not load footer config");
-      }
-
-      const config = await response.text();
-
-      const copyright = config.match(
-        /^copyright-text:\s*["']?(.+?)["']?\s*$/m
-      );
-
-      const lastUpdated = config.match(
-        /^last-updated:\s*["']?(.+?)["']?\s*$/m
-      );
-
-      if (copyright) {
-        document.getElementById("copyright-text")!.textContent =
-          copyright[1].replace(/^["']|["']$/g, "");
-      }
-
-      if (lastUpdated) {
-        document.getElementById("last-updated")!.textContent =
-          lastUpdated[1].replace(/^["']|["']$/g, "");
-      }
-    } catch {
-  
-    }
-  }
-
-  updateFooter();
-  document.addEventListener("astro:page-load", updateFooter);
-</script>
-
 <style>
   .senli-footer {
     width: 100%;
     background-color: #154734;
-    color: rgb(255 255 255 / 70%);
+    color: #ffffff;
     text-align: center;
-    padding: 3rem 0;
-    font-size: 0.875rem;
-  }
-
-  .senli-footer-container {
-    width: 100%;
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 0 3rem;
+    padding: 3rem 1rem;
+    font-size: 0.9375rem;
   }
 
   .last-updated {
@@ -98,13 +66,7 @@ const { noMarginTop = false, class: className, ...attrs } = Astro.props;
     gap: 0.5rem;
   }
 
-  .footer-links a {
-    color: inherit;
-    text-decoration: none;
-  }
-
   .footer-links a:hover {
-    color: #ffffff;
     text-decoration: underline;
   }
 </style>
