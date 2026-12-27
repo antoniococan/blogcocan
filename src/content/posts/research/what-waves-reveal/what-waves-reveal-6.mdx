@@ -1,0 +1,159 @@
+---
+title: "What Waves Reveal - 6"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-27T23:00:00+02:00
+description: "How does light move through a crystal? A stone that doubles everything, Maxwell's equations, the Fresnel surface, and a ring of light."
+tags:
+  - mathematics
+  - research
+  - waves
+  - exposition
+featured: false
+draft: false
+---
+
+import moving from "./what-waves-reveal-6-figures/light-wave.svg";
+import still from "./what-waves-reveal-6-figures/light-wave-still.svg";
+
+## Introduction
+
+There is a crystal called calcite that does something very strange. Put a clear piece of it on a book, and you see every letter twice!
+
+![The words What waves reveal with a crystal on top. The word under the crystal appears twice](./what-waves-reveal-6-figures/double-vision.svg)
+
+The Danish scientist Rasmus Bartholin described this in 1669. Christiaan Huygens soon found a rule for calcite, but it took until the 1820s before one theory could explain all crystals. The answer will look familiar to you. There are *two* waves in every direction, just as in a solid.
+
+## A wave without a material
+
+Sound needs something to travel through. Light does not. It reaches us from the stars through empty space. So what is it that waves?
+
+It is the electric field $E$ and the magnetic field $H$. When one of them changes, it creates the other. Together they can run through space and need nothing else.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={still.src} />
+  <img
+    src={moving.src}
+    alt="A light wave that runs to the right. The electric field points up and down, the magnetic field points towards us and away from us"
+    width="720"
+    height="256"
+    loading="lazy"
+  />
+</picture>
+
+In empty space, the two fields are at a right angle to each other and to the direction of the wave. Light is a transverse wave.
+
+## Maxwell's equations
+
+How the fields create each other was written down by James Clerk Maxwell in the 1860s. If there are no charges and no currents, then
+
+$$
+\frac{\partial D}{\partial t} = \nabla \times H, \qquad \frac{\partial B}{\partial t} = - \nabla \times E.
+$$
+
+There are two new letters here, $D$ and $B$. This is where the material comes in:
+
+$$
+D = \varepsilon E, \qquad B = \mu H.
+$$
+
+You know $\varepsilon$ and $\mu$ from the fourth post. They are the permittivity and the permeability.
+
+If both are just numbers, we can combine the equations, and out comes the wave equation with the speed
+
+$$
+c = \frac{1}{\sqrt{\varepsilon \mu}}.
+$$
+
+When Maxwell put in the numbers for empty space, he got the speed of light. This is how we found out what light is!
+
+## Light in a crystal
+
+In a crystal the direction matters, so one number is not enough. The permittivity becomes a symmetric matrix with three rows and three columns:
+
+$$
+\varepsilon =
+\begin{pmatrix}
+\varepsilon_{11} & \varepsilon_{12} & \varepsilon_{13} \\
+\varepsilon_{12} & \varepsilon_{22} & \varepsilon_{23} \\
+\varepsilon_{13} & \varepsilon_{23} & \varepsilon_{33}
+\end{pmatrix}.
+$$
+
+These are the six numbers from the table in the fourth post. A matrix does not only change the length of a vector, it can also turn it. So $D$ and $E$ no longer have to point in the same direction:
+
+![Two boxes. In glass the vectors D and E lie on the same line, in a crystal they point in different directions](./what-waves-reveal-6-figures/two-fields.svg)
+
+There is good news, though. The matrix is symmetric, so we can turn our coordinate axes until it is diagonal. Then only its three eigenvalues $\varepsilon_1$, $\varepsilon_2$ and $\varepsilon_3$ are left. A crystal has its own preferred directions, and in these directions everything becomes simple.
+
+In most transparent crystals the permeability plays no role, so for now we set $\mu = 1$.
+
+## The trick once more
+
+We put in a plane wave, now in three dimensions:
+
+$$
+E(x, t) = e \cos(k_1 x_1 + k_2 x_2 + k_3 x_3 - \omega t).
+$$
+
+As before, the slowness vector is $\xi = k / \omega$, and $e$ says in which direction the electric field points. This time the derivatives turn into cross products. If we also eliminate the magnetic field, what is left of Maxwell's equations is
+
+$$
+\varepsilon e = - \xi \times (\xi \times e).
+$$
+
+The cross product with $\xi$ is itself a matrix, which we call $[\xi]$:
+
+$$
+[\xi] =
+\begin{pmatrix}
+0 & -\xi_3 & \xi_2 \\
+\xi_3 & 0 & -\xi_1 \\
+-\xi_2 & \xi_1 & 0
+\end{pmatrix}.
+$$
+
+So the equation becomes
+
+$$
+\left( \varepsilon + [\xi]^2 \right) e = 0.
+$$
+
+Compare this with the last post, where we had $(\Gamma(\xi) - I) \, q = 0$. Sound in a solid and light in a crystal are completely different things. But the mathematics is the same: a matrix that depends on $\xi$, times a vector, is zero.
+
+## Two waves again
+
+In every direction there are again two waves, usually with different speeds. This explains the calcite. The light from every letter splits into two waves. They have different speeds, so the crystal bends them differently, and they reach your eye from two different places. You see the letter twice.
+
+If we mark the points for all directions, we get a surface in space. It is called the *Fresnel surface*, after Augustin-Jean Fresnel, who found it in the 1820s. How it looks depends on the three numbers $\varepsilon_1$, $\varepsilon_2$ and $\varepsilon_3$:
+
+![Two surfaces with a corner cut away. The first is a sphere with an ellipsoid inside, the second consists of two sheets](./what-waves-reveal-6-figures/fresnel-surfaces.svg)
+
+If all three are equal, as in glass, both waves are always equally fast, and the surface is a single sphere.
+
+If two of them are equal, as in calcite, the surface consists of a sphere and an ellipsoid. (In the picture the difference is larger than in real calcite.) They touch at two points. In this direction both waves have the same speed, and you do not see double.
+
+If all three are different, as in a crystal of sugar, the surface does not fall apart into two simple pieces. It has two sheets, and they meet at exactly four points.
+
+It is easier to see if we cut the surfaces in the middle and look at the cut:
+
+![On the left a circle and an ellipse that touch at two points, on the right a circle and an ellipse that cross at four points](./what-waves-reveal-6-figures/circle-and-ellipse.svg)
+
+On the left they touch, on the right they cross. Remember this picture! We will meet touching and crossing again when we come to my own results.
+
+## A ring of light
+
+What happens at the four special points? In 1832, William Rowan Hamilton looked closely at the shape of the surface there. He came to a conclusion that sounded absurd: if you send a single ray of light into the crystal in exactly this direction, it should spread out into a *cone*, and leave the crystal as a ring.
+
+![A single ray enters a crystal, spreads out into a cone, and leaves as a ring of light](./what-waves-reveal-6-figures/cone-of-light.svg)
+
+Nobody had ever seen anything like that. Hamilton asked his colleague Humphrey Lloyd to try it, and a short time later Lloyd saw the ring!
+
+I love this story. Nobody discovered the ring by accident. It was found by looking at the geometry of a surface. The special points of a shape are not a mathematical curiosity. They reveal something about the world.
+
+## What comes next
+
+We now have two kinds of waves and two kinds of shapes: the slowness surface for solids and the Fresnel surface for crystals. In both cases, we ended with a matrix that depends on $\xi$.
+
+But we wanted a polynomial. In the next post we finally ask: where does the polynomial come from?
