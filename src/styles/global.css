@@ -73,7 +73,7 @@
 }
 
 /* =========================================
-   OXFORD THEME: cream pages on a deep green desk
+   OXFORD THEME: warm white paper, a green menu bar
    ========================================= */
 
 @media (min-width: 640px) {
@@ -82,36 +82,35 @@
   }
 }
 
-/* The desk, and the text that lies directly on it */
-body {
-  background: var(--desk);
-  color: var(--cover-ink);
-}
-
-/* The sheets of paper */
-main,
-main[data-layout="index"] > section:not(#hero) {
+main {
   margin-block: 1.4rem;
   padding: 1.6rem 1rem;
-  border: 1px solid var(--sheet-line);
-  background: var(--sheet);
-  box-shadow: var(--sheet-shadow);
-  color: var(--foreground);
 }
 
 main[data-layout="index"] {
   margin-block: 0;
   padding: 0;
-  border: 0;
-  background: none;
-  box-shadow: none;
 }
 
-@media (max-width: 639px) {
-  main,
-  main[data-layout="index"] > section:not(#hero) {
-    border-inline: 0;
-  }
+/* Front page: each section is a band across the whole page */
+main[data-layout="index"] > section:not(#hero) {
+  padding: 2.3rem 1rem;
+  border: 0;
+  background: var(--band);
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(0 -100vmax);
+}
+
+#topics {
+  --band: var(--section-1);
+}
+
+#recent-posts {
+  --band: var(--section-2);
+}
+
+#featured {
+  --band: var(--section-3);
 }
 
 @media (min-width: 640px) {
@@ -121,30 +120,30 @@ main[data-layout="index"] {
   }
 
   main[data-layout="index"] > section:not(#hero) {
-    padding: 1.6rem 2.2rem;
+    padding-inline: 2.2rem;
   }
 
   .app-layout:has(+ main) {
     max-width: 52rem;
+    padding-inline: 2.4rem;
   }
 }
 
-/* The table of contents beside a post lies on the desk, next to the sheet */
+/* The table of contents beside a post has its own place next to the text */
 .post-body .toc-side {
-  --color-foreground: var(--cover-ink);
-  --color-accent: var(--cover-gold);
-  --color-background: var(--desk);
+  --color-foreground: var(--title-text);
+  --color-accent: var(--heading);
   --color-border: var(--gold);
   --toc-space: calc((100vw - 52rem) / 2);
   --toc-gap: clamp(0.7rem, calc(var(--toc-space) - 14.5rem), 2rem);
   margin-inline-start: calc(2.4rem + var(--toc-gap));
-  color: var(--cover-ink);
+  color: var(--title-text);
 }
 
 /* Title page */
 #hero {
-  padding: 2.2rem 1rem 0.8rem;
-  color: var(--cover-ink);
+  padding: 2.2rem 1rem 2.4rem;
+  color: var(--title-text);
   text-align: center;
 }
 
@@ -159,7 +158,7 @@ main[data-layout="index"] {
   line-height: 1.2;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--cover-gold);
+  color: var(--heading);
 }
 
 #hero h1 i {
@@ -183,7 +182,7 @@ main[data-layout="index"] {
 }
 
 #hero a:hover {
-  color: var(--cover-gold);
+  color: var(--heading);
 }
 
 .progress-bar {
