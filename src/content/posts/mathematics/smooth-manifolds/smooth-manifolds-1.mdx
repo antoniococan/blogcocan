@@ -1,8 +1,8 @@
 ---
 title: "Smooth Manifolds - 1"
 author: "Antonio Cocan"
-pubDatetime: 2026-12-27T23:50:00+02:00
-description: "Spaces that look flat up close: what a manifold should be, why we need charts, and what it means for a map to be smooth."
+pubDatetime: 2026-12-27T23:55:00+02:00
+description: "Topological manifolds: locally Euclidean, Hausdorff and second countable spaces, with examples and first properties."
 tags:
   - mathematics
   - differential-geometry
@@ -14,38 +14,44 @@ import curves from "./smooth-manifolds-1-figures/curves-up-close-moving.svg";
 import curvesStill from "./smooth-manifolds-1-figures/curves-up-close.svg";
 import surfaces from "./smooth-manifolds-1-figures/surfaces-up-close-moving.svg";
 import surfacesStill from "./smooth-manifolds-1-figures/surfaces-up-close.svg";
+import origins from "./smooth-manifolds-1-figures/two-origins-moving.svg";
+import originsStill from "./smooth-manifolds-1-figures/two-origins.svg";
 import stereo from "./smooth-manifolds-1-figures/stereographic-projection-moving.svg";
 import stereoStill from "./smooth-manifolds-1-figures/stereographic-projection.svg";
-import transition from "./smooth-manifolds-1-figures/transition-map-moving.svg";
-import transitionStill from "./smooth-manifolds-1-figures/transition-map.svg";
-import gauss from "./smooth-manifolds-1-figures/smooth-map-moving.svg";
-import gaussStill from "./smooth-manifolds-1-figures/smooth-map.svg";
-import winding from "./smooth-manifolds-1-figures/winding-line-moving.svg";
-import windingStill from "./smooth-manifolds-1-figures/winding-line.svg";
-import gluing from "./smooth-manifolds-1-figures/gluing-a-torus-moving.svg";
-import gluingStill from "./smooth-manifolds-1-figures/gluing-a-torus.svg";
-import tangent from "./smooth-manifolds-1-figures/tangent-plane-moving.svg";
-import tangentStill from "./smooth-manifolds-1-figures/tangent-plane.svg";
-import shortest from "./smooth-manifolds-1-figures/shortest-path-moving.svg";
-import shortestStill from "./smooth-manifolds-1-figures/shortest-path.svg";
-import parallel from "./smooth-manifolds-1-figures/parallel-transport-moving.svg";
-import parallelStill from "./smooth-manifolds-1-figures/parallel-transport.svg";
+import product from "./smooth-manifolds-1-figures/product-of-circles-moving.svg";
+import productStill from "./smooth-manifolds-1-figures/product-of-circles.svg";
 
 ## Introduction
 
-This is the first post in a series on smooth manifolds. We will roughly follow Lee's *Introduction to Smooth Manifolds* [[Lee13]](#lee13). Another good reference is Tu's *An Introduction to Manifolds* [[Tu11]](#tu11), which is shorter and more elementary. The topological side of the theory is treated in Lee's *Introduction to Topological Manifolds* [[Lee11]](#lee11).
+In [Part 0](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-0/) we looked at circles and spheres through a magnifying glass, and we met the main characters of this series without defining any of them. Now we start seriously. In this post we define *topological manifolds*, look at examples, and prove the first properties. There is no calculus yet. We only talk about continuous maps, and smoothness comes in the next post.
 
-We assume that the reader knows linear algebra, multivariable calculus and basic point-set topology: open sets, continuous maps, connectedness and compactness.
+We roughly follow the first chapter of Lee's *Introduction to Smooth Manifolds* [[Lee13]](#lee13). For more on the topology, see Lee's *Introduction to Topological Manifolds* [[Lee11]](#lee11). We assume that the reader knows basic point-set topology: bases, subspaces and products, connectedness and compactness.
 
-Calculus is something we do in $\mathbb{R}^n.$ But many of the spaces that we care about are not open subsets of $\mathbb{R}^n$: a sphere, a torus, the set of all rotations of space, or the set of all lines through the origin. We would still like to differentiate functions on them, follow curves on them and measure lengths on them.
+Throughout the series, $M$ has dimension $m$ and $N$ has dimension $n.$ We write $|x|$ for the Euclidean norm of $x \in \mathbb{R}^m,$ and a *neighbourhood* of a point is always open.
 
-The idea is that calculus is *local*. To differentiate a function at a point, we only need to know the function near that point. So it should be enough that our space looks like $\mathbb{R}^n$ near every point. In this post we find out what this should mean, and what goes wrong if we are not careful.
+## Locally Euclidean Spaces
 
-Throughout, *smooth* means infinitely differentiable, that is, $C^\infty.$
+Recall that a *homeomorphism* is a continuous bijection whose inverse is also continuous. Two spaces are *homeomorphic* if there is a homeomorphism between them. This is what we mean when we say that two spaces look the same.
 
-## Spaces That Look Flat
+:::definition{title="Locally Euclidean"}
+Let $m \geq 0$ be an integer. A topological space $M$ is *locally Euclidean of dimension $m$* if every point $p \in M$ has a neighbourhood $U \subseteq M$ that is homeomorphic to an open subset of $\mathbb{R}^m.$
+:::
 
-Let us take a circle and look at one of its points through a magnifying glass. The closer we go, the more the circle looks like a line. With a figure eight this fails at one point. However close we go, there is still a crossing.
+Here $\mathbb{R}^0$ is a single point. So a space is locally Euclidean of dimension $0$ if and only if it is discrete.
+
+It does not matter whether we ask for open subsets, for open balls or for all of $\mathbb{R}^m.$
+
+:::lemma{title="Small balls"}
+Let $M$ be locally Euclidean of dimension $m,$ let $p \in M$ and let $W$ be a neighbourhood of $p.$ Then $p$ has a neighbourhood $U \subseteq W$ that is homeomorphic to an open ball in $\mathbb{R}^m,$ and also to $\mathbb{R}^m$ itself.
+:::
+
+:::proof
+Let $V$ be a neighbourhood of $p$ with a homeomorphism $\varphi \colon V \to \varphi(V)$ onto an open subset of $\mathbb{R}^m.$ Then $\varphi(V \cap W)$ is open in $\mathbb{R}^m$ and contains $\varphi(p),$ so it contains an open ball $B$ with centre $\varphi(p).$ Now $U = \varphi^{-1}(B)$ is a neighbourhood of $p$ with $U \subseteq W,$ and $\varphi$ restricts to a homeomorphism $U \to B.$
+
+Every open ball is homeomorphic to the unit ball $\{ x \in \mathbb{R}^m : |x| < 1 \}$ by translating and scaling. The unit ball is homeomorphic to $\mathbb{R}^m$ by the map $x \mapsto x/(1 - |x|),$ whose inverse is $y \mapsto y/(1 + |y|).$
+:::
+
+Let us come back to the magnifying glass. Near its crossing, the figure eight looks like two lines that cross. We now prove that this is not allowed.
 
 {/* Moves, except for readers who have switched animations off */}
 
@@ -62,7 +68,23 @@ Let us take a circle and look at one of its points through a magnifying glass. T
 
 *Figure 1. Two curves under a magnifying glass. The circle looks like a line near every point. The figure eight does not look like a line near its crossing.*
 
-The same happens for surfaces. A sphere looks like a plane up close, which is why the Earth looks flat to us. A double cone does not look like a plane at its tip.
+:::proposition{title="A crossing is not locally Euclidean"}
+The cross $X = \{ (x, y) \in \mathbb{R}^2 : xy = 0 \}$ is not locally Euclidean of any dimension.
+:::
+
+:::proof
+Suppose that there is an open neighbourhood $U \subseteq X$ of the origin $0$ and a homeomorphism $\varphi \colon U \to \varphi(U)$ onto an open subset of $\mathbb{R}^m.$ Choose an open ball $B \subseteq \varphi(U)$ with centre $\varphi(0),$ and let $W = \varphi^{-1}(B).$ Then $W$ is an open neighbourhood of $0$ in $X,$ and $\varphi$ restricts to a homeomorphism
+
+$$
+W \setminus \{0\} \to B \setminus \{\varphi(0)\}.
+$$
+
+The set $X \setminus \{0\}$ is the disjoint union of four open half-axes. Since $W$ is an open neighbourhood of $0,$ it contains points of each of them. So $W \setminus \{0\}$ is a disjoint union of four nonempty open subsets, and it has at least four connected components.
+
+On the other hand, $B \setminus \{\varphi(0)\}$ is empty if $m = 0,$ has two connected components if $m = 1,$ and is connected if $m \geq 2.$ This is a contradiction.
+:::
+
+For surfaces, the same happens at the tip of a double cone.
 
 {/* Moves, except for readers who have switched animations off */}
 
@@ -79,44 +101,14 @@ The same happens for surfaces. A sphere looks like a plane up close, which is wh
 
 *Figure 2. Two surfaces under a magnifying glass. The sphere looks like a plane near every point. The double cone does not look like a plane near its tip.*
 
-We now make this precise. Two spaces look the same to a topologist if there is a *homeomorphism* between them, that is, a continuous bijection whose inverse is also continuous.
-
-:::definition{title="Locally Euclidean"}
-Let $n \geq 0$ be an integer. A topological space $M$ is *locally Euclidean of dimension $n$* if every point $p \in M$ has an open neighbourhood $U \subseteq M$ that is homeomorphic to an open subset of $\mathbb{R}^n.$
-:::
-
-:::definition{title="Topological Manifold"}
-A *topological manifold of dimension $n$* is a topological space that is locally Euclidean of dimension $n,$ Hausdorff and second countable.
-:::
-
-The first condition is the important one. The other two exclude some strange spaces, and we will come back to them later. Every subset of $\mathbb{R}^k$ with the subspace topology is Hausdorff and second countable, so for the examples in this post they hold automatically.
-
-Near its crossing, the figure eight looks like two lines that cross. Let us prove that such a crossing is really not allowed.
-
-:::proposition{title="A crossing is not locally Euclidean"}
-The cross $X = \{ (x, y) \in \mathbb{R}^2 : xy = 0 \}$ is not locally Euclidean of any dimension.
-:::
-
-:::proof
-Suppose that there is an open neighbourhood $U \subseteq X$ of the origin $0$ and a homeomorphism $\varphi \colon U \to \varphi(U)$ onto an open subset of $\mathbb{R}^n.$ Choose an open ball $B \subseteq \varphi(U)$ with centre $\varphi(0),$ and let $W = \varphi^{-1}(B).$ Then $W$ is an open neighbourhood of $0$ in $X,$ and $\varphi$ restricts to a homeomorphism
-
-$$
-W \setminus \{0\} \to B \setminus \{\varphi(0)\}.
-$$
-
-The set $X \setminus \{0\}$ is the disjoint union of four open half-axes. Since $W$ is an open neighbourhood of $0,$ it contains points of each of them. So $W \setminus \{0\}$ is a disjoint union of four nonempty open subsets, and it has at least four connected components.
-
-On the other hand, $B \setminus \{\varphi(0)\}$ is empty if $n = 0,$ has two connected components if $n = 1,$ and is connected if $n \geq 2.$ This is a contradiction.
-:::
-
 :::proposition{title="A double cone is not locally Euclidean"}
 The double cone $C = \{ (x, y, z) \in \mathbb{R}^3 : x^2 + y^2 = z^2 \}$ is not locally Euclidean of any dimension.
 :::
 
 :::proof
-Suppose that the tip $0$ has an open neighbourhood in $C$ that is homeomorphic to an open subset of $\mathbb{R}^n.$ As in the last proof, we find an open neighbourhood $W$ of $0$ in $C$ and a homeomorphism $\varphi \colon W \to B$ onto an open ball $B \subseteq \mathbb{R}^n$ with centre $\varphi(0).$
+Suppose that the tip $0$ has an open neighbourhood in $C$ that is homeomorphic to an open subset of $\mathbb{R}^m.$ As in the last proof, we find an open neighbourhood $W$ of $0$ in $C$ and a homeomorphism $\varphi \colon W \to B$ onto an open ball $B \subseteq \mathbb{R}^m$ with centre $\varphi(0).$
 
-The set $W \setminus \{0\}$ is the disjoint union of its points with $z > 0$ and its points with $z < 0.$ Both are open and nonempty, so $W \setminus \{0\}$ is not connected and not empty. Hence $n = 1,$ and $B$ is an open interval.
+The set $W \setminus \{0\}$ is the disjoint union of its points with $z > 0$ and its points with $z < 0.$ Both are open and nonempty, so $W \setminus \{0\}$ is not connected and not empty. Hence $m = 1,$ and $B$ is an open interval.
 
 For small $\varepsilon > 0,$ the circle $K = \{ (x, y, z) \in C : z = \varepsilon \}$ is contained in $W.$ Its image $\varphi(K)$ is a connected compact subset of $\mathbb{R}$ with more than one point, so $\varphi(K) = [a, b]$ with $a < b.$ If we remove a point $c$ with $a < c < b$ from $[a, b],$ we get a disconnected set. But if we remove one point from the circle $K,$ it stays connected. This is a contradiction.
 :::
@@ -125,17 +117,155 @@ For small $\varepsilon > 0,$ the circle $K = \{ (x, y, z) \in C : z = \varepsilo
 A single cone $\{ (x, y, z) \in \mathbb{R}^3 : x^2 + y^2 = z^2, \ z \geq 0 \}$ *is* locally Euclidean of dimension $2.$ The projection $(x, y, z) \mapsto (x, y)$ is a homeomorphism onto $\mathbb{R}^2.$ In the same way, a curve with a corner such as the graph of $x \mapsto |x|$ is locally Euclidean of dimension $1.$ So a homeomorphism does not see corners. If we want to do calculus, we need more than topology.
 :::
 
-## Charts
+Can a space be locally Euclidean of dimension $2$ and of dimension $3$ at the same time? The answer is no, but this is surprisingly deep.
 
-Let $M$ be a topological manifold of dimension $n.$ The homeomorphisms in the definition are so important that they get a name.
-
-:::definition{title="Chart"}
-A *chart* on $M$ is a pair $(U, \varphi),$ where $U \subseteq M$ is open and $\varphi \colon U \to \varphi(U)$ is a homeomorphism onto an open subset $\varphi(U) \subseteq \mathbb{R}^n.$
+:::theorem{title="Invariance of dimension"}
+Let $U \subseteq \mathbb{R}^m$ and $V \subseteq \mathbb{R}^n$ be nonempty open subsets. If $U$ and $V$ are homeomorphic, then $m = n.$
 :::
 
-The name is well chosen. A chart is a map of a part of $M,$ just like a page in an atlas is a map of a part of the Earth. It gives every point $p \in U$ its *coordinates* $\varphi(p) \in \mathbb{R}^n.$
+We do not prove this here. The usual proof uses algebraic topology, see [[Lee11]](#lee11). Later we will see that the corresponding statement for *smooth* maps is an easy consequence of linear algebra.
 
-As an example, let $S^1 = \{ (x, y) \in \mathbb{R}^2 : x^2 + y^2 = 1 \}$ be the circle and let $N = (0, 1)$ be its highest point. We send a point $p \neq N$ to the point where the line through $N$ and $p$ meets the horizontal line $y = -1.$ This is called *stereographic projection*.
+:::corollary
+A nonempty locally Euclidean space has only one dimension.
+:::
+
+:::proof
+Suppose that $M$ is locally Euclidean of dimension $m$ and of dimension $n,$ and let $p \in M.$ By the lemma on small balls, $p$ has a neighbourhood $W$ that is homeomorphic to an open subset of $\mathbb{R}^m.$ Applying the lemma again inside $W,$ we find a neighbourhood $U \subseteq W$ of $p$ that is homeomorphic to an open subset of $\mathbb{R}^n.$ As $U$ is open in $W,$ it is also homeomorphic to an open subset of $\mathbb{R}^m.$ Hence $m = n.$
+:::
+
+## Hausdorff Spaces
+
+Looking like $\mathbb{R}^m$ near every point is not enough to get a reasonable space. Here is what can go wrong.
+
+:::example{title="The line with two origins"}
+Take the real line without its origin, and put in two new points $0_1$ and $0_2$ instead:
+
+$$
+L = (\mathbb{R} \setminus \{0\}) \cup \{0_1, 0_2\}.
+$$
+
+For $i = 1, 2$ let $L_i = (\mathbb{R} \setminus \{0\}) \cup \{0_i\},$ and let $f_i \colon L_i \to \mathbb{R}$ be the bijection that sends $0_i$ to $0$ and every other point to itself. We call a subset $W \subseteq L$ open if $f_1(W \cap L_1)$ and $f_2(W \cap L_2)$ are open in $\mathbb{R}.$ This is a topology on $L.$ The sets $L_1$ and $L_2$ are open, they cover $L,$ and $f_1$ and $f_2$ are homeomorphisms. So $L$ is locally Euclidean of dimension $1.$
+:::
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={originsStill.src} />
+  <img
+    src={origins.src}
+    alt="A line with two origins, one above the other. Two neighbourhoods of the origins shrink but always overlap, and a point that moves towards the middle arrives at both origins"
+    width="720"
+    height="282"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. The line with two origins. The golden set is a neighbourhood of $0_1$ and the green set is a neighbourhood of $0_2.$ They always meet.*
+
+A neighbourhood of $0_1$ contains all $x \neq 0$ with $|x| < \varepsilon$ for some $\varepsilon > 0,$ and so does a neighbourhood of $0_2.$ Therefore the two points cannot be separated. Even worse, the sequence $1, \frac{1}{2}, \frac{1}{3}, \ldots$ converges to $0_1$ *and* to $0_2.$ We do not want this.
+
+:::definition{title="Hausdorff"}
+A topological space $X$ is *Hausdorff* if for any two different points $p, q \in X$ there are neighbourhoods $U$ of $p$ and $V$ of $q$ with $U \cap V = \varnothing.$
+:::
+
+:::proposition{title="Limits are unique"}
+In a Hausdorff space, a sequence converges to at most one point.
+:::
+
+:::proof
+Suppose that a sequence converges to $p$ and to $q$ with $p \neq q.$ Choose disjoint neighbourhoods $U$ of $p$ and $V$ of $q.$ From some index on, all members of the sequence lie in $U,$ and from some index on, all of them lie in $V.$ So there is a member in $U \cap V = \varnothing,$ a contradiction.
+:::
+
+We also recall that in a Hausdorff space every compact subset is closed. We will use this below.
+
+## Second Countable Spaces
+
+The second problem is that a space can be too large.
+
+:::definition{title="Second Countable"}
+A topological space $X$ is *second countable* if it has a countable basis, that is, if there is a countable collection $\mathcal{B}$ of open subsets such that every open subset of $X$ is a union of members of $\mathcal{B}.$
+:::
+
+For example, $\mathbb{R}^m$ is second countable. The open balls with rational radius whose centre has rational coordinates form a countable basis.
+
+:::example{title="Too many points"}
+Let $X$ be an uncountable set with the discrete topology, such as $\mathbb{R}$ with every subset open. Then $X$ is Hausdorff and locally Euclidean of dimension $0.$ But it is not second countable, because a basis must contain the set $\{x\}$ for every $x \in X.$
+:::
+
+Why do we want to exclude such spaces? Many constructions on manifolds work by doing something in every chart and then adding everything up. For this we need that countably many charts are enough. We will see this when we meet *partitions of unity*.
+
+Both properties are easy to check in practice, because they pass to subspaces and products.
+
+:::lemma{title="Subspaces and products"}
+Let $X$ and $Y$ be topological spaces.
+
+1. If $X$ is Hausdorff, then every subspace of $X$ is Hausdorff. If $X$ is second countable, then every subspace of $X$ is second countable.
+2. If $X$ and $Y$ are Hausdorff, then $X \times Y$ is Hausdorff. If $X$ and $Y$ are second countable, then $X \times Y$ is second countable.
+:::
+
+:::proof
+Let $A \subseteq X$ be a subspace. If $U$ and $V$ are disjoint neighbourhoods of $p, q \in A$ in $X,$ then $U \cap A$ and $V \cap A$ are disjoint neighbourhoods in $A.$ If $\mathcal{B}$ is a countable basis of $X,$ then the sets $B \cap A$ with $B \in \mathcal{B}$ form a countable basis of $A.$
+
+Let $(p, q) \neq (p', q')$ in $X \times Y,$ and say $p \neq p'.$ If $U$ and $U'$ are disjoint neighbourhoods of $p$ and $p'$ in $X,$ then $U \times Y$ and $U' \times Y$ are disjoint neighbourhoods of the two points. The case $q \neq q'$ is the same. If $\mathcal{B}$ and $\mathcal{C}$ are countable bases of $X$ and $Y,$ then the sets $B \times C$ with $B \in \mathcal{B}$ and $C \in \mathcal{C}$ form a countable basis of $X \times Y.$
+:::
+
+In particular, every subset of $\mathbb{R}^k$ with the subspace topology is Hausdorff and second countable.
+
+## Topological Manifolds
+
+:::definition{title="Topological Manifold"}
+A *topological manifold of dimension $m$* is a topological space $M$ that is
+
+1. locally Euclidean of dimension $m,$
+2. Hausdorff,
+3. second countable.
+
+We write $\dim M = m.$
+:::
+
+:::definition{title="Chart"}
+Let $M$ be a topological manifold of dimension $m.$ A *chart* on $M$ is a pair $(U, \varphi),$ where $U \subseteq M$ is open and $\varphi \colon U \to \varphi(U)$ is a homeomorphism onto an open subset $\varphi(U) \subseteq \mathbb{R}^m.$ We call $U$ the *domain* of the chart. If $\varphi(p) = (x_1, \ldots, x_m),$ then $x_1, \ldots, x_m$ are the *coordinates* of $p \in U$ in this chart.
+:::
+
+So a Hausdorff and second countable space is a topological manifold of dimension $m$ if and only if it is covered by the domains of such charts. Let us look at examples.
+
+:::example{title="Euclidean space"}
+The space $\mathbb{R}^m$ is a topological manifold of dimension $m.$ A single chart is enough, namely the identity.
+:::
+
+:::proposition{title="Open subsets"}
+Let $M$ be a topological manifold of dimension $m.$ Then every open subset $W \subseteq M$ is a topological manifold of dimension $m.$
+:::
+
+:::proof
+By the lemma on subspaces, $W$ is Hausdorff and second countable. If $p \in W$ and $(U, \varphi)$ is a chart on $M$ with $p \in U,$ then $U \cap W$ is a neighbourhood of $p$ in $W,$ and $\varphi$ restricts to a homeomorphism from $U \cap W$ onto the open subset $\varphi(U \cap W)$ of $\mathbb{R}^m.$
+:::
+
+:::example{title="Invertible matrices"}
+The set of all real $k \times k$-matrices is $\mathbb{R}^{k^2}.$ The determinant is a polynomial in the entries, so it is continuous. Therefore the set $\operatorname{GL}_k(\mathbb{R})$ of matrices with $\det A \neq 0$ is open, and it is a topological manifold of dimension $k^2.$
+:::
+
+:::proposition{title="Graphs"}
+Let $W \subseteq \mathbb{R}^m$ be open and let $f \colon W \to \mathbb{R}^k$ be continuous. Then the graph
+
+$$
+\Gamma(f) = \{ (x, f(x)) : x \in W \} \subseteq \mathbb{R}^{m + k}
+$$
+
+is a topological manifold of dimension $m.$
+:::
+
+:::proof
+As a subset of $\mathbb{R}^{m + k},$ the graph is Hausdorff and second countable. The projection $\Gamma(f) \to W,$ $(x, f(x)) \mapsto x,$ is continuous, and so is its inverse $x \mapsto (x, f(x)).$ So it is a homeomorphism onto an open subset of $\mathbb{R}^m.$
+:::
+
+Now to the spheres. We write points of $\mathbb{R}^{m+1}$ as $(x, t)$ with $x \in \mathbb{R}^m$ and $t \in \mathbb{R},$ and let
+
+$$
+S^m = \{ (x, t) \in \mathbb{R}^{m+1} : |x|^2 + t^2 = 1 \}.
+$$
+
+Let $N = (0, 1)$ and $S = (0, -1)$ be its highest and its lowest point. (In this example $N$ is a point, not a manifold.) We send a point $p \neq N$ to the point where the line through $N$ and $p$ meets the plane $t = -1.$ This is called *stereographic projection*.
 
 {/* Moves, except for readers who have switched animations off */}
 
@@ -150,334 +280,162 @@ As an example, let $S^1 = \{ (x, y) \in \mathbb{R}^2 : x^2 + y^2 = 1 \}$ be the 
   />
 </picture>
 
-*Figure 3. Stereographic projection. Every point of the circle except $N$ gets its own place on the line.*
+*Figure 4. Stereographic projection for $m = 1.$ Every point of the circle except $N$ gets its own place on the line.*
 
 :::proposition{title="Stereographic projection"}
 The map
 
 $$
 \begin{aligned}
-\varphi_N \colon S^1 \setminus \{N\} &\to \mathbb{R}, \\
-(x, y) &\mapsto \frac{2x}{1 - y},
+\varphi_N \colon S^m \setminus \{N\} &\to \mathbb{R}^m, \\
+(x, t) &\mapsto \frac{2x}{1 - t},
 \end{aligned}
 $$
 
 is a homeomorphism with inverse
 
 $$
-\varphi_N^{-1}(t) = \left( \frac{4t}{t^2 + 4}, \ \frac{t^2 - 4}{t^2 + 4} \right).
+\varphi_N^{-1}(u) = \left( \frac{4u}{|u|^2 + 4}, \ \frac{|u|^2 - 4}{|u|^2 + 4} \right).
 $$
 :::
 
 :::proof
-The points on the line through $N$ and $p = (x, y)$ are $N + s(p - N) = (sx, \, 1 + s(y - 1))$ with $s \in \mathbb{R}.$ The second coordinate is $-1$ exactly when $s = 2/(1 - y),$ and then the first coordinate is $2x/(1 - y).$ This explains the formula.
+The points on the line through $N$ and $(x, t)$ are $(sx, \, 1 + s(t - 1))$ with $s \in \mathbb{R}.$ The last coordinate is $-1$ exactly when $s = 2/(1 - t),$ and then the other coordinates are $2x/(1 - t).$ This explains the formula.
 
-Write $\sigma(t)$ for the right-hand side of the second formula. Then $\sigma(t)$ lies on $S^1,$ since $(4t)^2 + (t^2 - 4)^2 = (t^2 + 4)^2,$ and it is not $N,$ since $t^2 - 4 \neq t^2 + 4.$ Moreover, $1 - \frac{t^2 - 4}{t^2 + 4} = \frac{8}{t^2 + 4},$ and therefore
+Write $\sigma(u)$ for the right-hand side of the second formula. Then $\sigma(u) \in S^m,$ since $|4u|^2 + (|u|^2 - 4)^2 = (|u|^2 + 4)^2,$ and $\sigma(u) \neq N,$ since $|u|^2 - 4 \neq |u|^2 + 4.$ Moreover, $1 - \frac{|u|^2 - 4}{|u|^2 + 4} = \frac{8}{|u|^2 + 4},$ and therefore
 
 $$
-\varphi_N(\sigma(t)) = \frac{8t}{t^2 + 4} \cdot \frac{t^2 + 4}{8} = t.
+\varphi_N(\sigma(u)) = \frac{8u}{|u|^2 + 4} \cdot \frac{|u|^2 + 4}{8} = u.
 $$
 
-Conversely, let $(x, y) \in S^1 \setminus \{N\}$ and $t = 2x/(1 - y).$ Since $x^2 = (1 - y)(1 + y),$ we get $t^2 = 4(1 + y)/(1 - y),$ and so $t^2 + 4 = 8/(1 - y)$ and $t^2 - 4 = 8y/(1 - y).$ This gives $\sigma(t) = (x, y).$ Both maps are continuous, because they are given by quotients of polynomials whose denominators do not vanish.
+Conversely, let $(x, t) \in S^m \setminus \{N\}$ and $u = 2x/(1 - t).$ Since $|x|^2 = (1 - t)(1 + t),$ we get $|u|^2 = 4(1 + t)/(1 - t).$ So $|u|^2 + 4 = 8/(1 - t)$ and $|u|^2 - 4 = 8t/(1 - t),$ which gives $\sigma(u) = (x, t).$ Both maps are continuous, because their coordinates are quotients of continuous functions whose denominators do not vanish.
 :::
 
-This chart misses only the point $N.$ Could a cleverer chart cover the whole circle?
+:::corollary{title="Spheres"}
+The sphere $S^m$ is a topological manifold of dimension $m.$
+:::
+
+:::proof
+As a subset of $\mathbb{R}^{m+1},$ it is Hausdorff and second countable. The chart $\varphi_N$ covers every point except $N.$ The map $\varphi_S(x, t) = 2x/(1 + t)$ is the composition of the reflection $(x, t) \mapsto (x, -t)$ with $\varphi_N,$ so it is a chart that covers every point except $S.$
+:::
+
+Could a cleverer chart cover the whole sphere? No, and the reason is compactness.
 
 :::proposition{title="One chart is not enough"}
-There is no chart $(U, \varphi)$ on $S^1$ with $U = S^1.$
+Let $M$ be a nonempty compact topological manifold of dimension $m \geq 1.$ Then there is no chart $(U, \varphi)$ on $M$ with $U = M.$
 :::
 
 :::proof
-Suppose that $\varphi \colon S^1 \to \varphi(S^1)$ is a homeomorphism onto an open subset of $\mathbb{R}^n.$ Since $S^1$ is compact, $\varphi(S^1)$ is compact and hence closed. So $\varphi(S^1)$ is a nonempty subset of $\mathbb{R}^n$ that is both open and closed. As $\mathbb{R}^n$ is connected, $\varphi(S^1) = \mathbb{R}^n.$ If $n \geq 1,$ then $\mathbb{R}^n$ is not compact, and if $n = 0,$ then it has only one point. Both are impossible.
+Suppose that $\varphi \colon M \to \varphi(M)$ is a homeomorphism onto an open subset of $\mathbb{R}^m.$ Since $M$ is compact, $\varphi(M)$ is compact and hence closed. So $\varphi(M)$ is a nonempty subset of $\mathbb{R}^m$ that is both open and closed. As $\mathbb{R}^m$ is connected, $\varphi(M) = \mathbb{R}^m.$ But $\mathbb{R}^m$ is not compact for $m \geq 1,$ a contradiction.
 :::
 
-So we need at least two charts. Projecting from the lowest point $S = (0, -1)$ onto the line $y = 1$ gives a second one,
-
-$$
-\begin{aligned}
-\varphi_S \colon S^1 \setminus \{S\} &\to \mathbb{R}, \\
-(x, y) &\mapsto \frac{2x}{1 + y}.
-\end{aligned}
-$$
-
-Together, the two charts cover the circle. But now most points have two different coordinates, and we have to understand how they are related.
-
-## Changing Charts
-
-Let $(U, \varphi)$ and $(V, \psi)$ be two charts on $M.$ A point $p \in U \cap V$ has the coordinates $\varphi(p)$ in the first chart and $\psi(p)$ in the second. The map that turns the first into the second is
-
-$$
-\psi \circ \varphi^{-1} \colon \varphi(U \cap V) \to \psi(U \cap V).
-$$
-
-It is called the *transition map* from $\varphi$ to $\psi.$ It is a homeomorphism between open subsets of $\mathbb{R}^n.$
-
-{/* Moves, except for readers who have switched animations off */}
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset={transitionStill.src} />
-  <img
-    src={transition.src}
-    alt="A sphere with two overlapping regions U and V. Each has its own flat map below. A point moves in the overlap, and its images move in both maps"
-    width="720"
-    height="434"
-    loading="lazy"
-  />
-</picture>
-
-*Figure 4. Two charts that overlap. A point in $U \cap V$ has a place on both maps, and the transition map takes one place to the other.*
-
-:::example{title="The circle"}
-For $t \neq 0$ let $(x, y) = \varphi_N^{-1}(t).$ Then $1 + y = \frac{2t^2}{t^2 + 4},$ and the transition map from $\varphi_N$ to $\varphi_S$ is
-
-$$
-\varphi_S(\varphi_N^{-1}(t)) = \frac{2x}{1 + y} = \frac{8t}{2t^2} = \frac{4}{t}.
-$$
-
-It is defined on $\varphi_N(S^1 \setminus \{N, S\}) = \mathbb{R} \setminus \{0\},$ and it is smooth there.
-:::
-
-Why do we care whether the transition map is smooth? Suppose that we want to say that a function $f \colon M \to \mathbb{R}$ is smooth. We cannot differentiate $f$ directly, but with a chart $(U, \varphi)$ we get a function
-
-$$
-f \circ \varphi^{-1} \colon \varphi(U) \to \mathbb{R}
-$$
-
-on an open subset of $\mathbb{R}^n,$ and we know what it means for this function to be smooth. The danger is that somebody else uses another chart and comes to another conclusion.
-
-:::example{title="Two charts that disagree"}
-Let $M = \mathbb{R},$ with the two charts $\varphi(x) = x$ and $\psi(x) = x^3.$ Both are homeomorphisms $\mathbb{R} \to \mathbb{R}.$ Consider the function $f(x) = x.$ In the first chart it is $f(\varphi^{-1}(t)) = t,$ which is smooth. In the second chart it is $f(\psi^{-1}(t)) = \sqrt[3]{t},$ which is not differentiable at $0.$
-:::
-
-The reason is that the transition map $\varphi \circ \psi^{-1}(t) = \sqrt[3]{t}$ is not smooth. If we only allow charts that fit together smoothly, the problem disappears.
-
-:::definition{title="Compatible Charts"}
-Two charts $(U, \varphi)$ and $(V, \psi)$ on $M$ are *smoothly compatible* if both transition maps $\psi \circ \varphi^{-1}$ and $\varphi \circ \psi^{-1}$ are smooth. This includes the case $U \cap V = \varnothing.$
-:::
-
-:::proposition{title="Smoothness does not depend on the chart"}
-Let $(U, \varphi)$ and $(V, \psi)$ be smoothly compatible charts on $M,$ and let $f \colon M \to \mathbb{R}$ be a function. Then $f \circ \varphi^{-1}$ is smooth on $\varphi(U \cap V)$ if and only if $f \circ \psi^{-1}$ is smooth on $\psi(U \cap V).$
+:::proposition{title="Products"}
+Let $M$ and $N$ be topological manifolds of dimensions $m$ and $n.$ Then $M \times N$ is a topological manifold of dimension $m + n.$
 :::
 
 :::proof
-On $\psi(U \cap V)$ we have
-
-$$
-f \circ \psi^{-1} = (f \circ \varphi^{-1}) \circ (\varphi \circ \psi^{-1}).
-$$
-
-If $f \circ \varphi^{-1}$ is smooth on $\varphi(U \cap V),$ then the right-hand side is a composition of smooth maps between open subsets of Euclidean spaces, and hence smooth by the chain rule. The other direction follows by exchanging the roles of $\varphi$ and $\psi.$
-:::
-
-This is the reason for the following definition.
-
-:::definition{title="Smooth Manifold"}
-A *smooth atlas* on a topological manifold $M$ is a collection of charts whose domains cover $M$ and any two of which are smoothly compatible. A *smooth manifold* is a topological manifold together with a smooth atlas.
-:::
-
-:::example{title="The circle again"}
-The two charts $\varphi_N$ and $\varphi_S$ form a smooth atlas on $S^1.$ Indeed, their domains cover $S^1,$ and both transition maps are $t \mapsto 4/t$ on $\mathbb{R} \setminus \{0\}.$ So $S^1$ becomes a smooth manifold of dimension $1.$
-:::
-
-:::remark
-Different atlases can describe the same smooth manifold. For example, we may add another compatible chart to an atlas, and nothing should change. We will make this precise in the next post with *maximal* atlases.
-:::
-
-Note that smoothness is not a property of the space $M$ alone. It is something that we *choose*, namely an atlas.
-
-## Smooth Maps
-
-We can now also say what it means for a map $F \colon M \to N$ between two smooth manifolds to be smooth. The idea is the same as for functions. We look at $F$ through a chart on $M$ and a chart on $N.$
-
-:::definition{title="Smooth Map"}
-Let $M$ and $N$ be smooth manifolds. A map $F \colon M \to N$ is *smooth* if it is continuous and if for all charts $(U, \varphi)$ in the atlas of $M$ and $(V, \psi)$ in the atlas of $N$ the map
-
-$$
-\psi \circ F \circ \varphi^{-1} \colon \varphi(U \cap F^{-1}(V)) \! \to \! \psi(V)
-$$
-
-is smooth. This map is called a *coordinate representation* of $F.$
-:::
-
-Since $F$ is continuous, the set $U \cap F^{-1}(V)$ is open. So the coordinate representation is a map between open subsets of Euclidean spaces, and we know what smooth means. As for functions, it is enough to check this near every point in *one* pair of charts, because the transition maps are smooth.
-
-Here is an example with a torus and a sphere. At every point $p$ of a torus $M$ in $\mathbb{R}^3$ there is a unit vector that is perpendicular to the torus and points outwards. If we move this vector to the origin, its tip is a point $F(p)$ on the sphere $N = S^2.$ This gives the *Gauss map* $F \colon M \to S^2.$
-
-{/* Moves, except for readers who have switched animations off */}
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset={gaussStill.src} />
-  <img
-    src={gauss.src}
-    alt="A point moves along a closed curve on a torus, and its image moves along a curve on a sphere. Below, the same movement in the two charts"
-    width="720"
-    height="416"
-    loading="lazy"
-  />
-</picture>
-
-*Figure 5. A smooth map $F \colon M \to N$ from a torus to a sphere, and the same map in two charts. Smoothness is checked in the lower row.*
-
-Let us compute it. We describe a point on the torus by two angles: $u$ tells us how far we have gone around the hole, and $v$ how far we have gone around the tube. The outward unit vector at this point is
-
-$$
-F(p) = (\cos v \cos u, \ \cos v \sin u, \ \sin v).
-$$
-
-Near every point, sending $p$ to its angles $(u, v)$ gives a chart $\varphi$ on the torus, and these charts form a smooth atlas, because two choices of angles differ only by multiples of $2 \pi.$ For the sphere we take the stereographic projection from the lowest point, $\psi(x, y, z) = \frac{2}{1 + z}(x, y).$ Then
-
-$$
-\psi \circ F \circ \varphi^{-1}(u, v) = \frac{2 \cos v}{1 + \sin v} \, (\cos u, \sin u),
-$$
-
-which is smooth as long as $\sin v \neq -1.$ This is what happens in the lower part of Figure 5: the grid lines in the $(u, v)$-plane become arcs of circles and pieces of rays. Near the points with $\sin v = -1$ we use the projection from the highest point of the sphere instead. So the Gauss map is smooth.
-
-A second example will come back many times.
-
-:::example{title="The line winds around the circle"}
-Consider the map
-
-$$
-F \colon \mathbb{R} \to S^1, \qquad F(t) = (\cos t, \sin t).
-$$
-
-Its coordinate representations are
+By the lemma on products, $M \times N$ is Hausdorff and second countable. Let $(p, q) \in M \times N,$ and choose charts $(U, \varphi)$ on $M$ with $p \in U$ and $(V, \psi)$ on $N$ with $q \in V.$ Then $U \times V$ is a neighbourhood of $(p, q),$ and
 
 $$
 \begin{aligned}
-\varphi_N(F(t)) &= \frac{2 \cos t}{1 - \sin t}, \\[0.6em]
-\varphi_S(F(t)) &= \frac{2 \cos t}{1 + \sin t}.
+\varphi \times \psi \colon U \times V &\to \varphi(U) \times \psi(V), \\
+(p', q') &\mapsto (\varphi(p'), \psi(q')),
 \end{aligned}
 $$
 
-The first is smooth where $F(t) \neq N$ and the second where $F(t) \neq S.$ Every $t \in \mathbb{R}$ belongs to at least one of these two open sets, so $F$ is smooth.
+is a homeomorphism onto an open subset of $\mathbb{R}^m \times \mathbb{R}^n = \mathbb{R}^{m+n}.$
+:::
+
+:::example{title="The torus"}
+The *torus* $T^2 = S^1 \times S^1$ is a topological manifold of dimension $2.$ More generally, the product $T^m = S^1 \times \cdots \times S^1$ of $m$ circles is a topological manifold of dimension $m.$
 :::
 
 {/* Moves, except for readers who have switched animations off */}
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset={windingStill.src} />
+  <source media="(prefers-reduced-motion: reduce)" srcset={productStill.src} />
   <img
-    src={winding.src}
-    alt="A spiral above a circle. A point moves along the spiral, and the point below it runs around the circle several times"
-    width="720"
-    height="330"
-    loading="lazy"
-  />
-</picture>
-
-*Figure 6. The real line, drawn as a spiral, winds around the circle. The map $F$ sends every point to the point below it.*
-
-Up close, the line and the circle look the same, and $F$ does not even notice the difference: every $t \in \mathbb{R}$ has an open neighbourhood that $F$ maps homeomorphically onto an open subset of $S^1.$ But globally they are very different. The points $t$ and $t + 2 \pi k$ with $k \in \mathbb{Z}$ all land on the same point of the circle. A large part of the theory is about this tension between the local and the global.
-
-## Where We Are Going
-
-We end with a short tour of what we want to do on manifolds. Nothing in this section is proved. We only want to see the ideas before we meet the definitions.
-
-**Building new manifolds.** We can glue. If we take a rectangle and glue two opposite sides, we get a cylinder. If we then glue the two circles at its ends, we get a torus.
-
-{/* Moves, except for readers who have switched animations off */}
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset={gluingStill.src} />
-  <img
-    src={gluing.src}
-    alt="A rectangle is rolled up to a cylinder, and the cylinder is bent until its two ends meet and it becomes a torus"
-    width="720"
-    height="306"
-    loading="lazy"
-  />
-</picture>
-
-*Figure 7. Gluing opposite sides of a rectangle gives a torus.*
-
-In this way we get the torus without ever mentioning $\mathbb{R}^3.$ This is an important point of view. A manifold is a space in its own right, and it does not have to live inside a bigger space.
-
-**Tangent vectors.** A curve on a sphere has a velocity at every moment. The velocities of all curves through a point $p$ form a plane, the *tangent space* $T_p M.$ It is the best flat approximation of the manifold near $p.$
-
-{/* Moves, except for readers who have switched animations off */}
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset={tangentStill.src} />
-  <img
-    src={tangent.src}
-    alt="A point moves along a curve on a sphere and carries a flat plane and an arrow with it"
-    width="720"
-    height="334"
-    loading="lazy"
-  />
-</picture>
-
-*Figure 8. The tangent space moves along a curve on the sphere. The arrow is the velocity of the curve.*
-
-But what is a velocity, if there is no surrounding space in which the arrow can live? This question will lead us to a surprising answer: a tangent vector is a way to differentiate functions. A smooth map $F \colon M \to N$ then gives a linear map $dF_p \colon T_p M \to T_{F(p)} N,$ and we can use linear algebra to study $F.$
-
-**Lengths and shortest paths.** If we can measure the length of tangent vectors, then we can measure the length of curves, and we can ask for the shortest path between two points. On a sphere the answer is not what a flat map suggests.
-
-{/* Moves, except for readers who have switched animations off */}
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset={shortestStill.src} />
-  <img
-    src={shortest.src}
-    alt="Two routes between the same two points, on a flat map and on a sphere. The route that looks longer on the map arrives first"
+    src={product.src}
+    alt="A point moves on each of two circles. Together they give one point that moves on a torus"
     width="720"
     height="326"
     loading="lazy"
   />
 </picture>
 
-*Figure 9. A race between two paths with the same speed. The path that looks longer on the map wins.*
+*Figure 5. A point on the torus is a pair of points, one on each circle.*
 
-The two points in the figure are both at $50^\circ$ north and $130^\circ$ of longitude apart. On the Earth, the green path along the circle of latitude is about $9300$ km long. The golden path is about $7900$ km long. It is a part of a *great circle*, and such paths are called *geodesics*. This is why the routes of long flights often look like arcs on a map.
+The first circle tells us how far we have gone around the hole, and the second how far we have gone around the tube.
 
-**Curvature.** Can someone who lives on a surface find out that it is curved without ever leaving it? Yes! Take an arrow for a walk along a triangle, and never turn it on the way.
+## First Properties
 
-{/* Moves, except for readers who have switched animations off */}
+Since manifolds look like $\mathbb{R}^m$ up close, they inherit all *local* properties of $\mathbb{R}^m.$ We give two examples. The first is about connectedness. In general, a connected space does not have to be path-connected, but for manifolds there is no difference.
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset={parallelStill.src} />
-  <img
-    src={parallel.src}
-    alt="An arrow is carried along the three sides of a triangle on a sphere without turning. It comes back turned by a right angle"
-    width="720"
-    height="346"
-    loading="lazy"
-  />
-</picture>
+:::proposition{title="Connected manifolds"}
+Let $M$ be a topological manifold. Then $M$ is connected if and only if it is path-connected.
+:::
 
-*Figure 10. An arrow is carried around a triangle on the sphere. The light arrow shows how it started.*
+:::proof
+Every path-connected space is connected. Conversely, let $M$ be connected. If $M$ is empty, there is nothing to show. Otherwise, let $p \in M,$ and let $A \subseteq M$ be the set of all points that can be reached from $p$ by a path. We show that $A$ and $M \setminus A$ are both open.
 
-In the plane the arrow would come back unchanged. On the sphere it comes back turned, here by $90^\circ.$ The reason is that the sphere is curved, and this is how one can *define* curvature. Note also that the triangle in the figure has three right angles!
+Let $q \in M.$ By the lemma on small balls, $q$ has a neighbourhood $U$ that is homeomorphic to an open ball, and hence $U$ is path-connected. If $q \in A,$ then we can go from $p$ to $q$ and then inside $U$ to any point of $U,$ so $U \subseteq A.$ If $q \notin A,$ then no point of $U$ is in $A,$ because otherwise we could go from $p$ to this point and then inside $U$ to $q.$ So $U \subseteq M \setminus A.$
+
+Since $M$ is connected and $p \in A,$ it follows that $A = M.$
+:::
+
+:::proposition{title="Components"}
+Let $M$ be a topological manifold. Then every connected component of $M$ is open, and $M$ has at most countably many connected components.
+:::
+
+:::proof
+Let $C$ be a connected component and $q \in C.$ As above, $q$ has a connected neighbourhood $U,$ and so $U \subseteq C.$ Hence $C$ is open.
+
+Let $\mathcal{B}$ be a countable basis. Every component is open and nonempty, so it contains a nonempty member of $\mathcal{B}.$ Different components are disjoint, so they contain different members. Hence there are at most countably many components.
+:::
+
+So a topological manifold is a disjoint union of at most countably many connected ones. The second property is about compactness.
+
+:::proposition{title="Manifolds are locally compact"}
+Let $M$ be a topological manifold and $p \in M.$ Then $p$ has a neighbourhood whose closure in $M$ is compact.
+:::
+
+:::proof
+Let $(V, \varphi)$ be a chart with $p \in V.$ Choose $r > 0$ such that the closed ball $\bar{B}$ with centre $\varphi(p)$ and radius $r$ is contained in $\varphi(V),$ and let $B$ be the open ball with the same centre and radius. Then $K = \varphi^{-1}(\bar{B})$ is compact. Since $M$ is Hausdorff, $K$ is closed in $M.$ So the closure of the neighbourhood $U = \varphi^{-1}(B)$ is contained in $K.$ As a closed subset of a compact set, it is compact.
+:::
+
+Note where we have used that $M$ is Hausdorff. In the line with two origins, the set $[-1, 0) \cup \{0_1\} \cup (0, 1]$ is compact but not closed, because every neighbourhood of $0_2$ meets it.
 
 ## Outlook
 
-In the next post we start with the definitions. We look at topological manifolds more carefully, see why we want them to be Hausdorff and second countable, and make precise when two atlases define the same smooth manifold.
+We now know what a topological manifold is. But we cannot do calculus on it yet. In the next post we ask how two charts on the same manifold are related. This leads us to *transition maps*, *smooth atlases* and finally to *smooth manifolds*.
 
 ## Exercises
 
 :::exercise
-Show that the sphere $S^n = \{ x \in \mathbb{R}^{n+1} : |x| = 1 \}$ is a smooth manifold of dimension $n,$ by generalizing the two stereographic projections. What is the transition map?
+Prove invariance of dimension for $m = 1$: if a nonempty open subset of $\mathbb{R}$ is homeomorphic to an open subset of $\mathbb{R}^n,$ then $n = 1.$
 :::
 
 :::exercise
-Consider the closed interval $[0, 1].$ Which of its points have an open neighbourhood that is homeomorphic to an open subset of $\mathbb{R}$? Prove your answer.
+Show that the closed interval $[0, 1]$ is not locally Euclidean of any dimension. Which points cause the problem?
 :::
 
 :::exercise
-Let $M$ be the graph of $x \mapsto |x|$ in $\mathbb{R}^2.$ Find a chart $(U, \varphi)$ on $M$ with $U = M,$ and conclude that $M$ is a smooth manifold with this atlas. Why does this not contradict the fact that $M$ has a corner?
+Show that in the line with two origins every set with one point is closed, although the space is not Hausdorff.
 :::
 
 :::exercise
-Let $\mathbb{R}$ be the real line with the atlas $\{ x \mapsto x \},$ and let $\mathbb{R}'$ be the real line with the atlas $\{ x \mapsto x^3 \}.$ Show that the map $F \colon \mathbb{R}' \to \mathbb{R},$ $F(x) = x^3,$ is a smooth bijection whose inverse is also smooth. So the two smooth manifolds are different, but we cannot really tell them apart.
+Let $W \subseteq \mathbb{R}^m$ be open. Show that $W$ has at most countably many connected components, and find an open subset of $\mathbb{R}$ with infinitely many.
 :::
 
 :::exercise
-Show that the composition of two smooth maps between smooth manifolds is smooth.
+Show that every topological manifold is covered by the domains of countably many charts.
+:::
+
+:::exercise
+For which $m \geq 0$ is $S^m$ connected? *Hint:* remove a point.
 :::
 
 ## References
 
 - <span id="lee11">[Lee11]</span> J. M. Lee, *Introduction to Topological Manifolds*, 2nd ed., Graduate Texts in Mathematics 202, Springer, 2011.
 - <span id="lee13">[Lee13]</span> J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218, Springer, 2013.
-- <span id="tu11">[Tu11]</span> L. W. Tu, *An Introduction to Manifolds*, 2nd ed., Universitext, Springer, 2011.

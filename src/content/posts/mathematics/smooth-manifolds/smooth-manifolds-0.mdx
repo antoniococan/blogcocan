@@ -1,0 +1,315 @@
+---
+title: "Smooth Manifolds - 0"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-27T23:50:00+02:00
+description: "A tour in pictures: spaces that look flat up close, maps of them, arrows on them, shortest paths and curvature. No definitions yet."
+tags:
+  - mathematics
+  - differential-geometry
+featured: false
+draft: false
+---
+
+import curves from "./smooth-manifolds-1-figures/curves-up-close-moving.svg";
+import curvesStill from "./smooth-manifolds-1-figures/curves-up-close.svg";
+import surfaces from "./smooth-manifolds-1-figures/surfaces-up-close-moving.svg";
+import surfacesStill from "./smooth-manifolds-1-figures/surfaces-up-close.svg";
+import stereo from "./smooth-manifolds-1-figures/stereographic-projection-moving.svg";
+import stereoStill from "./smooth-manifolds-1-figures/stereographic-projection.svg";
+import transition from "./smooth-manifolds-1-figures/transition-map-moving.svg";
+import transitionStill from "./smooth-manifolds-1-figures/transition-map.svg";
+import gauss from "./smooth-manifolds-1-figures/smooth-map-moving.svg";
+import gaussStill from "./smooth-manifolds-1-figures/smooth-map.svg";
+import winding from "./smooth-manifolds-1-figures/winding-line-moving.svg";
+import windingStill from "./smooth-manifolds-1-figures/winding-line.svg";
+import gluing from "./smooth-manifolds-1-figures/gluing-a-torus-moving.svg";
+import gluingStill from "./smooth-manifolds-1-figures/gluing-a-torus.svg";
+import tangent from "./smooth-manifolds-1-figures/tangent-plane-moving.svg";
+import tangentStill from "./smooth-manifolds-1-figures/tangent-plane.svg";
+import shortest from "./smooth-manifolds-1-figures/shortest-path-moving.svg";
+import shortestStill from "./smooth-manifolds-1-figures/shortest-path.svg";
+import parallel from "./smooth-manifolds-1-figures/parallel-transport-moving.svg";
+import parallelStill from "./smooth-manifolds-1-figures/parallel-transport.svg";
+import wind from "./smooth-manifolds-1-figures/wind-on-a-sphere-moving.svg";
+import windStill from "./smooth-manifolds-1-figures/wind-on-a-sphere.svg";
+
+## Introduction
+
+This post opens a series on smooth manifolds. We will roughly follow Lee's *Introduction to Smooth Manifolds* [[Lee13]](#lee13). Another good reference is Tu's *An Introduction to Manifolds* [[Tu11]](#tu11), which is shorter and more elementary. The topological side of the theory is treated in Lee's *Introduction to Topological Manifolds* [[Lee11]](#lee11).
+
+In this post there are no definitions and no proofs. We only want to meet the main characters: what they look like, what they will be called, and why we need them. The serious work starts in [Part 1](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-1/), where we begin to define everything properly.
+
+Calculus is something we do in $\mathbb{R}^n.$ But many of the spaces that we care about are curved: a sphere, a torus, or the set of all rotations of space. We would still like to differentiate functions on them, follow curves on them and measure lengths on them. How can we do that?
+
+The idea is that calculus is *local*. To differentiate a function at a point, we only need to know the function near that point. So it should be enough that our space looks like $\mathbb{R}^n$ up close.
+
+## Spaces That Look Flat
+
+Let us take a circle and look at one of its points through a magnifying glass. The closer we go, the more the circle looks like a line. This happens at every point of the circle. With a figure eight it fails at one point. However close we go, there is still a crossing.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={curvesStill.src} />
+  <img
+    src={curves.src}
+    alt="A circle and a figure eight under a magnifying glass. The circle becomes a line, the crossing of the figure eight stays a crossing"
+    width="720"
+    height="546"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. Two curves under a magnifying glass. The circle looks like a line near every point. The figure eight does not look like a line near its crossing.*
+
+The same happens for surfaces. A sphere looks like a plane up close, which is why the Earth looks flat to us. A double cone does not look like a plane at its tip.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={surfacesStill.src} />
+  <img
+    src={surfaces.src}
+    alt="A sphere and a double cone under a magnifying glass. The sphere becomes a plane, the tip of the double cone stays a tip"
+    width="720"
+    height="554"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. Two surfaces under a magnifying glass. The sphere looks like a plane near every point. The double cone does not look like a plane near its tip.*
+
+A space $M$ that looks like $\mathbb{R}^m$ near every one of its points will be called a *manifold* of dimension $m.$ So the circle is a manifold of dimension $1,$ and the sphere is a manifold of dimension $2.$ The figure eight and the double cone are not manifolds, because each of them has one bad point.
+
+Of course, we will have to say what "looks like" means. This is where topology comes in, and it is the first thing we do in [Part 1](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-1/).
+
+## Maps Of A Space
+
+How do we work with a space that we cannot lay flat on a table? In the same way as we do with the Earth: we draw maps of it.
+
+Here is a map of the circle. We put a light at the highest point $N.$ Every other point of the circle then casts a shadow on the line below.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={stereoStill.src} />
+  <img
+    src={stereo.src}
+    alt="A line through the highest point N of a circle turns around N. It meets the circle in one more point and a horizontal line below in another"
+    width="720"
+    height="276"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. Every point of the circle except $N$ gets its own place on the line. This is called *stereographic projection*.*
+
+Now we can describe a point on the circle by a single number, namely the place of its shadow. Such a map will be called a *chart*, and the number is the *coordinate* of the point. On a surface we need two numbers, just like longitude and latitude.
+
+The point $N$ itself has no shadow, so this chart misses one point. It turns out that no chart can show the whole circle, just as no single flat map can show the whole Earth without cutting it somewhere. So we need several charts that together cover the whole space. A collection of such charts will be called an *atlas*, exactly like the book.
+
+## When Two Maps Overlap
+
+If two pages of an atlas show the same city, then we can find it on both pages. In the same way, a point can lie in two charts at once.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={transitionStill.src} />
+  <img
+    src={transition.src}
+    alt="A sphere with two overlapping regions U and V. Each has its own flat map below. A point moves in the overlap, and its images move in both maps"
+    width="720"
+    height="434"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. Two maps that overlap. A point that lies in both $U$ and $V$ has a place on both maps.*
+
+The rule that takes us from the place on the first map to the place on the second map will be called a *transition map*. It goes from a piece of $\mathbb{R}^m$ to a piece of $\mathbb{R}^m,$ so it is something that we can differentiate.
+
+This is the key to the whole theory! We want to do calculus on our space by doing it on the maps. But two people with two different maps should come to the same conclusions. This works if all transition maps are *smooth*, that is, if we can differentiate them as often as we like. A manifold with such an atlas will be called a *smooth manifold*.
+
+## Maps Between Manifolds
+
+Once we have spaces, we want maps between them. We will usually write $F \colon M \to N,$ where $M$ has dimension $m$ and $N$ has dimension $n.$ The two dimensions may be different. Let us look at an example where both are $2.$ At every point of a torus there is an arrow of length $1$ that points straight out of it. If we move this arrow to the origin, its tip is a point on a sphere. So every point of the torus gives us a point on the sphere.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={gaussStill.src} />
+  <img
+    src={gauss.src}
+    alt="A point moves along a closed curve on a torus, and its image moves along a curve on a sphere. Below, the same movement in the two charts"
+    width="720"
+    height="416"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 5. A smooth map $F \colon M \to N$ from a torus to a sphere, and the same map on paper.*
+
+What should it mean for such a map $F$ to be smooth? Again we use charts. We draw a map of a piece of the torus and a map of a piece of the sphere, and look at what $F$ does on the paper. This is the lower row of the figure. There we are back in $\mathbb{R}^2,$ where we know calculus. If $F$ is smooth on the paper, it will be called a *smooth map*.
+
+Here is another smooth map that we will meet many times. The real line winds around the circle, like a thread around a spool.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={windingStill.src} />
+  <img
+    src={winding.src}
+    alt="A spiral above a circle. A point moves along the spiral, and the point below it runs around the circle several times"
+    width="720"
+    height="330"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 6. The real line, drawn as a spiral, winds around the circle. The map $F$ sends every point to the point below it.*
+
+Up close, the line and the circle look the same, and the map $F$ does not notice any difference. But as a whole they are very different: the line goes on forever, while the circle comes back. Infinitely many points of the line land on the same point of the circle. We will see again and again that things can agree *locally* and differ *globally*.
+
+## Building New Manifolds
+
+Where do manifolds come from? One way is to build them by gluing. Take a rectangle and glue two opposite sides, and we get a cylinder. Then glue the two circles at its ends, and we get a torus.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={gluingStill.src} />
+  <img
+    src={gluing.src}
+    alt="A rectangle is rolled up to a cylinder, and the cylinder is bent until its two ends meet and it becomes a torus"
+    width="720"
+    height="306"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 7. Gluing opposite sides of a rectangle gives a torus.*
+
+This picture hides an important point of view. We could simply *say* which points of the rectangle belong together, without ever bending it. Then we have a torus that does not live inside $\mathbb{R}^3$ or any other space. A manifold is a world of its own, and this is how we will think about manifolds in this series.
+
+## Arrows
+
+A point that moves along a curve on a sphere has a velocity at every moment. We can draw it as an arrow. All the arrows at one point $p$ together form a plane, which will be called the *tangent space* at $p$ and written $T_p M.$
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={tangentStill.src} />
+  <img
+    src={tangent.src}
+    alt="A point moves along a curve on a sphere and carries a flat plane and an arrow with it"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 8. The tangent space moves along a curve on the sphere. The arrow is the velocity of the curve.*
+
+The tangent space is flat, so it is a vector space, and we can use linear algebra there. This is what makes derivatives so useful: near a point, a smooth map between manifolds is almost a linear map between tangent spaces. That linear map will be called the *differential*.
+
+But there is a problem. We just said that a manifold is a world of its own. If there is nothing outside the sphere, where do the arrows live? Finding a good answer to this question is one of the most beautiful parts of the theory.
+
+If we choose one arrow at every point, like the wind on the surface of the Earth, we get a *vector field*. We can then let ourselves be carried along by the wind, and this will be called the *flow* of the vector field.
+
+## The Shortest Path
+
+So far we cannot measure anything. A smooth manifold does not know what a length is! We have to add this ourselves, by saying how long every arrow is and what the angle between two arrows is. This extra information will be called a *Riemannian metric*.
+
+Once we have it, we can measure the length of a curve, and we can ask for the shortest path between two points. The answer is not always what the map suggests.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={shortestStill.src} />
+  <img
+    src={shortest.src}
+    alt="Two routes between the same two points, on a flat map and on a sphere. The route that looks longer on the map arrives first"
+    width="720"
+    height="326"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 9. A race between two paths with the same speed. The path that looks longer on the map wins.*
+
+In the figure, the two points are both at $50^\circ$ north and $130^\circ$ of longitude apart. On the Earth, the green path along the circle of latitude is about $9300$ km long, but the golden path is only about $7900$ km long. This is why the routes of long flights often look like arcs on a map. The paths that go as straight as possible will be called *geodesics*.
+
+## Curvature
+
+Imagine an ant that lives on a surface and can never leave it. Can the ant find out that its world is curved? Yes! It takes an arrow for a walk along a triangle, and never turns it on the way.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={parallelStill.src} />
+  <img
+    src={parallel.src}
+    alt="An arrow is carried along the three sides of a triangle on a sphere without turning. It comes back turned by a right angle"
+    width="720"
+    height="346"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 10. An arrow is carried around a triangle on the sphere. The light arrow shows how it started.*
+
+In a plane, the arrow would come back just as it started. On the sphere it comes back turned, here by $90^\circ.$ Carrying an arrow like this will be called *parallel transport*, and the amount by which the arrow has turned tells the ant about the *curvature* of its world. Note also that the triangle in the figure has three right angles, which is impossible in a plane!
+
+## Where We Are Going
+
+We do not only want to give names to things. We also want to prove theorems about them! Here are three results that this kind of mathematics leads to.
+
+**The wind has to stand still somewhere.** Suppose that the wind blows on a sphere, and that it changes continuously from point to point. Then there is always a point where it stands still. This is known as the *hairy ball theorem*: we cannot comb the hair on a ball without leaving a tuft.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={windStill.src} />
+  <img
+    src={wind.src}
+    alt="Arrows on a sphere show a wind that blows around it from west to east. At the highest point the wind stands still"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 11. A wind on the sphere. It stands still at the golden point, and at the opposite point on the back.*
+
+On a torus, on the other hand, the wind can blow everywhere. So something as simple as the wind knows whether it lives on a sphere or on a torus.
+
+**Angles know the area.** In a plane, the three angles of a triangle always add up to $180^\circ.$ On a sphere they add up to more, and the larger the triangle is, the more it is. The triangle in Figure 10 has three right angles, which is $270^\circ.$ The extra $90^\circ$ are exactly the angle by which our arrow has turned. This is a first glimpse of the *Gauss-Bonnet theorem*, which connects the curvature of a surface with its shape as a whole.
+
+**Every manifold fits into some $\mathbb{R}^k.$** We said that a manifold is a world of its own. Nevertheless, every smooth manifold can be placed inside $\mathbb{R}^k$ for some $k$ without crossing itself. This is the *Whitney embedding theorem*.
+
+## The Words We Have Met
+
+Here are the words from this post, together with the pictures to keep in mind:
+
+- *Manifold:* a space that looks like $\mathbb{R}^m$ near every point.
+- *Chart* and *atlas:* a map of a piece of the space, and a collection of maps that covers all of it.
+- *Transition map:* how to go from one chart to another.
+- *Smooth manifold:* a manifold whose charts fit together so well that we can do calculus.
+- *Smooth map:* a map $F \colon M \to N$ between manifolds that is smooth in charts.
+- *Tangent space* and *differential:* the arrows at a point, and what a smooth map does to them.
+- *Vector field* and *flow:* an arrow at every point, and the movement that follows the arrows.
+- *Riemannian metric* and *geodesic:* how to measure lengths and angles, and the paths that go as straight as possible.
+- *Curvature:* what we can notice by carrying an arrow around.
+
+None of these are definitions yet. But when the definitions come, we will already know what they are supposed to describe.
+
+## Outlook
+
+In [Part 1](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-1/) we start at the beginning, with *topological manifolds*. We make precise what it means to look like $\mathbb{R}^m,$ prove that the figure eight and the double cone really are not manifolds, and look at the first properties.
+
+## References
+
+- <span id="lee11">[Lee11]</span> J. M. Lee, *Introduction to Topological Manifolds*, 2nd ed., Graduate Texts in Mathematics 202, Springer, 2011.
+- <span id="lee13">[Lee13]</span> J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218, Springer, 2013.
+- <span id="tu11">[Tu11]</span> L. W. Tu, *An Introduction to Manifolds*, 2nd ed., Universitext, Springer, 2011.
