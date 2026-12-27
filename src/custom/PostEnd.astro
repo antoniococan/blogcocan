@@ -49,3 +49,46 @@ const name = formatTopicName(slug.split("/").at(-1) ?? "");
     </details>
   )
 }
+
+<script>
+  // "Hide proofs" button under the title, on posts that contain proofs
+  function addProofsButton() {
+    const article = document.getElementById("article");
+    const dateRow = document.querySelector("#main-content > div.my-2");
+    const proofs = [
+      ...(article?.querySelectorAll<HTMLElement>(".theorem-proof") ?? []),
+    ];
+    if (!article || !dateRow || !proofs.length) return;
+    if (document.querySelector(".proofs-button")) return;
+
+    // Each proof gets its own button, seen only while proofs are hidden
+    const setOpen = (proof: HTMLElement, open: boolean) => {
+      proof.classList.toggle("proof-open", open);
+      const toggle = proof.querySelector(".proof-toggle");
+      if (toggle) toggle.textContent = open ? "Hide" : "Show";
+      toggle?.setAttribute("aria-expanded", String(open));
+    };
+    proofs.forEach(proof => {
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "proof-toggle";
+      toggle.addEventListener("click", () =>
+        setOpen(proof, !proof.classList.contains("proof-open"))
+      );
+      proof.firstElementChild?.append(toggle);
+      setOpen(proof, false);
+    });
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "proofs-button";
+    button.textContent = "Hide proofs";
+    button.addEventListener("click", () => {
+      const hidden = article.classList.toggle("proofs-hidden");
+      button.textContent = hidden ? "Show proofs" : "Hide proofs";
+      proofs.forEach(proof => setOpen(proof, false));
+    });
+    dateRow.after(button);
+  }
+  document.addEventListener("astro:page-load", addProofsButton);
+</script>

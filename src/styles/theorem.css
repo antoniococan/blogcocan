@@ -209,3 +209,51 @@ html[data-theme="dark"] .theorem-takeaway > p:first-child,
 html[data-theme="dark"] .theorem-takeaway > p:first-child strong {
   color: #8cc8ec;
 }
+
+/* =========================================
+   HIDING PROOFS
+   ========================================= */
+
+.proofs-button {
+  margin-top: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.proofs-button:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.proof-toggle {
+  display: none;
+  float: right;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.proofs-hidden .proof-toggle {
+  display: inline;
+}
+
+.proofs-hidden .theorem-proof:not(.proof-open) {
+  padding-block: 0.6rem;
+}
+
+.proofs-hidden .theorem-proof:not(.proof-open) > p:first-child {
+  margin-bottom: 0;
+}
+
+.proofs-hidden .theorem-proof:not(.proof-open) > :not(:first-child) {
+  display: none;
+}
+
+.proofs-hidden .theorem-qed:not(.proof-open)::after {
+  content: none;
+}
