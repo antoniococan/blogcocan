@@ -1,0 +1,141 @@
+---
+title: "What Waves Reveal - 3"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-27T20:00:00+02:00
+description: "What is a wave? From a crowd in a stadium to the wave equation and plane waves, and how a circle appears at the end."
+tags:
+  - mathematics
+  - research
+  - waves
+  - exposition
+featured: false
+draft: false
+---
+
+import moving from "./what-waves-reveal-3-figures/two-kinds-of-waves.svg";
+import still from "./what-waves-reveal-3-figures/two-kinds-of-waves-still.svg";
+
+## Introduction
+
+Have you ever been part of a wave in a stadium? The people next to you stand up and raise their arms, then you do, then the people on your other side. A moment later everyone sits down again. The wave runs around the whole stadium, but nobody has left their seat!
+
+![A row of people. The person in the middle stands tall with raised arms, the people next to them a little less, and all the others are at rest](./what-waves-reveal-3-figures/stadium-wave.svg)
+
+This is the most important thing to understand about waves. Something travels, but it is not the people. What travels is the *movement*. A wave is a disturbance that moves on, while the things it moves through stay where they are.
+
+## A bump on a rope
+
+Let us make this precise. Take a long rope, hold one end, and give it a quick shake. A bump runs along the rope.
+
+![Three pictures of the same bump on a rope, each time further to the right](./what-waves-reveal-3-figures/bump-on-a-rope.svg)
+
+At the beginning, let the height of the rope at position $x$ be $f(x)$. The bump keeps its shape and moves to the right with speed $c$. So after a time $t$ it has moved by the distance $ct$, and the height of the rope is
+
+$$
+u(x, t) = f(x - ct).
+$$
+
+That is already a wave. It does not have to go up and down forever. A single bump is enough!
+
+By the way, shaking the rope harder does not make the bump faster, only higher. The speed depends on the rope: on how heavy it is and how tightly it is stretched. The speed tells us something about the *material*. This is exactly why waves are useful to us.
+
+## Two ways to shake
+
+A rope moves up and down while the wave runs along it. But there is a second way. In the picture below, follow the golden point and watch what it does.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={still.src} />
+  <img
+    src={moving.src}
+    alt="Two grids of moving points. In the upper one the points move up and down, in the lower one they move left and right. Both waves run to the right"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+In a *transverse* wave the points move at a right angle to the direction of the wave. In a *longitudinal* wave they move forwards and backwards along it. Sound in the air is longitudinal.
+
+In a solid, both kinds can travel, and they usually have different speeds. Do you remember the waves in the first post that cannot travel through a liquid? Those are the transverse ones. A liquid does not resist when you push it sideways, so there is nothing that pulls it back.
+
+## The wave equation
+
+What makes the rope move at all? Look at a point where the rope is curved. Its neighbours pull on it. At the top of a bump they pull it down, and at the bottom of a dip they pull it up.
+
+![A rope in the shape of a wave. Arrows point down at the tops and up at the bottom](./what-waves-reveal-3-figures/curvature.svg)
+
+The more the rope is curved, the stronger the pull. The curvature is described by the second derivative in $x$, and the acceleration by the second derivative in $t$. Up to a constant they are the same, as long as the waves are not too high:
+
+$$
+\frac{\partial^2 u}{\partial t^2} = c^2 \frac{\partial^2 u}{\partial x^2}.
+$$
+
+This is the *wave equation*. Let us check that our bump solves it. If $u(x, t) = f(x - ct)$, then differentiating twice in $x$ gives $f''(x - ct)$. Differentiating twice in $t$ gives $c^2 f''(x - ct)$, because each derivative brings out a factor $-c$. So the equation holds, whatever the shape of the bump is!
+
+## The simplest wave
+
+Among all shapes there is one that is especially useful, namely the cosine:
+
+$$
+u(x, t) = \cos(kx - \omega t).
+$$
+
+![A cosine wave with its wavelength and its height marked](./what-waves-reveal-3-figures/wavelength.svg)
+
+The number $k$ tells us how tightly the wave is packed in space. The distance from one top to the next is the *wavelength* $\lambda = 2\pi / k$. The number $\omega$ tells us how fast it shakes in time.
+
+Now something wonderful happens. Put this wave into the wave equation. Every derivative just brings out a number, and we get
+
+$$
+-\omega^2 \cos(kx - \omega t) = -c^2 k^2 \cos(kx - \omega t).
+$$
+
+This is true for all $x$ and $t$ exactly when
+
+$$
+\omega^2 = c^2 k^2.
+$$
+
+Look at what is left. The derivatives are gone! A differential equation has become a polynomial equation. Keep this trick in mind, because the whole series depends on it.
+
+## Waves with a direction
+
+A rope has only one dimension. On the surface of a lake, or inside a material, a wave also has a direction. The simplest such wave is a *plane wave*:
+
+$$
+u(x, y, t) = \cos(k_1 x + k_2 y - \omega t).
+$$
+
+![Parallel lines with an arrow that crosses them at a right angle](./what-waves-reveal-3-figures/plane-wave.svg)
+
+Its tops form parallel lines, and the wave moves in the direction of the vector $(k_1, k_2)$, at a right angle to the lines.
+
+If the wave is equally fast in every direction, then it satisfies the wave equation in two dimensions,
+
+$$
+\frac{\partial^2 u}{\partial t^2} = c^2 \left( \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} \right),
+$$
+
+and the same trick gives
+
+$$
+\omega^2 = c^2 (k_1^2 + k_2^2).
+$$
+
+## A circle appears
+
+Divide both sides by $c^2 \omega^2$ and write $p_1 = k_1 / \omega$ and $p_2 = k_2 / \omega$. What we get is
+
+$$
+p_1^2 + p_2^2 = \frac{1}{c^2}.
+$$
+
+This is a circle with radius $1/c$.
+
+![A circle with points in many directions. The radius is one over the speed](./what-waves-reveal-3-figures/circle.svg)
+
+In the first post we marked a point in every direction: close to the centre if the wave is fast, far away if it is slow. This is what we were doing! The distance from the centre is one over the speed. If the wave is equally fast in every direction, all points have the same distance, and the shape is a circle.
+
+But we have seen a much stranger shape in the first post. So where does it come from? It comes from the material. In the next post we ask: what is a material?
