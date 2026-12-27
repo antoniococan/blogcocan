@@ -14,8 +14,14 @@ import curves from "./smooth-manifolds-1-figures/curves-up-close-moving.svg";
 import curvesStill from "./smooth-manifolds-1-figures/curves-up-close.svg";
 import surfaces from "./smooth-manifolds-1-figures/surfaces-up-close-moving.svg";
 import surfacesStill from "./smooth-manifolds-1-figures/surfaces-up-close.svg";
+import apart from "./smooth-manifolds-1-figures/kept-apart-moving.svg";
+import apartStill from "./smooth-manifolds-1-figures/kept-apart.svg";
 import origins from "./smooth-manifolds-1-figures/two-origins-moving.svg";
 import originsStill from "./smooth-manifolds-1-figures/two-origins.svg";
+import balls from "./smooth-manifolds-1-figures/countable-basis-moving.svg";
+import ballsStill from "./smooth-manifolds-1-figures/countable-basis.svg";
+import chartMap from "./smooth-manifolds-1-figures/chart-moving.svg";
+import chartMapStill from "./smooth-manifolds-1-figures/chart.svg";
 import stereo from "./smooth-manifolds-1-figures/stereographic-projection-moving.svg";
 import stereoStill from "./smooth-manifolds-1-figures/stereographic-projection.svg";
 import product from "./smooth-manifolds-1-figures/product-of-circles-moving.svg";
@@ -31,27 +37,7 @@ Throughout the series, $M$ has dimension $m$ and $N$ has dimension $n.$ We write
 
 ## Locally Euclidean Spaces
 
-Recall that a *homeomorphism* is a continuous bijection whose inverse is also continuous. Two spaces are *homeomorphic* if there is a homeomorphism between them. This is what we mean when we say that two spaces look the same.
-
-:::definition{title="Locally Euclidean"}
-Let $m \geq 0$ be an integer. A topological space $M$ is *locally Euclidean of dimension $m$* if every point $p \in M$ has a neighbourhood $U \subseteq M$ that is homeomorphic to an open subset of $\mathbb{R}^m.$
-:::
-
-Here $\mathbb{R}^0$ is a single point. So a space is locally Euclidean of dimension $0$ if and only if it is discrete.
-
-It does not matter whether we ask for open subsets, for open balls or for all of $\mathbb{R}^m.$
-
-:::lemma{title="Small balls"}
-Let $M$ be locally Euclidean of dimension $m,$ let $p \in M$ and let $W$ be a neighbourhood of $p.$ Then $p$ has a neighbourhood $U \subseteq W$ that is homeomorphic to an open ball in $\mathbb{R}^m,$ and also to $\mathbb{R}^m$ itself.
-:::
-
-:::proof
-Let $V$ be a neighbourhood of $p$ with a homeomorphism $\varphi \colon V \to \varphi(V)$ onto an open subset of $\mathbb{R}^m.$ Then $\varphi(V \cap W)$ is open in $\mathbb{R}^m$ and contains $\varphi(p),$ so it contains an open ball $B$ with centre $\varphi(p).$ Now $U = \varphi^{-1}(B)$ is a neighbourhood of $p$ with $U \subseteq W,$ and $\varphi$ restricts to a homeomorphism $U \to B.$
-
-Every open ball is homeomorphic to the unit ball $\{ x \in \mathbb{R}^m : |x| < 1 \}$ by translating and scaling. The unit ball is homeomorphic to $\mathbb{R}^m$ by the map $x \mapsto x/(1 - |x|),$ whose inverse is $y \mapsto y/(1 + |y|).$
-:::
-
-Let us come back to the magnifying glass. Near its crossing, the figure eight looks like two lines that cross. We now prove that this is not allowed.
+Let us take the magnifying glass from Part 0 again and look at a circle and a figure eight.
 
 {/* Moves, except for readers who have switched animations off */}
 
@@ -67,6 +53,47 @@ Let us come back to the magnifying glass. Near its crossing, the figure eight lo
 </picture>
 
 *Figure 1. Two curves under a magnifying glass. The circle looks like a line near every point. The figure eight does not look like a line near its crossing.*
+
+Near every point of the circle, we see a piece of a line. On the figure eight this is also true for almost every point, but not for the crossing. For surfaces we compare with a plane instead of a line.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={surfacesStill.src} />
+  <img
+    src={surfaces.src}
+    alt="A sphere and a double cone under a magnifying glass. The sphere becomes a plane, the tip of the double cone stays a tip"
+    width="720"
+    height="554"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. Two surfaces under a magnifying glass. The sphere looks like a plane near every point. The double cone does not look like a plane near its tip.*
+
+Near every point of the sphere we see a piece of a plane, but near the tip of the double cone we do not.
+
+Let us put into words what the glass shows us. It shows a small neighbourhood $U$ of a point $p.$ And what we see in it "looks like" a piece of a line or a plane, or in general like an open subset of some $\mathbb{R}^m.$ In topology, two spaces look the same if there is a *homeomorphism* between them, that is, a continuous bijection whose inverse is also continuous. In this case they are called *homeomorphic*. And since we want this near *every* point, we arrive at the following definition.
+
+:::definition{title="Locally Euclidean"}
+Let $m \geq 0$ be an integer. A topological space $M$ is *locally Euclidean of dimension $m$* if every point $p \in M$ has a neighbourhood $U \subseteq M$ that is homeomorphic to an open subset of $\mathbb{R}^m.$
+:::
+
+So $m = 1$ for the circle and $m = 2$ for the sphere, and we will prove this below. Here $\mathbb{R}^0$ is a single point. So a space is locally Euclidean of dimension $0$ if and only if it is discrete.
+
+It does not matter whether we ask for open subsets, for open balls or for all of $\mathbb{R}^m.$
+
+:::lemma{title="Small balls"}
+Let $M$ be locally Euclidean of dimension $m,$ let $p \in M$ and let $W$ be a neighbourhood of $p.$ Then $p$ has a neighbourhood $U \subseteq W$ that is homeomorphic to an open ball in $\mathbb{R}^m,$ and also to $\mathbb{R}^m$ itself.
+:::
+
+:::proof
+Let $V$ be a neighbourhood of $p$ with a homeomorphism $\varphi \colon V \to \varphi(V)$ onto an open subset of $\mathbb{R}^m.$ Then $\varphi(V \cap W)$ is open in $\mathbb{R}^m$ and contains $\varphi(p),$ so it contains an open ball $B$ with centre $\varphi(p).$ Now $U = \varphi^{-1}(B)$ is a neighbourhood of $p$ with $U \subseteq W,$ and $\varphi$ restricts to a homeomorphism $U \to B.$
+
+Every open ball is homeomorphic to the unit ball $\{ x \in \mathbb{R}^m : |x| < 1 \}$ by translating and scaling. The unit ball is homeomorphic to $\mathbb{R}^m$ by the map $x \mapsto x/(1 - |x|),$ whose inverse is $y \mapsto y/(1 + |y|).$
+:::
+
+We can now *prove* what we have seen in the pictures. Near its crossing, the figure eight looks like two lines that cross.
 
 :::proposition{title="A crossing is not locally Euclidean"}
 The cross $X = \{ (x, y) \in \mathbb{R}^2 : xy = 0 \}$ is not locally Euclidean of any dimension.
@@ -84,22 +111,7 @@ The set $X \setminus \{0\}$ is the disjoint union of four open half-axes. Since 
 On the other hand, $B \setminus \{\varphi(0)\}$ is empty if $m = 0,$ has two connected components if $m = 1,$ and is connected if $m \geq 2.$ This is a contradiction.
 :::
 
-For surfaces, the same happens at the tip of a double cone.
-
-{/* Moves, except for readers who have switched animations off */}
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset={surfacesStill.src} />
-  <img
-    src={surfaces.src}
-    alt="A sphere and a double cone under a magnifying glass. The sphere becomes a plane, the tip of the double cone stays a tip"
-    width="720"
-    height="554"
-    loading="lazy"
-  />
-</picture>
-
-*Figure 2. Two surfaces under a magnifying glass. The sphere looks like a plane near every point. The double cone does not look like a plane near its tip.*
+The tip of the double cone needs a slightly longer argument.
 
 :::proposition{title="A double cone is not locally Euclidean"}
 The double cone $C = \{ (x, y, z) \in \mathbb{R}^3 : x^2 + y^2 = z^2 \}$ is not locally Euclidean of any dimension.
@@ -135,7 +147,24 @@ Suppose that $M$ is locally Euclidean of dimension $m$ and of dimension $n,$ and
 
 ## Hausdorff Spaces
 
-Looking like $\mathbb{R}^m$ near every point is not enough to get a reasonable space. Here is what can go wrong.
+Take two different points on a sphere. We can put a small disc around each of them so that the two discs do not touch. If the points come closer, we simply take smaller discs.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={apartStill.src} />
+  <img
+    src={apart.src}
+    alt="Two points on a sphere, each with a disc around it. When the points come closer, the discs become smaller and never touch"
+    width="720"
+    height="326"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. Two points on a sphere can be kept apart by two neighbourhoods that do not meet.*
+
+This looks so obvious that one might think that it is true in every locally Euclidean space. It is not! Here is a space that looks like a line near every point, but in which two points cannot be kept apart.
 
 :::example{title="The line with two origins"}
 Take the real line without its origin, and put in two new points $0_1$ and $0_2$ instead:
@@ -160,9 +189,9 @@ For $i = 1, 2$ let $L_i = (\mathbb{R} \setminus \{0\}) \cup \{0_i\},$ and let $f
   />
 </picture>
 
-*Figure 3. The line with two origins. The golden set is a neighbourhood of $0_1$ and the green set is a neighbourhood of $0_2.$ They always meet.*
+*Figure 4. The line with two origins. The golden set is a neighbourhood of $0_1$ and the green set is a neighbourhood of $0_2.$ They always meet.*
 
-A neighbourhood of $0_1$ contains all $x \neq 0$ with $|x| < \varepsilon$ for some $\varepsilon > 0,$ and so does a neighbourhood of $0_2.$ Therefore the two points cannot be separated. Even worse, the sequence $1, \frac{1}{2}, \frac{1}{3}, \ldots$ converges to $0_1$ *and* to $0_2.$ We do not want this.
+A neighbourhood of $0_1$ contains all $x \neq 0$ with $|x| < \varepsilon$ for some $\varepsilon > 0,$ and so does a neighbourhood of $0_2.$ Therefore the two points cannot be kept apart. Even worse, the sequence $1, \frac{1}{2}, \frac{1}{3}, \ldots$ converges to $0_1$ *and* to $0_2,$ as we see in the figure. We do not want this. So we have to *ask* for what was obvious on the sphere.
 
 :::definition{title="Hausdorff"}
 A topological space $X$ is *Hausdorff* if for any two different points $p, q \in X$ there are neighbourhoods $U$ of $p$ and $V$ of $q$ with $U \cap V = \varnothing.$
@@ -180,13 +209,32 @@ We also recall that in a Hausdorff space every compact subset is closed. We will
 
 ## Second Countable Spaces
 
-The second problem is that a space can be too large.
+The second problem is that a space can be too large. To see what this means, let us ask how many open sets we need to know in order to know all of them.
+
+Take any open subset of the plane. We can fill it up with open balls, larger ones in the middle and smaller and smaller ones near the boundary.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={ballsStill.src} />
+  <img
+    src={balls.src}
+    alt="A region in the plane is filled up by round discs, first by large ones and then by smaller and smaller ones"
+    width="720"
+    height="314"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 5. An open subset of the plane is a union of balls.*
+
+In fact, we do not need all balls for this. It is enough to use the balls whose radius is a rational number and whose centre has rational coordinates, because there is always such a ball that is as close as we like to a given one. There are only countably many of them! So the plane has uncountably many open sets, but we can build all of them from a countable collection. The same works in $\mathbb{R}^m,$ and this is the property that we want.
 
 :::definition{title="Second Countable"}
 A topological space $X$ is *second countable* if it has a countable basis, that is, if there is a countable collection $\mathcal{B}$ of open subsets such that every open subset of $X$ is a union of members of $\mathcal{B}.$
 :::
 
-For example, $\mathbb{R}^m$ is second countable. The open balls with rational radius whose centre has rational coordinates form a countable basis.
+So $\mathbb{R}^m$ is second countable. Here is a space that is not.
 
 :::example{title="Too many points"}
 Let $X$ be an uncountable set with the discrete topology, such as $\mathbb{R}$ with every subset open. Then $X$ is Hausdorff and locally Euclidean of dimension $0.$ But it is not second countable, because a basis must contain the set $\{x\}$ for every $x \in X.$
@@ -213,6 +261,8 @@ In particular, every subset of $\mathbb{R}^k$ with the subspace topology is Haus
 
 ## Topological Manifolds
 
+We have seen three pictures: the magnifying glass, the two points that can be kept apart, and the open set that is filled up by balls from a countable collection. A manifold is a space in which all three are true.
+
 :::definition{title="Topological Manifold"}
 A *topological manifold of dimension $m$* is a topological space $M$ that is
 
@@ -222,6 +272,25 @@ A *topological manifold of dimension $m$* is a topological space $M$ that is
 
 We write $\dim M = m.$
 :::
+
+How do we work with a point on a manifold? Let $U \subseteq M$ be a piece that looks like an open subset of $\mathbb{R}^m,$ and let $\varphi$ be the homeomorphism. We can think of $\varphi$ as drawing a map of $U.$ On this map, a point is described by numbers.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={chartMapStill.src} />
+  <img
+    src={chartMap.src}
+    alt="A point moves in a region U on a sphere. A flat map of the region next to it shows the same point with its two coordinates"
+    width="720"
+    height="320"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 6. A map $\varphi$ of a piece $U$ of $M.$ It gives every point of $U$ its coordinates, here $x_1$ and $x_2.$*
+
+When the point moves on $M,$ its place on the map moves too, and we can read off its coordinates at every moment. Such a map deserves a name.
 
 :::definition{title="Chart"}
 Let $M$ be a topological manifold of dimension $m.$ A *chart* on $M$ is a pair $(U, \varphi),$ where $U \subseteq M$ is open and $\varphi \colon U \to \varphi(U)$ is a homeomorphism onto an open subset $\varphi(U) \subseteq \mathbb{R}^m.$ We call $U$ the *domain* of the chart. If $\varphi(p) = (x_1, \ldots, x_m),$ then $x_1, \ldots, x_m$ are the *coordinates* of $p \in U$ in this chart.
@@ -259,13 +328,7 @@ is a topological manifold of dimension $m.$
 As a subset of $\mathbb{R}^{m + k},$ the graph is Hausdorff and second countable. The projection $\Gamma(f) \to W,$ $(x, f(x)) \mapsto x,$ is continuous, and so is its inverse $x \mapsto (x, f(x)).$ So it is a homeomorphism onto an open subset of $\mathbb{R}^m.$
 :::
 
-Now to the spheres. We write points of $\mathbb{R}^{m+1}$ as $(x, t)$ with $x \in \mathbb{R}^m$ and $t \in \mathbb{R},$ and let
-
-$$
-S^m = \{ (x, t) \in \mathbb{R}^{m+1} : |x|^2 + t^2 = 1 \}.
-$$
-
-Let $N = (0, 1)$ and $S = (0, -1)$ be its highest and its lowest point. (In this example $N$ is a point, not a manifold.) We send a point $p \neq N$ to the point where the line through $N$ and $p$ meets the plane $t = -1.$ This is called *stereographic projection*.
+Now to the spheres. How can we draw a map of a sphere? We begin with the circle. We put a light at its highest point $N.$ Every other point of the circle then casts a shadow on the line below.
 
 {/* Moves, except for readers who have switched animations off */}
 
@@ -280,7 +343,15 @@ Let $N = (0, 1)$ and $S = (0, -1)$ be its highest and its lowest point. (In this
   />
 </picture>
 
-*Figure 4. Stereographic projection for $m = 1.$ Every point of the circle except $N$ gets its own place on the line.*
+*Figure 7. Stereographic projection of the circle. Every point of the circle except $N$ gets its own place on the line.*
+
+This works in every dimension, and it is called *stereographic projection*. We write points of $\mathbb{R}^{m+1}$ as $(x, t)$ with $x \in \mathbb{R}^m$ and $t \in \mathbb{R},$ and let
+
+$$
+S^m = \{ (x, t) \in \mathbb{R}^{m+1} : |x|^2 + t^2 = 1 \}.
+$$
+
+Let $N = (0, 1)$ and $S = (0, -1)$ be its highest and its lowest point. (In this example $N$ is a point, not a manifold.) We send a point $p \neq N$ to the point where the line through $N$ and $p$ meets the plane $t = -1.$
 
 :::proposition{title="Stereographic projection"}
 The map
@@ -329,6 +400,25 @@ Let $M$ be a nonempty compact topological manifold of dimension $m \geq 1.$ Then
 Suppose that $\varphi \colon M \to \varphi(M)$ is a homeomorphism onto an open subset of $\mathbb{R}^m.$ Since $M$ is compact, $\varphi(M)$ is compact and hence closed. So $\varphi(M)$ is a nonempty subset of $\mathbb{R}^m$ that is both open and closed. As $\mathbb{R}^m$ is connected, $\varphi(M) = \mathbb{R}^m.$ But $\mathbb{R}^m$ is not compact for $m \geq 1,$ a contradiction.
 :::
 
+Finally, we can build new manifolds from old ones. Take two circles, and choose one point on each of them. The first point tells us how far to go around the hole of a torus, and the second how far to go around its tube. Together they give one point on the torus.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={productStill.src} />
+  <img
+    src={product.src}
+    alt="A point moves on each of two circles. Together they give one point that moves on a torus"
+    width="720"
+    height="326"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 8. A point on the torus is a pair of points, one on each circle.*
+
+So a torus is the product of two circles. Products of manifolds are again manifolds, and the dimensions add up.
+
 :::proposition{title="Products"}
 Let $M$ and $N$ be topological manifolds of dimensions $m$ and $n.$ Then $M \times N$ is a topological manifold of dimension $m + n.$
 :::
@@ -349,23 +439,6 @@ is a homeomorphism onto an open subset of $\mathbb{R}^m \times \mathbb{R}^n = \m
 :::example{title="The torus"}
 The *torus* $T^2 = S^1 \times S^1$ is a topological manifold of dimension $2.$ More generally, the product $T^m = S^1 \times \cdots \times S^1$ of $m$ circles is a topological manifold of dimension $m.$
 :::
-
-{/* Moves, except for readers who have switched animations off */}
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset={productStill.src} />
-  <img
-    src={product.src}
-    alt="A point moves on each of two circles. Together they give one point that moves on a torus"
-    width="720"
-    height="326"
-    loading="lazy"
-  />
-</picture>
-
-*Figure 5. A point on the torus is a pair of points, one on each circle.*
-
-The first circle tells us how far we have gone around the hole, and the second how far we have gone around the tube.
 
 ## First Properties
 
