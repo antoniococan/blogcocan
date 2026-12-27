@@ -1,0 +1,111 @@
+---
+title: "What Waves Reveal - 2"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-27T19:00:00+02:00
+description: "What is an inverse problem? Three questions to ask about every inverse problem, and why a tiny error can ruin the answer."
+tags:
+  - mathematics
+  - research
+  - inverse-problems
+  - exposition
+featured: false
+draft: false
+---
+
+## Introduction
+
+In the first post we met three people who want to look inside something without opening it. We called what they do an *inverse problem*. But what exactly is that?
+
+Most of the mathematics you have seen thus far runs forwards. Given initial conditions, solve a differential equation; given a mass distribution, compute its gravitational field; given a function, compute its integral.
+
+An inverse problem runs the other way. Instead of starting with a system and predicting what we would observe, we start with observations and try to reconstruct the underlying system. In other words, rather than asking what effects a given cause produces, we ask what can be inferred about the cause from its effects.
+
+$$
+\boxed{\text{Cause}}
+\quad
+\underset{\text{Inverse problem}}{\overset{\text{Direct problem}}{\rightleftarrows}}
+\quad
+\boxed{\text{Effect}}
+$$
+
+The notion of an inverse problem is vague and difficult to define. After all, who decides which direction is forwards? Usually it is nature. The material comes first, and the wave has to follow.
+
+## Three questions
+
+In 1902, Jacques Hadamard thought about what we should expect from a well-behaved mathematical problem. In our language, he asked three questions:
+
+1. *Existence:* Is there a cause that fits what we observed?
+2. *Uniqueness:* Is there only one?
+3. *Stability:* If the observation changes a little, does the cause also change only a little?
+
+If the answer to all three is yes, the problem is called *well-posed*. If at least one answer is no, it is called *ill-posed*.
+
+![Three diagrams with causes on the left and effects on the right. An effect without a cause, two causes with the same effect, and two effects that are close while their causes are far apart](./what-waves-reveal-2-figures/what-can-go-wrong.svg)
+
+Inverse problems are frequently ill-posed. Hadamard himself believed that problems from physics should be well-posed, and that ill-posed problems were mostly artificial. We now know that they are everywhere!
+
+## Two things that look the same
+
+Let us start with uniqueness. Hold a ball in the light and look only at its shadow. It is round. Can you tell from the shadow that it was a ball?
+
+![A ball, a cylinder and a cone, lit from above, all with the same round shadow](./what-waves-reveal-2-figures/same-shadow.svg)
+
+You cannot. A cylinder and a cone have the same shadow when the light comes from above. The information is simply not there, and no clever method will bring it back. The only way out is to measure something else, such as the shadow from the side.
+
+This is why uniqueness is such an important question. It tells us whether it makes sense to look for *the* answer at all.
+
+## A car and its speed
+
+Now to a problem that we can solve completely. Imagine a car that drives along a road, and let $f(t)$ be its speed at time $t$. The distance that it has travelled is
+
+$$
+g(t) = \int_{0}^{t} f(s) \, ds.
+$$
+
+This is the direct problem: from the speed to the distance. The inverse problem is: if we know the distance $g$ at every moment, can we find the speed $f$? The *Fundamental Theorem of Calculus* gives us the answer, namely
+
+$$
+f(t) = g'(t).
+$$
+
+Integration is the direct problem, and differentiation is the inverse problem. That looks easy! Let us ask Hadamard's three questions.
+
+**Existence.** Suppose that someone hands us a function $g$. Does it come from a car with a continuous speed? Only if $g(0) = 0$ and $g$ has a continuous derivative. If $g$ jumps, for instance, no such car exists.
+
+**Uniqueness.** Suppose that two continuous speeds $f_1$ and $f_2$ give the same distance $g$. Then $f_1 = g' = f_2$. So there is only one answer.
+
+**Stability.** This is where it goes wrong.
+
+## A tiny wiggle
+
+No measurement is perfect. Suppose that instead of $g(t)$ we measure
+
+$$
+g(t) + \varepsilon \sin(kt),
+$$
+
+where $\varepsilon$ is very small. It is the same distance with a tiny wiggle on top. Now take the derivative:
+
+$$
+f(t) + \varepsilon k \cos(kt).
+$$
+
+The error was at most $\varepsilon$, but now it can be as large as $\varepsilon k$. If the wiggle is fast, $k$ is large. For $\varepsilon = 0.01$ and $k = 1000$, an error of $0.01$ in the distance becomes an error of $10$ in the speed!
+
+![On the left two distance curves that almost coincide. On the right the two speeds, one smooth and one with large oscillations](./what-waves-reveal-2-figures/small-wiggle.svg)
+
+On the left you can hardly see the difference between the two curves. On the right are their derivatives. So the inverse problem is not stable, even though its solution is just one derivative.
+
+What can we do? We have to give something up. Instead of asking for the exact speed, we can first smooth the measurement and then take the derivative. The answer is then slightly wrong, but it no longer explodes. Trading a little accuracy for stability is called *regularization*, and it is one of the big ideas in inverse problems.
+
+## Back to waves
+
+In this series the cause is a material, and the effect is how fast waves travel through it. Hadamard's questions then become:
+
+1. If someone hands us a shape, does it come from a material?
+2. Can two different materials have the same shape?
+3. If we measure the shape slightly wrong, do we still get almost the right material?
+
+The second and the third question are at the centre of my research, and we will answer them at the end of the series.
+
+Before that, we need to know what it is that we are sending through the material. In the next post we ask: what is a wave?
