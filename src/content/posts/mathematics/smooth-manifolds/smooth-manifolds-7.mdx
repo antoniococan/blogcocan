@@ -1,0 +1,446 @@
+---
+title: "Smooth Manifolds - 7"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T04:00:00+02:00
+description: "All arrows of a manifold at once: the tangent bundle, vector fields, the Möbius strip, and a sphere that cannot be combed."
+tags:
+  - mathematics
+  - differential-geometry
+featured: false
+draft: false
+---
+
+import cylinder from "./smooth-manifolds-7-figures/circle-to-cylinder-moving.svg";
+import cylinderStill from "./smooth-manifolds-7-figures/circle-to-cylinder.svg";
+import whereAndWhich from "./smooth-manifolds-7-figures/point-and-arrow-moving.svg";
+import whereAndWhichStill from "./smooth-manifolds-7-figures/point-and-arrow.svg";
+import fieldOnCircle from "./smooth-manifolds-7-figures/field-on-the-circle-moving.svg";
+import fieldOnCircleStill from "./smooth-manifolds-7-figures/field-on-the-circle.svg";
+import onceAround from "./smooth-manifolds-7-figures/once-around-moving.svg";
+import onceAroundStill from "./smooth-manifolds-7-figures/once-around.svg";
+import flattenPiece from "./smooth-manifolds-7-figures/flatten-a-piece-moving.svg";
+import flattenPieceStill from "./smooth-manifolds-7-figures/flatten-a-piece.svg";
+import combing from "./smooth-manifolds-7-figures/combing-moving.svg";
+import combingStill from "./smooth-manifolds-7-figures/combing.svg";
+
+## Introduction
+
+In [Part 5](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-5/) we found a vector space $T_pM$ at every point $p$ of a manifold, and in [Part 6](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-6/) we saw how smooth maps move tangent vectors. But so far we have only looked at one point at a time. If we want to say that an arrow changes *smoothly* when we move the point, then all these vector spaces have to be connected with each other.
+
+In this post we put all tangent spaces of $M$ together into one big manifold, the *tangent bundle*. Then we ask a question that sounds harmless: is this just a product of $M$ with a vector space? The answer leads us to vector bundles, to the Möbius strip, and to a sphere that cannot be combed.
+
+The material is in the third, eighth and tenth chapter of Lee's *Introduction to Smooth Manifolds* [[Lee13]](#lee13). As always, $M$ and $N$ are smooth manifolds of dimensions $m$ and $n,$ and neighbourhoods are open.
+
+## All Arrows At Once
+
+Let us begin with the circle. At every point there is a tangent line. If we draw all of them in the plane, they cross each other, and that is bad: a point where two lines cross would belong to two different tangent spaces.
+
+But we have learned that tangent vectors do not live in the plane. So we are free to draw the lines somewhere else. Let us turn all of them upright.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={cylinderStill.src} />
+  <img
+    src={cylinder.src}
+    alt="A circle with many of its tangent lines, which cross each other. All lines turn upright at the same time, and then they form a cylinder"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. The tangent lines of the circle cross each other in the plane. When we turn them upright, they are disjoint.*
+
+Now they do not cross any more, and together they form a cylinder. Every point of the cylinder is an arrow of the circle: it tells us at which point the arrow sits, and how long it is.
+
+:::definition{title="Tangent Bundle"}
+The *tangent bundle* of $M$ is the set
+
+$$
+TM = \{ (p, v) : p \in M, \; v \in T_pM \}.
+$$
+
+The map $\pi \colon TM \to M,$ $\pi(p, v) = p,$ is called the *projection*.
+:::
+
+So $TM$ is the disjoint union of all tangent spaces, and $\pi^{-1}(p) = T_pM.$ We often write $v$ instead of $(p, v),$ if it is clear where $v$ sits.
+
+At the moment, $TM$ is only a set. The cylinder suggests that it is more: it should be a smooth manifold again. What are its charts? To describe an arrow, we have to say where it is and which arrow it is.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whereAndWhichStill.src} />
+  <img
+    src={whereAndWhich.src}
+    alt="A point with an arrow moves on a sphere. On the right one square shows where the point is in a chart, and a second square shows the arrow in coordinates"
+    width="720"
+    height="306"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. Two numbers say where we are, and two numbers say which arrow we have.*
+
+In a chart of $M$ with coordinates $x^1, \ldots, x^m$ we need $m$ numbers for the point and $m$ numbers for the arrow, namely its components $v^i = v(x^i).$ So $TM$ should have dimension $2m.$
+
+:::theorem{title="The tangent bundle is a manifold"}
+For a smooth chart $(U, \varphi)$ of $M$ with coordinates $x^1, \ldots, x^m$ let
+
+$$
+\begin{aligned}
+&\tilde{\varphi} \colon \pi^{-1}(U) \to \varphi(U) \times \mathbb{R}^m, \\
+&\tilde{\varphi}(p, v) = (\varphi(p), v(x^1), \ldots, v(x^m)).
+\end{aligned}
+$$
+
+There is exactly one topology and one smooth structure on $TM$ such that all these maps are smooth charts. With it, $TM$ is a smooth manifold of dimension $2m,$ and $\pi \colon TM \to M$ is smooth.
+:::
+
+:::proof
+**The transition maps.** The map $\tilde{\varphi}$ is bijective, because the coordinate vectors form a basis of $T_pM$ for every $p \in U.$ Let $(V, \psi)$ be another smooth chart and let $\tau = \psi \circ \varphi^{-1}$ be the transition map. The map $\tilde{\varphi}$ sends $\pi^{-1}(U \cap V)$ to $\varphi(U \cap V) \times \mathbb{R}^m,$ which is open. By the formula for the change of coordinates in Part 5, we have
+
+$$
+\tilde{\psi} \circ \tilde{\varphi}^{-1}(x, v) = (\tau(x), J_\tau(x) v),
+$$
+
+where $J_\tau(x)$ is the Jacobian matrix of $\tau$ at $x.$ This map is smooth, and so is its inverse, for the same reason.
+
+**The topology.** We call a set $W \subseteq TM$ open if $\tilde{\varphi}(W \cap \pi^{-1}(U))$ is open in $\mathbb{R}^{2m}$ for every smooth chart $(U, \varphi).$ This is a topology, because the maps $\tilde{\varphi}$ are injective and so respect unions and intersections. The sets $\pi^{-1}(U)$ are open. Since the transition maps are homeomorphisms between open sets, a subset $W$ of $\pi^{-1}(U)$ is open as soon as $\tilde{\varphi}(W)$ is open. So each $\tilde{\varphi}$ is a homeomorphism onto an open subset of $\mathbb{R}^{2m}.$ There is no other choice for the topology, if the $\tilde{\varphi}$ are to be charts.
+
+**Hausdorff.** Let $(p, v) \neq (q, w).$ If $p \neq q,$ then $p$ and $q$ have disjoint neighbourhoods $U$ and $V,$ and we may assume that they are domains of charts. Then $\pi^{-1}(U)$ and $\pi^{-1}(V)$ are disjoint and open. If $p = q,$ then both points lie in the domain of the same chart $\tilde{\varphi},$ and we can separate them there.
+
+**Second countable.** By an exercise in Part 1, $M$ is covered by countably many domains $U_1, U_2, \ldots$ of smooth charts. Each $\pi^{-1}(U_j)$ is open in $TM$ and homeomorphic to an open subset of $\mathbb{R}^{2m},$ so it has a countable basis. All these bases together form a countable basis of $TM.$
+
+So $TM$ is a topological manifold of dimension $2m,$ and the charts $\tilde{\varphi}$ form a smooth atlas. In the charts $\tilde{\varphi}$ and $\varphi,$ the projection is the map $(x, v) \mapsto x,$ and so it is smooth.
+:::
+
+:::example{title="Open subsets of a vector space"}
+Let $W \subseteq \mathbb{R}^m$ be open. By Part 6 we have $T_pW = \mathbb{R}^m$ for every $p \in W,$ and therefore
+
+$$
+TW = W \times \mathbb{R}^m.
+$$
+
+This is why one does not notice the tangent bundle in calculus. All tangent spaces look the same, and one can move an arrow from one point to another without thinking about it.
+:::
+
+Now we can also put the differentials $dF_p$ of a smooth map together into one map.
+
+:::proposition{title="The global differential"}
+Let $F \colon M \to N$ be a smooth map. Then the map
+
+$$
+\begin{aligned}
+&dF \colon TM \to TN, \\
+&dF(p, v) = (F(p), dF_p(v))
+\end{aligned}
+$$
+
+is smooth. We have $d(G \circ F) = dG \circ dF$ for smooth maps $F \colon M \to N$ and $G \colon N \to P,$ and $d(\mathrm{id}_M) = \mathrm{id}_{TM}.$ If $F$ is a diffeomorphism, then so is $dF.$
+:::
+
+:::proof
+Let $\hat{F}$ be the map $F$ in a chart of $M$ and a chart of $N.$ By Part 6, in the corresponding charts of $TM$ and $TN$ the map $dF$ is
+
+$$
+(x, v) \mapsto (\hat{F}(x), J_{\hat{F}}(x) v),
+$$
+
+and this is smooth. The formulas are the chain rule from Part 6, and the last statement follows from them.
+:::
+
+## Vector Fields
+
+Wind, water that flows, the force of gravity: in all these examples there is an arrow at every point, and it changes smoothly from point to point. On the circle we can draw this in two ways.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fieldOnCircleStill.src} />
+  <img
+    src={fieldOnCircle.src}
+    alt="A circle with an arrow at every point, and a cylinder with a closed curve. The height of the curve above the middle is the length of the arrow"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. A vector field on the circle, drawn in two ways. Arrows in one direction are above the middle circle, and arrows in the other direction are below it.*
+
+On the left we have an arrow at every point. On the right, each arrow is a point of the cylinder, and so the whole field becomes a curve. It crosses every vertical line exactly once, because there is exactly one arrow at every point. This picture tells us what the definition should be.
+
+:::definition{title="Vector Field"}
+A *vector field* on $M$ is a smooth map $X \colon M \to TM$ with $\pi \circ X = \mathrm{id}_M.$ We write $X_p \in T_pM$ for the arrow at $p.$
+:::
+
+The condition $\pi \circ X = \mathrm{id}_M$ says that the arrow $X_p$ really sits at $p.$ The simplest vector field is the *zero section* with $X_p = 0$ for all $p.$ On the cylinder, it is the circle in the middle.
+
+In a chart $(U, \varphi)$ with coordinates $x^1, \ldots, x^m$ we can write
+
+$$
+X_p = \sum_{i=1}^m X^i(p) \, \frac{\partial}{\partial x^i}\bigg|_p
+$$
+
+with functions $X^i \colon U \to \mathbb{R}.$
+
+:::proposition{title="Smooth vector fields"}
+Let $X$ assign a tangent vector $X_p \in T_pM$ to every $p \in M.$ Then $X$ is a vector field, that is, it is smooth, if and only if the functions $X^1, \ldots, X^m$ are smooth in every chart of some smooth atlas.
+:::
+
+:::proof
+In the charts $\varphi$ of $M$ and $\tilde{\varphi}$ of $TM,$ the map $X$ is $x \mapsto (x, \hat{X}^1(x), \ldots, \hat{X}^m(x))$ with $\hat{X}^i = X^i \circ \varphi^{-1}.$ This is smooth if and only if all $X^i$ are smooth.
+:::
+
+## Is It Always A Product?
+
+We have seen that the tangent bundle of the circle is a cylinder, and a cylinder is a product, $S^1 \times \mathbb{R}.$ Let us check this without the picture. By Part 6, the tangent space of $S^1$ at $p = (x, y)$ is the line that is orthogonal to $p,$ and it is spanned by the vector $(-y, x).$ So every arrow at $p$ is $s \cdot (-y, x)$ for exactly one number $s,$ and we get a bijection
+
+$$
+S^1 \times \mathbb{R} \to TS^1, \quad (p, s) \mapsto s \cdot (-y, x).
+$$
+
+Is $TM$ always the same as $M \times \mathbb{R}^m$? Close to a point this is true, because this is exactly what the charts $\tilde{\varphi}$ say. But something can go wrong when we walk around in $M$ and come back. Here is a simpler example where it does go wrong.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onceAroundStill.src} />
+  <img
+    src={onceAround.src}
+    alt="An arrow moves once around a cylinder and once around a Moebius strip. On the cylinder it comes back unchanged, on the Moebius strip it points in the opposite direction"
+    width="720"
+    height="316"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. We start at the dashed line and walk around. On the Möbius strip we need two rounds until the arrow is the same again.*
+
+Both surfaces consist of a circle with a line at every point. A short piece of the one looks just like a short piece of the other. But if we carry an arrow once around the Möbius strip, it comes back upside down.
+
+:::example{title="The Möbius bundle"}
+For $\theta \in \mathbb{R}$ let $u(\theta) = (\cos \frac{\theta}{2}, \sin \frac{\theta}{2}) \in \mathbb{R}^2.$ We have $u(\theta + 2\pi) = -u(\theta),$ and so the *line* $\mathbb{R} u(\theta)$ depends only on the point $p = (\cos \theta, \sin \theta)$ of the circle, although the vector $u(\theta)$ does not. Let $L_p = \mathbb{R} u(\theta)$ and
+
+$$
+E = \{ (p, w) \in S^1 \times \mathbb{R}^2 : w \in L_p \}.
+$$
+
+When $p$ walks around the circle once, the line $L_p$ makes half a turn. Let us find charts. For $\theta$ in an interval of length $2\pi,$ the map
+
+$$
+\big( (\cos \theta, \sin \theta), \, s \, u(\theta) \big) \mapsto (\theta, s)
+$$
+
+is a chart of $E.$ We take the intervals $(0, 2\pi)$ and $(-\pi, \pi).$ For the points in the upper half of the circle both charts are equal. For the points in the lower half, the transition map is
+
+$$
+(\theta, s) \mapsto (\theta - 2\pi, -s).
+$$
+
+So $E$ is a smooth manifold of dimension $2.$ The minus sign is the twist.
+:::
+
+## Vector Bundles
+
+The tangent bundle and the Möbius strip have something in common. There is a vector space at every point of a manifold, and over a small piece everything looks like a product.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={flattenPieceStill.src} />
+  <img
+    src={flattenPiece.src}
+    alt="A Moebius strip with a marked piece. Next to it the marked piece is flattened into a rectangle with vertical lines"
+    width="720"
+    height="316"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 5. Over a small piece of the circle, the Möbius strip looks like a product.*
+
+:::definition{title="Vector Bundle"}
+A *vector bundle* of rank $k$ over $M$ is a smooth manifold $E$ with a surjective smooth map $\pi \colon E \to M$ such that
+
+1. for every $p \in M,$ the set $E_p = \pi^{-1}(p)$ is a real vector space of dimension $k,$ called the *fibre* over $p,$
+2. every point of $M$ has a neighbourhood $U$ with a diffeomorphism $\Phi \colon \pi^{-1}(U) \to U \times \mathbb{R}^k$ that maps $E_q$ to $\{q\} \times \mathbb{R}^k$ by a linear isomorphism, for all $q \in U.$
+
+The map $\Phi$ is called a *local trivialization*. The bundle is *trivial* if we can take $U = M.$
+:::
+
+:::example{title="Three vector bundles"}
+1. The product $M \times \mathbb{R}^k$ is a trivial vector bundle.
+2. The tangent bundle $TM$ is a vector bundle of rank $m$ over $M.$ For a chart $(U, \varphi)$ the map $(p, v) \mapsto (p, v(x^1), \ldots, v(x^m))$ is a local trivialization.
+3. The Möbius bundle is a vector bundle of rank $1$ over $S^1.$ The charts above give the local trivializations $(p, s \, u(\theta)) \mapsto (p, s).$
+:::
+
+What we said about vector fields makes sense for every vector bundle.
+
+:::definition{title="Section And Frame"}
+A *section* of a vector bundle $\pi \colon E \to M$ is a smooth map $s \colon M \to E$ with $\pi \circ s = \mathrm{id}_M.$ A *frame* is a collection of sections $s_1, \ldots, s_k$ such that $s_1(p), \ldots, s_k(p)$ is a basis of $E_p$ for every $p \in M.$
+:::
+
+So a vector field is a section of the tangent bundle. And a frame is a basis in every fibre that changes smoothly with the point. It is exactly what we need to compare a bundle with a product.
+
+:::proposition{title="Trivial bundles have frames"}
+A vector bundle is trivial if and only if it has a frame.
+:::
+
+:::proof
+If $\Phi \colon E \to M \times \mathbb{R}^k$ is a trivialization and $e_1, \ldots, e_k$ is the standard basis of $\mathbb{R}^k,$ then the sections $s_i(p) = \Phi^{-1}(p, e_i)$ form a frame.
+
+Conversely, let $s_1, \ldots, s_k$ be a frame. The map
+
+$$
+\begin{aligned}
+&\Psi \colon M \times \mathbb{R}^k \to E, \\
+&\Psi(p, c) = \sum_{i=1}^k c^i s_i(p)
+\end{aligned}
+$$
+
+is bijective, and it is a linear isomorphism on every fibre. We have to show that $\Psi$ is a diffeomorphism. In a local trivialization over $U$ it is the map $U \times \mathbb{R}^k \to U \times \mathbb{R}^k$ that is given by
+
+$$
+(p, c) \mapsto (p, A(p) c).
+$$
+
+Here the columns of the matrix $A(p)$ are the vectors $s_1(p), \ldots, s_k(p).$ The entries of $A(p)$ are smooth functions of $p,$ and $A(p)$ is invertible. By the formula for the inverse of a matrix, the entries of $A(p)^{-1}$ are smooth as well. So $\Psi$ and its inverse $(p, c) \mapsto (p, A(p)^{-1} c)$ are smooth.
+:::
+
+On the circle, the vector field $(x, y) \mapsto (-y, x)$ is a frame of $TS^1.$ So $TS^1$ is trivial, and the cylinder was not a trick of the picture.
+
+:::proposition{title="The Möbius bundle is not trivial"}
+Every section of the Möbius bundle is $0$ somewhere. In particular, the Möbius bundle is not trivial.
+:::
+
+:::proof
+Let $s$ be a section. For every $\theta \in \mathbb{R}$ there is exactly one number $h(\theta)$ with
+
+$$
+s(\cos \theta, \sin \theta) = h(\theta) \, u(\theta).
+$$
+
+Here we identify an element of the bundle with the vector $w \in L_p.$ The function $h$ is continuous, because $h(\theta)$ is the scalar product of $s(\cos \theta, \sin \theta)$ and $u(\theta).$ Since $u(\theta + 2\pi) = -u(\theta),$ we have $h(\theta + 2\pi) = -h(\theta).$ So $h$ changes its sign between $0$ and $2\pi,$ or it is $0$ at both. By the intermediate value theorem, $h$ is $0$ somewhere.
+
+A frame of a bundle of rank $1$ is a section that is nowhere $0.$ So there is no frame.
+:::
+
+## Combing A Sphere
+
+Now back to tangent bundles. If $TM$ is trivial, then there is a frame, and so there is a vector field that is nowhere $0.$ We can imagine it as hair that is combed flat, without a bald spot. Can we comb a sphere?
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={combingStill.src} />
+  <img
+    src={combing.src}
+    alt="A sphere and a torus covered with small arrows. On the sphere there is always a point without an arrow, and it moves around. On the torus all arrows flow around without a gap"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 6. We can move the bald spot, but we cannot get rid of it.*
+
+:::theorem{title="Hairy ball theorem"}
+Every vector field on $S^2$ is $0$ somewhere.
+:::
+
+We do not prove this now, because we do not have the right tools yet. There is a short proof with differential forms and Stokes' theorem, and we will give it when we get there. An elementary proof by Milnor can be found in [[Mil78]](#mil78). The theorem has a nice consequence for the weather, if we think of the wind as a vector field on the sphere: at every moment there is a place on the earth where the wind does not blow, at least not in a horizontal direction.
+
+:::corollary{title="The tangent bundle of the sphere"}
+The tangent bundle of $S^2$ is not trivial.
+:::
+
+:::proof
+If it were trivial, it would have a frame $X, Y.$ Then $X$ would be a vector field that is nowhere $0.$
+:::
+
+So $TS^2$ is a manifold of dimension $4$ that is twisted, a bit like the Möbius strip. We cannot draw it, but we know that it is not $S^2 \times \mathbb{R}^2$ as a vector bundle.
+
+The torus is different, as we can see in the picture.
+
+:::example{title="The torus"}
+Let $T^2 = S^1 \times S^1 \subseteq \mathbb{R}^4.$ At the point $(x, y, x', y')$ the two vectors
+
+$$
+(-y, x, 0, 0) \quad \text{and} \quad (0, 0, -y', x')
+$$
+
+are tangent to the torus and linearly independent. They form a frame, and so $T(T^2)$ is trivial.
+:::
+
+:::example{title="Spheres of odd dimension"}
+On $S^{2k-1} \subseteq \mathbb{R}^{2k}$ we have the vector field
+
+$$
+\begin{aligned}
+&(x_1, y_1, \ldots, x_k, y_k) \\
+&\mapsto (-y_1, x_1, \ldots, -y_k, x_k).
+\end{aligned}
+$$
+
+The vector on the right is orthogonal to the point, and it is never $0.$ So a sphere of odd dimension can be combed. For $S^3$ there is even a frame. We think of $(a, b, c, d) \in S^3$ as the quaternion $p = a + bi + cj + dk$ and multiply it with $i,$ $j$ and $k$:
+
+$$
+\begin{aligned}
+pi &= (-b, a, d, -c), \\
+pj &= (-c, -d, a, b), \\
+pk &= (-d, c, -b, a).
+\end{aligned}
+$$
+
+These vectors are orthogonal to $p$ and to each other. So $TS^3$ is trivial.
+:::
+
+:::remark
+This raises a question: for which $m \geq 1$ is the tangent bundle of $S^m$ trivial? In the same way as above, one can use the complex numbers for $S^1,$ the quaternions for $S^3$ and the octonions for $S^7.$ It is a deep theorem that there are no others. It was proved in 1958 by Bott and Milnor [[BM58]](#bm58) and by Kervaire [[Ker58]](#ker58). A question about arrows on spheres turns out to be a question about systems of numbers.
+:::
+
+## Outlook
+
+The tangent bundle knows more about a manifold than we have put into it. It is made of flat pieces, but the way in which they are glued together can be twisted, and this twist is a property of the manifold itself.
+
+In the next post we come back to smooth maps. At every point, a smooth map has a rank. We will see that maps with constant rank are very simple: near every point, they look like a projection or like an inclusion, if we choose the right charts.
+
+## Exercises
+
+:::exercise
+Show that $TM$ is never compact if $M$ is not empty and $m \geq 1.$
+:::
+
+:::exercise
+Show that $T(M \times N)$ is diffeomorphic to $TM \times TN.$
+:::
+
+:::exercise
+Let $X$ assign a tangent vector $X_p \in T_pM$ to every $p \in M.$ For $f \in C^\infty(M)$ let $(Xf)(p) = X_p(f).$ Show that $X$ is smooth if and only if the function $Xf$ is smooth for every $f \in C^\infty(M).$ *Hint:* use bump functions to extend the coordinates of a chart.
+:::
+
+:::exercise
+Let $v \in T_pM.$ Show that there is a vector field $X$ on $M$ with $X_p = v.$
+:::
+
+:::exercise
+Find a vector field on $S^2$ that is $0$ at only one point. *Hint:* use a constant vector field on $\mathbb{R}^2$ and the stereographic projection.
+:::
+
+:::exercise
+Let $E$ be the Möbius bundle with the lines $L_p,$ and let $L_p^\perp \subseteq \mathbb{R}^2$ be the line that is orthogonal to $L_p.$ Show that the lines $L_p^\perp$ also form a Möbius bundle. So two Möbius bundles together give the trivial bundle $S^1 \times \mathbb{R}^2.$
+:::
+
+:::exercise
+Let $UTS^2 = \{ (p, v) : p \in S^2, \; v \in T_pS^2, \; |v| = 1 \}$ be the set of all arrows of length $1$ on the sphere. Find a bijection between $UTS^2$ and the set of all rotations of $\mathbb{R}^3$ around the origin. *Hint:* consider the matrix with the columns $p,$ $v$ and $p \times v.$
+:::
+
+## References
+
+- <span id="lee13">[Lee13]</span> J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218, Springer, 2013.
+- <span id="mil78">[Mil78]</span> J. Milnor, *Analytic proofs of the "hairy ball theorem" and the Brouwer fixed point theorem*, Amer. Math. Monthly 85 (1978), 521–524.
+- <span id="bm58">[BM58]</span> R. Bott and J. Milnor, *On the parallelizability of the spheres*, Bull. Amer. Math. Soc. 64 (1958), 87–89.
+- <span id="ker58">[Ker58]</span> M. A. Kervaire, *Non-parallelizability of the n-sphere for n > 7*, Proc. Natl. Acad. Sci. USA 44 (1958), 280–283.
