@@ -1,0 +1,180 @@
+---
+title: "What Waves Reveal - 7"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-27T23:20:00+02:00
+description: "Where does the polynomial come from? A determinant turns a material into a shape, and algebraic geometry gives us the words to describe it."
+tags:
+  - mathematics
+  - research
+  - algebraic-geometry
+  - exposition
+featured: false
+draft: false
+---
+
+import moving from "./what-waves-reveal-7-figures/turning-arrow.svg";
+import still from "./what-waves-reveal-7-figures/turning-arrow-still.svg";
+
+## Introduction
+
+In the first post I showed you a strange shape and claimed that it is given by the equation
+
+$$
+\begin{aligned}
+2x^4 + 4x^3y + 3x^2y^2 + y^4 & \\
+{} - 4x^2 - 4xy - 5y^2 + 2 &= 0.
+\end{aligned}
+$$
+
+I did not say where it comes from. Today I keep my promise! And once we have the equation, we can use everything that algebraic geometry knows about shapes.
+
+## A matrix that flattens
+
+The last two posts ended in the same way. For a solid we had
+
+$$
+\left( \Gamma(\xi) - I \right) q = 0,
+$$
+
+and for a crystal we had
+
+$$
+\left( \varepsilon + \xi_\times^2 \right) e = 0.
+$$
+
+In both cases, a matrix is multiplied by a vector, and the result is zero. Of course the vector could simply be zero itself. But then nothing would move, and there would be no wave. So we need a vector that is *not* zero, and still the matrix makes it disappear.
+
+Most matrices cannot do this. A matrix can only make a vector disappear if it flattens everything:
+
+![A square, a parallelogram, and a line. The last matrix flattens the square into a line](./what-waves-reveal-7-figures/flattened.svg)
+
+There is a number that tells us whether this happens. The *determinant* measures the area that is left of the square. (For a matrix with three rows, it measures the volume that is left of a cube.) If it is zero, everything has been flattened. So we have found a simple rule:
+
+**There is a wave with the slowness vector $\xi$ exactly when the determinant is zero.**
+
+## Here it is
+
+Let us do this for our material. Its Christoffel matrix is in the fifth post. We subtract the identity matrix, and $\Gamma(\xi) - I$ is
+
+$$
+\begin{pmatrix}
+\xi_1^2 + \xi_2^2 - 1 & \xi_1 \xi_2 + \xi_2^2 \\[4pt]
+\xi_1 \xi_2 + \xi_2^2 & \xi_1^2 + 2 \xi_1 \xi_2 + \frac{3}{2} \xi_2^2 - 1
+\end{pmatrix}.
+$$
+
+Every entry is a polynomial in $\xi_1$ and $\xi_2$. To compute the determinant, we only multiply and subtract, so the determinant is a polynomial too. That is the whole secret! We call it the *slowness polynomial* of the material $a$:
+
+$$
+P_a(\xi) = \det \left( \Gamma(\xi) - I \right).
+$$
+
+If you multiply everything out, you get
+
+$$
+\begin{aligned}
+2 P_a(\xi) = {} & 2\xi_1^4 + 4\xi_1^3 \xi_2 + 3\xi_1^2 \xi_2^2 + \xi_2^4 \\
+& {} - 4\xi_1^2 - 4\xi_1 \xi_2 - 5\xi_2^2 + 2.
+\end{aligned}
+$$
+
+Write $x$ for $\xi_1$ and $y$ for $\xi_2$, and there it is: exactly the polynomial from the first post.
+
+So a physical question has become a polynomial. The slowness surface consists of all the points at which this polynomial is zero.
+
+## The polynomial as a landscape
+
+You can think of $P_a$ as a landscape. At every point $\xi$ of the plane, $P_a(\xi)$ is the height. Where the height is positive there are hills, and where it is negative there are valleys. The slowness surface is the line in between, where the height is exactly zero:
+
+![A map with thin contour lines. The golden area is where the polynomial is negative, and the thick green line where it is zero is our shape](./what-waves-reveal-7-figures/map.svg)
+
+The thin lines connect points of the same height, as on a hiking map. The thick line is our shape. (On the map, I write $P$ instead of $P_a$.)
+
+## Two waves, once more
+
+Why does this one polynomial know about both waves? Choose a direction and walk away from the centre. Every term in the polynomial has degree four, two or zero. So if we have walked the distance $s$, the equation contains only $s^4$, $s^2$ and a number. It is a quadratic equation for $s^2$, and it has two solutions, one for each wave.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={still.src} />
+  <img
+    src={moving.src}
+    alt="An arrow turns around the centre. It always crosses the shape at two points, a golden one and a green one"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+While the arrow turns, the two points draw the shape. The golden point belongs to the faster wave and the green point to the slower one.
+
+## The polynomial of light
+
+For light in a crystal we do the same. The matrix has three rows and three columns, so we could expect a polynomial of degree six. But there is a small miracle, and all the terms of degree six cancel. In the coordinates in which $\varepsilon$ is diagonal, the determinant is
+
+$$
+\begin{aligned}
+P_{\varepsilon}(\xi) = {} & |\xi|^2 \left( \varepsilon_1 \xi_1^2 + \varepsilon_2 \xi_2^2 + \varepsilon_3 \xi_3^2 \right) \\
+& {} - \varepsilon_1 (\varepsilon_2 + \varepsilon_3) \, \xi_1^2 \\
+& {} - \varepsilon_2 (\varepsilon_1 + \varepsilon_3) \, \xi_2^2 \\
+& {} - \varepsilon_3 (\varepsilon_1 + \varepsilon_2) \, \xi_3^2 + \varepsilon_1 \varepsilon_2 \varepsilon_3.
+\end{aligned}
+$$
+
+This is the *Fresnel polynomial*. It has degree four, just like the slowness polynomial. The points where it is zero form the Fresnel surface.
+
+## Does it fall apart?
+
+Now algebraic geometry begins. Its first question about a polynomial is: can it be written as a product of two smaller ones?
+
+Here is an elastic material for which the answer is yes. We take $a_{1111} = a_{2222} = a_{1212} = 1$, and all numbers that do not follow from these by symmetry are zero. Then
+
+$$
+\begin{aligned}
+P_a(\xi) = {} & \left( \xi_1^2 + \xi_1 \xi_2 + \xi_2^2 - 1 \right) \\
+& {} \cdot \left( \xi_1^2 - \xi_1 \xi_2 + \xi_2^2 - 1 \right).
+\end{aligned}
+$$
+
+A product is zero when one of its factors is zero. So the shape consists of two simpler shapes, and here they are two ellipses:
+
+![Two ellipses that lean in different directions, and both of them together](./what-waves-reveal-7-figures/product.svg)
+
+Such a polynomial is called *reducible*. The calcite in the last post was of this kind. Its Fresnel polynomial falls apart into two factors, one for the sphere and one for the ellipsoid.
+
+And our material? It looks as if its shape also had two separate parts, because I have drawn them in two colours. But the polynomial cannot be written as a product. It is *irreducible*. No matter how hard we try, we cannot find an equation for the golden part alone. To an algebraic geometer, this shape is one single curve!
+
+## Special points
+
+The second question is: does the shape have special points? Take a magnifying glass and look at it closely.
+
+![Our shape with two magnified places. A smooth point looks almost like a line, a singular point looks like a cross](./what-waves-reveal-7-figures/zoom.svg)
+
+At almost every point, the curve looks like a straight line if you are close enough. Such a point is called *smooth*. But at the places where the shape crosses itself, you see a cross, no matter how close you go. Such a point is called *singular*.
+
+We can also find these points by computation. In a singular point, the polynomial and all its first derivatives are zero:
+
+$$
+P_a = 0, \qquad \frac{\partial P_a}{\partial \xi_1} = 0, \qquad \frac{\partial P_a}{\partial \xi_2} = 0.
+$$
+
+For our material there are exactly two real points like this, namely $(1, 0)$ and $(-1, 0)$. In this direction, both waves have the same speed. Remember Hamilton and his ring of light: singular points are where interesting things happen.
+
+## A small dictionary
+
+We can now translate between two languages:
+
+| Waves and materials                   | Algebraic geometry                         |
+| ------------------------------------- | ------------------------------------------ |
+| The material                          | The coefficients of a polynomial           |
+| A wave                                | A point on the shape                       |
+| Both waves have the same speed        | A singular point                           |
+| The two waves have separate equations | A reducible polynomial                     |
+| Which material was it?                | Which numbers give this polynomial?        |
+
+This dictionary is what my research is built on.
+
+## What comes next
+
+Everything is in place. We have the materials, the waves, the shapes and the polynomials. Only the question from the very beginning is left. In the last post we ask: what does the shape reveal?
