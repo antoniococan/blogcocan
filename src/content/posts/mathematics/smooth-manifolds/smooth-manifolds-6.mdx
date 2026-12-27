@@ -1,0 +1,443 @@
+---
+title: "Smooth Manifolds - 6"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T03:00:00+02:00
+description: "How a smooth map moves arrows: the differential, the chain rule, and what happens when arrows disappear."
+tags:
+  - mathematics
+  - differential-geometry
+featured: false
+draft: false
+---
+
+import travel from "./smooth-manifolds-6-figures/arrows-travel-moving.svg";
+import travelStill from "./smooth-manifolds-6-figures/arrows-travel.svg";
+import circleToEllipse from "./smooth-manifolds-6-figures/circle-to-ellipse-moving.svg";
+import circleToEllipseStill from "./smooth-manifolds-6-figures/circle-to-ellipse.svg";
+import closeUp from "./smooth-manifolds-6-figures/close-up-linear-moving.svg";
+import closeUpStill from "./smooth-manifolds-6-figures/close-up-linear.svg";
+import chainRule from "./smooth-manifolds-6-figures/chain-rule-moving.svg";
+import chainRuleStill from "./smooth-manifolds-6-figures/chain-rule.svg";
+import shadow from "./smooth-manifolds-6-figures/shadow-moving.svg";
+import shadowStill from "./smooth-manifolds-6-figures/shadow.svg";
+import determinant from "./smooth-manifolds-6-figures/determinant-moving.svg";
+import determinantStill from "./smooth-manifolds-6-figures/determinant.svg";
+
+## Introduction
+
+In [Part 5](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-5/) we found out what an arrow on a manifold is. We can think of a tangent vector $v \in T_pM$ as the velocity of a curve, and we defined it as a derivation $v \colon C^\infty(M) \to \mathbb{R}.$ Now we can finally differentiate the smooth maps from [Part 3](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-3/).
+
+What should the derivative of a map between manifolds be? It cannot be a number, and it should not be a matrix, because a matrix needs charts. We will see that it is a *linear map between tangent spaces*. Once we have it, we can use linear algebra to study smooth maps.
+
+We follow the third chapter of Lee's *Introduction to Smooth Manifolds* [[Lee13]](#lee13). As always, $M$ and $N$ are smooth manifolds of dimensions $m$ and $n,$ and neighbourhoods are open.
+
+## A Map Moves Arrows
+
+A smooth map $F \colon M \to N$ sends points to points. So it also sends curves to curves: if $\gamma$ is a smooth curve through $p,$ then $F \circ \gamma$ is a smooth curve through $F(p).$ And a curve has a velocity.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={travelStill.src} />
+  <img
+    src={travel.src}
+    alt="A point moves along a curve in a square and carries an arrow. On the right its image moves along the image of the curve on a torus and carries the image of the arrow"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. The map $F$ rolls the square up into a torus. It moves the curve and also the arrow.*
+
+So an arrow at $p$ becomes an arrow at $F(p).$ How can we say this with derivations? A tangent vector at $F(p)$ has to differentiate functions $f$ on $N.$ With curves we get
+
+$$
+(f \circ (F \circ \gamma))'(0) = ((f \circ F) \circ \gamma)'(0),
+$$
+
+and the right-hand side is what $\gamma'(0)$ does with the function $f \circ F$ on $M.$ So we do not even need the curve.
+
+:::definition{title="Differential"}
+Let $F \colon M \to N$ be a smooth map and let $p \in M.$ The *differential* of $F$ at $p$ is the map
+
+$$
+dF_p \colon T_pM \to T_{F(p)}N
+$$
+
+that is given by
+
+$$
+dF_p(v)(f) = v(f \circ F)
+$$
+
+for $v \in T_pM$ and $f \in C^\infty(N).$
+:::
+
+In words: to differentiate a function on $N$ in the direction $dF_p(v),$ we first bring it back to $M$ and then differentiate it in the direction $v.$
+
+:::proposition{title="The differential is linear"}
+The map $dF_p(v)$ is a tangent vector of $N$ at $F(p),$ and $dF_p$ is a linear map. If $\gamma$ is a smooth curve through $p,$ then
+
+$$
+dF_p(\gamma'(0)) = (F \circ \gamma)'(0).
+$$
+:::
+
+:::proof
+The map $f \mapsto v(f \circ F)$ is linear. For $f, g \in C^\infty(N)$ we have $(fg) \circ F = (f \circ F)(g \circ F),$ and the product rule for $v$ gives
+
+$$
+\begin{aligned}
+dF_p(v)(fg) = {} & f(F(p)) \, dF_p(v)(g) \\
+& + g(F(p)) \, dF_p(v)(f).
+\end{aligned}
+$$
+
+So $dF_p(v)$ is a derivation at $F(p).$ The map $dF_p$ is linear, because
+
+$$
+\begin{aligned}
+&(v + cw)(f \circ F) \\
+&= v(f \circ F) + c \, w(f \circ F)
+\end{aligned}
+$$
+
+for $v, w \in T_pM$ and $c \in \mathbb{R}.$ The last formula is the calculation above.
+:::
+
+It is worth stopping here for a moment. The map $F$ can be as complicated as it likes, but at every point its differential is linear. We can see this in the picture: if we turn an arrow around at one point, its image draws an ellipse, just like for an invertible matrix.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={circleToEllipseStill.src} />
+  <img
+    src={circleToEllipse.src}
+    alt="Two arrows turn around a point on a sphere and draw a circle. Their images turn around a point on an ellipsoid and draw an ellipse"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. All arrows of the same length at one point, and their images under a map from the sphere to an ellipsoid.*
+
+The formula with the curves is how we usually calculate a differential: *choose a curve with the right velocity, move it with $F,$ and differentiate.* It does not matter which curve we choose.
+
+## From Close Up, Every Map Is Linear
+
+How does this fit together with the derivative from calculus? There, the derivative of a map at a point is the linear map that is closest to it near this point. Let us take a small square around a point, map it with $F,$ and enlarge the image.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={closeUpStill.src} />
+  <img
+    src={closeUp.src}
+    alt="A square shrinks towards a point. Its enlarged image is a bent grid at first and becomes a grid of straight lines"
+    width="720"
+    height="326"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. The image of a small square, enlarged. The smaller the square, the better it fits the dashed parallelogram.*
+
+At first the image is bent. But the smaller the square, the more it looks like a parallelogram, that is, like the image of the square under a linear map. This linear map is the Jacobian matrix, and it is the same as our differential, written in coordinates.
+
+:::proposition{title="The differential in coordinates"}
+Let $x^1, \ldots, x^m$ be the coordinates of a smooth chart around $p,$ and let $y^1, \ldots, y^n$ be the coordinates of a smooth chart around $F(p).$ Let $F^i = y^i \circ F.$ Then
+
+$$
+dF_p \bigg( \frac{\partial}{\partial x^j}\bigg|_p \bigg) = \sum_{i=1}^n \frac{\partial F^i}{\partial x^j}(p) \, \frac{\partial}{\partial y^i}\bigg|_{F(p)}
+$$
+
+for $j = 1, \ldots, m.$ So the matrix of $dF_p$ with respect to the coordinate vectors is the Jacobian matrix of $F$ in these charts.
+:::
+
+:::proof
+By Part 5, a tangent vector $w$ at $F(p)$ is equal to $\sum_i w(y^i) \frac{\partial}{\partial y^i}\big|_{F(p)}.$ For $w = dF_p \big( \frac{\partial}{\partial x^j}\big|_p \big)$ we get
+
+$$
+w(y^i) = \frac{\partial}{\partial x^j}\bigg|_p (y^i \circ F) = \frac{\partial F^i}{\partial x^j}(p).
+$$
+
+If $\hat{F} = \psi \circ F \circ \varphi^{-1}$ is the map $F$ in the charts, then these numbers are the partial derivatives of the components of $\hat{F}$ at $\varphi(p).$
+:::
+
+If we use other charts, we get another matrix. But the linear map $dF_p$ is always the same. This is the advantage of our definition: the differential does not know about charts, and the Jacobian matrix is only one of its many descriptions.
+
+:::example{title="Polar coordinates"}
+Let $F \colon (0, \infty) \times \mathbb{R} \to \mathbb{R}^2$ be the map $F(r, \theta) = (r \cos \theta, r \sin \theta).$ Its Jacobian matrix is
+
+$$
+\begin{pmatrix}
+\cos \theta & -r \sin \theta \\
+\sin \theta & r \cos \theta
+\end{pmatrix}.
+$$
+
+The first column is an arrow of length $1$ that points away from the origin. The second column is an arrow of length $r$ that is orthogonal to it. This makes sense: if we turn with constant speed, we move faster when we are further away from the centre. The determinant is $r > 0,$ and so $dF$ is invertible at every point.
+:::
+
+## The Chain Rule
+
+Now let us use two smooth maps, one after the other.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={chainRuleStill.src} />
+  <img
+    src={chainRule.src}
+    alt="A point with an arrow moves on a torus, its image moves on a sphere, and the image of that moves on a line. All three have arrows"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. Two maps after each other. The arrow travels from $M$ to $N$ and then from $N$ to $P.$*
+
+We can send the arrow from $M$ to $N$ and then to $P,$ or we can go directly from $M$ to $P.$ Of course, we should arrive at the same arrow. In calculus this is the chain rule, and there one has to work a little to prove it. With our definition the proof is one line.
+
+:::proposition{title="Chain rule"}
+Let $F \colon M \to N$ and $G \colon N \to P$ be smooth maps between smooth manifolds, and let $p \in M.$ Then
+
+$$
+d(G \circ F)_p = dG_{F(p)} \circ dF_p.
+$$
+
+Moreover, the differential of the identity $M \to M$ at $p$ is the identity of $T_pM.$
+:::
+
+:::proof
+For $v \in T_pM$ and $f \in C^\infty(P)$ we have
+
+$$
+\begin{aligned}
+&d(G \circ F)_p(v)(f) \\
+&= v(f \circ G \circ F) \\
+&= dF_p(v)(f \circ G) \\
+&= dG_{F(p)}(dF_p(v))(f).
+\end{aligned}
+$$
+
+The second statement is clear, because $f \circ \mathrm{id} = f.$
+:::
+
+To be fair, we have used the chain rule from calculus already in Part 5, when we compared charts. The work has not disappeared. We have done it once, and now we never have to do it again.
+
+:::corollary{title="Diffeomorphisms"}
+If $F \colon M \to N$ is a diffeomorphism, then $dF_p$ is an isomorphism for every $p \in M,$ and
+
+$$
+(dF_p)^{-1} = d(F^{-1})_{F(p)}.
+$$
+
+The same is true for a local diffeomorphism, if $F^{-1}$ denotes the inverse of $F$ near $p.$
+:::
+
+:::proof
+We apply the chain rule to $F^{-1} \circ F = \mathrm{id}_M$ and to $F \circ F^{-1} = \mathrm{id}_N.$ If $F$ is a local diffeomorphism, then we do this for the diffeomorphism $F|_U \colon U \to F(U),$ where $U$ is a suitable neighbourhood of $p.$ By Part 5, we have $T_pU = T_pM$ and $T_{F(p)}F(U) = T_{F(p)}N.$
+:::
+
+In particular, diffeomorphic manifolds have the same dimension. In Part 3 we needed half a page for this, with charts and matrices. Now we see what was behind it: isomorphic vector spaces have the same dimension.
+
+:::remark
+The construction takes a manifold with a point and gives a vector space, and it takes a smooth map and gives a linear map. It respects compositions and identities. In the language of categories, this is called a *functor*. Whenever we have a functor, isomorphic objects are sent to isomorphic objects, for the same reason as above.
+:::
+
+## The Tangent Plane Comes Back
+
+In Part 5 we started with the tangent plane of a sphere and then took the space around the sphere away. Now we can bring it back. First we need to know the tangent spaces of a vector space.
+
+:::proposition{title="Tangent vectors of a vector space"}
+Let $V$ be a real vector space of finite dimension, and let $a \in V.$ Then the map $V \to T_aV$ that sends $w$ to the velocity of the line $t \mapsto a + tw$ at $t = 0$ is an isomorphism. With this identification, the differential of a linear map $L \colon V \to W$ at every point is $L$ itself.
+:::
+
+:::proof
+We choose a basis of $V$ and use the coordinates $x^1, \ldots, x^k$ with respect to this basis as a chart. In this chart, the line $a + tw$ has the velocity $(w^1, \ldots, w^k),$ and so $w$ is sent to $\sum_i w^i \frac{\partial}{\partial x^i}\big|_a.$ This is an isomorphism, because the coordinate vectors form a basis.
+
+The map $L$ sends the line $a + tw$ to the line $L(a) + t L(w).$ So $dL_a(w) = L(w).$
+:::
+
+So in a vector space, every tangent vector *is* a vector, and we write $T_aV = V.$ In particular $T_a\mathbb{R}^m = \mathbb{R}^m,$ and the velocity of a curve in $\mathbb{R}^m$ is its ordinary derivative. For a smooth function $f \colon M \to \mathbb{R}$ we have $T_{f(p)}\mathbb{R} = \mathbb{R},$ and
+
+$$
+df_p(v) = v(f).
+$$
+
+Now we return to the sphere.
+
+:::proposition{title="The tangent space of a sphere"}
+Let $\iota \colon S^m \to \mathbb{R}^{m+1}$ be the inclusion and let $p \in S^m.$ Then $d\iota_p$ is injective, and its image is the space of all vectors $w \in \mathbb{R}^{m+1}$ that are orthogonal to $p$:
+
+$$
+d\iota_p(T_pS^m) = \{ w : \langle w, p \rangle = 0 \}.
+$$
+:::
+
+:::proof
+The map $r \colon \mathbb{R}^{m+1} \setminus \{0\} \to S^m,$ $r(x) = x / |x|,$ is smooth, and $r \circ \iota = \mathrm{id}.$ By the chain rule, $dr_p \circ d\iota_p$ is the identity of $T_pS^m.$ Hence $d\iota_p$ is injective, and its image has dimension $m.$
+
+Every tangent vector of $S^m$ at $p$ is the velocity of a curve $\gamma$ in $S^m.$ We differentiate $\langle \gamma(t), \gamma(t) \rangle = 1$ at $t = 0$ and get
+
+$$
+2 \langle \gamma'(0), p \rangle = 0.
+$$
+
+So the image is contained in the space of all vectors that are orthogonal to $p.$ This space also has dimension $m,$ and so they are equal.
+:::
+
+So the abstract tangent space of the sphere really is the tangent plane that we know, as soon as we put the sphere into $\mathbb{R}^{m+1}.$ From now on we write $T_pS^m = p^\perp.$
+
+## When Arrows Disappear
+
+A linear map can also squash things. Let the sun stand exactly above the sphere, and let us look at the shadow on the ground.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={shadowStill.src} />
+  <img
+    src={shadow.src}
+    alt="A sphere above a plane and its round shadow. A point moves up and down on the sphere with two arrows. The shadow of the upward arrow shrinks to nothing on the equator"
+    width="720"
+    height="368"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 5. The shadow of an arrow can be shorter than the arrow, and on the equator one direction disappears.*
+
+The shadow map is $\pi \colon S^2 \to \mathbb{R}^2,$ $\pi(x, y, z) = (x, y).$ It is the restriction of a linear map, and so
+
+$$
+d\pi_p(w_1, w_2, w_3) = (w_1, w_2)
+$$
+
+for $w \in T_pS^2 = p^\perp.$ Which arrows have no shadow? They have the form $(0, 0, w_3),$ and they are orthogonal to $p = (x, y, z)$ if and only if $w_3 z = 0.$ So if $z \neq 0,$ no arrow disappears, and $d\pi_p$ is an isomorphism. But on the equator, where $z = 0,$ the vertical arrows disappear. There the shadow has its edge.
+
+:::definition{title="Rank"}
+The *rank* of a smooth map $F \colon M \to N$ at $p \in M$ is the rank of the linear map $dF_p,$ that is, the dimension of its image.
+:::
+
+So the shadow map has rank $2$ away from the equator and rank $1$ on the equator. In the later parts of this series, the rank will tell us what a map looks like near a point.
+
+What happens if *all* arrows disappear?
+
+:::proposition{title="Maps with differential zero"}
+Let $M$ be connected, and let $F \colon M \to N$ be a smooth map with $dF_p = 0$ for all $p \in M.$ Then $F$ is constant.
+:::
+
+:::proof
+Let $p \in M.$ Choose smooth charts $(U, \varphi)$ around $p$ and $(V, \psi)$ around $F(p)$ with $F(U) \subseteq V$ such that $\varphi(U)$ is an open ball. The Jacobian matrix of $\psi \circ F \circ \varphi^{-1}$ is $0$ at every point of the ball, and so this map is constant. Hence $F$ is constant on $U.$
+
+So for every $q \in N$ the set $F^{-1}(q)$ is open. These sets are disjoint and cover $M.$ Since $M$ is connected, only one of them is nonempty.
+:::
+
+## Calculating With Curves
+
+Let us see how good our method with the curves is. We write $\mathrm{M}_n(\mathbb{R})$ for the vector space of real $n \times n$-matrices. Its tangent space at every point is $\mathrm{M}_n(\mathbb{R})$ again.
+
+:::example{title="A matrix times its transpose"}
+Let $F \colon \mathrm{M}_n(\mathbb{R}) \to \mathrm{M}_n(\mathbb{R}),$ $F(A) = A^T A.$ To find $dF_A(B),$ we take the line $A + tB$ and calculate
+
+$$
+\begin{aligned}
+F(A + tB) = {} & A^T A + t (A^T B + B^T A) \\
+& + t^2 B^T B.
+\end{aligned}
+$$
+
+The derivative at $t = 0$ is
+
+$$
+dF_A(B) = A^T B + B^T A.
+$$
+
+With the Jacobian matrix we would have to write down $n^4$ partial derivatives. At $A = I$ we get $B^T + B,$ and this is $0$ if and only if $B$ is skew-symmetric. We will meet this again when we talk about rotations.
+:::
+
+The next example is one of the nicest facts about matrices. Up to its sign, the determinant of a matrix is the volume of the box that is spanned by its columns. What happens to the volume if we change the columns of the identity matrix a little?
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={determinantStill.src} />
+  <img
+    src={determinant.src}
+    alt="A square is deformed into parallelograms by two moving arrows. On the right the graph of its area and the tangent line at zero"
+    width="720"
+    height="326"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 6. The square with the sides $I + tB,$ and its area as a function of $t.$*
+
+:::proposition{title="The differential of the determinant"}
+Let $\det \colon \mathrm{M}_n(\mathbb{R}) \to \mathbb{R}$ be the determinant. Then
+
+$$
+d(\det)_I(B) = \operatorname{tr}(B)
+$$
+
+for all $B \in \mathrm{M}_n(\mathbb{R}).$
+:::
+
+:::proof
+We take the line $I + tB$ and differentiate $\det(I + tB)$ at $t = 0.$ By the Leibniz formula, this determinant is a sum of products, one for each permutation. A permutation that is not the identity moves at least two numbers. So its product has at least two factors from outside the diagonal, and these are multiples of $t.$ Hence the product is divisible by $t^2$ and does not contribute to the derivative at $0.$ What remains is the product of the diagonal,
+
+$$
+\begin{aligned}
+&(1 + t B_{11}) \cdots (1 + t B_{nn}) \\
+&= 1 + t \operatorname{tr}(B) + t^2(\ldots).
+\end{aligned}
+$$
+:::
+
+So the trace is the derivative of the volume. In the picture, the entries outside the diagonal of $B$ only make the square crooked. At the first moment, they do not change its area.
+
+## Outlook
+
+At every point $p$ we now have a vector space $T_pM,$ and a smooth map gives a linear map between these spaces at every point. But so far, the tangent spaces at different points have nothing to do with each other. In the next post we put all of them together into one big space, the *tangent bundle*. For the circle it is a cylinder. And for the sphere we will meet a surprise.
+
+## Exercises
+
+:::exercise
+Let $F \colon \mathbb{R}^2 \to \mathbb{R}^2,$ $F(x, y) = (x^2 - y^2, 2xy).$ Find the rank of $F$ at every point. What does this map do if we think of $(x, y)$ as the complex number $x + iy$?
+:::
+
+:::exercise
+Let $f \colon S^2 \to \mathbb{R},$ $f(x, y, z) = z,$ be the height function. Show that $df_p = 0$ if and only if $p$ is the north pole or the south pole.
+:::
+
+:::exercise
+Let $a \colon S^m \to S^m,$ $a(x) = -x.$ Describe $da_p \colon p^\perp \to (-p)^\perp.$
+:::
+
+:::exercise
+Show that the differential of $q \colon S^m \to \mathbb{RP}^m,$ $q(x) = [x],$ is an isomorphism at every point.
+:::
+
+:::exercise
+Let $F \colon M \to N_1$ and $G \colon M \to N_2$ be smooth, and let $H = (F, G) \colon M \to N_1 \times N_2.$ Show that $dH_p(v) = (dF_p(v), dG_p(v))$ with the identification $T_{(q_1, q_2)}(N_1 \times N_2) = T_{q_1}N_1 \times T_{q_2}N_2$ from the exercises in Part 5.
+:::
+
+:::exercise
+Let $\mathrm{GL}_n(\mathbb{R}) \subseteq \mathrm{M}_n(\mathbb{R})$ be the open subset of invertible matrices.
+
+1. Show that $d(\det)_A(B) = \det(A) \operatorname{tr}(A^{-1} B)$ for $A \in \mathrm{GL}_n(\mathbb{R}).$
+2. Let $\operatorname{inv}(A) = A^{-1}.$ Show that $d(\operatorname{inv})_A(B) = -A^{-1} B A^{-1}.$ *Hint:* differentiate $(A + tB) \operatorname{inv}(A + tB) = I.$ What do you get for $n = 1$?
+:::
+
+:::exercise
+Let $f \colon M \to \mathbb{R}$ be smooth, let $M$ be compact and nonempty, and let $m \geq 1.$ Show that there are at least two points $p$ with $df_p = 0.$
+:::
+
+## References
+
+- <span id="lee13">[Lee13]</span> J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218, Springer, 2013.
