@@ -1,0 +1,341 @@
+---
+title: "Smooth Manifolds - 9"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T06:00:00+02:00
+description: "When is the solution set of an equation a manifold? Submanifolds, regular values, and groups of matrices."
+tags:
+  - mathematics
+  - differential-geometry
+featured: false
+draft: false
+---
+
+import chartThatFits from "./smooth-manifolds-9-figures/chart-that-fits-moving.svg";
+import chartThatFitsStill from "./smooth-manifolds-9-figures/chart-that-fits.svg";
+import levelsOfTorus from "./smooth-manifolds-9-figures/levels-of-a-torus-moving.svg";
+import levelsOfTorusStill from "./smooth-manifolds-9-figures/levels-of-a-torus.svg";
+import alongAndAcross from "./smooth-manifolds-9-figures/along-and-across-moving.svg";
+import alongAndAcrossStill from "./smooth-manifolds-9-figures/along-and-across.svg";
+import sheetsAndCone from "./smooth-manifolds-9-figures/sheets-and-cone-moving.svg";
+import sheetsAndConeStill from "./smooth-manifolds-9-figures/sheets-and-cone.svg";
+import rotation from "./smooth-manifolds-9-figures/rotation-moving.svg";
+import rotationStill from "./smooth-manifolds-9-figures/rotation.svg";
+
+## Introduction
+
+Many of our favourite manifolds are subsets of a bigger space. The sphere is the set of all $x \in \mathbb{R}^{m+1}$ with $|x|^2 = 1.$ To see that it is a manifold, we had to find charts in Part 1 and to compare them in Part 2. Isn't there an easier way? We have written down *one equation*. This should be enough.
+
+In this post we see when a subset of a manifold is a manifold again, and we prove that a level set of a smooth map is almost always a manifold. All the work was already done with the normal forms in [Part 8](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-8/). Now we enjoy the results: spheres, hyperboloids, and groups of matrices come almost for free.
+
+We follow the fifth chapter of Lee's *Introduction to Smooth Manifolds* [[Lee13]](#lee13). As always, $M$ and $N$ are smooth manifolds of dimensions $m$ and $n,$ and neighbourhoods are open.
+
+## Flat In The Right Chart
+
+Let us look at a curve in the plane. It is bent, and so it does not look like a line. But we can choose charts of the plane that are bent in the same way.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={chartThatFitsStill.src} />
+  <img
+    src={chartThatFits.src}
+    alt="A small bent grid moves along a curve in the plane. On the right the grid is straight, and the piece of the curve is the line in the middle"
+    width="720"
+    height="326"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. Near every point of the curve, there is a chart of the plane that makes the curve straight.*
+
+In such a chart, the curve is simply a piece of the axis. This is what a nice subset should look like: *in the right chart, it is flat.*
+
+:::definition{title="Submanifold"}
+A subset $S \subseteq M$ is a *submanifold* of dimension $k$ if every $p \in S$ has a smooth chart $(U, \varphi)$ of $M$ with $p \in U$ and
+
+$$
+\varphi(U \cap S) = \varphi(U) \cap (\mathbb{R}^k \times \{0\}).
+$$
+
+Here $\mathbb{R}^k \times \{0\}$ is the set of all $x \in \mathbb{R}^m$ whose last $m - k$ coordinates are $0.$ We say that such a chart is *adapted* to $S.$ The number $m - k$ is called the *codimension* of $S.$
+:::
+
+Many authors say *embedded submanifold* for this, and we will see why. Open subsets of $M$ are submanifolds of codimension $0.$ On the other hand, two lines that cross are not a submanifold of the plane: by Part 1, a crossing is not even a topological manifold.
+
+:::theorem{title="Submanifolds are manifolds"}
+Let $S \subseteq M$ be a submanifold of dimension $k,$ with the subspace topology. Then there is exactly one smooth structure on $S$ such that the inclusion $\iota \colon S \to M$ is an immersion. With it, $S$ is a smooth manifold of dimension $k,$ and $\iota$ is an embedding.
+:::
+
+:::proof
+**Existence.** By Part 1, $S$ is Hausdorff and second countable. For an adapted chart $(U, \varphi)$ let $\varphi_S \colon U \cap S \to \mathbb{R}^k$ consist of the first $k$ coordinates of $\varphi.$ This is a homeomorphism onto an open subset of $\mathbb{R}^k.$ If $(V, \psi)$ is another adapted chart, then
+
+$$
+\psi_S \circ \varphi_S^{-1}(x) = \mathrm{pr}(\psi \circ \varphi^{-1}(x, 0)),
+$$
+
+where $\mathrm{pr}$ is the projection to the first $k$ coordinates. This is smooth, and so the charts $\varphi_S$ form a smooth atlas. In the charts $\varphi_S$ and $\varphi,$ the inclusion is $x \mapsto (x, 0).$ So it is an immersion, and it is a homeomorphism onto its image by the definition of the subspace topology.
+
+**Uniqueness.** Let $S'$ be the space $S$ with another smooth structure such that the inclusion $S' \to M$ is an immersion. In an adapted chart, this inclusion has the form $(g, 0)$ with a smooth map $g,$ and $g$ is the identity $S' \to S$ in the chart $\varphi_S.$ So the identity $S' \to S$ is smooth, and it is an immersion as well. It is also a homeomorphism. If the dimension of $S'$ were smaller than $k,$ then by the normal form it would map small open subsets of $S'$ to subsets of $S$ that are not open. So both dimensions are equal, and the identity $S' \to S$ is a bijective local diffeomorphism. By Part 3 it is a diffeomorphism. Hence the two smooth structures are the same.
+:::
+
+From now on, every submanifold has this smooth structure. Submanifolds and embeddings are two sides of the same coin.
+
+:::proposition{title="Images of embeddings"}
+If $F \colon N \to M$ is an embedding, then $F(N)$ is a submanifold of $M$ of dimension $n,$ and $F$ is a diffeomorphism from $N$ to $F(N).$
+:::
+
+:::proof
+Let $p \in N.$ By the normal form for immersions, there are charts $(U, \varphi)$ around $p$ and $(V, \psi)$ around $F(p)$ with $F(U) \subseteq V$ and $\psi(F(\varphi^{-1}(x))) = (x, 0).$ Since $F$ is a homeomorphism onto its image, $F(U)$ is open in $F(N),$ so there is an open set $W \subseteq M$ with $F(U) = F(N) \cap W.$ We make $V$ smaller and assume that $V \subseteq W$ and that $x \in \varphi(U)$ for all $(x, y) \in \psi(V).$ Then the points of $F(N) \cap V$ are exactly the points of $V$ of the form $F(\varphi^{-1}(x)),$ and these are exactly the points with $\psi$-coordinates $(x, 0).$ So $\psi$ is adapted to $F(N).$
+
+In the charts $\varphi$ and $\psi_{F(N)},$ the map $F$ is the identity. So $F \colon N \to F(N)$ is a bijective local diffeomorphism, and hence a diffeomorphism.
+:::
+
+:::proposition{title="Restricting smooth maps"}
+Let $S \subseteq M$ be a submanifold.
+
+1. If $F \colon M \to N$ is smooth, then the restriction $F|_S \colon S \to N$ is smooth.
+2. If $G \colon N \to M$ is smooth and $G(N) \subseteq S,$ then $G$ is also smooth as a map $N \to S.$
+:::
+
+:::proof
+The first statement is true because $F|_S = F \circ \iota.$ For the second one, let $(U, \varphi)$ be an adapted chart. The map $\varphi_S \circ G$ consists of the first $k$ components of the smooth map $\varphi \circ G.$ Moreover, $G \colon N \to S$ is continuous for the subspace topology.
+:::
+
+## Level Sets
+
+Now we come to equations. Let us take a torus that stands upright, and let us look at all points that have a certain height.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={levelsOfTorusStill.src} />
+  <img
+    src={levelsOfTorus.src}
+    alt="A horizontal plane moves up and down through a standing torus. On the right the curve of intersection: one loop, a figure eight, two loops, a figure eight and one loop"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. The level sets of the height function on a torus.*
+
+For most heights, we get one or two closed curves, and they are smooth. But something happens at four heights. At the lowest and at the highest point, the curve shrinks to a single point. And at two heights in between, it is a figure eight, which is not a manifold.
+
+What is special about these heights? They are the heights of the points where the tangent plane of the torus is horizontal. At these points, the height function $f$ does not change to first order in any direction, that is, $df_p = 0.$
+
+:::definition{title="Regular Value"}
+Let $F \colon M \to N$ be a smooth map. A point $p \in M$ is a *regular point* of $F$ if $dF_p$ is surjective, and otherwise it is a *critical point*. A point $q \in N$ is a *regular value* of $F$ if every point $p \in F^{-1}(q)$ is a regular point, and otherwise it is a *critical value*.
+:::
+
+So $q$ is a critical value if there is at least one critical point over it. If $F^{-1}(q)$ is empty, then $q$ is a regular value. For a function $f \colon M \to \mathbb{R},$ a point $p$ is critical if and only if $df_p = 0.$
+
+:::theorem{title="Regular level sets"}
+Let $F \colon M \to N$ be a smooth map and let $q \in N$ be a regular value. If the level set $S = F^{-1}(q)$ is not empty, then it is a submanifold of $M$ of dimension $m - n.$ It is a closed subset of $M,$ and its tangent space at $p \in S$ is
+
+$$
+T_pS = \ker(dF_p).
+$$
+:::
+
+:::proof
+Let $p \in S.$ Since $dF_p$ is surjective, $dF$ is surjective in a neighbourhood of $p,$ because full rank is stable. By the normal form for submersions, there are charts $(U, \varphi)$ around $p$ and $(V, \psi)$ around $q$ with $F(U) \subseteq V$ in which $F$ is the projection $(x, y) \mapsto x$ with $x \in \mathbb{R}^n$ and $y \in \mathbb{R}^{m-n}.$ We may assume that $\psi(q) = 0.$ Then
+
+$$
+\varphi(U \cap S) = \{ (x, y) \in \varphi(U) : x = 0 \}.
+$$
+
+After changing the order of the coordinates, this is an adapted chart. So $S$ is a submanifold of dimension $m - n,$ and it is closed because $F$ is continuous.
+
+For the tangent space, let $\iota \colon S \to M$ be the inclusion. The map $F \circ \iota$ is constant, and so $dF_p \circ d\iota_p = 0.$ This means that the image of $d\iota_p$ is contained in $\ker(dF_p).$ Both spaces have dimension $m - n,$ since $dF_p$ is surjective and $d\iota_p$ is injective. So they are equal.
+:::
+
+Here we regard $T_pS$ as a subspace of $T_pM$ with the injective map $d\iota_p.$
+
+The formula for the tangent space has a simple meaning. If we move along the level set, then $F$ does not change. So the tangent vectors of $S$ are the arrows that $dF_p$ sends to $0.$ For a function $f$ on $\mathbb{R}^m$ we can say the same thing with the gradient, because $df_p(v) = \langle \nabla f(p), v \rangle.$
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={alongAndAcrossStill.src} />
+  <img
+    src={alongAndAcross.src}
+    alt="A point moves along a closed level curve. One arrow points along the curve and another arrow points across it"
+    width="720"
+    height="366"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. A level curve of a function $f$ with a tangent vector (green) and the gradient of $f$ (dark).*
+
+:::corollary{title="Gradients are orthogonal"}
+Let $W \subseteq \mathbb{R}^m$ be open, let $f \colon W \to \mathbb{R}$ be smooth, and let $c$ be a regular value of $f$ such that $S = f^{-1}(c)$ is not empty. Then $S$ is a submanifold of dimension $m - 1,$ and $T_pS$ is the set of all vectors that are orthogonal to $\nabla f(p).$
+:::
+
+## Harvest Time
+
+Let us look at some examples. First the sphere, once more and for the last time.
+
+:::example{title="The sphere in two lines"}
+Let $f \colon \mathbb{R}^{m+1} \to \mathbb{R},$ $f(x) = |x|^2.$ Then $df_p(v) = 2 \langle p, v \rangle,$ and this is only $0$ for all $v$ if $p = 0.$ So $1$ is a regular value, $S^m = f^{-1}(1)$ is a submanifold of dimension $m,$ and $T_pS^m = \ker(df_p) = p^\perp.$
+:::
+
+By the uniqueness of the smooth structure, this is the same manifold as before, with the stereographic projections as charts.
+
+:::example{title="Hyperboloids and a cone"}
+Let $f \colon \mathbb{R}^3 \to \mathbb{R},$ $f(x, y, z) = x^2 + y^2 - z^2.$ The gradient is $(2x, 2y, -2z),$ and it is $0$ only at the origin. So the only critical value is $f(0) = 0.$ For every $c \neq 0,$ the level set $f^{-1}(c)$ is a submanifold of dimension $2.$
+:::
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={sheetsAndConeStill.src} />
+  <img
+    src={sheetsAndCone.src}
+    alt="A surface like a cooling tower becomes thinner until it is a double cone, and then it breaks into two bowls"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. The set $x^2 + y^2 - z^2 = c$ for different values of $c.$*
+
+For $c > 0$ we get a surface in one piece, and for $c < 0$ we get two pieces. In between, for $c = 0,$ there is the double cone from Part 1, and we know that it is not a manifold. So the level set changes its shape exactly when we cross the critical value. This observation is the beginning of a beautiful theory, *Morse theory*.
+
+:::remark
+The theorem says nothing about critical values. For $f(x, y) = x^2$ the value $0$ is critical, but $f^{-1}(0)$ is a line and thus a submanifold. The equation $x^2 = 0$ is just a bad way to describe this line. The better equation is $x = 0.$
+:::
+
+Next we look at groups of matrices. In Part 6 we calculated the differentials that we need now.
+
+:::example{title="Matrices with determinant 1"}
+Let $\mathrm{SL}_n(\mathbb{R})$ be the set of all real $n \times n$-matrices with determinant $1.$ To see that $1$ is a regular value of $\det,$ let $\det(A) = 1$ and take the curve $(1 + t)A.$ We have $\det((1 + t)A) = (1 + t)^n,$ and so
+
+$$
+d(\det)_A(A) = n \neq 0.
+$$
+
+A linear map to $\mathbb{R}$ that is not $0$ is surjective. Hence $\mathrm{SL}_n(\mathbb{R})$ is a submanifold of $\mathrm{M}_n(\mathbb{R})$ of dimension $n^2 - 1.$ Its tangent space at $I$ is the kernel of $d(\det)_I = \operatorname{tr}$:
+
+$$
+T_I \mathrm{SL}_n(\mathbb{R}) = \{ B : \operatorname{tr}(B) = 0 \}.
+$$
+:::
+
+:::proposition{title="Orthogonal matrices"}
+The set $\mathrm{O}(n) = \{ A \in \mathrm{M}_n(\mathbb{R}) : A^T A = I \}$ is a compact submanifold of $\mathrm{M}_n(\mathbb{R})$ of dimension $\frac{n(n-1)}{2}.$ Its tangent space at $I$ is the space of skew-symmetric matrices,
+
+$$
+T_I \mathrm{O}(n) = \{ B : B^T = -B \}.
+$$
+:::
+
+:::proof
+The matrix $A^T A$ is always symmetric. So we consider the map $F(A) = A^T A$ as a map from $\mathrm{M}_n(\mathbb{R})$ to the vector space $\mathrm{Sym}_n$ of symmetric matrices. This is important, because as a map to $\mathrm{M}_n(\mathbb{R})$ its differential would not be surjective for $n \geq 2.$ By Part 6 we have
+
+$$
+dF_A(B) = A^T B + B^T A.
+$$
+
+Let $A \in \mathrm{O}(n)$ and let $C$ be a symmetric matrix. For $B = \frac{1}{2} A C$ we get
+
+$$
+\begin{aligned}
+dF_A(B) &= \tfrac{1}{2} A^T A C + \tfrac{1}{2} C^T A^T A \\
+&= \tfrac{1}{2} C + \tfrac{1}{2} C = C.
+\end{aligned}
+$$
+
+So $dF_A$ is surjective, and $I$ is a regular value. The space $\mathrm{Sym}_n$ has dimension $\frac{n(n+1)}{2},$ and so $\mathrm{O}(n)$ has the dimension
+
+$$
+n^2 - \tfrac{n(n+1)}{2} = \tfrac{n(n-1)}{2}.
+$$
+
+The tangent space at $I$ is the kernel of $dF_I(B) = B + B^T.$
+
+Finally, $\mathrm{O}(n)$ is closed, because it is a level set. It is bounded, because the columns of an orthogonal matrix have length $1.$ So it is compact.
+:::
+
+For $n = 3$ the dimension is $3,$ and the skew-symmetric matrices have the form
+
+$$
+B = \begin{pmatrix}
+0 & -c & b \\
+c & 0 & -a \\
+-b & a & 0
+\end{pmatrix}.
+$$
+
+If we multiply such a matrix with a vector $x,$ we get the cross product $\omega \times x$ with $\omega = (a, b, c).$ This is well known from physics: if a body rotates around the axis $\omega,$ then the point $x$ moves with the velocity $\omega \times x.$
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={rotationStill.src} />
+  <img
+    src={rotation.src}
+    alt="Three orthogonal arrows turn inside a sphere. On the right the three tips move on circles, each with an arrow for its velocity"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 5. A path of rotations and its velocity.*
+
+So the tangent space of the rotations at $I$ is the space of all *angular velocities*. An abstract calculation with kernels has given us something that we can see.
+
+## Are There Many Regular Values?
+
+For the torus, there were only four critical values, and for the hyperboloids only one. Were we lucky? No. It is always like this.
+
+:::theorem{title="Sard's theorem"}
+Let $F \colon M \to N$ be a smooth map. Then the set of critical values of $F$ has measure zero in $N.$
+:::
+
+A subset of $N$ has *measure zero* if its image in every smooth chart has measure zero in $\mathbb{R}^n.$ So if we choose a value at random, it is almost surely regular, and its level set is a manifold or empty. Note that the theorem is about critical *values*. There can be many critical points: for a constant map from a manifold to $\mathbb{R},$ all points are critical, but there is only one critical value.
+
+We do not prove this theorem here. A proof can be found in the sixth chapter of [[Lee13]](#lee13).
+
+## Outlook
+
+This is a good place to look back. We started with spaces that look flat from close up. Now we have charts, smooth maps, tangent spaces, differentials and submanifolds, and we can recognize a manifold when we see an equation. These are the foundations, and everything else is built on them.
+
+In the next post things begin to move. We return to vector fields and ask what happens if a point simply follows the arrows. This leads us to *flows*, and to the connection between geometry and differential equations.
+
+## Exercises
+
+:::exercise
+Let $f \colon \mathbb{R}^2 \to \mathbb{R},$ $f(x, y) = x^3 - 3x + y^2.$ Find all critical points and critical values, and draw the level sets for one value in each of the intervals between them. What do the level sets of the critical values look like? Are they submanifolds?
+:::
+
+:::exercise
+Let $F \colon M \to N$ be a smooth map. Show that its graph $\{ (p, F(p)) : p \in M \}$ is a submanifold of $M \times N$ of dimension $m,$ and that its tangent space at $(p, F(p))$ is the graph of $dF_p.$
+:::
+
+:::exercise
+Write the torus in $\mathbb{R}^3$ from the exercises in Part 8 as a regular level set of a function on $\mathbb{R}^3$ without the $z$-axis.
+:::
+
+:::exercise
+Show that the curve $\{ (t^2, t^3) : t \in \mathbb{R} \}$ with the sharp tip is not a submanifold of $\mathbb{R}^2.$ *Hint:* what would its tangent space at $0$ be?
+:::
+
+:::exercise
+Let $S \subseteq M$ be a submanifold of dimension $k$ and let $p \in S.$ Show that there is a neighbourhood $U$ of $p$ in $M$ and a submersion $F \colon U \to \mathbb{R}^{m-k}$ with $U \cap S = F^{-1}(0).$ So near every point, *every* submanifold is given by equations.
+:::
+
+:::exercise
+Let $S = F^{-1}(q)$ be a regular level set of $F \colon M \to N,$ and let $f \colon M \to \mathbb{R}$ be a smooth function such that $f|_S$ has a local maximum at $p \in S.$ Show that there is a linear map $\lambda \colon T_qN \to \mathbb{R}$ with $df_p = \lambda \circ dF_p.$ For $M = \mathbb{R}^m$ and $N = \mathbb{R}^n,$ what does this say about the gradients? You have met the components of $\lambda$ before, under the name of *Lagrange multipliers*.
+:::
+
+:::exercise
+Show that $UTS^2 = \{ (p, v) \in \mathbb{R}^3 \times \mathbb{R}^3 : |p| = |v| = 1, \; \langle p, v \rangle = 0 \}$ is a compact submanifold of $\mathbb{R}^6$ of dimension $3.$ Then show that the bijection with the rotations from the exercises in Part 7 is a diffeomorphism to $\mathrm{SO}(3) = \{ A \in \mathrm{O}(3) : \det(A) = 1 \}.$
+:::
+
+## References
+
+- <span id="lee13">[Lee13]</span> J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218, Springer, 2013.
