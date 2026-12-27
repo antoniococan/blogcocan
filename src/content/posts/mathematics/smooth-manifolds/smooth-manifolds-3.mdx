@@ -1,0 +1,479 @@
+---
+title: "Smooth Manifolds - 3"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T00:10:00+02:00
+description: "Maps between smooth manifolds, and when two smooth manifolds are the same: smooth maps, diffeomorphisms, and the line that winds around the circle."
+tags:
+  - mathematics
+  - differential-geometry
+featured: false
+draft: false
+---
+
+import gauss from "./smooth-manifolds-1-figures/smooth-map-moving.svg";
+import gaussStill from "./smooth-manifolds-1-figures/smooth-map.svg";
+import jump from "./smooth-manifolds-3-figures/jump-moving.svg";
+import jumpStill from "./smooth-manifolds-3-figures/jump.svg";
+import composition from "./smooth-manifolds-3-figures/composition-moving.svg";
+import compositionStill from "./smooth-manifolds-3-figures/composition.svg";
+import winding from "./smooth-manifolds-3-figures/winding-line-moving.svg";
+import windingStill from "./smooth-manifolds-3-figures/winding-line.svg";
+import torusLine from "./smooth-manifolds-3-figures/line-on-a-torus-moving.svg";
+import torusLineStill from "./smooth-manifolds-3-figures/line-on-a-torus.svg";
+import ellipsoid from "./smooth-manifolds-3-figures/sphere-and-ellipsoid-moving.svg";
+import ellipsoidStill from "./smooth-manifolds-3-figures/sphere-and-ellipsoid.svg";
+import cube from "./smooth-manifolds-3-figures/cube-moving.svg";
+import cubeStill from "./smooth-manifolds-3-figures/cube.svg";
+
+## Introduction
+
+In [Part 2](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-2/) we defined smooth manifolds, and we said what it means for a function $f \colon M \to \mathbb{R}$ to be smooth. Now we take the next step and look at maps $F \colon M \to N$ between two smooth manifolds. This also answers a question that has been waiting since Part 2: when are two smooth manifolds really the same?
+
+We follow the second chapter of Lee's *Introduction to Smooth Manifolds* [[Lee13]](#lee13). As always, $M$ has dimension $m,$ $N$ has dimension $n,$ and neighbourhoods are open.
+
+## A Map Through Charts
+
+Let us return to a picture from [Part 0](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-0/). At every point of a torus $M,$ there is an arrow of length $1$ that points straight out of it. If we move it to the origin, its tip is a point on the sphere $N = S^2.$ This is the *Gauss map* $F \colon M \to N.$
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={gaussStill.src} />
+  <img
+    src={gauss.src}
+    alt="A point moves along a closed curve on a torus, and its image moves along a curve on a sphere. Below, the same movement in the two charts"
+    width="720"
+    height="416"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. A map $F \colon M \to N$ from a torus to a sphere, and the same map in charts.*
+
+In the upper row we do not know how to differentiate, but in the lower row we do. To get from the left to the right in the lower row, we go up to the torus with $\varphi^{-1},$ across to the sphere with $F,$ and down again with $\psi.$ This gives the map
+
+$$
+\psi \circ F \circ \varphi^{-1},
+$$
+
+which is called a *coordinate representation* of $F.$ It is a map between subsets of $\mathbb{R}^m$ and $\mathbb{R}^n,$ and there we know what smooth means.
+
+So let us call $F$ smooth if its coordinate representations are smooth. But we have to be careful with one detail. Look at the following function.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={jumpStill.src} />
+  <img
+    src={jump.src}
+    alt="A function that jumps from zero to one. In the chart only the part with the value one is visible, and there the function is constant"
+    width="720"
+    height="276"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. The function jumps at $0.$ In a chart around the value $1$ we do not notice it.*
+
+:::example{title="A jump that hides"}
+Let $F \colon \mathbb{R} \to \mathbb{R}$ with $F(x) = 0$ for $x < 0$ and $F(x) = 1$ for $x \geq 0.$ Around the point $0$ we take the chart $U = \mathbb{R}$ with the identity, and around the value $F(0) = 1$ the chart $V = (\tfrac12, \tfrac32)$ with the identity. The coordinate representation is only defined for the points of $U$ that land in $V,$ that is, for $x \geq 0.$ There it is constant! So the charts do not see the jump, because the points with $x < 0$ are not on the map.
+:::
+
+The way out is simple. We make $U$ so small that *all* its points land in $V.$ In the example this is impossible, because every neighbourhood of $0$ contains points with $F(x) = 0.$
+
+:::definition{title="Smooth Map"}
+Let $M$ and $N$ be smooth manifolds. A map $F \colon M \to N$ is *smooth* if for every point $p \in M$ there are smooth charts $(U, \varphi)$ of $M$ with $p \in U$ and $(V, \psi)$ of $N$ with $F(p) \in V$ such that
+
+1. $F(U) \subseteq V,$
+2. $\psi \circ F \circ \varphi^{-1} \colon \varphi(U) \to \psi(V)$ is smooth.
+:::
+
+The first condition makes sure that nothing can hide.
+
+:::proposition{title="Smooth maps are continuous"}
+Every smooth map $F \colon M \to N$ is continuous.
+:::
+
+:::proof
+Let $p \in M,$ and choose charts as in the definition. On $U$ we can write
+
+$$
+F = \psi^{-1} \circ (\psi \circ F \circ \varphi^{-1}) \circ \varphi.
+$$
+
+All three maps on the right are continuous. So $F$ is continuous on the neighbourhood $U$ of $p.$ Since $p$ was arbitrary, $F$ is continuous.
+:::
+
+In practice, we do not want to look for good charts at every point. If we already know that $F$ is continuous, then we can use the atlases that we have.
+
+:::proposition{title="Checking smoothness in given atlases"}
+Let $\mathcal{A}$ and $\mathcal{B}$ be smooth atlases that belong to the smooth structures of $M$ and $N,$ and let $F \colon M \to N$ be continuous. Then $F$ is smooth if and only if for all $(U, \varphi) \in \mathcal{A}$ and $(V, \psi) \in \mathcal{B}$ the map
+
+$$
+\psi \circ F \circ \varphi^{-1} \colon \varphi(U \cap F^{-1}(V)) \to \mathbb{R}^n
+$$
+
+is smooth.
+:::
+
+:::proof
+Since $F$ is continuous, $U \cap F^{-1}(V)$ is open, and so is its image under $\varphi.$
+
+Suppose first that $F$ is smooth, and let $p \in U \cap F^{-1}(V).$ Choose charts $(U', \varphi')$ and $(V', \psi')$ around $p$ and $F(p)$ as in the definition. Near $\varphi(p)$ we have
+
+$$
+\begin{aligned}
+\psi \circ F \circ \varphi^{-1} = {} & (\psi \circ \psi'^{-1}) \\
+& \circ (\psi' \circ F \circ \varphi'^{-1}) \\
+& \circ (\varphi' \circ \varphi^{-1}).
+\end{aligned}
+$$
+
+The first and the last map are transition maps, and the one in the middle is smooth by assumption. So $\psi \circ F \circ \varphi^{-1}$ is smooth near $\varphi(p).$
+
+Conversely, let $p \in M.$ Choose $(U, \varphi) \in \mathcal{A}$ with $p \in U$ and $(V, \psi) \in \mathcal{B}$ with $F(p) \in V.$ Then $U' = U \cap F^{-1}(V)$ is a neighbourhood of $p,$ and $(U', \varphi|_{U'})$ is a smooth chart with $F(U') \subseteq V.$ In these charts the coordinate representation of $F$ is smooth by assumption.
+:::
+
+If $N = \mathbb{R},$ we can use the identity as the only chart. So the smooth functions $f \colon M \to \mathbb{R}$ from Part 2 are exactly the smooth maps from $M$ to $\mathbb{R}.$
+
+## One Map After The Other
+
+Now we let a second map follow the first. We take the Gauss map $F$ from the torus to the sphere, and then the height $G$ from the sphere to the real line.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={compositionStill.src} />
+  <img
+    src={composition.src}
+    alt="A point moves on a torus with an arrow that points straight out. The same arrow moves on a sphere, and its height moves along a line"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. Two maps, one after the other. The map $F$ takes the direction of the arrow, and $G$ takes its height.*
+
+Together they tell us how steeply the arrow points up or down. In the angles $u$ and $v$ on the torus, the result is simply $G(F(p)) = \sin v.$
+
+:::proposition{title="Compositions"}
+Let $F \colon M \to N$ and $G \colon N \to P$ be smooth maps between smooth manifolds. Then $G \circ F \colon M \to P$ is smooth.
+:::
+
+:::proof
+The map $G \circ F$ is continuous. Let $(U, \varphi)$ be a smooth chart of $M,$ let $(W, \theta)$ be a smooth chart of $P,$ and let $p \in U$ with $G(F(p)) \in W.$ Choose a smooth chart $(V, \psi)$ of $N$ with $F(p) \in V.$ Near $\varphi(p)$ we have
+
+$$
+\begin{aligned}
+&\theta \circ (G \circ F) \circ \varphi^{-1} \\
+&\quad = (\theta \circ G \circ \psi^{-1}) \circ (\psi \circ F \circ \varphi^{-1}).
+\end{aligned}
+$$
+
+Both maps are smooth by the last proposition, and so is their composition. By the last proposition again, $G \circ F$ is smooth.
+:::
+
+## A Collection Of Smooth Maps
+
+Constant maps, the identity $M \to M$ and the inclusion $W \to M$ of an open subset are smooth. This follows directly from the definition. For maps into a product, we can look at each factor separately.
+
+:::proposition{title="Maps into products"}
+Let $M,$ $N_1$ and $N_2$ be smooth manifolds. The projections $N_1 \times N_2 \to N_i$ are smooth. A map
+
+$$
+\begin{aligned}
+&F \colon M \to N_1 \times N_2, \\
+&F(p) = (F_1(p), F_2(p)),
+\end{aligned}
+$$
+
+is smooth if and only if $F_1$ and $F_2$ are smooth.
+:::
+
+:::proof
+In the charts $\psi_1 \times \psi_2$ of the product, the projections are the projections of $\mathbb{R}^{n_1 + n_2}$ to the first $n_1$ and to the last $n_2$ coordinates, and these are smooth. If $F$ is smooth, then $F_i$ is the composition of $F$ with a projection, and so it is smooth.
+
+Conversely, let $F_1$ and $F_2$ be smooth. Then $F$ is continuous, and its coordinate representations have the form
+
+$$
+(\psi_1 \circ F_1 \circ \varphi^{-1}, \ \psi_2 \circ F_2 \circ \varphi^{-1}).
+$$
+
+They are smooth, because their components are smooth.
+:::
+
+For spheres, we can forget the charts altogether and compute in $\mathbb{R}^{m+1}.$
+
+:::proposition{title="Maps from and to spheres"}
+Let $M$ and $N$ be smooth manifolds.
+
+1. The inclusion $\iota \colon S^m \to \mathbb{R}^{m+1}$ is smooth. So if $W \subseteq \mathbb{R}^{m+1}$ is open with $S^m \subseteq W,$ and $F \colon W \to N$ is smooth, then the restriction of $F$ to $S^m$ is smooth.
+2. If $F \colon M \to \mathbb{R}^{n+1}$ is smooth and $F(M) \subseteq S^n,$ then $F \colon M \to S^n$ is smooth.
+:::
+
+:::proof
+1. In the chart $\varphi_N,$ the inclusion is the map
+
+$$
+\varphi_N^{-1}(u) = \left( \frac{4u}{|u|^2 + 4}, \ \frac{|u|^2 - 4}{|u|^2 + 4} \right),
+$$
+
+which is smooth, and in the chart $\varphi_S$ only the sign of the last coordinate changes. The restriction of $F$ is $F \circ \iota.$
+
+2. As a map to the subspace $S^n,$ $F$ is continuous. Write $F(p) = (x(p), t(p))$ with $x(p) \in \mathbb{R}^n$ and $t(p) \in \mathbb{R}.$ Then
+
+$$
+\varphi_N(F(p)) = \frac{2 x(p)}{1 - t(p)}
+$$
+
+is smooth where $t(p) \neq 1,$ and in the same way $\varphi_S \circ F$ is smooth where $t(p) \neq -1.$ Now we use the proposition on given atlases.
+:::
+
+With these tools, many examples become easy.
+
+:::example{title="The Gauss map"}
+Write a point of the torus $T^2 = S^1 \times S^1$ as $(a, b)$ with $a = (\cos u, \sin u)$ and $b = (\cos v, \sin v).$ Then the Gauss map is
+
+$$
+F(a, b) = (b_1 a_1, \ b_1 a_2, \ b_2).
+$$
+
+The entries are polynomials in the coordinates of $a$ and $b,$ and the coordinates of $a$ and $b$ are smooth functions on the torus. So $F$ is smooth as a map to $\mathbb{R}^3,$ and hence as a map to $S^2.$
+:::
+
+:::example{title="From the sphere to projective space"}
+The map $\pi \colon \mathbb{R}^{m+1} \setminus \{0\} \to \mathbb{RP}^m,$ $\pi(x) = [x],$ is smooth, because in the chart $\varphi_i$ its coordinates are the quotients $x_k / x_i.$ So its restriction $S^m \to \mathbb{RP}^m$ is smooth as well. It sends $x$ and $-x$ to the same point.
+:::
+
+The next example is the winding line from Part 0.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={windingStill.src} />
+  <img
+    src={winding.src}
+    alt="A spiral above a circle. A point moves along the spiral, and the point below it runs around the circle several times"
+    width="720"
+    height="330"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. The real line winds around the circle.*
+
+:::example{title="The winding line"}
+The map $E \colon \mathbb{R} \to S^1,$ $E(t) = (\cos t, \sin t),$ is smooth, because its coordinates are smooth functions of $t.$
+:::
+
+With two circles, we can wind in two directions at the same time.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={torusLineStill.src} />
+  <img
+    src={torusLine.src}
+    alt="A point moves along a straight line in a square. When it leaves on one side, it enters on the opposite side. Next to it the same line winds around a torus"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 5. A line in the square and on the torus.*
+
+:::example{title="A line on the torus"}
+Let $\alpha \in \mathbb{R}.$ The map
+
+$$
+\begin{aligned}
+&\gamma \colon \mathbb{R} \to T^2, \\
+&\gamma(t) = (E(t), E(\alpha t)),
+\end{aligned}
+$$
+
+is smooth, because both components are smooth. If $\alpha$ is a rational number, then $\gamma$ comes back to its starting point and repeats. If $\alpha$ is irrational, it never does. The line then winds around the torus forever, without ever meeting itself.
+:::
+
+## When Are Two Manifolds The Same?
+
+Two topological spaces are the same for a topologist if there is a homeomorphism between them. What is the right notion for smooth manifolds? Let us compare a sphere and an ellipsoid.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={ellipsoidStill.src} />
+  <img
+    src={ellipsoid.src}
+    alt="A small disc moves on a sphere, and its image moves on an ellipsoid"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 6. Every point of the sphere has exactly one partner on the ellipsoid.*
+
+Every point of the sphere has a partner on the ellipsoid, and the other way round. If a point moves smoothly on one side, its partner moves smoothly on the other side. So whatever we can do with calculus on the sphere, we can also do on the ellipsoid. This is what we are looking for.
+
+:::definition{title="Diffeomorphism"}
+Let $M$ and $N$ be smooth manifolds. A *diffeomorphism* from $M$ to $N$ is a smooth bijective map $F \colon M \to N$ whose inverse $F^{-1} \colon N \to M$ is also smooth. If there is a diffeomorphism from $M$ to $N,$ then $M$ and $N$ are called *diffeomorphic*.
+:::
+
+Every diffeomorphism is a homeomorphism, because smooth maps are continuous. Compositions and inverses of diffeomorphisms are again diffeomorphisms.
+
+Do we really have to ask that the inverse is smooth? Look at what the map $x \mapsto x^3$ does to the points near $0.$
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={cubeStill.src} />
+  <img
+    src={cube.src}
+    alt="Points on a line are sent to their cubes on a second line. Near zero they are squeezed together"
+    width="720"
+    height="310"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 7. The map $x \mapsto x^3$ is bijective, but it squeezes the points near $0.$*
+
+:::example{title="A smooth bijection that is not a diffeomorphism"}
+The map $F \colon \mathbb{R} \to \mathbb{R},$ $F(x) = x^3,$ is smooth and bijective, and it is even a homeomorphism. But its inverse $y \mapsto \sqrt[3]{y}$ is not differentiable at $0.$ So $F$ is not a diffeomorphism.
+:::
+
+Here are some maps that are.
+
+:::example{title="Charts"}
+Let $(U, \varphi)$ be a smooth chart of $M.$ Then $\varphi \colon U \to \varphi(U)$ is a diffeomorphism. Indeed, if we use $\varphi$ itself as the chart on $U$ and the identity as the chart on $\varphi(U),$ then the coordinate representations of $\varphi$ and of $\varphi^{-1}$ are both the identity. So a smooth manifold is a space that is *locally diffeomorphic* to $\mathbb{R}^m,$ in the same way as a topological manifold is locally homeomorphic to it.
+:::
+
+:::example{title="A ball and the whole space"}
+Let $B = \{ x \in \mathbb{R}^m : |x| < 1 \}$ be the open unit ball. The map
+
+$$
+\begin{aligned}
+&F \colon B \to \mathbb{R}^m, \\
+&F(x) = \frac{x}{\sqrt{1 - |x|^2}},
+\end{aligned}
+$$
+
+is a diffeomorphism with inverse $y \mapsto y / \sqrt{1 + |y|^2}.$ Both formulas are smooth, because the numbers under the roots are positive. Note that in Part 1 we used $x / (1 - |x|)$ instead. This was good enough for a homeomorphism, but $|x|$ is not differentiable at $0.$
+:::
+
+:::example{title="Two smooth structures on the real line"}
+Let $\mathbb{R}'$ be the real line with the smooth structure given by the single chart $\psi(x) = x^3.$ In Part 2 we saw that $\mathbb{R}'$ and $\mathbb{R}$ have different smooth structures. But the map
+
+$$
+F \colon \mathbb{R}' \to \mathbb{R}, \qquad F(x) = x^3,
+$$
+
+is a diffeomorphism! Its coordinate representation in the chart $\psi$ and the identity is $F(\psi^{-1}(t)) = t,$ and the same holds for its inverse. So $\mathbb{R}'$ and $\mathbb{R}$ are different as smooth structures on the same set, but they are diffeomorphic. Nobody who only does calculus can tell them apart.
+:::
+
+In Part 1 we said that invariance of dimension is a deep theorem. For smooth manifolds it is a matter of linear algebra.
+
+:::theorem{title="Diffeomorphic manifolds have the same dimension"}
+Let $M$ and $N$ be nonempty smooth manifolds of dimensions $m$ and $n.$ If $M$ and $N$ are diffeomorphic, then $m = n.$
+:::
+
+:::proof
+Let $F \colon M \to N$ be a diffeomorphism and let $p \in M.$ Choose smooth charts $(U, \varphi)$ around $p$ and $(V, \psi)$ around $F(p).$ After replacing $U$ by $U \cap F^{-1}(V)$ and $V$ by $F(U),$ which is open because $F$ is a homeomorphism, we may assume that $F(U) = V.$ Then
+
+$$
+\begin{aligned}
+f &= \psi \circ F \circ \varphi^{-1} \colon \varphi(U) \to \psi(V), \\
+g &= \varphi \circ F^{-1} \circ \psi^{-1} \colon \psi(V) \to \varphi(U)
+\end{aligned}
+$$
+
+are smooth maps between open subsets of $\mathbb{R}^m$ and $\mathbb{R}^n,$ and they are inverse to each other. Let $x = \varphi(p)$ and $y = \psi(F(p)),$ and let $A$ be the Jacobian matrix of $f$ at $x$ and $B$ the Jacobian matrix of $g$ at $y.$ So $A$ is an $n \times m$-matrix and $B$ is an $m \times n$-matrix. The chain rule for $g \circ f = \mathrm{id}$ and for $f \circ g = \mathrm{id}$ gives
+
+$$
+BA = I_m \quad \text{and} \quad AB = I_n.
+$$
+
+Hence $A$ is an invertible linear map from $\mathbb{R}^m$ to $\mathbb{R}^n,$ and so $m = n.$
+:::
+
+:::remark
+Now we can say what we meant by *really different* smooth structures in Part 2. Two smooth manifolds can be homeomorphic without being diffeomorphic. Milnor found the first examples in 1956: smooth manifolds that are homeomorphic to the sphere $S^7,$ but not diffeomorphic to it. For the spaces $\mathbb{R}^m$ the situation is even stranger. If $m \neq 4,$ then every smooth manifold that is homeomorphic to $\mathbb{R}^m$ is also diffeomorphic to it. But for $m = 4$ there are uncountably many different ones! See the remarks and references in [[Lee13]](#lee13).
+:::
+
+## The Same Up Close
+
+Let us look at the winding line in Figure 4 once more. The line and the circle are certainly not diffeomorphic, since the circle is compact and the line is not. But if we only look at a short piece of the line, then $E$ just bends it a little and lays it onto the circle. So up close, $E$ is as good as a diffeomorphism.
+
+:::definition{title="Local Diffeomorphism"}
+A map $F \colon M \to N$ between smooth manifolds is a *local diffeomorphism* if every point $p \in M$ has a neighbourhood $U$ such that $F(U) \subseteq N$ is open and $F$ restricts to a diffeomorphism $U \to F(U).$
+:::
+
+:::proposition{title="The winding line is a local diffeomorphism"}
+The map $E \colon \mathbb{R} \to S^1,$ $E(t) = (\cos t, \sin t),$ is a local diffeomorphism.
+:::
+
+:::proof
+Let $J = (-\tfrac{\pi}{2}, \tfrac{3\pi}{2}).$ The map $E$ sends $J$ bijectively to $S^1 \setminus \{S\},$ where $S = (0, -1).$ In the chart $\varphi_S$ we get
+
+$$
+\begin{aligned}
+\varphi_S(E(t)) &= \frac{2 \cos t}{1 + \sin t} \\[0.4em]
+&= 2 \tan \left( \tfrac{\pi}{4} - \tfrac{t}{2} \right).
+\end{aligned}
+$$
+
+This is a smooth map $J \to \mathbb{R}$ with the smooth inverse $u \mapsto \tfrac{\pi}{2} - 2 \arctan \tfrac{u}{2}.$ Since $\varphi_S$ is a diffeomorphism from $S^1 \setminus \{S\}$ to $\mathbb{R},$ the restriction of $E$ to $J$ is a diffeomorphism onto the open set $S^1 \setminus \{S\}.$
+
+Because $E(t + 2\pi) = E(t),$ the same is true for every interval $J + 2\pi k$ with $k \in \mathbb{Z}.$ These intervals contain every $t$ with $E(t) \neq S.$ For the remaining points, we use the chart $\varphi_N$ and the interval $(-\tfrac{3\pi}{2}, \tfrac{\pi}{2})$ in the same way, with
+
+$$
+\varphi_N(E(t)) = 2 \tan \left( \tfrac{\pi}{4} + \tfrac{t}{2} \right).
+$$
+:::
+
+So what keeps a local diffeomorphism from being a diffeomorphism? Only that different points may have the same image, or that some points of $N$ may be missed.
+
+:::proposition{title="Local and global"}
+A bijective local diffeomorphism is a diffeomorphism.
+:::
+
+:::proof
+Let $F \colon M \to N$ be a bijective local diffeomorphism. Being smooth is a local property, so $F$ is smooth. Let $q \in N$ and $p = F^{-1}(q),$ and choose a neighbourhood $U$ of $p$ as in the definition. On the neighbourhood $F(U)$ of $q,$ the map $F^{-1}$ is the inverse of the diffeomorphism $U \to F(U),$ and so it is smooth there. Hence $F^{-1}$ is smooth.
+:::
+
+## Outlook
+
+We now know the objects and the maps, and we know when two smooth manifolds are the same. In the next post we learn the most important tool for going from the local to the global. We build smooth functions that are $1$ in one place and $0$ in another, and use them to glue. These are *bump functions* and *partitions of unity*, and there it finally pays off that manifolds are second countable.
+
+## Exercises
+
+:::exercise
+Let $A$ be an orthogonal $(m+1) \times (m+1)$-matrix. Show that $x \mapsto Ax$ is a diffeomorphism from $S^m$ to itself.
+:::
+
+:::exercise
+Let $U \subseteq M$ be open and let $\varphi \colon U \to \varphi(U)$ be a diffeomorphism onto an open subset of $\mathbb{R}^m.$ Show that $(U, \varphi)$ is a smooth chart of $M.$
+:::
+
+:::exercise
+Let $\gamma(t) = (E(t), E(\alpha t))$ be the line on the torus. Show that $\gamma$ is injective if and only if $\alpha$ is irrational.
+:::
+
+:::exercise
+Show that $S^m \to \mathbb{RP}^m,$ $x \mapsto [x],$ is a local diffeomorphism. How many points have the same image?
+:::
+
+:::exercise
+Show that the ring $C^\infty(M)$ depends only on $M$ up to diffeomorphism: if $F \colon M \to N$ is a diffeomorphism, then $f \mapsto f \circ F$ is an isomorphism of rings $C^\infty(N) \to C^\infty(M).$
+:::
+
+:::exercise
+Show that $\mathbb{RP}^1$ is diffeomorphic to $S^1.$
+:::
+
+## References
+
+- <span id="lee13">[Lee13]</span> J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218, Springer, 2013.
