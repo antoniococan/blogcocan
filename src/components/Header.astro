@@ -43,6 +43,22 @@ const mainSite = "https://antoniococan.github.io";
       }
     </div>
 
+    <!-- Dark/light theme -->
+    {
+      features.lightAndDarkMode && (
+        <button
+          id="theme-btn"
+          class="focus-outline control-button"
+          title={t.a11y.toggleTheme}
+          aria-label="auto"
+          aria-live="polite"
+        >
+          <IconMoon class="size-6 dark:hidden" />
+          <IconSunHigh class="hidden size-6 dark:block" />
+        </button>
+      )
+    }
+
     <!-- Mobile menu button -->
     <button
       id="menu-btn"
@@ -92,24 +108,6 @@ const mainSite = "https://antoniococan.github.io";
             Blog
           </a>
         </li>
-
-        <!-- Dark/light theme -->
-        {
-          features.lightAndDarkMode && (
-            <li class="nav-control">
-              <button
-                id="theme-btn"
-                class="focus-outline control-button"
-                title={t.a11y.toggleTheme}
-                aria-label="auto"
-                aria-live="polite"
-              >
-                <IconMoon class="size-6 dark:hidden" />
-                <IconSunHigh class="hidden size-6 dark:block" />
-              </button>
-            </li>
-          )
-        }
       </ul>
     </nav>
   </div>
@@ -325,6 +323,23 @@ const mainSite = "https://antoniococan.github.io";
 
     .nav-control {
       margin-left: 0.25rem;
+    }
+  }
+
+  /* Theme button: beside MENU on phones, last on wide screens */
+
+  #theme-btn {
+    margin-inline: auto 0.5rem;
+  }
+
+  @media (min-width: 992px) {
+    #nav-menu {
+      margin-inline-start: auto;
+    }
+
+    #theme-btn {
+      order: 3;
+      margin-inline: 0.75rem 0;
     }
   }
 

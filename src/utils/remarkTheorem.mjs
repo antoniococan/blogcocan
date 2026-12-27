@@ -10,6 +10,10 @@ const environments = {
   conjecture: "Conjecture",
 };
 
+function source(node) {
+  return (node.value ?? "") + (node.children ?? []).map(source).join("");
+}
+
 export default function remarkTheorem() {
   return tree => {
     let counter = 0;
@@ -49,6 +53,11 @@ export default function remarkTheorem() {
           child.data.hProperties = {
             className: ["theorem-env", `theorem-${child.name}`],
           };
+
+          // Some proofs already end with a hand-typed mark
+          if (isProof && !/□|∎|\\(black)?square/.test(source(child))) {
+            child.data.hProperties.className.push("theorem-qed");
+          }
 
           const heading =
             isProof || isTakeaway

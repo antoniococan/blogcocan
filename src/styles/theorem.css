@@ -100,6 +100,27 @@
   border-left-color: #426a5a;
 }
 
+/* End-of-proof mark: on the last line, or below a closing formula or list */
+
+.theorem-qed > p:last-child::after,
+.theorem-qed:not(:has(> p:last-child))::after {
+  content: "□" / "End of proof";
+  font-size: 1.35em;
+  line-height: 1;
+  float: right;
+  margin-inline-start: 1rem;
+  color: #426a5a;
+}
+
+html[data-theme="dark"] .theorem-qed > p:last-child::after,
+html[data-theme="dark"] .theorem-qed:not(:has(> p:last-child))::after {
+  color: #70a88b;
+}
+
+.theorem-qed {
+  display: flow-root;
+}
+
 /* =========================================
    EXERCISES
    ========================================= */

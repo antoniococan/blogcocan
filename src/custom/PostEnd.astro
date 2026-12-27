@@ -1,11 +1,51 @@
 ---
 // Rendered on each post page, after the share links and before the
-// previous/next links. Add comments, a newsletter form or an author bio
-// here; use `post` to skip some posts. This file is yours: AstroPaper
-// never changes it after release.
-import type { CollectionEntry } from "astro:content";
+// previous/next links: every part of the series this post belongs to.
+import { getCollection, type CollectionEntry } from "astro:content";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+import {
+  formatTopicName,
+  getSeriesSlug,
+  sortForReading,
+} from "@/utils/getTopicTree";
 
 type Props = {
   post: CollectionEntry<"posts">;
 };
+
+const { post } = Astro.props;
+const slug = getSeriesSlug(post);
+const parts = slug
+  ? sortForReading(
+      getSortedPosts(await getCollection("posts")).filter(
+        other => getSeriesSlug(other) === slug
+      )
+    )
+  : [];
+const name = formatTopicName(slug.split("/").at(-1) ?? "");
 ---
+
+{
+  parts.length > 1 && (
+    <details class="border-border my-8 border-y" data-pagefind-ignore>
+      <summary class="text-accent cursor-pointer py-4 text-lg font-semibold">
+        All {parts.length} posts in {name}
+      </summary>
+      <ol class="pb-4">
+        {parts.map(part => (
+          <li>
+            <a
+              href={getPostUrl(part.id, part.filePath, Astro.currentLocale)}
+              aria-current={part.id === post.id ? "page" : undefined}
+              class="hover:text-accent aria-[current]:bg-accent aria-[current]:text-accent-foreground grid gap-x-4 rounded px-3 py-1.5 sm:grid-cols-[13rem_minmax(0,1fr)]"
+            >
+              <span class="font-semibold">{part.data.title}</span>
+              <span class="truncate">{part.data.description}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </details>
+  )
+}
