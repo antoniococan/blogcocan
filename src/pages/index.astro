@@ -10,6 +10,7 @@ import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { useTranslations } from "@/i18n";
+import katex from "katex";
 import config from "@/config";
 import { getSeries, getTopicTree } from "@/utils/getTopicTree";
 
@@ -24,6 +25,23 @@ const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 
 const series = getSeries(getTopicTree(sortedPosts));
+
+// A symbol for each series, by folder name and written in LaTeX (with \\ for \).
+// A series that is not listed here shows its first letter.
+const symbols: Record<string, string> = {
+  foundations: "\\varnothing",
+  "linear-algebra": "\\oplus",
+  "commutative-algebra": "\\mathfrak{p}",
+  schemes: "\\mathrm{Spec}",
+  "intro-algebraic-geometry": "\\mathbb{V}(I)",
+  "cpp-pogramming": "\\{\\,\\}",
+  "game-programming": "\\triangleright",
+};
+const symbolFor = (slug: string, name: string) =>
+  katex.renderToString(
+    symbols[slug.split("/").at(-1) ?? ""] ?? `\\text{${name[0]}}`,
+    { output: "html", throwOnError: false }
+  );
 
 const homePath = getRelativeLocaleUrl(locale, "");
 ---
@@ -90,9 +108,14 @@ const homePath = getRelativeLocaleUrl(locale, "");
               <li class="border-border border-t">
                 <a
                   href={getRelativeLocaleUrl(locale, `topics/${topic.slug}`)}
-                  class="group flex items-baseline justify-between gap-4 py-3"
+                  class="group flex items-center gap-4 py-3"
                 >
-                  <span class="text-accent font-semibold group-hover:underline">
+                  <span
+                    class="bg-accent text-accent-foreground grid h-11 w-16 flex-none place-content-center rounded-md text-lg"
+                    aria-hidden="true"
+                    set:html={symbolFor(topic.slug, topic.name)}
+                  />
+                  <span class="text-accent flex-1 font-semibold group-hover:underline">
                     {topic.name}
                   </span>
                   <span class="text-muted-foreground flex-none text-sm">
