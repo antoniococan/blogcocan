@@ -12,11 +12,16 @@ featured: false
 draft: false
 ---
 
+import moving from "./what-waves-reveal-5-figures/two-movements-moving.svg";
+import still from "./what-waves-reveal-5-figures/two-movements.svg";
+
 ## Introduction
+
+In [Part 4](/blogcocan/posts/research/what-waves-reveal/what-waves-reveal-4/) we saw that a material is a list of numbers, and that a wave can feel them. We ended with an ellipse. Now we let the waves move through a real solid.
 
 Put your ear on a table and let somebody knock on the other end. You hear the knock through the wood. A wave has moved through a solid, and the wood has moved with it, only so little that you cannot see it.
 
-In this post we find out how this works. It is the most mathematical post so far, but the reward is worth it: we will finally understand why the shape in the first post has two parts.
+In this post we find out how this works. It is the most mathematical post so far, but the reward is worth it: we will finally understand why the shape in [Part 1](/blogcocan/posts/research/what-waves-reveal/what-waves-reveal-1/) has two parts.
 
 To keep things simple, our solid is flat. Imagine a thin sheet in which everything happens in the plane.
 
@@ -54,7 +59,7 @@ $$
 \sigma_{ij} = \sum_{k,l} c_{ijkl} \, e_{kl}.
 $$
 
-The numbers $c_{ijkl}$ are the *stiffness tensor* from the last post. The four indices look frightening, but they have a simple meaning. The number $c_{ijkl}$ answers the question: if I deform the material in the way $kl$, how much force do I get of the kind $ij$?
+The numbers $c_{ijkl}$ are the *stiffness tensor* from [Part 4](/blogcocan/posts/research/what-waves-reveal/what-waves-reveal-4/#how-many-numbers). The four indices look frightening, but they have a simple meaning. The number $c_{ijkl}$ answers the question: if I deform the material in the way $kl$, how much force do I get of the kind $ij$?
 
 In the plane, four indices with two values each give $2^4 = 16$ numbers. But many of them are equal, because
 
@@ -62,13 +67,13 @@ $$
 c_{ijkl} = c_{jikl} = c_{klij}.
 $$
 
-What remains are six numbers, exactly as in the table in the last post.
+What remains are six numbers, exactly as in the table there.
 
 In an anisotropic material, strange things can happen. Pull on it, and it does not only become longer, it also tilts!
 
 ![Two squares that are pulled upwards. The isotropic one becomes longer and thinner, the other one becomes longer and tilts to the side](./what-waves-reveal-5-figures/pulled-upwards.svg)
 
-The material on the right is the one that belongs to the strange shape in the first post. We will keep it as our example and call it *our material*.
+The material on the right is the one that belongs to the strange shape in [Part 1](/blogcocan/posts/research/what-waves-reveal/what-waves-reveal-1/). We will keep it as our example and call it *our material*.
 
 ## The elastic wave equation
 
@@ -102,7 +107,7 @@ $$
 u(x, t) = q \cos(k_1 x_1 + k_2 x_2 - \omega t).
 $$
 
-The vector $q$ is called the *polarization*. The derivatives disappear once more. After dividing by $\omega^2$, only the quotients $k_1 / \omega$ and $k_2 / \omega$ are left. In the last two posts we called them $p_1$ and $p_2$. From now on I write $\xi_1$ and $\xi_2,$ as in my papers. The vector $\xi = (\xi_1, \xi_2)$ is called the *slowness vector*, because it is long when the wave is slow.
+The vector $q$ is called the *polarization*. The derivatives disappear once more. After dividing by $\omega^2$, only the quotients $k_1 / \omega$ and $k_2 / \omega$ are left. In [Part 3](/blogcocan/posts/research/what-waves-reveal/what-waves-reveal-3/) and [Part 4](/blogcocan/posts/research/what-waves-reveal/what-waves-reveal-4/) we called them $p_1$ and $p_2$. From now on I write $\xi_1$ and $\xi_2,$ as in my papers. The vector $\xi = (\xi_1, \xi_2)$ is called the *slowness vector*, because it is long when the wave is slow.
 
 What is left of the elastic wave equation is
 
@@ -140,9 +145,20 @@ This is an eigenvalue problem! The eigenvalues are the squares of the speeds, an
 
 The matrix $\Gamma(n)$ is symmetric and has two rows and two columns. So it has two eigenvalues, and because the material is stiff, both of them are positive. That is why there are *two* waves in every direction, usually with different speeds. And the eigenvectors of a symmetric matrix can be chosen at a right angle to each other. So the two waves shake at a right angle to each other as well.
 
-![Two boxes with the same wave direction. In the first the golden point shakes steeply upwards, in the second it shakes at a right angle to that](./what-waves-reveal-5-figures/two-movements.svg)
+{/* Moves, except for readers who have switched animations off */}
 
-These are the two waves of our material in the direction of the green arrow. The golden arrows show how the points shake. In an isotropic material, one wave would shake exactly along its direction and the other exactly across it. These are the longitudinal and the transverse wave from the third post. In our material, both of them shake at a slant.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={still.src} />
+  <img
+    src={moving.src}
+    alt="Two boxes with the same wave direction. In the first the golden point shakes steeply upwards, in the second it shakes at a right angle to that"
+    width="720"
+    height="276"
+    loading="lazy"
+  />
+</picture>
+
+These are the two waves of our material in the direction of the green arrow. The golden arrows show how the points shake. In an isotropic material, one wave would shake exactly along its direction and the other exactly across it. These are the longitudinal and the transverse wave from [Part 3](/blogcocan/posts/research/what-waves-reveal/what-waves-reveal-3/#two-ways-to-shake). In our material, both of them shake at a slant.
 
 ## Why the shape has two parts
 
@@ -152,10 +168,10 @@ Now we can draw the complete shape. In every direction we mark two points, one f
 
 The golden part belongs to the faster wave and the green part to the slower one. The small lines show the polarization. In the isotropic material, the shape consists of two circles. The wave on the inner circle is longitudinal and the wave on the outer circle is transverse.
 
-On the right is the shape from the first post, and now we know what it is. It is the *slowness surface* of our material. In the plane it is really a curve, but the name stays the same. The two parts are the two waves, and where they meet, both waves have the same speed.
+On the right is the shape from [Part 1](/blogcocan/posts/research/what-waves-reveal/what-waves-reveal-1/), and now we know what it is. It is the *slowness surface* of our material. In the plane it is really a curve, but the name stays the same. The two parts are the two waves, and where they meet, both waves have the same speed.
 
 ## What comes next
 
-One question is still open. In the first post I claimed that this shape is given by a single polynomial equation. You may already see where it is hiding.
+One question is still open. In [Part 1](/blogcocan/posts/research/what-waves-reveal/what-waves-reveal-1/) I claimed that this shape is given by a single polynomial equation. You may already see where it is hiding. We will find it in [Part 7](/blogcocan/posts/research/what-waves-reveal/what-waves-reveal-7/).
 
-But first we look at a very different kind of wave, one that needs no material at all. In the next post we ask: how does light move through a crystal?
+But first we look at a very different kind of wave, one that needs no material at all. In [Part 6](/blogcocan/posts/research/what-waves-reveal/what-waves-reveal-6/) we ask: how does light move through a crystal?
