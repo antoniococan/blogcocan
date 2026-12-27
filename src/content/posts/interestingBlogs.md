@@ -19,14 +19,14 @@ This post is a collection of mathematical blogs and programming blogs -- mostly 
 General blogs.
 
 - [Terence Tao's blog](https://terrytao.wordpress.com/)
-- [Timothy Gower's blog](https://gowers.wordpress.com/)
+- [Timothy Gowers's blog](https://gowers.wordpress.com/)
 - [Francis Su's blog](https://francissu.substack.com/)
 
 Inverse problems.
 
 - [The Finnish Inverse Problems Society (FIPS)](https://fips.fi/)
 
-Intersting posts
+Interesting posts
 
 - Terence Tao's post [There’s more to mathematics than rigour and proofs](https://terrytao.wordpress.com/career-advice/theres-more-to-mathematics-than-rigour-and-proofs/) identifies three stages of mathematical education: *the pre-rigorous stage*, *the rigorous stage*, and *the post-rigorous stage*. I am currently at the post-rigorous stage.
 
