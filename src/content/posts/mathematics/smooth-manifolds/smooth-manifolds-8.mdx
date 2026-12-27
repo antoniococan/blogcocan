@@ -1,0 +1,429 @@
+---
+title: "Smooth Manifolds - 8"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T05:00:00+02:00
+description: "What a smooth map looks like near a point: immersions, submersions and the rank theorem. And how to put a compact manifold into space."
+tags:
+  - mathematics
+  - differential-geometry
+featured: false
+draft: false
+---
+
+import arrowAtTip from "./smooth-manifolds-8-figures/arrow-at-the-tip-moving.svg";
+import arrowAtTipStill from "./smooth-manifolds-8-figures/arrow-at-the-tip.svg";
+import torusOverCircle from "./smooth-manifolds-8-figures/torus-over-circle-moving.svg";
+import torusOverCircleStill from "./smooth-manifolds-8-figures/torus-over-circle.svg";
+import squareMap from "./smooth-manifolds-8-figures/square-map-moving.svg";
+import squareMapStill from "./smooth-manifolds-8-figures/square-map.svg";
+import straighten from "./smooth-manifolds-8-figures/straighten-moving.svg";
+import straightenStill from "./smooth-manifolds-8-figures/straighten.svg";
+import threeCurves from "./smooth-manifolds-8-figures/three-curves-moving.svg";
+import threeCurvesStill from "./smooth-manifolds-8-figures/three-curves.svg";
+import moreSpace from "./smooth-manifolds-8-figures/more-space-moving.svg";
+import moreSpaceStill from "./smooth-manifolds-8-figures/more-space.svg";
+
+## Introduction
+
+In [Part 6](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-6/) we learned that a smooth map $F \colon M \to N$ has a linear map $dF_p \colon T_pM \to T_{F(p)}N$ at every point. Linear maps are easy to understand. In good bases, every linear map only keeps some coordinates and replaces the others by $0.$ So we can hope that the differential tells us what the map $F$ itself looks like near $p.$
+
+In this post we see that this is true, as long as the rank of the differential does not change. This is one of the most useful facts in the whole theory. Then we go from the local to the global again and ask when we can put a manifold into another one, and we use the bump functions from [Part 4](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-4/) to put every compact manifold into some $\mathbb{R}^k.$
+
+We follow the fourth chapter of Lee's *Introduction to Smooth Manifolds* [[Lee13]](#lee13). As always, $M$ and $N$ are smooth manifolds of dimensions $m$ and $n,$ and neighbourhoods are open.
+
+## Arrows That Do Not Disappear
+
+We have seen in Part 6 that a smooth map can squash an arrow to $0.$ Here are two smooth curves in the plane. A point moves along each of them, and it carries its velocity.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={arrowAtTipStill.src} />
+  <img
+    src={arrowAtTip.src}
+    alt="A point with an arrow moves along a curve with a loop. On the right a point moves along a curve with a sharp tip, and its arrow shrinks to nothing at the tip"
+    width="720"
+    height="326"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. Two curves in the plane with their velocities.*
+
+The curve on the left crosses itself, but it is nice and round at every point. The curve on the right has a sharp tip, although it is given by the smooth map $t \mapsto (t^2, t^3).$ What is the difference? On the left, the arrow never disappears. On the right, the velocity is $(2t, 3t^2),$ and at $t = 0$ this is $0.$ The point stops for a moment, and then it can leave in a new direction.
+
+So the maps that do not make sharp tips are the ones where no arrow disappears, that is, where $dF_p$ is injective.
+
+The next map goes in the other direction, from a bigger manifold to a smaller one.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={torusOverCircleStill.src} />
+  <img
+    src={torusOverCircle.src}
+    alt="A golden circle moves around a torus, and its image moves around a circle. An arrow on the torus is sent to an arrow on the circle"
+    width="720"
+    height="326"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. The map $F$ forgets one of the two angles of the torus.*
+
+Here some arrows have to disappear, because the torus has more dimensions than the circle. If an arrow points along the golden circle, then its image is $0.$ But every arrow *on the circle* is the image of some arrow on the torus. So $dF_p$ is surjective.
+
+:::definition{title="Immersion And Submersion"}
+A smooth map $F \colon M \to N$ is an *immersion* if $dF_p$ is injective for every $p \in M,$ and a *submersion* if $dF_p$ is surjective for every $p \in M.$
+:::
+
+In other words, an immersion has rank $m$ everywhere, and a submersion has rank $n$ everywhere. So we need $m \leq n$ for an immersion and $m \geq n$ for a submersion.
+
+:::example{title="Immersions"}
+1. A smooth curve $\gamma$ is an immersion if and only if its velocity is never $0.$
+2. The inclusion $S^m \to \mathbb{R}^{m+1}$ is an immersion, by Part 6.
+3. The map $x \mapsto (x, 0)$ from $\mathbb{R}^m$ to $\mathbb{R}^{m+k}$ is an immersion.
+:::
+
+:::example{title="Submersions"}
+1. The projection $\mathbb{R}^{n+k} \to \mathbb{R}^n,$ $(x, y) \mapsto x,$ is a submersion. More generally, so are the projections of a product $M \times N$ to $M$ and to $N.$
+2. The projection $\pi \colon TM \to M$ of the tangent bundle is a submersion, because in charts it is $(x, v) \mapsto x.$ The same is true for every vector bundle.
+3. The shadow map $S^2 \to \mathbb{R}^2$ from Part 6 is not a submersion, because its rank is only $1$ on the equator.
+:::
+
+## The Inverse Function Theorem
+
+Let us begin with the case where $dF_p$ is both injective and surjective. In Part 6 we saw that a local diffeomorphism has this property at every point. Is the converse true? Let us look at the map $F(z) = z^2$ of the complex plane, or in real coordinates
+
+$$
+F(x, y) = (x^2 - y^2, 2xy).
+$$
+
+Its differential is an isomorphism at every point except $0.$
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={squareMapStill.src} />
+  <img
+    src={squareMap.src}
+    alt="Two small squares at opposite points move around a circle. Their images under the square map agree and move around twice as fast"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. The map $z \mapsto z^2$ on the plane. Each small square is only bent a little.*
+
+A small square is bent a little, but nothing is torn, folded or squashed. So near every point $z \neq 0,$ the map looks like a diffeomorphism. But it is not a diffeomorphism on the whole, because $z$ and $-z$ have the same image. This is what happens in general.
+
+:::theorem{title="Inverse function theorem"}
+Let $F \colon M \to N$ be a smooth map and let $p \in M$ such that $dF_p$ is an isomorphism. Then there are neighbourhoods $U$ of $p$ and $V$ of $F(p)$ such that $F$ restricts to a diffeomorphism $U \to V.$
+:::
+
+:::proof
+For open subsets of $\mathbb{R}^m$ this is the inverse function theorem from analysis, which we assume to be known. In general, we choose smooth charts $(U_0, \varphi)$ around $p$ and $(V_0, \psi)$ around $F(p)$ with $F(U_0) \subseteq V_0.$ Then $\hat{F} = \psi \circ F \circ \varphi^{-1}$ is a smooth map between open subsets of $\mathbb{R}^m,$ and its Jacobian matrix at $\varphi(p)$ is invertible. So $\hat{F}$ restricts to a diffeomorphism between neighbourhoods $\hat{U}$ of $\varphi(p)$ and $\hat{V}$ of $\psi(F(p)).$ Hence $F$ restricts to a diffeomorphism from $U = \varphi^{-1}(\hat{U})$ to $V = \psi^{-1}(\hat{V}).$
+:::
+
+This is remarkable. We only know something about the linear map $dF_p$ at *one* point, and we learn something about $F$ in a whole neighbourhood.
+
+:::corollary{title="Local diffeomorphisms"}
+A smooth map $F \colon M \to N$ is a local diffeomorphism if and only if $dF_p$ is an isomorphism for every $p \in M.$
+:::
+
+:::proof
+One direction is the corollary on diffeomorphisms in Part 6, and the other one is the inverse function theorem.
+:::
+
+## Good Coordinates
+
+Now let the dimensions be different. What does a submersion look like near a point? The points with the same image form curves or surfaces, and they may be bent. But we are free to choose our charts. If we bend the charts in the same way, then everything becomes straight.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={straightenStill.src} />
+  <img
+    src={straighten.src}
+    alt="On the left a family of bent curves becomes a family of parallel vertical lines over a line. On the right a bent curve in a bent grid becomes a straight line in a straight grid"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. In good coordinates, a submersion is a projection and an immersion is an inclusion.*
+
+The same is true for immersions, and even for all maps whose rank is constant.
+
+:::theorem{title="Rank theorem"}
+Let $F \colon M \to N$ be a smooth map that has the same rank $r$ at every point. Then for every $p \in M$ there are smooth charts $(U, \varphi)$ around $p$ and $(V, \psi)$ around $F(p)$ with $F(U) \subseteq V,$ in which $F$ is the map
+
+$$
+\begin{aligned}
+&(x^1, \ldots, x^r, x^{r+1}, \ldots, x^m) \\
+&\mapsto (x^1, \ldots, x^r, 0, \ldots, 0).
+\end{aligned}
+$$
+:::
+
+:::proof
+**Preparation.** We choose any smooth charts around $p$ and $F(p).$ So we may assume that $M$ is an open subset of $\mathbb{R}^m,$ that $N$ is an open subset of $\mathbb{R}^n,$ and that $p = 0$ and $F(p) = 0.$ The Jacobian matrix of $F$ at $0$ has rank $r,$ so it has an invertible $r \times r$-submatrix. After changing the order of the coordinates, this is the submatrix in the first $r$ rows and columns. We write points of $\mathbb{R}^m$ as $(x, y)$ with $x \in \mathbb{R}^r$ and $y \in \mathbb{R}^{m-r},$ and
+
+$$
+F(x, y) = (Q(x, y), R(x, y))
+$$
+
+with $Q(x, y) \in \mathbb{R}^r$ and $R(x, y) \in \mathbb{R}^{n-r}.$ Then the matrix $\frac{\partial Q}{\partial x}(0, 0)$ is invertible.
+
+**The first chart.** Let $\varphi(x, y) = (Q(x, y), y).$ The Jacobian matrix of $\varphi$ at $0$ is
+
+$$
+\begin{pmatrix}
+\frac{\partial Q}{\partial x} & \frac{\partial Q}{\partial y} \\[0.3em]
+0 & I
+\end{pmatrix},
+$$
+
+and it is invertible. By the inverse function theorem, $\varphi$ is a diffeomorphism from a neighbourhood $U$ of $0$ to a neighbourhood of $0,$ and we may choose $U$ such that $\varphi(U)$ is an open cube $C.$ In this chart, the first component of $F$ is simply $x$:
+
+$$
+F(\varphi^{-1}(x, y)) = (x, \tilde{R}(x, y))
+$$
+
+for a smooth map $\tilde{R} \colon C \to \mathbb{R}^{n-r}.$
+
+**The rank is constant.** The Jacobian matrix of this map is
+
+$$
+\begin{pmatrix}
+I & 0 \\[0.2em]
+\frac{\partial \tilde{R}}{\partial x} & \frac{\partial \tilde{R}}{\partial y}
+\end{pmatrix}.
+$$
+
+It has rank $r$ at every point of $C.$ The first $r$ columns are already linearly independent. If $\frac{\partial \tilde{R}}{\partial y}$ were not $0$ at some point, then the rank would be bigger than $r$ there. So $\frac{\partial \tilde{R}}{\partial y} = 0$ on the whole cube, and $\tilde{R}(x, y)$ does not depend on $y.$ We write $\tilde{R}(x, y) = S(x).$
+
+**The second chart.** Now we have $F(\varphi^{-1}(x, y)) = (x, S(x)).$ Let $C' \subseteq \mathbb{R}^r$ be the cube of all $x$ that occur in $C,$ let $V = \{ (v, w) \in N : v \in C' \},$ and let
+
+$$
+\psi(v, w) = (v, w - S(v)).
+$$
+
+This is a diffeomorphism from $V$ to an open subset of $\mathbb{R}^n,$ with inverse $(v, w) \mapsto (v, w + S(v)).$ We have $F(U) \subseteq V$ and
+
+$$
+\begin{aligned}
+\psi(F(\varphi^{-1}(x, y))) &= (x, S(x) - S(x)) \\
+&= (x, 0).
+\end{aligned}
+$$
+:::
+
+For an immersion we have $r = m,$ and for a submersion $r = n.$ So we get two simple pictures.
+
+:::corollary{title="Normal forms"}
+Near every point and in suitable smooth charts,
+
+1. an immersion is the inclusion $x \mapsto (x, 0)$ of $\mathbb{R}^m$ into $\mathbb{R}^n,$
+2. a submersion is the projection $(x, y) \mapsto x$ from $\mathbb{R}^m$ to $\mathbb{R}^n.$
+:::
+
+How do we check that the rank is constant? If the rank is as big as possible, then this is not hard, because then it cannot jump.
+
+:::lemma{title="Full rank is stable"}
+If $dF_p$ is injective, then $dF_q$ is injective for all $q$ in a neighbourhood of $p.$ If $dF_p$ is surjective, then $dF_q$ is surjective for all $q$ in a neighbourhood of $p.$
+:::
+
+:::proof
+Let $k = \min(m, n).$ In both cases, the Jacobian matrix of $F$ at $p$ in some charts has rank $k,$ so it has a $k \times k$-submatrix with determinant different from $0.$ The determinant is a continuous function of the point, and so it is different from $0$ in a neighbourhood.
+:::
+
+So if we only know that $dF_p$ is injective or surjective at *one* point $p,$ then the normal form holds near this point.
+
+## What Submersions Can Do
+
+A projection has two nice properties. We can go back: from $x$ we can go to $(x, 0).$ And it sends open sets to open sets. Because of the normal form, every submersion has these properties as well.
+
+:::proposition{title="Properties of submersions"}
+Let $F \colon M \to N$ be a submersion.
+
+1. For every $p \in M$ there is a neighbourhood $V$ of $F(p)$ and a smooth map $\sigma \colon V \to M$ with $\sigma(F(p)) = p$ and $F \circ \sigma = \mathrm{id}_V.$ Such a map is called a *local section*.
+2. If $W \subseteq M$ is open, then $F(W)$ is open in $N.$
+:::
+
+:::proof
+1\. In the charts of the normal form with $\varphi(p) = 0,$ we take $\sigma(x) = (x, 0)$ for small $|x|.$
+
+2\. Let $q \in F(W),$ and choose $p \in W$ with $F(p) = q.$ Let $\sigma \colon V \to M$ be a local section with $\sigma(q) = p.$ Then $\sigma^{-1}(W)$ is a neighbourhood of $q,$ and every point $q'$ in it satisfies $q' = F(\sigma(q')) \in F(W).$
+:::
+
+The second property looks harmless, but it has a surprising consequence.
+
+:::corollary{title="Submersions from compact manifolds"}
+Let $F \colon M \to N$ be a submersion, where $M$ is compact and not empty and $N$ is connected. Then $F$ is surjective, and so $N$ is compact as well.
+:::
+
+:::proof
+The image $F(M)$ is open, because $F$ is a submersion. It is compact, because $M$ is compact, and so it is closed in the Hausdorff space $N.$ Since $N$ is connected and $F(M)$ is not empty, we have $F(M) = N.$
+:::
+
+For example, there is no submersion from a sphere to $\mathbb{R}^k$ if $k \geq 1.$ The shadow of a sphere must have an edge somewhere, no matter how we bend the sphere or the light.
+
+## Embeddings
+
+Now we turn to immersions. Near every point, an immersion puts a small piece of $M$ nicely into $N.$ But what does it do with the whole of $M$? Here are three immersions into the plane.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeCurvesStill.src} />
+  <img
+    src={threeCurves.src}
+    alt="A figure eight that crosses itself, a figure eight whose two ends come back to the middle, and a closed curve without crossings. A point moves along each of them"
+    width="720"
+    height="312"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 5. Three immersions into the plane. The curve in the middle is defined on an open interval, and its two ends come closer and closer to its own centre.*
+
+The first curve crosses itself: two different points have the same image. The second curve is more subtle. It is the map
+
+$$
+(-\pi, \pi) \to \mathbb{R}^2, \quad t \mapsto (\sin 2t, \sin t).
+$$
+
+It is injective, because the interval is open and the two ends never arrive. But if we only look at the image, then the ends come arbitrarily close to the centre, although they are far away from it in the interval. So the image, as a subset of the plane, looks different from an interval: near the centre it is a cross. We do not want this either.
+
+:::definition{title="Embedding"}
+A smooth map $F \colon M \to N$ is an *embedding* if it is an immersion and a homeomorphism from $M$ to its image $F(M)$ with the subspace topology.
+:::
+
+So an embedding is injective, and points of $M$ whose images are close to each other are close to each other in $M.$ The inclusion of the sphere $S^m$ into $\mathbb{R}^{m+1}$ is an embedding.
+
+:::example{title="A line that is too long"}
+In Part 3 we have wound a line around the torus with $\gamma(t) = (E(t), E(\alpha t)),$ where $E(t) = (\cos t, \sin t).$ This is an immersion. If $\alpha$ is irrational, it is also injective. But it is not an embedding.
+
+To see this, consider the points $\gamma(2\pi k) = (E(0), E(2\pi \alpha k))$ for $k = 0, 1, 2, \ldots$ They are infinitely many different points on a circle. Since the circle is compact, for every $\varepsilon > 0$ there are numbers $k < l$ such that $E(2\pi \alpha k)$ and $E(2\pi \alpha l)$ have a distance smaller than $\varepsilon.$ If we rotate the circle back, then we see that $E(2\pi \alpha (l - k))$ and $E(0)$ also have a distance smaller than $\varepsilon.$ So there are points $\gamma(2\pi k_j)$ with $k_j \geq 1$ that converge to $\gamma(0).$ But the numbers $2\pi k_j$ do not converge to $0.$
+:::
+
+In both examples, the problem comes from the ends of the line, which are "far away". If $M$ is compact, there is nothing far away.
+
+:::proposition{title="Compact manifolds"}
+If $M$ is compact, then every injective immersion $F \colon M \to N$ is an embedding.
+:::
+
+:::proof
+We have to show that the inverse $F(M) \to M$ is continuous. This means that $F$ sends closed subsets of $M$ to closed subsets of $F(M).$ Let $A \subseteq M$ be closed. Since $M$ is compact, $A$ is compact, and so $F(A)$ is compact. Since $N$ is Hausdorff, $F(A)$ is closed.
+:::
+
+And if we make $M$ smaller, then every immersion is an embedding. By the normal form, every $p \in M$ has a neighbourhood $U$ such that the restriction $F|_U$ is an embedding.
+
+## Every Compact Manifold Fits Into Some Space
+
+In Part 5 we said that nobody has told us where to put the projective plane. Our manifolds are abstract spaces, without a space around them. Can we always find one?
+
+If there is not enough room, things may cross. But with more room, we can lift the crossing apart.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={moreSpaceStill.src} />
+  <img
+    src={moreSpace.src}
+    alt="A figure eight is lifted into space and turns around. The two branches that crossed are now one above the other, while the shadow on the ground still crosses itself"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 6. The two dots lie over the same point of the shadow, but they are different points in space.*
+
+This gives us hope that there is always an embedding, if we only take enough dimensions. For compact manifolds, we have everything we need for the proof. The idea is simple: each chart puts a piece of $M$ into $\mathbb{R}^m,$ and we write *all charts at once* next to each other. The bump functions from Part 4 make sure that everything is defined on the whole of $M.$
+
+:::theorem{title="Embedding compact manifolds"}
+Let $M$ be a compact smooth manifold. Then there is an embedding of $M$ into $\mathbb{R}^k$ for some $k.$
+:::
+
+:::proof
+For every $p \in M$ there is a smooth chart $(U, \varphi)$ such that $\varphi(p) = 0$ and $\varphi(U)$ contains the closed ball with centre $0$ and radius $3.$ Let $B \subseteq U$ be the preimage of the open ball with radius $1.$ Since $M$ is compact, it is covered by finitely many of these sets $B.$ We call them $B_1, \ldots, B_l,$ and their charts $(U_1, \varphi_1), \ldots, (U_l, \varphi_l).$
+
+Let $H$ be the hill from Part 4, which is $1$ on the ball with radius $1$ and $0$ outside the ball with radius $2.$ As in Part 4, the function $\psi_i$ that is $H \circ \varphi_i$ on $U_i$ and $0$ outside of $U_i$ is smooth on $M.$ For the same reason, the map $\psi_i \varphi_i \colon M \to \mathbb{R}^m,$ which is $0$ outside of $U_i,$ is smooth. Now let
+
+$$
+\begin{aligned}
+&F \colon M \to \mathbb{R}^{lm + l}, \\
+&F = (\psi_1 \varphi_1, \ldots, \psi_l \varphi_l, \psi_1, \ldots, \psi_l).
+\end{aligned}
+$$
+
+**$F$ is injective.** Let $F(p) = F(q),$ and choose $i$ with $p \in B_i.$ Then $\psi_i(q) = \psi_i(p) = 1.$ In particular, $\psi_i(q) \neq 0,$ and so $q \in U_i.$ Now $\psi_i(p) \varphi_i(p) = \psi_i(q) \varphi_i(q)$ gives $\varphi_i(p) = \varphi_i(q),$ and hence $p = q.$
+
+**$F$ is an immersion.** Let $p \in M,$ and choose $i$ with $p \in B_i.$ On $B_i$ we have $\psi_i \varphi_i = \varphi_i.$ So if $dF_p(v) = 0,$ then $d(\varphi_i)_p(v) = 0.$ Since $\varphi_i$ is a diffeomorphism onto its image, it follows that $v = 0.$
+
+Since $M$ is compact, $F$ is an embedding by the last proposition.
+:::
+
+:::remark
+Our proof needs a lot of room. One can do much better: every smooth manifold of dimension $m \geq 1,$ compact or not, can be embedded into $\mathbb{R}^{2m}.$ This is a famous theorem of Whitney [[Whi44]](#whi44). For the projective plane this gives $\mathbb{R}^4,$ and you can find such an embedding in the exercises. It cannot be embedded into $\mathbb{R}^3.$
+:::
+
+So have we wasted our time with abstract manifolds, if all of them are subsets of some $\mathbb{R}^k$? No. There are many different embeddings, and none of them is better than the others. The abstract point of view shows us which properties belong to the manifold itself, and which only come from the way in which we have put it into space.
+
+## Outlook
+
+The normal forms tell us what happens near a point. For an immersion, the image is locally as flat as $\mathbb{R}^m \times \{0\}$ in $\mathbb{R}^n.$ For a submersion, the points with the same image form a flat piece as well. In the next post we turn this into a definition and study *submanifolds*. We will see that a single equation is often enough to describe a manifold, and we will use this to find many new examples.
+
+## Exercises
+
+:::exercise
+At which points is the map $\mathbb{R}^2 \to \mathbb{R}^2,$ $(x, y) \mapsto (x, y^2),$ a local diffeomorphism? Draw what it does to the plane.
+:::
+
+:::exercise
+Show that the composition of two immersions is an immersion, that the composition of two submersions is a submersion, and that the composition of two embeddings is an embedding.
+:::
+
+:::exercise
+Let $M$ be compact and not empty, let $N$ be connected, and let $m = n.$ Show that every immersion $M \to N$ is surjective. Conclude that there is no immersion $S^m \to \mathbb{R}^m$ for $m \geq 1.$
+:::
+
+:::exercise
+Let $F \colon M \to N$ be a surjective submersion, and let $G \colon N \to P$ be any map to a smooth manifold $P.$ Show that $G$ is smooth if and only if $G \circ F$ is smooth.
+:::
+
+:::exercise
+Show that the map
+
+$$
+\begin{aligned}
+(u, v) \mapsto \big( &(2 + \cos v) \cos u, \\
+&(2 + \cos v) \sin u, \; \sin v \big)
+\end{aligned}
+$$
+
+is an immersion $\mathbb{R}^2 \to \mathbb{R}^3,$ and that it gives an embedding of the torus $S^1 \times S^1$ into $\mathbb{R}^3.$
+:::
+
+:::exercise
+Consider the map $S^2 \to \mathbb{R}^4,$
+
+$$
+(x, y, z) \mapsto (x^2 - y^2, xy, xz, yz).
+$$
+
+Show that it gives an embedding of the projective plane $\mathbb{RP}^2$ into $\mathbb{R}^4.$
+:::
+
+:::exercise
+Let $F \colon M \to N$ be a smooth map. Show that $F$ is a submersion if and only if every $p \in M$ is in the image of a local section, that is, of a smooth map $\sigma \colon V \to M$ with $V \subseteq N$ open and $F \circ \sigma = \mathrm{id}_V.$
+:::
+
+## References
+
+- <span id="lee13">[Lee13]</span> J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218, Springer, 2013.
+- <span id="whi44">[Whi44]</span> H. Whitney, *The self-intersections of a smooth n-manifold in 2n-space*, Ann. of Math. (2) 45 (1944), 220–246.
