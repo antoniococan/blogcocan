@@ -1,0 +1,518 @@
+---
+title: "Smooth Manifolds - 5"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T02:00:00+02:00
+description: "Arrows without a space around them: velocities of curves, derivations, germs and coordinates, and why they are all the same."
+tags:
+  - mathematics
+  - differential-geometry
+featured: false
+draft: false
+---
+
+import withoutSpace from "./smooth-manifolds-5-figures/arrow-without-space-moving.svg";
+import withoutSpaceStill from "./smooth-manifolds-5-figures/arrow-without-space.svg";
+import curves from "./smooth-manifolds-5-figures/curves-with-one-velocity-moving.svg";
+import curvesStill from "./smooth-manifolds-5-figures/curves-with-one-velocity.svg";
+import arrowFunction from "./smooth-manifolds-5-figures/arrow-and-function-moving.svg";
+import arrowFunctionStill from "./smooth-manifolds-5-figures/arrow-and-function.svg";
+import germs from "./smooth-manifolds-5-figures/germs-moving.svg";
+import germsStill from "./smooth-manifolds-5-figures/germs.svg";
+import gridArrows from "./smooth-manifolds-5-figures/grid-arrows-moving.svg";
+import gridArrowsStill from "./smooth-manifolds-5-figures/grid-arrows.svg";
+import twoCharts from "./smooth-manifolds-5-figures/arrow-in-two-charts-moving.svg";
+import twoChartsStill from "./smooth-manifolds-5-figures/arrow-in-two-charts.svg";
+
+## Introduction
+
+In [Part 4](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-4/) we learned how to go from the local to the global. In [Part 3](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-3/) we learned what smooth maps are, but we have not differentiated them yet. The derivative of a map should tell us in which direction things move. So first we have to answer a simple question: what is a direction on a manifold?
+
+We follow the third chapter of Lee's *Introduction to Smooth Manifolds* [[Lee13]](#lee13). As always, $M$ is a smooth manifold of dimension $m,$ $p$ is a point of $M,$ and neighbourhoods are open.
+
+## Arrows Without A Space Around
+
+On a sphere in $\mathbb{R}^3$ the answer is easy. At every point there is a tangent plane, and a direction is an arrow in this plane.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={withoutSpaceStill.src} />
+  <img
+    src={withoutSpace.src}
+    alt="A plane rolls over a sphere and carries an arrow. Then the plane fades away and only the sphere, a point and a faint arrow remain"
+    width="720"
+    height="340"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. The tangent plane needs the space around the sphere. What is left if we take this space away?*
+
+But the arrow does not lie *in* the sphere. It points out into the space around it. A manifold has no space around it. The projective plane, for example, was built by gluing points together, and nobody told us where to put it.
+
+So we need a definition of an arrow that only uses the manifold itself. We will find four of them. They look very different, and in the end they are all the same.
+
+## Velocities Of Curves
+
+What we can do on a manifold is to walk. A *smooth curve through* $p$ is a smooth map $\gamma \colon (-\varepsilon, \varepsilon) \to M$ with $\gamma(0) = p,$ where $\varepsilon > 0.$ When we pass $p,$ we have a certain direction and a certain speed. The idea is that an arrow at $p$ is exactly this: the velocity of a curve.
+
+Of course, many curves have the same velocity.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={curvesStill.src} />
+  <img
+    src={curves.src}
+    alt="Three curves pass through the same point of a sphere at the same time. On the right the same curves in a chart, where they have the same arrow at the point"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. Three different curves with the same velocity at the point.*
+
+In a chart, a curve is a curve in $\mathbb{R}^m,$ and there we know what its velocity is. So we can compare curves.
+
+:::definition{title="Velocity"}
+Two smooth curves $\gamma_1, \gamma_2$ through $p$ *have the same velocity at* $p$ if
+
+$$
+(\varphi \circ \gamma_1)'(0) = (\varphi \circ \gamma_2)'(0)
+$$
+
+for a smooth chart $(U, \varphi)$ around $p.$ This is an equivalence relation. The equivalence class $[\gamma]$ of a curve $\gamma$ is called its *velocity* at $p.$
+:::
+
+As so often, we have to check that the chart does not matter.
+
+:::lemma{title="The chart does not matter"}
+If two curves through $p$ have the same velocity in one smooth chart around $p,$ then they have the same velocity in every smooth chart around $p.$
+:::
+
+:::proof
+Let $(U, \varphi)$ and $(V, \psi)$ be smooth charts around $p,$ and let $J$ be the Jacobian matrix of the transition map $\psi \circ \varphi^{-1}$ at $\varphi(p).$ Near $0$ we have
+
+$$
+\psi \circ \gamma = (\psi \circ \varphi^{-1}) \circ (\varphi \circ \gamma),
+$$
+
+and the chain rule gives $(\psi \circ \gamma)'(0) = J \, (\varphi \circ \gamma)'(0).$ So if $(\varphi \circ \gamma)'(0)$ is the same for two curves, then $(\psi \circ \gamma)'(0)$ is the same as well.
+:::
+
+This is the most intuitive way to think of an arrow on a manifold. But it has a weakness. We want to add arrows, and it is not clear how to add two curves, because we cannot add points of $M.$ We could do it in a chart, but then we would have to check again that the chart does not matter. So let us look for a definition where this is easier.
+
+## An Arrow Differentiates Functions
+
+Let us walk along a curve $\gamma$ on the sphere, and let $f$ be the height. While we walk, the height changes.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={arrowFunctionStill.src} />
+  <img
+    src={arrowFunction.src}
+    alt="A point moves on a sphere with an arrow that shows its velocity. On the right the graph of its height with the tangent line"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. The height $f$ of the moving point $\gamma(t),$ as a function of the time $t.$*
+
+How fast does it change at $p$? We differentiate the function $f \circ \gamma,$ which is an ordinary function of one variable. In a chart $(U, \varphi)$ around $p$ the chain rule gives
+
+$$
+(f \circ \gamma)'(0) = \sum_{i=1}^m \frac{\partial (f \circ \varphi^{-1})}{\partial x^i}(\varphi(p)) \, w^i,
+$$
+
+where $w = (\varphi \circ \gamma)'(0).$ So the answer depends only on the velocity of $\gamma$ and not on the rest of the curve. In other words, every arrow gives us a map
+
+$$
+C^\infty(M) \to \mathbb{R}, \quad f \mapsto (f \circ \gamma)'(0).
+$$
+
+This map is linear, and by the product rule it satisfies
+
+$$
+\begin{aligned}
+(fg \circ \gamma)'(0) = {} & f(p) \, (g \circ \gamma)'(0) \\
+& + g(p) \, (f \circ \gamma)'(0).
+\end{aligned}
+$$
+
+Now comes a trick that is very common in mathematics. We take these properties and turn them into the definition.
+
+:::definition{title="Tangent Vector"}
+A *tangent vector* at $p$ is a linear map $v \colon C^\infty(M) \to \mathbb{R}$ with
+
+$$
+v(fg) = f(p) \, v(g) + g(p) \, v(f)
+$$
+
+for all $f, g \in C^\infty(M).$ Such a map is also called a *derivation* at $p.$ The set of all tangent vectors at $p$ is called the *tangent space* of $M$ at $p$ and is denoted by $T_pM.$
+:::
+
+This definition has no charts and no equivalence classes. And it is clear how to add two tangent vectors: $(v + w)(f) = v(f) + w(f).$ In this way $T_pM$ is a real vector space.
+
+For a smooth curve $\gamma$ through $p$ we write $\gamma'(0) \in T_pM$ for the tangent vector $f \mapsto (f \circ \gamma)'(0).$
+
+The price is that we do not see the arrow any more. Is every derivation really the velocity of a curve? Or have we added some strange objects that nobody wanted? We will answer this soon. First, let us see how much follows from the product rule alone.
+
+:::lemma{title="First properties"}
+Let $v \in T_pM$ and $f, g \in C^\infty(M).$
+
+1. If $f$ is constant, then $v(f) = 0.$
+2. If $f(p) = g(p) = 0,$ then $v(fg) = 0.$
+3. If $f = g$ on a neighbourhood of $p,$ then $v(f) = v(g).$
+:::
+
+:::proof
+1\. For the constant function $1$ we get $v(1) = v(1 \cdot 1) = v(1) + v(1),$ and so $v(1) = 0.$ By linearity, $v(c) = c \, v(1) = 0$ for every constant $c.$
+
+2\. This is the product rule with $f(p) = g(p) = 0.$
+
+3\. Let $h = f - g,$ and let $U$ be a neighbourhood of $p$ where $h = 0.$ By Part 4 there is a bump function $\psi$ with $\psi(p) = 1$ and support in $U.$ Then $\psi h = 0$ everywhere, and therefore
+
+$$
+\begin{aligned}
+0 = v(\psi h) &= \psi(p) \, v(h) + h(p) \, v(\psi) \\
+&= v(h).
+\end{aligned}
+$$
+
+By linearity, $v(f) = v(g).$
+:::
+
+## Only What Happens Near The Point Matters
+
+The third property says that a tangent vector at $p$ does not see what a function does far away from $p.$ Three functions can be very different and still be the same for all tangent vectors at $p.$
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={germsStill.src} />
+  <img
+    src={germs.src}
+    alt="The graphs of three functions that are equal near a point and different far away. The picture zooms in until only one graph is left"
+    width="720"
+    height="318"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. Three functions with the same germ at the point in the middle.*
+
+The part of a function that is left when we zoom in further and further has a beautiful name.
+
+:::definition{title="Germ"}
+Consider all smooth functions $f \colon U \to \mathbb{R},$ where $U$ is a neighbourhood of $p.$ Two of them are equivalent if they are equal on some neighbourhood of $p.$ The equivalence class of $f$ is called the *germ* of $f$ at $p$ and is denoted by $[f]_p.$ The set of all germs at $p$ is denoted by $C^\infty_p(M).$
+:::
+
+We can add and multiply germs, because we can do this with functions on a common neighbourhood. A germ also has a value at $p,$ namely $[f]_p(p) = f(p).$ So it makes sense to speak of derivations of germs. These are linear maps $w \colon C^\infty_p(M) \to \mathbb{R}$ that satisfy the product rule.
+
+:::proposition{title="Functions or germs"}
+For every tangent vector $v \in T_pM$ there is exactly one derivation $\hat{v} \colon C^\infty_p(M) \to \mathbb{R}$ with $\hat{v}([f]_p) = v(f)$ for all $f \in C^\infty(M).$ The map $v \mapsto \hat{v}$ is an isomorphism from $T_pM$ to the vector space of derivations of $C^\infty_p(M).$
+:::
+
+:::proof
+Let $f \colon U \to \mathbb{R}$ be smooth on a neighbourhood $U$ of $p.$ We first show that there is a function $\tilde{f} \in C^\infty(M)$ with the same germ at $p.$ By Part 4 there is a bump function $\psi$ that is $1$ near $p$ and has its support in $U.$ Let $\tilde{f} = \psi f$ on $U$ and $\tilde{f} = 0$ on $M \setminus \operatorname{supp} \psi.$ This function is smooth, and it is equal to $f$ near $p.$
+
+So $\hat{v}$ has to satisfy $\hat{v}([f]_p) = v(\tilde{f}),$ and there is at most one such map. We take this as the definition. It does not depend on the choice of $\tilde{f},$ because any two choices are equal near $p,$ and $v$ has the same value on them. The map $\hat{v}$ is linear and satisfies the product rule, because $\tilde{f} + \tilde{g}$ and $\tilde{f} \tilde{g}$ have the same germs as $f + g$ and $fg.$
+
+The map $v \mapsto \hat{v}$ is linear. Conversely, every derivation $w$ of $C^\infty_p(M)$ gives a tangent vector $v(f) = w([f]_p),$ and then $\hat{v} = w.$ If $\hat{v} = 0,$ then $v = 0.$ So the map is bijective.
+:::
+
+This has two useful consequences. First, we can apply a tangent vector at $p$ to functions that are only defined near $p.$ We simply write $v(f)$ for $\hat{v}([f]_p).$ Second, if $U \subseteq M$ is open and $p \in U,$ then $U$ and $M$ have the same germs at $p,$ and so
+
+$$
+T_pU = T_pM.
+$$
+
+:::remark
+On complex manifolds there are no bump functions, and there may be very few functions that are defined everywhere. There one has to use germs from the beginning. For smooth manifolds, both ways are equally good, thanks to Part 4.
+:::
+
+## A Basis
+
+Now we want to calculate. Let $(U, \varphi)$ be a smooth chart around $p.$ We write $x^1, \ldots, x^m$ for its coordinates, so that $\varphi = (x^1, \ldots, x^m)$ with smooth functions $x^i \colon U \to \mathbb{R}.$ It is usual to write these indices at the top. They are not powers.
+
+The chart gives us a grid on $U,$ and through $p$ there are $m$ grid lines. We walk along each of them with speed $1$ in the chart.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={gridArrowsStill.src} />
+  <img
+    src={gridArrows.src}
+    alt="A bent grid on a sphere and a straight grid in a chart. A point moves, and two arrows at the point follow the lines of the grid"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 5. The two arrows are the velocities of the two grid lines through the point.*
+
+The arrow in the direction $i$ differentiates a function in the direction $x^i.$ So we give it the name of a partial derivative.
+
+:::definition{title="Coordinate Vectors"}
+For $i = 1, \ldots, m$ the *coordinate vector* $\frac{\partial}{\partial x^i}\big|_p \in T_pM$ is given by
+
+$$
+\frac{\partial}{\partial x^i}\bigg|_p f = \frac{\partial (f \circ \varphi^{-1})}{\partial x^i}(\varphi(p)).
+$$
+:::
+
+This is a tangent vector by the product rule in $\mathbb{R}^m.$ Now we come to the heart of this post. We show that there are no other tangent vectors than the ones we expect. For this we need one fact from calculus.
+
+:::lemma{title="A first-order Taylor formula"}
+Let $B \subseteq \mathbb{R}^m$ be an open ball with centre $a,$ and let $g \colon B \to \mathbb{R}$ be smooth. Then there are smooth functions $g_1, \ldots, g_m \colon B \to \mathbb{R}$ with
+
+$$
+g(x) = g(a) + \sum_{i=1}^m (x^i - a^i) \, g_i(x)
+$$
+
+and $g_i(a) = \frac{\partial g}{\partial x^i}(a).$
+:::
+
+:::proof
+For $x \in B$ the segment from $a$ to $x$ lies in $B.$ By the fundamental theorem of calculus and the chain rule,
+
+$$
+\begin{aligned}
+&g(x) - g(a) \\
+&= \int_0^1 \frac{d}{dt} \, g(a + t(x - a)) \, dt \\
+&= \sum_{i=1}^m (x^i - a^i) \, g_i(x),
+\end{aligned}
+$$
+
+where
+
+$$
+g_i(x) = \int_0^1 \frac{\partial g}{\partial x^i}(a + t(x - a)) \, dt.
+$$
+
+These functions are smooth, because we may differentiate under the integral sign. For $x = a$ we integrate a constant and get $g_i(a) = \frac{\partial g}{\partial x^i}(a).$
+:::
+
+:::theorem{title="A basis of the tangent space"}
+Let $(U, \varphi)$ be a smooth chart around $p$ with coordinates $x^1, \ldots, x^m.$ Then the coordinate vectors
+
+$$
+\frac{\partial}{\partial x^1}\bigg|_p, \; \ldots, \; \frac{\partial}{\partial x^m}\bigg|_p
+$$
+
+form a basis of $T_pM,$ and every $v \in T_pM$ can be written as
+
+$$
+v = \sum_{i=1}^m v(x^i) \, \frac{\partial}{\partial x^i}\bigg|_p.
+$$
+
+In particular, $T_pM$ has the same dimension as $M.$
+:::
+
+:::proof
+Since only germs matter, we may make $U$ smaller and assume that $\varphi(U)$ is an open ball with centre $a = \varphi(p).$ Let $f \in C^\infty(M).$ We apply the lemma to $g = f \circ \varphi^{-1}$ and go back to $U$ with $\varphi.$ This gives smooth functions $f_i = g_i \circ \varphi$ on $U$ with
+
+$$
+f = f(p) + \sum_{i=1}^m (x^i - a^i) \, f_i.
+$$
+
+Now we apply $v.$ The constant $f(p)$ gives $0.$ The function $x^i - a^i$ is $0$ at $p,$ and $v(x^i - a^i) = v(x^i).$ So by the product rule
+
+$$
+\begin{aligned}
+v(f) &= \sum_{i=1}^m v(x^i) \, f_i(p) \\
+&= \sum_{i=1}^m v(x^i) \, \frac{\partial}{\partial x^i}\bigg|_p f.
+\end{aligned}
+$$
+
+This is the formula for $v,$ and so the coordinate vectors span $T_pM.$
+
+They are linearly independent: if $\sum_i c^i \frac{\partial}{\partial x^i}\big|_p = 0,$ then we apply this to the function $x^j.$ The partial derivative of $x^j$ in the direction $x^i$ is $1$ for $i = j$ and $0$ otherwise, and we get $c^j = 0.$
+:::
+
+The numbers $v^i = v(x^i)$ are called the *components* of $v$ in the chart. So a tangent vector is determined by what it does with the $m$ coordinate functions.
+
+:::remark
+Here it matters that our functions are smooth. The function $g_i$ in the lemma has one derivative less than $g.$ For smooth functions this is no problem. But if we used functions with only $k$ continuous derivatives, where $1 \leq k < \infty,$ the proof would break down, and in fact the space of derivations would have infinite dimension.
+:::
+
+## The Same Arrow In Two Charts
+
+The components of a tangent vector depend on the chart. Here is one arrow at a point of the sphere, seen in the two stereographic projections.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoChartsStill.src} />
+  <img
+    src={twoCharts.src}
+    alt="A turning arrow on a sphere in the middle. On the left and on the right the same arrow in two charts, where it turns in opposite directions"
+    width="720"
+    height="324"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 6. One arrow on the sphere, and what we see in the two stereographic projections.*
+
+The arrow is the same, but the numbers are different. How do we get from one to the other? Let $\varphi = (x^1, \ldots, x^m)$ and $\psi = (y^1, \ldots, y^m)$ be two smooth charts around $p.$ We apply the last theorem in the chart $\psi$ to the tangent vector $\frac{\partial}{\partial x^j}\big|_p$ and get
+
+$$
+\frac{\partial}{\partial x^j}\bigg|_p = \sum_{i=1}^m \frac{\partial y^i}{\partial x^j}(p) \, \frac{\partial}{\partial y^i}\bigg|_p.
+$$
+
+Here $\frac{\partial y^i}{\partial x^j}(p)$ means $\frac{\partial}{\partial x^j}\big|_p \, y^i.$ These numbers form the Jacobian matrix of the transition map $\psi \circ \varphi^{-1}$ at $\varphi(p).$
+
+:::proposition{title="Change of coordinates"}
+If $v \in T_pM$ has the components $v^1, \ldots, v^m$ in the chart $\varphi$ and $w^1, \ldots, w^m$ in the chart $\psi,$ then
+
+$$
+w^i = \sum_{j=1}^m \frac{\partial y^i}{\partial x^j}(p) \, v^j
+$$
+
+for $i = 1, \ldots, m.$
+:::
+
+:::proof
+We have $w^i = v(y^i) = \sum_j v^j \frac{\partial}{\partial x^j}\big|_p \, y^i.$
+:::
+
+Physicists often take this rule as the definition: a vector is something that transforms like a vector. We can make this precise.
+
+:::definition{title="Vectors In Coordinates"}
+Consider all pairs $(\varphi, v),$ where $\varphi$ is a smooth chart around $p$ and $v \in \mathbb{R}^m.$ Two pairs $(\varphi, v)$ and $(\psi, w)$ are equivalent if $w = J v,$ where $J$ is the Jacobian matrix of $\psi \circ \varphi^{-1}$ at $\varphi(p).$ An equivalence class is called a *vector in coordinates* at $p.$
+:::
+
+This is an equivalence relation by the chain rule. Every class contains exactly one pair for each chart.
+
+## They Are All The Same
+
+We now have four definitions of an arrow at $p$: velocities of curves, derivations of functions, derivations of germs, and vectors in coordinates.
+
+:::theorem{title="Four ways to see a tangent vector"}
+The following maps are bijective.
+
+1. From the velocities of curves to $T_pM$: $[\gamma] \mapsto \gamma'(0).$
+2. From $T_pM$ to the derivations of $C^\infty_p(M)$: $v \mapsto \hat{v}.$
+3. From the vectors in coordinates to $T_pM$: the class of $(\varphi, v)$ is mapped to $\sum_{i} v^i \frac{\partial}{\partial x^i}\big|_p,$ where $x^1, \ldots, x^m$ are the coordinates of $\varphi.$
+:::
+
+:::proof
+We have already shown the second statement.
+
+For the third statement, the change of coordinates shows that equivalent pairs are mapped to the same tangent vector. If we fix a chart $\varphi,$ then every class contains exactly one pair $(\varphi, v),$ and the map is bijective because the coordinate vectors are a basis.
+
+For the first statement, fix a chart $\varphi.$ We have seen that
+
+$$
+\gamma'(0) = \sum_{i=1}^m w^i \, \frac{\partial}{\partial x^i}\bigg|_p
+$$
+
+with $w = (\varphi \circ \gamma)'(0).$ So the map is well defined, and it is injective, because $\gamma'(0)$ determines $w,$ and $w$ determines the class $[\gamma].$ It is surjective, because for every $w \in \mathbb{R}^m$ the curve $\gamma(t) = \varphi^{-1}(\varphi(p) + tw),$ which is defined for small $|t|,$ has the velocity $w$ in the chart $\varphi.$
+:::
+
+So nothing strange has been added. *Every* derivation is the velocity of a curve. And now we also know how to add the velocities of curves.
+
+From now on we do not distinguish between these four descriptions. We use whichever is best for what we are doing:
+
+- we *think* with curves,
+- we *prove* with derivations,
+- we *calculate* with coordinates.
+
+The notation $\frac{\partial}{\partial x^i}\big|_p$ contains all of this. It is the velocity of a grid line, it differentiates functions, and it is a basis vector.
+
+## One Example, Three Ways
+
+Let us take the sphere $S^2 \subseteq \mathbb{R}^3$ with the point $p = (1, 0, 0)$ and the curve
+
+$$
+\gamma(t) = (\cos t, 0, \sin t),
+$$
+
+which goes straight up from the equator. Let $v = \gamma'(0)$ be its velocity, and let $f(x, y, z) = xz.$ What is $v(f)$?
+
+**With the curve.** We have $f(\gamma(t)) = \cos t \sin t.$ The derivative at $0$ is $\cos^2 0 - \sin^2 0 = 1.$
+
+**With the product rule.** From the curve we only need that $v(z) = 1,$ because $z(\gamma(t)) = \sin t.$ On the sphere we have $x^2 + y^2 + z^2 = 1.$ We apply $v$ to both sides and get
+
+$$
+2x(p) v(x) + 2y(p) v(y) + 2z(p) v(z) = 0.
+$$
+
+Since $p = (1, 0, 0),$ this means that $v(x) = 0.$ Therefore
+
+$$
+\begin{aligned}
+v(xz) &= x(p) \, v(z) + z(p) \, v(x) \\
+&= 1 \cdot 1 + 0 \cdot 0 = 1.
+\end{aligned}
+$$
+
+**With coordinates.** The stereographic projection from the north pole is $\varphi_N(x, y, z) = \frac{2}{1 - z}(x, y).$ We call its coordinates $u^1$ and $u^2.$ Then $\varphi_N(p) = (2, 0)$ and
+
+$$
+\varphi_N(\gamma(t)) = \left( \frac{2 \cos t}{1 - \sin t}, \, 0 \right).
+$$
+
+The derivative at $0$ is $(2, 0),$ and so $v = 2 \, \frac{\partial}{\partial u^1}\big|_p.$ With $s = (u^1)^2 + (u^2)^2$ the inverse of the projection gives
+
+$$
+x = \frac{4u^1}{s + 4}, \quad z = \frac{s - 4}{s + 4}.
+$$
+
+At the point $(2, 0)$ we have $x = 1,$ $z = 0$ and $\frac{\partial z}{\partial u^1} = \frac{8 \cdot 2u^1}{(s + 4)^2} = \frac{1}{2}.$ So the derivative of $xz$ in the direction $u^1$ is $1 \cdot \frac{1}{2} + 0 = \frac{1}{2},$ and
+
+$$
+v(f) = 2 \cdot \tfrac{1}{2} = 1.
+$$
+
+Three ways, and the same number.
+
+## Outlook
+
+We now know what an arrow on a manifold is. In the next post we send arrows from one manifold to another. A smooth map $F \colon M \to N$ moves curves in $M$ to curves in $N,$ and so it also moves their velocities. This gives a linear map $T_pM \to T_{F(p)}N,$ the *differential* of $F.$ It is the derivative that we have been looking for.
+
+## Exercises
+
+:::exercise
+Let $v \in T_pM$ and $f \in C^\infty(M).$ Show that $v(f^k) = k \, f(p)^{k-1} \, v(f)$ for $k = 1, 2, \ldots$
+:::
+
+:::exercise
+Suppose that $f \in C^\infty(M)$ has a local maximum at $p.$ Show that $v(f) = 0$ for all $v \in T_pM.$
+:::
+
+:::exercise
+On $\mathbb{R}^2 \setminus \{0\}$ consider polar coordinates $x = r \cos \theta,$ $y = r \sin \theta$ near a point $p.$ Write $\frac{\partial}{\partial r}\big|_p$ and $\frac{\partial}{\partial \theta}\big|_p$ in terms of $\frac{\partial}{\partial x}\big|_p$ and $\frac{\partial}{\partial y}\big|_p,$ and draw them.
+:::
+
+:::exercise
+On $\mathbb{R}^2$ consider the usual coordinates $(x, y)$ and the coordinates $(u, w)$ with $u = x$ and $w = y - x.$ Show that $\frac{\partial}{\partial u}\big|_p \neq \frac{\partial}{\partial x}\big|_p,$ although $u = x.$ So a coordinate vector depends on *all* the coordinates. Can you see why from the grid lines?
+:::
+
+:::exercise
+Let $p \in S^m \subseteq \mathbb{R}^{m+1}.$ Show that a vector $w \in \mathbb{R}^{m+1}$ is the ordinary velocity $\gamma'(0)$ of a smooth curve $\gamma$ in $S^m$ through $p$ if and only if $w$ is orthogonal to $p.$ So we get back the tangent plane from the beginning. *Hint:* for $|w| = 1$ consider $\cos(t) \, p + \sin(t) \, w.$
+:::
+
+:::exercise
+Let $M$ and $N$ be smooth manifolds, $p \in M$ and $q \in N.$ Use curves to find a natural bijection from $T_{(p,q)}(M \times N)$ to $T_pM \times T_qN,$ and show that it is linear.
+:::
+
+:::exercise
+Let $\mathfrak{m}_p \subseteq C^\infty_p(M)$ be the set of all germs with value $0$ at $p,$ and let $\mathfrak{m}_p^2$ be the set of all finite sums of products of two such germs. Show that every derivation of $C^\infty_p(M)$ is $0$ on $\mathfrak{m}_p^2,$ and that restricting it to $\mathfrak{m}_p$ gives an isomorphism
+
+$$
+T_pM \cong (\mathfrak{m}_p / \mathfrak{m}_p^2)^*,
+$$
+
+where the star denotes the dual space. This is a fifth way to see a tangent vector, and the one that is used in algebraic geometry.
+:::
+
+## References
+
+- <span id="lee13">[Lee13]</span> J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218, Springer, 2013.
