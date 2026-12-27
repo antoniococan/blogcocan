@@ -1,0 +1,161 @@
+---
+title: "What Waves Reveal - 5"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-27T22:00:00+02:00
+description: "How do waves move through a solid? Hooke's law, the stiffness tensor and the Christoffel matrix, and why there are two waves in every direction."
+tags:
+  - mathematics
+  - research
+  - waves
+  - exposition
+featured: false
+draft: false
+---
+
+## Introduction
+
+Put your ear on a table and let somebody knock on the other end. You hear the knock through the wood. A wave has moved through a solid, and the wood has moved with it, only so little that you cannot see it.
+
+In this post we find out how this works. It is the most mathematical post so far, but the reward is worth it: we will finally understand why the shape in the first post has two parts.
+
+To keep things simple, our solid is flat. Imagine a thin sheet in which everything happens in the plane.
+
+## Every point can move
+
+A point on a rope moves up and down, so one number tells us where it is. A point in a sheet can move in any direction. So we need a *vector* with two components:
+
+$$
+u = (u_1, u_2).
+$$
+
+It is called the *displacement*. It tells us how far, and in which direction, a point has moved away from its place of rest. It depends on the point $x = (x_1, x_2)$ and on the time $t$.
+
+![A square sheet with a grid at rest, and the same sheet deformed. A golden point shows how far one point has moved](./what-waves-reveal-5-figures/displacement.svg)
+
+## Stretching and shearing
+
+If the whole sheet moves to the left, every point has a displacement, but nothing is deformed. The material does not care. It only pushes back when neighbouring points move *differently*. This is why derivatives appear. The deformation is described by the *strain*:
+
+$$
+e_{kl} = \frac{1}{2} \left( \frac{\partial u_l}{\partial x_k} + \frac{\partial u_k}{\partial x_l} \right).
+$$
+
+In the plane there are only three kinds of deformation, and all others are combinations of them:
+
+![Three deformed squares. The first is stretched sideways, the second upwards, and the third is sheared into a rhombus](./what-waves-reveal-5-figures/three-deformations.svg)
+
+The first is $e_{11}$, the second is $e_{22}$, and the third is $e_{12}$, which is the same as $e_{21}$.
+
+## The material pushes back
+
+If you pull a spring twice as far, it pulls back with twice the force. This is *Hooke's law*, and Robert Hooke published it in 1678. A solid does the same, except that both the deformation and the force have several components. The force inside the material is called the *stress* $\sigma_{ij}$, and Hooke's law becomes
+
+$$
+\sigma_{ij} = \sum_{k,l} c_{ijkl} \, e_{kl}.
+$$
+
+The numbers $c_{ijkl}$ are the *stiffness tensor* from the last post. The four indices look frightening, but they have a simple meaning. The number $c_{ijkl}$ answers the question: if I deform the material in the way $kl$, how much force do I get of the kind $ij$?
+
+In the plane, four indices with two values each give $2^4 = 16$ numbers. But many of them are equal, because
+
+$$
+c_{ijkl} = c_{jikl} = c_{klij}.
+$$
+
+What remains are six numbers, exactly as in the table in the last post.
+
+In an anisotropic material, strange things can happen. Pull on it, and it does not only become longer, it also tilts!
+
+![Two squares that are pulled upwards. The isotropic one becomes longer and thinner, the other one becomes longer and tilts to the side](./what-waves-reveal-5-figures/pulled-upwards.svg)
+
+The material on the right is the one that belongs to the strange shape in the first post. We will keep it as our example and call it *our material*.
+
+## The elastic wave equation
+
+Now we only need Newton: mass times acceleration equals force. The mass is the density $\rho$, and the force comes from the differences in the stress. Together with Hooke's law this gives the *elastic wave equation*:
+
+$$
+\rho \frac{\partial^2 u_i}{\partial t^2} = \sum_{j,k,l} \frac{\partial}{\partial x_j} \left( c_{ijkl} \frac{\partial u_l}{\partial x_k} \right).
+$$
+
+There is one equation for $i = 1$ and one for $i = 2$.
+
+From now on our material is homogeneous, so $\rho$ and $c_{ijkl}$ are constant. Then we can divide by the density and write
+
+$$
+a_{ijkl} = \frac{c_{ijkl}}{\rho}.
+$$
+
+This is the *reduced stiffness tensor*. The equation becomes
+
+$$
+\frac{\partial^2 u_i}{\partial t^2} = \sum_{j,k,l} a_{ijkl} \frac{\partial^2 u_l}{\partial x_j \partial x_k}.
+$$
+
+Look closely, because there is a first answer to our inverse problem here. The density and the stiffness only appear together, as a quotient. If a material becomes twice as heavy and at the same time twice as stiff, its waves do not change at all. So the speed of the waves can never give us $\rho$ and $c_{ijkl}$ separately. The best that we can hope for is $a_{ijkl}.$
+
+## The trick again
+
+You know what comes now: we put in a plane wave. But this time the points can move in any direction, so the wave needs a vector $q$ that says in which direction they shake:
+
+$$
+u(x, t) = q \cos(k_1 x_1 + k_2 x_2 - \omega t).
+$$
+
+The vector $q$ is called the *polarization*. The derivatives disappear once more. After dividing by $\omega^2$, only the quotients $k_1 / \omega$ and $k_2 / \omega$ are left. In the last two posts we called them $p_1$ and $p_2$. From now on I write $\xi_1$ and $\xi_2,$ as in my papers. The vector $\xi = (\xi_1, \xi_2)$ is called the *slowness vector*, because it is long when the wave is slow.
+
+What is left of the elastic wave equation is
+
+$$
+\Gamma(\xi) \, q = q,
+$$
+
+where $\Gamma(\xi)$ is a matrix with the entries
+
+$$
+\Gamma_{il}(\xi) = \sum_{j,k} a_{ijkl} \, \xi_j \xi_k.
+$$
+
+It is called the *Christoffel matrix*. For our material it is
+
+$$
+\Gamma(\xi) =
+\begin{pmatrix}
+\xi_1^2 + \xi_2^2 & \xi_1 \xi_2 + \xi_2^2 \\[4pt]
+\xi_1 \xi_2 + \xi_2^2 & \xi_1^2 + 2 \xi_1 \xi_2 + \frac{3}{2} \xi_2^2
+\end{pmatrix}.
+$$
+
+The whole physics of the material is now in this one matrix!
+
+## Two waves in every direction
+
+Choose a direction, that is, a vector $n$ of length one. A wave with speed $v$ in this direction has the slowness vector $\xi = n / v$. Put this into the equation above, and multiply by $v^2$:
+
+$$
+\Gamma(n) \, q = v^2 q.
+$$
+
+This is an eigenvalue problem! The eigenvalues are the squares of the speeds, and the eigenvectors are the polarizations.
+
+The matrix $\Gamma(n)$ is symmetric and has two rows and two columns. So it has two eigenvalues, and because the material is stiff, both of them are positive. That is why there are *two* waves in every direction, usually with different speeds. And the eigenvectors of a symmetric matrix can be chosen at a right angle to each other. So the two waves shake at a right angle to each other as well.
+
+![Two boxes with the same wave direction. In the first the golden point shakes steeply upwards, in the second it shakes at a right angle to that](./what-waves-reveal-5-figures/two-movements.svg)
+
+These are the two waves of our material in the direction of the green arrow. The golden arrows show how the points shake. In an isotropic material, one wave would shake exactly along its direction and the other exactly across it. These are the longitudinal and the transverse wave from the third post. In our material, both of them shake at a slant.
+
+## Why the shape has two parts
+
+Now we can draw the complete shape. In every direction we mark two points, one for each wave, at the distance $1/v$ from the centre.
+
+![On the left two circles, on the right the shape of our material. Small lines on both parts show how the points shake](./what-waves-reveal-5-figures/two-parts.svg)
+
+The golden part belongs to the faster wave and the green part to the slower one. The small lines show the polarization. In the isotropic material, the shape consists of two circles. The wave on the inner circle is longitudinal and the wave on the outer circle is transverse.
+
+On the right is the shape from the first post, and now we know what it is. It is the *slowness surface* of our material. In the plane it is really a curve, but the name stays the same. The two parts are the two waves, and where they meet, both waves have the same speed.
+
+## What comes next
+
+One question is still open. In the first post I claimed that this shape is given by a single polynomial equation. You may already see where it is hiding.
+
+But first we look at a very different kind of wave, one that needs no material at all. In the next post we ask: how does light move through a crystal?
