@@ -323,6 +323,11 @@ body :is(.toc-side, .toc-popover) {
     hyphenate-limit-chars: 7 3 3;
   }
 
+  #article .figure-caption {
+    text-align: center;
+    hyphens: none;
+  }
+
   #article .theorem-env > p:first-child {
     text-align: start;
   }
@@ -351,4 +356,19 @@ html[data-theme="dark"] .series-box > summary {
 
 .senli-footer {
   border-top: 2px solid var(--gold);
+}
+
+/* A picture that was clicked: above the menu bar, on its own paper. Drawings
+   stay sharp at any size, so they may fill the window. */
+body > [role="dialog"][aria-modal="true"] {
+  z-index: 10010;
+
+  > img {
+    padding: 12px;
+    background: #fdfaf3;
+  }
+
+  > img[src*=".svg"] {
+    width: min(90dvw, 1100px);
+  }
 }

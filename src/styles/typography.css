@@ -48,9 +48,8 @@
     }
 
     img {
-      @apply mx-auto border;
-      border-color: var(--accent);
-      border-radius: 14px;
+      @apply mx-auto border-none;
+      border-radius: 0;
     }
 
     img[role="button"] {
@@ -124,9 +123,49 @@
     }
   }
 
-  /* Many diagrams use black text, so keep them on a light background */
+  /* ===== Pictures ===== */
+
+  /* A picture stands between a thin gold line and the line of the title */
+  .app-prose :is(picture, p:has(> img:only-child)) {
+    display: block;
+    margin: 2.4rem 0 1rem;
+    padding-top: 14px;
+    border-top: 1px solid var(--gold);
+
+    img {
+      margin-block: 0;
+    }
+
+    &::after {
+      content: "";
+      display: block;
+      height: 12px;
+      margin-top: 8px;
+      background: var(--title-line);
+    }
+  }
+
+  .app-prose :is(picture, p:has(> img:only-child)) + .figure-caption {
+    margin: 0 auto 2.4rem;
+  }
+
+  .app-prose .figure-caption {
+    max-width: 38rem;
+    text-align: center;
+    text-wrap: balance;
+
+    > strong:first-child {
+      color: var(--gold-text);
+      font-variant-caps: small-caps;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+  }
+
+  /* Diagrams are drawn on paper, so they keep it in the dark theme */
   html[data-theme="dark"] .app-prose img {
-    background: #f7f3ef;
+    padding: 12px 10px;
+    background: #fbf5e6;
   }
 
   /* ===== Code Blocks & Syntax Highlighting ===== */
