@@ -140,6 +140,46 @@ main[data-layout="index"] > section:not(#hero) {
   color: var(--title-text);
 }
 
+/* Beside the text and in the pop-up on phones: a thin gold line, no # signs */
+body :is(.toc-side, .toc-popover) {
+  nav > ol {
+    padding-inline-start: 0.8rem;
+    border-inline-start: 1px solid var(--gold);
+  }
+
+  nav a::before {
+    content: none;
+  }
+
+  nav a[aria-current="true"] {
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .toc-label {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .toc-back-to-top {
+    border: 0;
+  }
+}
+
+/* The end of a post */
+#main-content hr {
+  border-style: solid;
+  border-color: var(--border);
+}
+
+/* The list of the series already ends with a line */
+#main-content details ~ hr {
+  visibility: hidden;
+  margin-block: 0;
+}
+
 /* Title page */
 #hero {
   padding: 2.2rem 1rem 2.4rem;
@@ -251,8 +291,7 @@ main[data-layout="index"] > section:not(#hero) {
 #main-content > p a,
 #recent-posts a:hover,
 #featured a:hover,
-#main-content li > a:hover,
-body [data-toc-nav] a[aria-current="true"] {
+#main-content li > a:hover {
   text-decoration: underline 1px solid var(--gold);
   text-underline-offset: 3px;
 }
