@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,600;1,600&family=Mulish:ital,wght@0,300;0,500;0,600;0,700;1,300;1,500;1,600;1,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Old+Standard+TT&display=swap");
 
 @import "tailwindcss";
 @import "./theme.css";
@@ -47,7 +47,7 @@
 @layer base {
   html,
   body {
-    font-family: "Mulish", sans-serif;
+    font-family: "EB Garamond", Georgia, serif;
   }
 
   h1,
@@ -56,12 +56,12 @@
   h4,
   h5,
   h6 {
-    font-family: "Newsreader", serif;
+    font-family: "EB Garamond", Georgia, serif;
     font-weight: 600;
   }
 
   .app-prose :is(h1, h2, h3, h4, h5, h6) {
-    font-family: "Newsreader", serif;
+    font-family: "EB Garamond", Georgia, serif;
     font-weight: 600;
   }
 }
@@ -70,4 +70,76 @@
 .progress-container {
   top: 4.7rem;
   background: transparent;
+}
+
+/* =========================================
+   OXFORD THEME: green cloth, gold lettering
+   ========================================= */
+
+@media (min-width: 640px) {
+  html {
+    font-size: 112%;
+  }
+}
+
+/* The framed title page on the front page */
+#hero {
+  margin-top: 2rem;
+  padding: 1.6rem 2rem 1.3rem;
+  border: 6px double var(--gold);
+  background: var(--cover);
+  color: var(--cover-ink);
+  text-align: center;
+}
+
+#hero h1 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0;
+  font-family: "Old Standard TT", Georgia, serif;
+  font-size: clamp(1.45rem, 6.2vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cover-gold);
+}
+
+#hero h1 i {
+  display: flex;
+  font-size: 0.85em;
+}
+
+#hero h1 + p::before,
+.ornament::before {
+  content: "";
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0.5rem auto 0.7rem;
+  background: var(--gold);
+  mask: var(--ornament) center / contain no-repeat;
+}
+
+#hero .mt-4,
+#hero .mt-4 > * {
+  justify-content: center;
+}
+
+#hero a:hover {
+  color: var(--cover-gold);
+}
+
+main h2:not(.toc-label) {
+  font-variant-caps: small-caps;
+}
+
+.app-prose h3 {
+  font-size: 1.25em;
+}
+
+.senli-footer {
+  border-top: 4px double var(--gold);
 }
