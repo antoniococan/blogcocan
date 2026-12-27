@@ -1,0 +1,140 @@
+---
+title: "What Waves Reveal - 4"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-27T21:00:00+02:00
+description: "What is a material? Density, stiffness, permittivity and permeability, and two questions: does the point matter, and does the direction matter?"
+tags:
+  - mathematics
+  - research
+  - waves
+  - exposition
+featured: false
+draft: false
+---
+
+## Introduction
+
+What is a material? If you ask a carpenter, a jeweller and a cook, you will get three different answers. They will talk about how it looks, how it feels, or how it tastes.
+
+A mathematician gives a rather dry answer: a material is a list of properties. For us, only the properties that a wave can feel are important. If two materials agree in all of those, then no wave in the world can tell them apart, even if one of them is much prettier!
+
+## What a wave can feel
+
+For the waves in this series there are four such properties.
+
+![Four small pictures: a box with few and a box with many particles, a spring that is pushed, charges that line up in an electric field, and a magnet with its field lines](./what-waves-reveal-4-figures/four-properties.svg)
+
+The first two are for elastic waves, which move the material itself:
+
+- The *density* tells us how heavy the material is.
+- The *stiffness* tells us how hard the material pushes back when we deform it.
+
+The other two are for electromagnetic waves, such as light:
+
+- The *permittivity* tells us how the material responds to an electric field.
+- The *permeability* tells us how the material responds to a magnetic field.
+
+## From properties to speed
+
+How do these properties decide how fast a wave is? Think of a material as a row of balls that are connected by springs. The balls are the density, and the springs are the stiffness.
+
+![Three rows of balls connected by springs. Heavier balls make the wave slower, stiffer springs make it faster](./what-waves-reveal-4-figures/balls-and-springs.svg)
+
+Heavy balls are lazy, so the wave becomes slower. Stiff springs pass the movement on quickly, so the wave becomes faster. In formulas,
+
+$$
+\text{speed} = \sqrt{\frac{\text{stiffness}}{\text{density}}}.
+$$
+
+Here is a small surprise. Steel is thousands of times denser than air, so you might expect that sound is very slow in steel. But it is more than ten times *faster* than in air! The reason is that steel is so incredibly stiff.
+
+For light there is a similar formula. If $\varepsilon$ is the permittivity and $\mu$ is the permeability, then
+
+$$
+\text{speed} = \frac{1}{\sqrt{\varepsilon \mu}}.
+$$
+
+Glass has a larger permittivity than empty space. This is why light is slower in glass, at only about two thirds of its usual speed.
+
+## Does the point matter?
+
+So far, every property was just one number. But is it the same number everywhere?
+
+In a glass of water it is. Whichever point we choose, the water has the same density. Such a material is called *homogeneous*. A cake with raisins is not homogeneous, and neither is the Earth, because deep inside everything is different from what it is at the surface.
+
+If the point matters, a property is no longer a number but a *function*. The density at the point $x$ is $\rho(x)$. In a homogeneous material this function is constant.
+
+![On the left waves travel along straight lines, on the right they travel along curves that bend back up to the surface](./what-waves-reveal-4-figures/homogeneous-or-not.svg)
+
+The waves notice the difference. In a homogeneous material they travel along straight lines. If the speed changes from point to point, their paths are bent. In the picture on the right the waves become faster further down, and so they turn around and come back up. You have already seen this in the picture of the earthquake in the first post.
+
+## Does the direction matter?
+
+There is a second question, and it is easy to confuse it with the first one. Stay at one point, and send waves in different directions. Are they equally fast?
+
+If they are, the material is *isotropic*. If not, it is *anisotropic*, like wood, where sound is faster along the grain.
+
+The two questions have nothing to do with each other! Any combination is possible:
+
+![Four boxes for the four combinations. At every point there is a small circle or ellipse. In the homogeneous boxes they are all the same, in the other boxes they change](./what-waves-reveal-4-figures/four-kinds.svg)
+
+At every golden point, the small shape shows how far a wave gets in a short time. A circle means that all directions are equal. An ellipse means that some directions are faster. If all the shapes are the same, the material is homogeneous.
+
+Here is an example for each of the four:
+
+|                     | Isotropic               | Anisotropic                      |
+| ------------------- | ----------------------- | -------------------------------- |
+| **Homogeneous**     | a glass of water        | a perfect crystal                |
+| **Not homogeneous** | a cake with raisins     | wood whose grain bends at a knot |
+
+## When one number is not enough
+
+If the direction matters, a single number cannot describe the stiffness any more. How many do we need?
+
+Let us go back to the wave equation from the last post. In an isotropic material it had one number, $c^2$. In an anisotropic material, each combination of derivatives can have its own:
+
+$$
+\frac{\partial^2 u}{\partial t^2} = a \frac{\partial^2 u}{\partial x^2} + 2b \frac{\partial^2 u}{\partial x \partial y} + d \frac{\partial^2 u}{\partial y^2}.
+$$
+
+Now we need three numbers: $a$, $b$ and $d$. We can write them as a symmetric matrix:
+
+$$
+\begin{pmatrix} a & b \\ b & d \end{pmatrix}.
+$$
+
+If the material is also homogeneous, these numbers are the same at every point, and we can use our trick again. We put in a plane wave, the derivatives disappear, and after dividing by $\omega^2$ we get
+
+$$
+a p_1^2 + 2b p_1 p_2 + d p_2^2 = 1.
+$$
+
+For $a = d = c^2$ and $b = 0$ this is the circle from the last post. In general it is an *ellipse*!
+
+![A circle, an upright ellipse and a turned ellipse. In each one a golden line goes to the point that belongs to the fastest wave](./what-waves-reveal-4-figures/circle-to-ellipse.svg)
+
+Remember that a point close to the centre means a fast wave. The golden lines point in the direction in which the wave is fastest, so the ellipse is thin there.
+
+And this is already a small inverse problem. If somebody gives us the ellipse, we can read off $a$, $b$ and $d$. The shape reveals the material!
+
+## How many numbers?
+
+For real materials the list becomes longer:
+
+| What we describe                        | Numbers |
+| --------------------------------------- | ------- |
+| A single speed                          | 1       |
+| Our wave equation in the plane          | 3       |
+| Permittivity of a crystal               | 6       |
+| Stiffness of a flat elastic material    | 6       |
+| Stiffness of an elastic material in space | 21    |
+
+Twenty-one numbers for the stiffness of one material! This collection of numbers is called the *stiffness tensor*.
+
+In my research, the materials are homogeneous but anisotropic. The point does not matter, but the direction does. Then one shape contains everything that the speeds of the waves can tell us, and the question is whether we can get all the numbers back.
+
+## What comes next
+
+We started with a circle and arrived at an ellipse. But the shape in the first post was neither of them. It had two parts, and they crossed each other.
+
+This happens because a solid can move in more than one way at the same time. In the next post we ask: how do waves move through a solid?
