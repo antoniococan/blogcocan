@@ -1,0 +1,153 @@
+---
+title: "What Waves Reveal - 8"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-27T23:40:00+02:00
+description: "What does the shape reveal? Two special points, twins with the same waves, and what my coauthors and I have found out."
+tags:
+  - mathematics
+  - research
+  - inverse-problems
+  - exposition
+featured: false
+draft: false
+---
+
+import moving from "./what-waves-reveal-8-figures/twins.svg";
+import still from "./what-waves-reveal-8-figures/twins-still.svg";
+
+## Introduction
+
+We started this series with somebody who knocks on a watermelon. Since then we have come a long way:
+
+![Four boxes: material, waves, polynomial, shape. Arrows lead from left to right, and a golden arrow leads back from the shape to the material](./what-waves-reveal-8-figures/the-whole-way.svg)
+
+A material is a list of numbers. The numbers decide how the waves move, the waves give a polynomial, and the polynomial gives a shape. This is the direct problem, and we know how to solve it.
+
+Now we turn around. Somebody hands us the shape. What does it reveal about the material? This is what my coauthors and I work on, and in this last post I want to show you what we have found out.
+
+## Crossing and touching
+
+We begin with the special points. The shape of our material crosses itself at two points. What else can happen?
+
+Many shapes have no special points at all. But if an elastic material in the plane has some, there are only two possibilities:
+
+![On the left the shape of our material, which crosses itself at two points. On the right a circle and an ellipse that touch at two points](./what-waves-reveal-8-figures/crossing-and-touching.svg)
+
+Either the shape crosses itself, or it consists of a circle and an ellipse that touch at two opposite points. Nothing else can happen, whatever the material is!
+
+The first kind of point is called a *node* and the second a *tacnode*. Touching is much rarer than crossing. Change the material only a tiny bit, and the two curves usually no longer touch.
+
+Why is this important? At a singular point, both waves have the same speed, and it is hard to tell them apart. We could show that crossing is harmless: near a node, the two waves can still be separated in a smooth way.
+
+## Twins
+
+Now to the main question. Can two different materials have the same shape?
+
+Take an elastic material with
+
+$$
+a_{1111} = a_{2222} = 4, \qquad a_{1212} = a_{1122} = 1.
+$$
+
+All numbers that do not follow from these by symmetry are zero. Now take a second material that is the same except for one number: $a_{1122} = -3$. If you compute the slowness polynomial, you get in both cases
+
+$$
+4\xi_1^4 + 13 \xi_1^2 \xi_2^2 + 4 \xi_2^4 - 5 \xi_1^2 - 5 \xi_2^2 + 1.
+$$
+
+It is the same polynomial! So the shape is the same, and all the waves have the same speeds. But are the materials really different? Pull on them and see:
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={still.src} />
+  <img
+    src={moving.src}
+    alt="Two squares that are pulled sideways. The first becomes longer and thinner, the second becomes longer and thicker"
+    width="720"
+    height="282"
+    loading="lazy"
+  />
+</picture>
+
+The first one behaves like a rubber band. It becomes longer and thinner. The second one becomes longer and *thicker*! That sounds impossible, but such materials exist. They are called *auxetic*.
+
+So here are two materials that behave completely differently, and still the speeds of their waves cannot tell them apart. How can that be? If we compute the polynomial for materials of this kind, the number $a_{1122}$ only appears in the square
+
+$$
+(a_{1122} + a_{1212})^2.
+$$
+
+For the first material this is $2^2$, and for the second it is $(-2)^2$. The polynomial forgets the sign.
+
+The twins do differ in one thing, though. Their points shake in different directions:
+
+![The same shape twice. Small lines show the polarization, which is different for the two materials](./what-waves-reveal-8-figures/same-shape.svg)
+
+If we could also measure the polarization, we could tell them apart.
+
+## When there are no twins
+
+That was bad news. Here is the good news.
+
+Both twins have a special symmetry. They look the same if you reflect them in two lines at a right angle to each other. Such materials are called *orthotropic*, and wood is an example. All other materials are called *oblique*. Our material is oblique, and you can see it in its shape, because it has no mirror lines.
+
+We proved that only orthotropic materials can have a twin:
+
+**An oblique material is completely determined by its shape.**
+
+Let us test this with our material. Its polynomial has eight coefficients, not counting the constant 1. The material has six numbers. So we have eight equations for six unknowns, and we can solve them. There is exactly one solution:
+
+$$
+a_{1111} = 1, \quad a_{1122} = 0, \quad a_{1112} = 0,
+$$
+
+$$
+a_{2222} = \tfrac{3}{2}, \quad a_{2212} = 1, \quad a_{1212} = 1.
+$$
+
+These are the numbers with which I started. The shape has revealed the material!
+
+I find it remarkable that symmetry makes things worse here. The more irregular a material is, the more its waves reveal.
+
+There is one more thing. The polynomial of an oblique material can never be written as a product. It is always irreducible.
+
+## What about errors?
+
+In the second post we saw how dangerous small errors can be. A tiny wiggle in the distance ruined the speed. Does the same happen here?
+
+![The shape of our material, surrounded by many thin lines that belong to slightly different materials](./what-waves-reveal-8-figures/small-error.svg)
+
+The thin lines are the shapes of materials that are almost the same as ours. For oblique materials it also works in the other direction. If two shapes are close to each other, and the materials are not too far apart to begin with, then the materials are close as well. More precisely, this holds for the coefficients of the polynomials. So a small error in the measurement only leads to a small error in the answer. The inverse problem is *stable*!
+
+## And light?
+
+For light in a crystal we asked the same questions about the Fresnel surface.
+
+If the crystal is not magnetic, so that $\mu$ is the identity matrix, everything is as good as it can be. The Fresnel surface determines the permittivity $\varepsilon$ completely. There are no twins at all. We can also say exactly when the surface falls apart into two pieces: this happens if and only if at least two of the numbers $\varepsilon_1$, $\varepsilon_2$ and $\varepsilon_3$ are equal, as in calcite.
+
+But what if $\varepsilon$ and $\mu$ are both unknown matrices? Then we cannot hope to find both. If we double $\varepsilon$ and halve $\mu$, the Fresnel surface does not change. It does not change either if we exchange $\varepsilon$ and $\mu$:
+
+![Three boxes with different crystals. Arrows lead from all of them to the same Fresnel surface](./what-waves-reveal-8-figures/three-crystals.svg)
+
+This is called a *gauge symmetry*. No measurement of this kind can ever see the difference. What we proved is that, apart from rare exceptions, nothing else can go wrong. The Fresnel surface determines $\varepsilon$ and $\mu$ up to this symmetry.
+
+## The three questions
+
+At the end of the second post, I asked Hadamard's three questions about our problem. Now we can answer them.
+
+1. *If someone hands us a shape, does it come from a material?* Usually not. In the plane, a shape of this kind needs eight coefficients, but a material has only six numbers. So only very special shapes come from a material.
+2. *Can two different materials have the same shape?* Yes, but in the plane only if they are orthotropic.
+3. *If we measure the shape slightly wrong, do we still get almost the right material?* For oblique materials, yes.
+
+## What is still open
+
+There is much left to do. In space, the slowness surface of an elastic material has degree six instead of four, and the material has twenty-one numbers instead of six. And in this series the material was always homogeneous. The Earth is not!
+
+If you want to read the details, here are the papers:
+
+- [Characterization of uniqueness, stability, and reducibility for stiffness tensors in 2D](https://arxiv.org/abs/2612.06146), with Maarten V. de Hoop, Joonas Ilmavirta, Matti Lassas and Anthony Várilly-Alvarado
+- [Generic Recovery of Permittivity and Permeability in Anisotropic Maxwell Systems](https://arxiv.org/abs/2608.02900), with Maarten V. de Hoop, Joonas Ilmavirta, Matti Lassas and Anthony Várilly-Alvarado
+- [Classification of singularities of planar slowness surfaces](https://arxiv.org/abs/2606.28527), with Maarten V. de Hoop, Joonas Ilmavirta, Pieti Kirkkopelto and Antti Kykkänen
+
+Thank you for reading this far! And the next time you buy a watermelon, do not forget to knock.
