@@ -53,8 +53,8 @@ const mainSite = "https://antoniococan.github.io";
           aria-label="auto"
           aria-live="polite"
         >
-          <IconMoon class="size-6 dark:hidden" />
-          <IconSunHigh class="hidden size-6 dark:block" />
+          <IconMoon class="theme-icon dark:hidden" />
+          <IconSunHigh class="theme-icon hidden dark:block" />
         </button>
       )
     }
@@ -70,8 +70,8 @@ const mainSite = "https://antoniococan.github.io";
       data-label-close={t.a11y.closeMenu}
     >
       MENU
-      <IconX id="close-icon" class="hidden size-5" />
-      <IconMenuDeep id="menu-icon" class="size-5" />
+      <IconX id="close-icon" class="menu-icon hidden" />
+      <IconMenuDeep id="menu-icon" class="menu-icon" />
     </button>
 
     <!-- Navigation -->
@@ -142,76 +142,76 @@ const mainSite = "https://antoniococan.github.io";
 </script>
 
 <style>
-  /* Navbar */
+  /* Sizes are in px and equal to those of the homepage (static/css/oxford.css),
+     so nothing moves when changing between the two sites. */
 
   #mainNav {
     position: sticky;
     top: 0;
     width: 100%;
     z-index: 10000;
-    padding: 1rem 0;
     background-color: var(--header-background);
     border-bottom: 1px solid var(--gold);
   }
 
-  /* Bootstrap-style responsive container */
-
   .senli-container {
-    width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 1rem;
-    padding-right: 1rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    max-width: 1148px;
+    min-height: 77px;
+    margin-inline: auto;
+    padding-inline: 20px;
   }
 
-  @media (min-width: 992px) {
-    .senli-container {
-      max-width: 1148px;
-      padding-inline: 24px;
-    }
-  }
-
-  /* Brand */
-
-  /* Brand + Search */
+  /* Brand + search */
 
   .senli-brand-group {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
     flex-shrink: 0;
   }
 
-  .search-brand {
-    width: 2rem;
-    height: 2rem;
-    text-decoration: none;
-    color: var(--header-ink);
-  }
-
-  .search-brand:hover {
-    color: var(--cover-gold);
-  }
-
   .senli-brand {
-    display: inline-block;
-    padding: 0.3125rem 0;
-    margin-right: 0.5rem;
-    font-family: "EB Garamond", Georgia, serif;
-    font-size: 1.35rem;
+    font-size: 23px;
     font-weight: 600;
-    line-height: inherit;
+    line-height: 44px;
     white-space: nowrap;
-    text-decoration: none;
     color: var(--header-ink);
   }
 
-  .senli-brand:hover {
+  .search-brand {
+    margin-left: 6px;
+  }
+
+  .search-brand svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .senli-brand:hover,
+  .control-button:hover {
     color: var(--cover-gold);
+  }
+
+  .control-button {
+    display: flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    color: var(--header-ink);
+  }
+
+  /* Theme button: beside MENU on phones, last on wide screens */
+
+  #theme-btn {
+    margin: 0 8px 0 auto;
+  }
+
+  .theme-icon {
+    width: 24px;
+    height: 24px;
   }
 
   /* Mobile menu button */
@@ -219,15 +219,21 @@ const mainSite = "https://antoniococan.github.io";
   .menu-btn {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 0.75rem;
+    gap: 8px;
+    height: 40px;
+    padding: 0 12px;
     border: 1px solid var(--gold);
-    border-radius: 0.375rem;
+    border-radius: 6px;
     background: transparent;
     color: var(--header-ink);
-    font-family: "EB Garamond", Georgia, serif;
-    font-size: 0.875rem;
+    font-size: 15px;
     font-weight: 600;
+    line-height: 1;
+  }
+
+  .menu-icon {
+    width: 20px;
+    height: 20px;
   }
 
   /* Navigation */
@@ -239,11 +245,7 @@ const mainSite = "https://antoniococan.github.io";
   .senli-nav-list {
     display: none;
     flex-direction: column;
-    align-items: center;
-    gap: 0;
-    list-style: none;
-    padding: 0;
-    margin: 1rem 0;
+    padding: 4px 0 16px;
   }
 
   .senli-nav-list.menu-open {
@@ -252,48 +254,61 @@ const mainSite = "https://antoniococan.github.io";
 
   .senli-nav-link {
     display: block;
-    padding: 0.5rem 0;
-    font-family: "EB Garamond", Georgia, serif;
-    font-size: 1rem;
+    padding: 8px 0;
+    font-size: 18px;
     font-weight: 600;
-    line-height: 1.5;
+    line-height: 28px;
     white-space: nowrap;
-    text-decoration: none;
     color: var(--header-ink);
-    transition: color 0.15s ease-in-out;
   }
 
   .senli-nav-link:hover,
   .senli-nav-link.active-link {
     color: var(--cover-gold);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 5px;
   }
 
-  /* Search and theme controls */
+  @media (max-width: 991px) {
+    .senli-container {
+      align-content: flex-start;
+    }
 
-  .nav-control {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    .senli-brand {
+      line-height: 77px;
+    }
   }
 
-  .control-button {
-    display: flex;
-    width: 2.5rem;
-    height: 2.5rem;
-    align-items: center;
-    justify-content: center;
-    color: var(--header-ink);
+  @media (max-width: 480px) {
+    .senli-container {
+      padding-inline: 16px;
+    }
+
+    .senli-brand {
+      font-size: 20px;
+    }
+
+    .search-brand {
+      width: 36px;
+      margin-left: 0;
+    }
   }
 
-  .control-button:hover {
-    color: var(--cover-gold);
-  }
+  @media (max-width: 350px) {
+    .senli-brand {
+      font-size: 17px;
+    }
 
-  /* Desktop: Bootstrap navbar-expand-lg */
+    #theme-btn {
+      margin-right: 0;
+    }
+  }
 
   @media (min-width: 992px) {
     .senli-container {
       flex-wrap: nowrap;
+      padding-inline: 24px;
     }
 
     .menu-btn {
@@ -301,55 +316,20 @@ const mainSite = "https://antoniococan.github.io";
     }
 
     #nav-menu {
-      display: flex;
       width: auto;
-      justify-content: flex-end;
+      margin-left: auto;
     }
 
     .senli-nav-list {
       display: flex;
       flex-direction: row;
-      align-items: center;
-      margin: 0 0 0 auto;
-    }
-
-    .senli-nav-link {
-      padding: 0.5rem 0;
-      margin-left: 1.75rem;
-    }
-
-    .nav-control {
-      margin-left: 0.25rem;
-    }
-  }
-
-  /* Theme button: beside MENU on phones, last on wide screens */
-
-  #theme-btn {
-    margin-inline: auto 0.5rem;
-  }
-
-  @media (min-width: 992px) {
-    #nav-menu {
-      margin-inline-start: auto;
+      gap: 32px;
+      padding: 0;
     }
 
     #theme-btn {
       order: 3;
-      margin-inline: 0.75rem 0;
-    }
-  }
-
-  /* Keep everything on one line on small phones */
-
-  @media (max-width: 480px) {
-    .senli-brand {
-      margin-right: 0;
-      font-size: 1.2rem;
-    }
-
-    .menu-btn {
-      padding-inline: 0.6rem;
+      margin: 0 0 0 12px;
     }
   }
 
