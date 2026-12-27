@@ -179,8 +179,8 @@ main[data-layout="index"] > section:not(#hero) {
   color: var(--heading);
 }
 
-/* Each post opens like the title page of a book */
-#main-content:has(#article) {
+/* Posts, series and lists open like the title page of a book */
+#main-content:not([data-layout]) {
   > p:first-child,
   > h1,
   > h1 + p {
@@ -216,7 +216,26 @@ main[data-layout="index"] > section:not(#hero) {
   }
 }
 
-/* A thin line between the title and the text, as on the homepage */
+/* A thin line between the title and the list, as on the homepage */
+#main-content:not([data-layout], :has(#article)) > h1 {
+  color: var(--accent);
+
+  + p {
+    margin-bottom: 0;
+  }
+
+  + p::after {
+    content: "";
+    display: block;
+    width: min(560px, 100vw - 2rem);
+    height: 1px;
+    margin: 1.4rem 0 2rem 50%;
+    background: var(--gold);
+    transform: translateX(-50%);
+  }
+}
+
+/* The same line between the title and the text of a post */
 #main-content > .post-body {
   margin-top: 3.2rem;
 }
@@ -230,6 +249,37 @@ main[data-layout="index"] > section:not(#hero) {
   height: 1px;
   background: var(--gold);
   transform: translateX(-50%);
+}
+
+/* Links in the text: a thin gold underline, as on the homepage */
+.app-prose a:not(.heading-link),
+#hero p a,
+#main-content > p a,
+#recent-posts a:hover,
+#featured a:hover,
+#main-content li > a:hover,
+body [data-toc-nav] a[aria-current="true"] {
+  text-decoration: underline 1px solid var(--gold);
+  text-underline-offset: 3px;
+}
+
+.app-prose a:not(.heading-link) {
+  color: var(--accent);
+}
+
+/* Straight edges on both sides, as in a printed book. Not on phones, where
+   narrow lines would leave wide gaps between the words. */
+@media (min-width: 640px) {
+  #article :is(p, li),
+  .app-prose > p:not(h1 + p) {
+    text-align: justify;
+    hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+  }
+
+  #article .theorem-env > p:first-child {
+    text-align: start;
+  }
 }
 
 .progress-bar {
