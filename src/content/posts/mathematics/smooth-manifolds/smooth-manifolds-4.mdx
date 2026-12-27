@@ -1,0 +1,414 @@
+---
+title: "Smooth Manifolds - 4"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T01:00:00+02:00
+description: "From the local to the global: a function with a gentle start, bump functions, and partitions of unity."
+tags:
+  - mathematics
+  - differential-geometry
+featured: false
+draft: false
+---
+
+import gluing from "./smooth-manifolds-4-figures/gluing-functions-moving.svg";
+import gluingStill from "./smooth-manifolds-4-figures/gluing-functions.svg";
+import gentle from "./smooth-manifolds-4-figures/gentle-start-moving.svg";
+import gentleStill from "./smooth-manifolds-4-figures/gentle-start.svg";
+import hill from "./smooth-manifolds-4-figures/step-and-hill-moving.svg";
+import hillStill from "./smooth-manifolds-4-figures/step-and-hill.svg";
+import bump from "./smooth-manifolds-4-figures/bump-on-a-sphere-moving.svg";
+import bumpStill from "./smooth-manifolds-4-figures/bump-on-a-sphere.svg";
+import locallyFinite from "./smooth-manifolds-4-figures/locally-finite-moving.svg";
+import locallyFiniteStill from "./smooth-manifolds-4-figures/locally-finite.svg";
+import divide from "./smooth-manifolds-4-figures/divide-by-the-sum-moving.svg";
+import divideStill from "./smooth-manifolds-4-figures/divide-by-the-sum.svg";
+import exhaustion from "./smooth-manifolds-4-figures/exhaustion-moving.svg";
+import exhaustionStill from "./smooth-manifolds-4-figures/exhaustion.svg";
+
+## Introduction
+
+In [Part 3](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-3/) we learned what smooth maps are. Everything there was *local*: we looked at a map near one point, in one chart. But often we want to build something on the *whole* manifold, and we only know how to do it in each chart. How do we put the pieces together?
+
+The answer is a tool called a *partition of unity*. We will use it again and again in this series. It is also the place where we finally need that manifolds are Hausdorff and second countable, as promised in [Part 1](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-1/).
+
+We follow the second chapter of Lee's *Introduction to Smooth Manifolds* [[Lee13]](#lee13). As always, $M$ is a smooth manifold of dimension $m,$ and neighbourhoods are open.
+
+## The Problem Of Gluing
+
+Suppose that we have a smooth function $f_1$ on the left part of the real line and another smooth function $f_2$ on the right part, and that both are defined in the middle. We want one smooth function that is equal to $f_1$ far on the left and equal to $f_2$ far on the right.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={gluingStill.src} />
+  <img
+    src={gluing.src}
+    alt="Two dashed curves. A golden curve follows the first one, moves over smoothly and then follows the second one. Below, two weights change from one to zero and from zero to one"
+    width="720"
+    height="328"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. The golden function follows $f_1$ on the left and $f_2$ on the right.*
+
+The idea is to fade from one to the other, like with two songs. We take smooth functions $\rho_1$ and $\rho_2$ with values between $0$ and $1$ that always add up to $1,$ and we use them as weights:
+
+$$
+f = \rho_1 f_1 + \rho_2 f_2.
+$$
+
+Where $\rho_1 = 1$ and $\rho_2 = 0,$ this is $f_1,$ and where $\rho_1 = 0$ and $\rho_2 = 1,$ this is $f_2.$ In between it is a mixture of both.
+
+So all we need are the weights. But do such functions exist? The function $\rho_1$ has to be *constant* for a while, then go down, and then be constant again, and it has to be smooth all the time. A polynomial cannot do this: if it is constant on an interval, it is constant everywhere.
+
+## A Function With A Gentle Start
+
+Here is the function that makes everything possible:
+
+$$
+f(t) =
+\begin{cases}
+e^{-1/t} & \text{if } t > 0, \\
+0 & \text{if } t \leq 0.
+\end{cases}
+$$
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={gentleStill.src} />
+  <img
+    src={gentle.src}
+    alt="The graph of a function that is zero for negative numbers and then rises smoothly, together with its first two derivatives, which also start at zero"
+    width="720"
+    height="310"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. The function $f$ and its first two derivatives (not drawn to the same scale).*
+
+It is $0$ for a long time, and then it starts to rise so gently that not even its derivatives notice.
+
+:::lemma
+The function $f$ is smooth on $\mathbb{R},$ and all its derivatives at $0$ are $0.$
+:::
+
+:::proof
+Away from $0$ the function is clearly smooth. For $t > 0$ we claim that
+
+$$
+f^{(k)}(t) = p_k(1/t) \, e^{-1/t}
+$$
+
+for a polynomial $p_k.$ For $k = 0$ we take $p_0 = 1.$ If it is true for $k,$ then with $s = 1/t$ the product rule and the chain rule give
+
+$$
+f^{(k+1)}(t) = s^2 \big( p_k(s) - p_k'(s) \big) e^{-s},
+$$
+
+which again has this form.
+
+Now we show by induction that $f^{(k)}(0)$ exists and is $0.$ For $k = 0$ this is the definition. If it is true for $k,$ then for $t > 0$ and $s = 1/t$ we have
+
+$$
+\frac{f^{(k)}(t) - f^{(k)}(0)}{t} = s \, p_k(s) \, e^{-s}.
+$$
+
+For $t \to 0$ we have $s \to \infty,$ and the right-hand side goes to $0,$ because the exponential function grows faster than every polynomial. For $t < 0$ the quotient is $0.$ Hence $f^{(k+1)}(0) = 0.$
+
+So $f$ has derivatives of all orders everywhere, and so they are all continuous.
+:::
+
+:::remark
+The Taylor series of $f$ at $0$ is $0 + 0 \cdot t + 0 \cdot t^2 + \cdots,$ but $f$ is not $0$ near $0.$ So a smooth function is not determined by its Taylor series. This freedom is exactly what we need. In complex analysis and in algebraic geometry the functions are much more rigid, and there this whole post would be impossible.
+:::
+
+## From A Step To A Hill
+
+From $f$ we build a step that goes down from $1$ to $0.$ Let
+
+$$
+h(t) = \frac{f(2 - t)}{f(2 - t) + f(t - 1)}.
+$$
+
+At least one of the numbers $2 - t$ and $t - 1$ is always positive, so the denominator is never $0,$ and $h$ is smooth. If $t \leq 1,$ then $f(t - 1) = 0$ and $h(t) = 1.$ If $t \geq 2,$ then $f(2 - t) = 0$ and $h(t) = 0.$ In between, $h$ is between $0$ and $1.$
+
+Now we turn the step around an axis, and it becomes a hill.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={hillStill.src} />
+  <img
+    src={hill.src}
+    alt="On the left the graph of a function that goes from one down to zero. On the right the graph turns around an axis and becomes a hill with a flat top"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. The function $h$ and the hill $H(x) = h(|x|).$*
+
+:::lemma{title="The hill"}
+The function $H \colon \mathbb{R}^m \to \mathbb{R},$ $H(x) = h(|x|),$ is smooth. It is $1$ for $|x| \leq 1,$ it is $0$ for $|x| \geq 2,$ and it is strictly between $0$ and $1$ otherwise.
+:::
+
+:::proof
+Away from the origin, $x \mapsto |x|$ is smooth, and so $H$ is a composition of smooth functions. Near the origin, $H$ is constantly $1.$ The other statements follow from the properties of $h.$
+:::
+
+With a chart, we can put such a hill on any manifold.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={bumpStill.src} />
+  <img
+    src={bump.src}
+    alt="A golden spot moves on a sphere. It fades out before it reaches a dashed circle around it"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. A bump function around a point of the sphere. The darker the gold, the closer the value is to $1.$*
+
+The spot is golden only inside the dashed line. To say this precisely, we need a word for the place where a function lives.
+
+:::definition{title="Support"}
+The *support* of a function $f \colon M \to \mathbb{R}$ is the closure of the set where it is not $0$:
+
+$$
+\operatorname{supp} f = \overline{\{ p \in M : f(p) \neq 0 \}}.
+$$
+:::
+
+So outside its support, a function is $0,$ and every point outside has a whole neighbourhood where it is $0.$
+
+:::proposition{title="Bump functions"}
+Let $p \in M,$ and let $U$ be a neighbourhood of $p.$ Then there is a smooth function $\psi \colon M \to [0, 1]$ that is $1$ on a neighbourhood of $p$ and whose support is contained in $U.$ Such a function is called a *bump function*.
+:::
+
+:::proof
+Choose a smooth chart $(V, \varphi)$ with $p \in V \subseteq U.$ After moving and scaling, we may assume that $\varphi(p) = 0$ and that $\varphi(V)$ contains the closed ball with centre $0$ and radius $3.$ Let $K \subseteq V$ be the preimage of the closed ball with radius $2.$ We define
+
+$$
+\psi(q) =
+\begin{cases}
+H(\varphi(q)) & \text{if } q \in V, \\
+0 & \text{if } q \in M \setminus K.
+\end{cases}
+$$
+
+On $V \setminus K$ both lines give $0,$ so $\psi$ is well defined. The set $K$ is compact, and since $M$ is Hausdorff, $K$ is closed. So $V$ and $M \setminus K$ are two open sets that cover $M,$ and $\psi$ is smooth on each of them. Hence $\psi$ is smooth. It is $1$ on the preimage of the open ball with radius $1,$ and its support is contained in $K \subseteq U.$
+:::
+
+Here we really need that $M$ is Hausdorff. On the line with two origins from Part 1, there is no bump function around $0_1$ whose support does not contain $0_2.$ Every continuous function has the same value at $0_1$ and at $0_2.$
+
+## Hills That Add Up To One
+
+One hill is not enough. We want to cover the whole manifold with hills, and at every point the heights should add up to $1.$
+
+The first problem is that we may need infinitely many hills, and then the sum may not make sense. The solution is that at every place only a few hills should matter.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={locallyFiniteStill.src} />
+  <img
+    src={locallyFinite.src}
+    alt="A plane covered by many overlapping discs. A small neighbourhood moves around, and the few discs that it meets light up"
+    width="720"
+    height="318"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 5. There may be infinitely many sets, but every point has a neighbourhood that meets only finitely many of them.*
+
+:::definition{title="Locally Finite"}
+A family $(A_i)_{i \in I}$ of subsets of $M$ is *locally finite* if every point of $M$ has a neighbourhood that meets only finitely many of the sets $A_i.$
+:::
+
+:::lemma{title="Locally finite families"}
+Let $(\psi_i)_{i \in I}$ be a family of smooth functions $M \to \mathbb{R}$ whose supports form a locally finite family. Then the sum $\psi = \sum_{i \in I} \psi_i$ is a smooth function, and
+
+$$
+\operatorname{supp} \psi \subseteq \bigcup_{i \in I} \operatorname{supp} \psi_i.
+$$
+:::
+
+:::proof
+Every point has a neighbourhood $W$ that meets only finitely many supports. On $W$ the sum has only finitely many terms that are not $0,$ and so it is smooth there.
+
+Let $A$ be the union on the right-hand side. If $\psi(p) \neq 0,$ then some $\psi_i(p) \neq 0,$ and so $p \in A.$ It remains to show that $A$ is closed. Let $q \notin A,$ and let $W$ be a neighbourhood of $q$ that meets only the supports of $\psi_1, \ldots, \psi_r.$ Then
+
+$$
+W \setminus (\operatorname{supp} \psi_1 \cup \ldots \cup \operatorname{supp} \psi_r)
+$$
+
+is a neighbourhood of $q$ that does not meet $A.$ So the complement of $A$ is open.
+:::
+
+The second problem is that the hills will not add up to $1$ by themselves. But this is easy to repair. We divide every hill by the sum of all hills.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={divideStill.src} />
+  <img
+    src={divide.src}
+    alt="Six overlapping hills and the curve of their sum. After dividing by the sum, the sum becomes a straight line at height one"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 6. Six hills before and after the division.*
+
+This works as long as the sum is never $0,$ that is, as long as every point lies on at least one hill. Now we can say what we want.
+
+:::definition{title="Partition Of Unity"}
+Let $(U_\alpha)_{\alpha \in A}$ be an open cover of $M.$ A *smooth partition of unity subordinate to* $(U_\alpha)_{\alpha \in A}$ is a family $(\rho_\alpha)_{\alpha \in A}$ of smooth functions $\rho_\alpha \colon M \to [0, 1]$ such that
+
+1. $\operatorname{supp} \rho_\alpha \subseteq U_\alpha$ for all $\alpha \in A,$
+2. the family of supports $(\operatorname{supp} \rho_\alpha)_{\alpha \in A}$ is locally finite,
+3. $\displaystyle \sum_{\alpha \in A} \rho_\alpha(p) = 1$ for all $p \in M.$
+:::
+
+The name says it all: we have divided the number $1,$ the *unity*, into parts.
+
+## They Always Exist
+
+If $M$ is compact, we already know enough. Every point $p$ lies in some $U_\alpha,$ and there is a bump function around $p$ with support in this $U_\alpha.$ By compactness, finitely many of these hills are enough to cover $M,$ and then we divide by the sum.
+
+If $M$ is not compact, we work our way from the inside to the outside. We fill $M$ with larger and larger compact sets, and handle one ring after the other.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={exhaustionStill.src} />
+  <img
+    src={exhaustion.src}
+    alt="Nested regions, one inside the other. The rings between them light up one after the other from the inside to the outside"
+    width="720"
+    height="318"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 7. The golden ring is $K_{j+1} \setminus \operatorname{int} K_j,$ and the green region around it is a little larger.*
+
+:::lemma{title="Exhaustion by compact sets"}
+There are compact subsets $K_1 \subseteq K_2 \subseteq \ldots$ of $M$ with $K_j \subseteq \operatorname{int} K_{j+1}$ for all $j$ and $M = \bigcup_{j} K_j.$
+:::
+
+:::proof
+Since $M$ is second countable, it has a countable basis. By Part 1, every point has a neighbourhood with compact closure. If $p \in M$ and $W$ is such a neighbourhood, then there is a member $B$ of the basis with $p \in B \subseteq W,$ and the closure of $B$ is compact as well. So the members of the basis with compact closure cover $M.$ Let us call them $B_1, B_2, \ldots$ (If there are only finitely many, we repeat the last one.)
+
+Let $K_1 = \overline{B_1}.$ If $K_j$ is already constructed, then it is compact and covered by the $B_i,$ so there is a number $n \geq j + 1$ with $K_j \subseteq B_1 \cup \ldots \cup B_n.$ Let
+
+$$
+K_{j+1} = \overline{B_1} \cup \ldots \cup \overline{B_n}.
+$$
+
+This is a finite union of compact sets, and so it is compact. The open set $B_1 \cup \ldots \cup B_n$ is contained in the interior of $K_{j+1},$ and so $K_j \subseteq \operatorname{int} K_{j+1}.$ Since $n \geq j + 1,$ the set $K_{j+1}$ contains $B_{j+1},$ and therefore the $K_j$ cover $M.$
+:::
+
+:::theorem{title="Existence of partitions of unity"}
+Let $M$ be a smooth manifold and let $(U_\alpha)_{\alpha \in A}$ be an open cover of $M.$ Then there is a smooth partition of unity subordinate to $(U_\alpha)_{\alpha \in A}.$
+:::
+
+:::proof
+**The rings.** Let $K_1 \subseteq K_2 \subseteq \ldots$ be as in the lemma, and let $K_j = \varnothing$ for $j \leq 0.$ For $j \geq 0$ let
+
+$$
+\begin{aligned}
+A_j &= K_{j+1} \setminus \operatorname{int} K_j, \\
+W_j &= \operatorname{int} K_{j+2} \setminus K_{j-1}.
+\end{aligned}
+$$
+
+The set $A_j$ is a closed subset of $K_{j+1},$ so it is compact. The set $W_j$ is open, and it contains $A_j,$ because $K_{j+1} \subseteq \operatorname{int} K_{j+2}$ and $K_{j-1} \subseteq \operatorname{int} K_j.$ The sets $A_j$ cover $M$: if $j$ is the smallest number with $p \in K_{j+1},$ then $p \notin K_j,$ and so $p \in A_j.$ Finally, $W_j$ and $W_k$ are disjoint if $k \geq j + 3,$ because $W_j \subseteq K_{j+2}$ and $W_k$ does not meet $K_{k-1} \supseteq K_{j+2}.$
+
+**The hills.** Fix $j.$ For every $p \in A_j$ choose an index $\alpha$ with $p \in U_\alpha,$ and a bump function around $p$ with support in $U_\alpha \cap W_j.$ It is $1$ on a neighbourhood of $p.$ Since $A_j$ is compact, finitely many of these neighbourhoods cover $A_j.$ We keep the finitely many bump functions that belong to them.
+
+We do this for every $j$ and collect all these bump functions in one family $(\psi_i)_{i \in I}.$ For each $i$ we remember the index $\alpha(i)$ that we have chosen, so $\operatorname{supp} \psi_i \subseteq U_{\alpha(i)}.$ The family of supports is locally finite, because every point lies in some $W_j,$ and $W_j$ meets only the supports that come from $W_k$ with $|j - k| \leq 2.$ These are finitely many.
+
+**Dividing by the sum.** By the lemma on locally finite families, $\psi = \sum_i \psi_i$ is smooth. It is positive everywhere, because every point lies in some $A_j,$ and there at least one of the hills has the value $1.$ So the functions $\psi_i / \psi$ are smooth, and they add up to $1.$
+
+**Sorting.** For $\alpha \in A$ let
+
+$$
+\rho_\alpha = \sum_{i \, : \, \alpha(i) = \alpha} \frac{\psi_i}{\psi},
+$$
+
+where the empty sum is $0.$ These functions are smooth, they have values in $[0, 1],$ and they add up to $1.$ By the lemma on locally finite families, the support of $\rho_\alpha$ is contained in the union of the supports of the $\psi_i$ with $\alpha(i) = \alpha,$ and hence in $U_\alpha.$ Every $W_j$ meets the supports of only finitely many $\psi_i,$ and so it meets the supports of only finitely many $\rho_\alpha.$ So the family of supports is locally finite.
+:::
+
+This is where it pays off that $M$ is second countable. We used it to fill $M$ with countably many compact sets.
+
+## First Uses
+
+We can now solve many problems in the same way: solve them locally, and glue with a partition of unity. Here are two examples.
+
+:::corollary{title="Bump functions for closed sets"}
+Let $A \subseteq M$ be closed, and let $U \subseteq M$ be open with $A \subseteq U.$ Then there is a smooth function $\psi \colon M \to [0, 1]$ that is $1$ on $A$ and whose support is contained in $U.$
+:::
+
+:::proof
+The two open sets $U$ and $M \setminus A$ cover $M.$ Let $\rho_1, \rho_2$ be a partition of unity with $\operatorname{supp} \rho_1 \subseteq U$ and $\operatorname{supp} \rho_2 \subseteq M \setminus A.$ On $A$ we have $\rho_2 = 0,$ and therefore $\rho_1 = 1.$ So $\psi = \rho_1$ has the right properties.
+:::
+
+:::corollary{title="Extending smooth functions"}
+Let $A \subseteq M$ be closed, let $U \subseteq M$ be open with $A \subseteq U,$ and let $f \colon U \to \mathbb{R}$ be smooth. Then there is a smooth function $\tilde{f} \colon M \to \mathbb{R}$ with $\tilde{f} = f$ on $A$ and $\operatorname{supp} \tilde{f} \subseteq U.$
+:::
+
+:::proof
+Let $\psi$ be as in the last corollary. Define $\tilde{f} = \psi f$ on $U$ and $\tilde{f} = 0$ on $M \setminus \operatorname{supp} \psi.$ These two open sets cover $M,$ and on the overlap both definitions give $0.$ So $\tilde{f}$ is smooth, and it has the right properties.
+:::
+
+The set $A$ has to be closed. The function $f(x) = 1/x$ is smooth on $(0, \infty),$ but it cannot be extended to a smooth function on $\mathbb{R}.$
+
+:::remark
+Later we will use partitions of unity for much more important things. With them we can define the integral over a manifold, and we can show that every smooth manifold has a Riemannian metric, so that we can measure lengths on it.
+:::
+
+## Outlook
+
+With bump functions we can change a smooth function far away from a point without changing it near the point. This sounds like a small technical trick, but it is the reason why the next definition works. In the next post we ask what an arrow on a manifold is, if there is no space around the manifold in which it could live. We will see that a *tangent vector* is a way to differentiate functions.
+
+## Exercises
+
+:::exercise
+Let $a < b.$ Find a smooth function $\mathbb{R} \to [0, 1]$ that is $0$ for $t \leq a,$ $1$ for $t \geq b,$ and strictly increasing in between.
+:::
+
+:::exercise
+Write down a partition of unity on $S^1$ that is subordinate to the cover by $S^1 \setminus \{N\}$ and $S^1 \setminus \{S\}.$
+:::
+
+:::exercise
+Show that the intervals $(-1/k, 1/k)$ with $k = 1, 2, \ldots$ do not form a locally finite family in $\mathbb{R},$ but the intervals $(k, k+2)$ with $k \in \mathbb{Z}$ do.
+:::
+
+:::exercise
+Let $M$ be a smooth manifold of dimension $m \geq 1.$ Show that the real vector space $C^\infty(M)$ has infinite dimension if $M$ is not empty.
+:::
+
+:::exercise
+Show that every smooth manifold has a smooth function $f \colon M \to \mathbb{R}$ such that $f^{-1}((-\infty, c])$ is compact for every $c \in \mathbb{R}.$ *Hint:* use a partition of unity $\rho_1, \rho_2, \ldots$ subordinate to a countable cover by open sets with compact closure, and consider $\sum_j j \rho_j.$
+:::
+
+:::exercise
+Let $A, B \subseteq M$ be closed and disjoint. Show that there is a smooth function $f \colon M \to [0, 1]$ that is $0$ on $A$ and $1$ on $B.$
+:::
+
+## References
+
+- <span id="lee13">[Lee13]</span> J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218, Springer, 2013.
