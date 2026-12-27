@@ -145,9 +145,12 @@ const mainSite = "https://antoniococan.github.io";
   /* Sizes are in px and equal to those of the homepage (static/css/oxford.css),
      so nothing moves when changing between the two sites. */
 
+  /* Fixed to the window, as on the homepage, so it stays in place when the
+     page is pulled down to refresh. */
   #mainNav {
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
     width: 100%;
     z-index: 10000;
     background-color: var(--header-background);
@@ -271,6 +274,11 @@ const mainSite = "https://antoniococan.github.io";
   }
 
   @media (max-width: 991px) {
+    #mainNav {
+      max-height: 100dvh;
+      overflow-y: auto;
+    }
+
     .senli-container {
       align-content: flex-start;
     }
