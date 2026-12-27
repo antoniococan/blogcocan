@@ -50,8 +50,22 @@ const name = formatTopicName(slug.split("/").at(-1) ?? "");
   )
 }
 
+<script is:inline data-astro-rerun>
+  // Proofs are hidden at first, unless the reader has chosen to see them.
+  // This runs before the page is shown, so that nothing jumps.
+  (() => {
+    let shown = false;
+    try {
+      shown = localStorage.getItem("proofs") === "shown";
+    } catch {}
+    document
+      .getElementById("article")
+      ?.classList.toggle("proofs-hidden", !shown);
+  })();
+</script>
+
 <script>
-  // "Hide proofs" button under the title, on posts that contain proofs
+  // "Show proofs" button under the title, on posts that contain proofs
   function addProofsButton() {
     const article = document.getElementById("article");
     const dateRow = document.querySelector("#main-content > div.my-2");
@@ -69,6 +83,7 @@ const name = formatTopicName(slug.split("/").at(-1) ?? "");
       toggle?.setAttribute("aria-expanded", String(open));
     };
     proofs.forEach(proof => {
+      if (proof.children.length < 2) return; // nothing written yet
       const toggle = document.createElement("button");
       toggle.type = "button";
       toggle.className = "proof-toggle";
@@ -82,10 +97,17 @@ const name = formatTopicName(slug.split("/").at(-1) ?? "");
     const button = document.createElement("button");
     button.type = "button";
     button.className = "proofs-button";
-    button.textContent = "Hide proofs";
+    const label = () =>
+      article.classList.contains("proofs-hidden")
+        ? "Show proofs"
+        : "Hide proofs";
+    button.textContent = label();
     button.addEventListener("click", () => {
       const hidden = article.classList.toggle("proofs-hidden");
-      button.textContent = hidden ? "Show proofs" : "Hide proofs";
+      button.textContent = label();
+      try {
+        localStorage.setItem("proofs", hidden ? "hidden" : "shown");
+      } catch {}
       proofs.forEach(proof => setOpen(proof, false));
     });
     dateRow.after(button);

@@ -238,22 +238,31 @@ html[data-theme="dark"] .theorem-takeaway > p:first-child strong {
   text-underline-offset: 3px;
 }
 
-.proofs-hidden .proof-toggle {
-  display: inline;
+/* On paper every proof is shown */
+@media print {
+  .proofs-button {
+    display: none;
+  }
 }
 
-.proofs-hidden .theorem-proof:not(.proof-open) {
-  padding-block: 0.6rem;
-}
+@media screen {
+  .proofs-hidden .proof-toggle {
+    display: inline;
+  }
 
-.proofs-hidden .theorem-proof:not(.proof-open) > p:first-child {
-  margin-bottom: 0;
-}
+  .proofs-hidden .theorem-proof:not(.proof-open) {
+    padding-block: 0.6rem;
+  }
 
-.proofs-hidden .theorem-proof:not(.proof-open) > :not(:first-child) {
-  display: none;
-}
+  .proofs-hidden .theorem-proof:not(.proof-open) > p:first-child {
+    margin-bottom: 0;
+  }
 
-.proofs-hidden .theorem-qed:not(.proof-open)::after {
-  content: none;
+  .proofs-hidden .theorem-proof:not(.proof-open) > :not(:first-child) {
+    display: none;
+  }
+
+  .proofs-hidden .theorem-qed:not(.proof-open)::after {
+    content: none;
+  }
 }
