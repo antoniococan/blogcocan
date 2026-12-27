@@ -3,7 +3,7 @@
 title: "Interesting Blogs & Posts"
 author: "Antonio Cocan"
 pubDatetime: 2026-11-18T16:54:00+02:00
-modDatetime: 2026-11-18T17:09:00+02:00
+modDatetime: 2026-12-27T16:50:00+02:00
 description: "A list of blogs and posts that I find interesting. Mathematical and programming."
 tags:
   - personal
@@ -25,6 +25,10 @@ General blogs.
 Inverse problems.
 
 - [The Finnish Inverse Problems Society (FIPS)](https://fips.fi/)
+
+Online books.
+
+- [Byrne's Euclid](https://www.c82.net/euclid/) is an online edition of Oliver Byrne's 1847 book, which presents the first six books of Euclid's *Elements* with coloured diagrams and symbols instead of letters. The designer Nicholas Rougeux rebuilt it as a website with interactive diagrams and links between the propositions.
 
 Interesting posts
 
