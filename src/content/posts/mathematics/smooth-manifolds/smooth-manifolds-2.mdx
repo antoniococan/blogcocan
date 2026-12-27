@@ -1,0 +1,485 @@
+---
+title: "Smooth Manifolds - 2"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-27T23:58:00+02:00
+description: "How to do calculus on a manifold: transition maps, smooth atlases, smooth structures, and projective space as the main example."
+tags:
+  - mathematics
+  - differential-geometry
+featured: false
+draft: false
+---
+
+import height from "./smooth-manifolds-2-figures/function-in-a-chart-moving.svg";
+import heightStill from "./smooth-manifolds-2-figures/function-in-a-chart.svg";
+import disagree from "./smooth-manifolds-2-figures/two-charts-disagree-moving.svg";
+import disagreeStill from "./smooth-manifolds-2-figures/two-charts-disagree.svg";
+import transition from "./smooth-manifolds-1-figures/transition-map-moving.svg";
+import transitionStill from "./smooth-manifolds-1-figures/transition-map.svg";
+import atlas from "./smooth-manifolds-2-figures/an-atlas-moving.svg";
+import atlasStill from "./smooth-manifolds-2-figures/an-atlas.svg";
+import maximal from "./smooth-manifolds-2-figures/maximal-atlas-moving.svg";
+import maximalStill from "./smooth-manifolds-2-figures/maximal-atlas.svg";
+import projLine from "./smooth-manifolds-2-figures/projective-line-moving.svg";
+import projLineStill from "./smooth-manifolds-2-figures/projective-line.svg";
+import projPlane from "./smooth-manifolds-2-figures/projective-plane-moving.svg";
+import projPlaneStill from "./smooth-manifolds-2-figures/projective-plane.svg";
+
+## Introduction
+
+In [Part 1](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-1/) we defined topological manifolds. They look like $\mathbb{R}^m$ near every point, but so far we can only talk about *continuous* maps on them. In this post we ask how to do calculus on a manifold. The answer is the definition of a *smooth manifold*.
+
+We continue to follow the first chapter of Lee's *Introduction to Smooth Manifolds* [[Lee13]](#lee13).
+
+As before, $M$ has dimension $m$ and $N$ has dimension $n.$ A map between open subsets of $\mathbb{R}^m$ and $\mathbb{R}^n$ is *smooth* if all its partial derivatives of all orders exist and are continuous. We use from calculus that compositions of smooth maps are smooth.
+
+## How To Differentiate On A Manifold
+
+Let us take the circle $S^1 \subseteq \mathbb{R}^2$ and the function $f \colon S^1 \to \mathbb{R}$ that gives the height of a point, $f(x, t) = t.$ We cannot differentiate $f$ directly, because the derivative in calculus is defined for functions on open subsets of $\mathbb{R}^m.$ But we have a chart, namely the stereographic projection $\varphi_N$ from Part 1. Let us see what $f$ looks like on this map.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={heightStill.src} />
+  <img
+    src={height.src}
+    alt="A point runs around a circle, and its height is a function on the circle. Next to it the graph of the same function in a chart"
+    width="720"
+    height="308"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. The height of a point is a function on the circle. In the chart $\varphi_N$ it becomes a function on the real line.*
+
+On the right, we see the function
+
+$$
+f(\varphi_N^{-1}(u)) = \frac{u^2 - 4}{u^2 + 4},
+$$
+
+and this is an ordinary function $\mathbb{R} \to \mathbb{R}$ that we can differentiate. So the plan is clear. If $(U, \varphi)$ is a chart on a topological manifold $M,$ then we want to call a function $f \colon M \to \mathbb{R}$ smooth on $U$ if
+
+$$
+f \circ \varphi^{-1} \colon \varphi(U) \to \mathbb{R}
+$$
+
+is smooth. But there is a danger. What if somebody else uses another chart?
+
+:::example{title="Two charts that disagree"}
+Let $M = \mathbb{R},$ and consider the two charts $\varphi(x) = x$ and $\psi(x) = x^3.$ Both are homeomorphisms $\mathbb{R} \to \mathbb{R}.$ Take the function $f(x) = x.$ In the first chart it is $f(\varphi^{-1}(t)) = t.$ In the second chart it is $f(\psi^{-1}(t)) = \sqrt[3]{t}.$
+:::
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={disagreeStill.src} />
+  <img
+    src={disagree.src}
+    alt="The same function in two charts. In the first its graph is a straight line, in the second it has a vertical tangent at zero"
+    width="720"
+    height="312"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. The same function in the charts $\varphi$ and $\psi.$ In the second chart the tangent at $0$ is vertical.*
+
+The first person says that $f$ is smooth, and the second person says that $f$ is not even differentiable at $0.$ Both have done everything right! So we cannot allow all charts at the same time. We need charts that agree with each other.
+
+## Changing Charts
+
+When do two charts agree? Let us look at two charts $(U, \varphi)$ and $(V, \psi)$ on $M$ whose domains overlap.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={transitionStill.src} />
+  <img
+    src={transition.src}
+    alt="A sphere with two overlapping regions U and V. Each has its own flat map below. A point moves in the overlap, and its images move in both maps"
+    width="720"
+    height="434"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. A point in $U \cap V$ has a place on both maps. The transition map takes one place to the other.*
+
+A point $p \in U \cap V$ has the coordinates $\varphi(p)$ on the first map and $\psi(p)$ on the second. To go from the first map to the second, we go up to the manifold with $\varphi^{-1}$ and down again with $\psi.$
+
+:::definition{title="Transition Map"}
+Let $(U, \varphi)$ and $(V, \psi)$ be charts on a topological manifold $M.$ The *transition map* from $\varphi$ to $\psi$ is the homeomorphism
+
+$$
+\psi \circ \varphi^{-1} \colon \varphi(U \cap V) \to \psi(U \cap V).
+$$
+:::
+
+The manifold $M$ does not appear here any more. The transition map goes from an open subset of $\mathbb{R}^m$ to an open subset of $\mathbb{R}^m,$ so we know what it means that it is smooth.
+
+Let us go back to the example. There, the transition map from $\psi$ to $\varphi$ is $\varphi(\psi^{-1}(t)) = \sqrt[3]{t},$ and this is exactly what made the smooth function $t$ into the function $\sqrt[3]{t}.$ So this is what we have to forbid.
+
+:::definition{title="Smoothly Compatible"}
+Two charts $(U, \varphi)$ and $(V, \psi)$ on $M$ are *smoothly compatible* if both transition maps $\psi \circ \varphi^{-1}$ and $\varphi \circ \psi^{-1}$ are smooth. If $U \cap V = \varnothing,$ then there is nothing to check, and the charts are smoothly compatible.
+:::
+
+And indeed, compatible charts always agree.
+
+:::proposition{title="Compatible charts agree"}
+Let $(U, \varphi)$ and $(V, \psi)$ be smoothly compatible charts on $M,$ and let $f \colon M \to \mathbb{R}$ be a function. Then $f \circ \varphi^{-1}$ is smooth on $\varphi(U \cap V)$ if and only if $f \circ \psi^{-1}$ is smooth on $\psi(U \cap V).$
+:::
+
+:::proof
+On $\psi(U \cap V)$ we have
+
+$$
+f \circ \psi^{-1} = (f \circ \varphi^{-1}) \circ (\varphi \circ \psi^{-1}).
+$$
+
+If $f \circ \varphi^{-1}$ is smooth on $\varphi(U \cap V),$ then the right-hand side is a composition of smooth maps, and so it is smooth. The other direction follows by exchanging the roles of $\varphi$ and $\psi.$
+:::
+
+## Smooth Atlases
+
+One chart shows only a piece of the manifold. To see everything, we need more pages.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={atlasStill.src} />
+  <img
+    src={atlas.src}
+    alt="A sphere turns, and six round pages cover it one after the other"
+    width="720"
+    height="386"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. The sphere is covered by the domains of six charts.*
+
+If any two of the pages are compatible, then we can do calculus everywhere, and it never matters which page we use.
+
+:::definition{title="Smooth Atlas"}
+A *smooth atlas* on a topological manifold $M$ is a collection $\mathcal{A}$ of charts on $M$ such that
+
+1. the domains of the charts in $\mathcal{A}$ cover $M,$
+2. any two charts in $\mathcal{A}$ are smoothly compatible.
+:::
+
+:::example{title="The sphere"}
+The two stereographic projections from Part 1,
+
+$$
+\begin{aligned}
+\varphi_N(x, t) &= \frac{2x}{1 - t}, \\[0.6em]
+\varphi_S(x, t) &= \frac{2x}{1 + t},
+\end{aligned}
+$$
+
+form a smooth atlas on $S^m.$ Their domains cover $S^m.$ To find the transition map, let $u \in \mathbb{R}^m \setminus \{0\}$ and $(x, t) = \varphi_N^{-1}(u).$ From the formula for $\varphi_N^{-1}$ we get $x = \frac{4u}{|u|^2 + 4}$ and $1 + t = \frac{2|u|^2}{|u|^2 + 4},$ and therefore
+
+$$
+\varphi_S(\varphi_N^{-1}(u)) = \frac{2x}{1 + t} = \frac{4u}{|u|^2}.
+$$
+
+This is smooth on $\mathbb{R}^m \setminus \{0\}.$ By the symmetry $t \mapsto -t,$ the other transition map is given by the same formula.
+:::
+
+## When Are Two Atlases The Same?
+
+We could now define a smooth manifold as a topological manifold with a smooth atlas. But this is not quite what we want. The six pages in Figure 4 and the two stereographic projections are different atlases, and still they should give the same calculus on the sphere. The choice of the pages should not matter.
+
+Here is the idea. We start with any atlas, and then we add *every* chart that is compatible with it. If two atlases lead to the same huge collection in the end, then we regard them as the same.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={maximalStill.src} />
+  <img
+    src={maximal.src}
+    alt="Two large regions on a sphere are the start. Then more and more smaller regions are added"
+    width="720"
+    height="326"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 5. We start with a few charts and add every chart that is compatible with them.*
+
+But is this allowed? If we add two new charts, then each of them is compatible with the old ones. We have to check that they are also compatible with each other.
+
+:::lemma
+Let $\mathcal{A}$ be a smooth atlas on $M,$ and let $(U, \varphi)$ and $(V, \psi)$ be two charts on $M$ that are both smoothly compatible with every chart in $\mathcal{A}.$ Then $(U, \varphi)$ and $(V, \psi)$ are smoothly compatible with each other.
+:::
+
+:::proof
+We show that $\psi \circ \varphi^{-1}$ is smooth near every point of $\varphi(U \cap V).$ Such a point has the form $\varphi(p)$ with $p \in U \cap V.$ Choose a chart $(W, \theta) \in \mathcal{A}$ with $p \in W.$ On the open set $\varphi(U \cap V \cap W),$ which contains $\varphi(p),$ we have
+
+$$
+\psi \circ \varphi^{-1} = (\psi \circ \theta^{-1}) \circ (\theta \circ \varphi^{-1}).
+$$
+
+Both maps on the right are smooth, because $\varphi$ and $\psi$ are compatible with $\theta.$ So $\psi \circ \varphi^{-1}$ is smooth near $\varphi(p).$ In the same way, $\varphi \circ \psi^{-1}$ is smooth.
+:::
+
+:::definition{title="Maximal Atlas"}
+A smooth atlas $\mathcal{A}$ on $M$ is *maximal* if it is not properly contained in any larger smooth atlas on $M.$ In other words, every chart that is smoothly compatible with all charts in $\mathcal{A}$ is already in $\mathcal{A}.$
+:::
+
+:::theorem{title="Every atlas has one maximal atlas"}
+Let $M$ be a topological manifold. Every smooth atlas $\mathcal{A}$ on $M$ is contained in exactly one maximal smooth atlas.
+:::
+
+:::proof
+Let $\overline{\mathcal{A}}$ be the collection of all charts on $M$ that are smoothly compatible with every chart in $\mathcal{A}.$ Since any two charts in $\mathcal{A}$ are compatible, $\mathcal{A} \subseteq \overline{\mathcal{A}}.$ In particular, the domains of the charts in $\overline{\mathcal{A}}$ cover $M.$ By the lemma, any two charts in $\overline{\mathcal{A}}$ are compatible. So $\overline{\mathcal{A}}$ is a smooth atlas.
+
+Now let $\mathcal{B}$ be any smooth atlas with $\mathcal{A} \subseteq \mathcal{B}.$ Every chart in $\mathcal{B}$ is compatible with all charts in $\mathcal{B},$ and so with all charts in $\mathcal{A}.$ Hence $\mathcal{B} \subseteq \overline{\mathcal{A}}.$
+
+This shows two things. First, $\overline{\mathcal{A}}$ is maximal: a smooth atlas that contains $\overline{\mathcal{A}}$ also contains $\mathcal{A},$ so it is contained in $\overline{\mathcal{A}}.$ Second, $\overline{\mathcal{A}}$ is the only one: if $\mathcal{B}$ is maximal and contains $\mathcal{A},$ then $\mathcal{B} \subseteq \overline{\mathcal{A}},$ and so $\mathcal{B} = \overline{\mathcal{A}}.$
+:::
+
+:::corollary
+Two smooth atlases $\mathcal{A}$ and $\mathcal{B}$ on $M$ are contained in the same maximal smooth atlas if and only if $\mathcal{A} \cup \mathcal{B}$ is a smooth atlas.
+:::
+
+:::proof
+If both are contained in the same maximal atlas, then any two charts in $\mathcal{A} \cup \mathcal{B}$ are compatible, so $\mathcal{A} \cup \mathcal{B}$ is a smooth atlas. Conversely, let $\mathcal{A} \cup \mathcal{B}$ be a smooth atlas, and let $\mathcal{C}$ be the maximal atlas that contains it. Then $\mathcal{C}$ contains both $\mathcal{A}$ and $\mathcal{B}.$
+:::
+
+## Smooth Manifolds
+
+Now we have everything together.
+
+:::definition{title="Smooth Manifold"}
+A *smooth structure* on a topological manifold $M$ is a maximal smooth atlas on $M.$ A *smooth manifold* is a topological manifold together with a smooth structure. The charts in the maximal atlas are called the *smooth charts* of the smooth manifold.
+:::
+
+Nobody writes down a maximal atlas. By the theorem, we only have to give *some* smooth atlas, as small as we like, and it determines the rest. For example, the two stereographic projections make $S^m$ into a smooth manifold.
+
+We can now answer the question from the beginning.
+
+:::definition{title="Smooth Function"}
+Let $M$ be a smooth manifold. A function $f \colon M \to \mathbb{R}$ is *smooth* if $f \circ \varphi^{-1} \colon \varphi(U) \to \mathbb{R}$ is smooth for every smooth chart $(U, \varphi)$ of $M.$ The set of all smooth functions on $M$ is denoted by $C^\infty(M).$
+:::
+
+This sounds like a lot of work, because there are so many smooth charts. But it is enough to look at one atlas.
+
+:::proposition{title="One atlas is enough"}
+Let $M$ be a smooth manifold and let $\mathcal{A}$ be a smooth atlas that is contained in its smooth structure. If $f \circ \theta^{-1}$ is smooth for every chart $(W, \theta) \in \mathcal{A},$ then $f$ is smooth.
+:::
+
+:::proof
+Let $(U, \varphi)$ be a smooth chart and $p \in U.$ Choose $(W, \theta) \in \mathcal{A}$ with $p \in W.$ Since $f \circ \theta^{-1}$ is smooth, and $\varphi$ and $\theta$ are compatible, $f \circ \varphi^{-1}$ is smooth on the open set $\varphi(U \cap W),$ which contains $\varphi(p).$ As $p \in U$ was arbitrary, $f \circ \varphi^{-1}$ is smooth.
+:::
+
+:::example{title="The height function"}
+The height $f(x, t) = t$ is a smooth function on $S^m.$ In the two charts it is
+
+$$
+\begin{aligned}
+f(\varphi_N^{-1}(u)) &= \frac{|u|^2 - 4}{|u|^2 + 4}, \\[0.6em]
+f(\varphi_S^{-1}(u)) &= \frac{4 - |u|^2}{4 + |u|^2},
+\end{aligned}
+$$
+
+and both are smooth on $\mathbb{R}^m.$
+:::
+
+:::remark
+A smooth structure is an extra *choice*, and different choices are possible. The atlases $\{\varphi\}$ and $\{\psi\}$ on $\mathbb{R}$ with $\varphi(x) = x$ and $\psi(x) = x^3$ give two different smooth structures, because $\varphi$ and $\psi$ are not compatible. In the next post we will see that these two are not *really* different. But there are much stranger things. There are topological manifolds that have no smooth structure at all [[Ker60]](#ker60), and the sphere $S^7$ has smooth structures that are really different from the usual one [[Mil56]](#mil56).
+:::
+
+## First Examples
+
+:::example{title="Euclidean space"}
+The atlas that consists only of the identity makes $\mathbb{R}^m$ into a smooth manifold. This is its *standard* smooth structure, and we always use it unless we say something else. The smooth functions on $\mathbb{R}^m$ are then the usual ones.
+:::
+
+:::example{title="Open subsets"}
+Let $M$ be a smooth manifold and let $W \subseteq M$ be open. For every smooth chart $(U, \varphi)$ of $M,$ restrict $\varphi$ to $U \cap W.$ These charts cover $W,$ and their transition maps are restrictions of smooth maps. So $W$ is a smooth manifold of the same dimension. For example, the group $\operatorname{GL}_k(\mathbb{R})$ of invertible matrices is a smooth manifold of dimension $k^2.$
+:::
+
+:::proposition{title="Products"}
+Let $M$ and $N$ be smooth manifolds. Then the charts $(U \times V, \varphi \times \psi),$ where $(U, \varphi)$ is a smooth chart of $M$ and $(V, \psi)$ is a smooth chart of $N,$ form a smooth atlas on $M \times N.$ So $M \times N$ is a smooth manifold of dimension $m + n.$
+:::
+
+:::proof
+We have seen in Part 1 that these are charts and that they cover $M \times N.$ The transition map between two of them is
+
+$$
+\begin{aligned}
+&(\varphi' \times \psi') \circ (\varphi \times \psi)^{-1} \\
+&\qquad = (\varphi' \circ \varphi^{-1}) \times (\psi' \circ \psi^{-1}).
+\end{aligned}
+$$
+
+This is smooth, because both factors are smooth.
+:::
+
+So the torus $T^m = S^1 \times \cdots \times S^1$ is a smooth manifold.
+
+## Projective Space
+
+All our examples so far were subsets of some $\mathbb{R}^k,$ or products of them. Here is a manifold of a different kind. Its points are not points of $\mathbb{R}^k,$ but *lines*.
+
+Consider all lines through the origin in the plane. We would like to describe such a line by a number. To do this, we draw the golden line $x_1 = 1$ and look at where our line meets it.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={projLineStill.src} />
+  <img
+    src={projLine.src}
+    alt="A line turns around the origin. It meets a horizontal line in one point and a vertical line in another point"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 6. Two charts on the space of lines in the plane.*
+
+This works for all lines except the horizontal one, which never meets the golden line. For this one we use the green line $x_0 = 1$ instead, which works for all lines except the vertical one. So we have two charts that cover everything! If a line goes through the point $(x_0, x_1),$ then its golden number is $u = x_0/x_1$ and its green number is $v = x_1/x_0.$ The transition map is
+
+$$
+v = \frac{1}{u},
+$$
+
+which is smooth for $u \neq 0.$
+
+One dimension higher, we take all lines through the origin in $\mathbb{R}^3.$ Now such a line meets a plane, and we get two numbers.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={projPlaneStill.src} />
+  <img
+    src={projPlane.src}
+    alt="A line through the centre of a sphere meets the sphere in two opposite points and a plane above in one point"
+    width="720"
+    height="376"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 7. The projective plane is the space of all lines through the origin in $\mathbb{R}^3.$*
+
+Let us do this in all dimensions.
+
+:::definition{title="Projective Space"}
+The *real projective space* $\mathbb{RP}^m$ is the set of all lines through the origin in $\mathbb{R}^{m+1},$ that is, the set of all linear subspaces of dimension $1.$ For $x = (x_0, \ldots, x_m) \neq 0$ we write
+
+$$
+[x] = [x_0 : \ldots : x_m] \in \mathbb{RP}^m
+$$
+
+for the line through $x.$ So $[x] = [y]$ if and only if $y = \lambda x$ for some $\lambda \neq 0.$
+
+Let $\pi \colon \mathbb{R}^{m+1} \setminus \{0\} \to \mathbb{RP}^m$ be the map $\pi(x) = [x].$ We call a subset $W \subseteq \mathbb{RP}^m$ *open* if $\pi^{-1}(W)$ is open in $\mathbb{R}^{m+1} \setminus \{0\}.$
+:::
+
+This defines a topology, because taking preimages is compatible with unions and intersections. The map $\pi$ is continuous by definition. A function $g$ from $\mathbb{RP}^m$ to another space is continuous if and only if $g \circ \pi$ is continuous.
+
+:::lemma
+The map $\pi$ is open, that is, if $W \subseteq \mathbb{R}^{m+1} \setminus \{0\}$ is open, then $\pi(W)$ is open.
+:::
+
+:::proof
+A point lies in $\pi^{-1}(\pi(W))$ if and only if it is a multiple of a point of $W.$ So
+
+$$
+\pi^{-1}(\pi(W)) = \bigcup_{\lambda \neq 0} \lambda W.
+$$
+
+Each set $\lambda W$ is open, because multiplication by $\lambda \neq 0$ is a homeomorphism. Hence the union is open.
+:::
+
+Now to the charts. For $i = 0, \ldots, m$ let $U_i \subseteq \mathbb{RP}^m$ be the set of all lines $[x]$ with $x_i \neq 0.$ This makes sense, because it does not change if we replace $x$ by $\lambda x.$ Such a line meets the plane $x_i = 1$ in exactly one point, namely $x / x_i.$ We take the coordinates of this point and leave out the $1$ in position $i$:
+
+$$
+\begin{aligned}
+&\varphi_i \colon U_i \to \mathbb{R}^m, \\
+&\varphi_i([x]) = \left( \tfrac{x_0}{x_i}, \ldots, \widehat{\tfrac{x_i}{x_i}}, \ldots, \tfrac{x_m}{x_i} \right),
+\end{aligned}
+$$
+
+where the hat means that this entry is left out.
+
+:::theorem{title="Projective space is a smooth manifold"}
+The space $\mathbb{RP}^m$ is a topological manifold of dimension $m,$ and the charts $(U_0, \varphi_0), \ldots, (U_m, \varphi_m)$ form a smooth atlas on it.
+:::
+
+:::proof
+**The $\varphi_i$ are charts.** The set $\pi^{-1}(U_i) = \{ x : x_i \neq 0 \}$ is open, so $U_i$ is open. The map $\varphi_i$ is well defined, because the quotients $x_k / x_i$ do not change if we replace $x$ by $\lambda x.$ It is continuous, because $\varphi_i \circ \pi$ is continuous on $\pi^{-1}(U_i).$ For $u \in \mathbb{R}^m$ let $\iota_i(u) \in \mathbb{R}^{m+1}$ be the point that we get by inserting a $1$ in position $i.$ Then $u \mapsto [\iota_i(u)]$ is continuous as the composition of $\iota_i$ and $\pi.$ It is the inverse of $\varphi_i$: clearly $\varphi_i([\iota_i(u)]) = u,$ and $[\iota_i(\varphi_i([x]))] = [x / x_i] = [x].$ So $\varphi_i$ is a homeomorphism from $U_i$ onto $\mathbb{R}^m.$ Every $x \neq 0$ has some $x_i \neq 0,$ and so the sets $U_i$ cover $\mathbb{RP}^m.$
+
+**Hausdorff.** Let $[x] \neq [y].$ We may assume that $|x| = |y| = 1.$ Consider the function
+
+$$
+\begin{aligned}
+&h \colon \mathbb{RP}^m \to \mathbb{R}, \\
+&h([z]) = \frac{(z \cdot x)^2 - (z \cdot y)^2}{|z|^2}.
+\end{aligned}
+$$
+
+It is well defined, because the fraction does not change if we replace $z$ by $\lambda z,$ and it is continuous, because $h \circ \pi$ is continuous. Since $x$ and $y$ are linearly independent, the Cauchy-Schwarz inequality is strict, so $(x \cdot y)^2 < 1.$ Hence $h([x]) = 1 - (x \cdot y)^2 > 0$ and $h([y]) = (x \cdot y)^2 - 1 < 0.$ So $\{h > 0\}$ and $\{h < 0\}$ are disjoint neighbourhoods of $[x]$ and $[y].$
+
+**Second countable.** Let $\mathcal{B}$ be a countable basis of $\mathbb{R}^{m+1} \setminus \{0\}.$ By the lemma, the sets $\pi(B)$ with $B \in \mathcal{B}$ are open. If $W \subseteq \mathbb{RP}^m$ is open, then $\pi^{-1}(W)$ is a union of members of $\mathcal{B},$ and since $\pi$ is surjective, $W = \pi(\pi^{-1}(W))$ is the union of their images. So the sets $\pi(B)$ form a countable basis.
+
+**The charts are smoothly compatible.** Let $i \neq j.$ For $u \in \varphi_i(U_i \cap U_j)$ let $x = \iota_i(u).$ Then $x_j \neq 0,$ and
+
+$$
+\varphi_j(\varphi_i^{-1}(u)) = \left( \tfrac{x_0}{x_j}, \ldots, \widehat{\tfrac{x_j}{x_j}}, \ldots, \tfrac{x_m}{x_j} \right).
+$$
+
+Every $x_k$ is one of the coordinates of $u$ or equal to $1.$ So the entries are quotients of smooth functions whose denominators do not vanish, and the transition map is smooth.
+:::
+
+Figure 7 also shows a second way to think about projective space. Every line through the origin meets the unit sphere in exactly two points, $x$ and $-x.$ So $\mathbb{RP}^m$ is what we get from the sphere $S^m$ if we glue every point to the opposite one. This immediately tells us something new.
+
+:::proposition
+The space $\mathbb{RP}^m$ is compact. For $m \geq 1$ it is also connected.
+:::
+
+:::proof
+The restriction $S^m \to \mathbb{RP}^m,$ $x \mapsto [x],$ is continuous. It is surjective, because $[x] = [x / |x|].$ The sphere $S^m$ is compact, and connected for $m \geq 1,$ and continuous images of compact or connected spaces are again compact or connected.
+:::
+
+For readers who know some algebraic geometry: this is the same projective space as in the study of polynomial equations, and the sets $U_i$ are its usual affine pieces. There, one works over any field. Here, we use the topology of $\mathbb{R},$ and we get a smooth manifold.
+
+## Outlook
+
+We now know what a smooth manifold is and which functions on it are smooth. In the next post we look at *smooth maps* $F \colon M \to N$ between two smooth manifolds, and we make precise when two smooth manifolds are the same. There we will meet the torus, the sphere and the winding line from [Part 0](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-0/) again.
+
+## Exercises
+
+:::exercise
+Compare the two smooth structures on $\mathbb{R}$ given by $\varphi(x) = x$ and $\psi(x) = x^3.$ Show that every function that is smooth for the second one is also smooth for the first one, but not the other way round.
+:::
+
+:::exercise
+Let $(U, \varphi)$ be a smooth chart of $M$ and let $V \subseteq U$ be open. Show that $(V, \varphi|_V)$ is also a smooth chart of $M.$
+:::
+
+:::exercise
+For $i = 0, \ldots, m$ let $U_i^{\pm} \subseteq S^m \subseteq \mathbb{R}^{m+1}$ be the sets of all points with $\pm x_i > 0,$ and let $\varphi_i^{\pm} \colon U_i^{\pm} \to \mathbb{R}^m$ be the map that leaves out the coordinate $x_i.$ Show that these $2m + 2$ charts form a smooth atlas on $S^m,$ and that it gives the same smooth structure as the two stereographic projections.
+:::
+
+:::exercise
+Show that sums and products of smooth functions on $M$ are smooth. So $C^\infty(M)$ is a commutative ring that contains $\mathbb{R}.$
+:::
+
+:::exercise
+Compute the transition map from $\varphi_0$ to $\varphi_1$ on $\mathbb{RP}^2$ explicitly.
+:::
+
+:::exercise
+Show that $\mathbb{RP}^1$ is homeomorphic to the circle $S^1.$ *Hint:* what happens to the angle of a line if we double it?
+:::
+
+## References
+
+- <span id="ker60">[Ker60]</span> M. A. Kervaire, *A manifold which does not admit any differentiable structure*, Commentarii Mathematici Helvetici 34 (1960), 257-270.
+- <span id="lee13">[Lee13]</span> J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218, Springer, 2013.
+- <span id="mil56">[Mil56]</span> J. Milnor, *On manifolds homeomorphic to the 7-sphere*, Annals of Mathematics 64 (1956), 399-405.
