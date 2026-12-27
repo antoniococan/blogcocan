@@ -22,6 +22,8 @@ import gridArrows from "./smooth-manifolds-5-figures/grid-arrows-moving.svg";
 import gridArrowsStill from "./smooth-manifolds-5-figures/grid-arrows.svg";
 import twoCharts from "./smooth-manifolds-5-figures/arrow-in-two-charts-moving.svg";
 import twoChartsStill from "./smooth-manifolds-5-figures/arrow-in-two-charts.svg";
+import productRule from "./smooth-manifolds-5-figures/product-rule-moving.svg";
+import productRuleStill from "./smooth-manifolds-5-figures/product-rule.svg";
 
 ## Introduction
 
@@ -143,6 +145,23 @@ $$
 \end{aligned}
 $$
 
+The product rule has a simple picture. Imagine that $f$ and $g$ are the sides of a rectangle, so that $fg$ is its area. While we walk, both sides change.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={productRuleStill.src} />
+  <img
+    src={productRule.src}
+    alt="A rectangle with sides f and g grows. Two strips are added at the sides and a small rectangle in the corner"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. The change of $fg$ consists of two strips and a small corner. For a short time, the corner is so small that it does not matter.*
+
 Now comes a trick that is very common in mathematics. We take these properties and turn them into the definition.
 
 :::definition{title="Tangent Vector"}
@@ -158,6 +177,16 @@ for all $f, g \in C^\infty(M).$ Such a map is also called a *derivation* at $p.$
 This definition has no charts and no equivalence classes. And it is clear how to add two tangent vectors: $(v + w)(f) = v(f) + w(f).$ In this way $T_pM$ is a real vector space.
 
 For a smooth curve $\gamma$ through $p$ we write $\gamma'(0) \in T_pM$ for the tangent vector $f \mapsto (f \circ \gamma)'(0).$
+
+:::example{title="Directional derivatives"}
+Let $M = \mathbb{R}^m$ and let $w = (w^1, \ldots, w^m) \in \mathbb{R}^m.$ The curve $\gamma(t) = p + tw$ has the velocity
+
+$$
+\gamma'(0)(f) = \sum_{i=1}^m w^i \, \frac{\partial f}{\partial x^i}(p).
+$$
+
+This is the directional derivative of $f$ in the direction $w.$ So a tangent vector of $\mathbb{R}^m$ is what we expect: it knows how to differentiate in one direction.
+:::
 
 The price is that we do not see the arrow any more. Is every derivation really the velocity of a curve? Or have we added some strange objects that nobody wanted? We will answer this soon. First, let us see how much follows from the product rule alone.
 
@@ -203,7 +232,7 @@ The third property says that a tangent vector at $p$ does not see what a functio
   />
 </picture>
 
-*Figure 4. Three functions with the same germ at the point in the middle.*
+*Figure 5. Three functions with the same germ at the point in the middle.*
 
 The part of a function that is left when we zoom in further and further has a beautiful name.
 
@@ -237,7 +266,7 @@ On complex manifolds there are no bump functions, and there may be very few func
 
 ## A Basis
 
-Now we want to calculate. Let $(U, \varphi)$ be a smooth chart around $p.$ We write $x^1, \ldots, x^m$ for its coordinates, so that $\varphi = (x^1, \ldots, x^m)$ with smooth functions $x^i \colon U \to \mathbb{R}.$ It is usual to write these indices at the top. They are not powers.
+Now we want to calculate. Let $(U, \varphi)$ be a smooth chart around $p.$ We write $x^1, \ldots, x^m$ for its coordinates, so that $\varphi = (x^1, \ldots, x^m)$ with smooth functions $x^i \colon U \to \mathbb{R}.$ In Part 1 we wrote these indices at the bottom. From now on we write them at the top, as is usual when one calculates with tangent vectors. They are not powers.
 
 The chart gives us a grid on $U,$ and through $p$ there are $m$ grid lines. We walk along each of them with speed $1$ in the chart.
 
@@ -254,7 +283,7 @@ The chart gives us a grid on $U,$ and through $p$ there are $m$ grid lines. We w
   />
 </picture>
 
-*Figure 5. The two arrows are the velocities of the two grid lines through the point.*
+*Figure 6. The two arrows are the velocities of the two grid lines through the point.*
 
 The arrow in the direction $i$ differentiates a function in the direction $x^i.$ So we give it the name of a partial derivative.
 
@@ -358,7 +387,7 @@ The components of a tangent vector depend on the chart. Here is one arrow at a p
   />
 </picture>
 
-*Figure 6. One arrow on the sphere, and what we see in the two stereographic projections.*
+*Figure 7. One arrow on the sphere, and what we see in the two stereographic projections.*
 
 The arrow is the same, but the numbers are different. How do we get from one to the other? Let $\varphi = (x^1, \ldots, x^m)$ and $\psi = (y^1, \ldots, y^m)$ be two smooth charts around $p.$ We apply the last theorem in the chart $\psi$ to the tangent vector $\frac{\partial}{\partial x^j}\big|_p$ and get
 
@@ -380,6 +409,19 @@ for $i = 1, \ldots, m.$
 
 :::proof
 We have $w^i = v(y^i) = \sum_j v^j \frac{\partial}{\partial x^j}\big|_p \, y^i.$
+:::
+
+:::example{title="Two stereographic projections"}
+Let us check this for Figure 7. We take the point $p = (1, 0, 0) \in S^2.$ Both stereographic projections send it to $(2, 0),$ and by Part 2 the transition map from $\varphi_N$ to $\varphi_S$ is $u \mapsto 4u / |u|^2.$ Its Jacobian matrix at $u = (2, 0)$ is
+
+$$
+\begin{pmatrix}
+-1 & 0 \\
+0 & 1
+\end{pmatrix}.
+$$
+
+So an arrow with the components $(v^1, v^2)$ in the chart $\varphi_N$ has the components $(-v^1, v^2)$ in the chart $\varphi_S.$ This is a reflection, and this is why the arrow turns in opposite directions in the two charts.
 :::
 
 Physicists often take this rule as the definition: a vector is something that transforms like a vector. We can make this precise.

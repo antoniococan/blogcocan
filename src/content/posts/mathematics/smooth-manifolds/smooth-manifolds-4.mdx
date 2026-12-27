@@ -24,6 +24,8 @@ import divide from "./smooth-manifolds-4-figures/divide-by-the-sum-moving.svg";
 import divideStill from "./smooth-manifolds-4-figures/divide-by-the-sum.svg";
 import exhaustion from "./smooth-manifolds-4-figures/exhaustion-moving.svg";
 import exhaustionStill from "./smooth-manifolds-4-figures/exhaustion.svg";
+import multiplyBump from "./smooth-manifolds-4-figures/multiply-with-a-bump-moving.svg";
+import multiplyBumpStill from "./smooth-manifolds-4-figures/multiply-with-a-bump.svg";
 
 ## Introduction
 
@@ -274,14 +276,24 @@ The second problem is that the hills will not add up to $1$ by themselves. But t
 This works as long as the sum is never $0,$ that is, as long as every point lies on at least one hill. Now we can say what we want.
 
 :::definition{title="Partition Of Unity"}
-Let $(U_\alpha)_{\alpha \in A}$ be an open cover of $M.$ A *smooth partition of unity subordinate to* $(U_\alpha)_{\alpha \in A}$ is a family $(\rho_\alpha)_{\alpha \in A}$ of smooth functions $\rho_\alpha \colon M \to [0, 1]$ such that
+Let $(U_\alpha)_{\alpha \in I}$ be an open cover of $M.$ A *smooth partition of unity subordinate to* $(U_\alpha)_{\alpha \in I}$ is a family $(\rho_\alpha)_{\alpha \in I}$ of smooth functions $\rho_\alpha \colon M \to [0, 1]$ such that
 
-1. $\operatorname{supp} \rho_\alpha \subseteq U_\alpha$ for all $\alpha \in A,$
-2. the family of supports $(\operatorname{supp} \rho_\alpha)_{\alpha \in A}$ is locally finite,
-3. $\displaystyle \sum_{\alpha \in A} \rho_\alpha(p) = 1$ for all $p \in M.$
+1. $\operatorname{supp} \rho_\alpha \subseteq U_\alpha$ for all $\alpha \in I,$
+2. the family of supports $(\operatorname{supp} \rho_\alpha)_{\alpha \in I}$ is locally finite,
+3. $\displaystyle \sum_{\alpha \in I} \rho_\alpha(p) = 1$ for all $p \in M.$
 :::
 
 The name says it all: we have divided the number $1,$ the *unity*, into parts.
+
+:::example{title="The real line"}
+Let $H \colon \mathbb{R} \to \mathbb{R}$ be the hill in dimension $1.$ For $k \in \mathbb{Z}$ let $\psi_k(t) = H(t - k).$ This is a hill with centre $k,$ and its support is the interval $[k - 2, k + 2].$ These intervals form a locally finite family. Their sum $\psi = \sum_k \psi_k$ is at least $1$ everywhere, because every $t$ has a distance of at most $1$ from some integer. So the functions
+
+$$
+\rho_k = \frac{\psi_k}{\psi}
+$$
+
+form a smooth partition of unity subordinate to the cover by the intervals $(k - 3, k + 3)$ with $k \in \mathbb{Z}.$ This looks almost like Figure 6.
+:::
 
 ## They Always Exist
 
@@ -321,7 +333,7 @@ This is a finite union of compact sets, and so it is compact. The open set $B_1 
 :::
 
 :::theorem{title="Existence of partitions of unity"}
-Let $M$ be a smooth manifold and let $(U_\alpha)_{\alpha \in A}$ be an open cover of $M.$ Then there is a smooth partition of unity subordinate to $(U_\alpha)_{\alpha \in A}.$
+Let $M$ be a smooth manifold and let $(U_\alpha)_{\alpha \in I}$ be an open cover of $M.$ Then there is a smooth partition of unity subordinate to $(U_\alpha)_{\alpha \in I}.$
 :::
 
 :::proof
@@ -329,20 +341,20 @@ Let $M$ be a smooth manifold and let $(U_\alpha)_{\alpha \in A}$ be an open cove
 
 $$
 \begin{aligned}
-A_j &= K_{j+1} \setminus \operatorname{int} K_j, \\
+R_j &= K_{j+1} \setminus \operatorname{int} K_j, \\
 W_j &= \operatorname{int} K_{j+2} \setminus K_{j-1}.
 \end{aligned}
 $$
 
-The set $A_j$ is a closed subset of $K_{j+1},$ so it is compact. The set $W_j$ is open, and it contains $A_j,$ because $K_{j+1} \subseteq \operatorname{int} K_{j+2}$ and $K_{j-1} \subseteq \operatorname{int} K_j.$ The sets $A_j$ cover $M$: if $j$ is the smallest number with $p \in K_{j+1},$ then $p \notin K_j,$ and so $p \in A_j.$ Finally, $W_j$ and $W_k$ are disjoint if $k \geq j + 3,$ because $W_j \subseteq K_{j+2}$ and $W_k$ does not meet $K_{k-1} \supseteq K_{j+2}.$
+The set $R_j$ is a closed subset of $K_{j+1},$ so it is compact. The set $W_j$ is open, and it contains $R_j,$ because $K_{j+1} \subseteq \operatorname{int} K_{j+2}$ and $K_{j-1} \subseteq \operatorname{int} K_j.$ The sets $R_j$ cover $M$: if $j$ is the smallest number with $p \in K_{j+1},$ then $p \notin K_j,$ and so $p \in R_j.$ Finally, $W_j$ and $W_k$ are disjoint if $k \geq j + 3,$ because $W_j \subseteq K_{j+2}$ and $W_k$ does not meet $K_{k-1} \supseteq K_{j+2}.$
 
-**The hills.** Fix $j.$ For every $p \in A_j$ choose an index $\alpha$ with $p \in U_\alpha,$ and a bump function around $p$ with support in $U_\alpha \cap W_j.$ It is $1$ on a neighbourhood of $p.$ Since $A_j$ is compact, finitely many of these neighbourhoods cover $A_j.$ We keep the finitely many bump functions that belong to them.
+**The hills.** Fix $j.$ For every $p \in R_j$ choose an index $\alpha$ with $p \in U_\alpha,$ and a bump function around $p$ with support in $U_\alpha \cap W_j.$ It is $1$ on a neighbourhood of $p.$ Since $R_j$ is compact, finitely many of these neighbourhoods cover $R_j.$ We keep the finitely many bump functions that belong to them.
 
-We do this for every $j$ and collect all these bump functions in one family $(\psi_i)_{i \in I}.$ For each $i$ we remember the index $\alpha(i)$ that we have chosen, so $\operatorname{supp} \psi_i \subseteq U_{\alpha(i)}.$ The family of supports is locally finite, because every point lies in some $W_j,$ and $W_j$ meets only the supports that come from $W_k$ with $|j - k| \leq 2.$ These are finitely many.
+We do this for every $j$ and collect all these bump functions in one family $(\psi_i)_{i \in J}.$ For each $i$ we remember the index $\alpha(i)$ that we have chosen, so $\operatorname{supp} \psi_i \subseteq U_{\alpha(i)}.$ The family of supports is locally finite, because every point lies in some $W_j,$ and $W_j$ meets only the supports that come from $W_k$ with $|j - k| \leq 2.$ These are finitely many.
 
-**Dividing by the sum.** By the lemma on locally finite families, $\psi = \sum_i \psi_i$ is smooth. It is positive everywhere, because every point lies in some $A_j,$ and there at least one of the hills has the value $1.$ So the functions $\psi_i / \psi$ are smooth, and they add up to $1.$
+**Dividing by the sum.** By the lemma on locally finite families, $\psi = \sum_i \psi_i$ is smooth. It is positive everywhere, because every point lies in some $R_j,$ and there at least one of the hills has the value $1.$ So the functions $\psi_i / \psi$ are smooth, and they add up to $1.$
 
-**Sorting.** For $\alpha \in A$ let
+**Sorting.** For $\alpha \in I$ let
 
 $$
 \rho_\alpha = \sum_{i \, : \, \alpha(i) = \alpha} \frac{\psi_i}{\psi},
@@ -365,6 +377,23 @@ Let $A \subseteq M$ be closed, and let $U \subseteq M$ be open with $A \subseteq
 The two open sets $U$ and $M \setminus A$ cover $M.$ Let $\rho_1, \rho_2$ be a partition of unity with $\operatorname{supp} \rho_1 \subseteq U$ and $\operatorname{supp} \rho_2 \subseteq M \setminus A.$ On $A$ we have $\rho_2 = 0,$ and therefore $\rho_1 = 1.$ So $\psi = \rho_1$ has the right properties.
 :::
 
+The second example is about functions that are only defined on a part of $M.$ They may go wild near the edge of this part, and then there is no way to continue them. But if we give up a little near the edge, then it works.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={multiplyBumpStill.src} />
+  <img
+    src={multiplyBump.src}
+    alt="A dashed function on an interval that goes to infinity at both ends. Multiplied with a bump function it becomes a smooth function on the whole line that is zero outside"
+    width="720"
+    height="322"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 8. The function $f$ is only defined on the golden interval. The product $\psi f$ is smooth on the whole line.*
+
 :::corollary{title="Extending smooth functions"}
 Let $A \subseteq M$ be closed, let $U \subseteq M$ be open with $A \subseteq U,$ and let $f \colon U \to \mathbb{R}$ be smooth. Then there is a smooth function $\tilde{f} \colon M \to \mathbb{R}$ with $\tilde{f} = f$ on $A$ and $\operatorname{supp} \tilde{f} \subseteq U.$
 :::
@@ -373,7 +402,7 @@ Let $A \subseteq M$ be closed, let $U \subseteq M$ be open with $A \subseteq U,$
 Let $\psi$ be as in the last corollary. Define $\tilde{f} = \psi f$ on $U$ and $\tilde{f} = 0$ on $M \setminus \operatorname{supp} \psi.$ These two open sets cover $M,$ and on the overlap both definitions give $0.$ So $\tilde{f}$ is smooth, and it has the right properties.
 :::
 
-The set $A$ has to be closed. The function $f(x) = 1/x$ is smooth on $(0, \infty),$ but it cannot be extended to a smooth function on $\mathbb{R}.$
+The set $A$ has to be closed. The function $f(x) = 1/x$ is smooth on $(0, \infty),$ but it cannot be extended to a smooth function on $\mathbb{R}.$ On the other hand, closed sets can be as wild as they like: one can show that *every* closed subset of $M$ is the set of zeros of a smooth function $M \to [0, \infty),$ see the second chapter of [[Lee13]](#lee13).
 
 :::remark
 Later we will use partitions of unity for much more important things. With them we can define the integral over a manifold, and we can show that every smooth manifold has a Riemannian metric, so that we can measure lengths on it.

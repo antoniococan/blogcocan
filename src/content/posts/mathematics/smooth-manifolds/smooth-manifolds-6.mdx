@@ -249,12 +249,33 @@ In particular, diffeomorphic manifolds have the same dimension. In Part 3 we nee
 The construction takes a manifold with a point and gives a vector space, and it takes a smooth map and gives a linear map. It respects compositions and identities. In the language of categories, this is called a *functor*. Whenever we have a functor, isomorphic objects are sent to isomorphic objects, for the same reason as above.
 :::
 
+Here is a first use of the chain rule. An arrow on a product consists of two arrows, one for each factor.
+
+:::proposition{title="Tangent spaces of products"}
+Let $p \in M$ and $q \in N,$ and let $\pi_1 \colon M \times N \to M$ and $\pi_2 \colon M \times N \to N$ be the projections. Then the map
+
+$$
+\begin{aligned}
+&T_{(p, q)}(M \times N) \to T_pM \times T_qN, \\
+&v \mapsto (d(\pi_1)(v), d(\pi_2)(v)),
+\end{aligned}
+$$
+
+where the differentials are taken at $(p, q),$ is an isomorphism.
+:::
+
+:::proof
+The map is linear, and both sides have dimension $m + n.$ So it is enough to show that it is surjective. Let $\iota_1 \colon M \to M \times N,$ $\iota_1(x) = (x, q),$ and $\iota_2 \colon N \to M \times N,$ $\iota_2(y) = (p, y).$ Then $\pi_1 \circ \iota_1 = \mathrm{id}_M,$ and $\pi_2 \circ \iota_1$ is constant. By the chain rule, $d(\iota_1)_p(a)$ is mapped to $(a, 0)$ for every $a \in T_pM.$ In the same way, $d(\iota_2)_q(b)$ is mapped to $(0, b)$ for every $b \in T_qN.$ So the sum of the two is mapped to $(a, b).$
+:::
+
+From now on we write $T_{(p,q)}(M \times N) = T_pM \times T_qN.$
+
 ## The Tangent Plane Comes Back
 
 In Part 5 we started with the tangent plane of a sphere and then took the space around the sphere away. Now we can bring it back. First we need to know the tangent spaces of a vector space.
 
 :::proposition{title="Tangent vectors of a vector space"}
-Let $V$ be a real vector space of finite dimension, and let $a \in V.$ Then the map $V \to T_aV$ that sends $w$ to the velocity of the line $t \mapsto a + tw$ at $t = 0$ is an isomorphism. With this identification, the differential of a linear map $L \colon V \to W$ at every point is $L$ itself.
+Let $V$ and $W$ be real vector spaces of finite dimension, with the smooth structure from Part 2, and let $a \in V.$ Then the map $V \to T_aV$ that sends $w$ to the velocity of the line $t \mapsto a + tw$ at $t = 0$ is an isomorphism. With this identification, the differential of a linear map $L \colon V \to W$ at every point is $L$ itself.
 :::
 
 :::proof
@@ -424,7 +445,7 @@ Show that the differential of $q \colon S^m \to \mathbb{RP}^m,$ $q(x) = [x],$ is
 :::
 
 :::exercise
-Let $F \colon M \to N_1$ and $G \colon M \to N_2$ be smooth, and let $H = (F, G) \colon M \to N_1 \times N_2.$ Show that $dH_p(v) = (dF_p(v), dG_p(v))$ with the identification $T_{(q_1, q_2)}(N_1 \times N_2) = T_{q_1}N_1 \times T_{q_2}N_2$ from the exercises in Part 5.
+Let $F \colon M \to N_1$ and $G \colon M \to N_2$ be smooth, and let $H = (F, G) \colon M \to N_1 \times N_2.$ Show that $dH_p(v) = (dF_p(v), dG_p(v))$ for all $p \in M$ and $v \in T_pM.$
 :::
 
 :::exercise

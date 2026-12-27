@@ -20,6 +20,8 @@ import straightField from "./smooth-manifolds-10-figures/straight-field-moving.s
 import straightFieldStill from "./smooth-manifolds-10-figures/straight-field.svg";
 import downhill from "./smooth-manifolds-10-figures/downhill-moving.svg";
 import downhillStill from "./smooth-manifolds-10-figures/downhill.svg";
+import linearFields from "./smooth-manifolds-10-figures/linear-fields-moving.svg";
+import linearFieldsStill from "./smooth-manifolds-10-figures/linear-fields.svg";
 
 ## Introduction
 
@@ -149,6 +151,33 @@ Let $\gamma(t) = \theta_t(p).$ For a fixed $t_0$ we have $\gamma(t_0 + t) = \the
 
 For example, the rotations of the plane around the origin form a flow, and its vector field is the third field in the example above.
 
+:::example{title="Linear vector fields"}
+Let $A$ be a real $n \times n$-matrix, and consider the vector field $X_p = Ap$ on $\mathbb{R}^n.$ Its integral curves are the solutions of the linear equation $\gamma' = A \gamma.$ Its flow is
+
+$$
+\theta_t(p) = e^{tA} p, \quad e^{tA} = \sum_{k=0}^\infty \frac{t^k}{k!} A^k,
+$$
+
+because $e^{0A} = I,$ $e^{(s+t)A} = e^{sA} e^{tA},$ and the derivative of $e^{tA} p$ is $A e^{tA} p.$
+:::
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={linearFieldsStill.src} />
+  <img
+    src={linearFields.src}
+    alt="Three squares with curves and moving points. In the first all points move to the origin, in the second they come in from above and below and leave to the sides, in the third they move to the origin on spirals"
+    width="720"
+    height="284"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. The flows for the matrices $\left( \begin{smallmatrix} -1 & 0 \\ 0 & -2 \end{smallmatrix} \right),$ $\left( \begin{smallmatrix} 1 & 0 \\ 0 & -1 \end{smallmatrix} \right)$ and $\left( \begin{smallmatrix} -0.2 & -1 \\ 1 & -0.2 \end{smallmatrix} \right).$*
+
+Although the formula is always the same, the pictures are very different. What happens is decided by the eigenvalues of $A.$
+
 Is it also true that every vector field comes from a flow? We would like to define $\theta_t(p) = \gamma_p(t).$ But there is a problem.
 
 {/* Moves, except for readers who have switched animations off */}
@@ -164,7 +193,7 @@ Is it also true that every vector field comes from a flow? We would like to defi
   />
 </picture>
 
-*Figure 3. The vector fields $1$ and $x^2$ on the real line. Both points start at $x = 1.$*
+*Figure 4. The vector fields $1$ and $x^2$ on the real line. Both points start at $x = 1.$*
 
 :::example{title="Lost in finite time"}
 On $\mathbb{R},$ consider the vector field $x^2 \frac{\partial}{\partial x}.$ The integral curve that starts at $1$ is
@@ -238,7 +267,7 @@ What does a vector field look like near a point? In Part 8 we saw that smooth ma
   />
 </picture>
 
-*Figure 4. A vector field near a point where it is not $0,$ first in a bad chart and then in a good one.*
+*Figure 5. A vector field near a point where it is not $0,$ first in a bad chart and then in a good one.*
 
 :::theorem{title="Straightening a vector field"}
 Let $p \in M$ with $X_p \neq 0.$ Then there is a smooth chart around $p$ with coordinates $x^1, \ldots, x^m$ in which
@@ -281,7 +310,7 @@ Here is another way to find a vector field. We take a torus that stands upright,
   />
 </picture>
 
-*Figure 5. Drops that move downhill on a torus, and their heights.*
+*Figure 6. Drops that move downhill on a torus, and their heights.*
 
 The drops become slower near the points where the tangent plane is horizontal, and they never quite arrive. These are the critical points of the height function from Part 9. But as long as a drop is not near a critical point, it simply moves from one height to the next. This gives us an idea. If there is no critical point between two heights, then we can use the flow to move the *whole* level set from one height to the other. So the two level sets must be the same.
 
@@ -292,7 +321,7 @@ Let $M$ be compact, let $f \colon M \to \mathbb{R}$ be smooth, and let $a < b$ s
 :::
 
 :::proof
-**A vector field.** Let $W \subseteq M$ be the set of all regular points of $f.$ It is open, because full rank is stable, and it contains the closed set $A = f^{-1}([a, b]).$ By the normal form for submersions, every point of $W$ has a neighbourhood in $W$ with a chart in which $f$ is the first coordinate $x^1,$ up to a constant. The vector field $\frac{\partial}{\partial x^1}$ sends $f$ to $1.$ So there is an open cover $(U_\alpha)$ of $W$ and vector fields $X_\alpha$ on $U_\alpha$ with $X_\alpha f = 1.$ Let $(\rho_\alpha)$ be a partition of unity on $W$ subordinate to this cover, and let
+**A vector field.** Let $W \subseteq M$ be the set of all regular points of $f.$ It is open, because full rank is stable, and it contains the closed set $A = f^{-1}([a, b]).$ By the normal form for submersions, every point of $W$ has a neighbourhood in $W$ with a chart in which $f$ is the first coordinate $x^1,$ up to a constant. The vector field $\frac{\partial}{\partial x^1}$ sends $f$ to the constant function $1.$ So there is an open cover $(U_\alpha)$ of $W$ and vector fields $X_\alpha$ on $U_\alpha$ with $X_\alpha f = 1.$ Let $(\rho_\alpha)$ be a partition of unity on $W$ subordinate to this cover, and let
 
 $$
 Y = \sum_\alpha \rho_\alpha X_\alpha.
@@ -318,7 +347,7 @@ One vector field alone is simple: away from its zeros, we can make it constant. 
 ## Exercises
 
 :::exercise
-Find the flow of the vector field $x \frac{\partial}{\partial x} - y \frac{\partial}{\partial y}$ on $\mathbb{R}^2,$ and draw some integral curves.
+Find the flow of the vector field $y \frac{\partial}{\partial x}$ on $\mathbb{R}^2,$ and draw what it does to a square.
 :::
 
 :::exercise
@@ -326,7 +355,7 @@ Which of the following vector fields on $\mathbb{R}$ are complete? Consider $\fr
 :::
 
 :::exercise
-Let $A$ be a real $n \times n$-matrix, and let $X_p = Ap$ for $p \in \mathbb{R}^n.$ Show that the flow of $X$ is $\theta_t(p) = e^{tA} p,$ where $e^{tA}$ is the matrix exponential. Show that $e^{tA}$ is orthogonal for all $t$ if and only if $A$ is skew-symmetric. Compare this with the tangent space of $\mathrm{O}(n)$ in Part 9.
+Let $A$ be a real $n \times n$-matrix. Show that $e^{tA}$ is orthogonal for all $t \in \mathbb{R}$ if and only if $A$ is skew-symmetric. Compare this with the tangent space of $\mathrm{O}(n)$ in Part 9.
 :::
 
 :::exercise

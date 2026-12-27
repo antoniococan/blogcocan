@@ -22,6 +22,8 @@ import flattenPiece from "./smooth-manifolds-7-figures/flatten-a-piece-moving.sv
 import flattenPieceStill from "./smooth-manifolds-7-figures/flatten-a-piece.svg";
 import combing from "./smooth-manifolds-7-figures/combing-moving.svg";
 import combingStill from "./smooth-manifolds-7-figures/combing.svg";
+import threeFields from "./smooth-manifolds-7-figures/three-fields-moving.svg";
+import threeFieldsStill from "./smooth-manifolds-7-figures/three-fields.svg";
 
 ## Introduction
 
@@ -111,7 +113,7 @@ where $J_\tau(x)$ is the Jacobian matrix of $\tau$ at $x.$ This map is smooth, a
 
 **Hausdorff.** Let $(p, v) \neq (q, w).$ If $p \neq q,$ then $p$ and $q$ have disjoint neighbourhoods $U$ and $V,$ and we may assume that they are domains of charts. Then $\pi^{-1}(U)$ and $\pi^{-1}(V)$ are disjoint and open. If $p = q,$ then both points lie in the domain of the same chart $\tilde{\varphi},$ and we can separate them there.
 
-**Second countable.** By an exercise in Part 1, $M$ is covered by countably many domains $U_1, U_2, \ldots$ of smooth charts. Each $\pi^{-1}(U_j)$ is open in $TM$ and homeomorphic to an open subset of $\mathbb{R}^{2m},$ so it has a countable basis. All these bases together form a countable basis of $TM.$
+**Second countable.** By Part 1, $M$ is covered by countably many domains $U_1, U_2, \ldots$ of smooth charts. Each $\pi^{-1}(U_j)$ is open in $TM$ and homeomorphic to an open subset of $\mathbb{R}^{2m},$ so it has a countable basis. All these bases together form a countable basis of $TM.$
 
 So $TM$ is a topological manifold of dimension $2m,$ and the charts $\tilde{\varphi}$ form a smooth atlas. In the charts $\tilde{\varphi}$ and $\varphi,$ the projection is the map $(x, v) \mapsto x,$ and so it is smooth.
 :::
@@ -194,6 +196,44 @@ Let $X$ assign a tangent vector $X_p \in T_pM$ to every $p \in M.$ Then $X$ is a
 In the charts $\varphi$ of $M$ and $\tilde{\varphi}$ of $TM,$ the map $X$ is $x \mapsto (x, \hat{X}^1(x), \ldots, \hat{X}^m(x))$ with $\hat{X}^i = X^i \circ \varphi^{-1}.$ This is smooth if and only if all $X^i$ are smooth.
 :::
 
+Here are three vector fields in the plane.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeFieldsStill.src} />
+  <img
+    src={threeFields.src}
+    alt="Three squares with arrows. In the first all arrows are equal, in the second they go around the origin, in the third they point away from the origin. A point moves along the arrows in each of them"
+    width="720"
+    height="284"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. The vector fields $\frac{\partial}{\partial x},$ $\; -y \frac{\partial}{\partial x} + x \frac{\partial}{\partial y} \;$ and $\; x \frac{\partial}{\partial x} + y \frac{\partial}{\partial y}.$ The second and the third one are $0$ at the origin.*
+
+We can add vector fields, and we can multiply them with functions: $(X + Y)_p = X_p + Y_p$ and $(fX)_p = f(p) X_p$ for $f \in C^\infty(M).$ And there is something else that we can do with a vector field. At every point, a tangent vector differentiates functions. So a vector field differentiates a function *everywhere at once*, and the result is a new function
+
+$$
+Xf \colon M \to \mathbb{R}, \quad (Xf)(p) = X_p(f).
+$$
+
+In coordinates we have $Xf = \sum_i X^i \frac{\partial f}{\partial x^i}.$ So a vector field is a *differential operator* of first order.
+
+:::proposition{title="Vector fields and functions"}
+Let $X$ assign a tangent vector $X_p \in T_pM$ to every $p \in M.$
+
+1. $X$ is a vector field, that is, it is smooth, if and only if $Xf$ is smooth for every $f \in C^\infty(M).$
+2. For $f, g \in C^\infty(M)$ we have $X(fg) = f \, Xg + g \, Xf.$
+:::
+
+:::proof
+1\. If $X$ is smooth, then the formula in coordinates shows that $Xf$ is smooth. Conversely, let $Xf$ be smooth for every $f \in C^\infty(M).$ Let $p \in M,$ let $x^1, \ldots, x^m$ be the coordinates of a chart $(U, \varphi)$ around $p,$ and let $\psi$ be a bump function that is $1$ near $p$ and has its support in $U.$ The function $f = \psi x^i,$ extended by $0,$ is in $C^\infty(M),$ and near $p$ it is equal to $x^i.$ So near $p$ we have $Xf = X(x^i) = X^i.$ Hence the components $X^i$ are smooth near $p.$
+
+2\. At every point, this is the product rule for the tangent vector $X_p.$
+:::
+
 ## Is It Always A Product?
 
 We have seen that the tangent bundle of the circle is a cylinder, and a cylinder is a product, $S^1 \times \mathbb{R}.$ Let us check this without the picture. By Part 6, the tangent space of $S^1$ at $p = (x, y)$ is the line that is orthogonal to $p,$ and it is spanned by the vector $(-y, x).$ So every arrow at $p$ is $s \cdot (-y, x)$ for exactly one number $s,$ and we get a bijection
@@ -217,7 +257,7 @@ Is $TM$ always the same as $M \times \mathbb{R}^m$? Close to a point this is tru
   />
 </picture>
 
-*Figure 4. We start at the dashed line and walk around. On the Möbius strip we need two rounds until the arrow is the same again.*
+*Figure 5. We start at the dashed line and walk around. On the Möbius strip we need two rounds until the arrow is the same again.*
 
 Both surfaces consist of a circle with a line at every point. A short piece of the one looks just like a short piece of the other. But if we carry an arrow once around the Möbius strip, it comes back upside down.
 
@@ -260,7 +300,7 @@ The tangent bundle and the Möbius strip have something in common. There is a ve
   />
 </picture>
 
-*Figure 5. Over a small piece of the circle, the Möbius strip looks like a product.*
+*Figure 6. Over a small piece of the circle, the Möbius strip looks like a product.*
 
 :::definition{title="Vector Bundle"}
 A *vector bundle* of rank $k$ over $M$ is a smooth manifold $E$ with a surjective smooth map $\pi \colon E \to M$ such that
@@ -345,7 +385,7 @@ Now back to tangent bundles. If $TM$ is trivial, then there is a frame, and so t
   />
 </picture>
 
-*Figure 6. We can move the bald spot, but we cannot get rid of it.*
+*Figure 7. We can move the bald spot, but we cannot get rid of it.*
 
 :::theorem{title="Hairy ball theorem"}
 Every vector field on $S^2$ is $0$ somewhere.
@@ -419,7 +459,7 @@ Show that $T(M \times N)$ is diffeomorphic to $TM \times TN.$
 :::
 
 :::exercise
-Let $X$ assign a tangent vector $X_p \in T_pM$ to every $p \in M.$ For $f \in C^\infty(M)$ let $(Xf)(p) = X_p(f).$ Show that $X$ is smooth if and only if the function $Xf$ is smooth for every $f \in C^\infty(M).$ *Hint:* use bump functions to extend the coordinates of a chart.
+Let $D \colon C^\infty(M) \to C^\infty(M)$ be a linear map with $D(fg) = f \, Dg + g \, Df$ for all $f, g \in C^\infty(M).$ Show that there is exactly one vector field $X$ on $M$ with $Df = Xf$ for all $f.$ So vector fields are the same as derivations of the ring $C^\infty(M).$
 :::
 
 :::exercise
