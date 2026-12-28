@@ -1,11 +1,11 @@
 
 ---
 title: "Introduction to Algebraic Geometry - 2"
-subtitle: "Affine Algebraic Sets"
+subtitle: "Hilbert’s Basis Theorem"
 author: "Antonio Cocan"
-pubDatetime: 2026-11-28T01:00:00+02:00
-modDatetime: 2026-11-29T03:50:00+02:00
-description: "The common zeros of polynomials, why many systems of equations have the same solutions, and the way from sets to ideals."
+pubDatetime: 2026-11-28T04:03:00+02:00
+modDatetime: 2026-11-29T03:51:00+02:00
+description: "Noetherian rings, and why finitely many equations are always enough."
 tags:
   - mathematics
   - algebraic-geometry
@@ -15,376 +15,212 @@ draft: false
 
 ## Introduction
 
-In [](post:intro-algebraic-geometry-1), I motivated the study of algebraic geometry using [Bézout’s Theorem](post:intro-algebraic-geometry-1#theorem-bezouts-theorem) on the number of intersection points of plane curves. Roughly speaking, Bézout’s Theorem states that two curves defined by polynomials $f(x, y) = 0$ and $g(x, y) = 0$ having degrees $d$ and $e$, respectively, intersect in exactly $d \cdot e$ points. (More precisely, this holds for projective plane curves without common components over an algebraically closed field, when intersection points are counted with multiplicity.)
+We saw in [](post:intro-algebraic-geometry-1) that if $S \subseteq k[x_1, \ldots, x_n]$ is a (possibly infinite) collection of polynomials, then the solution set of $S$ and the ideal it generates $\langle S \rangle$ are the same, that is, we have that $\mathbb{V}(S) = \mathbb{V}(\langle S \rangle).$
 
-Many problems arising in algebraic geometry are not limited to the common zeros of polynomials in two variables, or to solving two equations. We can thus consider a system
+A particularly desirable situation would be if any ideal $\mathfrak{a}$ in the ring $k[x_1, \ldots, x_n]$ could be finitely generated, that is, if there are finitely many polynomials $f_1, \ldots, f_r$ such that $\mathfrak{a} = \langle f_1, \ldots, f_r \rangle.$ Because then we would have $\mathbb{V}(\mathfrak{a}) = \mathbb{V}(\langle f_1, \ldots, f_r \rangle) = \mathbb{V}(f_1, \ldots, f_r).$ It turns out that this is true and this result follows from [Hilbert's Basis Theorem](#theorem-hilberts-basis-theorem) below. 
 
-$$
-\tag{1}
-	\begin{cases}
-		f_{1}(x_{1}, \ldots, x_{n}) = 0 \\
-		f_{2}(x_{1}, \ldots, x_{n}) = 0 \\
-		\vdots \\
-		f_{r}(x_{1}, \ldots, x_{n}) = 0.
-	\end{cases}
-$$
+## Noetherian Rings and Hilbert's Basis Theorem
 
-For instance, we may intersect surfaces, hypersurfaces, etc. We are thus going to build the theory around the common zero sets of polynomials in $n$ variables.
+The above discussion is one of the reasons why we are interested in rings which have the property that every ideal is finitely generated. Such rings are given a special name.
 
-## Affine Algebraic Sets
+:::definition{title="Noetherian rings"}
 
-We first define an ambient space in which our desired geometric objects can be defined. Let $k$ be a field (e.g. $\mathbb{Q}, \mathbb{R}, \mathbb{C},$ or $\mathbb{Z} / p \mathbb{Z}$ for a prime $p$).
-
-:::definition{title="Affine space"}
-
-We define *affine* $n$*-space over* $k$ by
+A ring $A$ is called *Noetherian* if all of its ideals are finitely generated, that is, for any ideal $\mathfrak{a} \subseteq A$ there are finitely many generators $f_1, \ldots, f_r \in A$ so that
 
 $$
-\mathbb{A}^{n}_{k} := \{ a = (a_1, \ldots, a_n) : a_i \in k \}.
+\mathfrak{a} = \langle f_1, \ldots, f_r \rangle.
 $$
-
-Elements $a = (a_1, \ldots, a_n)$ of $\mathbb{A}^{n}_{k}$ are called *points* and $a_1, \ldots, a_n$ are called *(affine) coordinates* of the point $a$.
 
 :::
 
-Although affine space and algebraic sets can be defined over an arbitrary field $k$, figures are generally drawn using real coordinates. This is primarily for visualization: the real numbers allow us to represent points and geometric objects in the familiar Cartesian plane or three-dimensional space. Thus figures should be understood as visual aids rather than complete representations of the underlying algebraic objects.
+An important equivalent way to define Noetherian rings which is usually taken as the definition is the following *finiteness condition*.
 
-![Figures over reals](../../../../assets/images/line-plane-space.svg)
+:::proposition{title="Characterization of Noetherian rings"}
 
-Now that we have our ambient space defined, we define the objects that live within this space, namely geometric objects that are cut out by the zeros of polynomial equations.
+Let $A$ be a ring. Then the following two conditions are equivalent.
 
-:::definition{#definition-affine-algebraic-sets title="Affine algebraic sets"}
+1. $A$ is Noetherian.
 
-Let $S \subseteq k[x_1, \ldots, x_n]$ be a set of polynomials. We define the *zero set* (or *vanishing set*) $\mathbb{V}(S)$ of $S$ by
+2. $A$ satisfies the *ascending chain condition* (a.c.c.) for ideals, meaning that, each increasing chain of ideals
 
 $$
-\mathbb{V}(S) := \{ a \in \mathbb{A}^{n}_{k} : f(a) = 0, \forall f \in S \}.
+\mathfrak{a_1} \subset \mathfrak{a}_2 \subset \ldots
 $$
 
-A subset $X \subseteq \mathbb{A}^{n}_{k}$ is called an *affine algebraic set* if $X = \mathbb{V}(S)$ for some $S \subseteq k[x_1, \ldots, x_n]$.
+must eventually terminate, that is, there exists some $m$ such that $\mathfrak{a}_{m} = \mathfrak{a}_{m + 1} = \ldots .$
 
 :::
 
-When working with different fields $k$ we sometimes use the notation $\mathbb{V}_{k}(S)$ to denote that we mean the points over $k$. For instance, $\mathbb{V}_{\mathbb{R}}(S)$ means all zeros over $\mathbb{R},$ whereas $\mathbb{V}_{\mathbb{C}}(S)$ means all zeros over $\mathbb{C}.$
+:::proof
 
-:::examples{title="Affine algebraic sets"}
-
-1. The empty set and affine space are affine algebraic sets since
+$1 \Rightarrow 2$ Suppose that $A$ is Noetherian, that is, suppose that every ideal of $A$ is finitely generated. We show that $A$ satisfies condition 2. Thus let
 
 $$
-\mathbb{V}(k[x_1, \ldots, x_n]) = \varnothing \qquad \text{and} \qquad \mathbb{V}(0) = \mathbb{A}^{n}_{k}.
+\mathfrak{a_1} \subset \mathfrak{a}_2 \subset \ldots
 $$
 
-2. Any point $a = (a_1, \ldots, a_n) \in \mathbb{A}^{n}_{k}$ is an affine algebraic set since
+be an arbitrary increasing chain of ideals in $A.$ Note that
 
 $$
-\mathbb{V}(x_1 - a_1, \ldots, x_n - a_n) = \{ (a_1, \ldots, a_n) \}.
+\mathfrak{a} = \bigcup_{i \in \mathbb{Z}_{>0}} \mathfrak{a}_{i}
 $$
 
+is an ideal of $A$ (Exercise). By hypothesis, any ideal is finitely generated and in particular $\mathfrak{a}$. Hence there are $f_1, \ldots, f_r \in A$ such that $\mathfrak{a} = \langle f_1, \ldots, f_r \rangle.$ Since each $f_j \in \mathfrak{a}$ and $\mathfrak{a}$ is the union of the ideals $\mathfrak{a}_{i},$ it follows that for each $j \in \{ 1, \ldots, r \}$ there is some $i_{j}$ such that $f_{j} \in \mathfrak{a}_{i_{j}}.$
 
-3. Consider the polynomial $f(x) = x^2 + 1.$ Then over the complex numbers we have $\mathbb{V}_{\mathbb{C}}(x^2 + 1) = \{ i, -i \}.$ However, over the reals we have $\mathbb{V}_{\mathbb{R}}(x^2 + 1) = \varnothing.$ This example illustrates that the collection of points is field dependent.
+We claim that all generators $f_1, \ldots, f_r$ belong to one of the ideals. Let $N = \max \{ i_{1}, \ldots, i_{r} \}.$ Because our chain is increasing, we know that $\mathfrak{a}_{i_{j}} \subset \mathfrak{a}_{N}$ for every $j = 1, \ldots, r.$ Consequently, since $f_{j} \in \mathfrak{a}_{i_{j}} \subset \mathfrak{a}_{N}.$ In particular this means that all generators of the union belong to one particular ideal in the chain.
+
+**Claim:** $\mathfrak{a} = \mathfrak{a}_{N}.$
+
+Let $f \in \mathfrak{a} = \langle f_1, \ldots, f_r \rangle.$ Then $f = \sum_{i = 1}^{r} f_i h_i$ for $h_i \in A.$ Since $f_1, \ldots, f_r \in \mathfrak{a}_{N}$ and $\mathfrak{a}_{N}$ is an ideal, it follows that $\sum_{i = 1}^{r} f_i h_i \in \mathfrak{a}_{N}.$ In particular this means that $f \in \mathfrak{a}_{N}.$ Consequently, $\mathfrak{a} \subseteq \mathfrak{a}_{N}.$
+
+Since $\mathfrak{a}$ is the union of all the ideals in our chain and $\mathfrak{a}_{N}$ is one of them, it follows that $\mathfrak{a}_{N} \subseteq \mathfrak{a}.$
+
+Therefore $\mathfrak{a}_{N} = \mathfrak{a} = \bigcup_{i = 1}^{\infty} \mathfrak{a}_{i}.$ Consequently, $\mathfrak{a}_{1}, \mathfrak{a}_{2} \subseteq \ldots \subseteq \mathfrak{a}_{N}.$ Thus for all $m \geq N$ we have that $\mathfrak{a}_{m} \subseteq \mathfrak{a}_{N}.$ On the other hand, since the chain is incrasing, we have for all $m \geq N$ that $\mathfrak{a}_{N} \subseteq \mathfrak{a}_{m}.$
+
+Thus $\mathfrak{a}_{m} = \mathfrak{a}_{N}, \mathfrak{a}_{m + 1} = \mathfrak{a}_{N}, \ldots$. Consequently, $\mathfrak{a}_{m} = \mathfrak{a}_{m + 1} = \ldots ,$ which means that our chain of ideals terminates.
+
+$2 \Rightarrow 1$ Suppose conversely that $A$ satisfies the ascending chain condition for ideals. We show that every ideal of $A$ is finitely generated. Thus let $\mathfrak{a}$ be an arbitrary ideal of $A$. Assume for contradiction that $\mathfrak{a}$ is not finitely generated. Since $\mathfrak{a}$ is not finitely generated, this means that no finite collection of elements can generate the entire ideal.
+
+In particular $\mathfrak{a}$ cannot be the zero ideal since $\langle 0 \rangle$ is generated by one element. Hence there exists some $f_1 \in \mathfrak{a}$ so that $\langle f_1 \rangle \neq \mathfrak{a}$ since $\mathfrak{a}$ cannot be finitely generated. Note that $\langle f_1 \rangle \subset \mathfrak{a}$ since $\mathfrak{a}$ is an ideal. Since $\langle f_1 \rangle \subset \mathfrak{a}$ and $$\langle f_1 \rangle \neq \mathfrak{a}$$ it follows that $\mathfrak{a} \setminus \langle f_1 \rangle \neq \varnothing.$ Consequently, there exists some $f_2 \in \mathfrak{a} \setminus \langle f_1 \rangle.$ 
+
+Because $f_1, f_2 \in \mathfrak{a}$ and $\mathfrak{a}$ is an ideal, it follows that $\langle f_1, f_2 \rangle \subseteq \mathfrak{a}$. But since $\mathfrak{a}$ is not finitely gnerated, we have that $\langle f_1, f_2 \rangle \neq \mathfrak{a}.$ Continuing in this way we can pick inductively
+
+$$
+f_{m + 1} \in \mathfrak{a} \setminus \langle f_{1}, \ldots, f_{m} \rangle.
+$$
+
+Notice that this produces an increasing chain of ideals $\langle f_1 \rangle \subset \langle f_1, f_2 \rangle \subset \ldots$ which never terminates. This contradicts the hypothesis that every increasing chain of ideals must terminate. □
+
+:::
+
+:::examples{title="Noetherian rings"}
+
+1. Any field $k$ is Noetherian since the only ideals in a field are $\langle 0 \rangle$ and $k.$ Thus every increasing chain of ideals terminates.
+2.
+3. Most *nice* rings are Noetherian but not all rings are Noetherian. Consider the ring $k[x_1, x_2, \ldots]$ over infinitely many variables $x_1, x_2, \ldots .$ This ring is not Noetherian because the following chain of ideals $\langle x_1 \rangle \subset \langle x_1, x_2 \rangle \subset \ldots$ never terminates (Exercise).
+
+:::
+
+:::theorem{#theorem-hilberts-basis-theorem title="Hilbert's Basis Theorem"}
+
+If the ring $A$ is Noetherian, then $A[x]$ is Noetherian. By induction we then have that $A[x_1, \ldots, x_n]$ is Noetherian.
+
+:::
+
+We will prove the theorem by contraposition, that is, we prove that if $A[x]$ is not Noetherian, then $A$ is not Noetherian. Our goal is to use this not finitely generated ideal to construct an infinite strictly increasing chain of ideals in $A.$ To do this, we will look at the degrees and leading coefficients of polynomials of smallest degree in $\mathfrak{a}.$ Recall that every non-zero polynomial $f(x) \in A[x]$ has a degree $d$ and a leading coefficient $a_d.$ The important observation is that the leading coefficients of polynomials in $A[x]$ are elements of $A.$ We will eventually use them to construct ideals in $A.$
+
+:::proof{title="of Hilbert's Basis Theorem"}
+
+Suppose that $A[x]$ is not Noetherian. Then there exists some ideal $\mathfrak{a} \subseteq A[x]$ which is not finitely generated. In other words, no finite collection of polynomials can generate the entire ideal $\mathfrak{a}.$
+
+Since $\mathfrak{a}$ is not finitely generated, it is certainly not the zero ideal. Therefore, it contains at least one non-zero polynomial. Among all non-zero polynomials in $\mathfrak{a},$ choose one having smallest degree and call it $f_1.$ This choice is possible because the degrees of non-zero polynomials are nonnegative integers, and every nonempty set of nonnegative integers has a smallest element (by the Well-Ordering Principle).
+
+Since $f_1 \in \mathfrak{a}$ and $\mathfrak{a}$ is an ideal, it follows that $\langle f_1 \rangle \subseteq \mathfrak{a}.$ Since $\mathfrak{a}$ is not finitely generated, it follows that $\langle f_1 \rangle \neq \mathfrak{a}.$ Consequently, $\mathfrak{a} \setminus \langle f_1 \rangle \neq \varnothing.$ Therefore, we can choose a nonzero polynomial in this set having the smallest possible degree, which we call $f_2.$
+
+Since $f_2 \in \mathfrak{a} \setminus \langle f_1 \rangle,$ it follows that $f_2$ cannot be generated by $f_1.$ We repeat the same argument. Because $\mathfrak{a}$ is not finitely generated, it follows that $\langle f_1, f_2 \rangle \neq \mathfrak{a}$ and since $f_1, f_2 \in \mathfrak{a}$ and $\mathfrak{a}$ is an ideal, it follows that $\langle f_1, f_2 \rangle \subset \mathfrak{a}.$ Consequently, $\mathfrak{a} \setminus \langle f_1, f_2 \rangle \neq \varnothing.$ We choose a nonzero polynomial of smallest possible degree in this set and call it $f_3.$
+
+We continue inductively we choose $f_{m + 1} \in \mathfrak{a} \setminus \langle f_1, \ldots, f_m \rangle$ of smallest degree. Each polynomial has the form $f_{i}(x) = a_{i} x^{d_{i}} +$ terms of smaller degree. Since $f_1$ was chosen to have smallest degree from $\mathfrak{a}$ and $f_2$ was chosen to have smallest degree from a smaller set $\mathfrak{a} \setminus \langle f_1 \rangle,$ it follows that the degree of $f_2$ cannot be smaller of that of $f_1.$ In particular we have that $d_1 \leq d_2.$
+
+Continuing this argument we arrive at
+
+$$
+d_1 \leq d_2 \leq \ldots .
+$$
+
+Consider now the following increasing chain of ideals in $A:$
+
+$$
+\tag{HB1}
+\langle a_1 \rangle \subset \langle a_1, a_2 \rangle \subset \ldots .
+$$
+
+We claim that this chain can never stop. Suppose for contradiction that it would stabilize. Then, for some $m$, we would have
+
+$$
+\langle a_1, \ldots, a_m \rangle = \langle a_{1}, \ldots, a_{m}, a_{m + 1} \rangle = \ldots .
+$$
+
+We will use the above equality to construct a polynomial in $\mathfrak{a} \setminus \langle a_1, \ldots, a_m \rangle$ of smaller degree than $f_{m + 1}$ which would contradict that $f_{m + 1}$ is the polynomial of smallest degree in $\mathfrak{a} \setminus \langle a_1, \ldots, a_m \rangle$. Since
+
+$$
+a_{m + 1} \in \langle a_{1}, \ldots, a_{m}, a_{m + 1} \rangle = \langle a_1, \ldots, a_m \rangle,
+$$
+
+the definition of a finitely generated ideal tells us that there exist elements $b_1, \ldots, b_m \in A$ such that
+
+$$
+\tag{HB2}
+a_{m + 1} = \sum_{i = 1}^{m} b_i a_i.
+$$
+
+In particular, notice that this means that the leading coefficient of $f_{m + 1}$ can be expressed as a linear combination of the leading coefficients of the previous polynomials. We now construct a polynomial of smaller degree:
+
+$$
+\tag{HB3}
+g(x) = f_{m + 1}(x) - \sum_{i = 1}^{m} b_{i} x^{d_{m + 1} - d_{i}} f_{i}(x).
+$$
+
+It remains to show that $g \in \mathfrak{a},$ that $g \not \in \langle f_1, \ldots, f_m \rangle,$ and that $\deg g < \deg f_{m + 1}.$
+
+**Claim:** $g \in \mathfrak{a}.$
+
+We know that $f_1, \ldots, f_m, f_{m + 1} \in \mathfrak{a}.$ Since $\mathfrak{a}$ is an ideal of $A[x],$ it follows that all $b_{i}x^{d_{m + 1} - d_{i}} f_{i}(x) \in \mathfrak{a}.$ Furthermore, an ideal is closed under addition and subtraction. Consequently, $g \in \mathfrak{a}.$
+
+**Claim:** $g \not \in \langle f_1, \ldots, f_m \rangle.$
+
+Suppose for contradiction that $g \in \langle f_1, \ldots, f_m \rangle.$ By the construction of $g$ in (HB3) we have $f_{m + 1} = g + \sum_{i = 1}^{m} b_{i} x^{d_{m + 1} - d_{i}} f_{i}.$ Since $f_i \in \langle f_1, \ldots, f_m \rangle$ and since $g \in \langle f_1, \ldots, f_m \rangle$ it follows that $f_{m + 1} \in \langle f_1, \ldots, f_m \rangle.$ However, this contradicts $f_{m + 1} \in \mathfrak{a} \setminus \langle f_1, \ldots, f_m \rangle.$
+
+Consequently, we cannot have $g \in \langle f_1, \ldots, f_m \rangle$ and thus $g \not \in \langle f_1, \ldots, f_m \rangle.$ Since we also showed $g \in \mathfrak{a}$ it follows that $g \in \mathfrak{a} \setminus \langle f_1, \ldots, f_m \rangle.$
+
+**Claim:** $\deg g < \deg f_{m + 1}.$ 
+
+First note that $\deg g \leq \deg f_{m + 1}.$ Note that we can write $g$ as (where l.d.t. stands for lower degree terms)
+
+$$
+\begin{aligned}
+g &\overset{(\mathrm{HB3})}{=} f_{m + 1}(x) - \sum_{i = 1}^{m} b_{i} x^{d_{m + 1} - d_{i}} f_{i}(x) \\
+&= \underbrace{a_{m + 1} x^{\deg d_{m + 1}} + \text{l.d.t.}}_{f_{m + 1}} - \sum_{i = 1}^{m} b_{i} x^{d_{m + 1} - d_{i}} \underbrace{(a_i x^{d_i} + \text{l.d.t.})}_{f_i(x)} \\
+&= a_{m + 1} x^{\deg d_{m + 1}} + \text{l.d.t.} - \Big ( \sum_{i = 1}^{m} b_i a_i x^{d_{m + 1}} + \text{l.d.t.} \Big ) \\
+&= \Big ( \underbrace{a_{m + 1} - \sum_{i = 1}^{m} b_i a_i}_{= 0 \text{ by (HB2)}} \Big ) x^{d_{m + 1}} + \text{l.d.t.} \\
+&= \underbrace{\text{l.d.t.}}_{\text{degrees } < d_{m + 1}}
+\end{aligned}
+$$
+
+Consequently, $\deg g < \deg f_{m + 1}$ and since $g, f_{m + 1} \in \mathfrak{a} \setminus \langle f_1, \ldots, f_m \rangle$, where $f_{m + 1}$ is the polynomial of smallest degree in this set, we arrive at the condratiction that $g$ has smaller degree than $f_{m + 1}.$
+
+This contradiction shows that our assumption that the chain in (HB1) stabilizes must have been false. Thus the chain of ideals in (HB1) never stabilizes. Therefore $A$ does not satisfy the ascending chain condition and is hence not Noetherian. □
 
 :::
 
 :::remark
 
-The set $S$ in [](#definition-affine-algebraic-sets) may be infinite, so a priori $\mathbb{V}(S)$ need not be the solution set of a finite system such as $(1)$. It turns out that finitely many polynomials always suffice: for every $S$ there are $f_1, \ldots, f_r \in k[x_1, \ldots, x_n]$ with $\mathbb{V}(S) = \mathbb{V}(f_1, \ldots, f_r).$ This
-is a consequence of [Hilbert’s Basis Theorem](post:intro-algebraic-geometry-3#theorem-hilberts-basis-theorem), which we prove in [](post:intro-algebraic-geometry-3).
-
-:::
-
-The following proposition summarizes how affine algebraic sets behave under set-theoretic operations. The first statement says that if the set of polynomials is larger, the set
-of common zeros will be smaller. The second statement asserts that an arbitrary intersection of affine varieties is again an affine variety. The last statement says that a finite union of affine varieties is an affine variety.
-
-:::proposition{#proposition-properties-of-zero-sets}
-
-1. If $S_1 \subseteq S_2$, then $\mathbb{V}(S_1) \supseteq \mathbb{V}(S_2)$.
-2. For subsets $S_i \subseteq k[x_1, \ldots, x_n]$ we have that
-
-$$
-\bigcap_{i \in I} \mathbb{V}(S_i) = \mathbb{V} \Big ( \bigcup_{i \in I} S_i \Big ).
-$$
-
-3. For any two subsets $S_1, S_2 \subseteq k[x_1, \ldots, x_n]$ we have that
-
-$$
-\mathbb{V}(S_1) \cup \mathbb{V}(S_2) = \mathbb{V}(S_1 \cdot S_2),
-$$
-
-where the product $S_1 \cdot S_2$ is defined by
-
-$$
-S_1 \cdot S_2 := \{ f \cdot g : f \in S_1, g \in S_2 \}.
-$$
-
-:::
-
-:::proof
-
-Exercise. □
-
-:::
-
-## One Zero Set, Many Systems of Equations
-
-Let us observe that different collections of polynomials can define exactly the same affine algebraic set. For instance, $S_1 = \{ x, y \}$ and $S_2 = \{ x^2, xy, y^2 \}$ both have the same zero set $\mathbb{V}(S_1) = \{ (0, 0) \} = \mathbb{V}(S_2).$
-
-This is not merely a coincidence. We can enlarge a collection of polynomials considerably without changing the affine algebraic set it defines. A natural question then is:
-
-Which polynomials can we guarantee to vanish on $\mathbb{V}(S)$ using only the polynomials in $S$, without solving $\mathbb{V}(S)$?
-
-Everything rests on one simple fact: evaluating a polynomial at a point is compatible with sums and products,
-
-$$
-(f + g)(a) = f(a) + g(a) \qquad (fg)(a) = f(a)g(a).
-$$
-
-In terms of zero sets, we get the following observations.
-
-:::lemma
-
-For all $f, g, h \in k[x_1, \ldots, x_n]$ we have
-
-1. $\mathbb{V}(f) \cap \mathbb{V}(g) \subseteq \mathbb{V}(f + g),$ meaning that if $f(a) = 0$ and $g(a) = 0,$ then $f(a) + g(a) = 0.$
-2. $\mathbb{V}(f) \subseteq \mathbb{V}(hf),$ meaning that if $f(a) = 0,$ then $h(a)f(a) = 0.$
-
-:::
-
-:::proof
-
-Exercise. □
-
-:::
-
-Thus everything we can produce from $S$ by applying the rules again and again vanishes on $\mathbb{V}(S)$, and we know this without having solved anything. This answers our Question in principle; next we find all the polynomials that arise this way. Let us close $S$ up under the above rules. Rule 4 turns each $s \in S$ into multiples $hs,$ with $h$ arbitrary. Rule 3 lets us add these up. We then get all finite sums $h_1s_1 + \ldots + h_r s_r$ with $h_i$ arbitrary and $s_i \in S.$
-
-In particular, the polynomials that we can derive from $S$, without solving the system of equations and still generate the same solution set are the finite sums $h_1 s_1 + \ldots + h_r s_r.$ We will thus define $\langle S \rangle$ as the collection of such finite sums. Notice that only addition and multiplication are involved, so the same construction makes sense in any ring.
-
-:::definition{title="Combinations of elements of S"}
-
-Let $S \subseteq A$ be a subset of some ring $A$. The *the set of all combinations of* $S$ *with coefficients in* $A$ is defined to be
-
-$$
-\langle S \rangle := \Big \{ \sum_{i = 1}^{r} h_{i} s_{i} : r \geq 0, h_{i} \in A, s_{i} \in S \Big \}.
-$$
-    
-:::
-
-If $S$ is a finite set, that is, if $S = \{ s_1, \ldots, s_r \},$ then we write $\langle s_1, \ldots, s_r \rangle$ instead of $\langle \{ s_1, \ldots, s_r \} \rangle.$ In this case, collecting the terms that involve the same $s_i$ and giving coefficient $0$ to those that do not occur, we arrive at
-
-$$
-\langle s_1, \ldots, s_r \rangle = \Big \{ \sum_{i = 1}^{r} f_i \cdot s_i : h_i \in A \Big \}.
-$$
-
-:::remark
-
-If you know linear algebra, then $\langle S \rangle$ is the analogue of the span of $S$ with coefficients taken from the ring $S$ instead of from a field.
-
-:::
-
-:::proposition{#proposition-s-is-closed-under-the-rules title="< S > is closed under the rules"}
-
-For any subset $S \subseteq A$ we have that $S \subseteq \langle S \rangle$ and the collection $\langle S \rangle$ has the following properties:
-
-1. $0 \in \langle S \rangle$.
-
-2. If $f \in \langle S \rangle$, then $-f \in \langle S \rangle$.
-
-3. If $f, g \in \langle S \rangle$, then $f + g \in \langle S \rangle$.
-
-4. If $f \in \langle S \rangle$ and $h \in A$, then $fh \in \langle S \rangle$.
-
-:::
-
-:::proof
-
-
-
-:::
-
-:::proposition{#proposition-combinations-of-combinations title="Combinations of combinations"}
-
-Let $S, T \subseteq A$ be subsets of a ring $A.$ Then $\langle S \rangle = \langle T \rangle$ if and only if $S \subseteq \langle T \rangle$ and $T \subseteq \langle S \rangle.$
-
-:::
-
-:::proof
-
-:::
-
-Nothing in the solution set is lost by passing from $S$ to $\langle S \rangle$ as the next proposition shows.
-
-:::proposition
-
-For any subset $S \subseteq k[x_1, \ldots, x_n]$ we have that
-
-$$
-\mathbb{V}(S) = \mathbb{V}(\langle S \rangle).
-$$
-
-:::
-
-:::proof
-
-$(\subseteq)$ If $a \in \mathbb{V}(S),$ then by definition of vanishing sets we have that $s(a) = 0$ for all $s \in S.$ Then if $f \in \langle S \rangle,$ we have that $f = h_1 s_1 + \ldots + h_r s_r$ and thus
-
-$$
-f(a) = h_1(a) \underbrace{s_1(a)}_{= 0} + \ldots + h_r(a) \underbrace{s_r(a)}_{= 0}.
-$$
-
-Thus $f(a) = 0$ and this means that $a \in \mathbb{V}(\langle S \rangle).$
-
-$(\supseteq)$ Since $S \subseteq \langle S \rangle$ and $\mathbb{V}(\cdot)$ reverses inclusion, it follows that $\mathbb{V}(S) \supseteq \mathbb{V}(\langle S \rangle).$ □
-
-:::
-
-Proposition 11 makes precise the observation we started with: $S$ can be enlarged to the much bigger set $\langle S \rangle$ without changing its zero set, and every polynomial in $\langle S \rangle$ is one we can derive from $S$.
-
-:::remark
-
-We remark that $\langle S \rangle$ is not the largest collection of polynomials containing $S$ for which $\mathbb{V}(S) = \mathbb{V}(\langle S \rangle).$ There is a larger collection, which we denote by $\mathbb{I}(\mathbb{V}(S)),$ such that $S \subseteq \langle S \rangle \subseteq \mathbb{I}(\mathbb{V}(S))$ which gives the same solution set. We discuss this in [](post:intro-algebraic-geometry-5). 
-
-:::
-
-## From Sets to Ideals
-
-We have seen that starting with a collection of polynomials $S$, we can construct a larger collection $\langle S \rangle$ by taking finite sums of multiples of elements of $S$; that $\langle S \rangle$ is closed under the four rules above; and that passing from $S$ to $\langle S \rangle$ preserves the zero set. We now ask whether being closed under the rules characterizes the sets $\langle S \rangle$ among all subsets of a ring. It turns out that it does: every subset of $A$ with properties $(1)–(4)$ above arises in this way.
-
-:::proposition{#proposition-subsets-closed-under-the-rules}
-
-The subsets of a ring $A$ satisfying properties 1-4 above are precisely the sets $\langle S \rangle$ for some subset $S \subseteq A.$ In particular this means that a subset $\mathfrak{a} \subseteq A$ satisfies properties 1-4 if and only if $\mathfrak{a} = \langle S \rangle$ for some subset $S \subseteq A.$
-
-:::
-
-:::proof
-
-$(\Rightarrow)$ Suppose that $\mathfrak{a} \subseteq A$ satisfies properties 1-4. Then choosing $S = \mathfrak{a}$ yields $\mathfrak{a} = \langle \mathfrak{a} \rangle$ since
-
-$(\subseteq)$ if $f \in \mathfrak{a},$ then $f = 1 \cdot f \in \langle \mathfrak{a} \rangle.$
-
-$(\supseteq)$ If $f \in \langle \mathfrak{a} \rangle,$ then $f = \sum_{i = 1}^{r} h_i f_i$ for $h_i \in A$ and $f_i \in \mathfrak{a}.$ In particular, by properties 3 and 4 above we have that $f = h_1 f_1 + \ldots + h_r f_r \in \mathfrak{a}.$
-
-$(\Leftarrow)$ Suppose there exists a subset $S \subseteq A$ such that $\mathfrak{a} = \langle S \rangle.$ Then the set $\langle S \rangle$ satisfies properties 1-4 and hence $\mathfrak{a}$ does. □
-:::
-
-[](#proposition-subsets-closed-under-the-rules) shows that the subsets of a ring obtained by this construction are precisely those closed under the four rules. Since these subsets will play a fundamental role in algebraic geometry, we give them a name. The four properties then become axioms, and axioms have an advantage over generators: they are often easy to check even when no convenient collection of generators $S$ is in sight.
-
-:::definition{title="Ideals"}
-
-A subset $\mathfrak{a} \subseteq A$ of a ring $A$ is called an *ideal* if
-
-1. $0 \in \mathfrak{a}$.
-
-2. If $f \in \mathfrak{a}$, then $-f \in \mathfrak{a}$.
-
-3. If $f, g \in \mathfrak{a}$, then $f + g \in \mathfrak{a}$.
-
-4. If $f \in \mathfrak{a}$ and $h \in A$, then $fh \in \mathfrak{a}$.
-
-:::
-
-:::remark
-
-If you know some (abstract) algebra, in particular about groups and rings, then notice that properties 1-3 in the definition of an ideal mean that it is an additive subgroup of the ambient ring. Property 4 means that additionally it is stable under multiplication by the ambient ring. Thus the distinguishing feature between an additive subgroup and an ideal is that the latter is closed under multiplication by elements in the ambient ring.
-
-:::
-
-:::remark
-
-If you know linear algebra: ideals are to $\langle S \rangle$ what subspaces are to spans. A subspace is a set closed under linear combinations, the span of a set of vectors is the smallest subspace containing it, and every subspace is the span of something.
-
-:::
-
-The following properties about ideals are immediate from the definition.
-
-:::proposition
-
-Let $\mathfrak{a} \subseteq A$ be an ideal of a ring $A$.
-
-1. If $f, g \in \mathfrak{a},$ then $f - g \in \mathfrak{a}.$
-2. If $f_1, \ldots, f_r \in \mathfrak{a}$ and $h_1, \ldots, h_r \in \mathfrak{a},$ then $\sum_{i = 1}^{r} f_i h_i \in \mathfrak{a}.$
-3. $\mathfrak{a} = A$ if and only if $1 \in \mathfrak{a}.$
-
-:::
-
-:::proof
-
-Exercise. □
+Hilbert's Basis Theorem is named after the German mathematician David Hilbert. The word *basis* in the theorem comes from the old terminology that a basis for an ideal is a finite generating set. Thus in this terminology the statement of the theorem is that every ideal of $A[x]$ has a basis, where $A$ is assumed to be a Noetherian ring.
 
 :::
 
 :::corollary
 
-For every subset $S$ of a ring $A$, the set $\langle S \rangle$ is the smallest ideal containing $S$: it is an ideal, it contains $S$, and it is contained in every ideal $\mathfrak{a}$ with $S \subseteq \mathfrak{a}$.
+The ring $k[x_1, \ldots, x_n]$ is Noetherian.
 
 :::
 
 :::proof
 
-Exercise. □
+Since any field $k$ is Noetherian, it follows by [Hilbert's Basis Theorem](#theorem-hilberts-basis-theorem) that $k[x_1]$ is Notherian. Since $k[x_, x_2] = (k[x_1])[x_2]$ is a polynomial ring in $x_2$ over the Noetherian ring $k[x_1]$, it follows by Hilbert's Basis Theorem that $k[x_1, x_2]$ is Noetherian. Continuing in this way we have that $k[x_1, \ldots, x_n]$ is Noetherian. □
 
 :::
 
-:::definition{title="Generators"}
+In particular this means that if $S \subseteq k[x_1, \ldots, x_n]$ is a (possibly infinite) collection of polynomials, then it follows from [Hilbert's Basis Theorem](#theorem-hilberts-basis-theorem) that there are finitely many polynomials $f_1, \ldots, f_r \in k[x_1, \ldots, x_n]$ such that $\langle S \rangle = \langle f_1, \ldots, f_r \rangle.$ Since $\mathbb{V}(S) = \mathbb{V}(\langle S \rangle),$ we conclude that $\mathbb{V}(S) = \mathbb{V}(f_1, \ldots, f_r).$ Consequently, every affine algebraic set is given by the solution set to finitely many polynomial equations.
 
-Let $S \subseteq A.$ The ideal $\langle S \rangle$ is called the *ideal generated by* $S$ and $S$ is called a *set of generators* of it.
+:::remark
 
-An ideal generated by finitely many elements is said to be *finitely generated*.
-
-An ideal generated by a single element is said to be *principal*.
+Notice that [Hilbert's Basis Theorem](#theorem-hilberts-basis-theorem) is a purely theoretical result: it guarantees that a finite generating set exists, but it does not tell us how to find one. Finding explicit generators is a separate computational problem. More on this later ...
 
 :::
-
-:::examples{title="Ideals"}
-
-1. The zero ideal $\{ 0 \} = \langle 0 \rangle$ is an ideal of any ring $A$ and so is the ring itself. Notice that the unit ideal $\langle 1 \rangle = \{ a \cdot 1 : a \in A \}$ is the entire ring.
-2. 
-3. Consider the ring $A = \mathbb{Z}$ of integers. Then for any $n \in \mathbb{Z}$ we have that the multiples of $n$ given by $\langle n \rangle = n \mathbb{Z}$ are an ideal.
-
-:::
-
-## Affine Algebraic Sets From Ideals
-
-:::corollary
-
-Every affine algebraic set is the vanishing set of some ideal. In particular, this means that the following are equivalent.
-
-1. $X$ is an affine algebraic set, in the sense that $X = \mathbb{V}(S)$ for some set of polynomials $S \subseteq k[x_1, \ldots, x_n].$
-
-2. $X = \mathbb{V}(\mathfrak{a})$ for some ideal of polynomials $\mathfrak{a} \subseteq k[x_1, \ldots, x_n].$
-
-:::
-
-:::proof
-
-$1 \Rightarrow 2$ Suppose that $X = \mathbb{V}(S)$ for some subset $S \subseteq k[x_1, \ldots, x_n].$ Then taking $\mathfrak{a} = \langle S \rangle$ yields
-
-$$
-X = \mathbb{V}(S) = \mathbb{V}(\langle S \rangle) = \mathbb{V}(\mathfrak{a}).
-$$
-
-$2 \Rightarrow 1$ If $X = \mathbb{V}(\mathfrak{a})$ for some ideal $\mathfrak{a} \subseteq k[x_1, \ldots, x_n],$ then we are done since in particular $S = \mathfrak{a}$ is a subset of polynomials. □
-:::
-
-The above result shows that every affine algebraic set can be expressed as the vanishing set of an ideal of polynomials. Conversely, since every ideal is itself a subset of the polynomial ring, the two definitions are equivalent. This observation motivates a slightly different, but equivalent, definition of affine algebraic sets, which we will use from now on.
-
-:::definition{title="Affine algebraic sets"}
-
-Let $\mathfrak{a} \subseteq k[x_1, \ldots, x_n]$ be an ideal of polynomials. We define the *zero set* (or *vanishing set*) $\mathbb{V}(\mathfrak{a})$ of $\mathfrak{a}$ by
-
-$$
-\mathbb{V}(\mathfrak{a}) := \{ a \in \mathbb{A}^{n}_{k} : f(a) = 0, \forall f \in \mathfrak{a} \}.
-$$
-
-A subset $X \subseteq \mathbb{A}^{n}_{k}$ is called an *affine algebraic set* if $X = \mathbb{V}(\mathfrak{a})$ for some ideal $\mathfrak{a} \subseteq k[x_1, \ldots, x_n]$.
-
-:::
-
-The advantage of this formulation is that it allows us to study affine algebraic sets using the tools of commutative algebra, in particular the theory of ideals. This provides our first connection between algebraic geometry and commutative algebra.
 
 ## Outlook
 
-In [](post:intro-algebraic-geometry-3) we prove [Hilbert's Basis Theorem](post:intro-algebraic-geometry-3#theorem-hilberts-basis-theorem): every ideal of $k[x_1, \ldots, x_n]$ is finitely generated. Together with $\mathbb{V}(S) = \mathbb{V}(\langle S \rangle),$ this shows that every affine algebraic set is the solution set of a finite system of polynomial equations, as in $(1).$
+Thus far our objects of study are collections of points, namely, the common zero set of polynomials. In [](post:intro-algebraic-geometry-3) we are going to enhance these sets by placing a topology on them, known as the *Zariski topology*.
 
 ## Summary
 
@@ -392,27 +228,34 @@ In [](post:intro-algebraic-geometry-3) we prove [Hilbert's Basis Theorem](post:i
 
 :::exercise
 
-Prove [](#proposition-properties-of-zero-sets).
+Let $A$ be a ring and
+
+$$
+\mathfrak{a_1} \subset \mathfrak{a}_2 \subset \ldots
+$$
+
+an increasing chain of ideals in $A.$ Show that
+
+$$
+\bigcup_{i = 1}^{\infty} \mathfrak{a}_{i}
+$$
+
+is an ideal of $A.$
 
 :::
 
 :::exercise
 
-Show that any finite set of points of $\mathbb{A}^{n}_{k}$ is an affine algebraic set.
+Show that in general the union of ideals need not be an ideal.
+
+Hint: One possibility is to look at ideals in the ring $\mathbb{Z}$ which are of the form $\langle n \rangle.$
 
 :::
 
-:::exercise
+:::exercise{title="A ring that is not Noetherian"}
 
-Prove [](#proposition-s-is-closed-under-the-rules).
+Most *nice* rings are Noetherian but not all rings are Noetherian. Consider the ring $k[x_1, x_2, \ldots]$ over infinitely many variables $x_1, x_2, \ldots .$ Show that this ring is not Noetherian.
 
-:::
-
-:::exercise
-
-Prove [](#proposition-combinations-of-combinations).
+Hint: Use the variables $x_1, x_2, \ldots$ to construct an increasing chain of ideals that never stops.
 
 :::
-
-
-

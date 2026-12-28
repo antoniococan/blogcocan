@@ -1,11 +1,11 @@
 
 ---
 title: "Introduction to Algebraic Geometry - 1"
-subtitle: "Why Algebraic Geometry?"
+subtitle: "Affine Algebraic Sets"
 author: "Antonio Cocan"
 pubDatetime: 2026-11-28T01:00:00+02:00
-modDatetime: 2026-11-29T03:45:00+02:00
-description: "How many points do two plane curves have in common? Bézout’s theorem as a first reason to study polynomials with geometry."
+modDatetime: 2026-11-29T03:50:00+02:00
+description: "The common zeros of polynomials, why many systems of equations have the same solutions, and the way from sets to ideals."
 tags:
   - mathematics
   - algebraic-geometry
@@ -15,106 +15,404 @@ draft: false
 
 ## Introduction
 
-*Algebraic geometry* is a branch of mathematics that combines techniques of (commutative) algebra with the language and the problems of geometry. A basic principle of algebraic geometry is to find algebraic conditions that describe or correspond to geometric properties of interest.
+In [](post:intro-algebraic-geometry-0), I motivated the study of algebraic geometry using [Bézout’s Theorem](post:intro-algebraic-geometry-0#theorem-bezouts-theorem) on the number of intersection points of plane curves. Roughly speaking, Bézout’s Theorem states that two curves defined by polynomials $f(x, y) = 0$ and $g(x, y) = 0$ having degrees $d$ and $e$, respectively, intersect in exactly $d \cdot e$ points. (More precisely, this holds for projective plane curves without common components over an algebraically closed field, when intersection points are counted with multiplicity.)
 
-![Relationship between commutative algebra and algebraic geometry](../../../../assets/images/algebra-diagram.svg)
-
-## Bézout’s Theorem
-
-Let us discuss a classical result known as *Bézout’s Theorem* on intersection of curves. The phenomenon we try to investigate is the total number of intersection points of curves in the plane.
-
-![Two plane curves intersecting in eight points, illustrating Bézout's theorem](../../../../assets/images/bezout-illustration.svg)
-
-For now, by a *curve* we will mean the collection of all zeros of a polynomial $f(x, y) \in \mathbb{R}[x, y]$ in the variables $x$ and $y$.
-
-:::examples{title="Curves"}
-
-- A *straight line* is given by $ax + by + c = 0$ where $a, b, c \in \mathbb{R}.$
-
-![Examples of straight lines in the plane](../../../../assets/images/straight-lines.svg)
-
-- The *conic sections* are curves. For instance, the *unit circle* is given by $x^2 + y^2 - 1 = 0;$ the *parabola* is given by $y - x^2 = 0;$ and the *hyperbola* is given by $x^2 - y^2 - 1 = 0.$
-
-![Examples of conic sections](../../../../assets/images/conic-sections.svg)
-
-- The *semicubical parabola* is given by $y^2 - x^3 = 0.$ A *nodal curve* is given by $y^2 - x^2(x + 1) = 0.$
-
-![Singular curves](../../../../assets/images/singular-curves.svg)
-
-- An *elliptic curve* is given by $y^2 + x - x^3.$
-
-![Elliptic curves](../../../../assets/images/elliptic-curve.svg)
-
-:::
-
-The problem of finding the intersection points of curves $C$ and $D$ defined by polynomials $f = 0$ and $g = 0$ leads to solving the following system of equations:
+Many problems arising in algebraic geometry are not limited to the common zeros of polynomials in two variables, or to solving two equations. We can thus consider a system
 
 $$
-\begin{cases}
-f(x, y) = 0 \\
-g(x, y) = 0.
-\end{cases}
+\tag{1}
+	\begin{cases}
+		f_{1}(x_{1}, \ldots, x_{n}) = 0 \\
+		f_{2}(x_{1}, \ldots, x_{n}) = 0 \\
+		\vdots \\
+		f_{r}(x_{1}, \ldots, x_{n}) = 0.
+	\end{cases}
 $$
 
-:::examples{title="Intersection of curves"}
+For instance, we may intersect surfaces, hypersurfaces, etc. We are thus going to build the theory around the common zero sets of polynomials in $n$ variables.
 
-- A
-- B 
+## Affine Algebraic Sets
 
-:::
+We first define an ambient space in which our desired geometric objects can be defined. Let $k$ be a field (e.g. $\mathbb{Q}, \mathbb{R}, \mathbb{C},$ or $\mathbb{Z} / p \mathbb{Z}$ for a prime $p$).
 
-Let us observe the following. Two straight lines (degree $1$ curves) intersect in one point. A line (degree $1$) and a quadratic curve (degree $2$) intersect in two points. Two quadratic curves (degree $2$) intersect in four points. A quadratic curve (degree $2$) and a cubic curve (degree $3$) intersect in six points. We arrive at the following conjecture which Newton, MacLaurin and Euler regarded as self-evident.
+:::definition{title="Affine space"}
 
-:::conjecture
+We define *affine* $n$*-space over* $k$ by
 
-If $f(x, y)$ is a polynomial of degree $d$ and $g(x, y)$ is a polynomial of degree $e$, then the curves $f = 0$ and $g = 0$ intersect in $d \cdot e$ points.
+$$
+\mathbb{A}^{n}_{k} := \{ a = (a_1, \ldots, a_n) : a_i \in k \}.
+$$
 
-:::
-
-However, upon further investigation, one observes that Conjecture $3$ is false:
-
-1. The curves may have a *common component* and hence intersect in infinitely many points. For instance, the curves defined by $xy = 0$ and $y^3 - x^3y = 0$ have the horizontal axis $x = 0$ as a common component. Therefore they intersect in infinitely many points and not in six points as they should.
-
-![Common component](../../../../assets/images/common-component.svg)
-
-This can be solved by requiring that the curves we investigate share no *common component*. We will have to define precisely what we mean by a *common component* and we discuss them in a future post.
-
-2. Solving for the points of intersection may have no points of intersection at all. For instance, the curves defined by $y - x^2 = 0$ and $y - x + 1 = 0$ do not intersect.
-
-![Graphs of C: y=x² (blue) and D: y=x−1 (orange)](../../../../assets/images/parabola-line-intersection.svg)
-
-*Figure: A parabola and a line with no real points of intersection.*
-
-This problem is solved by working over the complex numbers $\mathbb{C}$ instead of over the reals $\mathbb{R}$. Thus we ought to require to work with complex points or more generally with any algebraically closed field.
-
-3. Our ambient space $\mathbb{R}^{2}$ has missing points. For instance, parallel lines never intersect. Similarly, a hyperbola and its asymptote never intersect.
-
-We can resolve this by completing the plane by adding *points at infinity*. In some sense we are *compactifying* the plane which leads to the *projective plane*. More generally, we are going to work with *projective space*. We discuss projective space in a future post.
-
-4. Points of intersection may collapse. Consider the tangent line to a circle. They intersect (or rather touch) at that point. But perturbing (or moving) the line a bit reveals that there are two points that simply collapsed.
-
-![Perturbing a line towards tangency with a circle, illustrating intersection multiplicity](../../../../assets/images/intersection-multiplicity.svg)
-
-The last issue can be solved by counting points of intersection with *multiplicity*. We discuss this in a future post.
-
-It turns out that the above pathologies are the only obstructions that can occur. Once we resolve them, we arrive at Bézout’s Theorem on intersection of plane curves.
-
-:::theorem{#theorem-bezouts-theorem title="Bézout’s Theorem"}
-
-Let $C$ and $D$ be two projective plane curves of degrees $d$ and $e$, respectively, defined over an algebraically closed field $k$, with no common components. Then the number of intersection points of $C$ and $D$, counted with multiplicity, is $d \cdot e$.
+Elements $a = (a_1, \ldots, a_n)$ of $\mathbb{A}^{n}_{k}$ are called *points* and $a_1, \ldots, a_n$ are called *(affine) coordinates* of the point $a$.
 
 :::
 
-Notice that the above discussion was a glimpse into the philosophy of algebraic geometry. We started with a simple observation and formulated a conjecture that seemed to capture a fundamental geometric phenomenon. However, upon closer inspection, we discovered that the conjecture was not quite true. Rather than abandoning it, we identified the obstructions one by one and introduced new mathematical concepts to overcome them: algebraically closed fields, projective spaces, and intersection multiplicities. Each of these ideas resolves a particular pathology, and together they allow us to formulate a precise and beautiful statement: Bézout's Theorem.
+Although affine space and algebraic sets can be defined over an arbitrary field $k$, figures are generally drawn using real coordinates. This is primarily for visualization: the real numbers allow us to represent points and geometric objects in the familiar Cartesian plane or three-dimensional space. Thus figures should be understood as visual aids rather than complete representations of the underlying algebraic objects.
 
-This is, in some sense, how algebraic geometry works. We begin with geometric intuition, encounter phenomena that challenge it, and develop the algebraic language and geometric machinery needed to understand them. Often, what initially appears to be an obstacle becomes the motivation for introducing a fundamental mathematical concept.
+![Figures over reals](../../../../assets/images/line-plane-space.svg)
+
+Now that we have our ambient space defined, we define the objects that live within this space, namely geometric objects that are cut out by the zeros of polynomial equations.
+
+:::definition{#definition-affine-algebraic-sets title="Affine algebraic sets"}
+
+Let $S \subseteq k[x_1, \ldots, x_n]$ be a set of polynomials. We define the *zero set* (or *vanishing set*) $\mathbb{V}(S)$ of $S$ by
+
+$$
+\mathbb{V}(S) := \{ a \in \mathbb{A}^{n}_{k} : f(a) = 0, \forall f \in S \}.
+$$
+
+A subset $X \subseteq \mathbb{A}^{n}_{k}$ is called an *affine algebraic set* if $X = \mathbb{V}(S)$ for some $S \subseteq k[x_1, \ldots, x_n]$.
+
+:::
+
+When working with different fields $k$ we sometimes use the notation $\mathbb{V}_{k}(S)$ to denote that we mean the points over $k$. For instance, $\mathbb{V}_{\mathbb{R}}(S)$ means all zeros over $\mathbb{R},$ whereas $\mathbb{V}_{\mathbb{C}}(S)$ means all zeros over $\mathbb{C}.$
+
+:::examples{title="Affine algebraic sets"}
+
+1. The empty set and affine space are affine algebraic sets since
+
+$$
+\mathbb{V}(k[x_1, \ldots, x_n]) = \varnothing \qquad \text{and} \qquad \mathbb{V}(0) = \mathbb{A}^{n}_{k}.
+$$
+
+2. Any point $a = (a_1, \ldots, a_n) \in \mathbb{A}^{n}_{k}$ is an affine algebraic set since
+
+$$
+\mathbb{V}(x_1 - a_1, \ldots, x_n - a_n) = \{ (a_1, \ldots, a_n) \}.
+$$
+
+
+3. Consider the polynomial $f(x) = x^2 + 1.$ Then over the complex numbers we have $\mathbb{V}_{\mathbb{C}}(x^2 + 1) = \{ i, -i \}.$ However, over the reals we have $\mathbb{V}_{\mathbb{R}}(x^2 + 1) = \varnothing.$ This example illustrates that the collection of points is field dependent.
+
+:::
+
+:::remark
+
+The set $S$ in [](#definition-affine-algebraic-sets) may be infinite, so a priori $\mathbb{V}(S)$ need not be the solution set of a finite system such as $(1)$. It turns out that finitely many polynomials always suffice: for every $S$ there are $f_1, \ldots, f_r \in k[x_1, \ldots, x_n]$ with $\mathbb{V}(S) = \mathbb{V}(f_1, \ldots, f_r).$ This
+is a consequence of [Hilbert’s Basis Theorem](post:intro-algebraic-geometry-2#theorem-hilberts-basis-theorem), which we prove in [](post:intro-algebraic-geometry-2).
+
+:::
+
+The following proposition summarizes how affine algebraic sets behave under set-theoretic operations. The first statement says that if the set of polynomials is larger, the set
+of common zeros will be smaller. The second statement asserts that an arbitrary intersection of affine varieties is again an affine variety. The last statement says that a finite union of affine varieties is an affine variety.
+
+:::proposition{#proposition-properties-of-zero-sets}
+
+1. If $S_1 \subseteq S_2$, then $\mathbb{V}(S_1) \supseteq \mathbb{V}(S_2)$.
+2. For subsets $S_i \subseteq k[x_1, \ldots, x_n]$ we have that
+
+$$
+\bigcap_{i \in I} \mathbb{V}(S_i) = \mathbb{V} \Big ( \bigcup_{i \in I} S_i \Big ).
+$$
+
+3. For any two subsets $S_1, S_2 \subseteq k[x_1, \ldots, x_n]$ we have that
+
+$$
+\mathbb{V}(S_1) \cup \mathbb{V}(S_2) = \mathbb{V}(S_1 \cdot S_2),
+$$
+
+where the product $S_1 \cdot S_2$ is defined by
+
+$$
+S_1 \cdot S_2 := \{ f \cdot g : f \in S_1, g \in S_2 \}.
+$$
+
+:::
+
+:::proof
+
+Exercise. □
+
+:::
+
+## One Zero Set, Many Systems of Equations
+
+Let us observe that different collections of polynomials can define exactly the same affine algebraic set. For instance, $S_1 = \{ x, y \}$ and $S_2 = \{ x^2, xy, y^2 \}$ both have the same zero set $\mathbb{V}(S_1) = \{ (0, 0) \} = \mathbb{V}(S_2).$
+
+This is not merely a coincidence. We can enlarge a collection of polynomials considerably without changing the affine algebraic set it defines. A natural question then is:
+
+Which polynomials can we guarantee to vanish on $\mathbb{V}(S)$ using only the polynomials in $S$, without solving $\mathbb{V}(S)$?
+
+Everything rests on one simple fact: evaluating a polynomial at a point is compatible with sums and products,
+
+$$
+(f + g)(a) = f(a) + g(a) \qquad (fg)(a) = f(a)g(a).
+$$
+
+In terms of zero sets, we get the following observations.
+
+:::lemma
+
+For all $f, g, h \in k[x_1, \ldots, x_n]$ we have
+
+1. $\mathbb{V}(f) \cap \mathbb{V}(g) \subseteq \mathbb{V}(f + g),$ meaning that if $f(a) = 0$ and $g(a) = 0,$ then $f(a) + g(a) = 0.$
+2. $\mathbb{V}(f) \subseteq \mathbb{V}(hf),$ meaning that if $f(a) = 0,$ then $h(a)f(a) = 0.$
+
+:::
+
+:::proof
+
+Exercise. □
+
+:::
+
+Thus everything we can produce from $S$ by applying the rules again and again vanishes on $\mathbb{V}(S)$, and we know this without having solved anything. This answers our Question in principle; next we find all the polynomials that arise this way. Let us close $S$ up under the above rules. Rule 4 turns each $s \in S$ into multiples $hs,$ with $h$ arbitrary. Rule 3 lets us add these up. We then get all finite sums $h_1s_1 + \ldots + h_r s_r$ with $h_i$ arbitrary and $s_i \in S.$
+
+In particular, the polynomials that we can derive from $S$, without solving the system of equations and still generate the same solution set are the finite sums $h_1 s_1 + \ldots + h_r s_r.$ We will thus define $\langle S \rangle$ as the collection of such finite sums. Notice that only addition and multiplication are involved, so the same construction makes sense in any ring.
+
+:::definition{title="Combinations of elements of S"}
+
+Let $S \subseteq A$ be a subset of some ring $A$. The *the set of all combinations of* $S$ *with coefficients in* $A$ is defined to be
+
+$$
+\langle S \rangle := \Big \{ \sum_{i = 1}^{r} h_{i} s_{i} : r \geq 0, h_{i} \in A, s_{i} \in S \Big \}.
+$$
+    
+:::
+
+If $S$ is a finite set, that is, if $S = \{ s_1, \ldots, s_r \},$ then we write $\langle s_1, \ldots, s_r \rangle$ instead of $\langle \{ s_1, \ldots, s_r \} \rangle.$ In this case, collecting the terms that involve the same $s_i$ and giving coefficient $0$ to those that do not occur, we arrive at
+
+$$
+\langle s_1, \ldots, s_r \rangle = \Big \{ \sum_{i = 1}^{r} f_i \cdot s_i : h_i \in A \Big \}.
+$$
+
+:::remark
+
+If you know linear algebra, then $\langle S \rangle$ is the analogue of the span of $S$ with coefficients taken from the ring $S$ instead of from a field.
+
+:::
+
+:::proposition{#proposition-s-is-closed-under-the-rules title="< S > is closed under the rules"}
+
+For any subset $S \subseteq A$ we have that $S \subseteq \langle S \rangle$ and the collection $\langle S \rangle$ has the following properties:
+
+1. $0 \in \langle S \rangle$.
+
+2. If $f \in \langle S \rangle$, then $-f \in \langle S \rangle$.
+
+3. If $f, g \in \langle S \rangle$, then $f + g \in \langle S \rangle$.
+
+4. If $f \in \langle S \rangle$ and $h \in A$, then $fh \in \langle S \rangle$.
+
+:::
+
+:::proof
+
+
+
+:::
+
+:::proposition{#proposition-combinations-of-combinations title="Combinations of combinations"}
+
+Let $S, T \subseteq A$ be subsets of a ring $A.$ Then $\langle S \rangle = \langle T \rangle$ if and only if $S \subseteq \langle T \rangle$ and $T \subseteq \langle S \rangle.$
+
+:::
+
+:::proof
+
+:::
+
+Nothing in the solution set is lost by passing from $S$ to $\langle S \rangle$ as the next proposition shows.
+
+:::proposition
+
+For any subset $S \subseteq k[x_1, \ldots, x_n]$ we have that
+
+$$
+\mathbb{V}(S) = \mathbb{V}(\langle S \rangle).
+$$
+
+:::
+
+:::proof
+
+$(\subseteq)$ If $a \in \mathbb{V}(S),$ then by definition of vanishing sets we have that $s(a) = 0$ for all $s \in S.$ Then if $f \in \langle S \rangle,$ we have that $f = h_1 s_1 + \ldots + h_r s_r$ and thus
+
+$$
+f(a) = h_1(a) \underbrace{s_1(a)}_{= 0} + \ldots + h_r(a) \underbrace{s_r(a)}_{= 0}.
+$$
+
+Thus $f(a) = 0$ and this means that $a \in \mathbb{V}(\langle S \rangle).$
+
+$(\supseteq)$ Since $S \subseteq \langle S \rangle$ and $\mathbb{V}(\cdot)$ reverses inclusion, it follows that $\mathbb{V}(S) \supseteq \mathbb{V}(\langle S \rangle).$ □
+
+:::
+
+Proposition 11 makes precise the observation we started with: $S$ can be enlarged to the much bigger set $\langle S \rangle$ without changing its zero set, and every polynomial in $\langle S \rangle$ is one we can derive from $S$.
+
+:::remark
+
+We remark that $\langle S \rangle$ is not the largest collection of polynomials containing $S$ for which $\mathbb{V}(S) = \mathbb{V}(\langle S \rangle).$ There is a larger collection, which we denote by $\mathbb{I}(\mathbb{V}(S)),$ such that $S \subseteq \langle S \rangle \subseteq \mathbb{I}(\mathbb{V}(S))$ which gives the same solution set. We discuss this in [](post:intro-algebraic-geometry-4). 
+
+:::
+
+## From Sets to Ideals
+
+We have seen that starting with a collection of polynomials $S$, we can construct a larger collection $\langle S \rangle$ by taking finite sums of multiples of elements of $S$; that $\langle S \rangle$ is closed under the four rules above; and that passing from $S$ to $\langle S \rangle$ preserves the zero set. We now ask whether being closed under the rules characterizes the sets $\langle S \rangle$ among all subsets of a ring. It turns out that it does: every subset of $A$ with properties $(1)–(4)$ above arises in this way.
+
+:::proposition{#proposition-subsets-closed-under-the-rules}
+
+The subsets of a ring $A$ satisfying properties 1-4 above are precisely the sets $\langle S \rangle$ for some subset $S \subseteq A.$ In particular this means that a subset $\mathfrak{a} \subseteq A$ satisfies properties 1-4 if and only if $\mathfrak{a} = \langle S \rangle$ for some subset $S \subseteq A.$
+
+:::
+
+:::proof
+
+$(\Rightarrow)$ Suppose that $\mathfrak{a} \subseteq A$ satisfies properties 1-4. Then choosing $S = \mathfrak{a}$ yields $\mathfrak{a} = \langle \mathfrak{a} \rangle$ since
+
+$(\subseteq)$ if $f \in \mathfrak{a},$ then $f = 1 \cdot f \in \langle \mathfrak{a} \rangle.$
+
+$(\supseteq)$ If $f \in \langle \mathfrak{a} \rangle,$ then $f = \sum_{i = 1}^{r} h_i f_i$ for $h_i \in A$ and $f_i \in \mathfrak{a}.$ In particular, by properties 3 and 4 above we have that $f = h_1 f_1 + \ldots + h_r f_r \in \mathfrak{a}.$
+
+$(\Leftarrow)$ Suppose there exists a subset $S \subseteq A$ such that $\mathfrak{a} = \langle S \rangle.$ Then the set $\langle S \rangle$ satisfies properties 1-4 and hence $\mathfrak{a}$ does. □
+:::
+
+[](#proposition-subsets-closed-under-the-rules) shows that the subsets of a ring obtained by this construction are precisely those closed under the four rules. Since these subsets will play a fundamental role in algebraic geometry, we give them a name. The four properties then become axioms, and axioms have an advantage over generators: they are often easy to check even when no convenient collection of generators $S$ is in sight.
+
+:::definition{title="Ideals"}
+
+A subset $\mathfrak{a} \subseteq A$ of a ring $A$ is called an *ideal* if
+
+1. $0 \in \mathfrak{a}$.
+
+2. If $f \in \mathfrak{a}$, then $-f \in \mathfrak{a}$.
+
+3. If $f, g \in \mathfrak{a}$, then $f + g \in \mathfrak{a}$.
+
+4. If $f \in \mathfrak{a}$ and $h \in A$, then $fh \in \mathfrak{a}$.
+
+:::
+
+:::remark
+
+If you know some (abstract) algebra, in particular about groups and rings, then notice that properties 1-3 in the definition of an ideal mean that it is an additive subgroup of the ambient ring. Property 4 means that additionally it is stable under multiplication by the ambient ring. Thus the distinguishing feature between an additive subgroup and an ideal is that the latter is closed under multiplication by elements in the ambient ring.
+
+:::
+
+:::remark
+
+If you know linear algebra: ideals are to $\langle S \rangle$ what subspaces are to spans. A subspace is a set closed under linear combinations, the span of a set of vectors is the smallest subspace containing it, and every subspace is the span of something.
+
+:::
+
+The following properties about ideals are immediate from the definition.
+
+:::proposition
+
+Let $\mathfrak{a} \subseteq A$ be an ideal of a ring $A$.
+
+1. If $f, g \in \mathfrak{a},$ then $f - g \in \mathfrak{a}.$
+2. If $f_1, \ldots, f_r \in \mathfrak{a}$ and $h_1, \ldots, h_r \in \mathfrak{a},$ then $\sum_{i = 1}^{r} f_i h_i \in \mathfrak{a}.$
+3. $\mathfrak{a} = A$ if and only if $1 \in \mathfrak{a}.$
+
+:::
+
+:::proof
+
+Exercise. □
+
+:::
+
+:::corollary
+
+For every subset $S$ of a ring $A$, the set $\langle S \rangle$ is the smallest ideal containing $S$: it is an ideal, it contains $S$, and it is contained in every ideal $\mathfrak{a}$ with $S \subseteq \mathfrak{a}$.
+
+:::
+
+:::proof
+
+Exercise. □
+
+:::
+
+:::definition{title="Generators"}
+
+Let $S \subseteq A.$ The ideal $\langle S \rangle$ is called the *ideal generated by* $S$ and $S$ is called a *set of generators* of it.
+
+An ideal generated by finitely many elements is said to be *finitely generated*.
+
+An ideal generated by a single element is said to be *principal*.
+
+:::
+
+:::examples{title="Ideals"}
+
+1. The zero ideal $\{ 0 \} = \langle 0 \rangle$ is an ideal of any ring $A$ and so is the ring itself. Notice that the unit ideal $\langle 1 \rangle = \{ a \cdot 1 : a \in A \}$ is the entire ring.
+2. 
+3. Consider the ring $A = \mathbb{Z}$ of integers. Then for any $n \in \mathbb{Z}$ we have that the multiples of $n$ given by $\langle n \rangle = n \mathbb{Z}$ are an ideal.
+
+:::
+
+## Affine Algebraic Sets From Ideals
+
+:::corollary
+
+Every affine algebraic set is the vanishing set of some ideal. In particular, this means that the following are equivalent.
+
+1. $X$ is an affine algebraic set, in the sense that $X = \mathbb{V}(S)$ for some set of polynomials $S \subseteq k[x_1, \ldots, x_n].$
+
+2. $X = \mathbb{V}(\mathfrak{a})$ for some ideal of polynomials $\mathfrak{a} \subseteq k[x_1, \ldots, x_n].$
+
+:::
+
+:::proof
+
+$1 \Rightarrow 2$ Suppose that $X = \mathbb{V}(S)$ for some subset $S \subseteq k[x_1, \ldots, x_n].$ Then taking $\mathfrak{a} = \langle S \rangle$ yields
+
+$$
+X = \mathbb{V}(S) = \mathbb{V}(\langle S \rangle) = \mathbb{V}(\mathfrak{a}).
+$$
+
+$2 \Rightarrow 1$ If $X = \mathbb{V}(\mathfrak{a})$ for some ideal $\mathfrak{a} \subseteq k[x_1, \ldots, x_n],$ then we are done since in particular $S = \mathfrak{a}$ is a subset of polynomials. □
+:::
+
+The above result shows that every affine algebraic set can be expressed as the vanishing set of an ideal of polynomials. Conversely, since every ideal is itself a subset of the polynomial ring, the two definitions are equivalent. This observation motivates a slightly different, but equivalent, definition of affine algebraic sets, which we will use from now on.
+
+:::definition{title="Affine algebraic sets"}
+
+Let $\mathfrak{a} \subseteq k[x_1, \ldots, x_n]$ be an ideal of polynomials. We define the *zero set* (or *vanishing set*) $\mathbb{V}(\mathfrak{a})$ of $\mathfrak{a}$ by
+
+$$
+\mathbb{V}(\mathfrak{a}) := \{ a \in \mathbb{A}^{n}_{k} : f(a) = 0, \forall f \in \mathfrak{a} \}.
+$$
+
+A subset $X \subseteq \mathbb{A}^{n}_{k}$ is called an *affine algebraic set* if $X = \mathbb{V}(\mathfrak{a})$ for some ideal $\mathfrak{a} \subseteq k[x_1, \ldots, x_n]$.
+
+:::
+
+The advantage of this formulation is that it allows us to study affine algebraic sets using the tools of commutative algebra, in particular the theory of ideals. This provides our first connection between algebraic geometry and commutative algebra.
 
 ## Outlook
 
-In [](post:intro-algebraic-geometry-2) we are going to define geometric objects that are cut out by zeros of polynomials. These objects will be called *affine algebraic sets*.
-
-A priori, we may need infinitely many polynomial equations to describe these objects; however, we will see that this is not the case. A famous theorem known as *Hilbert's Basis Theorem* essentially tells us that, under suitable assumptions, finitely many polynomials suffice to describe the same solution set as any given (possibly infinite) collection of polynomials.
-
-The property that makes this possible is that every collection of polynomials (closed under addition and multiplication by arbitrary polynomials) can be described using finitely many *generators* and is known as *Noetherianity*.
+In [](post:intro-algebraic-geometry-2) we prove [Hilbert's Basis Theorem](post:intro-algebraic-geometry-2#theorem-hilberts-basis-theorem): every ideal of $k[x_1, \ldots, x_n]$ is finitely generated. Together with $\mathbb{V}(S) = \mathbb{V}(\langle S \rangle),$ this shows that every affine algebraic set is the solution set of a finite system of polynomial equations, as in $(1).$
 
 ## Summary
+
+## Exercises
+
+:::exercise
+
+Prove [](#proposition-properties-of-zero-sets).
+
+:::
+
+:::exercise
+
+Show that any finite set of points of $\mathbb{A}^{n}_{k}$ is an affine algebraic set.
+
+:::
+
+:::exercise
+
+Prove [](#proposition-s-is-closed-under-the-rules).
+
+:::
+
+:::exercise
+
+Prove [](#proposition-combinations-of-combinations).
+
+:::
+
+
+

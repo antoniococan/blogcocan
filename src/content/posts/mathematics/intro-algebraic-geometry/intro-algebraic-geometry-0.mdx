@@ -1,0 +1,425 @@
+---
+title: "Introduction to Algebraic Geometry - 0"
+subtitle: "Why Algebraic Geometry?"
+author: "Antonio Cocan"
+pubDatetime: 2026-11-28T01:00:00+02:00
+modDatetime: 2026-12-28T20:00:00+02:00
+description: "Curves that must meet, points at infinity, doughnuts and whole numbers: a tour in pictures, before the first definition."
+tags:
+  - mathematics
+  - algebraic-geometry
+featured: false
+draft: false
+---
+
+import fourCurves from "./intro-algebraic-geometry-0-figures/four-curves-moving.svg";
+import fourCurvesStill from "./intro-algebraic-geometry-0-figures/four-curves.svg";
+import countingPoints from "./intro-algebraic-geometry-0-figures/counting-points-moving.svg";
+import countingPointsStill from "./intro-algebraic-geometry-0-figures/counting-points.svg";
+import turnTheCorner from "./intro-algebraic-geometry-0-figures/they-turn-the-corner-moving.svg";
+import turnTheCornerStill from "./intro-algebraic-geometry-0-figures/they-turn-the-corner.svg";
+import pointAtInfinity from "./intro-algebraic-geometry-0-figures/point-at-infinity-moving.svg";
+import pointAtInfinityStill from "./intro-algebraic-geometry-0-figures/point-at-infinity.svg";
+import rails from "./intro-algebraic-geometry-0-figures/rails-moving.svg";
+import railsStill from "./intro-algebraic-geometry-0-figures/rails.svg";
+import coneAndPlane from "./intro-algebraic-geometry-0-figures/cone-and-plane-moving.svg";
+import coneAndPlaneStill from "./intro-algebraic-geometry-0-figures/cone-and-plane.svg";
+import fivePoints from "./intro-algebraic-geometry-0-figures/five-points-moving.svg";
+import fivePointsStill from "./intro-algebraic-geometry-0-figures/five-points.svg";
+import slopes from "./intro-algebraic-geometry-0-figures/slopes-moving.svg";
+import slopesStill from "./intro-algebraic-geometry-0-figures/slopes.svg";
+import addingPoints from "./intro-algebraic-geometry-0-figures/adding-points-moving.svg";
+import addingPointsStill from "./intro-algebraic-geometry-0-figures/adding-points.svg";
+import linesBecomeSurfaces from "./intro-algebraic-geometry-0-figures/lines-become-surfaces-moving.svg";
+import linesBecomeSurfacesStill from "./intro-algebraic-geometry-0-figures/lines-become-surfaces.svg";
+import countingFunctions from "./intro-algebraic-geometry-0-figures/counting-functions-moving.svg";
+import countingFunctionsStill from "./intro-algebraic-geometry-0-figures/counting-functions.svg";
+import slices from "./intro-algebraic-geometry-0-figures/slices-moving.svg";
+import slicesStill from "./intro-algebraic-geometry-0-figures/slices.svg";
+
+## Introduction
+
+*Algebraic geometry* studies shapes that are given by polynomials. It combines the tools of (commutative) algebra with the language and the problems of geometry. A basic principle is to find algebraic conditions that describe geometric properties, and then to calculate.
+
+This post opens a series that starts at the very beginning. Good books to read next to it are Fulton's *Algebraic Curves* [[Ful08]](#ful08), Reid's *Undergraduate Algebraic Geometry* [[Rei88]](#rei88), and *Ideals, Varieties, and Algorithms* by Cox, Little and O'Shea [[CLO15]](#clo15). The classical reference for everything that comes later is Hartshorne [[Har77]](#har77).
+
+Before we define anything, let us take a walk through the subject and look at the things that make it beautiful. We only need to know what a polynomial is. There are no proofs in this post, and it is not a problem if some words are new. We will see
+
+- why two curves should have a fixed number of common points, and what has to be repaired before this is true,
+- what a circle has to do with whole numbers,
+- why a curve is really a surface, and how its holes decide almost everything about it,
+- and why almost every slice of a smooth shape is smooth.
+
+The serious work starts in [](post:intro-algebraic-geometry-1).
+
+## Shapes From Equations
+
+Take a polynomial in two variables, for example $x^2 + y^2 - 1,$ and mark all points $(x, y)$ of the plane where it is $0.$ What we get is a *curve*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fourCurvesStill.src} />
+  <img
+    src={fourCurves.src}
+    alt="Four curves with points that run along them: a circle, a curve with a sharp point, a curve that crosses itself, and a curve that consists of an oval and a second piece"
+    width="720"
+    height="300"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Four curves and their equations.*
+
+In the first picture we see the unit circle. The second curve is called the *semicubical parabola*, and it has a sharp point, a *cusp*. The third one crosses itself, and such a crossing is called a *node*. The last one is an *elliptic curve*. It consists of two pieces, and it will be the hero of a later section.
+
+The most important number of a curve is the *degree* of its polynomial, that is, the largest number of variables that are multiplied in one term. Curves of degree $1$ are straight lines. Curves of degree $2$ are called *conics*. They include the circle, the ellipse, the parabola and the hyperbola. The other three curves above have degree $3,$ and they are called *cubics*.
+
+Already here, there is a small dictionary between algebra and geometry:
+
+| Algebra | Geometry |
+|---|---|
+| a polynomial $f$ | the curve $f = 0$ |
+| the product $f \cdot g$ | both curves together |
+| the system $f = g = 0$ | the common points of both curves |
+| $f$ is a product of two factors | the curve consists of two curves |
+| more variables | surfaces and shapes of higher dimension |
+
+A large part of algebraic geometry consists of making this dictionary longer and more precise.
+
+## How Many Points?
+
+Here is a simple question. How many points do two curves have in common?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={countingPointsStill.src} />
+  <img
+    src={countingPoints.src}
+    alt="Two lines cross in one point, a line cuts an ellipse in two points, and two ellipses cross in four points. The curves move, but the number of points stays the same"
+    width="720"
+    height="318"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Counting common points.*
+
+Two lines meet in $1$ point. A line and a conic meet in $2$ points. Two conics meet in $4$ points. And if we draw a conic and a cubic, then we can find $6$ points. It looks as if we only have to multiply the degrees. Newton already used this statement in his *Principia* of 1687, and Maclaurin and Euler knew it as well.
+
+:::conjecture{#conjecture-number-of-points title="The number of common points"}
+
+If $f(x, y)$ has degree $d$ and $g(x, y)$ has degree $e,$ then the curves $f = 0$ and $g = 0$ have exactly $d \cdot e$ common points.
+
+:::
+
+This would be wonderful. We could count the solutions of a system of equations without solving it! Unfortunately, [](#conjecture-number-of-points) is false. But let us not throw it away. Let us look at what goes wrong.
+
+## Four Things That Go Wrong
+
+**The curves can share a piece.** The curves $xy = 0$ and $y(x + y - 1) = 0$ both contain the line $y = 0.$ So they have infinitely many common points, and not four. This is easy to repair. We require that the two curves have no *common component*.
+
+**Points can disappear.** We take the parabola $y = x^2$ and a horizontal line $y = c,$ and we move the line down.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={turnTheCornerStill.src} />
+  <img
+    src={turnTheCorner.src}
+    alt="On the left a horizontal line moves down through a parabola. The two common points meet at the bottom and disappear. On the right two points move towards each other on the real axis, meet at zero, and go on along the imaginary axis"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The solutions of $x^2 = c,$ as points on the parabola and as complex numbers.*
+
+First there are two points. They come closer, they meet, and then they are gone. Where did they go? The $x$-coordinates of the common points are the solutions of $x^2 = c.$ If $c$ is negative, then these are complex numbers. In the plane of complex numbers, on the right, nothing disappears at all. The two points meet at $0$ and then go on in a different direction.
+
+So the repair is to allow *complex* solutions. More generally, we will work over an *algebraically closed field*, that is, a field in which every polynomial of positive degree in one variable has a root.
+
+**Points can fall together.** In the same picture, there is a moment when the line touches the parabola. There we see only one point. But it is a point in which two points have just met, and the equation $x^2 = 0$ remembers this, because $0$ is a *double* root. So we count this point twice. In general, every common point gets a *multiplicity*, and defining this number well is a beautiful problem of its own.
+
+**Points can run away.** Two parallel lines have no common point, not even over the complex numbers. What happened to it? Let us turn a line slowly around a point and watch.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={pointAtInfinityStill.src} />
+  <img
+    src={pointAtInfinity.src}
+    alt="A line turns around a point. Its common point with a fixed horizontal line runs away to the right, and then it comes back from the left"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A line turns, and the common point runs through infinity.*
+
+The common point runs away to the right, faster and faster. For a single moment, when the lines are parallel, it is not there. And then it comes back, but from the left! This suggests that nothing is really missing except for one point, far away, that can be reached in both directions. We call it a *point at infinity*.
+
+Painters have known this point for a long time.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={railsStill.src} />
+  <img
+    src={rails.src}
+    alt="Railway tracks run to the horizon and meet there in one point. The sleepers come towards us"
+    width="720"
+    height="350"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Parallel rails in perspective.*
+
+We add such a point for every direction. All lines with the same direction meet there, and all the new points together form a new line, the horizon. The plane together with this *line at infinity* is called the *projective plane*. In it, any two different lines meet in exactly one point, without any exception.
+
+These four problems are the only ones, and when all of them are repaired, the conjecture becomes a theorem.
+
+:::theorem{#theorem-bezouts-theorem title="Bézout’s Theorem"}
+
+Let $C$ and $D$ be two projective plane curves of degrees $d$ and $e,$ respectively, defined over an algebraically closed field $k,$ with no common components. Then the number of intersection points of $C$ and $D,$ counted with multiplicity, is $d \cdot e.$
+
+:::
+
+Here is a nice test. Two circles that are not concentric have at most two common points in the plane that we can draw. But circles have degree $2,$ so there should be four! The other two exist. They are complex *and* they lie at infinity, and they are the same two points for all circles.
+
+## One Conic, Three Faces
+
+The line at infinity also explains something about the conics. The Greeks found them by cutting a cone with a plane.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={coneAndPlaneStill.src} />
+  <img
+    src={coneAndPlane.src}
+    alt="A plane cuts a double cone and tilts slowly. The curve in the plane is first an ellipse, then a parabola, and then a hyperbola with two pieces"
+    width="720"
+    height="346"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A plane cuts a cone.*
+
+The three curves look very different. The ellipse is closed, the parabola is open, and the hyperbola even has two pieces. But the only thing that has changed is the position of the plane. If we stand at the tip of the cone and look around, then all three curves cover the same circle. In the projective plane there is only *one* smooth conic, and the difference lies in how it meets the line at infinity. The ellipse does not meet it in real points, the parabola touches it, and the hyperbola crosses it in two points. The two pieces of the hyperbola are connected at infinity.
+
+Three theorems about three curves have become one theorem about one curve. This happens all the time in algebraic geometry. When we add the missing points, the exceptions disappear.
+
+## Five Points And One Conic
+
+How many points can we choose before a conic is determined? For lines, we all know the answer: two points. For conics, it is five.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fivePointsStill.src} />
+  <img
+    src={fivePoints.src}
+    alt="An ellipse goes through five points. Four of them stand still and one moves, and the ellipse changes its shape so that it still goes through all of them"
+    width="720"
+    height="328"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The conic through five points.*
+
+The reason is simple algebra. A conic has an equation
+
+$$
+ax^2 + bxy + cy^2 + dx + ey + f = 0
+$$
+
+with six coefficients. If we want it to go through a given point, then this is one linear condition on the coefficients. Five linear equations in six unknowns always have a solution that is not zero. So there is a conic through any five points.
+
+And there is only one if no four of the points lie on a line. Suppose that there were two. They would have five common points, but [](#theorem-bezouts-theorem) allows only $2 \cdot 2 = 4,$ unless they share a line. In that case the points outside of this line lie on both of the remaining lines, so there is at most one, and the other four lie on a line.
+
+Notice what we have done here. We looked at *all* conics at once and asked how many conditions we need. The set of all conics is itself a geometric object, a projective space of dimension $5.$ In algebraic geometry the shapes of one kind often form a new shape, and we can do geometry there again.
+
+## Curves And Whole Numbers
+
+Which right triangles have three sides that are whole numbers? The best known one has the sides $3,$ $4$ and $5,$ because $3^2 + 4^2 = 5^2.$ If $a^2 + b^2 = c^2,$ then $(a/c, \, b/c)$ is a point on the unit circle with *rational* coordinates. So we are looking for the rational points on a circle, and here geometry helps.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={slopesStill.src} />
+  <img
+    src={slopes.src}
+    alt="A line turns around the leftmost point of a circle and meets the circle in one more point. For the slope one half this is the point with the coordinates three fifths and four fifths. Next to it there is a right triangle with sides three, four and five"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Lines through one point of the circle.*
+
+We stand at the point $(-1, 0)$ and draw a line with slope $t.$ By Bézout it meets the circle in two points. One of them is $(-1, 0),$ and so there is exactly one other point:
+
+$$
+\left( \frac{1 - t^2}{1 + t^2}, \; \frac{2t}{1 + t^2} \right).
+$$
+
+If $t$ is rational, then this point is rational, and every rational point except for $(-1, 0)$ comes from a rational slope. For $t = \frac{1}{2}$ we get the triangle in the picture, and $t = \frac{2}{3}$ gives $5^2 + 12^2 = 13^2.$ So we have found *all* of these triangles by looking at lines through a point.
+
+What about cubics? Now a line through a rational point has two other points, and the trick does not work any more. But something else does. If we know *two* rational points, then the line through them gives us a third one.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={addingPointsStill.src} />
+  <img
+    src={addingPoints.src}
+    alt="A line goes through two points P and Q of a curve and meets it in a third point. Its mirror image is the point P plus Q. When Q moves, the sum moves as well"
+    width="720"
+    height="358"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The addition on an elliptic curve.*
+
+We draw the line through $P$ and $Q,$ take the third point on the curve, and reflect it. The result is called $P + Q.$ This looks like a game, but it is a real addition: the points of an elliptic curve form an abelian group. Its zero is a point at infinity. That $(P + Q) + R = P + (Q + R)$ holds is not obvious at all, and one of the classical proofs uses Bézout's Theorem.
+
+These groups are used today to encrypt messages. They also stand behind one of the most famous theorems of all. For $n \geq 3$ there are no positive whole numbers with $a^n + b^n = c^n.$ This is *Fermat's Last Theorem*. It is a statement about the rational points of the curve $x^n + y^n = 1,$ and Andrew Wiles proved it in 1995 with the help of elliptic curves. A friendly introduction to this world is the book by Silverman and Tate [[ST15]](#st15).
+
+## Curves Are Surfaces
+
+We have decided to allow complex numbers. What does a curve look like then? A complex number has two real coordinates, and so a complex line is a real *plane*. Together with its point at infinity, it becomes a sphere. So over the complex numbers, every curve is a surface.
+
+What about curves of higher degree? Here is a trick. Two lines together form a curve of degree $2.$ They are two spheres that touch in one point. Now we change the coefficients of the equation a little, so that the crossing disappears and the curve becomes smooth.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={linesBecomeSurfacesStill.src} />
+  <img
+    src={linesBecomeSurfaces.src}
+    alt="Two spheres that touch become one sphere. Three spheres that stand in a ring and touch become a torus with a hole in the middle"
+    width="720"
+    height="350"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. What happens to two and to three complex lines when the crossings disappear.*
+
+At the point where the spheres touched, a small tube opens. Two spheres become one sphere, and this is what every smooth conic looks like. With three lines, there are three spheres and three crossings. They stand in a ring, and when the tubes open, there is a hole in the middle. A smooth cubic is a *torus*, the surface of a doughnut!
+
+We can do this with $d$ lines. There are $\frac{d(d-1)}{2}$ crossings. We need $d - 1$ tubes to connect the spheres, and each of the remaining tubes makes one hole. The number of holes is called the *genus* of the curve, and for a smooth plane curve of degree $d$ it is
+
+$$
+g = \frac{(d-1)(d-2)}{2}.
+$$
+
+So the degrees $1, 2, 3, 4, 5$ give the genus $0, 0, 1, 3, 6.$
+
+It is hard to exaggerate how important this number is. Look at the rational points from the last section again. The genus is a statement about the *shape* of the complex points, and still it knows something about whole numbers:
+
+| Genus | Rational points of a smooth projective curve over $\mathbb{Q}$ |
+|---|---|
+| $0$ | none, or infinitely many |
+| $1$ | none, or a group with finitely many generators |
+| $2$ or more | always only finitely many |
+
+The second line is a theorem of Mordell from 1922. The third line was his conjecture, and Gerd Faltings proved it in 1983.
+
+## Counting Functions
+
+To understand a space, one can study the functions on it. For a complex curve this seems to be a bad idea at first. On a closed surface such as the sphere or the torus, the only functions without poles are the constants. So we have to allow a pole somewhere.
+
+We choose a point $P$ on the curve and a number $n.$ We allow functions that have a pole at $P$ of order at most $n,$ and no other poles. How many independent functions are there?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={countingFunctionsStill.src} />
+  <img
+    src={countingFunctions.src}
+    alt="Three staircases made of dots. For the sphere there are one more functions than the order n of the pole, for the torus there are n, and for a surface with two holes there are n minus one"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The number of functions with a pole of order at most $n$ in one point.*
+
+On the sphere, we put $P$ at infinity. Then these functions are the polynomials of degree at most $n,$ and $1, x, x^2, \ldots, x^n$ are $n + 1$ of them. On the torus there is one function less, as soon as $n \geq 1.$ The reason is that no function on the torus has only one pole of order $1,$ and so the count starts late. With two holes, two functions are missing as soon as $n \geq 3.$
+
+This is a general law. If $n$ is large enough, namely $n > 2g - 2,$ then the number of functions is
+
+$$
+n + 1 - g.
+$$
+
+Every hole costs one function. So we can find the number of holes, which belongs to the *shape*, by counting functions, which belong to *algebra* and *analysis*. The full statement also says what happens for small $n$ and for several poles at the same time. It is the *Riemann-Roch theorem*, and it is perhaps the most important theorem about curves.
+
+Here is an example of its power. On a torus there is a function $x$ with a pole of order $2$ and a function $y$ with a pole of order $3.$ Now we look at the seven functions
+
+$$
+1, \; x, \; y, \; x^2, \; xy, \; x^3, \; y^2.
+$$
+
+Their poles have the orders $0, 2, 3, 4, 5, 6, 6.$ But for $n = 6$ there are only *six* independent functions. So there is a linear relation between the seven, and in it $y^2$ and $x^3$ must both appear. After a change of coordinates it becomes
+
+$$
+y^2 = x^3 + ax + b.
+$$
+
+We have only counted, and out comes an equation. *Every* complex curve of genus $1$ is a cubic in the plane! This is why the torus and the elliptic curve are the same thing.
+
+## Almost Every Slice Is Smooth
+
+Shapes of higher dimension are hard to imagine. A good way to study them is to cut them into slices. But does a slice of a smooth shape have to be smooth? Let us cut the surface $x^2 + y^2 - z^2 = 1$ with the planes $x = c.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={slicesStill.src} />
+  <img
+    src={slices.src}
+    alt="A plane moves through a surface that looks like a cooling tower. The curve in the plane has two branches left and right, then becomes two crossing lines for a moment, and then has two branches above and below"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Slices of a hyperboloid.*
+
+The slice is the curve $y^2 - z^2 = 1 - c^2,$ and usually it is a smooth hyperbola. Only when the plane *touches* the surface, for $c = 1$ or $c = -1,$ do we get something else: $y^2 = z^2,$ which consists of two lines that cross.
+
+*Bertini's theorem* says that this is always so. If we cut a smooth projective variety with a *general* plane, or in higher dimensions with a general hyperplane, then the slice is smooth. The word "general" means that the bad planes are exceptions, and that they satisfy an equation of their own. If we choose a plane at random, then we almost surely do not hit one of them.
+
+This sounds like a small technical fact, but it is used everywhere. It lets us go down one dimension without losing what is good: from a threefold to a surface, from a surface to a curve. And for curves, we have Riemann-Roch.
+
+## Counting Shapes
+
+Finally, the art of counting does not end with points. Here are two answers that have always impressed me.
+
+- How many straight lines lie on a smooth cubic surface? Over the complex numbers there are always exactly $27.$ Cayley and Salmon found this in 1849. In [](post:geometers-laboratory-0) we let a computer count them.
+- How many smooth conics touch five given conics? In 1848, Steiner claimed that there are $6^5 = 7776.$ But this is the same mistake as in our first conjecture. He had counted solutions that are not smooth conics at all, and there are infinitely many of these. The correct answer for five general conics is $3264,$ and Chasles found it in 1864. Eisenbud and Harris have named a whole book after this number [[EH16]](#eh16).
+
+There are also applications outside of mathematics. In my own research, the speeds of waves in a material are described by a curve or a surface that is given by polynomials. Its singular points and its pieces tell us something about the material. I write about this in the series that begins with [What Waves Reveal](post:what-waves-reveal-1).
+
+## How Algebraic Geometry Works
+
+Let us look back at how we found Bézout's Theorem. We started with a simple observation and formulated a conjecture. When we looked more closely, it was not quite true. But we did not throw it away. We found the obstructions, one by one, and introduced a new idea for each of them: common components, algebraically closed fields, multiplicities and projective space. Together, they gave us a precise and beautiful theorem.
+
+This is, in some sense, how algebraic geometry works. We begin with geometric intuition, meet something that does not fit, and develop the algebraic language that we need to understand it. What first looks like an obstacle is often the reason for a fundamental new concept.
+
+## The Words We Have Met
+
+- *Degree:* the largest number of variables that are multiplied in one term.
+- *Component:* a piece of a curve that belongs to a factor of its polynomial.
+- *Multiplicity:* how many points have fallen together in one point.
+- *Projective plane:* the plane with one more point for every direction.
+- *Genus:* the number of holes of a complex curve.
+- *Riemann-Roch theorem:* it counts functions, and every hole costs one.
+- *Bertini's theorem:* a general slice of something smooth is smooth.
+
+None of these are definitions yet. But when the definitions come, we will know what they are good for.
+
+## Outlook
+
+Now we start at the beginning. In [](post:intro-algebraic-geometry-1) we define the common zeros of any collection of polynomials in any number of variables. These objects are called *affine algebraic sets*.
+
+It could happen that we need infinitely many equations to describe such an object. In [](post:intro-algebraic-geometry-2) we see that this never happens. *Hilbert's Basis Theorem* tells us that finitely many polynomials are always enough. In [](post:intro-algebraic-geometry-3) the algebraic sets become the closed sets of a topology, and in [](post:intro-algebraic-geometry-4) we ask which polynomials vanish on a given set.
+
+Readers who want to know where all of this leads can have a look at the series that begins with [](post:motivating-schemes-1). There, the points themselves are questioned.
+
+## References
+
+- <span id="clo15">[CLO15]</span> D. A. Cox, J. Little and D. O'Shea, *Ideals, Varieties, and Algorithms*, 4th edition, Undergraduate Texts in Mathematics, Springer, 2015.
+- <span id="eh16">[EH16]</span> D. Eisenbud and J. Harris, *3264 and All That: A Second Course in Algebraic Geometry*, Cambridge University Press, 2016.
+- <span id="ful08">[Ful08]</span> W. Fulton, *Algebraic Curves: An Introduction to Algebraic Geometry*, 2008. Freely available on the homepage of the author.
+- <span id="har77">[Har77]</span> R. Hartshorne, *Algebraic Geometry*, Graduate Texts in Mathematics 52, Springer, 1977.
+- <span id="rei88">[Rei88]</span> M. Reid, *Undergraduate Algebraic Geometry*, London Mathematical Society Student Texts 12, Cambridge University Press, 1988.
+- <span id="st15">[ST15]</span> J. H. Silverman and J. T. Tate, *Rational Points on Elliptic Curves*, 2nd edition, Undergraduate Texts in Mathematics, Springer, 2015.
