@@ -1,0 +1,374 @@
+---
+title: "The Geometer’s Laboratory - 6"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T15:00:00+02:00
+description: "In how many points do two curves meet? Bézout’s theorem, two points on every circle, and a hexagon of Pascal."
+tags:
+  - mathematics
+  - algebraic-geometry
+  - macaulay2
+featured: false
+draft: false
+---
+
+import ellipses from "./geometers-laboratory-6-figures/ellipses-moving.svg";
+import ellipsesStill from "./geometers-laboratory-6-figures/ellipses.svg";
+import threePoints from "./geometers-laboratory-6-figures/three-points-moving.svg";
+import threePointsStill from "./geometers-laboratory-6-figures/three-points.svg";
+import horizon from "./geometers-laboratory-6-figures/horizon-moving.svg";
+import horizonStill from "./geometers-laboratory-6-figures/horizon.svg";
+import pascal from "./geometers-laboratory-6-figures/pascal-moving.svg";
+import pascalStill from "./geometers-laboratory-6-figures/pascal.svg";
+
+## Introduction
+
+In this series we have often asked where two curves meet. In [Part 0](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-0/) a circle and a hyperbola had four common points. In [Part 1](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-1/) we made the circle smaller, and then there were only two of them, but each counted twice.
+
+Is there a rule for the number of common points? There is one, and it is one of the most beautiful theorems of geometry. But it is true only if we count in the right way. In this post we learn how to count, and the computer counts with us. As always, we state the theorems without proof. They can be found in the books by Cox, Little and O'Shea [[CLO15]](#clo15) and by Hartshorne [[Har77]](#har77).
+
+## The Question
+
+*In how many points do two curves meet?*
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={ellipsesStill.src} />
+  <img
+    src={ellipses.src}
+    alt="An upright ellipse moves to the right through a flat one. The number of their common points is four, then three, then two, then one, then zero"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. Two ellipses. The number of their common points changes.*
+
+The two ellipses begin with four common points. But then we see three, two, one, and in the end none at all.
+
+## A Guess
+
+A line meets a curve of degree $d$ in at most $d$ points, unless it is a part of the curve. Two ellipses have degree $2,$ and we have seen at most $2 \cdot 2 = 4$ common points. So let us guess: *a curve of degree $d$ and a curve of degree $e$ meet in $d \cdot e$ points.*
+
+We let the computer test this with random curves. The function `r` below gives a random polynomial of degree $d$ with a constant term, and `degree` counts the solutions, also the complex ones.
+
+```text
+i1 : R = QQ[x,y];
+
+i2 : r = d -> random(d, R) + random(d-1, R) + 1;
+
+i3 : degree ideal(r 2, r 2)
+
+o3 = 4
+
+i4 : degree ideal(r 2, r 3)
+
+o4 = 6
+
+i5 : degree ideal(r 3, r 4)
+
+o5 = 12
+```
+
+The numbers are $2 \cdot 2,$ $2 \cdot 3$ and $3 \cdot 4.$ This looks very good. But now we take two circles with radius $1$ and the centers $(0, 0)$ and $(1, 0)$:
+
+```text
+i1 : R = QQ[x,y];
+
+i2 : degree ideal(x^2 + y^2 - 1, (x-1)^2 + y^2 - 1)
+
+o2 = 2
+```
+
+Only two! Where are the other two points?
+
+## The Theory We Need
+
+There are three ways to lose a point. We know two of them already.
+
+**The point can be complex.** When the ellipses move apart, then the common points do not vanish. They only leave the real plane. The computer counts them anyway.
+
+**Several points can become one.** This happens when a line becomes a tangent.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threePointsStill.src} />
+  <img
+    src={threePoints.src}
+    alt="A line turns around the origin until it is horizontal. Its three common points with the curve come together in one point"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. The curve $y = x^3$ and the lines $y = mx$ for smaller and smaller $m.$*
+
+For $m > 0,$ the line $y = mx$ meets the curve $y = x^3$ in three points, with $x = 0$ and $x = \pm \sqrt{m}.$ For $m = 0$ only the origin is left. But the ideal remembers how many points came together:
+
+```text
+i1 : R = QQ[x,y];
+
+i2 : primaryDecomposition ideal(y - x^3, y)
+
+                 3
+o2 = {ideal (y, x )}
+
+o2 : List
+```
+
+We see $x^3,$ and this is the number three. In [Part 3](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-3/) we have learned that an ideal is an intersection of primary ideals, and here we can use this.
+
+:::definition{title="Intersection Multiplicity"}
+Let $f, g \in \mathbb{C}[x, y]$ be polynomials without a common factor, and let $p$ be a common zero. The *intersection multiplicity* of $f$ and $g$ at $p$ is the degree of the primary component of $(f, g)$ that belongs to $p.$
+:::
+
+**The point can be at infinity.** This is the third way.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={horizonStill.src} />
+  <img
+    src={horizon.src}
+    alt="A floor with tiles reaches to the horizon. Two lines on it cross, and one of them turns until both are parallel. The crossing moves to the horizon"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. Two lines on a floor.*
+
+Two lines have degree $1,$ and so they should meet in $1 \cdot 1 = 1$ point. For parallel lines this is wrong in the plane. But when we look at them on a floor, we see that they do meet, on the horizon. This is the idea of the *projective plane*: we add one point for each direction. In [Part 4](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-4/) we have already seen how to write this down. We fill up all monomials with a variable $w$ until they have the same degree, and the points with $w = 0$ are the points at infinity.
+
+If we allow for all three effects, then the guess is true, without any exception.
+
+:::theorem{title="Bézout"}
+Let $f, g \in \mathbb{C}[x, y, w]$ be homogeneous polynomials of degree $d$ and $e$ without a common factor. Then the curves $f = 0$ and $g = 0$ in the projective plane have only finitely many common points, and their number is
+
+$$
+d \cdot e,
+$$
+
+counted with multiplicity.
+:::
+
+(At a point at infinity, we calculate the multiplicity in the same way, after we have set one of the other variables equal to $1.$)
+
+## The Computation
+
+Let us find the two missing points of the circles.
+
+```text
+i1 : R = QQ[x,y,w];
+
+i2 : I = ideal(x^2 + y^2 - w^2, (x-w)^2 + y^2 - w^2);
+
+o2 : Ideal of R
+
+i3 : degree I
+
+o3 = 4
+
+i4 : netList decompose I
+
+     +-------------------------+
+     |           2    2        |
+o4 = |ideal (w, x  + y )       |
+     +-------------------------+
+     |                 2     2 |
+     |ideal (2x - w, 4y  - 3w )|
+     +-------------------------+
+```
+
+Now the degree is $4.$ The second piece contains the two points that we knew, with $x = \frac{1}{2}$ and $y = \pm \frac{\sqrt{3}}{2}.$ The first piece is new. It says $w = 0$ and $x^2 + y^2 = 0,$ and these are the points
+
+$$
+(x : y : w) = (1 : i : 0) \quad \text{and} \quad (1 : -i : 0).
+$$
+
+They are complex *and* at infinity, and so nobody can see them. And here is something surprising: if we fill up the equation of *any* circle $(x - a)^2 + (y - b)^2 = r^2$ and set $w = 0,$ then we always get $x^2 + y^2 = 0.$ So all circles of the world go through the same two points! This is why two circles never meet in more than two points that we can see.
+
+Now a more difficult example. In [Part 2](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-2/) we had a rose with three petals, a curve of degree four. We take the circle $x^2 + y^2 = x,$ which goes through the center of the rose and through the tip of one petal. By Bézout's theorem there must be $4 \cdot 2 = 8$ points. The next command prints each point together with its multiplicity.
+
+```text
+i1 : R = QQ[x,y,w];
+
+i2 : f = (x^2 + y^2)^2 - x^3*w + 3*x*y^2*w;
+
+i3 : g = x^2 + y^2 - x*w;
+
+i4 : P = primaryDecomposition ideal(f, g);
+
+i5 : netList apply(P, Q -> {degree Q, radical Q})
+
+     +-+------------------+
+     | |           2    2 |
+o5 = |2|ideal (w, x  + y )|
+     +-+------------------+
+     |4|ideal (y, x)      |
+     +-+------------------+
+     |2|ideal (y, x - w)  |
+     +-+------------------+
+```
+
+The center $(0, 0)$ counts four times, because there three branches of the rose meet the circle, and one of them even touches it. The tip $(1, 0)$ counts twice, because there both curves have the same tangent. And in the first line we find our two old friends at infinity. They have the number $2$ together, and so each of them counts once. The sum is
+
+$$
+2 + 4 + 2 = 8.
+$$
+
+## What We See
+
+With Bézout's theorem we can also prove something *without* a computer. If two curves of degree $d$ and $e$ have more than $d \cdot e$ common points, then they must have a common factor.
+
+:::example
+An irreducible curve of degree three has at most one singular point. Suppose that there are two of them, and draw the line through both. A line through a singular point has at least multiplicity $2$ there. So the line and the curve have at least $2 + 2 = 4$ common points. But $3 \cdot 1 = 3,$ and so the line must be a part of the curve. Then the curve is not irreducible.
+:::
+
+Another consequence is a famous theorem that Blaise Pascal found in 1639, when he was sixteen. Take six points on an ellipse and connect them to a hexagon.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={pascalStill.src} />
+  <img
+    src={pascal.src}
+    alt="Six moving points on an ellipse are connected to a hexagon that crosses itself. Its opposite sides meet in three points, and a line goes through all three"
+    width="720"
+    height="356"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. The sides $P_1P_2$ and $P_4P_5,$ $P_2P_3$ and $P_5P_6,$ $P_3P_4$ and $P_6P_1$ meet in three points.*
+
+*The three points in which opposite sides meet lie on one line.* There is a short proof with Bézout's theorem, but let us ask the computer, in the spirit of Part 1. In the projective plane every ellipse becomes a parabola if we choose the coordinates well, and so we can take the six points $P_i = (t_i, t_i^2).$
+
+In projective coordinates, lines and points are vectors with three entries. The line through two points is their cross product, and the common point of two lines is their cross product, too. Three points lie on one line if and only if their determinant is $0.$
+
+```text
+i1 : R = QQ[t_1..t_6];
+
+i2 : p = i -> {t_i, t_i^2, 1};
+
+i3 : cross = (u,v) -> {u_1*v_2 - u_2*v_1, u_2*v_0 - u_0*v_2,
+         u_0*v_1 - u_1*v_0};
+
+i4 : meet = (i,j,k,l) -> cross(cross(p i, p j), cross(p k, p l));
+
+i5 : M = matrix{meet(1,2,4,5), meet(2,3,5,6), meet(3,4,6,1)};
+
+             3       3
+o5 : Matrix R  <--- R
+
+i6 : det M
+
+o6 = 0
+
+o6 : R
+```
+
+The determinant is $0$ for *all* $t_1, \ldots, t_6,$ and so Pascal's theorem is proved. The computer has expanded a polynomial with hundreds of terms, and everything has cancelled.
+
+## What Can Go Wrong
+
+**Forgetting infinity.** The command `degree` for polynomials in $x$ and $y$ counts only the points in the plane. If you want the number $d \cdot e,$ then you have to use homogeneous polynomials.
+
+**A common piece.** The curves $xy = 0$ and $x(x + y - 1) = 0$ both contain the line $x = 0,$ and so they have infinitely many common points. You can see this from `dim`, or you can ask for `gcd(f, g)`.
+
+**Reading the number as a number of real points.** Bézout's theorem gives only an upper bound for the points that we can draw.
+
+**More dimensions.** In projective space of dimension $n,$ there is the same theorem for $n$ equations: if they have only finitely many common zeros, then their number is the product of the degrees. For example, three surfaces of degree two in space meet in eight points:
+
+```text
+i1 : R = QQ[x,y,z,w];
+
+i2 : degree ideal(random(2, R), random(2, R), random(2, R))
+
+o2 = 8
+```
+
+But we have to be careful when a figure is not given by the right number of equations. Take two planes in a space of dimension four that have only the origin in common. Together they have degree $2.$ We cut them with a third plane through the origin:
+
+```text
+i1 : R = QQ[x,y,z,w];
+
+i2 : I = intersect(ideal(x, y), ideal(z, w));
+
+o2 : Ideal of R
+
+i3 : J = ideal(x - z, y - w);
+
+o3 : Ideal of R
+
+i4 : (degree I, degree J, degree(I + J))
+
+o4 = (2, 1, 3)
+
+o4 : Sequence
+```
+
+We expect $2 \cdot 1 = 2,$ but the computer says $3$! This is not a mistake of the computer. In such cases the degree of the ideal is simply not the right multiplicity. Jean-Pierre Serre found out how to correct it, and the tools for this, free resolutions, are waiting for us in Part 8.
+
+## Try It Yourself
+
+The commands of this post:
+
+| Command | What it does |
+|---|---|
+| `degree I` | the number of common points, with multiplicity |
+| `primaryDecomposition I` | one part for each point |
+| `apply(P, Q -> {degree Q, radical Q})` | multiplicities and points |
+| `gcd(f, g)` | the common factor |
+| `det M` | the determinant |
+
+And the complete code of the main experiments:
+
+```text
+-- two circles
+R = QQ[x,y,w]
+I = ideal(x^2 + y^2 - w^2, (x-w)^2 + y^2 - w^2)
+degree I
+decompose I
+
+-- a rose and a circle
+f = (x^2 + y^2)^2 - x^3*w + 3*x*y^2*w
+g = x^2 + y^2 - x*w
+P = primaryDecomposition ideal(f, g)
+netList apply(P, Q -> {degree Q, radical Q})
+```
+
+:::exercise
+Find all common points of the parabola $y = x^2$ and the line $x = 0,$ also those at infinity.
+:::
+
+:::exercise
+Find the common points of the rose and the circle $x^2 + y^2 = 1$ with their multiplicities. First look at the picture of the rose, and guess.
+:::
+
+:::exercise
+The line $y = mx$ meets the curve $y^2 = x^3 + x^2$ at the origin. Find the multiplicity for $m = 2$ and for $m = 1.$ Why is it different?
+:::
+
+:::exercise
+Cut the curve $(t, t^2, t^3)$ in projective space with a random surface of degree $e = 1, 2, 3, 4.$ In how many points do they meet? Guess a rule.
+:::
+
+:::exercise
+Take the nine points $(i, j)$ with $i, j \in \{0, 1, 2\}.$ Show with the computer that every curve of degree three through eight of them also goes through the ninth one. (*Hint*: look at the Gröbner basis of the ideal of the eight points.)
+:::
+
+:::exercise
+Prove by hand that two different irreducible curves of degree two have at most four common points, and that there is only one such curve through five points if it exists.
+:::
+
+All computations in this post were made with version 1.22 of Macaulay2.
+
+## References
+
+- <span id="clo15">[CLO15]</span> D. A. Cox, J. Little and D. O'Shea, *Ideals, Varieties, and Algorithms*, 4th ed., Undergraduate Texts in Mathematics, Springer, 2015.
+- <span id="har77">[Har77]</span> R. Hartshorne, *Algebraic Geometry*, Graduate Texts in Mathematics 52, Springer, 1977.
