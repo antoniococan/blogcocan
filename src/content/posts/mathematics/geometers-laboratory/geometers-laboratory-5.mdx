@@ -1,0 +1,463 @@
+---
+title: "The Geometer’s Laboratory - 5"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T14:00:00+02:00
+description: "Where does a curve cross itself, and where is it sharp? Singular points, tangent cones, and a curve that only pretends to be smooth."
+tags:
+  - mathematics
+  - algebraic-geometry
+  - macaulay2
+featured: false
+draft: false
+---
+
+import tangents from "./geometers-laboratory-5-figures/tangents-moving.svg";
+import tangentsStill from "./geometers-laboratory-5-figures/tangents.svg";
+import deceptive from "./geometers-laboratory-5-figures/deceptive-moving.svg";
+import deceptiveStill from "./geometers-laboratory-5-figures/deceptive.svg";
+import zoom from "./geometers-laboratory-5-figures/zoom-moving.svg";
+import zoomStill from "./geometers-laboratory-5-figures/zoom.svg";
+import family from "./geometers-laboratory-5-figures/family-moving.svg";
+import familyStill from "./geometers-laboratory-5-figures/family.svg";
+import cone from "./geometers-laboratory-5-figures/cone-moving.svg";
+import coneStill from "./geometers-laboratory-5-figures/cone.svg";
+
+## Introduction
+
+In [Part 4](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-4/) we measured figures from far away. Now we take a magnifying glass. Most points of a curve or a surface are harmless, but at some points it crosses itself or has a sharp corner. These points are called *singular*, and they are often the most interesting ones.
+
+In this post the computer finds them for us. As always, we state the theorems without proof. They can be found in the books by Cox, Little and O'Shea [[CLO15]](#clo15) and by Hartshorne [[Har77]](#har77).
+
+## The Question
+
+Let a point move along a curve, and let us draw the tangent at each moment. Here are three curves:
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={tangentsStill.src} />
+  <img
+    src={tangents.src}
+    alt="Points move with their tangents on three curves: a smooth one, one that crosses itself, and one with a sharp point"
+    width="720"
+    height="324"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. The curves $y^2 = x^3 - x + 1,$ $y^2 = x^3 + x^2$ and $y^2 = x^3.$*
+
+On the left, every point has exactly one tangent. In the middle, the curve passes through the origin twice, in two different directions. On the right, the point comes to a stop at the origin and turns around. *How can we find such points from the equation?*
+
+## A Guess
+
+Why do we not simply draw the curve and look? Let us try it with two more curves.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={deceptiveStill.src} />
+  <img
+    src={deceptive.src}
+    alt="On the left a curve that looks like a parabola. On the right a curve and a single point that lies away from it. In both pictures the origin is marked"
+    width="720"
+    height="388"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. The curves $y^3 + 2x^2y = x^4$ and $y^2 = x^3 - x^2.$ Both are singular at the origin.*
+
+The left curve looks as harmless as a parabola. On the right a drawing program may show us only the curve and forget the single point at the origin, although $(0, 0)$ satisfies the equation $y^2 = x^3 - x^2.$ But the computer will tell us that *both* curves are singular at the origin. So looking is not enough.
+
+## The Theory We Need
+
+When does a curve $f(x, y) = 0$ have a tangent at a point? Let us go a small step $(h, k)$ away from a point $p$ of the curve. Then
+
+$$
+f(p + (h, k)) \approx \frac{\partial f}{\partial x}(p) \cdot h + \frac{\partial f}{\partial y}(p) \cdot k.
+$$
+
+If one of the two derivatives is not $0,$ then setting the right-hand side equal to $0$ gives a line, and this is the tangent. But if both are $0,$ then there is no line. This is our test.
+
+:::definition{title="Singular Point"}
+Let $f \in \mathbb{C}[x_1, \ldots, x_n]$ be a polynomial without multiple factors. A point $p$ with $f(p) = 0$ is a *singular point* of the zero set of $f$ if
+
+$$
+\frac{\partial f}{\partial x_1}(p) = \cdots = \frac{\partial f}{\partial x_n}(p) = 0.
+$$
+
+Otherwise $p$ is a *smooth point*.
+:::
+
+What about figures with more than one equation, like curves in space? Then we have a whole matrix of derivatives, and we need enough independent rows.
+
+:::definition{title="Jacobian Criterion"}
+Let $I = (f_1, \ldots, f_r) \subseteq \mathbb{C}[x_1, \ldots, x_n]$ be a radical ideal, and suppose that all components of its zero set $V$ have the same dimension $d.$ A point $p \in V$ is *smooth* if the matrix
+
+$$
+\left( \frac{\partial f_i}{\partial x_j}(p) \right)_{i, j}
+$$
+
+has rank $n - d.$ Otherwise it is *singular*.
+:::
+
+The rank is smaller than $n - d$ if and only if all minors of size $n - d$ are $0.$ These are polynomials again! So the singular points are described by polynomial equations, namely by those of $I$ and these minors, and everything from the last posts can be used for them.
+
+:::theorem{title="Most points are smooth"}
+Let $V \subseteq \mathbb{C}^n$ be an irreducible set that is described by polynomial equations. Then its singular points form a smaller set that is also described by polynomial equations.
+:::
+
+## The Computation
+
+We begin with the curve that crosses itself. The command `diff(x, f)` calculates the derivative with respect to $x.$
+
+```text
+i1 : R = QQ[x,y];
+
+i2 : f = y^2 - x^3 - x^2;
+
+i3 : I = ideal(f, diff(x, f), diff(y, f))
+
+               3    2    2      2
+o3 = ideal (- x  - x  + y , - 3x  - 2x, 2y)
+
+o3 : Ideal of R
+
+i4 : decompose I
+
+o4 = {ideal (y, x)}
+
+o4 : List
+```
+
+There is exactly one singular point, the origin. We do not have to write down the derivatives and the minors each time. The command `singularLocus` does it for us, and `ideal singularLocus I` gives us the equations. Here are the other curves from above:
+
+```text
+i1 : R = QQ[x,y];
+
+i2 : sing = f -> decompose ideal singularLocus ideal f;
+
+i3 : sing(y^2 - x^3)
+
+o3 = {ideal (y, x)}
+
+o3 : List
+
+i4 : sing(y^2 - x^3 + x - 1)
+
+o4 = {}
+
+o4 : List
+
+i5 : sing(y^3 + 2*x^2*y - x^4)
+
+o5 = {ideal (y, x)}
+
+o5 : List
+
+i6 : sing(y^2 - x^3 + x^2)
+
+o6 = {ideal (y, x)}
+
+o6 : List
+```
+
+The empty list `{}` means that there is no singular point at all, and so the curve $y^2 = x^3 - x + 1$ is smooth. The other three are singular at the origin, also the one that looks like a parabola.
+
+It works in space, too. In [Part 3](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-3/) a saddle and a cone had a line and a curve in common:
+
+```text
+i1 : R = QQ[x,y,z];
+
+i2 : netList decompose ideal singularLocus ideal(z - x*y, x*z - y^2)
+
+     +---------------+
+o2 = |ideal (z, y, x)|
+     +---------------+
+```
+
+The only singular point is the origin, where the two pieces meet. This is always so: a point that lies on two different components is singular.
+
+And here is Steiner's surface from [Part 2](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-2/):
+
+```text
+i1 : R = QQ[x,y,z];
+
+i2 : f = x^2*y^2 + y^2*z^2 + z^2*x^2 - x*y*z;
+
+i3 : netList decompose ideal singularLocus ideal f
+
+     +------------+
+o3 = |ideal (z, y)|
+     +------------+
+     |ideal (z, x)|
+     +------------+
+     |ideal (y, x)|
+     +------------+
+```
+
+These are the three coordinate axes. Along them the surface passes through itself.
+
+## Under the Magnifying Glass
+
+How does a singular point look from very close?
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={zoomStill.src} />
+  <img
+    src={zoom.src}
+    alt="Three magnifying glasses. Under the first one a curve becomes a straight line, under the second one a crossing becomes two lines, and under the third one a sharp point becomes a half line"
+    width="720"
+    height="298"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. What remains when we come closer and closer?*
+
+Near the origin, $x$ and $y$ are small, and then $x^3$ is much smaller than $x^2.$ So the terms of the lowest degree win. For $y^2 = x^3 + x^2$ they are $y^2 - x^2 = (y - x)(y + x),$ and these are the two lines in the middle of the picture. In general, the terms of lowest degree of all polynomials in the ideal describe the *tangent cone* at the origin.
+
+```text
+i1 : R = QQ[x,y];
+
+i2 : tangentCone ideal(y^2 - x^3 - x^2)
+
+            2    2
+o2 = ideal(x  - y )
+
+o2 : Ideal of R
+
+i3 : tangentCone ideal(y^2 - x^3)
+
+            2
+o3 = ideal y
+
+o3 : Ideal of R
+
+i4 : tangentCone ideal(y^3 + 2*x^2*y - x^4)
+
+             2     3
+o4 = ideal(2x y + y )
+
+o4 : Ideal of R
+```
+
+The sharp point has the tangent cone $y^2 = 0,$ a line that counts twice. (The real curve shows us only one half of it.) And now we understand the curve that looks like a parabola. Its tangent cone is
+
+$$
+y^3 + 2x^2 y = y \, (y^2 + 2x^2) = 0.
+$$
+
+These are *three* lines: $y = 0$ and the two lines $y = \pm \sqrt{-2} \, x.$ So three branches meet at the origin, but two of them are complex, and we cannot see them.
+
+## What We See
+
+Most curves are smooth. But when we change the coefficients slowly, then a singular point can appear for a moment. We look at the curves $y^2 = x^3 - 3x + c.$
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={familyStill.src} />
+  <img
+    src={family.src}
+    alt="An oval grows out of a single point, meets the curve next to it, and becomes one curve with it. A slider shows the value of c"
+    width="720"
+    height="350"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. The curves $y^2 = x^3 - 3x + c.$*
+
+For which $c$ does this happen? We treat $c$ as one more variable, but we do *not* take the derivative with respect to it. Then we eliminate $x$ and $y$ as in Part 2.
+
+```text
+i1 : R = QQ[x,y,c];
+
+i2 : f = y^2 - x^3 + 3*x - c;
+
+i3 : J = ideal(f, diff(x, f), diff(y, f));
+
+o3 : Ideal of R
+
+i4 : eliminate({x,y}, J)
+
+            2
+o4 = ideal(c  - 4)
+
+o4 : Ideal of R
+
+i5 : netList decompose J
+
+     +-----------------------+
+o5 = |ideal (c - 2, y, x - 1)|
+     +-----------------------+
+     |ideal (c + 2, y, x + 1)|
+     +-----------------------+
+```
+
+The curve is singular only for $c^2 = 4.$ For $c = -2$ a single point appears at $(-1, 0),$ and it grows into an oval. For $c = 2$ the oval meets the other part of the curve at $(1, 0).$ So the *shape* of the curve changes exactly when it becomes singular. The polynomial $c^2 - 4$ is called the *discriminant* of the family.
+
+The same happens with surfaces:
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={coneStill.src} />
+  <img
+    src={cone.src}
+    alt="A surface like a cooling tower becomes thinner in the middle until it is a cone, and then it breaks into two bowls"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 5. The surfaces $x^2 + y^2 = z^2 + c.$ For $c = 0$ we get a cone.*
+
+Here the derivatives of $x^2 + y^2 - z^2 - c$ are $2x,$ $2y$ and $-2z,$ and so the only singular point is the origin, for $c = 0.$ At this moment the surface breaks into two sheets.
+
+## How Bad Is It?
+
+Not all singular points are equally bad. We can measure them with the *degree* from Part 4, this time the degree of the ideal of the singular points.
+
+```text
+i1 : R = QQ[x,y];
+
+i2 : tau = f -> degree ideal(f, diff(x, f), diff(y, f));
+
+i3 : tau(y^2 - x^3 - x^2)
+
+o3 = 1
+
+i4 : tau(y^2 - x^3)
+
+o4 = 2
+
+i5 : tau(y^3 + 2*x^2*y - x^4)
+
+o5 = 4
+```
+
+The crossing gets the number $1,$ the sharp point $2,$ and our wolf in sheep's clothing $4.$ This number is called the *Tjurina number*.
+
+Singular points also change the genus from Part 4.
+
+:::theorem{title="Crossings reduce the genus"}
+Let $C$ be an irreducible curve of degree $d$ in the projective plane over $\mathbb{C},$ and suppose that its only singular points are $r$ simple crossings, that is, crossings of two branches with different tangents. If we pull the branches at the crossings apart, then we get a smooth curve of genus
+
+$$
+g = \frac{(d - 1)(d - 2)}{2} - r.
+$$
+:::
+
+A smooth curve of degree three has genus $1,$ and so it is a torus. The curve $y^2 = x^3 + x^2$ has one crossing, and so it has genus $0.$ This explains why there was the simple formula $(t^2 - 1, \, t^3 - t)$ in Part 2: only curves of genus $0$ have such a formula. How we pull the branches apart is the topic of a later post.
+
+## What Can Go Wrong
+
+**There are also points at infinity.** The curve $y = x^3$ is smooth, because the derivative with respect to $y$ is $1.$ But in the projective plane it has the equation $yw^2 = x^3,$ and there we find a singular point:
+
+```text
+i1 : R = QQ[x,y,w];
+
+i2 : decompose ideal singularLocus ideal(y*w^2 - x^3)
+
+o2 = {ideal (w, x)}
+
+o2 : List
+```
+
+It is the point with $x = w = 0,$ and this point is at infinity.
+
+**Finite fields can lie.** In Part 1 we said that it is a good idea to try a long computation first over a finite field. But look at this:
+
+```text
+i1 : R = QQ[x,y];
+
+i2 : decompose ideal singularLocus ideal(y^2 - x^3 - 1)
+
+o2 = {}
+
+o2 : List
+
+i3 : R = ZZ/3[x,y];
+
+i4 : decompose ideal singularLocus ideal(y^2 - x^3 - 1)
+
+o4 = {ideal (y, x + 1)}
+
+o4 : List
+```
+
+The curve $y^2 = x^3 + 1$ is smooth over $\mathbb{Q},$ but over the field with three elements it has a singular point. The reason is that the derivative $3x^2$ of $x^3$ is $0$ there. For a curve that is smooth over $\mathbb{Q},$ this happens only for finitely many primes. So a large prime such as $32003$ is usually safe, and small primes are dangerous.
+
+**Clean up first.** The ideal $(x^2)$ describes a line, but its derivative $2x$ is $0$ on the whole line, and so the computer says that every point is singular. So take the `radical` first if you are not sure. And if there are components of different dimensions, then use `decompose` and look at each of them, because the criterion needs the same dimension everywhere.
+
+**It can take long.** The number of minors grows quickly. For five equations in six variables and minors of size $3,$ there are already $200$ of them.
+
+## Try It Yourself
+
+The commands of this post:
+
+| Command | What it does |
+|---|---|
+| `diff(x, f)` | the derivative with respect to $x$ |
+| `jacobian I` | the matrix of all derivatives |
+| `minors(k, M)` | the ideal of all minors of size $k$ |
+| `ideal singularLocus I` | the equations of the singular points |
+| `tangentCone I` | the tangent cone at the origin |
+
+And the complete code of the main experiments:
+
+```text
+-- singular points of a curve
+R = QQ[x,y]
+I = ideal(y^2 - x^3 - x^2)
+decompose ideal singularLocus I
+tangentCone I
+
+-- Steiner's surface
+R = QQ[x,y,z]
+I = ideal(x^2*y^2 + y^2*z^2 + z^2*x^2 - x*y*z)
+decompose ideal singularLocus I
+
+-- when does a curve become singular?
+R = QQ[x,y,c]
+f = y^2 - x^3 + 3*x - c
+J = ideal(f, diff(x, f), diff(y, f))
+eliminate({x,y}, J)
+```
+
+:::exercise
+Find the singular points of the rose $(x^2 + y^2)^2 = x^3 - 3xy^2$ from Part 2, and its tangent cone. How can you see the three lines in the picture of the rose?
+:::
+
+:::exercise
+For which $a$ and $b$ is the curve $y^2 = x^3 + ax + b$ singular? Find one polynomial in $a$ and $b$ that answers this question.
+:::
+
+:::exercise
+Show that the surface $xyz + xyw + xzw + yzw = 0$ in projective space has exactly four singular points.
+:::
+
+:::exercise
+Let $f = gh,$ and let $p$ be a point with $g(p) = h(p) = 0.$ Show by hand that all derivatives of $f$ are $0$ at $p.$
+:::
+
+:::exercise
+Find the singular points of the machine from Part 3. Which positions are they?
+:::
+
+:::exercise
+What does the computer say about the circle $x^2 + y^2 = 1$ over `ZZ/2`? Explain the answer. (*Hint*: what is $(x + y + 1)^2$?)
+:::
+
+All computations in this post were made with version 1.22 of Macaulay2.
+
+## References
+
+- <span id="clo15">[CLO15]</span> D. A. Cox, J. Little and D. O'Shea, *Ideals, Varieties, and Algorithms*, 4th ed., Undergraduate Texts in Mathematics, Springer, 2015.
+- <span id="har77">[Har77]</span> R. Hartshorne, *Algebraic Geometry*, Graduate Texts in Mathematics 52, Springer, 1977.
