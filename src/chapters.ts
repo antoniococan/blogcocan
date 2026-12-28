@@ -37,6 +37,21 @@ export const chapters: Record<string, Chapter[]> = {
     },
   ],
 
+  "mathematics/algebra/abstract-algebra": [
+    {
+      title: "Groups",
+      description: "Symmetry, and how to calculate with it.",
+    },
+    {
+      title: "Rings",
+      description: "Numbers and polynomials, and how they split.",
+    },
+    {
+      title: "Fields",
+      description: "New numbers, and the equation of degree five.",
+    },
+  ],
+
   "mathematics/schemes": [
     {
       title: "Motivating Schemes",
