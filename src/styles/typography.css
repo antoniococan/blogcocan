@@ -162,14 +162,16 @@
     }
   }
 
-  /* Diagrams are drawn on paper, so they keep it in the dark theme. The shadows
-     are the edges of the paper. They take no space, so nothing moves when the
-     theme changes. */
+  /* Diagrams are drawn on paper, so they keep it in the dark theme. The filter
+     turns the bright paper into old parchment. The shadows are the edges of the
+     paper. They take no space, so nothing moves when the theme changes. */
   html[data-theme="dark"] .app-prose img {
     background: #fbf5e6;
     box-shadow:
       0 -5px 0 #fbf5e6,
       0 5px 0 #fbf5e6;
+    filter: brightness(0.87) sepia(0.16);
+    will-change: filter;
   }
 
   /* ===== Code Blocks & Syntax Highlighting ===== */
@@ -177,8 +179,15 @@
     @apply outline-border flex border bg-(--shiki-light-bg) text-(--shiki-light) [&_span]:text-(--shiki-light);
   }
 
+  /* In the dark theme, all colours of the code are mixed with a little
+     parchment. So white becomes softer, and the comments become brighter. */
   html[data-theme="dark"] .astro-code {
-    @apply bg-(--shiki-dark-bg) text-(--shiki-dark) [&_span]:text-(--shiki-dark);
+    background: var(--header-background) !important;
+    color: var(--foreground);
+
+    & span {
+      color: color-mix(in srgb, var(--shiki-dark) 70%, #b8a888);
+    }
   }
 
   /* Styles for Shiki transformers */
