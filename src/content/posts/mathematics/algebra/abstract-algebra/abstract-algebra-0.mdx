@@ -1,0 +1,450 @@
+---
+title: "Abstract Algebra - 0"
+subtitle: "Why Algebra?"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-29T00:30:00+02:00
+description: "A puzzle, a factorization, a construction and a formula that are all impossible, and what they have to do with groups, rings and fields."
+tags:
+  - mathematics
+  - algebra
+featured: false
+draft: false
+---
+
+import eightPositions from "./abstract-algebra-0-figures/eight-positions-moving.svg";
+import eightPositionsStill from "./abstract-algebra-0-figures/eight-positions.svg";
+import orderMatters from "./abstract-algebra-0-figures/order-matters-moving.svg";
+import orderMattersStill from "./abstract-algebra-0-figures/order-matters.svg";
+import fifteenPuzzle from "./abstract-algebra-0-figures/fifteen-puzzle-moving.svg";
+import fifteenPuzzleStill from "./abstract-algebra-0-figures/fifteen-puzzle.svg";
+import evenAndOdd from "./abstract-algebra-0-figures/even-and-odd-moving.svg";
+import evenAndOddStill from "./abstract-algebra-0-figures/even-and-odd.svg";
+import theSameTable from "./abstract-algebra-0-figures/the-same-table-moving.svg";
+import theSameTableStill from "./abstract-algebra-0-figures/the-same-table.svg";
+import sixPatterns from "./abstract-algebra-0-figures/six-patterns-moving.svg";
+import sixPatternsStill from "./abstract-algebra-0-figures/six-patterns.svg";
+import twoPlusI from "./abstract-algebra-0-figures/two-plus-i-moving.svg";
+import twoPlusIStill from "./abstract-algebra-0-figures/two-plus-i.svg";
+import nothingAtTwoAndThree from "./abstract-algebra-0-figures/nothing-at-two-and-three-moving.svg";
+import nothingAtTwoAndThreeStill from "./abstract-algebra-0-figures/nothing-at-two-and-three.svg";
+import itNeverFits from "./abstract-algebra-0-figures/it-never-fits-moving.svg";
+import itNeverFitsStill from "./abstract-algebra-0-figures/it-never-fits.svg";
+import rulerAndCompass from "./abstract-algebra-0-figures/ruler-and-compass-moving.svg";
+import rulerAndCompassStill from "./abstract-algebra-0-figures/ruler-and-compass.svg";
+import twoCubes from "./abstract-algebra-0-figures/two-cubes-moving.svg";
+import twoCubesStill from "./abstract-algebra-0-figures/two-cubes.svg";
+import onlyDoubling from "./abstract-algebra-0-figures/only-doubling-moving.svg";
+import onlyDoublingStill from "./abstract-algebra-0-figures/only-doubling.svg";
+import twoRootsTradePlaces from "./abstract-algebra-0-figures/two-roots-trade-places-moving.svg";
+import twoRootsTradePlacesStill from "./abstract-algebra-0-figures/two-roots-trade-places.svg";
+import fiveRoots from "./abstract-algebra-0-figures/five-roots-moving.svg";
+import fiveRootsStill from "./abstract-algebra-0-figures/five-roots.svg";
+import thereAndBackAgain from "./abstract-algebra-0-figures/there-and-back-again-moving.svg";
+import thereAndBackAgainStill from "./abstract-algebra-0-figures/there-and-back-again.svg";
+import twoTowers from "./abstract-algebra-0-figures/two-towers-moving.svg";
+import twoTowersStill from "./abstract-algebra-0-figures/two-towers.svg";
+
+## Introduction
+
+This post opens a series on abstract algebra. It is a first course, with the three classical topics: *groups*, *rings* and *fields*. The two main references are Dummit and Foote's *Abstract Algebra* [[DF04]](#df04), which contains nearly everything, and Artin's *Algebra* [[Art11]](#art11), which is full of geometry.
+
+In this post there are no definitions, and there is no complete proof. We only want to see why anyone would invent groups, rings and fields. The serious work starts in the first chapter.
+
+The whole series has one goal. Everyone learns at school how to solve a quadratic equation:
+
+$$
+x^2 + px + q = 0, \quad x = -\frac{p}{2} \pm \sqrt{\frac{p^2}{4} - q}.
+$$
+
+There are such formulas for equations of degree three and four, too. They are longer, but they use nothing else than $+,$ $-,$ $\cdot,$ $/$ and roots. And then it stops. For equations of degree five there is no such formula. This does not mean that nobody has found one. It means that *there cannot be one*.
+
+How can one prove that something is impossible? One can try for a hundred years and fail, but this proves nothing. In this post we meet four impossible things: a puzzle, a factorization, a construction and a formula. Each of them will show us a piece of algebra.
+
+## What Can We Do With A Square?
+
+We begin with something that *is* possible. Take a square made of paper and mark its corners. In how many ways can we pick it up and put it back on the same place?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={eightPositionsStill.src} />
+  <img
+    src={eightPositions.src}
+    alt="On the left a square with four colored corners is turned three times by a quarter, then flipped, and then turned three more times. On the right a frame moves over small pictures of its eight positions"
+    width="720"
+    height="318"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A square and its eight positions.*
+
+We can turn it by a quarter, by a half or by three quarters, or we can leave it as it is. And we can flip it and then turn it. This gives eight positions, and there are no more: we can choose the place of the first corner in four ways, and then there are only two places left for its neighbour.
+
+Now something interesting happens. If we do one of these motions and then another one, then the result is again one of the eight. So we can *calculate* with motions. We can combine two of them, there is a motion that does nothing, and every motion can be undone. But there is one surprise.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={orderMattersStill.src} />
+  <img
+    src={orderMatters.src}
+    alt="Two squares with colored corners. The left one is first turned and then flipped, the right one is first flipped and then turned. At the end, their corners are in different places"
+    width="720"
+    height="322"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The order matters.*
+
+First turning and then flipping is not the same as first flipping and then turning. For numbers we have $3 \cdot 5 = 5 \cdot 3,$ but for motions the order matters.
+
+A collection of motions that we can combine and undo is called a *group*. Groups are the subject of the first chapter. They measure *symmetry*: the more ways there are to move an object onto itself, the larger is its group.
+
+## A Puzzle That Nobody Can Solve
+
+What is the use of this? Here is the first impossible thing. The *fifteen puzzle* is a box with fifteen tiles and one hole. A tile next to the hole can be moved into it.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fifteenPuzzleStill.src} />
+  <img
+    src={fifteenPuzzle.src}
+    alt="A box with fifteen numbered tiles and one hole. The tiles move one after the other into the hole, and then all moves are undone. The fields below the tiles are colored like a chessboard"
+    width="720"
+    height="308"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The fifteen puzzle.*
+
+Around 1880 this puzzle was a craze, like Rubik's cube a hundred years later. The most famous task was this. All tiles are in the right order, except that $14$ and $15$ have changed places. The hole is at the bottom right. Bring the tiles into the right order! There were prizes for a solution, and nobody ever got one.
+
+To see why, we need a way to look at arrangements. We draw the objects in a row, and below them in their new order. Then we connect each object with itself and count how often the lines cross.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={evenAndOddStill.src} />
+  <img
+    src={evenAndOdd.src}
+    alt="Four points at the top are connected with four points at the bottom. Two neighbours at the bottom change places again and again. The number of crossings grows from zero to six and falls again, and the words even and odd alternate"
+    width="720"
+    height="296"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Each exchange of two neighbours changes the number of crossings by one.*
+
+If two *neighbours* change places, then exactly one crossing appears or disappears. So an even number of crossings becomes odd, and an odd number becomes even. If two objects change places that are not neighbours, then we can do this with an odd number of steps between neighbours. (To exchange two objects with $d$ objects between them, we need $2d + 1$ steps.) So this holds for *every* exchange of two objects: even becomes odd, and odd becomes even.
+
+Now we look at the puzzle and treat the hole as a sixteenth tile.
+
+- Every move exchanges the hole with a tile. So every move changes even to odd or odd to even.
+- We color the fields of the box like a chessboard. Every move takes the hole to a field of the other color. In the end, the hole should be where it was at the beginning. So the number of moves must be *even*.
+
+After an even number of moves, an arrangement that was even is still even. But exchanging only $14$ and $15$ is *one* exchange, and this is odd. So it can never be repaired. Johnson and Story published this argument in 1879 [[JS79]](#js79).
+
+This is how one proves that something is impossible. We found a quantity that no move can change in the wrong way, and it separates the beginning from the end. We did not have to look at a single sequence of moves. In the first chapter we will see what is behind it: the even arrangements form a group inside the group of all arrangements, and it contains exactly half of them.
+
+## The Same Table Again And Again
+
+Let us look at three things that seem to have nothing in common.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theSameTableStill.src} />
+  <img
+    src={theSameTable.src}
+    alt="A square that turns by quarters, a clock with four hours whose hand moves by one hour, and a point that jumps from 1 to i, to minus 1, to minus i and back to 1. All three move at the same time"
+    width="720"
+    height="316"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Three things with the same table.*
+
+We can turn a square by a quarter. We can add $1$ on a clock that has only four hours, so that after $3$ comes $0.$ And we can multiply a complex number by $i,$ which gives $1, i, -1, -i$ and then $1$ again. If we write down a table that says what happens when we combine two steps, then we get the *same table* three times.
+
+This is why algebra is abstract. We forget whether we are speaking about squares, clocks or numbers, and we only keep the rules for calculating. Then every theorem that we prove is true for all of them at once.
+
+Here is an example. We will prove that in a group with $n$ elements, every element comes back to the beginning if we repeat it $n$ times. For the square this is not exciting. But now take a clock with $7$ hours and *multiply* on it. The numbers $1, 2, 3, 4, 5, 6$ form a group with six elements. So the theorem says that $a^6$ is $1$ for each of them, for example
+
+$$
+2^6 = 64 = 9 \cdot 7 + 1.
+$$
+
+The same holds for every prime number $p$ instead of $7 \colon$ the number $a^{p-1} - 1$ is divisible by $p,$ if $a$ is not. This is Fermat's little theorem, and we get it for free from a theorem about symmetry.
+
+Groups are also good for counting. We color each corner of a square brown or white. There are $2^4 = 16$ colorings. But some of them look the same if we turn the square.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={sixPatternsStill.src} />
+  <img
+    src={sixPatterns.src}
+    alt="Sixteen small squares with brown and white corners move from two rows into six columns. In each column, the squares are turns of each other. The columns have 1, 4, 2, 4, 4 and 1 squares"
+    width="720"
+    height="328"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Sixteen colorings, sorted by turns.*
+
+How many are *really* different? The answer is $6.$ We will learn a formula for this: we count for each of the four turns how many colorings it does not change, and then we take the average. Doing nothing changes none of the $16$ colorings. A quarter turn keeps only $2$ of them, a half turn keeps $4,$ and three quarters keep $2.$ Indeed,
+
+$$
+\frac{16 + 2 + 4 + 2}{4} = 6.
+$$
+
+## Numbers That Split
+
+The second impossible thing is about whole numbers. Every whole number greater than $1$ is a product of prime numbers, and in only one way, up to the order. We learn this so early that it does not look like a theorem.
+
+But what is a prime number? The number $5$ is prime. If we allow ourselves complex numbers $a + bi$ with whole numbers $a$ and $b,$ then it is not:
+
+$$
+5 = (2 + i)(2 - i).
+$$
+
+These numbers are called the *Gaussian integers*. In the plane they form a square grid, and to multiply by $2 + i$ means to turn the grid and to make it larger.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoPlusIStill.src} />
+  <img
+    src={twoPlusI.src}
+    alt="A square grid turns and grows until all its crossings lie on points of the original grid again. One small square has become a tilted square of area five"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Multiplication by $2 + i.$*
+
+The small square becomes a square of area $5.$ This is no accident. The area is $2^2 + 1^2,$ and so the splitting of $5$ is the same thing as writing $5$ as a sum of two squares. For the prime $3$ this is not possible, and $3$ stays prime. In the second chapter we will prove a famous theorem in this way: an odd prime number is a sum of two squares if and only if it leaves the remainder $1$ when we divide it by $4.$
+
+The proof works because the Gaussian integers also have *unique factorization*. Do all such systems of numbers have it? Let us try the numbers $a + b \sqrt{-5}.$ In this system,
+
+$$
+6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5}).
+$$
+
+Perhaps we have not finished, and the four factors can be split further, like $4 \cdot 9 = 6 \cdot 6.$ But they cannot. If $2 = zw,$ then $4 = \lvert z \rvert^2 \cdot \lvert w \rvert^2.$ For our numbers, $\lvert z \rvert^2 = a^2 + 5b^2$ is a whole number. So if neither $z$ nor $w$ is $\pm 1,$ then $\lvert z \rvert^2 = 2.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={nothingAtTwoAndThreeStill.src} />
+  <img
+    src={nothingAtTwoAndThree.src}
+    alt="Points in three rows stand for the numbers a plus b times the square root of minus 5. A circle around zero grows step by step. It meets points when the square of its radius is 1, 4, 5, 6 and 9, but not when it is 2 or 3"
+    width="720"
+    height="356"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The numbers $a + b\sqrt{-5}$ and a growing circle.*
+
+The picture shows the numbers as points and a circle that grows. The number at the side is the square of its radius. The circle finds points at $1,$ $4,$ $5,$ $6$ and $9.$ But at $2$ and $3$ it finds nothing. So $2$ cannot be split. In the same way, $3$ and $1 \pm \sqrt{-5}$ cannot be split, because for them we would need a point at $2$ or at $3$ as well. The number $6$ has two completely different factorizations. *Unique factorization is not always true.*
+
+This once cost a lot. In 1847, Gabriel Lamé announced a proof of Fermat's Last Theorem, which says that $x^n + y^n = z^n$ has no solutions in positive whole numbers for $n \geq 3.$ His proof used unique factorization in a larger system of numbers. Ernst Kummer already knew that it fails there.
+
+But Kummer also had an idea how to repair it. If numbers are missing, then let us invent some! He imagined *ideal numbers* that would split $2$ and $3$ further. Later, Richard Dedekind found out what they are. We do not look at a number, but at the set of all its multiples. The multiples of a number form a grid that has the same shape as the grid of all numbers. It is only turned and stretched. But there are other grids, and they behave like the multiples of a number that does not exist.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={itNeverFitsStill.src} />
+  <img
+    src={itNeverFits.src}
+    alt="Green points form a pattern of rows in which every second row is shifted. A golden grid of rectangles turns around one of the points, but its crossings never lie on all green points"
+    width="720"
+    height="360"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. An ideal that does not consist of the multiples of one number.*
+
+The green points are all numbers that we get as a sum of a multiple of $2$ and a multiple of $1 + \sqrt{-5}.$ They look like multiples of *something*. But the golden grid has the right size, and it never fits. Such a set is called an *ideal*. For ideals, unique factorization is true again.
+
+A system of numbers in which we can add, subtract and multiply is called a *ring*. Rings and their ideals are the subject of the second chapter. The most important examples will be the whole numbers and the *polynomials*, which behave in a very similar way.
+
+## Ruler And Compass
+
+The third impossible thing is more than two thousand years old. The Greeks constructed their figures with a ruler and a compass. The ruler has no marks. We may only draw the line through two points, and the circle around a point through another one.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={rulerAndCompassStill.src} />
+  <img
+    src={rulerAndCompass.src}
+    alt="Two circles are drawn around the ends of a segment. The point where they meet is connected with both ends, and this gives a triangle with equal sides. Then a line is drawn through the two points where the circles meet"
+    width="720"
+    height="344"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A construction with ruler and compass.*
+
+In this way one can construct a triangle with equal sides, halve any segment and any angle, and draw a regular pentagon. But three problems stayed open.
+
+1. *Double the cube:* construct the side of a cube with twice the volume of a given one.
+2. *Trisect the angle:* divide any given angle into three equal parts.
+3. *Square the circle:* construct a square with the same area as a given circle.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoCubesStill.src} />
+  <img
+    src={twoCubes.src}
+    alt="A cube with volume 1, and next to it a cube that grows until its volume is 2"
+    width="720"
+    height="328"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Twice the volume, but not twice the side.*
+
+For the first one we have to construct the number $\sqrt[3]{2} \approx 1.26.$ Why should this be harder than $\sqrt{2},$ the diagonal of a square?
+
+We translate geometry into algebra. Which numbers can we construct, if we begin with $0$ and $1?$ We can add, subtract, multiply and divide lengths. A line has an equation of degree one, and a circle has an equation of degree two. So when we intersect them, we never have to solve anything worse than a quadratic equation. This means that every step gives us at most one new square root.
+
+Now we *count*. The numbers $a + b\sqrt{2}$ with fractions $a$ and $b$ form a system in which we can add, subtract, multiply and divide. Such a system is called a *field*. To describe one of its elements we need *two* fractions, and we say that the field has the *degree* $2.$ If we add another square root, then we need twice as many fractions. So with ruler and compass, we reach the degrees $1, 2, 4, 8, 16, \ldots$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onlyDoublingStill.src} />
+  <img
+    src={onlyDoubling.src}
+    alt="The numbers from 1 to 16 on a line. A point jumps from 1 to 2, to 4, to 8 and to 16. It jumps over the number 3, which is marked"
+    width="720"
+    height="310"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The degrees that we can reach with ruler and compass.*
+
+And $\sqrt[3]{2}?$ For its field we need the numbers $a + b \sqrt[3]{2} + c \sqrt[3]{4}$ with *three* fractions. We will prove that the degree of a field is always divisible by the degree of a smaller field inside of it. So if we could construct $\sqrt[3]{2},$ then $3$ would divide a power of two. This is impossible, and so nobody can double the cube with ruler and compass.
+
+The same argument works for the angle of $60$ degrees, which cannot be divided into three parts. Both proofs were published by Pierre Wantzel in 1837. The circle needs the number $\pi,$ and Ferdinand von Lindemann showed in 1882 that it does not satisfy any equation with whole numbers at all.
+
+But algebra does not only say no. In 1796, at the age of $18,$ Carl Friedrich Gauss found out that the regular polygon with $17$ sides *can* be constructed. The reason is that $17 - 1 = 2 \cdot 2 \cdot 2 \cdot 2.$
+
+Fields are the subject of the third chapter.
+
+## The Roots Change Places
+
+Now we come to the last impossible thing, and to the goal of this series. Why is there no formula for equations of degree five?
+
+Let us first ask why the formula for quadratic equations *needs* a root. Could there be one with only $+,$ $-,$ $\cdot$ and $/?$ We look at the simple equation $x^2 = c$ and let the number $c$ move in the complex plane.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoRootsTradePlacesStill.src} />
+  <img
+    src={twoRootsTradePlaces.src}
+    alt="On the left the number c goes once around zero. On the right, the two roots of the equation go only half way around at the same time, and so each of them ends where the other one was"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The roots of $x^2 = c.$*
+
+We walk with $c$ once around $0$ and come back to the beginning. Now the equation is the same as before. But the two roots have changed places! A formula with only $+,$ $-,$ $\cdot$ and $/$ cannot do this. If $c$ comes back, then every such expression in $c$ comes back to its old value. So we need something that can have two values, and this is a square root.
+
+This idea is due to Vladimir Arnold. We can use it for every equation. If we move the coefficients around and bring them back, then the roots move, too, and in the end they are the same roots, but perhaps in a different order.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fiveRootsStill.src} />
+  <img
+    src={fiveRoots.src}
+    alt="On the left four coefficients move along closed curves and come back. On the right five colored roots move, and two of them change places at a time"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The coefficients come back, but the roots are in a different order.*
+
+For an equation of degree five, we can reach *every* order of the five roots in this way. And now groups come back. The orders of five things form a group with $1 \cdot 2 \cdot 3 \cdot 4 \cdot 5 = 120$ elements. A formula has to know all of these orders. How much can a formula know?
+
+Here is the decisive trick. We choose two walks $A$ and $B$ for the coefficients. First we do $A,$ then $B,$ then $A$ backwards, and then $B$ backwards.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={thereAndBackAgainStill.src} />
+  <img
+    src={thereAndBackAgain.src}
+    alt="Five strands run from left to right through four sections with the names A, B, A backwards and B backwards. At the end two strands are back in their old places, and the other three have changed places"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two walks, forwards and then backwards.*
+
+What does a root such as $\sqrt[k]{c}$ do on this combined walk? If $c$ goes around $0$ during $A,$ then it goes back around $0$ when we do $A$ backwards. The same holds for $B.$ So in the end, nothing has happened. A formula with only one layer of roots *cannot see* such a walk. But the five solutions in the picture can: three of them have changed places.
+
+Now we play this game again. If $A$ and $B$ are already walks of this special form, then even a formula with roots inside of roots cannot see the new walk. With every round, we need one more layer of roots. And what do the solutions do?
+
+- For two solutions, everything is back in place after one round. So we need one layer of roots.
+- For three solutions, it takes two rounds. The formula for degree three has a square root inside of a cube root.
+- For four solutions, it takes three rounds.
+- For five solutions, it *never* stops. Every exchange of three solutions in a circle is the result of two others of the same kind, as in the picture. So after any number of rounds, there are still walks that change the order.
+
+So a formula for degree five would need infinitely many layers of roots. *There is no such formula.*
+
+This is only an idea and not yet a proof. The book by Alekseev [[Ale04]](#ale04) turns it into one, with many exercises. In this series we will take the classical way. Paolo Ruffini and Niels Henrik Abel showed around 1800 and in 1824 that there is no general formula. Then Évariste Galois found the real reason. He attached a group to *every* equation, and he could read from the group whether this equation can be solved with roots. For $x^5 - 2 = 0$ it is possible, and for $x^5 - x - 1 = 0$ it is not. Galois died after a duel in 1832, at the age of $20.$
+
+## How Everything Fits Together
+
+At the end of the series, all three topics come together. A polynomial lives in a *ring*. Its roots generate a *field*. And the symmetries of this field form a *group*. Galois discovered that the smaller fields inside of the big one correspond exactly to the smaller groups inside of the big one, but in the reverse order.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoTowersStill.src} />
+  <img
+    src={twoTowers.src}
+    alt="Two towers with four floors each. In the left tower the floors become wider towards the top, in the right tower they become narrower. Two points climb up and down in both towers at the same time"
+    width="720"
+    height="318"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Fields and groups in the Galois correspondence.*
+
+If we climb up from field to field by adding one root after the other, then we go down from group to group at the same time. So a question about equations becomes a question about a finite group. And finite groups can be studied by counting, as we did with the fifteen puzzle.
+
+The series has three chapters.
+
+| Chapter | We ask | The main examples | The highlight |
+| --- | --- | --- | --- |
+| Groups | How can something be moved onto itself? | turns, clocks, orders of things | groups that cannot be divided any further |
+| Rings | How do numbers and polynomials split? | whole numbers, Gaussian integers, polynomials | sums of two squares |
+| Fields | How many numbers do we need to describe a new one? | fractions, roots, finite fields | the equation of degree five |
+
+## The Words We Have Met
+
+Here are the words from this post, together with the pictures to keep in mind:
+
+- *Group:* motions that we can combine and undo.
+- *Even and odd:* the number of crossings, which every exchange changes by an odd number.
+- *Isomorphic groups:* the same table with different names.
+- *Ring:* a system of numbers in which we can add, subtract and multiply.
+- *Unique factorization:* only one way to split a number, which is true for whole numbers and false for $a + b\sqrt{-5}.$
+- *Ideal:* a grid that behaves like the multiples of a number, even if this number does not exist.
+- *Field:* a system of numbers in which we can also divide.
+- *Degree:* how many fractions we need to describe an element of a field.
+- *Galois group:* the symmetries of the roots of an equation.
+
+None of these are definitions yet. But when the definitions come, we will already know what they are good for.
+
+## Outlook
+
+We assume that the reader knows sets and maps and has seen complex numbers. In the third chapter we also use a little linear algebra, namely bases and dimensions. Everything else is explained when we need it.
+
+We begin with groups. In the next post we go back to the square and its eight motions. We make precise what it means to combine and to undo, we write down the first tables, and we see how much already follows from very few rules.
+
+## References
+
+- <span id="ale04">[Ale04]</span> V. B. Alekseev, *Abel's Theorem in Problems and Solutions: Based on the Lectures of Professor V. I. Arnold*, Kluwer Academic Publishers, 2004.
+- <span id="art11">[Art11]</span> M. Artin, *Algebra*, 2nd edition, Pearson, 2011.
+- <span id="df04">[DF04]</span> D. S. Dummit and R. M. Foote, *Abstract Algebra*, 3rd edition, Wiley, 2004.
+- <span id="js79">[JS79]</span> W. W. Johnson and W. E. Story, *Notes on the "15" puzzle*, American Journal of Mathematics 2 (1879), 397–404.
