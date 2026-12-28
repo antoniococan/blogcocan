@@ -41,6 +41,7 @@ export const chapters: Record<string, Chapter[]> = {
     {
       title: "Groups",
       description: "Symmetry, and how to calculate with it.",
+      from: "abstract-algebra-1",
     },
     {
       title: "Rings",
