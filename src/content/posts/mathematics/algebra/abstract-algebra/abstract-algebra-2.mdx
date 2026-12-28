@@ -1,0 +1,550 @@
+---
+title: "Abstract Algebra - 2"
+subtitle: "Subgroups and Cyclic Groups"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-29T01:30:00+02:00
+description: "Groups inside of groups, elements that come back to the start, and why the subgroups of a clock are regular polygons."
+tags:
+  - mathematics
+  - algebra
+featured: false
+draft: false
+---
+
+import aTableInATable from "./abstract-algebra-2-figures/a-table-in-a-table-moving.svg";
+import aTableInATableStill from "./abstract-algebra-2-figures/a-table-in-a-table.svg";
+import twoCombs from "./abstract-algebra-2-figures/two-combs-moving.svg";
+import twoCombsStill from "./abstract-algebra-2-figures/two-combs.svg";
+import twoKindsOfSteps from "./abstract-algebra-2-figures/two-kinds-of-steps-moving.svg";
+import twoKindsOfStepsStill from "./abstract-algebra-2-figures/two-kinds-of-steps.svg";
+import backToTheStart from "./abstract-algebra-2-figures/back-to-the-start-moving.svg";
+import backToTheStartStill from "./abstract-algebra-2-figures/back-to-the-start.svg";
+import neverBack from "./abstract-algebra-2-figures/never-back-moving.svg";
+import neverBackStill from "./abstract-algebra-2-figures/never-back.svg";
+import jumpsOfFourAndSix from "./abstract-algebra-2-figures/jumps-of-four-and-six-moving.svg";
+import jumpsOfFourAndSixStill from "./abstract-algebra-2-figures/jumps-of-four-and-six.svg";
+import stepsOnAClock from "./abstract-algebra-2-figures/steps-on-a-clock-moving.svg";
+import stepsOnAClockStill from "./abstract-algebra-2-figures/steps-on-a-clock.svg";
+import polygonsInAClock from "./abstract-algebra-2-figures/polygons-in-a-clock-moving.svg";
+import polygonsInAClockStill from "./abstract-algebra-2-figures/polygons-in-a-clock.svg";
+import fractionsBecomeShorter from "./abstract-algebra-2-figures/fractions-become-shorter-moving.svg";
+import fractionsBecomeShorterStill from "./abstract-algebra-2-figures/fractions-become-shorter.svg";
+import twoWheels from "./abstract-algebra-2-figures/two-wheels-moving.svg";
+import twoWheelsStill from "./abstract-algebra-2-figures/two-wheels.svg";
+import tenSubgroups from "./abstract-algebra-2-figures/ten-subgroups-moving.svg";
+import tenSubgroupsStill from "./abstract-algebra-2-figures/ten-subgroups.svg";
+
+## Introduction
+
+In [](post:abstract-algebra-1) we met many groups, and some of them contain others. The turns of a square form a group inside of $D_4,$ and the even integers form a group inside of $\mathbb{Z}.$ In this post we study such groups inside of groups, which are called *subgroups*.
+
+The smallest subgroups come from a single element. We take an element $a$ and repeat it again and again. Then either we come back to the beginning, or we never do. This simple observation leads to the *order* of an element and to *cyclic groups*. They are the simplest groups of all, and we will understand them completely.
+
+In this post we do the following:
+
+- We define subgroups and learn how to recognize them.
+- We build subgroups from a few elements.
+- We define the order of an element and find all cyclic groups.
+- We find all subgroups of $\mathbb{Z},$ and we get the greatest common divisor for free.
+- We find all subgroups of a clock, one for each divisor of the number of hours.
+
+We follow Chapter 2 of [[DF04]](#df04) and Chapter 2 of [[Art11]](#art11).
+
+## Groups Inside Of Groups
+
+Let us look at the table of $D_4$ again. We choose some elements and only look at the rows and columns of these elements.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aTableInATableStill.src} />
+  <img
+    src={aTableInATable.src}
+    alt="The table of the eight motions of a square. Some rows and columns are marked, first for the four turns, then for two other subgroups, and then for the elements e, s and rs. In the last case two entries are red, because they lie outside of the chosen elements"
+    width="720"
+    height="296"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Small tables inside of the table of $D_4.$*
+
+For the four turns, all products are again turns. So we get a small table inside of the large one, and it is the table of a group. The same is true for $\{e, r^2\}$ and for $\{e, r^2, s, r^2 s\}.$ But if we choose $e,$ $s$ and $rs,$ then we also find $r$ and $r^3$ in the table. These elements are not among the ones that we have chosen, and so this is not a table of a group.
+
+:::definition{title="Subgroup"}
+Let $G$ be a group. A subset $H \subseteq G$ is called a *subgroup* of $G$ if the following holds.
+
+1. $H$ is not empty.
+2. If $a, b \in H,$ then $ab \in H.$
+3. If $a \in H,$ then $a^{-1} \in H.$
+
+We write $H \leq G.$
+:::
+
+A subgroup is a group itself, with the multiplication of $G.$ The associativity holds in $H$ because it holds in $G.$ There is an $a \in H,$ and so $e = a a^{-1} \in H.$
+
+:::example{#example-subgroups title="Subgroups"}
+1. Every group $G$ has the subgroups $\{e\}$ and $G.$
+2. For $n \in \mathbb{Z},$ the multiples $n\mathbb{Z} = \{nk : k \in \mathbb{Z}\}$ form a subgroup of $\mathbb{Z}.$
+3. The odd integers do not form a subgroup, because $1 + 1 = 2$ is not odd. The natural numbers do not form one either, because $-1$ is missing.
+4. The turns form a subgroup of $D_n.$ The flips do not, because the product of two flips is a turn.
+5. The matrices with determinant $1$ form a subgroup of $\operatorname{GL}_n(\mathbb{R}),$ because $\det(AB) = \det A \det B.$ It is called the *special linear group* $\operatorname{SL}_n(\mathbb{R}).$
+6. The complex numbers $z$ with $\lvert z \rvert = 1$ form a subgroup of $\mathbb{C}^\times.$ It is a circle, and inside of it there is the subgroup $\{1, i, -1, -i\}.$
+:::
+
+It is often practical to check only one condition instead of three. And for finite sets we do not even have to think about inverses.
+
+:::proposition{#proposition-subgroup-criterion title="How to recognize a subgroup"}
+Let $G$ be a group, and let $H \subseteq G$ be a nonempty subset.
+
+1. $H$ is a subgroup if and only if $ab^{-1} \in H$ for all $a, b \in H.$
+2. If $H$ is finite, then $H$ is a subgroup if and only if $ab \in H$ for all $a, b \in H.$
+:::
+
+:::proof
+(1) If $H$ is a subgroup and $a, b \in H,$ then $b^{-1} \in H$ and so $ab^{-1} \in H.$ Conversely, let the condition hold, and let $a, b \in H.$ Then $e = a a^{-1} \in H.$ So $b^{-1} = e b^{-1} \in H,$ and then $ab = a (b^{-1})^{-1} \in H.$
+
+(2) Let $H$ be finite with $ab \in H$ for all $a, b \in H.$ Let $a \in H.$ By [](post:abstract-algebra-1#proposition-cancellation), the map $x \mapsto ax$ is injective. It sends the finite set $H$ to itself, and so it is a bijection $H \to H.$ So there is an $x \in H$ with $ax = a,$ and this means $x = e.$ Hence $e \in H.$ Then there is also a $y \in H$ with $ay = e,$ and so $a^{-1} = y \in H.$
+:::
+
+## Building Subgroups
+
+What can we do with two subgroups? We look at what they have in common.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoCombsStill.src} />
+  <img
+    src={twoCombs.src}
+    alt="Three number lines from 0 to 24. The first one shows the multiples of 2, the second one the multiples of 3, and the third one the numbers that lie on both, which are the multiples of 6"
+    width="720"
+    height="310"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The intersection of $2\mathbb{Z}$ and $3\mathbb{Z}$ is $6\mathbb{Z}.$*
+
+:::proposition{#proposition-intersections title="Intersections"}
+Let $G$ be a group, and let $H_i,$ $i \in I,$ be any nonempty family of subgroups. Then $\bigcap_{i \in I} H_i$ is a subgroup of $G.$
+:::
+
+:::proof
+The intersection contains $e.$ If $a$ and $b$ lie in every $H_i,$ then $a b^{-1}$ lies in every $H_i.$ So we can use [](#proposition-subgroup-criterion).
+:::
+
+The *union* of two subgroups is usually not a subgroup. For example, $2$ and $3$ lie in $2\mathbb{Z} \cup 3\mathbb{Z},$ but $2 + 3 = 5$ does not.
+
+If we have some elements and want to have a subgroup that contains them, then we must add all their products and inverses. In $D_4$ we take the elements $r$ and $s$ and walk from motion to motion.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoKindsOfStepsStill.src} />
+  <img
+    src={twoKindsOfSteps.src}
+    alt="The eight elements of the group of the square stand at the corners of two squares, one inside of the other. Arrows lead around each square, and golden lines connect the two squares. A ring walks along the arrows and lines through all elements"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The Cayley graph of $D_4$ with the generators $r$ and $s.$*
+
+We begin at $e.$ An arrow means that we multiply by $r$ from the right, and a golden line means that we multiply by $s.$ We can reach every element. So a subgroup that contains $r$ and $s$ must be all of $D_4.$ Such a picture is called a *Cayley graph*.
+
+:::definition{title="Generated Subgroup"}
+Let $G$ be a group, and let $S \subseteq G$ be a subset. The subgroup *generated by* $S$ is the intersection of all subgroups of $G$ that contain $S.$ It is written as $\langle S \rangle.$ If $\langle S \rangle = G,$ then we say that $S$ *generates* $G.$
+:::
+
+By [](#proposition-intersections) this is a subgroup, and it is the smallest one that contains $S.$ The next proposition says that it consists of all walks.
+
+:::proposition{#proposition-generated-subgroup title="Elements of a generated subgroup"}
+The subgroup $\langle S \rangle$ consists of all products $x_1 x_2 \cdots x_n$ with $n \geq 0$ such that for each $i,$ $x_i \in S$ or $x_i^{-1} \in S.$ For $n = 0$ the product is $e.$
+:::
+
+:::proof
+Let $W$ be the set of all these products. It contains $e,$ and the product of two elements of $W$ lies in $W.$ The inverse of $x_1 \cdots x_n$ is $x_n^{-1} \cdots x_1^{-1},$ and it also lies in $W.$ So $W$ is a subgroup, and it contains $S.$ Hence $\langle S \rangle \subseteq W.$ Conversely, a subgroup that contains $S$ contains all $x_i$ and all their products. So it contains $W,$ and $W \subseteq \langle S \rangle.$
+:::
+
+For finitely many elements we write $\langle a, b, \ldots \rangle.$ So $D_n = \langle r, s \rangle.$
+
+## Coming Back
+
+The simplest case is a single element $a.$ Then all products are powers of $a,$ and
+
+$$
+\langle a \rangle = \{a^k : k \in \mathbb{Z}\}.
+$$
+
+What does the walk $e, a, a^2, a^3, \ldots$ look like? In a finite group it must repeat itself at some time. Where does this happen for the first time?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={backToTheStartStill.src} />
+  <img
+    src={backToTheStart.src}
+    alt="On the left a path that begins at e and then goes into a circle, crossed out in red. The point where the circle closes is marked. On the right a path that returns to e, where it began"
+    width="720"
+    height="330"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The powers of an element in a finite group.*
+
+One could imagine a path that first walks for a while and then goes around in a circle. But this is not possible. At the red point, two different elements would become the same after multiplication by $a.$ This contradicts the cancellation rule. So the walk always comes back to its beginning.
+
+:::definition{#definition-order title="Order Of An Element"}
+Let $G$ be a group and $a \in G.$ If there is an $n \geq 1$ with $a^n = e,$ then the smallest such $n$ is called the *order* of $a.$ Otherwise we say that $a$ has *infinite order*. We write $\operatorname{ord}(a).$
+:::
+
+:::proposition{#proposition-order title="Powers and order"}
+Let $G$ be a group and $a \in G.$
+
+1. If $a$ has infinite order, then all powers $a^k$ with $k \in \mathbb{Z}$ are different.
+2. If $a$ has the finite order $n,$ then $a^k = a^l$ if and only if $k \equiv l \pmod n.$ In particular, $a^k = e$ if and only if $n$ divides $k.$
+3. In both cases, the order of $a$ is the number of elements of $\langle a \rangle.$
+4. If $G$ is finite, then every element has a finite order.
+:::
+
+:::proof
+We have $a^k = a^l$ if and only if $a^{k-l} = e.$
+
+(1) If $a^k = a^l$ with $k > l,$ then $a^{k-l} = e$ and $k - l \geq 1.$ So the order is finite.
+
+(2) It is enough to show that $a^m = e$ if and only if $n$ divides $m.$ We divide with remainder and write $m = qn + t$ with $0 \leq t < n.$ Then $a^m = (a^n)^q a^t = a^t.$ Since $n$ is the smallest positive number with $a^n = e,$ we have $a^t = e$ if and only if $t = 0.$
+
+(3) If the order is infinite, then $\langle a \rangle$ is infinite by (1). If it is $n,$ then by (2) the different elements of $\langle a \rangle$ are $e, a, \ldots, a^{n-1}.$
+
+(4) This follows from (1).
+:::
+
+For example, in $D_n$ the turn $r$ has the order $n,$ and every flip has the order $2.$ In $\mathbb{Z}/n$ with the addition, $\bar{1}$ has the order $n.$ In $\mathbb{Z},$ every element except for $0$ has infinite order.
+
+Even on a circle, the powers of an element need not come back.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={neverBackStill.src} />
+  <img
+    src={neverBack.src}
+    alt="Two circles. On the left a point jumps by an eighth of the circle and visits only eight places. On the right a point jumps by an angle of one radian, and the visited places fill the circle more and more"
+    width="720"
+    height="326"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. An element of order $8$ and an element of infinite order.*
+
+On the left we turn by an eighth of a circle. On the right we turn by an angle such that the arc is as long as the radius. After $k$ steps we would be back if $k = 2\pi m$ for an integer $m.$ But $\pi$ is irrational, and so this never happens. The points come closer and closer to each other, but no two of them are the same.
+
+## Cyclic Groups
+
+:::definition{title="Cyclic Group"}
+A group $G$ is called *cyclic* if there is an $a \in G$ with $G = \langle a \rangle.$ Then $a$ is called a *generator* of $G.$
+:::
+
+The groups $\mathbb{Z}$ and $\mathbb{Z}/n$ are cyclic, with the generator $1.$ And up to the names of the elements, there are no others.
+
+:::theorem{#theorem-cyclic-groups title="All cyclic groups"}
+Let $G$ be a cyclic group with the generator $a.$
+
+1. If $a$ has infinite order, then $\mathbb{Z} \to G,$ $k \mapsto a^k$ is a bijection.
+2. If $a$ has the order $n,$ then $\mathbb{Z}/n \to G,$ $\bar{k} \mapsto a^k$ is a well-defined bijection.
+
+In both cases, the sum of two elements goes to the product of their images.
+:::
+
+:::proof
+The maps are surjective because $G = \langle a \rangle.$ In the first case, the map is injective by part (1) of [](#proposition-order). In the second case, part (2) says that $\bar{k} = \bar{l}$ if and only if $a^k = a^l.$ So the map is well defined and injective. The last statement is the rule $a^{k+l} = a^k a^l.$
+:::
+
+So if we rename $a^k$ to $k,$ then the group $G$ becomes $\mathbb{Z}$ or $\mathbb{Z}/n.$ In particular, every cyclic group is abelian. So $D_n$ is not cyclic, and neither is $S_n$ for $n \geq 3.$ There are also abelian groups that are not cyclic. In $\mathbb{Z}/2 \times \mathbb{Z}/2$ no element has the order $4.$
+
+## Subgroups Of The Integers
+
+We already know the subgroups $n\mathbb{Z}$ of $\mathbb{Z}.$ Are there others? Let us take two numbers, say $4$ and $6,$ and look at the subgroup that they generate. We may jump by $4$ and by $6$ in both directions.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={jumpsOfFourAndSixStill.src} />
+  <img
+    src={jumpsOfFourAndSix.src}
+    alt="A point jumps on the number line from 0 to 18, forwards by 6 and backwards by 4. It only lands on even numbers, and all even numbers are marked"
+    width="720"
+    height="298"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Jumps of $4$ and $6.$*
+
+We land on $6 - 4 = 2.$ And as soon as we have reached $2,$ we can reach all multiples of $2.$ An odd number can never be reached. So the subgroup that is generated by $4$ and $6$ is $2\mathbb{Z},$ and we do not get anything new.
+
+:::theorem{#theorem-subgroups-of-the-integers title="Subgroups of the integers"}
+Every subgroup of $\mathbb{Z}$ has the form $n\mathbb{Z}$ for exactly one $n \geq 0.$
+:::
+
+:::proof
+Let $H \leq \mathbb{Z}.$ If $H = \{0\},$ then $H = 0\mathbb{Z}.$ Otherwise $H$ contains a number different from $0$ and also its negative. So it contains positive numbers. Let $n$ be the smallest positive number in $H.$ Then $n\mathbb{Z} \subseteq H.$
+
+Conversely, let $h \in H.$ We divide with remainder and write $h = qn + t$ with $0 \leq t < n.$ Then $t = h - qn \in H.$ Since $n$ is the smallest positive number in $H,$ we get $t = 0.$ So $h \in n\mathbb{Z}.$
+
+The number $n$ is determined by $H \colon$ it is $0$ if $H = \{0\},$ and otherwise it is the smallest positive number in $H.$
+:::
+
+This proof is short, but we will see its idea again and again in this series: *take the smallest element and divide with remainder.*
+
+For $a, b \in \mathbb{Z},$ the subgroup generated by $a$ and $b$ is $a\mathbb{Z} + b\mathbb{Z} = \{ua + vb : u, v \in \mathbb{Z}\}.$ By the theorem, it is $d\mathbb{Z}$ for a number $d \geq 0.$ What is $d?$
+
+:::corollary{#corollary-greatest-common-divisor title="Greatest common divisor"}
+Let $a, b \in \mathbb{Z}$ not both be $0,$ and let $a\mathbb{Z} + b\mathbb{Z} = d\mathbb{Z}$ with $d > 0.$ Then $d$ is the greatest common divisor of $a$ and $b.$ In particular, there are $u, v \in \mathbb{Z}$ with
+
+$$
+ua + vb = \gcd(a, b).
+$$
+
+Every common divisor of $a$ and $b$ divides $\gcd(a, b).$
+:::
+
+:::proof
+We have $a, b \in d\mathbb{Z},$ and so $d$ is a common divisor. Since $d \in a\mathbb{Z} + b\mathbb{Z},$ we can write $d = ua + vb.$ So every common divisor of $a$ and $b$ divides $d,$ and it cannot be greater than $d.$
+:::
+
+This is Bézout's identity, which we borrowed from arithmetic in [](post:abstract-algebra-1#proposition-units-modulo-n). Now we have paid it back.
+
+In the same way, $a\mathbb{Z} \cap b\mathbb{Z}$ is a subgroup, and so it is $m\mathbb{Z}$ for some $m \geq 0.$ For $a, b > 0,$ the number $m$ is the smallest positive number that both $a$ and $b$ divide. This is the least common multiple $\operatorname{lcm}(a, b),$ and we see that it divides every other common multiple.
+
+## Steps On A Clock
+
+Now we look at a clock with $n$ hours. We begin at $0$ and always take the same step $k.$ Which hours do we meet?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={stepsOnAClockStill.src} />
+  <img
+    src={stepsOnAClock.src}
+    alt="Five clocks with twelve hours. A point walks with steps of 1, 2, 3, 4 and 5 hours. Its paths are a polygon with twelve sides, a hexagon, a square, a triangle and a star with twelve corners"
+    width="720"
+    height="226"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The same clock, with different steps.*
+
+On the clock with $12$ hours, the steps $1$ and $5$ meet all hours. With the step $2$ we meet only half of them, and with the step $4$ only three. The number of hours is the order of $k,$ and it depends on the common divisor of $k$ and $12.$
+
+:::proposition{#proposition-order-of-a-power title="Order of a power"}
+Let $a$ be an element of finite order $n,$ and let $k \in \mathbb{Z}.$ Then
+
+$$
+\operatorname{ord}(a^k) = \frac{n}{\gcd(n, k)}.
+$$
+:::
+
+:::proof
+Let $d = \gcd(n, k),$ $n = d n'$ and $k = d k'.$ Then $\gcd(n', k') = 1,$ because if $c > 0$ divides both, then $dc$ divides $n$ and $k,$ and so $c = 1.$ For $m \geq 1$ we have $(a^k)^m = e$ if and only if $n$ divides $km,$ and this means that $n'$ divides $k'm.$ By [](#corollary-greatest-common-divisor) there are integers with $u n' + v k' = 1,$ and so $m = u n' m + v k' m.$ So if $n'$ divides $k'm,$ then it divides $m,$ and the converse is clear. The smallest such $m$ is $n'.$
+:::
+
+:::corollary{#corollary-generators title="Generators of a cyclic group"}
+Let $G = \langle a \rangle$ have the order $n.$ Then $a^k$ is a generator of $G$ if and only if $\gcd(n, k) = 1.$
+:::
+
+:::proof
+By [](#proposition-order), $a^k$ is a generator if and only if its order is $n.$ By [](#proposition-order-of-a-power) this means that $\gcd(n, k) = 1.$
+:::
+
+The number of all $k$ with $1 \leq k \leq n$ and $\gcd(n, k) = 1$ is written as $\varphi(n).$ This is *Euler's function*. So a cyclic group of order $n$ has $\varphi(n)$ generators, and this is also the order of the group $(\mathbb{Z}/n)^\times.$ For example, $\varphi(12) = 4,$ because of the numbers $1, 5, 7, 11.$
+
+## All Subgroups Of A Clock
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={polygonsInAClockStill.src} />
+  <img
+    src={polygonsInAClock.src}
+    alt="In a clock with twelve hours, six figures appear one after the other: polygons with 12, 6, 4 and 3 corners, a line and a single point. Next to them is the order and the number that generates the subgroup"
+    width="720"
+    height="352"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The subgroups of $\mathbb{Z}/12.$*
+
+On the clock with $12$ hours, the subgroups are regular polygons with a corner at $0.$ For the orders $2$ and $1$ the polygon is only a line or a point. There is one subgroup for each divisor of $12,$ and this is always so.
+
+:::theorem{#theorem-subgroups-of-cyclic-groups title="Subgroups of cyclic groups"}
+Let $G = \langle a \rangle$ be a cyclic group.
+
+1. Every subgroup of $G$ is cyclic.
+2. If $G$ has the finite order $n,$ then the order of every subgroup divides $n.$ For every divisor $m$ of $n$ there is exactly one subgroup of order $m,$ namely $\langle a^{n/m} \rangle.$
+:::
+
+:::proof
+(1) Let $H \leq G,$ and let $K = \{k \in \mathbb{Z} : a^k \in H\}.$ If $k, l \in K,$ then $a^{k-l} = a^k (a^l)^{-1} \in H,$ and so $k - l \in K.$ Also $0 \in K.$ So $K$ is a subgroup of $\mathbb{Z},$ and by [](#theorem-subgroups-of-the-integers) it is $d\mathbb{Z}$ for some $d \geq 0.$ Since every element of $H$ is a power of $a,$ we get $H = \{a^{dq} : q \in \mathbb{Z}\} = \langle a^d \rangle.$
+
+(2) Now let $a$ have the order $n.$ Then $a^n = e \in H,$ so $n \in K = d\mathbb{Z},$ and $d$ divides $n.$ By [](#proposition-order-of-a-power), the order of $H = \langle a^d \rangle$ is $n/d,$ which is a divisor of $n.$ If this order is $m,$ then $d = n/m.$ So there is only one possibility for $H.$ Conversely, $\langle a^{n/m} \rangle$ has the order $m.$
+:::
+
+Here is a nice consequence. We write down the twelve fractions $\frac{0}{12}, \frac{1}{12}, \ldots, \frac{11}{12}$ and make each of them as short as possible.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fractionsBecomeShorterStill.src} />
+  <img
+    src={fractionsBecomeShorter.src}
+    alt="The fractions from 0 over 12 to 11 over 12 stand in a row. They are shortened and move into six boxes, which are sorted by their denominators 1, 2, 3, 4, 6 and 12"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The elements of $\mathbb{Z}/12,$ sorted by their order.*
+
+If we shorten $\frac{k}{n}$ as much as possible, then the denominator is $\frac{n}{\gcd(n, k)},$ and this is the order of $k$ in $\mathbb{Z}/n.$ So the fractions sort the elements by their order.
+
+:::corollary{#corollary-sum-of-phi title="A sum over all divisors"}
+For every $n \geq 1$ we have
+
+$$
+\sum_{d \mid n} \varphi(d) = n,
+$$
+
+where the sum runs over all positive divisors $d$ of $n.$
+:::
+
+:::proof
+Every element of $\mathbb{Z}/n$ has an order $d$ that divides $n.$ An element of order $d$ generates a subgroup of order $d.$ By [](#theorem-subgroups-of-cyclic-groups) there is only one such subgroup, and by [](#corollary-generators) it has $\varphi(d)$ generators. So there are exactly $\varphi(d)$ elements of order $d,$ and the sum counts all $n$ elements.
+:::
+
+For $n = 12$ this says $1 + 1 + 2 + 2 + 2 + 4 = 12,$ as we can see in the picture.
+
+## Two Clocks Again
+
+In [](post:abstract-algebra-1) we let two clocks run at the same time. When are both back at $0?$ We can also ask this with two wheels.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoWheelsStill.src} />
+  <img
+    src={twoWheels.src}
+    alt="Two toothed wheels with 12 and 8 teeth turn together. Each of them has a brown point. The two points are next to each other at the beginning and again after the large wheel has turned twice and the small one three times"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two wheels, and the least common multiple.*
+
+After $12$ teeth, the large wheel is back. After $8$ teeth, the small wheel is back. So both are back after every common multiple of $12$ and $8,$ and the first one is $24.$
+
+:::proposition{#proposition-order-in-a-product title="Order in a product"}
+Let $a \in G$ and $b \in H$ be elements of finite order. Then the order of $(a, b) \in G \times H$ is $\operatorname{lcm}(\operatorname{ord}(a), \operatorname{ord}(b)).$
+:::
+
+:::proof
+We have $(a, b)^k = (a^k, b^k).$ This is $(e, e)$ if and only if $\operatorname{ord}(a)$ and $\operatorname{ord}(b)$ both divide $k.$ The smallest such $k \geq 1$ is the least common multiple.
+:::
+
+:::theorem{#theorem-product-of-cyclic-groups title="Products of cyclic groups"}
+Let $m, n \geq 1.$ The group $\mathbb{Z}/m \times \mathbb{Z}/n$ is cyclic if and only if $\gcd(m, n) = 1.$
+:::
+
+:::proof
+The group has $mn$ elements. So it is cyclic if and only if it has an element of order $mn.$
+
+If $\gcd(m, n) = 1,$ then $\operatorname{lcm}(m, n) = mn,$ and by [](#proposition-order-in-a-product) the element $(1, 1)$ has the order $mn.$
+
+If $d = \gcd(m, n) > 1,$ then $l = mn/d$ is a multiple of $m$ and of $n,$ and $l < mn.$ So $l \cdot (x, y) = (0, 0)$ for every element $(x, y),$ and no element has the order $mn.$
+:::
+
+So $\mathbb{Z}/2 \times \mathbb{Z}/3$ is the same as $\mathbb{Z}/6,$ but $\mathbb{Z}/2 \times \mathbb{Z}/2$ is not the same as $\mathbb{Z}/4.$ This is what we saw with the two clocks.
+
+## All Subgroups Of The Square
+
+At the end we look at a group that is not cyclic. Here the subgroups are more interesting.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={tenSubgroupsStill.src} />
+  <img
+    src={tenSubgroups.src}
+    alt="The ten subgroups of the group of the square in four rows, with D4 at the top and the subgroup with one element at the bottom. Lines connect subgroups that lie inside of each other. A frame moves up and down along the lines"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The subgroups of $D_4.$*
+
+:::example{#example-subgroups-of-the-square title="The subgroups of the square"}
+We find all subgroups $H$ of $D_4.$
+
+*Only turns.* If $H$ contains no flip, then $H \leq \langle r \rangle.$ By [](#theorem-subgroups-of-cyclic-groups) there are three such subgroups, $\{e\},$ $\{e, r^2\}$ and $\langle r \rangle.$
+
+*With a flip.* Let $H$ contain a flip $x,$ and let $T$ be the subgroup of all turns in $H.$ If $y \in H$ is another flip, then $yx$ is a turn in $H,$ and $y = (yx)x.$ So the flips in $H$ are the elements $tx$ with $t \in T.$
+
+- For $T = \{e\}$ we get $H = \{e, x\}.$ There are four flips, and so there are four such subgroups.
+- For $T = \{e, r^2\}$ we get $H = \{e, r^2, x, r^2 x\}.$ There are two such subgroups, one with $s$ and $r^2 s$ and one with $rs$ and $r^3 s.$
+- For $T = \langle r \rangle$ we get $H = D_4.$
+
+These sets are really subgroups. By [](#proposition-subgroup-criterion) we only have to check products, and this is easy because $xx = e$ and because $r^2$ commutes with every motion. Together there are ten subgroups.
+:::
+
+The numbers of elements are $1,$ $2,$ $4$ and $8.$ There is no subgroup with three, five, six or seven elements. In a cyclic group we know the reason. But $D_4$ is not cyclic. Is this an accident?
+
+:::takeaway
+Every element of a group walks in a circle or along an infinite line. So every cyclic group is a clock or the group of integers, and the subgroups of a clock correspond to the divisors of its number of hours.
+:::
+
+## Exercises
+
+:::exercise
+Find the order of every element of $\mathbb{Z}/10,$ of $D_5$ and of $(\mathbb{Z}/9)^\times.$ Is $(\mathbb{Z}/9)^\times$ cyclic?
+:::
+
+:::exercise
+Let $H$ and $K$ be subgroups of $G.$ Show that $H \cup K$ is a subgroup if and only if $H \subseteq K$ or $K \subseteq H.$
+:::
+
+:::exercise
+Show that $a,$ $a^{-1}$ and $bab^{-1}$ have the same order for all $a, b \in G.$ Show that $ab$ and $ba$ have the same order.
+:::
+
+:::exercise
+Find two elements $a, b \in \operatorname{GL}_2(\mathbb{R})$ of finite order such that $ab$ has infinite order. (*Hint*: two reflections.)
+:::
+
+:::exercise
+Let $a, b \in G$ with $ab = ba,$ and let their orders $m$ and $n$ be finite with $\gcd(m, n) = 1.$ Show that $ab$ has the order $mn.$
+:::
+
+:::exercise
+Find integers $u$ and $v$ with $42u + 30v = \gcd(42, 30).$ Which numbers can you reach with jumps of $42$ and $30?$
+:::
+
+:::exercise{title="The centre"}
+Let $G$ be a group. Show that $Z(G) = \{z \in G : zg = gz \text{ for all } g \in G\}$ is a subgroup. It is called the *centre* of $G.$ Find the centre of $D_4$ and of $D_5.$
+:::
+
+:::exercise
+Let $G$ be a group that has only the two subgroups $\{e\}$ and $G,$ and let $G \neq \{e\}.$ Show that $G$ is cyclic and that its order is a prime number.
+:::
+
+:::exercise
+Show that the group $\mathbb{Q}$ with the addition is not cyclic. Show even more: every subgroup of $\mathbb{Q}$ that is generated by finitely many elements is cyclic.
+:::
+
+:::exercise
+Find all subgroups of $\mathbb{Z}/2 \times \mathbb{Z}/4.$
+:::
+
+:::exercise
+Draw the Cayley graph of $\mathbb{Z}/6$ with the generator $1,$ and with the two generators $2$ and $3.$
+:::
+
+## Outlook
+
+We now understand the groups that come from one element. The other extreme are the symmetric groups $S_n,$ which contain all possible orders of $n$ things. In the next post we learn to calculate with permutations. Every permutation falls apart into circles, and from these circles we can read its order. And we come back to the puzzle with the fifteen tiles: we prove that every permutation is either *even* or *odd*, and never both.
+
+The question about the subgroups of $D_4$ will be answered a little later, with Lagrange's theorem.
+
+## References
+
+- <span id="art11">[Art11]</span> M. Artin, *Algebra*, 2nd edition, Pearson, 2011.
+- <span id="df04">[DF04]</span> D. S. Dummit and R. M. Foote, *Abstract Algebra*, 3rd edition, Wiley, 2004.
