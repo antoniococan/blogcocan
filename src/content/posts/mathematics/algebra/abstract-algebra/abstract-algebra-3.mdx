@@ -1,0 +1,609 @@
+---
+title: "Abstract Algebra - 3"
+subtitle: "Permutations"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-29T02:00:00+02:00
+description: "Circles, exchanges, and even and odd: how to calculate with permutations, and why nobody can solve the fifteen puzzle."
+tags:
+  - mathematics
+  - algebra
+featured: false
+draft: false
+---
+
+import fallsIntoCircles from "./abstract-algebra-3-figures/falls-into-circles-moving.svg";
+import fallsIntoCirclesStill from "./abstract-algebra-3-figures/falls-into-circles.svg";
+import firstOneThenTheOther from "./abstract-algebra-3-figures/first-one-then-the-other-moving.svg";
+import firstOneThenTheOtherStill from "./abstract-algebra-3-figures/first-one-then-the-other.svg";
+import circlesTurnTogether from "./abstract-algebra-3-figures/circles-turn-together-moving.svg";
+import circlesTurnTogetherStill from "./abstract-algebra-3-figures/circles-turn-together.svg";
+import perfectShuffle from "./abstract-algebra-3-figures/perfect-shuffle-moving.svg";
+import perfectShuffleStill from "./abstract-algebra-3-figures/perfect-shuffle.svg";
+import newNames from "./abstract-algebra-3-figures/new-names-moving.svg";
+import newNamesStill from "./abstract-algebra-3-figures/new-names.svg";
+import fivePatterns from "./abstract-algebra-3-figures/five-patterns-moving.svg";
+import fivePatternsStill from "./abstract-algebra-3-figures/five-patterns.svg";
+import sortingNeighbours from "./abstract-algebra-3-figures/sorting-neighbours-moving.svg";
+import sortingNeighboursStill from "./abstract-algebra-3-figures/sorting-neighbours.svg";
+import crossingsInPairs from "./abstract-algebra-3-figures/crossings-in-pairs-moving.svg";
+import crossingsInPairsStill from "./abstract-algebra-3-figures/crossings-in-pairs.svg";
+import oneCircleBecomesTwo from "./abstract-algebra-3-figures/one-circle-becomes-two-moving.svg";
+import oneCircleBecomesTwoStill from "./abstract-algebra-3-figures/one-circle-becomes-two.svg";
+import twoHalves from "./abstract-algebra-3-figures/two-halves-moving.svg";
+import twoHalvesStill from "./abstract-algebra-3-figures/two-halves.svg";
+import turnsOfATetrahedron from "./abstract-algebra-3-figures/turns-of-a-tetrahedron-moving.svg";
+import turnsOfATetrahedronStill from "./abstract-algebra-3-figures/turns-of-a-tetrahedron.svg";
+import aroundTheCorner from "./abstract-algebra-3-figures/around-the-corner-moving.svg";
+import aroundTheCornerStill from "./abstract-algebra-3-figures/around-the-corner.svg";
+
+## Introduction
+
+In [](post:abstract-algebra-1) we met the symmetric group $S_n,$ the group of all permutations of $1, 2, \ldots, n.$ It has $n!$ elements, and so it is very large. We cannot write down its table. In this post we learn to calculate with permutations anyway.
+
+There are two ideas. The first is to follow a single number and to see where it goes. Then every permutation falls apart into circles. The second is to count how often the strands of a permutation cross. This number can be even or odd, and this divides $S_n$ into two halves.
+
+In this post we do the following:
+
+- We write permutations as products of *cycles* and read their order from the cycles.
+- We see what happens to a permutation when we rename the numbers.
+- We write permutations as products of exchanges.
+- We define the *sign* of a permutation and the *alternating group* $A_n.$
+- We finish the proof about the fifteen puzzle from [](post:abstract-algebra-0).
+
+We follow Sections 1.3, 3.5 and 4.3 of [[DF04]](#df04) and Section 1.5 of [[Art11]](#art11).
+
+## Following A Number
+
+Here is a permutation $\sigma$ of the numbers from $1$ to $8.$ An arrow goes from each number $i$ to the number $\sigma(i).$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fallsIntoCirclesStill.src} />
+  <img
+    src={fallsIntoCircles.src}
+    alt="The numbers from 1 to 8 stand in a row, and bent arrows go from each number to its image. Then the numbers move, and the arrows become a circle of four, a circle of three and a single number"
+    width="720"
+    height="328"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A permutation falls apart into circles.*
+
+In the row, the arrows look like a tangle. But if we move the numbers to other places, then we see three circles. The number $1$ goes to $4,$ then to $2,$ then to $6$ and back to $1.$ In the same way, $3$ goes to $7,$ then to $8$ and back to $3.$ And $5$ stays where it is.
+
+:::definition{title="Cycle"}
+Let $a_1, a_2, \ldots, a_k$ be different elements of $\{1, \ldots, n\},$ with $k \geq 2.$ The *cycle* $(a_1 \; a_2 \; \cdots \; a_k)$ is the permutation with
+
+$$
+a_1 \mapsto a_2 \mapsto \cdots \mapsto a_k \mapsto a_1
+$$
+
+that keeps all other numbers. The number $k$ is called its *length*, and we also speak of a $k$-*cycle*. A $2$-cycle $(a \; b)$ is called a *transposition*. Two cycles are *disjoint* if no number appears in both of them.
+:::
+
+It does not matter where we begin to write, so $(1 \; 4 \; 2 \; 6) = (4 \; 2 \; 6 \; 1).$ Our permutation is $\sigma = (1 \; 4 \; 2 \; 6)(3 \; 7 \; 8).$ We do not write the number $5,$ because it stays where it is.
+
+:::proposition{#proposition-disjoint-cycles title="Disjoint cycles commute"}
+If $\sigma$ and $\tau$ are disjoint cycles, then $\sigma\tau = \tau\sigma.$
+:::
+
+:::proof
+Let $i$ appear in $\sigma.$ Then $\sigma(i)$ also appears in $\sigma,$ and $\tau$ keeps both $i$ and $\sigma(i).$ So $\sigma\tau(i) = \sigma(i) = \tau\sigma(i).$ In the same way, both products send $i$ to $\tau(i)$ if $i$ appears in $\tau.$ If $i$ appears in neither of them, then both products keep $i.$
+:::
+
+:::theorem{#theorem-cycle-decomposition title="Cycle decomposition"}
+Every permutation in $S_n$ is a product of disjoint cycles. The cycles are unique, up to their order.
+:::
+
+:::proof
+Let $\sigma \in S_n$ and $i \in \{1, \ldots, n\}.$ By [](post:abstract-algebra-2#proposition-order), $\sigma$ has a finite order, and so there is a smallest $k \geq 1$ with $\sigma^k(i) = i.$ The numbers $i, \sigma(i), \ldots, \sigma^{k-1}(i)$ are different, because $\sigma^p(i) = \sigma^q(i)$ with $0 \leq p < q < k$ gives $\sigma^{q-p}(i) = i.$ Let $B(i)$ be the set of these numbers. Then $B(i) = \{\sigma^m(i) : m \in \mathbb{Z}\}.$
+
+If $j \in B(i),$ then $j = \sigma^p(i)$ for some $p,$ and so $B(j) = B(i).$ Hence two of the sets $B(i)$ are either equal or disjoint. For every set with $k \geq 2$ elements we take the cycle $(i \; \sigma(i) \; \cdots \; \sigma^{k-1}(i)).$ These cycles are disjoint. Their product sends every number $i$ to $\sigma(i),$ and so it is $\sigma.$
+
+*Uniqueness.* Let $\sigma$ be a product of disjoint cycles in any way. If $i$ appears in one of these cycles, then this cycle must be $(i \; \sigma(i) \; \sigma^2(i) \; \cdots),$ because all other cycles keep these numbers. And $i$ appears in a cycle if and only if $\sigma(i) \neq i.$ So the cycles are determined by $\sigma.$
+:::
+
+The identity is the product of no cycles, and we write it as $e.$
+
+## Calculating With Cycles
+
+To multiply two permutations, we take one number after the other and send it through both of them. As always, the right one comes first.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={firstOneThenTheOtherStill.src} />
+  <img
+    src={firstOneThenTheOther.src}
+    alt="Three columns with the numbers from 1 to 4. Arrows lead from the first to the second column and from there to the third. A ring follows one number after the other from the left to the right"
+    width="720"
+    height="324"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The product of $(1 \; 2 \; 3)$ and $(2 \; 3 \; 4).$*
+
+Let $\sigma = (1 \; 2 \; 3)$ and $\tau = (2 \; 3 \; 4).$ We begin with $1.$ First $\tau$ keeps it, and then $\sigma$ sends it to $2.$ Now we follow $2.$ It goes to $3$ and then back to $1.$ So the first cycle is $(1 \; 2).$ The next number is $3.$ It goes to $4,$ and $\sigma$ keeps $4.$ Finally, $4$ goes to $2$ and then to $3.$ So
+
+$$
+(1 \; 2 \; 3)(2 \; 3 \; 4) = (1 \; 2)(3 \; 4).
+$$
+
+The inverse is even easier: we read the cycles backwards. For example, $(1 \; 4 \; 2 \; 6)^{-1} = (6 \; 2 \; 4 \; 1).$
+
+:::example{#example-the-group-s3 title="Permutations of three numbers"}
+The elements of $S_3$ are $e,$ the three transpositions $(1 \; 2),$ $(1 \; 3),$ $(2 \; 3)$ and the two $3$-cycles $(1 \; 2 \; 3)$ and $(1 \; 3 \; 2).$ For the triangle, the transpositions are the flips and the $3$-cycles are the turns.
+:::
+
+## The Order Of A Permutation
+
+How often must we repeat a permutation until everything is back? A circle of four numbers is back after $4, 8, 12, \ldots$ steps. A circle of three numbers is back after $3, 6, 9, 12, \ldots$ steps.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={circlesTurnTogetherStill.src} />
+  <img
+    src={circlesTurnTogether.src}
+    alt="Colored points move in steps around a circle with four places and a circle with three places. A counter shows the steps. After twelve steps all points are back at the same time"
+    width="720"
+    height="306"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A $4$-cycle and a $3$-cycle, repeated again and again.*
+
+:::proposition{#proposition-order-of-a-permutation title="Order of a permutation"}
+A $k$-cycle has the order $k.$ If $\sigma$ is a product of disjoint cycles of the lengths $k_1, \ldots, k_r,$ then the order of $\sigma$ is $\operatorname{lcm}(k_1, \ldots, k_r).$
+:::
+
+:::proof
+Let $c = (a_1 \; \cdots \; a_k).$ For $1 \leq m < k$ we have $c^m(a_1) = a_{m+1} \neq a_1,$ and $c^k = e.$ So $c$ has the order $k.$
+
+Now let $\sigma = c_1 \cdots c_r$ with disjoint cycles. By [](#proposition-disjoint-cycles) they commute, and so $\sigma^m = c_1^m \cdots c_r^m.$ The permutations $c_j^m$ move different numbers. So $\sigma^m = e$ if and only if $c_j^m = e$ for all $j,$ and this means that every $k_j$ divides $m.$ The smallest such $m \geq 1$ is the least common multiple.
+:::
+
+So the permutation from the beginning has the order $\operatorname{lcm}(4, 3) = 12.$ And in $S_5$ there is an element of order $6,$ namely $(1 \; 2)(3 \; 4 \; 5).$
+
+Here is an example with cards. In a *perfect shuffle* we cut the deck exactly in the middle. Then we put the two halves into each other, such that the cards come alternately from the first and the second half. The first card stays the first one.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={perfectShuffleStill.src} />
+  <img
+    src={perfectShuffle.src}
+    alt="Eight cards with the numbers from 0 to 7. Again and again the left half and the right half are separated and put into each other. After three times the cards are in the old order"
+    width="720"
+    height="306"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Three perfect shuffles of eight cards.*
+
+:::example{#example-perfect-shuffles title="Perfect shuffles"}
+We number the places in the deck from $0.$ With $8$ cards, the card at the place $i$ goes to the place $2i$ if $i \leq 3,$ and to the place $2i - 7$ if $i \geq 4.$ As a permutation of the places, this is
+
+$$
+(1 \; 2 \; 4)(3 \; 6 \; 5).
+$$
+
+So it has the order $3.$ After three perfect shuffles, all cards are back.
+
+With $52$ cards, the place $i$ goes to $2i$ or to $2i - 51.$ One of the cycles is
+
+$$
+(1 \; 2 \; 4 \; 8 \; 16 \; 32 \; 13 \; 26).
+$$
+
+If we write down all cycles, then we find that $0$ and $51$ stay, that there is the transposition $(17 \; 34),$ and that all other cycles have the length $8.$ So after only *eight* perfect shuffles, a deck of $52$ cards is back in its old order.
+:::
+
+## New Names
+
+What happens to a permutation $\tau$ when we give new names to the numbers? Let $\sigma$ be the permutation that sends every old name to its new name.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={newNamesStill.src} />
+  <img
+    src={newNames.src}
+    alt="On the left a circle with the numbers 1, 4, 2 and a circle with 3, 5. On the right the same circles with the numbers 2, 3, 5 and 1, 4. A ring walks through both pictures at the same time"
+    width="720"
+    height="308"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The permutations $\tau$ and $\sigma\tau\sigma^{-1}.$*
+
+On the left, $\tau$ sends $a$ to $\tau(a).$ On the right, the same arrow goes from $\sigma(a)$ to $\sigma(\tau(a)).$ So the permutation on the right goes back to the old name with $\sigma^{-1},$ then applies $\tau,$ and then goes to the new name with $\sigma.$ It is $\sigma\tau\sigma^{-1}.$
+
+:::definition{title="Conjugate Elements"}
+Two elements $a$ and $b$ of a group $G$ are called *conjugate* if there is a $g \in G$ with $b = g a g^{-1}.$
+:::
+
+:::proposition{#proposition-conjugation title="Conjugation is renaming"}
+For every $\sigma \in S_n$ and every cycle we have
+
+$$
+\begin{aligned}
+&\sigma \, (a_1 \; \cdots \; a_k) \, \sigma^{-1} \\
+&\qquad = (\sigma(a_1) \; \cdots \; \sigma(a_k)).
+\end{aligned}
+$$
+:::
+
+:::proof
+Let $c = (a_1 \; \cdots \; a_k).$ Then $\sigma c \sigma^{-1}$ sends $\sigma(a_i)$ to $\sigma(c(a_i)),$ and this is $\sigma(a_{i+1})$ for $i < k$ and $\sigma(a_1)$ for $i = k.$ If $b$ is none of the numbers $\sigma(a_i),$ then $c$ keeps $\sigma^{-1}(b),$ and so $\sigma c \sigma^{-1}$ keeps $b.$
+:::
+
+The *cycle type* of a permutation is the list of the lengths of its cycles, where each number that stays counts as a circle of length $1.$ So the permutation from the beginning has the cycle type $4 + 3 + 1.$
+
+:::theorem{#theorem-conjugate-permutations title="Conjugate permutations"}
+Two permutations in $S_n$ are conjugate if and only if they have the same cycle type.
+:::
+
+:::proof
+Let $\tau = c_1 \cdots c_r$ with disjoint cycles. Then $\sigma\tau\sigma^{-1} = (\sigma c_1 \sigma^{-1}) \cdots (\sigma c_r \sigma^{-1}).$ By [](#proposition-conjugation) this is a product of disjoint cycles with the same lengths.
+
+Conversely, let $\tau$ and $\tau'$ have the same cycle type. We write the cycles of $\tau$ in a line, including the numbers that stay. Below them we write the cycles of $\tau',$ such that cycles of the same length are below each other. Each of the numbers $1, \ldots, n$ appears exactly once in each line. Let $\sigma$ send each number in the first line to the number below it. Then $\sigma \in S_n,$ and $\sigma\tau\sigma^{-1} = \tau'$ by [](#proposition-conjugation).
+:::
+
+So in $S_4$ there are only five kinds of permutations, one for each way to write $4$ as a sum.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fivePatternsStill.src} />
+  <img
+    src={fivePatterns.src}
+    alt="Five small pictures with four points each. The points stay, or two of them change places, or two pairs change places, or three or four of them move in a circle. Below are the numbers 1, 6, 3, 8 and 6"
+    width="720"
+    height="212"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The five cycle types in $S_4.$*
+
+The numbers below the pictures say how many permutations of each kind there are. For example, there are $6$ possibilities to choose two of the four numbers, and so there are $6$ transpositions. Together we get $1 + 6 + 3 + 8 + 6 = 24.$ The words *even* and *odd* will be explained soon.
+
+## Exchanging Two At A Time
+
+If books stand in the wrong order on a shelf, then we can sort them by exchanging two of them again and again. It is even enough to exchange *neighbours*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={sortingNeighboursStill.src} />
+  <img
+    src={sortingNeighbours.src}
+    alt="Six bars of different heights in the order 4, 2, 6, 1, 5, 3. Again and again two neighbours in the wrong order change places, until all bars are sorted. A counter goes down from 8 to 0"
+    width="720"
+    height="290"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Every step removes one inversion.*
+
+:::definition{title="Inversion"}
+An *inversion* of $\sigma \in S_n$ is a pair $i < j$ with $\sigma(i) > \sigma(j).$ The number of inversions is written as $\operatorname{inv}(\sigma).$
+:::
+
+So an inversion is a pair in the wrong order. If we draw $\sigma$ with strands, then it is a pair of strands that cross. In the picture, every step removes exactly one inversion.
+
+:::proposition{#proposition-transpositions title="Products of transpositions"}
+Every permutation is a product of transpositions. More precisely:
+
+1. $(a_1 \; a_2 \; \cdots \; a_k) = (a_1 \; a_k) \cdots (a_1 \; a_3)(a_1 \; a_2).$
+2. Every $\sigma \in S_n$ is a product of $\operatorname{inv}(\sigma)$ transpositions of the form $(i \;\; i{+}1).$
+:::
+
+:::proof
+(1) The right transposition comes first. So on the right-hand side, $a_1$ goes to $a_2,$ and no other factor moves $a_2.$ For $1 < i < k,$ the factor $(a_1 \; a_i)$ sends $a_i$ to $a_1,$ and the next factor $(a_1 \; a_{i+1})$ sends $a_1$ to $a_{i+1},$ which then stays. Finally, $a_k$ goes to $a_1$ with the last factor. This is the cycle on the left. With [](#theorem-cycle-decomposition) we see that every permutation is a product of transpositions.
+
+(2) We use induction on $\operatorname{inv}(\sigma).$ If there is no inversion, then $\sigma(1) < \sigma(2) < \cdots < \sigma(n),$ and so $\sigma = e.$ Otherwise there is an $i$ with $\sigma(i) > \sigma(i+1).$ Let $s = (i \;\; i{+}1).$ The list of values of $\sigma s$ is the list of values of $\sigma$ with the entries at $i$ and $i + 1$ exchanged. So the inversion of these two entries disappears, and for all other pairs of entries nothing changes. Hence $\operatorname{inv}(\sigma s) = \operatorname{inv}(\sigma) - 1.$ By induction, $\sigma s$ is a product of $\operatorname{inv}(\sigma) - 1$ transpositions of this form, and $\sigma = (\sigma s)s.$
+:::
+
+There are many ways to write a permutation as a product of transpositions. For example,
+
+$$
+(1 \; 3) = (1 \; 2)(2 \; 3)(1 \; 2).
+$$
+
+Here we have one transposition on the left and three on the right. Could it also be two? The answer is no, and this is the most important fact of this post.
+
+## Even And Odd
+
+:::definition{#definition-sign title="Sign"}
+The *sign* of a permutation $\sigma \in S_n$ is
+
+$$
+\operatorname{sgn}(\sigma) = (-1)^{\operatorname{inv}(\sigma)}.
+$$
+
+If the sign is $1,$ then $\sigma$ is called *even*. If the sign is $-1,$ then $\sigma$ is called *odd*.
+:::
+
+Now we multiply two permutations. We draw their strands one below the other and count the crossings. Then we pull the strands straight.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={crossingsInPairsStill.src} />
+  <img
+    src={crossingsInPairs.src}
+    alt="Four colored strands run down with four crossings. Then they are pulled straight, and two of the crossings meet and disappear. A counter changes from 4 to 2"
+    width="720"
+    height="302"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Crossings disappear in pairs.*
+
+Some crossings disappear, but always *two at a time*. If two strands cross in the upper half and again in the lower half, then they did not have to cross at all. So the numbers before and after are both even or both odd. We now prove this without pictures.
+
+:::theorem{#theorem-sign title="The sign of a product"}
+For all $\sigma, \tau \in S_n$ we have
+
+$$
+\operatorname{sgn}(\sigma\tau) = \operatorname{sgn}(\sigma) \operatorname{sgn}(\tau).
+$$
+:::
+
+:::proof
+For two different numbers $i, j$ let
+
+$$
+\varepsilon_\sigma(i, j) =
+\begin{cases}
+1 & \text{if } \frac{\sigma(i) - \sigma(j)}{i - j} > 0, \\
+-1 & \text{if } \frac{\sigma(i) - \sigma(j)}{i - j} < 0.
+\end{cases}
+$$
+
+We have $\varepsilon_\sigma(i, j) = \varepsilon_\sigma(j, i),$ and it is $-1$ if and only if the pair of $i$ and $j$ gives an inversion. So $\operatorname{sgn}(\sigma)$ is the product of the numbers $\varepsilon_\sigma(i, j)$ over all pairs $\{i, j\}.$ Now
+
+$$
+\begin{gathered}
+\tfrac{\sigma\tau(i) - \sigma\tau(j)}{i - j} \\
+{} = \tfrac{\sigma(\tau(i)) - \sigma(\tau(j))}{\tau(i) - \tau(j)} \cdot \tfrac{\tau(i) - \tau(j)}{i - j},
+\end{gathered}
+$$
+
+and so $\varepsilon_{\sigma\tau}(i, j) = \varepsilon_\sigma(\tau(i), \tau(j)) \, \varepsilon_\tau(i, j).$ We take the product over all pairs $\{i, j\}.$ Since $\tau$ is a bijection, the pairs $\{\tau(i), \tau(j)\}$ also run over all pairs exactly once. So the first factors give $\operatorname{sgn}(\sigma),$ and the second factors give $\operatorname{sgn}(\tau).$
+:::
+
+:::corollary{#corollary-even-or-odd title="Even or odd, but never both"}
+1. Every transposition is odd.
+2. If $\sigma$ is a product of $m$ transpositions, then $\operatorname{sgn}(\sigma) = (-1)^m.$ So a permutation cannot be a product of an even number of transpositions and also of an odd number of transpositions.
+3. A $k$-cycle has the sign $(-1)^{k-1}.$
+:::
+
+:::proof
+(1) The transposition $(1 \; 2)$ has exactly one inversion, so it is odd. By [](#theorem-conjugate-permutations) every transposition is $\sigma \, (1 \; 2) \, \sigma^{-1}$ for some $\sigma.$ By [](#theorem-sign) its sign is $\operatorname{sgn}(\sigma) \cdot (-1) \cdot \operatorname{sgn}(\sigma^{-1}).$ And $\operatorname{sgn}(\sigma)\operatorname{sgn}(\sigma^{-1}) = \operatorname{sgn}(e) = 1.$
+
+(2) This follows from (1) and [](#theorem-sign).
+
+(3) By [](#proposition-transpositions), a $k$-cycle is a product of $k - 1$ transpositions.
+:::
+
+Be careful: a cycle of *even* length is *odd*. The permutation from the beginning is a product of a $4$-cycle and a $3$-cycle, and so its sign is $(-1) \cdot 1 = -1.$
+
+:::remark{title="Determinants"}
+The sign is well known from linear algebra. The determinant of an $n \times n$ matrix $A$ is
+
+$$
+\det A = \sum_{\sigma \in S_n} \operatorname{sgn}(\sigma) \, a_{1\sigma(1)} \cdots a_{n\sigma(n)}.
+$$
+
+If we exchange two columns, then the determinant changes its sign. This comes from the fact that transpositions are odd.
+:::
+
+## Cutting And Joining Circles
+
+There is a second way to see why a permutation cannot be both even and odd. We take a circle and exchange two of its numbers.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneCircleBecomesTwoStill.src} />
+  <img
+    src={oneCircleBecomesTwo.src}
+    alt="Eight numbers in a circle. The arrows that end at 1 and at 5 swing to the other one of these two numbers, and the circle falls apart into two circles of four. Then everything goes back"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The cycle $(1 \; 2 \; \cdots \; 8)$ is multiplied by $(1 \; 5).$*
+
+The arrows that ended at $1$ and at $5$ now end at the other one of the two. So the circle is cut into two circles. If we exchange $1$ and $5$ again, then the two circles are joined.
+
+:::proposition{#proposition-cutting title="One exchange changes the number of circles by one"}
+Let $\sigma \in S_n,$ and let $c(\sigma)$ be the number of its circles, where the numbers that stay are also counted. Let $a \neq b.$
+
+1. If $a$ and $b$ lie in the same circle, then $c((a \; b)\sigma) = c(\sigma) + 1.$
+2. If they lie in different circles, then $c((a \; b)\sigma) = c(\sigma) - 1.$
+
+In particular, $\operatorname{sgn}(\sigma) = (-1)^{n - c(\sigma)},$ and $n - c(\sigma)$ is the smallest number of transpositions with the product $\sigma.$
+:::
+
+:::proof
+(1) We write the circle as $(a_1 \; \cdots \; a_k)$ with $a = a_1$ and $b = a_j,$ where $1 < j \leq k.$ In $(a \; b)\sigma$ the number $a_{j-1}$ goes to $a_1$ instead of $a_j,$ and $a_k$ goes to $a_j$ instead of $a_1.$ Nothing else changes. So we get the two circles $(a_1 \; \cdots \; a_{j-1})$ and $(a_j \; \cdots \; a_k).$
+
+(2) By the same calculation, read backwards, $(a \; b)$ joins the two circles $(a_1 \; \cdots \; a_{j-1})$ and $(a_j \; \cdots \; a_k)$ to $(a_1 \; \cdots \; a_k),$ because $(a \; b)(a \; b) = e.$
+
+For the last statement, we have $c(e) = n.$ If $\sigma$ is a product of $m$ transpositions, then we begin with $e$ and multiply by them one after the other. Each step makes the number of circles smaller by at most one. So $c(\sigma) \geq n - m,$ and $m \geq n - c(\sigma).$ On the other hand, a $k$-cycle is a product of $k - 1$ transpositions. If the circles of $\sigma$ have the lengths $k_1, \ldots, k_c,$ then $\sigma$ is a product of $(k_1 - 1) + \cdots + (k_c - 1) = n - c(\sigma)$ transpositions. The formula for the sign follows from [](#corollary-even-or-odd).
+:::
+
+## The Alternating Group
+
+:::definition{title="Alternating Group"}
+The *alternating group* $A_n$ is the set of all even permutations in $S_n.$
+:::
+
+This is a subgroup of $S_n.$ It contains $e,$ and by [](#theorem-sign) the product of two even permutations is even. For finite groups this is enough, by [](post:abstract-algebra-2#proposition-subgroup-criterion). The odd permutations do not form a subgroup, because the product of two odd permutations is even.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoHalvesStill.src} />
+  <img
+    src={twoHalves.src}
+    alt="All 24 permutations of four things as small pictures with four strands. The twelve even ones stand in the upper row and the twelve odd ones in the lower row. A frame goes from pair to pair"
+    width="720"
+    height="290"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The elements of $S_4,$ in pairs.*
+
+:::proposition{#proposition-half title="Exactly one half"}
+For $n \geq 2,$ there are as many even permutations as odd ones. So
+
+$$
+\lvert A_n \rvert = \frac{n!}{2}.
+$$
+:::
+
+:::proof
+The map $\sigma \mapsto (1 \; 2)\sigma$ sends even permutations to odd ones and odd ones to even ones. If we apply it twice, then we get $\sigma$ back. So it is a bijection between the even and the odd permutations.
+:::
+
+:::example{#example-small-alternating-groups title="Small alternating groups"}
+1. $A_3 = \{e, (1 \; 2 \; 3), (1 \; 3 \; 2)\}$ is cyclic of order $3.$
+2. $A_4$ has $12$ elements: $e,$ the eight $3$-cycles, and the three products $(1 \; 2)(3 \; 4),$ $(1 \; 3)(2 \; 4)$ and $(1 \; 4)(2 \; 3).$
+3. $A_5$ has $60$ elements. It will be the hero of the last part of this chapter.
+:::
+
+We can see the group $A_4$ in space. A regular tetrahedron has four corners, and every rotation permutes them.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={turnsOfATetrahedronStill.src} />
+  <img
+    src={turnsOfATetrahedron.src}
+    alt="Two tetrahedra with colored corners. The left one turns by a third around an axis through a corner. The right one turns by a half around an axis through the middles of two edges"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two kinds of rotations of a tetrahedron.*
+
+:::example{#example-tetrahedron title="The rotations of a tetrahedron"}
+A symmetry of the tetrahedron is determined by what it does with the four corners.
+
+- We can turn it around the axis through a corner and the middle of the opposite face, by one or two thirds of a full turn. There are four such axes, and so we get $4 \cdot 2 = 8$ rotations. They give the $3$-cycles.
+- We can turn it by one half around the axis through the middles of two opposite edges. There are three such axes. These rotations give the products of two disjoint transpositions.
+
+Together with $e$ these are all $12$ elements of $A_4.$ To exchange only two corners, we need a *reflection*. So if a rotation gave an odd permutation, then we could combine it with a rotation from our list and get a reflection. But a product of rotations is a rotation. So the rotations of the tetrahedron form the group $A_4.$
+:::
+
+The $3$-cycles are the building blocks of $A_n,$ in the same way as the transpositions are the building blocks of $S_n.$
+
+:::proposition{#proposition-three-cycles title="Three-cycles generate the alternating group"}
+For $n \geq 3,$ every even permutation is a product of $3$-cycles.
+:::
+
+:::proof
+An even permutation is a product of an even number of transpositions. So it is enough to look at a product of two transpositions. If they are equal, then the product is $e.$ If they have exactly one number in common, then
+
+$$
+(a \; b)(a \; c) = (a \; c \; b).
+$$
+
+If they are disjoint, then we put $(b \; c)(b \; c) = e$ in the middle, and so
+
+$$
+\begin{aligned}
+(a \; b)(c \; d) &= (a \; b)(b \; c) \cdot (b \; c)(c \; d) \\
+&= (a \; b \; c)(b \; c \; d).
+\end{aligned}
+$$
+:::
+
+## Back To The Puzzle
+
+Now we come back to the fifteen puzzle. What can we do with a few moves? The hole walks around a small square and comes back.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aroundTheCornerStill.src} />
+  <img
+    src={aroundTheCorner.src}
+    alt="The fifteen puzzle. The hole at the bottom right walks around a square of four fields, and the tiles 11, 12 and 15 move. Next to it are the numbers 11, 12 and 15 in a circle with arrows"
+    width="720"
+    height="316"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Four moves of the fifteen puzzle.*
+
+After these four moves, three tiles have moved in a circle. This is a $3$-cycle, and $3$-cycles are even. We can now prove that this is not an accident.
+
+:::theorem{#theorem-fifteen-puzzle title="The fifteen puzzle"}
+Suppose that after some moves the hole is again at the place where it was at the beginning. Then the permutation of the fifteen tiles is even.
+:::
+
+:::proof
+We number the places from $1$ to $16$ and treat the hole as a tile with the number $16.$ We may assume that at the beginning the tile $k$ is at the place $k,$ if we number the places in this way. Let $\pi(k)$ be the place of the tile $k$ after some moves. Then $\pi \in S_{16},$ and at the beginning $\pi = e.$
+
+A move exchanges the hole with a tile next to it. If they are at the places $p$ and $q,$ then $\pi$ becomes $(p \; q)\pi.$ So after $m$ moves, $\pi$ is a product of $m$ transpositions, and $\operatorname{sgn}(\pi) = (-1)^m$ by [](#corollary-even-or-odd).
+
+We color the places like a chessboard. With every move, the hole goes to a place of the other color. In the end it is back at its first place, and so $m$ is even. Hence $\pi$ is even. Since $\pi(16) = 16,$ the permutation of the other fifteen tiles has the same inversions as $\pi,$ and so it is also even.
+:::
+
+To exchange only $14$ and $15,$ we would need the transposition $(14 \; 15).$ This is odd. So nobody can ever do it.
+
+:::remark{title="What is possible"}
+The converse is also true: *every* even permutation of the fifteen tiles can be reached. This was shown by Story in the second half of [[JS79]](#js79). The main idea is that one can make enough $3$-cycles, and by [](#proposition-three-cycles) these generate $A_{15}.$ So exactly one half of all arrangements can be reached. These are $15!/2 = 653\,837\,184\,000$ arrangements.
+:::
+
+:::takeaway
+Every permutation is made of circles, and their lengths tell us its order. Every permutation is also made of exchanges. Their number is not determined, but whether it is even or odd is determined.
+:::
+
+## Exercises
+
+:::exercise
+Write the permutation with $1 \mapsto 3,$ $2 \mapsto 5,$ $3 \mapsto 6,$ $4 \mapsto 4,$ $5 \mapsto 2,$ $6 \mapsto 1$ as a product of disjoint cycles. Find its order, its sign and its inverse.
+:::
+
+:::exercise
+Calculate $(1 \; 2 \; 3 \; 4)(2 \; 4 \; 5)$ and $(2 \; 4 \; 5)(1 \; 2 \; 3 \; 4).$ Why do the results have the same cycle type? (*Hint*: $\tau\sigma = \sigma^{-1}(\sigma\tau)\sigma.$)
+:::
+
+:::exercise
+Which orders do the elements of $S_7$ have? Which of these orders appear in $A_7?$
+:::
+
+:::exercise
+Show that the number of $k$-cycles in $S_n$ is $\frac{n!}{k \, (n-k)!}.$
+:::
+
+:::exercise
+Find a permutation $\sigma$ with $\sigma \, (1 \; 2)(3 \; 4 \; 5) \, \sigma^{-1} = (2 \; 5)(1 \; 4 \; 3).$ How many are there in $S_5?$
+:::
+
+:::exercise
+Show that $S_n$ is generated by the two elements $(1 \; 2)$ and $(1 \; 2 \; \cdots \; n).$ (*Hint*: conjugate the transposition with the powers of the cycle.)
+:::
+
+:::exercise
+Let $\sigma$ be a permutation of odd order. Show that $\sigma$ is even. Is the converse true?
+:::
+
+:::exercise
+Which permutation in $S_n$ has the most inversions, and how many are there? For which $n$ is it even?
+:::
+
+:::exercise
+Show that every subgroup of $S_n$ contains either only even permutations, or as many even permutations as odd ones.
+:::
+
+:::exercise{title="The other shuffle"}
+In a different perfect shuffle of $8$ cards, the first card of the *second* half comes to the top. Write it as a product of disjoint cycles. After how many shuffles is the old order back?
+:::
+
+## Outlook
+
+The sign turns the multiplication of permutations into the multiplication of the numbers $1$ and $-1.$ It forgets nearly everything about a permutation, but it respects the product. Such maps between groups are called *homomorphisms*, and they are the subject of the next post. We will also finally say what it means that two groups are *the same*. And we will see that every finite group is hidden in a symmetric group. So in this post we have calculated in all finite groups at once.
+
+## References
+
+- <span id="art11">[Art11]</span> M. Artin, *Algebra*, 2nd edition, Pearson, 2011.
+- <span id="df04">[DF04]</span> D. S. Dummit and R. M. Foote, *Abstract Algebra*, 3rd edition, Wiley, 2004.
+- <span id="js79">[JS79]</span> W. W. Johnson and W. E. Story, *Notes on the "15" puzzle*, American Journal of Mathematics 2 (1879), 397–404.
