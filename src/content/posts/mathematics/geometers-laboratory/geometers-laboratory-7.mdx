@@ -1,0 +1,428 @@
+---
+title: "The Geometer’s Laboratory - 7"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T16:00:00+02:00
+description: "Can we remove a singularity? Blow-ups, a spiral staircase, and a cone that becomes a cylinder."
+tags:
+  - mathematics
+  - algebraic-geometry
+  - macaulay2
+featured: false
+draft: false
+---
+
+import lifting from "./geometers-laboratory-7-figures/lifting-moving.svg";
+import liftingStill from "./geometers-laboratory-7-figures/lifting.svg";
+import staircaseSurface from "./geometers-laboratory-7-figures/staircase-surface-moving.svg";
+import staircaseSurfaceStill from "./geometers-laboratory-7-figures/staircase-surface.svg";
+import twice from "./geometers-laboratory-7-figures/twice-moving.svg";
+import twiceStill from "./geometers-laboratory-7-figures/twice.svg";
+import coneCylinder from "./geometers-laboratory-7-figures/cone-cylinder-moving.svg";
+import coneCylinderStill from "./geometers-laboratory-7-figures/cone-cylinder.svg";
+
+## Introduction
+
+In [Part 5](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-5/) we searched for singular points. Now we want to get rid of them. Can we take a curve that crosses itself, and pull the crossing apart until the curve is smooth?
+
+We can, and we have already seen it happen without noticing it. As always, we state the theorems without proof. Most of them can be found in the book by Hartshorne [[Har77]](#har77).
+
+## The Question
+
+Here are two old friends, the crossing $y^2 = x^3 + x^2$ and the sharp point $y^2 = x^3.$ *Can we make them smooth without changing the other points?*
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={liftingStill.src} />
+  <img
+    src={lifting.src}
+    alt="First we look at a crossing and a sharp point from above. Then the picture tilts, and we see two smooth curves in space"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. The two curves from above and from the side, with the slope $t$ as the height.*
+
+From above we see the singular curves. But when we look from the side, we see two smooth curves in space! The singular curves are only their shadows. The question is how to find the right height for each point.
+
+## A Guess
+
+In [Part 2](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-2/) we had the formula $(t^2 - 1, \, t^3 - t)$ for the first curve, and we took $t$ as the height. What is $t$ in terms of $x$ and $y$? We saw that $y = t \cdot x,$ and so
+
+$$
+t = \frac{y}{x}
+$$
+
+is the *slope* of the line from the origin to the point $(x, y).$ This is the idea: at the crossing, two branches go through the same point, but they arrive in different *directions*. If we take the direction as the height, then they are pulled apart.
+
+This works for every curve, and we do not need a formula with $t$ for it. We can lift the whole plane at once.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={staircaseSurfaceStill.src} />
+  <img
+    src={staircaseSurface.src}
+    alt="A line turns in a plane. Above it the same line rises on a surface like a spiral staircase, and above the origin there is a vertical line"
+    width="720"
+    height="406"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. The surface $y = tx.$ Above the origin there is a whole vertical line.*
+
+Each line through the origin is lifted to the height of its slope. Together they form a surface like a spiral staircase, with the equation $y = tx.$ Above every point with $x \neq 0$ there is exactly one point of the staircase. But the origin lies on *all* lines, and so above it there is a whole vertical line.
+
+## The Theory We Need
+
+One line is missing in the picture: the vertical line $x = 0$ has no slope. In order not to forget it, we describe directions by points $(s : u)$ of the projective line. The direction $(s : u)$ belongs to the line through $(0, 0)$ and $(s, u),$ and its slope is $t = u/s.$
+
+:::definition{title="Blow-Up"}
+The *blow-up* of the plane $\mathbb{C}^2$ at the origin is the surface $B \subseteq \mathbb{C}^2 \times \mathbb{P}^1$ of all pairs $((x, y), (s : u))$ with
+
+$$
+xu = ys,
+$$
+
+together with the projection $\pi \colon B \to \mathbb{C}^2.$ The set $E = \pi^{-1}(0, 0)$ is the *exceptional curve*.
+:::
+
+The equation $xu = ys$ says that the point $(x, y)$ lies on the line with the direction $(s : u).$
+
+:::theorem{title="The blow-up changes only one point"}
+The surface $B$ is smooth. Outside of the origin, $\pi$ is an isomorphism. The exceptional curve $E$ is a projective line, and its points are the directions at the origin.
+:::
+
+Now let $C$ be a curve through the origin. If we take everything above $C,$ then we get all of $E$ as well, and we do not want this. So we first remove the origin, lift the rest, and then close the gaps.
+
+:::definition{title="Strict Transform"}
+The *strict transform* of a curve $C$ is the Zariski closure of $\pi^{-1}(C \setminus \{(0, 0)\})$ in $B.$
+:::
+
+This is something that we know: removing a piece and taking the closure is a *saturation*, as in [Part 3](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-3/).
+
+For the computation we look at two parts of $B,$ which are called *charts*:
+
+- For $s = 1$ we have the coordinates $x$ and $t,$ and $y = xt.$
+- For $u = 1$ we have the coordinates $y$ and $r,$ and $x = yr.$
+
+Each chart is a plane, and together they cover everything. In the first chart, the exceptional curve is $x = 0,$ and in the second one it is $y = 0.$
+
+## The Computation
+
+We replace $y$ by $xt.$ This is a ring map, and then we saturate with respect to $x.$
+
+```text
+i1 : R = QQ[x,y];
+
+i2 : f = y^2 - x^3 - x^2;
+
+i3 : S = QQ[x,t];
+
+i4 : phi = map(S, R, {x, x*t});
+
+o4 : RingMap S <--- R
+
+i5 : factor phi f
+
+        2  2
+o5 = (x) (t  - x - 1)
+
+o5 : Expression of class Product
+
+i6 : C = saturate(ideal phi f, x)
+
+            2
+o6 = ideal(t  - x - 1)
+
+o6 : Ideal of S
+
+i7 : ideal singularLocus C == 1
+
+o7 = true
+
+i8 : decompose(C + ideal x)
+
+o8 = {ideal (t - 1, x), ideal (t + 1, x)}
+
+o8 : List
+```
+
+We read the output line by line. After the replacement, the equation has two factors: $x^2,$ which is the exceptional curve, and
+
+$$
+t^2 = x + 1.
+$$
+
+This is a parabola, and it is the strict transform. The ideal of its singular points is $(1),$ and so there are none. The curve is smooth! And the last line tells us that it meets the exceptional curve in two points, with $t = 1$ and $t = -1.$ These are the slopes of the two branches at the crossing, the two lines of the tangent cone from Part 5.
+
+Here are three more curves.
+
+```text
+i1 : R = QQ[x,y];
+
+i2 : L = {y^2 - x^3, y^2 - x^5, y^3 + 2*x^2*y - x^4};
+
+i3 : S = QQ[x,t];
+
+i4 : phi = map(S, R, {x, x*t});
+
+o4 : RingMap S <--- R
+
+i5 : netList apply(L, f -> saturate(ideal phi f, x))
+
+     +------------------+
+     |       2          |
+o5 = |ideal(t  - x)     |
+     +------------------+
+     |       3    2     |
+     |ideal(x  - t )    |
+     +------------------+
+     |       3          |
+     |ideal(t  - x + 2t)|
+     +------------------+
+```
+
+The first one is the sharp point $y^2 = x^3.$ It becomes the parabola $x = t^2,$ which is smooth. We come back to the other two.
+
+## What We See
+
+**Sometimes once is not enough.** The second curve in the list was $y^2 = x^5,$ and we have got $t^2 = x^3.$ This is still a sharp point. But we can do it again!
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twiceStill.src} />
+  <img
+    src={twice.src}
+    alt="Three curves with moving points. The first one has a very sharp point, the second one a sharp point, and the third one is smooth"
+    width="720"
+    height="318"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. The curves $y^2 = x^5,$ $t^2 = x^3$ and $s^2 = x.$*
+
+In every step the exponent becomes smaller by $2.$ This is an example of a general fact.
+
+:::theorem{title="Curves can be made smooth"}
+Let $C$ be an irreducible curve in the plane. After finitely many blow-ups at singular points, the strict transform of $C$ is smooth.
+:::
+
+**The curve that only pretends to be smooth.** The third curve in the list was $y^3 + 2x^2y = x^4$ from Part 5. It looked like a parabola, but it was singular. Now we get
+
+$$
+x = t^3 + 2t.
+$$
+
+This is the graph of a function of $t,$ and so it is smooth. It meets the exceptional curve $x = 0$ for $t^3 + 2t = 0,$ that is, for $t = 0$ and $t = \pm \sqrt{-2}.$ So there are three branches, and only one of them is real. The blow-up has separated the visible branch from the two invisible ones. And because $y = tx,$ we have even found a formula for the curve:
+
+$$
+(t^3 + 2t, \; t^4 + 2t^2).
+$$
+
+**Surfaces.** We can also blow up a point in space. There, the directions form a projective *plane*, and we have three charts. In the chart with $x = az$ and $y = bz$ we look at the cone $x^2 + y^2 = z^2.$
+
+```text
+i1 : R = QQ[x,y,z];
+
+i2 : f = x^2 + y^2 - z^2;
+
+i3 : S = QQ[z,a,b];
+
+i4 : phi = map(S, R, {a*z, b*z, z});
+
+o4 : RingMap S <--- R
+
+i5 : C = saturate(ideal phi f, z)
+
+            2    2
+o5 = ideal(a  + b  - 1)
+
+o5 : Ideal of S
+
+i6 : ideal singularLocus C == 1
+
+o6 = true
+```
+
+We get $a^2 + b^2 = 1,$ and $z$ does not occur in it. This is a cylinder!
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={coneCylinderStill.src} />
+  <img
+    src={coneCylinder.src}
+    alt="A double cone changes into a cylinder. The tip of the cone grows into a circle around the middle of the cylinder"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. Every line of the cone gets its own point on the circle.*
+
+The singular point has become a circle. It is the circle of all directions in which lines leave the tip of the cone.
+
+How far can we go with this? In 1964 Heisuke Hironaka proved that it always works [[Hir64]](#hir64), and in 1970 he received the Fields Medal for this.
+
+:::theorem{title="Hironaka"}
+Every variety over a field of characteristic $0$ can be made smooth by finitely many blow-ups. Here we may have to blow up not only points but also curves and other smooth pieces inside the variety.
+:::
+
+## What Can Go Wrong
+
+**Forgetting the second chart.** The rose from Part 2 has three branches at the origin. Where do they meet the exceptional curve?
+
+```text
+i1 : R = QQ[x,y];
+
+i2 : f = (x^2 + y^2)^2 - x^3 + 3*x*y^2;
+
+i3 : S = QQ[x,t];
+
+i4 : phi = map(S, R, {x, x*t});
+
+o4 : RingMap S <--- R
+
+i5 : decompose(saturate(ideal phi f, x) + ideal x)
+
+                  2
+o5 = {ideal (x, 3t  - 1)}
+
+o5 : List
+```
+
+We see $3t^2 = 1,$ and this gives only *two* directions. The third branch of the rose is vertical at the origin, and the vertical direction is not in this chart. So we also have to look at the chart with $x = yr$:
+
+```text
+i1 : R = QQ[x,y];
+
+i2 : f = (x^2 + y^2)^2 - x^3 + 3*x*y^2;
+
+i3 : S = QQ[y,r];
+
+i4 : psi = map(S, R, {y*r, y});
+
+o4 : RingMap S <--- R
+
+i5 : netList decompose(saturate(ideal psi f, y) + ideal y)
+
+     +-----------------+
+o5 = |ideal (r, y)     |
+     +-----------------+
+     |           2     |
+     |ideal (y, r  - 3)|
+     +-----------------+
+```
+
+There it is: $r = 0.$ The other piece, $r^2 = 3,$ belongs to the two directions that we already know, because $r = 1/t.$
+
+**The wrong center.** Let us blow up the origin of Whitney's umbrella $x^2 = y^2 z,$ and look at the chart with $x = az$ and $y = bz.$ In a second experiment we do not blow up a point but the whole line $x = y = 0,$ and we look at the chart with $x = ry.$
+
+```text
+i1 : R = QQ[x,y,z];
+
+i2 : f = x^2 - y^2*z;
+
+i3 : S = QQ[z,a,b];
+
+i4 : phi = map(S, R, {a*z, b*z, z});
+
+o4 : RingMap S <--- R
+
+i5 : saturate(ideal phi f, z)
+
+              2    2
+o5 = ideal(z*b  - a )
+
+o5 : Ideal of S
+
+i6 : S = QQ[y,z,r];
+
+i7 : psi = map(S, R, {r*y, y, z});
+
+o7 : RingMap S <--- R
+
+i8 : saturate(ideal psi f, y)
+
+            2
+o8 = ideal(r  - z)
+
+o8 : Ideal of S
+```
+
+In the first experiment we get $a^2 = b^2 z.$ This is *the same umbrella again*, and we could go on forever. In the second one we get $z = r^2,$ and this is smooth. So the center must be chosen with care, and this is what makes Hironaka's theorem so difficult.
+
+**Dividing without thinking.** We could simply cross out the factors $x$ by hand. For one equation this is fine. But if a curve in space has several equations, then it is not enough to divide each of them by $x,$ and we really need `saturate`.
+
+**Prime characteristic.** Hironaka's proof does not work over fields of characteristic $p.$ There the theorem was known only up to dimension three, and the higher dimensions were a famous open problem. And then, on 6 December 2026, Bhargav Bhatt and János Kollár made something public that an anonymous person had sent to them, and that claims to be a proof [[BK26]](#bk26). It is not a paper but computer code: about $4.5$ million lines for the proof assistant *Lean*, which checks every step of a proof. The code compiled on their computer. As I write this, only three weeks later, it is still new, and mathematicians have to study what it says and why it works. It is an exciting time for a series about geometry with computers!
+
+## Try It Yourself
+
+The commands of this post:
+
+| Command | What it does |
+|---|---|
+| `map(S, R, {x, x*t})` | the replacement $y = xt$ |
+| `saturate(ideal phi f, x)` | the strict transform in this chart |
+| `C + ideal x` | its points on the exceptional curve |
+| `ideal singularLocus C == 1` | tests whether $C$ is smooth |
+
+And the complete code of the main experiment:
+
+```text
+R = QQ[x,y]
+f = y^2 - x^3 - x^2
+
+-- the first chart: y = x*t
+S = QQ[x,t]
+phi = map(S, R, {x, x*t})
+C = saturate(ideal phi f, x)
+ideal singularLocus C == 1
+decompose(C + ideal x)
+
+-- the second chart: x = y*r
+S = QQ[y,r]
+psi = map(S, R, {y*r, y})
+D = saturate(ideal psi f, y)
+ideal singularLocus D == 1
+decompose(D + ideal y)
+```
+
+:::exercise
+Let $m$ be the lowest degree of a monomial in $f(x, y).$ Show by hand that $f(x, xt)$ is divisible by $x^m$ but not by $x^{m+1}.$
+:::
+
+:::exercise
+The curve $y^2 = x^4$ consists of two parabolas that touch at the origin. How many blow-ups do we need until they are separated?
+:::
+
+:::exercise
+How many blow-ups does the curve $y^2 = x^{2k+1}$ need until it is smooth? First guess, and then prove it by hand.
+:::
+
+:::exercise
+Blow up the origin for the curve $x^2 = y^3.$ What do you see in the first chart, and what in the second one? Explain the difference.
+:::
+
+:::exercise
+Blow up the origin of the surface $x^2 + y^2 = z^4$ in the chart with $x = az$ and $y = bz.$ Which surface do you get? What should we do next?
+:::
+
+:::exercise
+Use $B$ itself instead of the charts: in `QQ[x,y,s,u]`, saturate the ideal $(xu - ys, \, y^2 - x^3 - x^2)$ with respect to $(x, y).$ How can you find the two directions at the crossing in the result?
+:::
+
+All computations in this post were made with version 1.22 of Macaulay2.
+
+## References
+
+- <span id="bk26">[BK26]</span> B. Bhatt and J. Kollár, [*Resolutions*](https://www.math.ias.edu/~bhatt/resolutions/), web page, December 2026.
+- <span id="har77">[Har77]</span> R. Hartshorne, *Algebraic Geometry*, Graduate Texts in Mathematics 52, Springer, 1977.
+- <span id="hir64">[Hir64]</span> H. Hironaka, *Resolution of singularities of an algebraic variety over a field of characteristic zero. I, II*, Ann. of Math. (2) 79 (1964), 109–203 and 205–326.
