@@ -12,7 +12,7 @@ import { getSortedPosts } from "@/utils/getSortedPosts";
 import { useTranslations } from "@/i18n";
 import katex from "katex";
 import config from "@/config";
-import { getSeries, getTopicTree } from "@/utils/getTopicTree";
+import { getSeries, getTopicTree, seriesSubtitles } from "@/utils/getTopicTree";
 
 const { socials, posts: postsConfig } = config;
 
@@ -39,6 +39,7 @@ const symbols: Record<string, string> = {
   "what-waves-reveal": "\\sim",
   "smooth-manifolds": "T_pM",
   "algebraic-topology": "\\pi_1",
+  "geometers-laboratory": "\\texttt{i1 :}",
 };
 const symbolFor = (slug: string, name: string) =>
   katex.renderToString(
@@ -112,6 +113,11 @@ const homePath = getRelativeLocaleUrl(locale, "");
                   />
                   <span class="text-accent flex-1 font-semibold group-hover:underline">
                     {topic.name}
+                    {seriesSubtitles[topic.name] && (
+                      <span class="text-muted-foreground block text-sm font-normal italic">
+                        {seriesSubtitles[topic.name]}
+                      </span>
+                    )}
                   </span>
                   <span class="text-muted-foreground flex-none text-sm">
                     {topic.posts.length}{" "}

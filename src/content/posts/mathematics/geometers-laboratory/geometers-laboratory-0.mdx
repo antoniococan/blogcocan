@@ -1,0 +1,424 @@
+---
+title: "The Geometer’s Laboratory - 0"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T09:00:00+02:00
+description: "Algebraic geometry with computer algebra systems: why we use Macaulay2, how to start, and a first complete experiment."
+tags:
+  - mathematics
+  - algebraic-geometry
+  - macaulay2
+featured: false
+draft: false
+---
+
+import slopePoint from "./geometers-laboratory-0-figures/slope-and-point-moving.svg";
+import slopePointStill from "./geometers-laboratory-0-figures/slope-and-point.svg";
+import curveLine from "./geometers-laboratory-0-figures/curve-and-line-moving.svg";
+import curveLineStill from "./geometers-laboratory-0-figures/curve-and-line.svg";
+import familyCubics from "./geometers-laboratory-0-figures/family-of-cubics-moving.svg";
+import familyCubicsStill from "./geometers-laboratory-0-figures/family-of-cubics.svg";
+import circleHyperbola from "./geometers-laboratory-0-figures/circle-and-hyperbola-moving.svg";
+import circleHyperbolaStill from "./geometers-laboratory-0-figures/circle-and-hyperbola.svg";
+
+## Introduction
+
+*The Geometer's Laboratory - Algebraic Geometry With Computer Algebra Systems.* This is the first post of a series in which we let a computer do the calculations.
+
+In algebraic geometry, one often has a simple question about a curve or a surface. What is its equation? Does it consist of several pieces? Where does it have a sharp point? The theory tells us how to find the answer, but the calculation can fill many pages, and one small mistake destroys everything. A *computer algebra system* does such a calculation in less than a second, and exactly, with symbols and not with rounded numbers.
+
+So this is not a series of theorems and proofs. We state the theorems that we need, say where one can find the proofs, and then we *use* them. The posts are experiments. We begin with a question, make a guess, let the computer calculate, and then try to understand what it tells us. This last step is the most important one, and no computer can do it for us.
+
+We assume that the reader knows polynomial rings and ideals, and has an idea of what the set of common zeros of some polynomials is. Everything else is explained when we need it.
+
+In this first post we set up the laboratory. We choose a program, start it, see some examples of what it can do, and make our first complete experiment.
+
+## What Can A Computer Do For A Geometer?
+
+Here are three questions, with the answers of the computer. We do not explain the commands yet. This is only a look through the window.
+
+**What is the equation of this curve?** Take the curve in the picture. Almost every line through its crossing point meets the curve in exactly one more point. So we can describe the points of the curve by the slope $t$ of the line, and this gives $x = t^2 - 1$ and $y = t^3 - t.$
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={slopePointStill.src} />
+  <img
+    src={slopePoint.src}
+    alt="A line turns around the crossing point of a curve with a loop. It meets the curve in one more point, which runs through the whole curve"
+    width="720"
+    height="356"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. A line through the crossing meets the curve in one more point.*
+
+What is the equation in $x$ and $y$? We ask for all polynomials that become $0$ if we put in these formulas.
+
+```text
+i1 : kernel map(QQ[t], QQ[x,y], {t^2 - 1, t^3 - t})
+
+            3    2    2
+o1 = ideal(x  + x  - y )
+
+o1 : Ideal of QQ[x..y]
+```
+
+So the equation is $y^2 = x^3 + x^2.$ The exponents are printed above the line, as in a handwritten formula.
+
+**What are the pieces?** In space with the homogeneous coordinates $x, y, z, w$ we take the two surfaces $xz = y^2$ and $yw = z^2.$ What do they have in common?
+
+```text
+i1 : S = QQ[x,y,z,w];
+
+i2 : J = ideal(x*z - y^2, y*w - z^2);
+
+o2 : Ideal of S
+
+i3 : netList decompose J
+
+     +-------------------------------------+
+o3 = |ideal (z, y)                         |
+     +-------------------------------------+
+     |        2                    2       |
+     |ideal (z  - y*w, y*z - x*w, y  - x*z)|
+     +-------------------------------------+
+```
+
+There are two pieces. The first one is the line $y = z = 0.$ The second one is a famous curve, the *twisted cubic*. In the part of space where $x = 1,$ we can see both of them.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={curveLineStill.src} />
+  <img
+    src={curveLine.src}
+    alt="A surface bent like a gutter with a straight line at the bottom and a curve that climbs up on both sides. A point moves on each of them"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. The common points of the two surfaces $z = y^2$ and $z^2 = yw.$ They consist of a curve and a line.*
+
+**How many lines are there?** Cayley and Salmon published in 1849 that a smooth cubic surface contains exactly $27$ straight lines over the complex numbers. This is one of the most beautiful results of the 19th century. For the surface $x^3 + y^3 + z^3 + w^3 = 0$ we can simply count them:
+
+```text
+i1 : P = QQ[x,y,z,w];
+
+i2 : X = ideal(x^3 + y^3 + z^3 + w^3);
+
+o2 : Ideal of P
+
+i3 : degree Fano(1, X)
+
+o3 = 27
+```
+
+Of course, one example is not a proof. But it is a good reason to believe the theorem, and often a good beginning for a proof.
+
+## Which Program?
+
+There are several excellent computer algebra systems for algebraic geometry.
+
+| System | Good to know |
+|---|---|
+| Macaulay2 [[GS]](#gs) | made for commutative algebra and algebraic geometry, free |
+| Singular [[DGPS]](#dgps) | also free, with a special strength in singularities |
+| Magma [[BCP97]](#bcp97) | very broad and very fast, especially strong in number theory, but one needs a licence |
+
+No system is the best one for everything. For rational points on elliptic curves one would perhaps take Magma, for the study of a complicated singularity perhaps Singular. In this series we use **Macaulay2**. It is free, so everybody can follow the experiments. It runs in the browser, so nobody has to install anything. And its language is very close to the way in which we write algebraic geometry on paper. The ideas are the same in all systems, and it is not hard to translate the experiments.
+
+## Starting The Laboratory
+
+The easiest way is to use Macaulay2 in the browser. The page [Try it out](https://macaulay2.com/TryItOut/) on the homepage of Macaulay2 has links to several servers. One presses a start button, and after a moment there is a window that waits for input. For longer work, it is better to install the program on one's own computer. The [wiki](https://github.com/Macaulay2/M2/wiki) of the project explains how to do this.
+
+Let us take a circle and a hyperbola and ask where they meet. The equations are
+
+$$
+x^2 + y^2 = 5 \quad \text{and} \quad xy = 2.
+$$
+
+```text
+i1 : R = QQ[x,y]
+
+o1 = R
+
+o1 : PolynomialRing
+
+i2 : I = ideal(x^2 + y^2 - 5, x*y - 2)
+
+             2    2
+o2 = ideal (x  + y  - 5, x*y - 2)
+
+o2 : Ideal of R
+
+i3 : dim I
+
+o3 = 0
+
+i4 : degree I
+
+o4 = 4
+
+i5 : netList decompose I
+
+     +--------------------+
+o5 = |ideal (y - 2, x - 1)|
+     +--------------------+
+     |ideal (y - 1, x - 2)|
+     +--------------------+
+     |ideal (y + 1, x + 2)|
+     +--------------------+
+     |ideal (y + 2, x + 1)|
+     +--------------------+
+```
+
+Let us read this slowly.
+
+- The lines with `i1`, `i2` and so on are the *input*. This is what we type. The lines with `o1`, `o2` are the *output*. A second line with `:` tells us what kind of object the output is.
+- `R = QQ[x,y]` is the polynomial ring $\mathbb{Q}[x, y].$ We always have to say first in which ring we work. The rational numbers are called `QQ`, and the integers `ZZ`.
+- `ideal(...)` is the ideal that is generated by the polynomials in the brackets. An equation $f = g$ is written as the polynomial $f - g.$ Multiplication needs a star: `x*y`.
+- `dim I` is $0,$ and this means that there are only finitely many solutions. `degree I` is $4,$ and this is their number. (If two solutions fall together, as when a line touches a circle, then such a point counts twice.)
+- `decompose I` finds the pieces. Here each piece is a single point. For example, the ideal $(y - 2, x - 1)$ is the point $(1, 2).$ The command `netList` only prints the list in a nice way.
+
+So the solutions are $(1, 2),$ $(2, 1),$ $(-2, -1)$ and $(-1, -2).$ With some patience, we could have found them by hand. But the computer does not care if the equations have degree $2$ or degree $5.$
+
+Three more things are useful from the beginning. A semicolon at the end of a line means that the result is not printed. Everything after `--` is a comment. And `help "decompose"` opens the documentation of a command, with examples.
+
+## The Dictionary
+
+Why does the computer talk about ideals all the time, when we want to know something about curves and points? Because an ideal is something that it can calculate with: a finite list of polynomials with exact coefficients. The translation between the two worlds is the heart of algebraic geometry.
+
+For an ideal $I \subseteq k[x_1, \ldots, x_n]$ let $V(I) \subseteq k^n$ be the set of all common zeros of the polynomials in $I.$ For a set $X \subseteq k^n$ let $I(X)$ be the ideal of all polynomials that are $0$ on $X.$
+
+:::theorem{title="Hilbert's Nullstellensatz"}
+Let $k$ be an algebraically closed field, such as $\mathbb{C},$ and let $I \subseteq k[x_1, \ldots, x_n]$ be an ideal. Then
+
+$$
+I(V(I)) = \sqrt{I},
+$$
+
+where $\sqrt{I}$ is the *radical* of $I,$ that is, the set of all polynomials $f$ such that some power $f^r$ is in $I.$
+:::
+
+A proof can be found in the fourth chapter of [[CLO15]](#clo15). For us, the theorem is a dictionary. Every question about sets of zeros has a translation into a question about ideals, and for each of them there is a command.
+
+| Geometry | Algebra | Macaulay2 |
+|---|---|---|
+| intersection of two sets | sum of the ideals | `I + J` |
+| union of two sets | intersection of the ideals | `intersect(I, J)` |
+| the pieces | minimal prime ideals | `decompose I` |
+| projection to fewer coordinates | elimination of variables | `eliminate` |
+| removing a piece | saturation | `saturate(I, J)` |
+| dimension | dimension of the quotient ring | `dim I` |
+
+We will go through this table in the next posts, line by line.
+
+## The First Experiment
+
+Now we make a complete experiment. All experiments in this series will follow the same steps.
+
+### The Question
+
+For every number $c$ we look at the curve
+
+$$
+y^2 = x^3 - 3x + c.
+$$
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={familyCubicsStill.src} />
+  <img
+    src={familyCubics.src}
+    alt="A curve changes with a number c. For large c it is one piece, then an oval separates from it, shrinks to a point and disappears"
+    width="720"
+    height="356"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. The curve $y^2 = x^3 - 3x + c$ for different values of $c.$*
+
+Most of these curves are smooth. *For which values of $c$ does the curve have a singular point?*
+
+### A Guess
+
+When $c$ becomes smaller, the curve gets thinner in one place, and then an oval separates from it. At this moment, the curve must cross itself. Later the oval becomes smaller and smaller, until it is only a point, and then it disappears. So there should be two special values. In the picture they seem to be close to $2$ and $-2.$
+
+### The Theory We Need
+
+:::theorem{title="Jacobian criterion for plane curves"}
+Let $f \in \mathbb{C}[x, y]$ be a polynomial without multiple factors. A point $p$ of the curve $f = 0$ is singular if and only if
+
+$$
+\frac{\partial f}{\partial x}(p) = 0 \quad \text{and} \quad \frac{\partial f}{\partial y}(p) = 0.
+$$
+:::
+
+This is quite natural. If one of the partial derivatives is not $0,$ then by the implicit function theorem the curve looks like the graph of a function near $p.$
+
+So we have three equations in $x,$ $y$ and $c$: the equation of the curve and the two derivatives. We are not interested in $x$ and $y,$ but only in the values of $c$ for which there is a solution. To *eliminate* $x$ and $y$ means to find all consequences of the three equations in which only $c$ occurs.
+
+### The Computation
+
+```text
+i1 : R = QQ[x,y,c];
+
+i2 : f = y^2 - (x^3 - 3*x + c);
+
+i3 : sing = ideal(f, diff(x,f), diff(y,f))
+
+               3    2               2
+o3 = ideal (- x  + y  + 3x - c, - 3x  + 3, 2y)
+
+o3 : Ideal of R
+
+i4 : E = eliminate({x,y}, sing)
+
+            2
+o4 = ideal(c  - 4)
+
+o4 : Ideal of R
+
+i5 : factor E_0
+
+o5 = (c - 2)(c + 2)
+
+o5 : Expression of class Product
+
+i6 : decompose sub(sing, c => 2)
+
+o6 = {ideal (y, x - 1)}
+
+o6 : List
+
+i7 : decompose sub(sing, c => -2)
+
+o7 = {ideal (y, x + 1)}
+
+o7 : List
+```
+
+### What We See
+
+The third line shows our three equations. In the fourth line, only one condition is left:
+
+$$
+c^2 - 4 = 0.
+$$
+
+So the special values are exactly $c = 2$ and $c = -2,$ as we have guessed. To be careful, we have put these values back into the equations. For $c = 2$ the singular point is $(1, 0),$ and there the curve crosses itself. For $c = -2$ it is $(-1, 0),$ and this is the point to which the oval has shrunk.
+
+We could also have looked at the polynomial $x^3 - 3x + c$ and asked when it has a double root. This leads to its *discriminant*, which is $108 - 27c^2 = -27(c^2 - 4).$ So there is a second way, and it gives the same answer. It is always good to have a second way.
+
+## What Can Go Wrong
+
+A computer answers exactly the question that we ask, and this is not always the question that we have in mind. Let us make the circle from the beginning smaller.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={circleHyperbolaStill.src} />
+  <img
+    src={circleHyperbola.src}
+    alt="A circle grows and shrinks around a hyperbola. When it is small they do not meet, and when it is large they meet in four points"
+    width="720"
+    height="364"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. The circle $x^2 + y^2 = c$ and the hyperbola $xy = 2$ for different values of $c.$*
+
+For $c < 4$ the circle and the hyperbola do not meet at all. What does the computer say for $c = 1$?
+
+```text
+i1 : R = QQ[x,y];
+
+i2 : J = ideal(x^2 + y^2 - 1, x*y - 2);
+
+o2 : Ideal of R
+
+i3 : degree J
+
+o3 = 4
+
+i4 : netList decompose J
+
+     +----------------------------+
+     |                 2    2     |
+o4 = |ideal (x*y - 2, x  + y  - 1)|
+     +----------------------------+
+```
+
+It still says that there are $4$ solutions! There is no mistake. The solutions are there, but they are complex numbers, and our picture only shows the real plane. The Nullstellensatz needs an algebraically closed field, and so the numbers that we get from the algebra are about *complex* solutions.
+
+The second answer is also surprising. There should be four points, but the list has only one entry. The reason is that we work over $\mathbb{Q}.$ The coordinates of the four points are not rational numbers, and over $\mathbb{Q}$ the four points cannot be separated from each other. For the same reason $x^2 + 1$ is irreducible over $\mathbb{Q},$ although it has two zeros in $\mathbb{C}.$
+
+So here are three rules for the laboratory:
+
+1. *Dimensions and degrees are about complex solutions, but the pieces depend on the field.*
+2. *The picture shows only the real points.* It is good for a guess, but it can hide something.
+3. *Whenever possible, check the answer in a second way.*
+
+## The Plan
+
+Every post will begin with a question. Here are the ones that I have in mind.
+
+1. Is this polynomial in the ideal? (Gröbner bases)
+2. What is the equation of this curve or surface? (elimination)
+3. What are the pieces? (primary decomposition)
+4. How big is it? (dimension, degree and the Hilbert polynomial)
+5. Where is it singular? (Jacobian ideals and saturation)
+6. How do two varieties meet? (Bézout's theorem and multiplicities)
+7. Can we remove a singularity? (blow-ups)
+8. What are the relations between the equations? (free resolutions)
+9. How many sections are there? (sheaves and cohomology)
+10. A larger problem from the beginning to the end.
+
+## Try It Yourself
+
+Here is the complete code of the first experiment, without the prompts `i1 :`, `i2 :` and so on. Copy it into Macaulay2 and change it.
+
+```text
+R = QQ[x,y,c]
+f = y^2 - (x^3 - 3*x + c)
+sing = ideal(f, diff(x,f), diff(y,f))
+E = eliminate({x,y}, sing)
+factor E_0
+decompose sub(sing, c => 2)
+decompose sub(sing, c => -2)
+```
+
+:::exercise
+Where do the circle $x^2 + y^2 = 25$ and the hyperbola $xy = 12$ meet? First find the answer by hand, and then with the computer.
+:::
+
+:::exercise
+For which values of $c$ is the curve $y^2 = x^3 + cx$ singular? What does it look like then?
+:::
+
+:::exercise
+For which values of $c$ is the curve $x^3 + y^3 + 1 = 3cxy$ singular? The command `factor` will give you a surprise. How many of the values are real?
+:::
+
+:::exercise
+Find the equation of the curve that is given by $x = t^2$ and $y = t^5.$ Can you guess it before you ask the computer?
+:::
+
+:::exercise
+Compare the outputs of `decompose ideal(x^2*y - x*y)` and `decompose ideal(x^2 + y^2)` over `QQ`. Which of the two answers would change over $\mathbb{C}$?
+:::
+
+All computations in this post were made with version 1.22 of Macaulay2. In other versions the output may look a little different.
+
+## References
+
+- <span id="bcp97">[BCP97]</span> W. Bosma, J. Cannon and C. Playoust, *The Magma algebra system. I. The user language*, J. Symbolic Comput. 24 (1997), 235–265.
+- <span id="clo15">[CLO15]</span> D. A. Cox, J. Little and D. O'Shea, *Ideals, Varieties, and Algorithms*, 4th ed., Undergraduate Texts in Mathematics, Springer, 2015.
+- <span id="dgps">[DGPS]</span> W. Decker, G.-M. Greuel, G. Pfister and H. Schönemann, *Singular, a computer algebra system for polynomial computations*, [singular.uni-kl.de](https://www.singular.uni-kl.de/).
+- <span id="gs">[GS]</span> D. R. Grayson and M. E. Stillman, *Macaulay2, a software system for research in algebraic geometry*, [macaulay2.com](https://macaulay2.com/).

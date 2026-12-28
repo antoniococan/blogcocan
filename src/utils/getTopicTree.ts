@@ -19,9 +19,16 @@ const customNames: Record<string, string> = {
   ai: "Artificial Intelligence",
   cpp: "C++",
   "cpp-pogramming": "C++ Programming",
+  "geometers-laboratory": "The Geometer’s Laboratory",
   "intro-algebraic-geometry": "Introduction to Algebraic Geometry",
   opengl: "OpenGL",
   phd: "PhD",
+};
+
+/** A second line below the name of a series, by the name of the series. */
+export const seriesSubtitles: Record<string, string> = {
+  "The Geometer’s Laboratory":
+    "Algebraic Geometry With Computer Algebra Systems",
 };
 
 export function formatTopicName(segment: string): string {
