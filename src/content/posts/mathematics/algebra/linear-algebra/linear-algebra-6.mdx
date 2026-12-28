@@ -14,7 +14,7 @@ draft: false
 
 ## Introduction
 
-In [Part 1](/blogcocan/posts/mathematics/algebra/linear-algebra/linear-algebra-1/) we noticed that a line through the origin needs one parameter and a plane needs two. In this post we make this precise. We show that all bases of a finite-dimensional vector space have the same length, call that length the dimension, and prove its basic properties. The main tools are the theorem from [Part 4](/blogcocan/posts/mathematics/algebra/linear-algebra/linear-algebra-4/) that independent lists are never longer than spanning lists, and the results on bases from [Part 5](/blogcocan/posts/mathematics/algebra/linear-algebra/linear-algebra-5/).
+In [](post:linear-algebra-1) we noticed that a line through the origin needs one parameter and a plane needs two. In this post we make this precise. We show that all bases of a finite-dimensional vector space have the same length, call that length the dimension, and prove its basic properties. The main tools are the [theorem](post:linear-algebra-4#theorem-length-of-independent-lists-length-of-spanning-lists) from [](post:linear-algebra-4) that independent lists are never longer than spanning lists, and the results on bases from [](post:linear-algebra-5).
 
 Throughout, $V$ is a vector space over a field $\mathbb{F}$.
 
@@ -25,7 +25,7 @@ Any two bases of a finite-dimensional vector space have the same length.
 :::
 
 :::proof
-Let $B_1$ and $B_2$ be bases of $V$. Then $B_1$ is linearly independent and $B_2$ spans $V$, so the length of $B_1$ is at most the length of $B_2$ by the theorem of Part 4. Swapping the roles of $B_1$ and $B_2$ gives the reverse inequality.
+Let $B_1$ and $B_2$ be bases of $V$. Then $B_1$ is linearly independent and $B_2$ spans $V$, so the length of $B_1$ is at most the length of $B_2$ by [](post:linear-algebra-4#theorem-length-of-independent-lists-length-of-spanning-lists). Swapping the roles of $B_1$ and $B_2$ gives the reverse inequality.
 :::
 
 This makes the following definition possible.
@@ -40,7 +40,7 @@ The **dimension** of a finite-dimensional vector space $V$, written $\dim V$, is
 - $\dim M_{m \times n}(\mathbb{F}) = mn$, since the matrices $E_{ij}$ form a basis.
 - $\dim \{0\} = 0$, since the empty list is a basis.
 - $\dim_{\mathbb{C}} \mathbb{C} = 1$ but $\dim_{\mathbb{R}} \mathbb{C} = 2$, with bases $1$ and $1, i$ respectively.
-- The plane $\{(x, y, z) \in \mathbb{F}^3 : x + y + z = 0\}$ has dimension $2$, using the basis $(1, 0, -1), (0, 1, -1)$ from Part 5.
+- The plane $\{(x, y, z) \in \mathbb{F}^3 : x + y + z = 0\}$ has dimension $2$, using the basis $(1, 0, -1), (0, 1, -1)$ from [](post:linear-algebra-5).
 :::
 
 :::remark
@@ -49,14 +49,14 @@ More generally, if $V$ is a complex vector space with basis $v_1, \dots, v_n$, t
 
 ## Lists of the Right Length
 
-The theorem from Part 4 can be restated in terms of dimension: if $\dim V = n$, then every linearly independent list has length at most $n$, and every spanning list has length at least $n$. When a list has length exactly $n$, half of the work of checking that it is a basis comes for free.
+[](post:linear-algebra-4#theorem-length-of-independent-lists-length-of-spanning-lists) can be restated in terms of dimension: if $\dim V = n$, then every linearly independent list has length at most $n$, and every spanning list has length at least $n$. When a list has length exactly $n$, half of the work of checking that it is a basis comes for free.
 
-:::proposition{title="Independent lists of the right length"}
+:::proposition{#proposition-independent-lists-of-the-right-length title="Independent lists of the right length"}
 Suppose $\dim V = n$. Every linearly independent list of length $n$ in $V$ is a basis of $V$.
 :::
 
 :::proof
-By Part 5, the list can be extended to a basis. Every basis has length $n$, so the extension adds no vectors, and the list is already a basis.
+By [](post:linear-algebra-5), the list can be extended to a basis. Every basis has length $n$, so the extension adds no vectors, and the list is already a basis.
 :::
 
 :::proposition{title="Spanning lists of the right length"}
@@ -64,7 +64,7 @@ Suppose $\dim V = n$. Every spanning list of length $n$ in $V$ is a basis of $V$
 :::
 
 :::proof
-By Part 5, the list can be reduced to a basis. Every basis has length $n$, so the reduction removes no vectors, and the list is already a basis.
+By [](post:linear-algebra-5), the list can be reduced to a basis. Every basis has length $n$, so the reduction removes no vectors, and the list is already a basis.
 :::
 
 :::example
@@ -76,29 +76,29 @@ The field matters here. Over $\mathbb{F}_{13}$, we have $6 \cdot (5, 7) = (30, 4
 :::example
 Let $U = \{p \in \mathcal{P}_3(\mathbb{R}) : p'(5) = 0\}$. We show that $1, (x - 5)^2, (x - 5)^3$ is a basis of $U$.
 
-Each of the three polynomials is in $U$. They have distinct degrees $0, 2, 3$, so they are linearly independent: in a vanishing linear combination, the coefficient of the highest-degree polynomial must be $0$, since nothing else contributes to that degree, and then the same argument applies to the rest. So $\dim U \geq 3$. On the other hand, $x \notin U$, so $U \neq \mathcal{P}_3(\mathbb{R})$, and by the next section, $\dim U < \dim \mathcal{P}_3(\mathbb{R}) = 4$. Hence $\dim U = 3$, and the list is a basis by the proposition on independent lists of the right length.
+Each of the three polynomials is in $U$. They have distinct degrees $0, 2, 3$, so they are linearly independent: in a vanishing linear combination, the coefficient of the highest-degree polynomial must be $0$, since nothing else contributes to that degree, and then the same argument applies to the rest. So $\dim U \geq 3$. On the other hand, $x \notin U$, so $U \neq \mathcal{P}_3(\mathbb{R})$, and by the next section, $\dim U < \dim \mathcal{P}_3(\mathbb{R}) = 4$. Hence $\dim U = 3$, and the list is a basis by the [proposition on independent lists of the right length](#proposition-independent-lists-of-the-right-length).
 :::
 
 ## Dimension of Subspaces
 
-:::proposition{title="Dimension of a subspace"}
+:::proposition{#proposition-dimension-of-a-subspace title="Dimension of a subspace"}
 Suppose $V$ is finite-dimensional and $U$ is a subspace of $V$. Then $\dim U \leq \dim V$, with equality if and only if $U = V$.
 :::
 
 :::proof
-By Part 4, $U$ is finite-dimensional, so it has a basis. That basis is linearly independent in $V$, so its length is at most $\dim V$. This proves $\dim U \leq \dim V$.
+By [](post:linear-algebra-4), $U$ is finite-dimensional, so it has a basis. That basis is linearly independent in $V$, so its length is at most $\dim V$. This proves $\dim U \leq \dim V$.
 
 If $\dim U = \dim V = n$, then a basis of $U$ is a linearly independent list of length $n$ in $V$, so it is a basis of $V$ by the previous section. In particular, it spans $V$, so $U = V$.
 :::
 
-We can now classify the subspaces of $\mathbb{R}^2$ and $\mathbb{R}^3$, as promised in [Part 3](/blogcocan/posts/mathematics/algebra/linear-algebra/linear-algebra-3/).
+We can now classify the subspaces of $\mathbb{R}^2$ and $\mathbb{R}^3$, as promised in [](post:linear-algebra-3).
 
 :::corollary{title="Subspaces of $\mathbb{R}^3$"}
 The subspaces of $\mathbb{R}^3$ are exactly $\{0\}$, the lines through the origin, the planes through the origin, and $\mathbb{R}^3$ itself.
 :::
 
 :::proof
-Let $U$ be a subspace, so $\dim U \in \{0, 1, 2, 3\}$. If $\dim U = 0$, then $U = \{0\}$. If $\dim U = 1$, then $U = \operatorname{span}(v) = \{tv\}$ for some $v \neq 0$, which is a line through the origin. If $\dim U = 2$, then $U = \operatorname{span}(u, v) = \{su + tv\}$ with $u, v$ independent, which is a plane through the origin. If $\dim U = 3$, then $U = \mathbb{R}^3$ by the previous proposition.
+Let $U$ be a subspace, so $\dim U \in \{0, 1, 2, 3\}$. If $\dim U = 0$, then $U = \{0\}$. If $\dim U = 1$, then $U = \operatorname{span}(v) = \{tv\}$ for some $v \neq 0$, which is a line through the origin. If $\dim U = 2$, then $U = \operatorname{span}(u, v) = \{su + tv\}$ with $u, v$ independent, which is a plane through the origin. If $\dim U = 3$, then $U = \mathbb{R}^3$ by [](#proposition-dimension-of-a-subspace).
 :::
 
 The same argument shows that the subspaces of $\mathbb{R}^2$ are $\{0\}$, the lines through the origin and $\mathbb{R}^2$.
@@ -107,7 +107,7 @@ The same argument shows that the subspaces of $\mathbb{R}^2$ are $\{0\}$, the li
 
 ![Two planes U1 and U2 through the origin in three-dimensional space, intersecting in a line](./linear-algebra-6-figures/dimension-two-planes.svg)
 
-*Figure 1. Two distinct planes $U_1, U_2$ through the origin in $\mathbb{R}^3$ meet in a line, and $U_1 + U_2 = \mathbb{R}^3$. The dimensions fit the formula below: $3 = 2 + 2 - 1$.*
+*Figure. Two distinct planes $U_1, U_2$ through the origin in $\mathbb{R}^3$ meet in a line, and $U_1 + U_2 = \mathbb{R}^3$. The dimensions fit the formula below: $3 = 2 + 2 - 1$.*
 
 :::theorem{title="Dimension of a sum"}
 Suppose $V$ is finite-dimensional and $U_1, U_2$ are subspaces of $V$. Then
@@ -169,7 +169,7 @@ The analogous formula for subspaces is false. Take three distinct lines $U_1, U_
 
 ## Dimension and Direct Sums
 
-:::proposition{title="Dimension of a direct sum"}
+:::proposition{#proposition-dimension-of-a-direct-sum title="Dimension of a direct sum"}
 Suppose $V$ is finite-dimensional and $U_1, \dots, U_m$ are subspaces of $V$. Then
 
 $$
@@ -182,10 +182,10 @@ with equality if and only if the sum is direct.
 :::proof
 Choose a basis of each $U_j$, and concatenate them into one list $L$. Its length is $\dim U_1 + \dots + \dim U_m$. It spans $U_1 + \dots + U_m$, since its span contains every $U_j$. So the inequality holds, since a spanning list can be reduced to a basis.
 
-Equality holds if and only if $L$ is a basis of the sum, that is, if and only if $L$ is linearly independent. A linear combination of $L$ that equals $0$ can be grouped as $u_1 + \dots + u_m = 0$, where $u_j \in U_j$ is the part coming from the basis of $U_j$. Since each of these bases is independent, $u_j = 0$ exactly when all of its coefficients are $0$. So $L$ is independent if and only if $0$ has only the trivial decomposition, which by the criterion in Part 3 means the sum is direct.
+Equality holds if and only if $L$ is a basis of the sum, that is, if and only if $L$ is linearly independent. A linear combination of $L$ that equals $0$ can be grouped as $u_1 + \dots + u_m = 0$, where $u_j \in U_j$ is the part coming from the basis of $U_j$. Since each of these bases is independent, $u_j = 0$ exactly when all of its coefficients are $0$. So $L$ is independent if and only if $0$ has only the trivial decomposition, which by the criterion in [](post:linear-algebra-3) means the sum is direct.
 :::
 
-For two subspaces, this agrees with the dimension formula: $U_1 + U_2$ is direct if and only if $\dim(U_1 \cap U_2) = 0$, that is, $U_1 \cap U_2 = \{0\}$, as we saw in Part 3.
+For two subspaces, this agrees with the dimension formula: $U_1 + U_2$ is direct if and only if $\dim(U_1 \cap U_2) = 0$, that is, $U_1 \cap U_2 = \{0\}$, as we saw in [](post:linear-algebra-3).
 
 :::corollary{title="Complements have complementary dimension"}
 If $V = U \oplus W$ is finite-dimensional, then $\dim W = \dim V - \dim U$.
@@ -199,7 +199,7 @@ In an infinite-dimensional space, any two bases have the same cardinality. The p
 
 ## What's Next
 
-This finishes the first arc of the series, on the structure of vector spaces. In Part 7 we start the second arc: **linear maps** between vector spaces, the maps that respect addition and scalar multiplication.
+This finishes the first arc of the series, on the structure of vector spaces. In [](post:linear-algebra-7) we start the second arc: **linear maps** between vector spaces, the maps that respect addition and scalar multiplication.
 
 ## Exercises
 

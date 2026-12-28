@@ -89,13 +89,13 @@ $$
 \dim V = \dim \ker T + \dim \operatorname{im} T = 0 + \dim W.
 $$
 
-Conversely, suppose $\dim V = \dim W = n$. Choose bases $v_1, \dots, v_n$ of $V$ and $w_1, \dots, w_n$ of $W$. By Part 7 there is a linear map $T : V \to W$ with $Tv_k = w_k$, namely
+Conversely, suppose $\dim V = \dim W = n$. Choose bases $v_1, \dots, v_n$ of $V$ and $w_1, \dots, w_n$ of $W$. By [](post:linear-algebra-7) there is a linear map $T : V \to W$ with $Tv_k = w_k$, namely
 
 $$
 T(c_1 v_1 + \dots + c_n v_n) = c_1 w_1 + \dots + c_n w_n.
 $$
 
-It is surjective, since its image contains the basis $w_1, \dots, w_n$. Since $\dim V = \dim W$, it is also injective (Part 8). So it is an isomorphism.
+It is surjective, since its image contains the basis $w_1, \dots, w_n$. Since $\dim V = \dim W$, it is also injective ([](post:linear-algebra-8)). So it is an isomorphism.
 :::
 
 :::corollary{title="Coordinates"}
@@ -112,18 +112,18 @@ is an isomorphism.
 - $\mathcal{P}_m(\mathbb{F}) \cong \mathbb{F}^{m + 1}$, via $a_0 + a_1 x + \dots + a_m x^m \mapsto (a_0, \dots, a_m)$.
 - $M_{m \times n}(\mathbb{F}) \cong \mathbb{F}^{mn}$, by listing the entries.
 - $\mathbb{C} \cong \mathbb{R}^2$ as real vector spaces, via $a + bi \mapsto (a, b)$.
-- $\mathcal{L}(V, W) \cong M_{m \times n}(\mathbb{F})$ when $\dim V = n$ and $\dim W = m$, via $T \mapsto \mathcal{M}(T)$ (Part 9).
+- $\mathcal{L}(V, W) \cong M_{m \times n}(\mathbb{F})$ when $\dim V = n$ and $\dim W = m$, via $T \mapsto \mathcal{M}(T)$ ([](post:linear-algebra-9)).
 :::
 
 :::remark{title="Isomorphic is not the same as identical"}
-Every $n$-dimensional space is isomorphic to $\mathbb{F}^n$, but the isomorphism depends on a choice of basis, and in most spaces there is no preferred basis. For example, the plane $\{x + y + z = 0\}$ in $\mathbb{R}^3$ is isomorphic to $\mathbb{R}^2$, but there is no natural way to say which vector in the plane corresponds to $(1, 0)$. This is why we work with abstract vector spaces rather than only with $\mathbb{F}^n$: many constructions are cleaner without coordinates, and choosing coordinates can hide what is going on. Isomorphisms that don't depend on choices are called **natural** or **canonical**. We will meet one in Part 12, between a finite-dimensional space and its double dual.
+Every $n$-dimensional space is isomorphic to $\mathbb{F}^n$, but the isomorphism depends on a choice of basis, and in most spaces there is no preferred basis. For example, the plane $\{x + y + z = 0\}$ in $\mathbb{R}^3$ is isomorphic to $\mathbb{R}^2$, but there is no natural way to say which vector in the plane corresponds to $(1, 0)$. This is why we work with abstract vector spaces rather than only with $\mathbb{F}^n$: many constructions are cleaner without coordinates, and choosing coordinates can hide what is going on. Isomorphisms that don't depend on choices are called **natural** or **canonical**. We will meet one in [](post:linear-algebra-12), between a finite-dimensional space and its double dual.
 :::
 
 ## Operators on Finite-Dimensional Spaces
 
-For an operator on a finite-dimensional space, the three conditions injective, surjective and invertible coincide. This is the corollary from Part 8, restated.
+For an operator on a finite-dimensional space, the three conditions injective, surjective and invertible coincide. This is [](post:linear-algebra-8#corollary-injective-is-equivalent-to-surjective-in-equal-dimensions), restated.
 
-:::theorem{title="Invertibility of operators"}
+:::theorem{#theorem-invertibility-of-operators title="Invertibility of operators"}
 Suppose $V$ is finite-dimensional and $T \in \mathcal{L}(V)$. The following are equivalent:
 
 1. $T$ is invertible;
@@ -149,7 +149,7 @@ This fails in infinite dimensions. On $\mathbb{F}^\infty$, let $B$ be the backwa
 A square matrix $A \in M_n(\mathbb{F})$ is **invertible** if there is $C \in M_n(\mathbb{F})$ with $AC = CA = I_n$. Then $C$ is unique, and we write $C = A^{-1}$.
 :::
 
-Via the correspondence between operators and matrices from Part 9, everything above translates to matrices:
+Via the correspondence between operators and matrices from [](post:linear-algebra-9), everything above translates to matrices:
 
 - If $T \in \mathcal{L}(V)$ and a basis is fixed, $T$ is invertible if and only if $\mathcal{M}(T)$ is, and $\mathcal{M}(T^{-1}) = \mathcal{M}(T)^{-1}$.
 - $(AC)^{-1} = C^{-1} A^{-1}$ for invertible $A, C$.
@@ -197,11 +197,11 @@ $$
 :::
 
 :::proof
-By the theorem on compositions in Part 9, $\mathcal{M}(I, \beta, \beta')\,\mathcal{M}(I, \beta', \beta) = \mathcal{M}(I \circ I, \beta', \beta') = I_n$, and similarly in the other order. The formula for coordinates is the theorem $\mathcal{M}(Tv) = \mathcal{M}(T)\mathcal{M}(v)$ of Part 9, applied to $T = I$.
+By the [theorem on compositions](post:linear-algebra-9#theorem-the-matrix-of-a-composition) in [](post:linear-algebra-9), $\mathcal{M}(I, \beta, \beta')\,\mathcal{M}(I, \beta', \beta) = \mathcal{M}(I \circ I, \beta', \beta') = I_n$, and similarly in the other order. The formula for coordinates is the [theorem](post:linear-algebra-9#theorem-matrices-act-on-coordinates) $\mathcal{M}(Tv) = \mathcal{M}(T)\mathcal{M}(v)$ of [](post:linear-algebra-9), applied to $T = I$.
 :::
 
 :::example
-In Part 5 we found that $v = (3, 1)$ has coordinates $(2, 1)$ with respect to $b_1 = (1, 1)$, $b_2 = (1, -1)$. Here
+In [](post:linear-algebra-5) we found that $v = (3, 1)$ has coordinates $(2, 1)$ with respect to $b_1 = (1, 1)$, $b_2 = (1, -1)$. Here
 
 $$
 Q = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}, \qquad Q^{-1} = \frac12 \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix},
@@ -212,7 +212,7 @@ and indeed $Q^{-1} \begin{pmatrix} 3 \\ 1 \end{pmatrix} = \frac12 \begin{pmatrix
 
 Note the direction: $Q$ has the *new* basis vectors as its columns, but it converts *new* coordinates into *old* ones. To go from old coordinates to new ones, we need $Q^{-1}$.
 
-:::theorem{title="Change of basis for operators"}
+:::theorem{#theorem-change-of-basis-for-operators title="Change of basis for operators"}
 Let $T \in \mathcal{L}(V)$, and let $Q$ be the change-of-basis matrix from $\beta'$ to $\beta$. Then
 
 $$
@@ -221,7 +221,7 @@ $$
 :::
 
 :::proof
-Write $T = I \circ T \circ I$ and apply the theorem on compositions, with the bases $\beta', \beta, \beta, \beta'$:
+Write $T = I \circ T \circ I$ and apply the [theorem on compositions](post:linear-algebra-9#theorem-the-matrix-of-a-composition), with the bases $\beta', \beta, \beta, \beta'$:
 
 $$
 \mathcal{M}(T, \beta', \beta') = \mathcal{M}(I, \beta, \beta')\,\mathcal{M}(T, \beta, \beta)\,\mathcal{M}(I, \beta', \beta) = Q^{-1}\,\mathcal{M}_\beta(T)\,Q.
@@ -232,16 +232,16 @@ Reading the right-hand side from right to left: convert new coordinates to old o
 
 ![A reflection across the line y = x drawn twice: in the standard grid it swaps e1 and e2, and in the grid of b1 = (1, 1), b2 = (1, -1) it fixes b1 and flips b2](./linear-algebra-10-figures/change-of-basis-reflection.svg)
 
-*Figure 1. The reflection $T$ across the line $y = x$. In the standard basis it swaps $e_1$ and $e_2$, so its matrix is $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. In the basis $b_1, b_2$ it fixes $b_1$ and sends $b_2$ to $-b_2$, so its matrix is $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$.*
+*Figure. The reflection $T$ across the line $y = x$. In the standard basis it swaps $e_1$ and $e_2$, so its matrix is $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. In the basis $b_1, b_2$ it fixes $b_1$ and sends $b_2$ to $-b_2$, so its matrix is $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$.*
 
 :::example
-For the reflection in Figure 1 (the operator from Part 9), with $A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and $Q$ as above,
+For the reflection in [](#figure-change-of-basis-reflection) (the operator from [](post:linear-algebra-9)), with $A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and $Q$ as above,
 
 $$
 Q^{-1} A Q = \frac12 \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix} = \frac12 \begin{pmatrix} 2 & 0 \\ 0 & -2 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix},
 $$
 
-which is the matrix we found directly in Part 9. (Over $\mathbb{F}_2$ this computation fails, since $Q$ is not invertible there.)
+which is the matrix we found directly in [](post:linear-algebra-9). (Over $\mathbb{F}_2$ this computation fails, since $Q$ is not invertible there.)
 :::
 
 The same argument handles maps between two different spaces.
@@ -260,14 +260,14 @@ $$
 Two matrices $A, B \in M_n(\mathbb{F})$ are **similar** if there is an invertible $Q \in M_n(\mathbb{F})$ with $B = Q^{-1} A Q$.
 :::
 
-Similarity is an equivalence relation (Exercise 5). The change-of-basis theorem says that the matrices of one operator with respect to different bases are similar. The converse holds too.
+Similarity is an equivalence relation (Exercise 5). The [change-of-basis theorem](#theorem-change-of-basis-for-operators) says that the matrices of one operator with respect to different bases are similar. The converse holds too.
 
 :::proposition{title="Similar matrices represent the same operator"}
 $A, B \in M_n(\mathbb{F})$ are similar if and only if there is an operator $T$ on an $n$-dimensional space and two bases $\beta, \beta'$ with $\mathcal{M}_\beta(T) = A$ and $\mathcal{M}_{\beta'}(T) = B$.
 :::
 
 :::proof
-One direction is the change-of-basis theorem. Conversely, suppose $B = Q^{-1}AQ$. Let $T$ be the operator $x \mapsto Ax$ on $\mathbb{F}^n$, let $\beta$ be the standard basis, and let $\beta'$ be the columns of $Q$. These form a basis since $Q$ is invertible. Then $Q$ is the change-of-basis matrix from $\beta'$ to $\beta$, so $\mathcal{M}_{\beta'}(T) = Q^{-1}AQ = B$.
+One direction is the [change-of-basis theorem](#theorem-change-of-basis-for-operators). Conversely, suppose $B = Q^{-1}AQ$. Let $T$ be the operator $x \mapsto Ax$ on $\mathbb{F}^n$, let $\beta$ be the standard basis, and let $\beta'$ be the columns of $Q$. These form a basis since $Q$ is invertible. Then $Q$ is the change-of-basis matrix from $\beta'$ to $\beta$, so $\mathcal{M}_{\beta'}(T) = Q^{-1}AQ = B$.
 :::
 
 So a similarity class of matrices is the same thing as an operator, viewed through all possible bases. A property of matrices that is the same for similar matrices is called a **similarity invariant**. Such properties are really properties of the operator. Two examples:
@@ -285,7 +285,7 @@ One of the main goals of the rest of the series is to find, for each operator, a
 
 ## What's Next
 
-In Part 11 we build new vector spaces out of old ones: **products** $V \times W$ and **quotients** $V/U$. We will prove the first isomorphism theorem, $V / \ker T \cong \operatorname{im} T$.
+In [](post:linear-algebra-11) we build new vector spaces out of old ones: **products** $V \times W$ and **quotients** $V/U$. We will prove the [first isomorphism theorem](post:linear-algebra-11#theorem-first-isomorphism-theorem), $V / \ker T \cong \operatorname{im} T$.
 
 ## Exercises
 
@@ -297,4 +297,4 @@ In Part 11 we build new vector spaces out of old ones: **products** $V \times W$
 6. Show that $I_2$ and $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ have the same rank and trace but are not similar. Show that $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ is not similar to any diagonal matrix. *Hint:* first show that the only matrix similar to $I_2$ is $I_2$.
 7. Show that $\mathcal{L}(\mathbb{F}, V) \cong V$ for every vector space $V$, using a map that doesn't depend on any choices.
 8. Show that $\mathbb{C}^n \cong \mathbb{R}^{2n}$ as real vector spaces.
-9. Show that there is no $A, B \in M_n(\mathbb{R})$ with $AB - BA = I_n$. Compare with $DM - MD = I$ on $\mathcal{P}(\mathbb{R})$ from Part 7.
+9. Show that there is no $A, B \in M_n(\mathbb{R})$ with $AB - BA = I_n$. Compare with $DM - MD = I$ on $\mathcal{P}(\mathbb{R})$ from [](post:linear-algebra-7).

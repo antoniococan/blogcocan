@@ -14,7 +14,7 @@ draft: false
 
 ## Introduction
 
-In [Part 1](https://antoniococan.github.io/blogcocan/posts/mathematics/schemes/schemes-1/) we started building the spectrum of a ring $A.$ Thus far this is a set $\operatorname{Spec} A$ which is the collection of all prime ideals of $A.$
+In [](post:schemes-1) we started building the spectrum of a ring $A.$ Thus far this is a set $\operatorname{Spec} A$ which is the collection of all prime ideals of $A.$
 
 In this post we will place a topology onto $\operatorname{Spec} A,$ known as the *Zariski topology*. For motivation, let us consider as analogy the case when we are solving a system of polynomials $f_1, \ldots, f_r \in k[x_1, \ldots, x_n]$ over an algebraically closed field $k.$ In this setting, a closed subset of $k^n$ is the set of all points such that $f_1 = \ldots = f_r = 0.$
 
@@ -191,7 +191,7 @@ In particular, by 2. the base of distinguished open sets is closed under finite 
 
 For a subset $Y \subseteq \operatorname{Spec} A$ we write $\mathbb{I}(Y) := \bigcap_{\mathfrak{p} \in Y} \mathfrak{p}$ for the ideal of functions vanishing on all of $Y.$
 
-:::lemma
+:::lemma{#lemma-zariski-closure}
 
 Let $Y \subseteq \operatorname{Spec} A.$ The Zariski closure of $Y$ is $\overline{Y} = \mathbb{V}(\mathbb{I}(Y)).$
 
@@ -207,7 +207,7 @@ Every $\mathfrak{p} \in Y$ contains $\mathbb{I}(Y),$ so $Y \subseteq \mathbb{V}(
 
 Recall that for a ring homomorphism $\varphi \colon A \rightarrow B$ we have a map of sets $\operatorname{Spec}_{\varphi} \colon \operatorname{Spec} B \rightarrow \operatorname{Spec} A,$ $\mathfrak{q} \mapsto \varphi^{-1}(\mathfrak{q}).$ We are now going to show that $\operatorname{Spec}_{\varphi}$ is continuous in the Zariski topology.
 
-:::proposition
+:::proposition{#proposition-preimages-and-images}
 
 Let $\varphi \colon A \rightarrow B$ be a ring homomorphism.
 
@@ -241,7 +241,7 @@ Let $\varphi \colon A \rightarrow B$ be a ring homomorphism.
 
    which is the first equality. Similarly $f \notin \varphi^{-1}(\mathfrak{q})$ if and only if $\varphi(f) \notin \mathfrak{q},$ which is the second.
 
-2. By the previous lemma, the left hand side is $\mathbb{V}(\mathfrak{c})$ with
+2. By [](#lemma-zariski-closure), the left hand side is $\mathbb{V}(\mathfrak{c})$ with
 
    $$
    \mathfrak{c} = \bigcap_{\mathfrak{q} \supseteq \mathfrak{b}} \varphi^{-1}(\mathfrak{q}) = \varphi^{-1} \Big( \bigcap_{\mathfrak{q} \supseteq \mathfrak{b}} \mathfrak{q} \Big) = \varphi^{-1}(\sqrt{\mathfrak{b}}),
@@ -251,7 +251,7 @@ Let $\varphi \colon A \rightarrow B$ be a ring homomorphism.
 
 :::
 
-:::corollary
+:::corollary{#corollary-continuity}
 
 Let $\varphi \colon A \rightarrow B$ be a ring homomorphism. Then $\operatorname{Spec}_{\varphi} \colon \operatorname{Spec} B \rightarrow \operatorname{Spec} A$ is continuous with respect to the Zariski topologies.
 
@@ -259,15 +259,15 @@ Let $\varphi \colon A \rightarrow B$ be a ring homomorphism. Then $\operatorname
 
 :::proof
 
-*Via preimages.* By 1. of the proposition, the preimage of every closed set $\mathbb{V}(\mathfrak{a})$ is the closed set $\mathbb{V}(\langle \varphi(\mathfrak{a}) \rangle).$ Equivalently, the preimage of every basic open set $\mathbb{D}(f)$ is the basic open set $\mathbb{D}(\varphi(f)),$ and since every open set is a union of basic open sets, preimages of open sets are open.
+*Via preimages.* By 1. of [](#proposition-preimages-and-images), the preimage of every closed set $\mathbb{V}(\mathfrak{a})$ is the closed set $\mathbb{V}(\langle \varphi(\mathfrak{a}) \rangle).$ Equivalently, the preimage of every basic open set $\mathbb{D}(f)$ is the basic open set $\mathbb{D}(\varphi(f)),$ and since every open set is a union of basic open sets, preimages of open sets are open.
 
-*Via images.* A map $g \colon X \rightarrow Y$ of topological spaces is continuous if and only if $g(\overline{Z}) \subseteq \overline{g(Z)}$ for all subsets $Z \subseteq X.$ Let $Z \subseteq \operatorname{Spec} B$ and put $\mathfrak{b} := \mathbb{I}(Z),$ so that $\overline{Z} = \mathbb{V}(\mathfrak{b})$ by the lemma. On the one hand, by 2. of the proposition,
+*Via images.* A map $g \colon X \rightarrow Y$ of topological spaces is continuous if and only if $g(\overline{Z}) \subseteq \overline{g(Z)}$ for all subsets $Z \subseteq X.$ Let $Z \subseteq \operatorname{Spec} B$ and put $\mathfrak{b} := \mathbb{I}(Z),$ so that $\overline{Z} = \mathbb{V}(\mathfrak{b})$ by [](#lemma-zariski-closure). On the one hand, by 2. of [](#proposition-preimages-and-images),
 
 $$
 \operatorname{Spec}_{\varphi}(\overline{Z}) \subseteq \overline{\operatorname{Spec}_{\varphi}(\mathbb{V}(\mathfrak{b}))} = \mathbb{V}(\varphi^{-1}(\mathfrak{b})).
 $$
 
-On the other hand, by the lemma again,
+On the other hand, by [](#lemma-zariski-closure) again,
 
 $$
 \mathbb{I}(\operatorname{Spec}_{\varphi}(Z)) = \bigcap_{\mathfrak{q} \in Z} \varphi^{-1}(\mathfrak{q}) = \varphi^{-1} \Big( \bigcap_{\mathfrak{q} \in Z} \mathfrak{q} \Big) = \varphi^{-1}(\mathfrak{b}), \qquad \text{so} \qquad \overline{\operatorname{Spec}_{\varphi}(Z)} = \mathbb{V}(\varphi^{-1}(\mathfrak{b})).
@@ -279,7 +279,7 @@ Together, $\operatorname{Spec}_{\varphi}(\overline{Z}) \subseteq \overline{\oper
 
 ## Quotients And Localizations
 
-Recall from [Part 1](https://antoniococan.github.io/blogcocan/posts/mathematics/schemes/schemes-1/) the two basic examples of the map $\operatorname{Spec}_{\varphi}.$
+Recall from [](post:schemes-1) the two basic examples of the map $\operatorname{Spec}_{\varphi}.$
 
 1. *Quotients.* Let $\mathfrak{a} \subseteq A$ be an ideal and $\pi \colon A \rightarrow A/\mathfrak{a},$ $a \mapsto \bar a = a + \mathfrak{a},$ the quotient map. Then
 
@@ -287,7 +287,7 @@ Recall from [Part 1](https://antoniococan.github.io/blogcocan/posts/mathematics/
    \operatorname{Spec}_{\pi} \colon \operatorname{Spec} A/\mathfrak{a} \rightarrow \operatorname{Spec} A, \qquad \mathfrak{q} \mapsto \pi^{-1}(\mathfrak{q}),
    $$
 
-   is exactly the first map in the correspondence theorem for quotients. It is injective with image $\{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{a} \subseteq \mathfrak{p} \} = \mathbb{V}(\mathfrak{a}).$
+   is exactly the first map in the [correspondence theorem for quotients](post:schemes-1#proposition-correspondence-theorem-for-quotients). It is injective with image $\{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{a} \subseteq \mathfrak{p} \} = \mathbb{V}(\mathfrak{a}).$
 
 2. *Localizations.* Let $S \subseteq A$ be a multiplicative subset and $\iota \colon A \rightarrow S^{-1}A,$ $a \mapsto a/1,$ the localization map. Then
 
@@ -295,17 +295,17 @@ Recall from [Part 1](https://antoniococan.github.io/blogcocan/posts/mathematics/
    \operatorname{Spec}_{\iota} \colon \operatorname{Spec} S^{-1}A \rightarrow \operatorname{Spec} A, \qquad \mathfrak{q} \mapsto \iota^{-1}(\mathfrak{q}),
    $$
 
-   is exactly the first map in the correspondence theorem for localizations. It is injective with image $\{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \}.$
+   is exactly the first map in the [correspondence theorem for localizations](post:schemes-1#proposition-correspondence-theorem-for-localizations). It is injective with image $\{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \}.$
 
    The most important case is $S = A \setminus \mathfrak{p}$ for a prime ideal $\mathfrak{p},$ where we write $A_{\mathfrak{p}} := S^{-1}A.$ A prime ideal is disjoint from $A \setminus \mathfrak{p}$ if and only if it is contained in $\mathfrak{p},$ so the image of $\operatorname{Spec}_{\iota}$ is $\{ \mathfrak{p}' \in \operatorname{Spec} A : \mathfrak{p}' \subseteq \mathfrak{p} \}.$
 
-In Part 1 these were statements about *sets*. Now that $\operatorname{Spec}$ carries a topology, we upgrade them to statements about *topological spaces*: $\operatorname{Spec} A/\mathfrak{a}$ is not merely in bijection with $\mathbb{V}(\mathfrak{a}),$ it *is* $\mathbb{V}(\mathfrak{a})$ as a topological space, and similarly for $S^{-1}A.$
+In [](post:schemes-1) these were statements about *sets*. Now that $\operatorname{Spec}$ carries a topology, we upgrade them to statements about *topological spaces*: $\operatorname{Spec} A/\mathfrak{a}$ is not merely in bijection with $\mathbb{V}(\mathfrak{a}),$ it *is* $\mathbb{V}(\mathfrak{a})$ as a topological space, and similarly for $S^{-1}A.$
 
 Recall that if $Y \subseteq X$ is a subset of a topological space, the *subspace topology* on $Y$ has as closed sets the sets $C \cap Y$ with $C \subseteq X$ closed. A map $g \colon X' \rightarrow X$ is a *homeomorphism onto its image* if it is a homeomorphism $X' \rightarrow g(X')$ when $g(X')$ carries the subspace topology. If $g$ is injective and continuous, this holds if and only if $g$ maps closed sets of $X'$ to closed sets of $g(X').$
 
 The key point is that, for quotients and localizations, an ideal of the target ring is determined by its preimage in $A.$
 
-:::lemma
+:::lemma{#lemma-ideals-of-quotients-and-localizations}
 
 Let $\varphi \colon A \rightarrow B$ be either the quotient map $\pi \colon A \rightarrow A/\mathfrak{a}$ or the localization map $\iota \colon A \rightarrow S^{-1}A.$
 
@@ -331,7 +331,7 @@ The first statement of the next proposition says that the passage from $A$ to $A
 
 The second statement says that the passage from $A$ to $A_{\mathfrak{p}}$ cuts out all prime ideals except those contained in $\mathfrak{p}.$
 
-:::proposition
+:::proposition{#proposition-homeomorphisms-onto-the-image}
 
 Let $A$ be a ring.
 
@@ -345,7 +345,7 @@ Let $A$ be a ring.
 
 :::proof
 
-Let $\varphi$ be $\pi$ or $\iota.$ By Part 1, $\operatorname{Spec}_{\varphi}$ is injective with the stated image, and by the corollary of the previous section it is continuous. It remains to show that $\operatorname{Spec}_{\varphi}$ maps closed sets to closed sets of its image. We claim that for every ideal $\mathfrak{b} \subseteq B$
+Let $\varphi$ be $\pi$ or $\iota.$ By [](post:schemes-1), $\operatorname{Spec}_{\varphi}$ is injective with the stated image, and by [](#corollary-continuity) it is continuous. It remains to show that $\operatorname{Spec}_{\varphi}$ maps closed sets to closed sets of its image. We claim that for every ideal $\mathfrak{b} \subseteq B$
 
 $$
 \operatorname{Spec}_{\varphi}(\mathbb{V}(\mathfrak{b})) = \mathbb{V}(\varphi^{-1}(\mathfrak{b})) \cap \operatorname{Im}(\operatorname{Spec}_{\varphi}),
@@ -353,13 +353,13 @@ $$
 
 which is closed in the image by definition of the subspace topology.
 
-For $\subseteq$: if $\mathfrak{q} \supseteq \mathfrak{b},$ then $\varphi^{-1}(\mathfrak{q}) \supseteq \varphi^{-1}(\mathfrak{b}).$ For $\supseteq$: let $\mathfrak{p} = \varphi^{-1}(\mathfrak{q})$ be a point of the image with $\mathfrak{p} \supseteq \varphi^{-1}(\mathfrak{b}).$ By 2. of the lemma, $\mathfrak{q} \supseteq \mathfrak{b},$ so $\mathfrak{p} \in \operatorname{Spec}_{\varphi}(\mathbb{V}(\mathfrak{b})).$
+For $\subseteq$: if $\mathfrak{q} \supseteq \mathfrak{b},$ then $\varphi^{-1}(\mathfrak{q}) \supseteq \varphi^{-1}(\mathfrak{b}).$ For $\supseteq$: let $\mathfrak{p} = \varphi^{-1}(\mathfrak{q})$ be a point of the image with $\mathfrak{p} \supseteq \varphi^{-1}(\mathfrak{b}).$ By 2. of [](#lemma-ideals-of-quotients-and-localizations), $\mathfrak{q} \supseteq \mathfrak{b},$ so $\mathfrak{p} \in \operatorname{Spec}_{\varphi}(\mathbb{V}(\mathfrak{b})).$
 
 In the quotient case we even have $\varphi^{-1}(\mathfrak{b}) \supseteq \pi^{-1}(0) = \mathfrak{a},$ so $\mathbb{V}(\pi^{-1}(\mathfrak{b})) \subseteq \mathbb{V}(\mathfrak{a})$ and $\operatorname{Spec}_{\pi}(\mathbb{V}(\mathfrak{b})) = \mathbb{V}(\pi^{-1}(\mathfrak{b}))$ is closed in $\operatorname{Spec} A$ itself.
 
 :::
 
-Compare this with 2. of the proposition in the previous section: for an arbitrary $\varphi$ we only know that the *closure* of $\operatorname{Spec}_{\varphi}(\mathbb{V}(\mathfrak{b}))$ is $\mathbb{V}(\varphi^{-1}(\mathfrak{b})).$ For quotients and localizations no closure is needed, up to intersecting with the image.
+Compare this with 2. of [](#proposition-preimages-and-images): for an arbitrary $\varphi$ we only know that the *closure* of $\operatorname{Spec}_{\varphi}(\mathbb{V}(\mathfrak{b}))$ is $\mathbb{V}(\varphi^{-1}(\mathfrak{b})).$ For quotients and localizations no closure is needed, up to intersecting with the image.
 
 We can think of the two operations as filters on the prime ideals of $A$:
 
@@ -368,7 +368,7 @@ We can think of the two operations as filters on the prime ideals of $A$:
 
 Doing both keeps the prime ideals in between.
 
-:::proposition
+:::proposition{#proposition-localize-and-divide}
 
 Let $\mathfrak{q} \subseteq \mathfrak{p}$ be prime ideals of $A.$
 
@@ -392,13 +392,13 @@ Let $\mathfrak{q} \subseteq \mathfrak{p}$ be prime ideals of $A.$
 
 1. Exercise. (Check that the map is well defined, using that $\bar s \notin \mathfrak{p}/\mathfrak{q}$ for $s \notin \mathfrak{p},$ and write down the inverse $\bar a / \bar s \mapsto a/s + \mathfrak{q}A_{\mathfrak{p}}.$)
 
-2. By 1. of the previous proposition, applied to the ring $A_{\mathfrak{p}}$ and its ideal $\mathfrak{q}A_{\mathfrak{p}},$ the space $\operatorname{Spec} A_{\mathfrak{p}}/\mathfrak{q}A_{\mathfrak{p}}$ is homeomorphic to $\mathbb{V}(\mathfrak{q}A_{\mathfrak{p}}) \subseteq \operatorname{Spec} A_{\mathfrak{p}}.$ By 2. of the previous proposition, $\operatorname{Spec}_{\iota}$ identifies $\operatorname{Spec} A_{\mathfrak{p}}$ with the primes $\mathfrak{r} \subseteq \mathfrak{p}.$ By 1. of the lemma, every prime of $A_{\mathfrak{p}}$ is of the form $\mathfrak{r}A_{\mathfrak{p}}$ with $\mathfrak{r} = \iota^{-1}(\mathfrak{r}A_{\mathfrak{p}}),$ and by Part 1 also $\iota^{-1}(\mathfrak{q}A_{\mathfrak{p}}) = \mathfrak{q}.$ So a prime $\mathfrak{r}A_{\mathfrak{p}}$ contains $\mathfrak{q}A_{\mathfrak{p}}$ if and only if $\mathfrak{r} = \iota^{-1}(\mathfrak{r}A_{\mathfrak{p}}) \supseteq \iota^{-1}(\mathfrak{q}A_{\mathfrak{p}}) = \mathfrak{q},$ by 2. of the lemma. Since a homeomorphism restricts to a homeomorphism between corresponding subspaces, the claim follows.
+2. By 1. of [](#proposition-homeomorphisms-onto-the-image), applied to the ring $A_{\mathfrak{p}}$ and its ideal $\mathfrak{q}A_{\mathfrak{p}},$ the space $\operatorname{Spec} A_{\mathfrak{p}}/\mathfrak{q}A_{\mathfrak{p}}$ is homeomorphic to $\mathbb{V}(\mathfrak{q}A_{\mathfrak{p}}) \subseteq \operatorname{Spec} A_{\mathfrak{p}}.$ By 2. of [](#proposition-homeomorphisms-onto-the-image), $\operatorname{Spec}_{\iota}$ identifies $\operatorname{Spec} A_{\mathfrak{p}}$ with the primes $\mathfrak{r} \subseteq \mathfrak{p}.$ By 1. of [](#lemma-ideals-of-quotients-and-localizations), every prime of $A_{\mathfrak{p}}$ is of the form $\mathfrak{r}A_{\mathfrak{p}}$ with $\mathfrak{r} = \iota^{-1}(\mathfrak{r}A_{\mathfrak{p}}),$ and by [](post:schemes-1) also $\iota^{-1}(\mathfrak{q}A_{\mathfrak{p}}) = \mathfrak{q}.$ So a prime $\mathfrak{r}A_{\mathfrak{p}}$ contains $\mathfrak{q}A_{\mathfrak{p}}$ if and only if $\mathfrak{r} = \iota^{-1}(\mathfrak{r}A_{\mathfrak{p}}) \supseteq \iota^{-1}(\mathfrak{q}A_{\mathfrak{p}}) = \mathfrak{q},$ by 2. of the lemma. Since a homeomorphism restricts to a homeomorphism between corresponding subspaces, the claim follows.
 
 :::
 
 For $\mathfrak{q} = \mathfrak{p}$ only a single prime ideal survives, and we recover the residue field.
 
-:::corollary
+:::corollary{#corollary-residue-field}
 
 Let $\mathfrak{p} \subset A$ be a prime ideal. Then $A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}}$ is a field, and
 
@@ -412,9 +412,9 @@ In particular, $A_{\mathfrak{p}}$ is a local ring with maximal ideal $\mathfrak{
 
 :::proof
 
-By 1. of the previous proposition with $\mathfrak{q} = \mathfrak{p}$ we have $A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}} \cong (A/\mathfrak{p})_{\mathfrak{p}/\mathfrak{p}}.$ Now $\mathfrak{p}/\mathfrak{p} = 0$ in the integral domain $A/\mathfrak{p},$ and the elements $\bar s$ with $s \notin \mathfrak{p}$ are exactly the nonzero elements of $A/\mathfrak{p}.$ Localizing an integral domain at all nonzero elements gives its field of fractions, so $(A/\mathfrak{p})_{\mathfrak{p}/\mathfrak{p}} = \operatorname{Frac} A/\mathfrak{p}.$
+By 1. of [](#proposition-localize-and-divide) with $\mathfrak{q} = \mathfrak{p}$ we have $A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}} \cong (A/\mathfrak{p})_{\mathfrak{p}/\mathfrak{p}}.$ Now $\mathfrak{p}/\mathfrak{p} = 0$ in the integral domain $A/\mathfrak{p},$ and the elements $\bar s$ with $s \notin \mathfrak{p}$ are exactly the nonzero elements of $A/\mathfrak{p}.$ Localizing an integral domain at all nonzero elements gives its field of fractions, so $(A/\mathfrak{p})_{\mathfrak{p}/\mathfrak{p}} = \operatorname{Frac} A/\mathfrak{p}.$
 
-For the last statement: by 1. of the lemma, every prime ideal of $A_{\mathfrak{p}}$ is of the form $\mathfrak{r}A_{\mathfrak{p}}$ with $\mathfrak{r} = \iota^{-1}(\mathfrak{r}A_{\mathfrak{p}}) \subseteq \mathfrak{p},$ hence contained in $\mathfrak{p}A_{\mathfrak{p}}.$ So $\mathfrak{p}A_{\mathfrak{p}}$ is the unique maximal ideal, and the quotient by it is $\kappa(\mathfrak{p})$ as just shown.
+For the last statement: by 1. of [](#lemma-ideals-of-quotients-and-localizations), every prime ideal of $A_{\mathfrak{p}}$ is of the form $\mathfrak{r}A_{\mathfrak{p}}$ with $\mathfrak{r} = \iota^{-1}(\mathfrak{r}A_{\mathfrak{p}}) \subseteq \mathfrak{p},$ hence contained in $\mathfrak{p}A_{\mathfrak{p}}.$ So $\mathfrak{p}A_{\mathfrak{p}}$ is the unique maximal ideal, and the quotient by it is $\kappa(\mathfrak{p})$ as just shown.
 
 :::
 
@@ -460,7 +460,7 @@ For the last statement: by 1. of the lemma, every prime ideal of $A_{\mathfrak{p
 
      of length $4.$ Geometrically: nothing irreducible fits strictly between a surface and a curve. So $\operatorname{Spec} A_{\mathfrak{p}}/\mathfrak{q}A_{\mathfrak{p}}$ has exactly two points, the sphere and the circle.
 
-   - *The residue field: $\mathfrak{q} = \mathfrak{p}.$* Only the single point $\mathfrak{p}$ survives, and by the corollary
+   - *The residue field: $\mathfrak{q} = \mathfrak{p}.$* Only the single point $\mathfrak{p}$ survives, and by [](#corollary-residue-field)
 
      $$
      \kappa(\mathfrak{p}) = A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}} \cong \operatorname{Frac} A/\mathfrak{p} \cong \operatorname{Frac} \mathbb{R}[x, y]/\langle x^2 + y^2 - 1 \rangle,
@@ -486,7 +486,7 @@ $$
 
 since $\epsilon^2 = 0$. Uniqueness holds because a nonzero polynomial of degree at most $1$ cannot be divisible by $\epsilon^2$.
 
-We compute $\operatorname{Spec} k[\epsilon]/(\epsilon^2)$. By the correspondence theorem for quotients, its prime ideals correspond to the prime ideals of $k[\epsilon]$ containing $\epsilon^2$. Since $k[\epsilon]$ is a principal ideal domain, its prime ideals are $\langle 0 \rangle$ and $\langle g \rangle$ with $g$ irreducible. The ideal $\langle 0 \rangle$ does not contain $\epsilon^2$, and $\epsilon^2 \in \langle g \rangle$ means $g \mid \epsilon^2$, which forces $g = \epsilon$ up to a unit. Hence
+We compute $\operatorname{Spec} k[\epsilon]/(\epsilon^2)$. By the [correspondence theorem for quotients](post:schemes-1#proposition-correspondence-theorem-for-quotients), its prime ideals correspond to the prime ideals of $k[\epsilon]$ containing $\epsilon^2$. Since $k[\epsilon]$ is a principal ideal domain, its prime ideals are $\langle 0 \rangle$ and $\langle g \rangle$ with $g$ irreducible. The ideal $\langle 0 \rangle$ does not contain $\epsilon^2$, and $\epsilon^2 \in \langle g \rangle$ means $g \mid \epsilon^2$, which forces $g = \epsilon$ up to a unit. Hence
 
 $$
 \operatorname{Spec} k[\epsilon]/(\epsilon^2) = \{ \langle \epsilon \rangle \},

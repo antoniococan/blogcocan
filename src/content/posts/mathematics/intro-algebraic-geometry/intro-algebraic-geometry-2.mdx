@@ -15,7 +15,7 @@ draft: false
 
 ## Introduction
 
-In [Part 1](https://antoniococan.github.io/blogcocan/posts/mathematics/intro-algebraic-geometry/intro-algebraic-geometry-1/), I motivated the study of algebraic geometry using Bézout’s Theorem on the number of intersection points of plane curves. Roughly speaking, Bézout’s Theorem states that two curves defined by polynomials $f(x, y) = 0$ and $g(x, y) = 0$ having degrees $d$ and $e$, respectively, intersect in exactly $d \cdot e$ points. (More precisely, this holds for projective plane curves without common components over an algebraically closed field, when intersection points are counted with multiplicity.)
+In [](post:intro-algebraic-geometry-1), I motivated the study of algebraic geometry using [Bézout’s Theorem](post:intro-algebraic-geometry-1#theorem-bezouts-theorem) on the number of intersection points of plane curves. Roughly speaking, Bézout’s Theorem states that two curves defined by polynomials $f(x, y) = 0$ and $g(x, y) = 0$ having degrees $d$ and $e$, respectively, intersect in exactly $d \cdot e$ points. (More precisely, this holds for projective plane curves without common components over an algebraically closed field, when intersection points are counted with multiplicity.)
 
 Many problems arising in algebraic geometry are not limited to the common zeros of polynomials in two variables, or to solving two equations. We can thus consider a system
 
@@ -53,7 +53,7 @@ Although affine space and algebraic sets can be defined over an arbitrary field 
 
 Now that we have our ambient space defined, we define the objects that live within this space, namely geometric objects that are cut out by the zeros of polynomial equations.
 
-:::definition{title="Affine algebraic sets"}
+:::definition{#definition-affine-algebraic-sets title="Affine algebraic sets"}
 
 Let $S \subseteq k[x_1, \ldots, x_n]$ be a set of polynomials. We define the *zero set* (or *vanishing set*) $\mathbb{V}(S)$ of $S$ by
 
@@ -88,15 +88,15 @@ $$
 
 :::remark
 
-The set $S$ in Definition $2$ may be infinite, so a priori $\mathbb{V}(S)$ need not be the solution set of a finite system such as $(1)$. It turns out that finitely many polynomials always suffice: for every $S$ there are $f_1, \ldots, f_r \in k[x_1, \ldots, x_n]$ with $\mathbb{V}(S) = \mathbb{V}(f_1, \ldots, f_r).$ This
-is a consequence of Hilbert’s Basis Theorem, which we prove in [Part 3](https://antoniococan.github.io/blogcocan/posts/mathematics/intro-algebraic-geometry/intro-algebraic-geometry-3/).
+The set $S$ in [](#definition-affine-algebraic-sets) may be infinite, so a priori $\mathbb{V}(S)$ need not be the solution set of a finite system such as $(1)$. It turns out that finitely many polynomials always suffice: for every $S$ there are $f_1, \ldots, f_r \in k[x_1, \ldots, x_n]$ with $\mathbb{V}(S) = \mathbb{V}(f_1, \ldots, f_r).$ This
+is a consequence of [Hilbert’s Basis Theorem](post:intro-algebraic-geometry-3#theorem-hilberts-basis-theorem), which we prove in [](post:intro-algebraic-geometry-3).
 
 :::
 
 The following proposition summarizes how affine algebraic sets behave under set-theoretic operations. The first statement says that if the set of polynomials is larger, the set
 of common zeros will be smaller. The second statement asserts that an arbitrary intersection of affine varieties is again an affine variety. The last statement says that a finite union of affine varieties is an affine variety.
 
-:::proposition
+:::proposition{#proposition-properties-of-zero-sets}
 
 1. If $S_1 \subseteq S_2$, then $\mathbb{V}(S_1) \supseteq \mathbb{V}(S_2)$.
 2. For subsets $S_i \subseteq k[x_1, \ldots, x_n]$ we have that
@@ -182,7 +182,7 @@ If you know linear algebra, then $\langle S \rangle$ is the analogue of the span
 
 :::
 
-:::proposition{title="< S > is closed und rules"}
+:::proposition{#proposition-s-is-closed-under-the-rules title="< S > is closed under the rules"}
 
 For any subset $S \subseteq A$ we have that $S \subseteq \langle S \rangle$ and the collection $\langle S \rangle$ has the following properties:
 
@@ -202,7 +202,7 @@ For any subset $S \subseteq A$ we have that $S \subseteq \langle S \rangle$ and 
 
 :::
 
-:::proposition[Combinations of combinations]
+:::proposition{#proposition-combinations-of-combinations title="Combinations of combinations"}
 
 Let $S, T \subseteq A$ be subsets of a ring $A.$ Then $\langle S \rangle = \langle T \rangle$ if and only if $S \subseteq \langle T \rangle$ and $T \subseteq \langle S \rangle.$
 
@@ -242,7 +242,7 @@ Proposition 11 makes precise the observation we started with: $S$ can be enlarge
 
 :::remark
 
-We remark that $\langle S \rangle$ is not the largest collection of polynomials containing $S$ for which $\mathbb{V}(S) = \mathbb{V}(\langle S \rangle).$ There is a larger collection, which we denote by $\mathbb{I}(\mathbb{V}(S)),$ such that $S \subseteq \langle S \rangle \subseteq \mathbb{I}(\mathbb{V}(S))$ which gives the same solution set. We discuss this in [Part 5](https://antoniococan.github.io/blogcocan/posts/mathematics/intro-algebraic-geometry/intro-algebraic-geometry-5/). 
+We remark that $\langle S \rangle$ is not the largest collection of polynomials containing $S$ for which $\mathbb{V}(S) = \mathbb{V}(\langle S \rangle).$ There is a larger collection, which we denote by $\mathbb{I}(\mathbb{V}(S)),$ such that $S \subseteq \langle S \rangle \subseteq \mathbb{I}(\mathbb{V}(S))$ which gives the same solution set. We discuss this in [](post:intro-algebraic-geometry-5). 
 
 :::
 
@@ -250,7 +250,7 @@ We remark that $\langle S \rangle$ is not the largest collection of polynomials 
 
 We have seen that starting with a collection of polynomials $S$, we can construct a larger collection $\langle S \rangle$ by taking finite sums of multiples of elements of $S$; that $\langle S \rangle$ is closed under the four rules above; and that passing from $S$ to $\langle S \rangle$ preserves the zero set. We now ask whether being closed under the rules characterizes the sets $\langle S \rangle$ among all subsets of a ring. It turns out that it does: every subset of $A$ with properties $(1)–(4)$ above arises in this way.
 
-:::proposition
+:::proposition{#proposition-subsets-closed-under-the-rules}
 
 The subsets of a ring $A$ satisfying properties 1-4 above are precisely the sets $\langle S \rangle$ for some subset $S \subseteq A.$ In particular this means that a subset $\mathfrak{a} \subseteq A$ satisfies properties 1-4 if and only if $\mathfrak{a} = \langle S \rangle$ for some subset $S \subseteq A.$
 
@@ -267,7 +267,7 @@ $(\supseteq)$ If $f \in \langle \mathfrak{a} \rangle,$ then $f = \sum_{i = 1}^{r
 $(\Leftarrow)$ Suppose there exists a subset $S \subseteq A$ such that $\mathfrak{a} = \langle S \rangle.$ Then the set $\langle S \rangle$ satisfies properties 1-4 and hence $\mathfrak{a}$ does. □
 :::
 
-The previous proposition shows that the subsets of a ring obtained by this construction are precisely those closed under the four rules. Since these subsets will play a fundamental role in algebraic geometry, we give them a name. The four properties then become axioms, and axioms have an advantage over generators: they are often easy to check even when no convenient collection of generators $S$ is in sight.
+[](#proposition-subsets-closed-under-the-rules) shows that the subsets of a ring obtained by this construction are precisely those closed under the four rules. Since these subsets will play a fundamental role in algebraic geometry, we give them a name. The four properties then become axioms, and axioms have an advantage over generators: they are often easy to check even when no convenient collection of generators $S$ is in sight.
 
 :::definition{title="Ideals"}
 
@@ -384,7 +384,7 @@ The advantage of this formulation is that it allows us to study affine algebraic
 
 ## Outlook
 
-In [Part 3](https://antoniococan.github.io/blogcocan/posts/mathematics/intro-algebraic-geometry/intro-algebraic-geometry-3/) we prove Hilbert's Basis Theorem: every ideal of $k[x_1, \ldots, x_n]$ is finitely generated. Together with $\mathbb{V}(S) = \mathbb{V}(\langle S \rangle),$ this shows that every affine algebraic set is the solution set of a finite system of polynomial equations, as in $(1).$
+In [](post:intro-algebraic-geometry-3) we prove [Hilbert's Basis Theorem](post:intro-algebraic-geometry-3#theorem-hilberts-basis-theorem): every ideal of $k[x_1, \ldots, x_n]$ is finitely generated. Together with $\mathbb{V}(S) = \mathbb{V}(\langle S \rangle),$ this shows that every affine algebraic set is the solution set of a finite system of polynomial equations, as in $(1).$
 
 ## Summary
 
@@ -392,7 +392,7 @@ In [Part 3](https://antoniococan.github.io/blogcocan/posts/mathematics/intro-alg
 
 :::exercise
 
-Prove Proposition 4.
+Prove [](#proposition-properties-of-zero-sets).
 
 :::
 
@@ -404,13 +404,13 @@ Show that any finite set of points of $\mathbb{A}^{n}_{k}$ is an affine algebrai
 
 :::exercise
 
-Prove Proposition 8.
+Prove [](#proposition-s-is-closed-under-the-rules).
 
 :::
 
 :::exercise
 
-Prove Proposition 9.
+Prove [](#proposition-combinations-of-combinations).
 
 :::
 

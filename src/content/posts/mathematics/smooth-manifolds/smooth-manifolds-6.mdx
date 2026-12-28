@@ -26,7 +26,7 @@ import determinantStill from "./smooth-manifolds-6-figures/determinant.svg";
 
 ## Introduction
 
-In [Part 5](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-5/) we found out what an arrow on a manifold is. We can think of a tangent vector $v \in T_pM$ as the velocity of a curve, and we defined it as a derivation $v \colon C^\infty(M) \to \mathbb{R}.$ Now we can finally differentiate the smooth maps from [Part 3](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-3/).
+In [](post:smooth-manifolds-5) we found out what an arrow on a manifold is. We can think of a tangent vector $v \in T_pM$ as the velocity of a curve, and we defined it as a derivation $v \colon C^\infty(M) \to \mathbb{R}.$ Now we can finally differentiate the smooth maps from [](post:smooth-manifolds-3).
 
 What should the derivative of a map between manifolds be? It cannot be a number, and it should not be a matrix, because a matrix needs charts. We will see that it is a *linear map between tangent spaces*. Once we have it, we can use linear algebra to study smooth maps.
 
@@ -49,7 +49,7 @@ A smooth map $F \colon M \to N$ sends points to points. So it also sends curves 
   />
 </picture>
 
-*Figure 1. The map $F$ rolls the square up into a torus. It moves the curve and also the arrow.*
+*Figure. The map $F$ rolls the square up into a torus. It moves the curve and also the arrow.*
 
 So an arrow at $p$ becomes an arrow at $F(p).$ How can we say this with derivations? A tangent vector at $F(p)$ has to differentiate functions $f$ on $N.$ With curves we get
 
@@ -122,7 +122,7 @@ It is worth stopping here for a moment. The map $F$ can be as complicated as it 
   />
 </picture>
 
-*Figure 2. All arrows of the same length at one point, and their images under a map from the sphere to an ellipsoid.*
+*Figure. All arrows of the same length at one point, and their images under a map from the sphere to an ellipsoid.*
 
 The formula with the curves is how we usually calculate a differential: *choose a curve with the right velocity, move it with $F,$ and differentiate.* It does not matter which curve we choose.
 
@@ -143,7 +143,7 @@ How does this fit together with the derivative from calculus? There, the derivat
   />
 </picture>
 
-*Figure 3. The image of a small square, enlarged. The smaller the square, the better it fits the dashed parallelogram.*
+*Figure. The image of a small square, enlarged. The smaller the square, the better it fits the dashed parallelogram.*
 
 At first the image is bent. But the smaller the square, the more it looks like a parallelogram, that is, like the image of the square under a linear map. This linear map is the Jacobian matrix, and it is the same as our differential, written in coordinates.
 
@@ -158,7 +158,7 @@ for $j = 1, \ldots, m.$ So the matrix of $dF_p$ with respect to the coordinate v
 :::
 
 :::proof
-By Part 5, a tangent vector $w$ at $F(p)$ is equal to $\sum_i w(y^i) \frac{\partial}{\partial y^i}\big|_{F(p)}.$ For $w = dF_p \big( \frac{\partial}{\partial x^j}\big|_p \big)$ we get
+By [](post:smooth-manifolds-5), a tangent vector $w$ at $F(p)$ is equal to $\sum_i w(y^i) \frac{\partial}{\partial y^i}\big|_{F(p)}.$ For $w = dF_p \big( \frac{\partial}{\partial x^j}\big|_p \big)$ we get
 
 $$
 w(y^i) = \frac{\partial}{\partial x^j}\bigg|_p (y^i \circ F) = \frac{\partial F^i}{\partial x^j}(p).
@@ -199,11 +199,11 @@ Now let us use two smooth maps, one after the other.
   />
 </picture>
 
-*Figure 4. Two maps after each other. The arrow travels from $M$ to $N$ and then from $N$ to $P.$*
+*Figure. Two maps after each other. The arrow travels from $M$ to $N$ and then from $N$ to $P.$*
 
 We can send the arrow from $M$ to $N$ and then to $P,$ or we can go directly from $M$ to $P.$ Of course, we should arrive at the same arrow. In calculus this is the chain rule, and there one has to work a little to prove it. With our definition the proof is one line.
 
-:::proposition{title="Chain rule"}
+:::proposition{#proposition-chain-rule title="Chain rule"}
 Let $F \colon M \to N$ and $G \colon N \to P$ be smooth maps between smooth manifolds, and let $p \in M.$ Then
 
 $$
@@ -228,9 +228,9 @@ $$
 The second statement is clear, because $f \circ \mathrm{id} = f.$
 :::
 
-To be fair, we have used the chain rule from calculus already in Part 5, when we compared charts. The work has not disappeared. We have done it once, and now we never have to do it again.
+To be fair, we have used the chain rule from calculus already in [](post:smooth-manifolds-5), when we compared charts. The work has not disappeared. We have done it once, and now we never have to do it again.
 
-:::corollary{title="Diffeomorphisms"}
+:::corollary{#corollary-diffeomorphisms title="Diffeomorphisms"}
 If $F \colon M \to N$ is a diffeomorphism, then $dF_p$ is an isomorphism for every $p \in M,$ and
 
 $$
@@ -241,10 +241,10 @@ The same is true for a local diffeomorphism, if $F^{-1}$ denotes the inverse of 
 :::
 
 :::proof
-We apply the chain rule to $F^{-1} \circ F = \mathrm{id}_M$ and to $F \circ F^{-1} = \mathrm{id}_N.$ If $F$ is a local diffeomorphism, then we do this for the diffeomorphism $F|_U \colon U \to F(U),$ where $U$ is a suitable neighbourhood of $p.$ By Part 5, we have $T_pU = T_pM$ and $T_{F(p)}F(U) = T_{F(p)}N.$
+We apply the chain rule to $F^{-1} \circ F = \mathrm{id}_M$ and to $F \circ F^{-1} = \mathrm{id}_N.$ If $F$ is a local diffeomorphism, then we do this for the diffeomorphism $F|_U \colon U \to F(U),$ where $U$ is a suitable neighbourhood of $p.$ By [](post:smooth-manifolds-5), we have $T_pU = T_pM$ and $T_{F(p)}F(U) = T_{F(p)}N.$
 :::
 
-In particular, diffeomorphic manifolds have the same dimension. In Part 3 we needed half a page for this, with charts and matrices. Now we see what was behind it: isomorphic vector spaces have the same dimension.
+In particular, diffeomorphic manifolds have the same dimension. In [](post:smooth-manifolds-3) we needed half a page for this, with charts and matrices. Now we see what was behind it: isomorphic vector spaces have the same dimension.
 
 :::remark
 The construction takes a manifold with a point and gives a vector space, and it takes a smooth map and gives a linear map. It respects compositions and identities. In the language of categories, this is called a *functor*. Whenever we have a functor, isomorphic objects are sent to isomorphic objects, for the same reason as above.
@@ -266,17 +266,17 @@ where the differentials are taken at $(p, q),$ is an isomorphism.
 :::
 
 :::proof
-The map is linear, and both sides have dimension $m + n.$ So it is enough to show that it is surjective. Let $\iota_1 \colon M \to M \times N,$ $\iota_1(x) = (x, q),$ and $\iota_2 \colon N \to M \times N,$ $\iota_2(y) = (p, y).$ Then $\pi_1 \circ \iota_1 = \mathrm{id}_M,$ and $\pi_2 \circ \iota_1$ is constant. By the chain rule, $d(\iota_1)_p(a)$ is mapped to $(a, 0)$ for every $a \in T_pM.$ In the same way, $d(\iota_2)_q(b)$ is mapped to $(0, b)$ for every $b \in T_qN.$ So the sum of the two is mapped to $(a, b).$
+The map is linear, and both sides have dimension $m + n.$ So it is enough to show that it is surjective. Let $\iota_1 \colon M \to M \times N,$ $\iota_1(x) = (x, q),$ and $\iota_2 \colon N \to M \times N,$ $\iota_2(y) = (p, y).$ Then $\pi_1 \circ \iota_1 = \mathrm{id}_M,$ and $\pi_2 \circ \iota_1$ is constant. By the [chain rule](#proposition-chain-rule), $d(\iota_1)_p(a)$ is mapped to $(a, 0)$ for every $a \in T_pM.$ In the same way, $d(\iota_2)_q(b)$ is mapped to $(0, b)$ for every $b \in T_qN.$ So the sum of the two is mapped to $(a, b).$
 :::
 
 From now on we write $T_{(p,q)}(M \times N) = T_pM \times T_qN.$
 
 ## The Tangent Plane Comes Back
 
-In Part 5 we started with the tangent plane of a sphere and then took the space around the sphere away. Now we can bring it back. First we need to know the tangent spaces of a vector space.
+In [](post:smooth-manifolds-5) we started with the tangent plane of a sphere and then took the space around the sphere away. Now we can bring it back. First we need to know the tangent spaces of a vector space.
 
 :::proposition{title="Tangent vectors of a vector space"}
-Let $V$ and $W$ be real vector spaces of finite dimension, with the smooth structure from Part 2, and let $a \in V.$ Then the map $V \to T_aV$ that sends $w$ to the velocity of the line $t \mapsto a + tw$ at $t = 0$ is an isomorphism. With this identification, the differential of a linear map $L \colon V \to W$ at every point is $L$ itself.
+Let $V$ and $W$ be real vector spaces of finite dimension, with the smooth structure from [](post:smooth-manifolds-2), and let $a \in V.$ Then the map $V \to T_aV$ that sends $w$ to the velocity of the line $t \mapsto a + tw$ at $t = 0$ is an isomorphism. With this identification, the differential of a linear map $L \colon V \to W$ at every point is $L$ itself.
 :::
 
 :::proof
@@ -302,7 +302,7 @@ $$
 :::
 
 :::proof
-The map $r \colon \mathbb{R}^{m+1} \setminus \{0\} \to S^m,$ $r(x) = x / |x|,$ is smooth, and $r \circ \iota = \mathrm{id}.$ By the chain rule, $dr_p \circ d\iota_p$ is the identity of $T_pS^m.$ Hence $d\iota_p$ is injective, and its image has dimension $m.$
+The map $r \colon \mathbb{R}^{m+1} \setminus \{0\} \to S^m,$ $r(x) = x / |x|,$ is smooth, and $r \circ \iota = \mathrm{id}.$ By the [chain rule](#proposition-chain-rule), $dr_p \circ d\iota_p$ is the identity of $T_pS^m.$ Hence $d\iota_p$ is injective, and its image has dimension $m.$
 
 Every tangent vector of $S^m$ at $p$ is the velocity of a curve $\gamma$ in $S^m.$ We differentiate $\langle \gamma(t), \gamma(t) \rangle = 1$ at $t = 0$ and get
 
@@ -332,7 +332,7 @@ A linear map can also squash things. Let the sun stand exactly above the sphere,
   />
 </picture>
 
-*Figure 5. The shadow of an arrow can be shorter than the arrow, and on the equator one direction disappears.*
+*Figure. The shadow of an arrow can be shorter than the arrow, and on the equator one direction disappears.*
 
 The shadow map is $\pi \colon S^2 \to \mathbb{R}^2,$ $\pi(x, y, z) = (x, y).$ It is the restriction of a linear map, and so
 
@@ -398,7 +398,7 @@ The next example is one of the nicest facts about matrices. Up to its sign, the 
   />
 </picture>
 
-*Figure 6. The square with the sides $I + tB,$ and its area as a function of $t.$*
+*Figure. The square with the sides $I + tB,$ and its area as a function of $t.$*
 
 :::proposition{title="The differential of the determinant"}
 Let $\det \colon \mathrm{M}_n(\mathbb{R}) \to \mathbb{R}$ be the determinant. Then
@@ -425,7 +425,7 @@ So the trace is the derivative of the volume. In the picture, the entries outsid
 
 ## Outlook
 
-At every point $p$ we now have a vector space $T_pM,$ and a smooth map gives a linear map between these spaces at every point. But so far, the tangent spaces at different points have nothing to do with each other. In [Part 7](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-7/) we put all of them together into one big space, the *tangent bundle*. For the circle it is a cylinder. And for the sphere we will meet a surprise.
+At every point $p$ we now have a vector space $T_pM,$ and a smooth map gives a linear map between these spaces at every point. But so far, the tangent spaces at different points have nothing to do with each other. In [](post:smooth-manifolds-7) we put all of them together into one big space, the *tangent bundle*. For the circle it is a cylinder. And for the sphere we will meet a surprise.
 
 ## Exercises
 

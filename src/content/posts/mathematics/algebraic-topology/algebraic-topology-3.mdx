@@ -34,9 +34,9 @@ import squaringStill from "./algebraic-topology-3-figures/squaring.svg";
 
 ## Introduction
 
-In [Part 2](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-2/) we have attached a group to every space. But all groups that we were able to calculate were trivial. Now we calculate the first interesting one, and it is the most important one of all: the fundamental group of the circle.
+In [](post:algebraic-topology-2) we have attached a group to every space. But all groups that we were able to calculate were trivial. Now we calculate the first interesting one, and it is the most important one of all: the fundamental group of the circle.
 
-The answer is easy to guess. A loop on the circle goes around a certain number of times, forwards or backwards, and this number should be all that counts. So the group should be $\mathbb{Z}.$ But what does "a certain number of times" mean for a loop that goes forwards and back, stops, and changes its mind a thousand times? We need a good way to count. In [Part 0](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-0/) we have seen the idea: we put a staircase over the circle.
+The answer is easy to guess. A loop on the circle goes around a certain number of times, forwards or backwards, and this number should be all that counts. So the group should be $\mathbb{Z}.$ But what does "a certain number of times" mean for a loop that goes forwards and back, stops, and changes its mind a thousand times? We need a good way to count. In [](post:algebraic-topology-0) we have seen the idea: we put a staircase over the circle.
 
 We follow [[Hat02]](#hat02), Section 1.1. This post is about the circle itself, and the next one is about the many things that follow from it.
 
@@ -57,7 +57,7 @@ It is convenient to think of $S^1$ as the set of all complex numbers of length $
   />
 </picture>
 
-*Figure 1. The real line, wound up above the circle.*
+*Figure. The real line, wound up above the circle.*
 
 The point $s \in \mathbb{R}$ on the staircase lies above the point
 
@@ -82,7 +82,7 @@ What makes this map so useful? Let us look at a small arc on the circle, and at 
   />
 </picture>
 
-*Figure 2. The preimage of a small arc.*
+*Figure. The preimage of a small arc.*
 
 Above the arc there are many copies of it, one on every floor, and they do not touch each other. If we know on which floor we are, then we can go up and down between the arc and its copy as we like.
 
@@ -115,7 +115,7 @@ Now let somebody walk on the circle. We follow the person on the staircase, alwa
   />
 </picture>
 
-*Figure 3. A path on the circle, and its lift.*
+*Figure. A path on the circle, and its lift.*
 
 :::definition{title="Lift"}
 Let $F \colon Y \to S^1$ be a map. A *lift* of $F$ is a map $\tilde{F} \colon Y \to \mathbb{R}$ with $p \circ \tilde{F} = F.$
@@ -125,7 +125,7 @@ On the right-hand side of the picture we see the lift of a path as a graph. It t
 
 How many lifts are there? If we begin on another floor, then we get another lift. But this is the only freedom that we have.
 
-:::lemma{title="Lifts are unique"}
+:::lemma{#lemma-lifts-are-unique title="Lifts are unique"}
 Let $Y$ be connected, and let $\tilde{F}$ and $\tilde{G}$ be two lifts of $F \colon Y \to S^1.$ If they agree at one point, then they are equal. In any case, $\tilde{F} - \tilde{G}$ is a constant integer.
 :::
 
@@ -137,7 +137,7 @@ This small argument, *a continuous map to the integers cannot jump*, is the engi
 
 Does every path have a lift? As long as the path stays in one arc, this is clear: we just go up to the right copy.
 
-:::lemma{title="Lifts in one arc"}
+:::lemma{#lemma-lifts-in-one-arc title="Lifts in one arc"}
 Let $F \colon Y \to S^1$ be a map whose image lies in an open arc $U.$ Let $y_0 \in Y$ and $\tilde{x} \in \mathbb{R}$ with $p(\tilde{x}) = F(y_0).$ Then $F$ has a lift $\tilde{F}$ with $\tilde{F}(y_0) = \tilde{x}.$
 :::
 
@@ -160,16 +160,16 @@ For a long path, we do this again and again.
   />
 </picture>
 
-*Figure 4. The lift is built piece by piece.*
+*Figure. The lift is built piece by piece.*
 
 :::theorem{title="Paths have lifts"}
 Let $f \colon I \to S^1$ be a path, and let $\tilde{x} \in \mathbb{R}$ with $p(\tilde{x}) = f(0).$ Then there is exactly one lift $\tilde{f} \colon I \to \mathbb{R}$ of $f$ with $\tilde{f}(0) = \tilde{x}.$
 :::
 
 :::proof
-There is at most one by the lemma about uniqueness.
+There is at most one by the [lemma about uniqueness](#lemma-lifts-are-unique).
 
-The preimages of the two arcs $S^1 \setminus \{1\}$ and $S^1 \setminus \{-1\}$ form an open cover of $I.$ By Lebesgue's lemma, there is a partition $0 = s_0 < s_1 < \cdots < s_m = 1$ such that $f$ maps each interval $[s_{i-1}, s_i]$ into one of the arcs. On $[0, s_1]$ there is a lift that begins at $\tilde{x},$ by the last lemma. Suppose that we already have a lift $\tilde{f}$ on $[0, s_i].$ Again by the last lemma, there is a lift on $[s_i, s_{i+1}]$ that begins at $\tilde{f}(s_i).$ The two fit together at $s_i,$ and so by the lemma about gluing maps from [Part 1](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-1/) we have a lift on $[0, s_{i+1}].$ After $m$ steps we are done.
+The preimages of the two arcs $S^1 \setminus \{1\}$ and $S^1 \setminus \{-1\}$ form an open cover of $I.$ By Lebesgue's lemma, there is a partition $0 = s_0 < s_1 < \cdots < s_m = 1$ such that $f$ maps each interval $[s_{i-1}, s_i]$ into one of the arcs. On $[0, s_1]$ there is a lift that begins at $\tilde{x},$ by [](#lemma-lifts-in-one-arc). Suppose that we already have a lift $\tilde{f}$ on $[0, s_i].$ Again by [](#lemma-lifts-in-one-arc), there is a lift on $[s_i, s_{i+1}]$ that begins at $\tilde{f}(s_i).$ The two fit together at $s_i,$ and so by the [lemma about gluing maps](post:algebraic-topology-1#lemma-gluing-maps) from [](post:algebraic-topology-1) we have a lift on $[0, s_{i+1}].$ After $m$ steps we are done.
 :::
 
 We also want to lift homotopies. A homotopy of paths is a map on a square, and so we cut the square into small squares and proceed in the same way.
@@ -187,14 +187,14 @@ We also want to lift homotopies. A homotopy of paths is a map on a square, and s
   />
 </picture>
 
-*Figure 5. The lift of a homotopy is built in the same way.*
+*Figure. The lift of a homotopy is built in the same way.*
 
 :::theorem{title="Homotopies have lifts"}
 Let $F \colon I \times I \to S^1$ be a map, and let $\tilde{x} \in \mathbb{R}$ with $p(\tilde{x}) = F(0, 0).$ Then there is exactly one lift $\tilde{F} \colon I \times I \to \mathbb{R}$ of $F$ with $\tilde{F}(0, 0) = \tilde{x}.$
 :::
 
 :::proof
-There is at most one by the lemma about uniqueness.
+There is at most one by the [lemma about uniqueness](#lemma-lifts-are-unique).
 
 By Lebesgue's lemma, we can divide $I \times I$ into $n^2$ equal closed squares such that $F$ maps each of them into one of the two arcs. We number them $Q_1, Q_2, \ldots$ row by row, from the left to the right and from the bottom to the top, and set $A_k = Q_1 \cup \cdots \cup Q_k.$ On $A_1 = Q_1$ there is a lift with $\tilde{F}(0, 0) = \tilde{x}.$
 
@@ -232,7 +232,7 @@ What happens to the degree if we move the loop?
   />
 </picture>
 
-*Figure 6. During a homotopy of loops, the end of the lift cannot move.*
+*Figure. During a homotopy of loops, the end of the lift cannot move.*
 
 The graph of the lift moves as well. But its end has to stay on the integers, and so it cannot move at all.
 
@@ -251,11 +251,11 @@ And what happens if we walk along two loops, one after the other? The shadow of 
   />
 </picture>
 
-*Figure 7. The lift of $f \cdot g.$*
+*Figure. The lift of $f \cdot g.$*
 
 So the degrees are added. These are the two main steps of the proof.
 
-:::theorem{title="The fundamental group of the circle"}
+:::theorem{#theorem-the-fundamental-group-of-the-circle title="The fundamental group of the circle"}
 The map
 
 $$
@@ -300,7 +300,7 @@ The last step is worth a picture. On the circle, it is not easy to see how we ca
   />
 </picture>
 
-*Figure 8. We pull the lift straight, and the loop on the circle follows.*
+*Figure. We pull the lift straight, and the loop on the circle follows.*
 
 So every loop is homotopic to exactly one of the loops $\omega_n.$
 
@@ -313,10 +313,10 @@ The circle is not contractible, the identity $S^1 \to S^1$ is not null-homotopic
 :::
 
 :::proof
-Contractible spaces and the spheres $S^n$ with $n \geq 2$ have the trivial fundamental group by Part 2, and homotopy equivalent spaces have isomorphic groups. But $\mathbb{Z}$ is not trivial. A space is contractible if and only if its identity is null-homotopic, by Part 1.
+Contractible spaces and the spheres $S^n$ with $n \geq 2$ have the trivial fundamental group by [](post:algebraic-topology-2), and homotopy equivalent spaces have isomorphic groups. But $\mathbb{Z}$ is not trivial. A space is contractible if and only if its identity is null-homotopic, by [](post:algebraic-topology-1).
 :::
 
-This was our problem at the end of Part 1: the set of path components could not tell the circle from the sphere, but the fundamental group can.
+This was our problem at the end of [](post:algebraic-topology-1): the set of path components could not tell the circle from the sphere, but the fundamental group can.
 
 All spaces that are homotopy equivalent to the circle have the same group. So the fundamental group of the cylinder, of the Möbius band and of $\mathbb{R}^2 \setminus \{0\}$ is $\mathbb{Z}.$ And there is one more space that we can calculate now.
 
@@ -325,7 +325,7 @@ The fundamental group of the torus $S^1 \times S^1$ is $\mathbb{Z} \times \mathb
 :::
 
 :::proof
-The fundamental group of a product is the product of the fundamental groups, by Part 2.
+The fundamental group of a product is the product of the fundamental groups, by [](post:algebraic-topology-2).
 :::
 
 A loop on the torus has two numbers: how often it goes around the hole, and how often it goes around the tube.
@@ -343,7 +343,7 @@ A loop on the torus has two numbers: how often it goes around the hole, and how 
   />
 </picture>
 
-*Figure 9. A loop on the torus with the numbers $(2, 3).$*
+*Figure. A loop on the torus with the numbers $(2, 3).$*
 
 We can see this with a staircase, too. The map $p \times p \colon \mathbb{R}^2 \to S^1 \times S^1$ winds up a whole plane, and all points with integer coordinates lie above the same point of the torus. A loop with the numbers $(m, n)$ has a shadow in the plane that goes from $(0, 0)$ to $(m, n).$ Because we can pull this shadow straight, every loop on the torus is homotopic to the image of a straight line.
 
@@ -351,7 +351,7 @@ The group $\mathbb{Z} \times \mathbb{Z}$ is abelian. So on the torus it does not
 
 ## Maps From The Circle To Itself
 
-The degree also makes sense for maps $f \colon S^1 \to S^1,$ without a base point. This will be useful in the next post. Look at the map that sends $z$ to $z^2.$
+The degree also makes sense for maps $f \colon S^1 \to S^1,$ without a base point. This will be useful in [](post:algebraic-topology-4). Look at the map that sends $z$ to $z^2.$
 
 {/* Moves, except for readers who have switched animations off */}
 
@@ -366,7 +366,7 @@ The degree also makes sense for maps $f \colon S^1 \to S^1,$ without a base poin
   />
 </picture>
 
-*Figure 10. The map $z \mapsto z^2.$*
+*Figure. The map $z \mapsto z^2.$*
 
 When $z$ goes around once, $z^2$ goes around twice. In general, we let $z = e^{2 \pi i s}$ go around once and count the rounds of $f(z).$ The path $s \mapsto f(e^{2 \pi i s})$ has a lift $\tilde{f} \colon I \to \mathbb{R},$ so that
 
@@ -395,7 +395,7 @@ $$
 H(s, t) = (1 - t) \tilde{f}(s) + t \tilde{g}(s).
 $$
 
-Then $H(1, t) - H(0, t) = (1 - t) n + t n = n$ for all $t,$ and so $p(H(0, t)) = p(H(1, t)).$ The circle is the interval $I$ with its two ends glued together. So by the lemma about homotopies and gluing from Part 1, there is a homotopy $F \colon S^1 \times I \to S^1$ with $F(e^{2 \pi i s}, t) = p(H(s, t)).$ It goes from $f$ to $g.$
+Then $H(1, t) - H(0, t) = (1 - t) n + t n = n$ for all $t,$ and so $p(H(0, t)) = p(H(1, t)).$ The circle is the interval $I$ with its two ends glued together. So by the [lemma about homotopies and gluing](post:algebraic-topology-1#lemma-homotopies-and-gluing) from [](post:algebraic-topology-1), there is a homotopy $F \colon S^1 \times I \to S^1$ with $F(e^{2 \pi i s}, t) = p(H(s, t)).$ It goes from $f$ to $g.$
 :::
 
 So up to homotopy, the maps $z \mapsto z^n$ with $n \in \mathbb{Z}$ are *all* maps from the circle to itself.
@@ -415,7 +415,7 @@ Show that $\deg(f \circ g) = \deg(f) \cdot \deg(g)$ for maps $f, g \colon S^1 \t
 :::
 
 :::exercise
-Let $f \colon S^1 \to S^1$ be a map without fixed points. Show that $\deg(f) = 1.$ (*Hint*: use an exercise from Part 1.) So the reflection $z \mapsto \bar{z}$ must have a fixed point. Which ones does it have?
+Let $f \colon S^1 \to S^1$ be a map without fixed points. Show that $\deg(f) = 1.$ (*Hint*: use [](post:algebraic-topology-1#exercise-maps-without-fixed-points).) So the reflection $z \mapsto \bar{z}$ must have a fixed point. Which ones does it have?
 :::
 
 :::exercise
@@ -436,9 +436,9 @@ Show that every map $D^2 \to S^1$ has a lift $D^2 \to \mathbb{R},$ and conclude 
 
 ## Outlook
 
-We have climbed a staircase and found the integers. If we look back at the proofs, then we have used very little about the circle and the line. We needed that small arcs have separate copies upstairs, and that $\mathbb{R}$ has no holes. Maps with the first property are called *covering spaces*, and in [Part 7](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-7/) we study them in general.
+We have climbed a staircase and found the integers. If we look back at the proofs, then we have used very little about the circle and the line. We needed that small arcs have separate copies upstairs, and that $\mathbb{R}$ has no holes. Maps with the first property are called *covering spaces*, and in [](post:algebraic-topology-7) we study them in general.
 
-But first we want to see what the number of rounds is good for. In [the next post](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-4/) we prove five famous theorems with it: every map from a disc to itself has a fixed point, every polynomial has a root, there are always two opposite places on the earth with the same weather, one straight cut can halve the ham and the bread, and the plane is not homeomorphic to any other $\mathbb{R}^n.$
+But first we want to see what the number of rounds is good for. In [](post:algebraic-topology-4) we prove five famous theorems with it: every map from a disc to itself has a fixed point, every polynomial has a root, there are always two opposite places on the earth with the same weather, one straight cut can halve the ham and the bread, and the plane is not homeomorphic to any other $\mathbb{R}^n.$
 
 ## References
 

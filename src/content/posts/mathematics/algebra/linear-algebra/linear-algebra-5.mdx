@@ -14,7 +14,7 @@ draft: false
 
 ## Introduction
 
-In [Part 4](/blogcocan/posts/mathematics/algebra/linear-algebra/linear-algebra-4/) we studied spanning lists, which are big enough to reach every vector, and linearly independent lists, which are small enough to have no redundancy. A list that is both is called a basis. In this post we show that bases exist in every finite-dimensional space, that every spanning list can be shrunk to a basis, and that every independent list can be extended to one. As an application, we prove that every subspace has a complement, which was left open in [Part 3](/blogcocan/posts/mathematics/algebra/linear-algebra/linear-algebra-3/).
+In [](post:linear-algebra-4) we studied spanning lists, which are big enough to reach every vector, and linearly independent lists, which are small enough to have no redundancy. A list that is both is called a basis. In this post we show that bases exist in every finite-dimensional space, that every spanning list can be shrunk to a basis, and that every independent list can be extended to one. As an application, we prove that every subspace has a complement, which was left open in [](post:linear-algebra-3).
 
 Throughout, $V$ is a vector space over a field $\mathbb{F}$.
 
@@ -51,7 +51,7 @@ so $(1, 0, -1), (0, 1, -1)$ spans $U$. Neither vector is a multiple of the other
 
 ## Coordinates
 
-The next result is a restatement of the unique representation criterion from Part 4, and it is what makes bases useful.
+The next result is a restatement of the unique representation criterion from [](post:linear-algebra-4), and it is what makes bases useful.
 
 :::proposition{title="Unique representation"}
 A list $v_1, \dots, v_n$ of vectors in $V$ is a basis of $V$ if and only if every $v \in V$ can be written uniquely as
@@ -62,7 +62,7 @@ $$
 :::
 
 :::proof
-"Every $v$ can be written in this form" says that the list spans $V$. "In at most one way" is equivalent to linear independence, by the unique representation criterion of Part 4.
+"Every $v$ can be written in this form" says that the list spans $V$. "In at most one way" is equivalent to linear independence, by the unique representation criterion of [](post:linear-algebra-4).
 :::
 
 :::definition{title="Coordinates"}
@@ -71,15 +71,15 @@ If $v_1, \dots, v_n$ is a basis of $V$ and $v = a_1 v_1 + \dots + a_n v_n$, the 
 
 So a basis of $V$ lets us describe every vector by a list of $n$ scalars, that is, by an element of $\mathbb{F}^n$. We will see in the posts on linear maps that $v \mapsto (a_1, \dots, a_n)$ is an isomorphism $V \to \mathbb{F}^n$.
 
-Coordinates depend on the basis, and so on the *order* of the vectors in it. This is why we work with lists, not sets. It is also the precise version of the remark in [Part 1](/blogcocan/posts/mathematics/algebra/linear-algebra/linear-algebra-1/) that coordinates depend on the choice of axes, while vectors don't.
+Coordinates depend on the basis, and so on the *order* of the vectors in it. This is why we work with lists, not sets. It is also the precise version of the remark in [](post:linear-algebra-1) that coordinates depend on the choice of axes, while vectors don't.
 
 ![The same vector v drawn on two grids: on the left v = 3e1 + e2 in the standard basis, on the right v = 2b1 + b2 in the basis b1 = (1, 1), b2 = (1, -1)](./linear-algebra-5-figures/bases-coordinates.svg)
 
-*Figure 1. The vector $v = (3, 1)$ has coordinates $(3, 1)$ with respect to $e_1, e_2$, but coordinates $(2, 1)$ with respect to $b_1 = (1, 1)$, $b_2 = (1, -1)$, since $2(1, 1) + (1, -1) = (3, 1)$.*
+*Figure. The vector $v = (3, 1)$ has coordinates $(3, 1)$ with respect to $e_1, e_2$, but coordinates $(2, 1)$ with respect to $b_1 = (1, 1)$, $b_2 = (1, -1)$, since $2(1, 1) + (1, -1) = (3, 1)$.*
 
 ## Reducing a Spanning List to a Basis
 
-:::theorem{title="Every spanning list contains a basis"}
+:::theorem{#theorem-every-spanning-list-contains-a-basis title="Every spanning list contains a basis"}
 Every list that spans $V$ can be reduced to a basis of $V$ by removing some of its vectors.
 :::
 
@@ -91,9 +91,9 @@ Let $v_1, \dots, v_n$ span $V$. Go through the list from left to right, and for 
 
 (In particular, $v_1$ is removed exactly when $v_1 = 0$.) Call the resulting list $B$.
 
-$B$ still spans $V$, because each removed vector was in the span of vectors kept before it, so removing it doesn't change the span (linear dependence lemma, Part 4).
+$B$ still spans $V$, because each removed vector was in the span of vectors kept before it, so removing it doesn't change the span ([linear dependence lemma](post:linear-algebra-4#lemma-linear-dependence-lemma), [](post:linear-algebra-4)).
 
-$B$ is linearly independent. If it weren't, the linear dependence lemma would give a vector of $B$ in the span of the vectors of $B$ before it. But a vector like that would have been removed when we reached it.
+$B$ is linearly independent. If it weren't, the [linear dependence lemma](post:linear-algebra-4#lemma-linear-dependence-lemma) would give a vector of $B$ in the span of the vectors of $B$ before it. But a vector like that would have been removed when we reached it.
 :::
 
 :::example
@@ -128,10 +128,10 @@ $$
 u_1, \dots, u_m, w_1, \dots, w_n
 $$
 
-spans $V$, since the $w$'s already do. Reduce it to a basis using the procedure from the previous theorem. None of the $u_j$ are removed, since $u_j$ is not in the span of $u_1, \dots, u_{j - 1}$ (the list of $u$'s is independent). So the resulting basis consists of $u_1, \dots, u_m$ followed by some of the $w$'s.
+spans $V$, since the $w$'s already do. Reduce it to a basis using the procedure from [](#theorem-every-spanning-list-contains-a-basis). None of the $u_j$ are removed, since $u_j$ is not in the span of $u_1, \dots, u_{j - 1}$ (the list of $u$'s is independent). So the resulting basis consists of $u_1, \dots, u_m$ followed by some of the $w$'s.
 :::
 
-:::example
+:::example{#example-extending-to-a-basis}
 Extend $(1, 1, 0), (0, 1, 1)$ to a basis of $\mathbb{R}^3$. Apply the procedure to
 
 $$
@@ -143,14 +143,14 @@ The span of the first two vectors is $\{(a, a + b, b)\}$, which doesn't contain 
 
 ## Complements
 
-In Part 3 we saw that complements are not unique. We can now show that they always exist.
+In [](post:linear-algebra-3) we saw that complements are not unique. We can now show that they always exist.
 
 :::corollary{title="Every subspace has a complement"}
 Suppose $V$ is finite-dimensional and $U$ is a subspace of $V$. Then there is a subspace $W$ of $V$ with $V = U \oplus W$.
 :::
 
 :::proof
-By Part 4, $U$ is finite-dimensional, so it has a basis $u_1, \dots, u_m$. This list is linearly independent in $V$, so we can extend it to a basis $u_1, \dots, u_m, w_1, \dots, w_n$ of $V$. Let $W = \operatorname{span}(w_1, \dots, w_n)$.
+By [](post:linear-algebra-4), $U$ is finite-dimensional, so it has a basis $u_1, \dots, u_m$. This list is linearly independent in $V$, so we can extend it to a basis $u_1, \dots, u_m, w_1, \dots, w_n$ of $V$. Let $W = \operatorname{span}(w_1, \dots, w_n)$.
 
 To show $V = U + W$: every $v \in V$ can be written as
 
@@ -164,10 +164,10 @@ $$
 a_1 u_1 + \dots + a_m u_m - b_1 w_1 - \dots - b_n w_n = 0.
 $$
 
-Since $u_1, \dots, u_m, w_1, \dots, w_n$ is linearly independent, all the $a_j$ and $b_k$ are $0$, so $v = 0$. By the criterion for direct sums of two subspaces in Part 3, $V = U \oplus W$.
+Since $u_1, \dots, u_m, w_1, \dots, w_n$ is linearly independent, all the $a_j$ and $b_k$ are $0$, so $v = 0$. By the criterion for direct sums of two subspaces in [](post:linear-algebra-3), $V = U \oplus W$.
 :::
 
-In the example above, $U = \operatorname{span}((1, 1, 0), (0, 1, 1))$ has the complement $W = \operatorname{span}(e_1)$ in $\mathbb{R}^3$.
+In [](#example-extending-to-a-basis), $U = \operatorname{span}((1, 1, 0), (0, 1, 1))$ has the complement $W = \operatorname{span}(e_1)$ in $\mathbb{R}^3$.
 
 :::remark
 The same argument shows something slightly more general. If $v_1, \dots, v_n$ is a basis of $V$ and we split it into two parts, then $V$ is the direct sum of the spans of the two parts. More generally, splitting a basis into $k$ parts writes $V$ as a direct sum of $k$ subspaces.
@@ -175,13 +175,13 @@ The same argument shows something slightly more general. If $v_1, \dots, v_n$ is
 
 ## Infinite-Dimensional Spaces
 
-Everything above was for finite-dimensional spaces, where bases are finite lists. For infinite-dimensional spaces, we use sets instead: a subset $B \subseteq V$ is **linearly independent** if every finite list of distinct elements of $B$ is linearly independent, and a **basis** if it is also spanning (using finite linear combinations, as in Part 4). These are sometimes called **Hamel bases**.
+Everything above was for finite-dimensional spaces, where bases are finite lists. For infinite-dimensional spaces, we use sets instead: a subset $B \subseteq V$ is **linearly independent** if every finite list of distinct elements of $B$ is linearly independent, and a **basis** if it is also spanning (using finite linear combinations, as in [](post:linear-algebra-4)). These are sometimes called **Hamel bases**.
 
 :::example
 $\{1, x, x^2, \dots\}$ is a basis of $\mathcal{P}(\mathbb{F})$. On the other hand, $\{e_1, e_2, \dots\}$ is *not* a basis of $\mathbb{F}^\infty$. It is linearly independent, but its span consists only of the sequences with finitely many nonzero terms. For example, $(1, 1, 1, \dots)$ is not in it.
 :::
 
-:::theorem{title="Every vector space has a basis"}
+:::theorem{#theorem-every-vector-space-has-a-basis title="Every vector space has a basis"}
 Every vector space $V$ has a basis. More precisely, every linearly independent subset of $V$ is contained in a basis.
 :::
 
@@ -197,7 +197,7 @@ The proof gives no way to write the basis down. For example, $\mathbb{F}^\infty$
 
 ## What's Next
 
-In Part 6 we use the theorem from Part 4 to show that any two bases of a finite-dimensional space have the same length. That length is the **dimension** of the space, and we will prove its basic properties, including the formula for the dimension of a sum of subspaces.
+In [](post:linear-algebra-6) we use [](post:linear-algebra-4#theorem-length-of-independent-lists-length-of-spanning-lists) to show that any two bases of a finite-dimensional space have the same length. That length is the **dimension** of the space, and we will prove its basic properties, including the formula for the dimension of a sum of subspaces.
 
 ## Exercises
 

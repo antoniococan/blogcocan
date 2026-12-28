@@ -36,9 +36,9 @@ import mappingCylinderStill from "./algebraic-topology-1-figures/mapping-cylinde
 
 ## Introduction
 
-In [Part 0](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-0/) we squeezed thick letters until they were thin, and we moved loops around on a torus. We did all of this with pictures. In this post we make it precise.
+In [](post:algebraic-topology-0) we squeezed thick letters until they were thin, and we moved loops around on a torus. We did all of this with pictures. In this post we make it precise.
 
-There are two questions. What does it mean to move one *map* into another? And what does it mean to squeeze one *space* into another? The answers are called *homotopy* and *homotopy equivalence*, and the whole series is built on them. At the end we prove what we promised in Part 0: a torus with a hole is the same as two circles that touch.
+There are two questions. What does it mean to move one *map* into another? And what does it mean to squeeze one *space* into another? The answers are called *homotopy* and *homotopy equivalence*, and the whole series is built on them. At the end we prove what we promised in [](post:algebraic-topology-0): a torus with a hole is the same as two circles that touch.
 
 Throughout, $I$ is the closed interval $[0, 1],$ and a *map* between topological spaces is always continuous. As usual, $S^n \subseteq \mathbb{R}^{n+1}$ is the unit sphere and $D^n \subseteq \mathbb{R}^n$ is the closed unit ball. The main reference is [[Hat02]](#hat02), Chapter 0.
 
@@ -59,7 +59,7 @@ A closed curve in the plane is a map $f \colon S^1 \to \mathbb{R}^2.$ Here are t
   />
 </picture>
 
-*Figure 1. A homotopy from $f$ to $g.$*
+*Figure. A homotopy from $f$ to $g.$*
 
 At every moment $t$ between $0$ and $1$ we see a closed curve, that is, a map $f_t \colon S^1 \to \mathbb{R}^2.$ At the beginning it is $f_0 = f,$ and at the end it is $f_1 = g.$ So a movement is a *family* of maps. But not every family is a movement: the curve must not jump. How do we say this?
 
@@ -78,7 +78,7 @@ The trick is to put all moments on top of each other. The circles at all times $
   />
 </picture>
 
-*Figure 2. The circle at height $t$ on the left is mapped to the loop $f_t$ on the right.*
+*Figure. The circle at height $t$ on the left is mapped to the loop $f_t$ on the right.*
 
 Now "no jumps" simply means that this one map is continuous.
 
@@ -92,7 +92,7 @@ $$
 for all $x \in X.$ If there is one, then $f$ and $g$ are *homotopic*, and we write $f \simeq g.$ We also write $f_t(x) = F(x, t).$
 :::
 
-If we fix the point $x$ instead of the time $t,$ then we get the path $t \mapsto F(x, t)$ of this one point, from $f(x)$ to $g(x).$ These are the lines on which the brown points in Figure 1 walk. Let us use this idea to find our first homotopies.
+If we fix the point $x$ instead of the time $t,$ then we get the path $t \mapsto F(x, t)$ of this one point, from $f(x)$ to $g(x).$ These are the lines on which the brown points in [](#figure-straight-lines) walk. Let us use this idea to find our first homotopies.
 
 :::proposition{title="Maps into convex sets"}
 Let $Y \subseteq \mathbb{R}^n$ be convex. Then any two maps $f, g \colon X \to Y$ are homotopic.
@@ -127,11 +127,11 @@ If we can move $f$ into $g,$ and then $g$ into $h,$ then we can also move $f$ in
   />
 </picture>
 
-*Figure 3. Two homotopies, one after the other.*
+*Figure. Two homotopies, one after the other.*
 
 To see that the result is continuous, we need a simple fact about maps that are defined in pieces.
 
-:::lemma{title="Gluing maps"}
+:::lemma{#lemma-gluing-maps title="Gluing maps"}
 Let $X = A \cup B$ with closed sets $A$ and $B,$ and let $f \colon A \to Y$ and $g \colon B \to Y$ be continuous with $f = g$ on $A \cap B.$ Then the map $h \colon X \to Y$ with $h = f$ on $A$ and $h = g$ on $B$ is continuous.
 :::
 
@@ -158,7 +158,7 @@ G(x, 2t - 1), & t \geq \tfrac{1}{2}.
 \end{cases}
 $$
 
-For $t = \frac{1}{2}$ both lines give $g(x).$ The sets $X \times [0, \frac{1}{2}]$ and $X \times [\frac{1}{2}, 1]$ are closed, and so $H$ is continuous by the lemma. It is a homotopy from $f$ to $h.$
+For $t = \frac{1}{2}$ both lines give $g(x).$ The sets $X \times [0, \frac{1}{2}]$ and $X \times [\frac{1}{2}, 1]$ are closed, and so $H$ is continuous by [](#lemma-gluing-maps). It is a homotopy from $f$ to $h.$
 :::
 
 The equivalence classes are called *homotopy classes*, and we write $[f]$ for the class of $f.$ We can also compose them.
@@ -196,7 +196,7 @@ In a sphere, there are no straight lines. But we can still take the straight lin
   />
 </picture>
 
-*Figure 4. The gold point moves on a straight line, and the brown point is its shadow on the sphere.*
+*Figure. The gold point moves on a straight line, and the brown point is its shadow on the sphere.*
 
 There is only one way in which this can fail: the line may go through the centre, and then we do not know in which direction we should push. This happens exactly if the two points are opposite to each other.
 
@@ -224,7 +224,7 @@ If $f \colon X \to S^n$ is not surjective, then $f$ is null-homotopic.
 Let $p$ be a point that is not in the image of $f,$ and let $g$ be the constant map with value $-p.$ Then $f(x) \neq p = -g(x)$ for all $x,$ and so $f \simeq g.$
 :::
 
-What about surjective maps? The identity of $S^1,$ for example, goes around the circle once. It seems impossible to move it into a constant map without tearing it. This is true, but we cannot prove it yet. It will be the main result of [Part 3](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-3/), and it is the first place where we really need algebra.
+What about surjective maps? The identity of $S^1,$ for example, goes around the circle once. It seems impossible to move it into a constant map without tearing it. This is true, but we cannot prove it yet. It will be the main result of [](post:algebraic-topology-3), and it is the first place where we really need algebra.
 
 ## Squeezing A Space
 
@@ -243,7 +243,7 @@ Now we come to the second question. Let us take the plane without the origin and
   />
 </picture>
 
-*Figure 5. The points of $\mathbb{R}^2 \setminus \{0\}$ move along rays to the unit circle.*
+*Figure. The points of $\mathbb{R}^2 \setminus \{0\}$ move along rays to the unit circle.*
 
 This is again a homotopy, this time between maps from the space to itself. It begins with the identity, where nothing has moved yet, and it ends with a map whose image is only the circle. And there is one more thing to see: the points on the circle do not move at all.
 
@@ -290,11 +290,11 @@ The next example is a space that we get by gluing. The *Möbius band* $M$ is the
   />
 </picture>
 
-*Figure 6. The Möbius band and its middle circle.*
+*Figure. The Möbius band and its middle circle.*
 
 In the rectangle this is easy to write down: we move $(u, s)$ to $(u, (1 - t) s).$ This respects the gluing, because $(0, (1 - t) s)$ is glued to $(1, -(1 - t) s).$ But is the map that we get on $M \times I$ really continuous? For a map on $M$ this is the definition of the quotient topology. For $M \times I$ we have to work a little.
 
-:::lemma{title="Homotopies and gluing"}
+:::lemma{#lemma-homotopies-and-gluing title="Homotopies and gluing"}
 Let $q \colon X \to Y$ be a quotient map, and let $F \colon X \times I \to Z$ be continuous, such that $F(x, t) = F(x', t)$ whenever $q(x) = q(x').$ Then there is a unique continuous map $G \colon Y \times I \to Z$ with $G(q(x), t) = F(x, t).$
 :::
 
@@ -329,7 +329,7 @@ Let us now take a disc with two holes. There are several ways to squeeze it.
   />
 </picture>
 
-*Figure 7. The same space, squeezed in three ways.*
+*Figure. The same space, squeezed in three ways.*
 
 On the left we get two circles that touch, in the middle a pair of glasses, and on the right the letter $\theta.$ These three spaces are not homeomorphic. If we take away one point from the first space, namely the point where the circles touch, then it falls into two pieces. The glasses have infinitely many such points, and the letter $\theta$ has none.
 
@@ -398,7 +398,7 @@ The simplest space is a single point. Which spaces can we squeeze that far?
   />
 </picture>
 
-*Figure 8. A space that shrinks to a point.*
+*Figure. A space that shrinks to a point.*
 
 :::definition{title="Contractible Space"}
 A space $X$ is *contractible* if it is homotopy equivalent to a point.
@@ -441,7 +441,7 @@ A torus is a square whose opposite sides are glued together. We take the square 
   />
 </picture>
 
-*Figure 9. A torus with a hole, drawn as a square. Sides with the same colour are glued together.*
+*Figure. A torus with a hole, drawn as a square. Sides with the same colour are glued together.*
 
 In the end, only the four sides of the square are left. But two of them are glued together to one circle, and so are the other two. All four corners are the same point, and so the two circles touch there. Such a space has a name.
 
@@ -464,7 +464,7 @@ So $S^1 \vee S^1$ is the figure eight. In space, the same movement looks like th
   />
 </picture>
 
-*Figure 10. The same homotopy in space.*
+*Figure. The same homotopy in space.*
 
 :::theorem{title="The torus with a hole"}
 Let $T'$ be a torus without an open disc. Then $T'$ is homotopy equivalent to $S^1 \vee S^1.$ More precisely, it contains $S^1 \vee S^1$ as a deformation retract.
@@ -479,7 +479,7 @@ $$
 
 This is continuous. Since $\lVert p \rVert_\infty \leq 1,$ the point $F(p, t)$ is a multiple of $p$ with a factor of at least $1,$ and so its distance from the origin is at least $\frac{1}{2}.$ It also lies in the square, because it is a point on the line segment between $p$ and a point on one of the sides. So $F$ is a map $Q \times I \to Q.$ For a point $p$ on one of the four sides we have $F(p, t) = p$ for all $t,$ and for $t = 1$ all points $F(p, 1)$ are on the sides.
 
-Only points on the sides are glued together. Since $F(p, t) = p$ for these points, $q \circ F$ has the same value at glued points at all times. By the lemma about homotopies and gluing, there is a continuous map $G \colon T' \times I \to T'$ with $G(q(p), t) = q(F(p, t)),$ and it is a deformation retraction of $T'$ onto the image of the four sides.
+Only points on the sides are glued together. Since $F(p, t) = p$ for these points, $q \circ F$ has the same value at glued points at all times. By the [lemma about homotopies and gluing](#lemma-homotopies-and-gluing), there is a continuous map $G \colon T' \times I \to T'$ with $G(q(p), t) = q(F(p, t)),$ and it is a deformation retraction of $T'$ onto the image of the four sides.
 
 It remains to describe this image. The horizontal sides become one circle $a$ and the vertical sides become one circle $b,$ and the only common point is the image of the corners. So we get a continuous bijection from $S^1 \vee S^1$ to $a \cup b.$ Since $S^1 \vee S^1$ is compact and $T'$ is a Hausdorff space, it is a homeomorphism.
 :::
@@ -503,7 +503,7 @@ Deformation retracts are easier to understand than homotopy equivalences, becaus
   />
 </picture>
 
-*Figure 11. The mapping cylinder of a map from a circle $X$ to a plane $Y.$*
+*Figure. The mapping cylinder of a map from a circle $X$ to a plane $Y.$*
 
 :::definition{title="Mapping Cylinder"}
 The *mapping cylinder* $M_f$ of a map $f \colon X \to Y$ is the quotient of $(X \times I) \sqcup Y$ in which $(x, 1)$ is glued to $f(x)$ for all $x \in X.$
@@ -522,14 +522,14 @@ $$
 F((x, s), t) = (x, \; s + t(1 - s)).
 $$
 
-We have $F((x, 1), t) = (x, 1)$ and $F(f(x), t) = f(x)$ for all $t.$ So $F$ respects the gluing, and by the lemma about homotopies and gluing we get a homotopy on $M_f.$ It begins with the identity, and it is constant on $Y.$ For $t = 1,$ the point $(x, s)$ goes to $(x, 1),$ and this is the point $f(x) \in Y.$ In particular, the point $(x, 0)$ of the upper end goes to $f(x).$
+We have $F((x, 1), t) = (x, 1)$ and $F(f(x), t) = f(x)$ for all $t.$ So $F$ respects the gluing, and by the [lemma about homotopies and gluing](#lemma-homotopies-and-gluing) we get a homotopy on $M_f.$ It begins with the identity, and it is constant on $Y.$ For $t = 1,$ the point $(x, s)$ goes to $(x, 1),$ and this is the point $f(x) \in Y.$ In particular, the point $(x, 0)$ of the upper end goes to $f(x).$
 :::
 
 So up to homotopy equivalence, every map is an inclusion. One can show even more: two spaces $X$ and $Y$ are homotopy equivalent if and only if there is a third space that contains both of them as deformation retracts [[Hat02, Corollary 0.21]](#hat02). For the figure eight, the glasses and the letter $\theta,$ this third space was the disc with two holes.
 
 ## A First Invariant
 
-Until now we have only shown that spaces are the same. How can we show that they are *not* homotopy equivalent? As we said in Part 0, we need something that we can calculate and that does not change. Here is the simplest example.
+Until now we have only shown that spaces are the same. How can we show that they are *not* homotopy equivalent? As we said in [](post:algebraic-topology-0), we need something that we can calculate and that does not change. Here is the simplest example.
 
 For a space $X$ let $\pi_0(X)$ be the set of its path components. A map $f \colon X \to Y$ sends paths to paths, and so it gives a map
 
@@ -569,7 +569,7 @@ For $\mathbb{R}^2$ and $\mathbb{R}^3$ the same idea leads us to the question whe
 
 ## Exercises
 
-:::exercise
+:::exercise{#exercise-maps-without-fixed-points}
 Let $f \colon S^n \to S^n$ be a map without fixed points. Show that $f$ is homotopic to the map $x \mapsto -x.$
 :::
 
@@ -605,7 +605,7 @@ Let $X \subseteq \mathbb{R}^2$ be the *comb*, which consists of the segment $[0,
 
 We have a language now: homotopic maps, homotopy equivalent spaces, and the idea of an invariant. What we do not have yet is an invariant that can see the hole in a circle.
 
-In [the next post](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-2/) we build one. We take the loops in a space, walk along one after the other, and look at them up to homotopy. What we get is a group, the *fundamental group*.
+In [](post:algebraic-topology-2) we build one. We take the loops in a space, walk along one after the other, and look at them up to homotopy. What we get is a group, the *fundamental group*.
 
 ## References
 

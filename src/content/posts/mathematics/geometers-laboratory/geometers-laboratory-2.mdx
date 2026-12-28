@@ -27,7 +27,7 @@ import umbrellaStill from "./geometers-laboratory-2-figures/umbrella.svg";
 
 ## Introduction
 
-In [Part 1](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-1/) we have met Gröbner bases, and at the end we saw something strange. With the lexicographic order, one of the polynomials in the Gröbner basis contained only $y.$ The variable $x$ had disappeared.
+In [](post:geometers-laboratory-1) we have met Gröbner bases, and at the end we saw something strange. With the lexicographic order, one of the polynomials in the Gröbner basis contained only $y.$ The variable $x$ had disappeared.
 
 In this post we make this happen on purpose. We remove variables that we do not want to see. This is called *elimination*, and with it we can find the equation of a curve or a surface that is given by a formula. As always, we state the theorems without proof. They can be found in the third chapter of the book by Cox, Little and O'Shea [[CLO15]](#clo15).
 
@@ -41,7 +41,7 @@ $$
 
 where $t$ is the time. Or we can give an *equation*, which tells us whether a point $(x, y)$ is on the curve. The first way is good for drawing, and the second one is good for testing. *How do we get from the first to the second?*
 
-We have seen this curve through the window in [Part 0](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-0/). There the computer gave us the equation at once. Now we want to know how it does this.
+We have seen this curve through the window in [](post:geometers-laboratory-0). There the computer gave us the equation at once. Now we want to know how it does this.
 
 {/* Moves, except for readers who have switched animations off */}
 
@@ -56,7 +56,7 @@ We have seen this curve through the window in [Part 0](/blogcocan/posts/mathemat
   />
 </picture>
 
-*Figure 1. The point $(t^2 - 1, \, t^3 - t)$ lies on the line through the origin with slope $t.$*
+*Figure. The point $(t^2 - 1, \, t^3 - t)$ lies on the line through the origin with slope $t.$*
 
 ## A Guess
 
@@ -81,7 +81,7 @@ This was easy, but it was a trick. We were lucky that we could solve for $t.$ Wh
   />
 </picture>
 
-*Figure 2. The curve $(\cos 3\theta \cos\theta, \, \cos 3\theta \sin\theta).$*
+*Figure. The curve $(\cos 3\theta \cos\theta, \, \cos 3\theta \sin\theta).$*
 
 Its points are $x = \cos 3\theta \cos \theta$ and $y = \cos 3\theta \sin \theta.$ It surely has an equation, too. But how should we solve this for $\theta$? We need a method that works without tricks.
 
@@ -108,9 +108,9 @@ have three variables, and so they describe a curve in space. We draw $t$ as the 
   />
 </picture>
 
-*Figure 3. The equations $x = t^2 - 1$ and $y = t^3 - t$ describe a curve in the space with the coordinates $x, y$ and $t.$ Our curve in the plane is its shadow.*
+*Figure. The equations $x = t^2 - 1$ and $y = t^3 - t$ describe a curve in the space with the coordinates $x, y$ and $t.$ Our curve in the plane is its shadow.*
 
-When we forget $t,$ each point of the curve in space falls down to its shadow. So our question is: *what is the equation of the shadow?* It must be an equation that follows from the two equations above and does not contain $t.$ In Part 1 we have learned what "follows from" means: the polynomial is in the ideal. This leads us to the definition.
+When we forget $t,$ each point of the curve in space falls down to its shadow. So our question is: *what is the equation of the shadow?* It must be an equation that follows from the two equations above and does not contain $t.$ In [](post:geometers-laboratory-1) we have learned what "follows from" means: the polynomial is in the ideal. This leads us to the definition.
 
 :::definition{title="Elimination Ideal"}
 Let $I \subseteq k[t_1, \ldots, t_m, x_1, \ldots, x_n]$ be an ideal. The *elimination ideal* of $I$ is
@@ -132,7 +132,7 @@ So we calculate one Gröbner basis and keep only the polynomials that we like. T
 
 And what does the elimination ideal describe? For a set $M \subseteq \mathbb{C}^n,$ the *Zariski closure* of $M$ is the set of all points at which every polynomial that is $0$ on $M$ is also $0.$ It is the smallest set that contains $M$ and can be described by polynomial equations.
 
-:::theorem{title="Closure theorem"}
+:::theorem{#theorem-closure-theorem title="Closure theorem"}
 Let $I \subseteq \mathbb{C}[t_1, \ldots, t_m, x_1, \ldots, x_n]$ be an ideal, and let $M \subseteq \mathbb{C}^n$ be the shadow of its zero set, that is, its image under $(t, x) \mapsto x.$ Then the zero set of the elimination ideal is the Zariski closure of $M.$
 :::
 
@@ -216,7 +216,7 @@ With surfaces it works in the same way. We take the unit sphere and move each po
   />
 </picture>
 
-*Figure 4. The map $(a, b, c) \mapsto (bc, ac, ab)$ on the sphere.*
+*Figure. The map $(a, b, c) \mapsto (bc, ac, ab)$ on the sphere.*
 
 Jakob Steiner found this surface in 1844, during a stay in Rome, and it is also called the *Roman surface*. Opposite points of the sphere go to the same point, because the signs cancel. What is its equation?
 
@@ -306,7 +306,7 @@ So $z$ is $1,$ $2$ or $3.$ Because the equations do not change when we swap the 
   />
 </picture>
 
-*Figure 5. The shadow of the hyperbola $xy = 1$ on the $x$-axis is the axis without the point $0.$*
+*Figure. The shadow of the hyperbola $xy = 1$ on the $x$-axis is the axis without the point $0.$*
 
 ```text
 i1 : R = QQ[x,y];
@@ -318,7 +318,7 @@ o2 = ideal ()
 o2 : Ideal of R
 ```
 
-The answer is the zero ideal, that is, no equation at all. So the computer describes the whole axis, but the point $0$ is not in the shadow. This is not a mistake. A polynomial that is $0$ at all other points of the axis is also $0$ at this point, and so no equation can see the hole. This is the word *closure* in the theorem.
+The answer is the zero ideal, that is, no equation at all. So the computer describes the whole axis, but the point $0$ is not in the shadow. This is not a mistake. A polynomial that is $0$ at all other points of the axis is also $0$ at this point, and so no equation can see the hole. This is the word *closure* in [](#theorem-closure-theorem).
 
 **The equation can have more real points than the formula.** Here is a famous surface, *Whitney's umbrella*. Its points are $(st, \, t, \, s^2).$
 
@@ -335,7 +335,7 @@ The answer is the zero ideal, that is, no equation at all. So the computer descr
   />
 </picture>
 
-*Figure 6. The surface $(st, \, t, \, s^2),$ and the stick that belongs to its equation.*
+*Figure. The surface $(st, \, t, \, s^2),$ and the stick that belongs to its equation.*
 
 ```text
 i1 : R = QQ[s,t,x,y,z];
@@ -348,7 +348,7 @@ o2 = ideal(y z - x )
 o2 : Ideal of R
 ```
 
-The equation is $x^2 = y^2 z.$ But all points $(0, 0, z)$ satisfy this equation, also those with $z < 0,$ and $s^2$ is never negative. This is the stick of the umbrella. Where does it come from? For $s = i$ and $t = 0$ our formula gives the point $(0, 0, -1).$ So the stick consists of real points that come from *complex* values of $s.$ This is the letter $\mathbb{C}$ in the theorem. (We will meet the umbrella again in [Part 7](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-7/).)
+The equation is $x^2 = y^2 z.$ But all points $(0, 0, z)$ satisfy this equation, also those with $z < 0,$ and $s^2$ is never negative. This is the stick of the umbrella. Where does it come from? For $s = i$ and $t = 0$ our formula gives the point $(0, 0, -1).$ So the stick consists of real points that come from *complex* values of $s.$ This is the letter $\mathbb{C}$ in [](#theorem-closure-theorem). (We will meet the umbrella again in [](post:geometers-laboratory-7).)
 
 **Do not multiply by zero.** Formulas often have denominators. This example is from [[CLO15]](#clo15):
 
@@ -379,7 +379,7 @@ o4 : Expression of class Product
 
 There are two factors, and so two pieces: the surface $x^2 y = z^3$ and the plane $z = 0.$ But the plane is wrong! It comes from $s = t = 0.$ There the three equations $tx = s^2,$ $sy = t^2$ and $z = s$ become $0 = 0,$ $0 = 0$ and $z = 0,$ and so $x$ and $y$ can be anything. By multiplying we have allowed values that were forbidden.
 
-There is a nice trick against this. We take one more variable $u$ and add the equation $1 = stu.$ Now neither $s$ nor $t$ can be $0.$ Then we eliminate $u$ as well. (In [Part 3](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-3/) there is an even shorter way.)
+There is a nice trick against this. We take one more variable $u$ and add the equation $1 = stu.$ Now neither $s$ nor $t$ can be $0.$ Then we eliminate $u$ as well. (In [](post:geometers-laboratory-3) there is an even shorter way.)
 
 ```text
 i1 : R = QQ[s,t,u,x,y,z];
@@ -396,9 +396,9 @@ o3 = ideal(x y - z )
 o3 : Ideal of R
 ```
 
-**It can take long.** The Gröbner bases for elimination are often much larger than the usual ones. It helps to use as few variables as possible, and to try it first over a finite field, as in Part 1.
+**It can take long.** The Gröbner bases for elimination are often much larger than the usual ones. It helps to use as few variables as possible, and to try it first over a finite field, as in [](post:geometers-laboratory-1).
 
-And finally, this is a one-way street. From a formula we can always get equations, but not the other way round: most curves have no such formula at all. The reason is their *genus*, and we meet it in [Part 4](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-4/) and [Part 5](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-5/).
+And finally, this is a one-way street. From a formula we can always get equations, but not the other way round: most curves have no such formula at all. The reason is their *genus*, and we meet it in [](post:geometers-laboratory-4) and [](post:geometers-laboratory-5).
 
 ## Try It Yourself
 
@@ -474,7 +474,7 @@ Show that Steiner's equation is satisfied by every point $(x, 0, 0).$ Which of t
 
 All computations in this post were made with version 1.22 of Macaulay2.
 
-In [Part 3](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-3/) we learn how to separate the pieces of a figure, such as the surface and the wrong plane in our last example.
+In [](post:geometers-laboratory-3) we learn how to separate the pieces of a figure, such as the surface and the wrong plane in our last example.
 
 ## References
 

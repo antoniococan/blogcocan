@@ -82,7 +82,7 @@ $\lambda \in \mathbb{F}$ is a root of $p$ (that is, $p(\lambda) = 0$) if and onl
 Divide $p$ by $z - \lambda$: $p = (z - \lambda)q + r$ with $r$ constant, and evaluating at $\lambda$ gives $r = p(\lambda)$. For the second claim, each root splits off a linear factor and lowers the degree by one.
 :::
 
-:::theorem{title="Fundamental theorem of algebra"}
+:::theorem{#theorem-fundamental-theorem-of-algebra title="Fundamental theorem of algebra"}
 Every nonconstant polynomial with complex coefficients has a root in $\mathbb{C}$. Consequently, every nonconstant $p \in \mathcal{P}(\mathbb{C})$ factors as $p = c(z - \lambda_1) \cdots (z - \lambda_m)$.
 :::
 
@@ -90,11 +90,11 @@ This is a theorem of analysis or topology rather than algebra, and we take it as
 
 ## Eigenvalues on Complex Vector Spaces
 
-The rotation of $\mathbb{R}^2$ by $90^\circ$ has no eigenvalues (Part 14). Over $\mathbb{C}$, this can't happen.
+The rotation of $\mathbb{R}^2$ by $90^\circ$ has no eigenvalues ([](post:linear-algebra-14)). Over $\mathbb{C}$, this can't happen.
 
 ![The vectors v, Tv, T²v and T³v for the rotation T by 90 degrees, forming a square: T²v = −v](./linear-algebra-15-figures/rotation-krylov.svg)
 
-*Figure 1. For the rotation $T$ by $90^\circ$, the vectors $v, Tv$ are independent, but $T^2 v = -v$. So the polynomial $z^2 + 1$ satisfies $(T^2 + I)v = 0$. Over $\mathbb{R}$ it has no roots, which is why $T$ has no eigenvalues. Over $\mathbb{C}$ it factors as $(z - i)(z + i)$, and the proof below produces an eigenvector from this factorisation.*
+*Figure. For the rotation $T$ by $90^\circ$, the vectors $v, Tv$ are independent, but $T^2 v = -v$. So the polynomial $z^2 + 1$ satisfies $(T^2 + I)v = 0$. Over $\mathbb{R}$ it has no roots, which is why $T$ has no eigenvalues. Over $\mathbb{C}$ it factors as $(z - i)(z + i)$, and the proof below produces an eigenvector from this factorisation.*
 
 :::theorem{title="Existence of eigenvalues"}
 Every operator on a nonzero finite-dimensional complex vector space has an eigenvalue.
@@ -109,7 +109,7 @@ $$
 
 are linearly dependent, so there is a nonzero polynomial $p$ of degree at most $n$ with $p(T)v = 0$. Choose such a $p$ of smallest possible degree. It is not constant, since $cv \neq 0$ for $c \neq 0$.
 
-By the fundamental theorem of algebra, $p$ has a root $\lambda$, so $p = (z - \lambda)q$ with $\deg q < \deg p$. Then
+By the [fundamental theorem of algebra](#theorem-fundamental-theorem-of-algebra), $p$ has a root $\lambda$, so $p = (z - \lambda)q$ with $\deg q < \deg p$. Then
 
 $$
 0 = p(T)v = (T - \lambda I)\big(q(T)v\big).
@@ -148,7 +148,7 @@ Among all monic polynomials killing $T$, choose one of smallest degree. Its degr
 The **minimal polynomial** of $T$ is the unique monic polynomial of smallest degree that satisfies $p(T) = 0$.
 :::
 
-:::proposition{title="Polynomials that kill T"}
+:::proposition{#proposition-polynomials-that-kill-t title="Polynomials that kill T"}
 Suppose $V$ is finite-dimensional, $p$ is the minimal polynomial of $T$, and $q \in \mathcal{P}(\mathbb{F})$. Then $q(T) = 0$ if and only if $p$ divides $q$.
 :::
 
@@ -190,7 +190,7 @@ The same argument shows that every monic polynomial of degree $n$ is the minimal
 
 ## Eigenvalues Are the Roots of the Minimal Polynomial
 
-:::theorem{title="Eigenvalues and the minimal polynomial"}
+:::theorem{#theorem-eigenvalues-and-the-minimal-polynomial title="Eigenvalues and the minimal polynomial"}
 Suppose $V$ is finite-dimensional. The eigenvalues of $T$ are exactly the roots in $\mathbb{F}$ of its minimal polynomial.
 :::
 
@@ -223,14 +223,14 @@ If $U$ is invariant under $T$, then the minimal polynomial of $T|_U$ divides the
 :::
 
 :::proof
-If $p$ is the minimal polynomial of $T$, then $p(T|_U) = p(T)|_U = 0$. Apply the proposition on polynomials that kill an operator to $T|_U$.
+If $p$ is the minimal polynomial of $T$, then $p(T|_U) = p(T)|_U = 0$. Apply the [proposition on polynomials that kill an operator](#proposition-polynomials-that-kill-t) to $T|_U$.
 :::
 
 ## Invariant Subspaces on Real Vector Spaces
 
 Over $\mathbb{R}$, an operator may have no eigenvalues, so no invariant lines. But it always has an invariant subspace of dimension $1$ or $2$.
 
-:::theorem{title="Small invariant subspaces over the reals"}
+:::theorem{#theorem-small-invariant-subspaces-over-the-reals title="Small invariant subspaces over the reals"}
 Every operator on a nonzero finite-dimensional real vector space has an invariant subspace of dimension $1$ or $2$.
 :::
 
@@ -240,11 +240,11 @@ Let $p$ be the minimal polynomial. It has degree at least $1$, so it has an irre
 If $r = z - \lambda$, then $w$ is an eigenvector and $\operatorname{span}(w)$ is invariant. If $r = z^2 + bz + c$, then $T^2 w = -bTw - cw$, so $\operatorname{span}(w, Tw)$ is invariant under $T$, and it has dimension $1$ or $2$.
 :::
 
-The plane spanned by $v$ and $Tv$ in Figure 1 is an example: there $r = z^2 + 1$.
+The plane spanned by $v$ and $Tv$ in [](#figure-rotation-krylov) is an example: there $r = z^2 + 1$.
 
 ## What's Next
 
-In Part 16 we show that every operator on a finite-dimensional complex vector space has an **upper-triangular** matrix with respect to some basis, and we characterise, over any field, the operators that do in terms of the minimal polynomial.
+In [](post:linear-algebra-16) we show that every operator on a finite-dimensional complex vector space has an **upper-triangular** matrix with respect to some basis, and we characterise, over any field, the operators that do in terms of the minimal polynomial.
 
 ## Exercises
 
@@ -252,9 +252,9 @@ In Part 16 we show that every operator on a finite-dimensional complex vector sp
 2. Suppose $T^2 = I$ and $2 \neq 0$ in $\mathbb{F}$. Show that $V = E(1, T) \oplus E(-1, T)$. *Hint:* $v = \tfrac12(v + Tv) + \tfrac12(v - Tv)$. What goes wrong over $\mathbb{F}_2$?
 3. Suppose $T$ is invertible with minimal polynomial $p$ of degree $m$. Show that the minimal polynomial of $T^{-1}$ is $\frac{1}{p(0)} z^m p(1/z)$.
 4. Show that $\dim \operatorname{span}(I, T, T^2, \dots)$ equals the degree of the minimal polynomial of $T$.
-5. Show that $T$ and its dual $T'$ (Part 12) have the same minimal polynomial.
+5. Show that $T$ and its dual $T'$ ([](post:linear-algebra-12)) have the same minimal polynomial.
 6. Find the minimal polynomial of differentiation on $\mathcal{P}_m(\mathbb{R})$. Then find the minimal polynomial of the formal derivative on $\mathcal{P}_m(\mathbb{F}_p)$. *Hint:* the $p$-th derivative of $x^k$ is $k(k - 1)\cdots(k - p + 1)\,x^{k - p}$.
 7. Find an operator on $\mathbb{R}^4$ with no (real) eigenvalues. What are the possible minimal polynomials of such an operator?
-8. Show that every operator on an odd-dimensional real vector space has an eigenvalue. *Hint:* argue by induction using the theorem on small invariant subspaces and the quotient operator.
+8. Show that every operator on an odd-dimensional real vector space has an eigenvalue. *Hint:* argue by induction using the [theorem on small invariant subspaces](#theorem-small-invariant-subspaces-over-the-reals) and the quotient operator.
 9. Suppose $\mathbb{F} = \mathbb{C}$, $T^4 = I$ and $T$ has no eigenvalue equal to $1$ or $-1$. Show that $T^2 = -I$.
 10. Show that the minimal polynomial of the companion matrix of $a_0 + a_1 z + \dots + a_{n - 1} z^{n - 1} + z^n$ is that polynomial.
