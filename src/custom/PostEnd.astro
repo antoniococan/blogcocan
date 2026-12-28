@@ -4,6 +4,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { getSortedPosts } from "@/utils/getSortedPosts";
+import { postTitle } from "@/utils/postTitle";
 import {
   formatTopicName,
   getSeriesSlug,
@@ -41,9 +42,9 @@ const name = formatTopicName(slug.split("/").at(-1) ?? "");
             <a
               href={getPostUrl(part.id, part.filePath, Astro.currentLocale)}
               aria-current={part.id === post.id ? "page" : undefined}
-              class="hover:text-accent aria-[current]:bg-accent aria-[current]:text-accent-foreground grid gap-x-4 rounded px-3 py-1.5 sm:grid-cols-[13rem_minmax(0,1fr)]"
+              class="hover:text-accent aria-[current]:bg-accent aria-[current]:text-accent-foreground grid gap-x-4 rounded px-3 py-1.5 sm:grid-cols-[17rem_minmax(0,1fr)]"
             >
-              <span class="font-semibold">{part.data.title}</span>
+              <span class="font-semibold">{postTitle(part).inSeries}</span>
               <span class="truncate">{part.data.description}</span>
             </a>
           </li>
