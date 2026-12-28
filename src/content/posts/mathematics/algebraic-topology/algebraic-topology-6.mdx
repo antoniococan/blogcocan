@@ -1,0 +1,632 @@
+---
+title: "Algebraic Topology - 6"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T23:00:00+02:00
+description: "The Seifert-van Kampen theorem: free groups, generators and relations, surfaces with many holes, and a knot."
+tags:
+  - mathematics
+  - algebraic-topology
+featured: false
+draft: false
+---
+
+import walkAndWord from "./algebraic-topology-6-figures/walk-and-word-moving.svg";
+import walkAndWordStill from "./algebraic-topology-6-figures/walk-and-word.svg";
+import cancelling from "./algebraic-topology-6-figures/cancelling-moving.svg";
+import cancellingStill from "./algebraic-topology-6-figures/cancelling.svg";
+import freeTree from "./algebraic-topology-6-figures/free-tree-moving.svg";
+import freeTreeStill from "./algebraic-topology-6-figures/free-tree.svg";
+import twoOverlaps from "./algebraic-topology-6-figures/two-overlaps-moving.svg";
+import twoOverlapsStill from "./algebraic-topology-6-figures/two-overlaps.svg";
+import brickByBrick from "./algebraic-topology-6-figures/brick-by-brick-moving.svg";
+import brickByBrickStill from "./algebraic-topology-6-figures/brick-by-brick.svg";
+import shortEnds from "./algebraic-topology-6-figures/short-ends-moving.svg";
+import shortEndsStill from "./algebraic-topology-6-figures/short-ends.svg";
+import overTheDisc from "./algebraic-topology-6-figures/over-the-disc-moving.svg";
+import overTheDiscStill from "./algebraic-topology-6-figures/over-the-disc.svg";
+import wordOnTheEdge from "./algebraic-topology-6-figures/word-on-the-edge-moving.svg";
+import wordOnTheEdgeStill from "./algebraic-topology-6-figures/word-on-the-edge.svg";
+import walkingTwice from "./algebraic-topology-6-figures/walking-twice-moving.svg";
+import walkingTwiceStill from "./algebraic-topology-6-figures/walking-twice.svg";
+import threeTimes from "./algebraic-topology-6-figures/three-times-moving.svg";
+import threeTimesStill from "./algebraic-topology-6-figures/three-times.svg";
+import trefoil from "./algebraic-topology-6-figures/trefoil-moving.svg";
+import trefoilStill from "./algebraic-topology-6-figures/trefoil.svg";
+import insideAndOutside from "./algebraic-topology-6-figures/inside-and-outside-moving.svg";
+import insideAndOutsideStill from "./algebraic-topology-6-figures/inside-and-outside.svg";
+
+## Introduction
+
+In [Part 5](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-5/) we have learned to build spaces from points, intervals and discs. Now we calculate their fundamental groups. The idea is simple: we divide a space into two pieces that overlap, find the groups of the pieces, and put them together.
+
+But what does "put together" mean for groups? For two circles that touch, the pieces have the groups $\mathbb{Z}$ and $\mathbb{Z}.$ We will see that the answer is not $\mathbb{Z} \times \mathbb{Z},$ but something much larger. So we first need some algebra: free groups, free products, and generators with relations. All of this comes from pictures.
+
+In this post we do the following:
+
+- We prove the Seifert-van Kampen theorem.
+- We read off the fundamental group of a cell complex from its plan.
+- We show that surfaces with different numbers of holes are really different.
+- We build a space for every finite list of generators and relations.
+- We prove that the trefoil knot is knotted.
+
+We follow [[Hat02]](#hat02), Section 1.2, but our proof of the main theorem is a little different.
+
+## Walks And Words
+
+A point walks on two circles that touch. We write down the letter $a$ for a round on the left circle, and $b$ for a round on the right one. If the point goes the wrong way round, then we write $a^{-1}$ or $b^{-1}.$
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={walkAndWordStill.src} />
+  <img
+    src={walkAndWord.src}
+    alt="A point walks around two circles a and b that touch. Below, a word grows by one letter after every round: a, b, a inverse, b, b"
+    width="720"
+    height="358"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. A walk on two circles.*
+
+So every walk gives a word. If the point goes around the left circle and immediately back again, then nothing has happened. So we may cancel $a a^{-1},$ and also $a^{-1} a,$ $b b^{-1}$ and $b^{-1} b.$
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={cancellingStill.src} />
+  <img
+    src={cancelling.src}
+    alt="In the word a, b, b inverse, a inverse, b, a, first the two letters in the middle disappear, then a and a inverse. The word b, a is left"
+    width="720"
+    height="228"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. A word becomes shorter.*
+
+After we have cancelled two letters, there may be new neighbours that also cancel. In the end we get a word in which nothing can be cancelled any more. Can we do more? Is $ab$ the same as $ba$? On the torus this was true, but here we see no reason for it. So we take a group in which there are no rules at all, except for the cancelling.
+
+:::definition{title="Free Group"}
+Let $S$ be a set. For each $s \in S$ we take two letters $s$ and $s^{-1}.$ A *word* is a finite sequence of letters. It is *reduced* if $s$ and $s^{-1}$ are never neighbours. The *free group* $F(S)$ is the set of all reduced words. To multiply two words, we write one after the other and cancel as long as possible. If $S$ has $n$ elements, then we also write $F_n.$
+:::
+
+The neutral element is the empty word $1.$ For $n = 1$ we get the words $a^k$ with $k \in \mathbb{Z},$ and so $F_1 \cong \mathbb{Z}.$
+
+There is something to prove. We can cancel in different orders. Do we always get the same result? And is the product associative? One could check many cases, but there is a nice trick: we let the words *move* other words.
+
+:::proposition{title="It is a group"}
+Every word gives exactly one reduced word, no matter in which order we cancel. The set $F(S)$ is a group.
+:::
+
+:::proof
+Let $W$ be the set of reduced words. For each letter $x$ we define a map $L_x \colon W \to W.$ It writes $x$ in front of a word, and if the word begins with $x^{-1},$ then it cancels these two letters. The result is again reduced. The maps $L_x$ and $L_{x^{-1}}$ are inverse to each other. So they are bijections, and they lie in the group of all permutations of $W.$
+
+For a word $w = x_1 x_2 \cdots x_n$ let
+
+$$
+L_w = L_{x_1} \circ L_{x_2} \circ \cdots \circ L_{x_n}.
+$$
+
+If we cancel two neighbours in $w,$ then $L_w$ does not change. If $w$ is reduced and we apply $L_w$ to the empty word, then we get $w$ itself. So if two reduced words come from the same word $w$ by cancelling, then they give the same permutation, and so they are equal.
+
+Therefore, $w \mapsto L_w$ is a bijection from $W$ to a set of permutations. This set contains the identity, and products and inverses of its elements, so it is a group. The product of words corresponds to the composition of permutations. So $F(S)$ is a group.
+:::
+
+We can draw the free group with two letters. We start at the black point in the middle. For $a$ we go to the right, for $a^{-1}$ to the left, for $b$ up, and for $b^{-1}$ down.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={freeTreeStill.src} />
+  <img
+    src={freeTree.src}
+    alt="A tree in which four branches leave every point, and the branches become shorter and shorter. A point walks right, up, left and up, and the word a, b, a inverse, b appears"
+    width="720"
+    height="428"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. The free group with two letters.*
+
+The picture is a tree. Two different reduced words always lead to two different places. We will meet this tree again in Part 8, and then it will be a *space* that lies over the two circles.
+
+The free group is "free" because we can send its letters wherever we like.
+
+:::proposition{title="Maps from a free group"}
+Let $K$ be a group, and let $k_s \in K$ for each $s \in S.$ Then there is exactly one homomorphism $F(S) \to K$ with $s \mapsto k_s$ for all $s \in S.$
+:::
+
+:::proof
+We have to send the word $s_1^{\pm 1} \cdots s_n^{\pm 1}$ to the product $k_{s_1}^{\pm 1} \cdots k_{s_n}^{\pm 1}.$ If we cancel two letters in the word, then the product in $K$ does not change. So this is a homomorphism.
+:::
+
+In the same way, we can write words with the elements of two groups.
+
+:::definition{title="Free Product"}
+Let $G$ and $H$ be groups. The *free product* $G * H$ is the set of all words $x_1 x_2 \cdots x_n$ in which each $x_i$ is an element of $G$ or of $H,$ but not the neutral element, and in which neighbours come from different groups. To multiply two words, we write one after the other. If two neighbours come from the same group, then we multiply them there, and we cancel neutral elements.
+:::
+
+:::proposition{title="Maps from a free product"}
+The free product $G * H$ is a group, and it contains $G$ and $H$ as subgroups. If $\varphi \colon G \to K$ and $\psi \colon H \to K$ are homomorphisms to a group $K,$ then there is exactly one homomorphism $G * H \to K$ that is $\varphi$ on $G$ and $\psi$ on $H.$
+:::
+
+:::proof
+The proof is the same as for the free group. Now $L_g$ writes $g$ in front of a word. If the word begins with an element $g' \in G,$ then it replaces $g'$ by $g g',$ or deletes it if $g g' = 1.$ We have $L_g \circ L_{g'} = L_{g g'}$ for all $g, g' \in G,$ where $L_1 = \mathrm{id},$ and the same for $H.$ So the permutation $L_w$ does not change if we simplify $w,$ and $L_w$ applied to the empty word is $w$ if $w$ is a word as in the definition.
+
+The homomorphism has to send $x_1 \cdots x_n$ to the product of the images of the $x_i,$ and this does not change if we simplify the word.
+:::
+
+For example, $F_2 = \mathbb{Z} * \mathbb{Z}.$ In $\mathbb{Z} \times \mathbb{Z}$ the letters of the two groups may change places, but in $\mathbb{Z} * \mathbb{Z}$ they may not.
+
+## Two Pieces
+
+Let $X = A \cup B$ with two open sets. In Part 2 we have cut a loop into pieces that lie in $A$ or in $B.$ At each cut we went home to the base point and back. For this we needed that the overlap $A \cap B$ is path-connected.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoOverlapsStill.src} />
+  <img
+    src={twoOverlaps.src}
+    alt="On the left two discs with one common region, on the right a ring that is covered by two arcs with two common regions. In both pictures a point walks around a loop"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. Two sets with a connected overlap, and two sets with an overlap in two pieces.*
+
+On the right we see what happens otherwise. Both pieces of the ring have no interesting loops, but the ring has one. No theorem can find it if we only look at the two pieces.
+
+So let $A \cap B$ be path-connected. Every loop in $X$ is a product of loops in $A$ and loops in $B,$ that is, a word in the free product $\pi_1(A) * \pi_1(B).$ But some of these words are equal in $X.$ A loop $w$ in the overlap can be counted as a loop in $A$ or as a loop in $B,$ and this should make no difference. The theorem says that this is the *only* reason why two words are equal.
+
+To say this precisely, we need one more notion. Let $R$ be a subset of a group $G.$ The *normal closure* $\langle\langle R \rangle\rangle$ is the smallest normal subgroup of $G$ that contains $R.$ It consists of all products of elements $g r^{\pm 1} g^{-1}$ with $g \in G$ and $r \in R.$ In the quotient $G / \langle\langle R \rangle\rangle,$ all elements of $R$ become trivial, and we make no other identification than necessary.
+
+:::theorem{title="Seifert-van Kampen"}
+Let $X = A \cup B$ with open sets $A$ and $B$ such that $A,$ $B$ and $A \cap B$ are path-connected, and let $x_0 \in A \cap B.$ For $w \in \pi_1(A \cap B, x_0),$ let $w_A$ and $w_B$ be its images in $\pi_1(A, x_0)$ and in $\pi_1(B, x_0).$ Let $N$ be the normal closure of all elements $w_A w_B^{-1}$ in $\pi_1(A) * \pi_1(B).$ Then the inclusions give an isomorphism
+
+$$
+\big( \pi_1(A) * \pi_1(B) \big) / N \; \cong \; \pi_1(X).
+$$
+:::
+
+The inclusions $A \to X$ and $B \to X$ give a homomorphism from the free product to $\pi_1(X).$ It sends $w_A w_B^{-1}$ to $1,$ because $w_A$ and $w_B$ are the same loop in $X.$ So we have a homomorphism
+
+$$
+\Phi \colon \big( \pi_1(A) * \pi_1(B) \big) / N \to \pi_1(X).
+$$
+
+It is surjective by the lemma about cutting a loop into pieces from Part 2. The difficult part is the other direction. Suppose that a homotopy moves one loop into another one. Why do the two words agree? The homotopy is a map from a square, and we divide the square into small bricks.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={brickByBrickStill.src} />
+  <img
+    src={brickByBrick.src}
+    alt="A square is divided into twelve bricks with the letters A and B. A path from the lower left to the upper right corner moves over one brick after the other"
+    width="720"
+    height="352"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 5. A homotopy from $f$ to $g,$ divided into small steps.*
+
+Every brick is mapped into $A$ or into $B.$ The black path begins as the loop $f$ and ends as the loop $g.$ In each step it moves over only one brick, and so the change happens completely inside $A$ or completely inside $B.$ There, the groups already know that nothing has changed.
+
+:::proof
+Let $Q = (\pi_1(A) * \pi_1(B)) / N.$ We construct a map from $\pi_1(X)$ back to $Q.$
+
+*Ways home.* For each point $x \in X$ we choose a path $\gamma_x$ from $x_0$ to $x.$ If $x \in A \cap B,$ then we choose it in $A \cap B,$ and otherwise in $A$ or in $B,$ where $x$ lies. For $x_0$ we choose the constant path.
+
+*Paths in one piece.* Let $f$ be a path from $x$ to $y$ that lies in $A.$ Then $\gamma_x \cdot f \cdot \bar{\gamma}_y$ is a loop in $A$ at $x_0.$ Let $\rho(f) \in Q$ be its class. For a path in $B$ we do the same with $\pi_1(B).$ If $f$ lies in $A \cap B,$ then we have two definitions. But then the whole loop lies in $A \cap B,$ and by the definition of $N,$ both classes are the same in $Q.$ We have two rules:
+
+1. If $f$ and $g$ are homotopic in $A,$ or homotopic in $B,$ then $\rho(f) = \rho(g).$
+2. If $f \cdot g$ lies in $A$ or in $B,$ then $\rho(f \cdot g) = \rho(f) \rho(g),$ because $\bar{\gamma}_y \cdot \gamma_y$ cancels.
+
+*All paths.* Let $f$ be any path in $X.$ By Lebesgue's lemma, we can cut it into finitely many pieces $f_1, \ldots, f_m$ that lie in $A$ or in $B.$ We set $\rho(f) = \rho(f_1) \cdots \rho(f_m).$ If we cut a piece again, then the product does not change by the second rule. Any two ways to cut have a common refinement, and so $\rho(f)$ is well defined.
+
+*Homotopies.* Let $f$ and $g$ be loops at $x_0,$ and let $F \colon I \times I \to X$ be a homotopy of paths from $f$ to $g.$ Again by Lebesgue's lemma, we can divide the square into small rectangles, the bricks, such that $F$ maps each of them into $A$ or into $B.$ We look at paths in the square from the lower left corner to the upper right corner that run along the edges of the bricks. The first path goes along the lower side and then up the right side. There, $F$ is $f$ and then constant, and so $\rho$ gives $\rho(f).$ In each step, we take one brick. The path runs along its lower side and its right side, and we replace this by its left side and its upper side. In the brick, both ways are homotopic, because it is convex. So their images are homotopic in $A$ or in $B,$ and $\rho$ does not change by the first rule. We go through the lowest row from right to left, then through the next row, and so on. The last path goes up the left side and then along the upper side, and $\rho$ gives $\rho(g).$ So $\rho(f) = \rho(g).$
+
+*The end.* So we have a map $\rho \colon \pi_1(X, x_0) \to Q,$ and it is a homomorphism. If $f$ is a loop at $x_0$ in $A,$ then $\rho(f)$ is the class of $f,$ because $\gamma_{x_0}$ is constant, and the same is true for $B.$ These classes generate $Q,$ and so $\rho \circ \Phi = \mathrm{id}_Q.$ Therefore, $\Phi$ is injective. We already know that it is surjective.
+:::
+
+Two special cases are very useful.
+
+:::corollary{title="Two special cases"}
+In the situation of the theorem:
+
+1. If $A \cap B$ is simply connected, then $\pi_1(X) \cong \pi_1(A) * \pi_1(B).$
+2. If $B$ is simply connected, then $\pi_1(X)$ is the quotient of $\pi_1(A)$ by the normal closure of the image of $\pi_1(A \cap B).$
+:::
+
+:::proof
+In the first case there are no relations, and $N = 1.$ In the second case, $\pi_1(B) = 1$ and $w_B = 1.$ So $N$ is the normal closure of all $w_A.$
+:::
+
+## Circles That Touch
+
+Now we can answer the question from the end of Part 4. Let $X = S^1 \vee S^1$ be the two circles $a$ and $b.$ We cannot take the two circles as $A$ and $B,$ because they are not open. So we take a little more.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={shortEndsStill.src} />
+  <img
+    src={shortEnds.src}
+    alt="A green circle a touches a circle b. Two short golden arcs on b shrink to the point where the circles touch"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 6. The set $A$: the first circle and two short ends of the second one.*
+
+:::theorem{title="The fundamental group of a graph"}
+The fundamental group of the wedge sum of $n$ circles is the free group $F_n,$ and its generators are the $n$ circles. If $X$ is a finite connected graph with $v$ vertices and $e$ edges, then $\pi_1(X) \cong F_{1 - v + e}.$
+:::
+
+:::proof
+We use induction on $n.$ For $n = 1$ this is the theorem of Part 3. Let $X$ be the wedge sum of $n$ circles, and let $n \geq 2.$ We choose a point $p$ on the last circle and a point $q_i$ on each of the other circles, all of them different from the point where the circles touch. Let
+
+$$
+\begin{aligned}
+A &= X \setminus \{p\}, \\
+B &= X \setminus \{q_1, \ldots, q_{n-1}\}.
+\end{aligned}
+$$
+
+These sets are open. We can pull in the short ends, and so $A$ is homotopy equivalent to the wedge sum of the first $n - 1$ circles, and $B$ to the last circle. In the same way, $A \cap B$ is contractible. By the first special case, $\pi_1(X) \cong F_{n-1} * \mathbb{Z} = F_n.$
+
+By Part 5, a finite connected graph is homotopy equivalent to the wedge sum of $1 - v + e$ circles.
+:::
+
+In $F_2,$ the words $ab$ and $ba$ are both reduced, and they are different. So $F_2$ is not abelian. This is our first space in which the order of two loops matters.
+
+:::example{title="Holes in the plane"}
+The plane without $n$ points is homotopy equivalent to the wedge sum of $n$ circles, one around each hole. For $n = 2$ we have seen this in Part 1. So its fundamental group is $F_n.$
+
+Think of two poles in the ground and a long rope. If you walk around the first pole and then around the second one, then this is not the same as the other way round. And if you walk $a b a^{-1} b^{-1},$ then the rope is caught. But if you take away one of the poles, no matter which one, then you can pull it home!
+:::
+
+## Gluing A Disc
+
+What happens to the fundamental group if we glue a disc to a space?
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={overTheDiscStill.src} />
+  <img
+    src={overTheDisc.src}
+    alt="A dome stands on a surface over a golden loop. A green loop begins on the golden one, moves up the dome and becomes a point at the top"
+    width="720"
+    height="368"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 7. A loop at the edge of a disc.*
+
+The golden loop can climb over the disc, and so it becomes trivial. In the group, we have to add the relation that this loop is $1.$ Nothing else happens.
+
+:::theorem{title="Attaching a disc"}
+Let $X$ be path-connected, and let $Y = X \cup_\varphi D^2.$ Let $x_1 = \varphi(1),$ and let $h$ be a path in $X$ from $x_0$ to $x_1.$ We look at $\varphi$ as a loop at $x_1.$ Then the inclusion $X \to Y$ gives an isomorphism
+
+$$
+\pi_1(X, x_0) / \langle\langle [h \cdot \varphi \cdot \bar{h}] \rangle\rangle \cong \pi_1(Y, x_0).
+$$
+
+If we attach a cell of dimension $n \geq 3,$ then the inclusion gives an isomorphism $\pi_1(X, x_0) \cong \pi_1(Y, x_0).$
+:::
+
+:::proof
+Let $A$ be $Y$ without the center of the disc, and let $B$ be the open disc. Both sets are open. If we push the points of the disc away from the center, then we get a deformation retraction of $A$ onto $X.$ The set $B$ is contractible, and $A \cap B$ is an open disc without its center. So it is homotopy equivalent to $S^{n-1}.$
+
+*Let* $n = 2.$ We take the base point $y_0 = \frac{1}{2}$ in the disc. The group $\pi_1(A \cap B, y_0)$ is generated by the circle $c$ with radius $\frac{1}{2}.$ By the second special case,
+
+$$
+\pi_1(Y, y_0) \cong \pi_1(A, y_0) / \langle\langle [c] \rangle\rangle.
+$$
+
+Now we change the base point. Let $k$ be the path $h,$ and then the straight line in the disc from $1$ to $\frac{1}{2}.$ The isomorphism $\beta_k$ from Part 2 sends $[c]$ to $[k \cdot c \cdot \bar{k}].$ If we push $c$ to the edge of the disc, then we see that this is $[h \cdot \varphi \cdot \bar{h}].$ So
+
+$$
+\pi_1(Y, x_0) \cong \pi_1(A, x_0) / \langle\langle [h \cdot \varphi \cdot \bar{h}] \rangle\rangle,
+$$
+
+and $\pi_1(X, x_0) \cong \pi_1(A, x_0),$ because $X$ is a deformation retract of $A.$
+
+*Let* $n \geq 3.$ Then $A \cap B$ is simply connected, because $S^{n-1}$ is. So there is no relation, and $\pi_1(Y) \cong \pi_1(A) \cong \pi_1(X).$
+:::
+
+So for the fundamental group, only the cells of dimension $0,$ $1$ and $2$ are important. The edges give the loops, the discs give the relations, and all higher cells are invisible. This is good for calculations. But it also shows that the fundamental group does not see everything, and that we will need homology.
+
+## Reading The Plan
+
+Let us write the result in a convenient form.
+
+:::definition{title="Generators And Relations"}
+Let $S$ be a set of letters, and let $R$ be a set of words in these letters. The group
+
+$$
+\langle S \mid R \rangle = F(S) / \langle\langle R \rangle\rangle
+$$
+
+is the group with the *generators* $S$ and the *relations* $R.$
+:::
+
+In this group, all words in $R$ are $1.$ Often we write a relation as an equation, for example $ab = ba$ instead of $a b a^{-1} b^{-1}.$
+
+:::corollary{title="The plan is the answer"}
+Let $X$ be a finite cell complex with only one $0$-cell. Let $a_1, \ldots, a_n$ be its $1$-cells, and let $r_1, \ldots, r_m$ be the words of its $2$-cells. Then
+
+$$
+\pi_1(X) \cong \langle a_1, \ldots, a_n \mid r_1, \ldots, r_m \rangle.
+$$
+:::
+
+:::proof
+The $1$-skeleton is a wedge sum of $n$ circles, and its group is free. We attach the cells one after the other and use the last theorem. Here $x_0 = x_1$ is the $0$-cell, and $h$ is constant.
+:::
+
+The torus is the most important example. Its disc is the square.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={wordOnTheEdgeStill.src} />
+  <img
+    src={wordOnTheEdge.src}
+    alt="A small loop in a square grows until it lies on the edge. Then a point runs around the edge and the word a, b, a inverse, b inverse appears"
+    width="720"
+    height="370"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 8. The relation of the torus.*
+
+For the torus we get $\langle a, b \mid ab = ba \rangle.$ In this group we can sort every word and write it as $a^k b^l,$ and so it is $\mathbb{Z} \times \mathbb{Z},$ as we already know. The picture shows the reason: the loop $a b a^{-1} b^{-1}$ is the edge of the square, and through the square we can pull it to a point.
+
+Now we only have to look at the plans from Part 5.
+
+| Space | Word | Fundamental group |
+| --- | --- | --- |
+| Sphere $S^n,$ $n \geq 2$ | no $1$-cell | $1$ |
+| $\mathbb{CP}^n$ | no $1$-cell | $1$ |
+| Torus | $a b a^{-1} b^{-1}$ | $\mathbb{Z} \times \mathbb{Z}$ |
+| Klein bottle | $a b a b^{-1}$ | $\langle a, b \mid b a b^{-1} = a^{-1} \rangle$ |
+| $\mathbb{RP}^n,$ $n \geq 2$ | $a a$ | $\mathbb{Z} / 2$ |
+
+For $\mathbb{RP}^n$ we have one cell in each dimension. The disc is glued to the circle $\mathbb{RP}^1$ with the map that goes around twice, and so its word is $a a.$
+
+## Walking Twice
+
+In the projective plane, the loop $a$ is not trivial, but $a \cdot a$ is. This is strange, and we want to *see* it. We take the disc in which opposite points of the edge are the same. The loop begins at $p$ on the left, goes through the disc and comes back to $p$ on the right.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={walkingTwiceStill.src} />
+  <img
+    src={walkingTwice.src}
+    alt="Two paths in a disc from edge to edge. Their golden ends turn around the edge, always opposite to each other, and both paths shrink to points"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 9. Two rounds in the projective plane.*
+
+Now we walk this way twice, first on the green path and then on the brown one. Between the two rounds we are at the golden point. It appears two times in the picture, on opposite sides of the edge. We are allowed to move it! If we turn it around the edge, then both paths become shorter and shorter, until nothing is left.
+
+With only one round we cannot do this. Its end has to stay at $p,$ and we have proved that no other trick will help.
+
+## Counting Holes
+
+The surface $M_g$ has the word $a_1 b_1 a_1^{-1} b_1^{-1} \cdots a_g b_g a_g^{-1} b_g^{-1}.$ So
+
+$$
+\pi_1(M_g) = \Big\langle a_1, b_1, \ldots, a_g, b_g \; \Big| \; \prod_{i=1}^g \, [a_i, b_i] \Big\rangle,
+$$
+
+where $[x, y] = x y x^{-1} y^{-1}$ is the *commutator* of $x$ and $y.$ Are these groups different for different $g$? It is hard to compare two groups if we only know generators and relations. But there is a simple trick: we make them abelian.
+
+:::definition{title="Abelianization"}
+Let $G$ be a group. Its *abelianization* $G^{\mathrm{ab}}$ is the quotient of $G$ by the normal closure of all commutators $[x, y]$ with $x, y \in G.$
+:::
+
+Isomorphic groups have isomorphic abelianizations. The abelianization is easy to calculate: in $\langle S \mid R \rangle^{\mathrm{ab}}$ all letters may change places, and so a word only depends on how often each letter occurs. Letters with exponent $-1$ are counted negatively.
+
+:::theorem{title="Surfaces with different holes"}
+We have $\pi_1(M_g)^{\mathrm{ab}} \cong \mathbb{Z}^{2g}.$ In particular, if $M_g$ and $M_h$ are homotopy equivalent, then $g = h.$
+:::
+
+:::proof
+In the relation, every letter occurs once with exponent $1$ and once with exponent $-1.$ So in the abelianization, the relation says nothing. The abelianization of $F_{2g}$ is $\mathbb{Z}^{2g},$ and this proves the first statement.
+
+If $M_g$ and $M_h$ are homotopy equivalent, then their groups are isomorphic by Part 2, and so $\mathbb{Z}^{2g} \cong \mathbb{Z}^{2h}.$ We count the elements of $\mathbb{Z}^{2g} / 2 \mathbb{Z}^{2g}$ and get $2^{2g} = 2^{2h},$ and so $g = h.$
+:::
+
+For the Klein bottle, the relation becomes $a^2 = 1,$ and the abelianization is $\mathbb{Z} / 2 \times \mathbb{Z}.$ For the projective plane it is $\mathbb{Z} / 2.$ So both are different from all surfaces $M_g.$
+
+Later, the abelianization of $\pi_1(X)$ will come back under another name. It is the first homology group $H_1(X).$
+
+## Every Group Is A Group Of Loops
+
+We have gone from the plan to the group. We can also go back! If we want a group with certain relations, then we write down a plan.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeTimesStill.src} />
+  <img
+    src={threeTimes.src}
+    alt="The edge of a disc is divided into three arcs. Three points run on it, and at the same time one point runs once around a smaller circle"
+    width="720"
+    height="364"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 10. A disc whose edge goes around a circle three times.*
+
+Here the edge of a disc is divided into three equal arcs, and each of them is glued once around the circle $a.$ The word is $a a a,$ and so the group is $\langle a \mid a^3 \rangle = \mathbb{Z} / 3.$
+
+:::theorem{title="A space for every group"}
+Let $G = \langle a_1, \ldots, a_n \mid r_1, \ldots, r_m \rangle.$ Then there is a cell complex of dimension at most $2$ with $\pi_1(X) \cong G.$
+:::
+
+:::proof
+We take a point and attach a loop for each generator. Every word $r_j$ is a loop in this bouquet, and we attach a disc along it. By the last corollary, $\pi_1(X) \cong G.$
+:::
+
+The same is true for infinitely many generators and relations, see [[Hat02, Corollary 1.28]](#hat02). So *every* group is the fundamental group of a space, and we can use topology to study groups.
+
+But the plan does not always tell us its secret easily. One can show that there is no computer program that decides for every finite list of generators and relations if the group is trivial. So there is also no program that decides for every finite cell complex if it is simply connected.
+
+## The Trefoil Knot
+
+At last, we look at a knot. A *knot* is a subset $K \subseteq \mathbb{R}^3$ that is homeomorphic to a circle. All knots are circles, and so the knot itself does not know that it is knotted. We have to look at the space around it.
+
+:::definition{title="Knot Group"}
+The *knot group* of a knot $K$ is $\pi_1(\mathbb{R}^3 \setminus K).$
+:::
+
+The simplest knot, after the round circle, is the *trefoil*. We can draw it on a torus.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={trefoilStill.src} />
+  <img
+    src={trefoil.src}
+    alt="A knotted curve on a torus. A point runs along the curve, and two counters show how often it has gone around the hole and around the tube"
+    width="720"
+    height="358"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 11. The trefoil on a torus.*
+
+:::theorem{title="The trefoil is knotted"}
+The knot group of a round circle is $\mathbb{Z}.$ The knot group of the trefoil is
+
+$$
+\langle x, y \mid x^2 = y^3 \rangle,
+$$
+
+and this group is not abelian. So there is no homeomorphism $\mathbb{R}^3 \to \mathbb{R}^3$ that sends the trefoil to a round circle.
+:::
+
+Before we prove it, let us see where $x$ and $y$ come from. The torus divides the space into two parts, the inside and the outside.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={insideAndOutsideStill.src} />
+  <img
+    src={insideAndOutside.src}
+    alt="A torus with a green circle x inside the tube and a brown circle y that goes through the hole. A point runs on each of them"
+    width="720"
+    height="352"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 12. The two loops $x$ and $y.$*
+
+Each part has only one interesting loop. Inside it is $x,$ and outside it is $y.$ On the torus itself, we may not touch the knot. But we may walk next to it, all the way along. From the inside, this walk goes twice around the hole, and so it is $x^2.$ From the outside, it goes three times through the hole, and so it is $y^3.$ This is the relation.
+
+:::proof
+*From space to the sphere.* We add a point $\infty$ and get $S^3 = \mathbb{R}^3 \cup \{\infty\}.$ This does not change the group. Indeed, let $A = \mathbb{R}^3 \setminus K$ and let $B$ be $\infty$ together with the points outside of a large ball. Then $B$ is an open ball, and $A \cap B$ is homotopy equivalent to $S^2.$ Both are simply connected, and so $\pi_1(S^3 \setminus K) \cong \pi_1(\mathbb{R}^3 \setminus K).$
+
+Now we describe $S^3$ by pairs of complex numbers $(z, w)$ with $\lvert z \rvert^2 + \lvert w \rvert^2 = 1.$ The torus $T$ consists of the points with $\lvert z \rvert = \lvert w \rvert.$ We describe its points by $(u, v)$ with $u = z / \lvert z \rvert$ and $v = w / \lvert w \rvert.$
+
+*The round circle.* We can take the circle with $w = 0.$ The other points of $S^3$ have $w \neq 0,$ and $(z, w) \mapsto ((1 - t) z, w),$ divided by its length, is a deformation retraction onto the circle $z = 0.$ So the group is $\mathbb{Z}.$
+
+*The trefoil.* The knot $K$ consists of the points $(u, v) = (e^{2it}, e^{3it})$ of $T.$ These are exactly the points with $u^3 = v^2.$ For $0 < s < 1$ let $K_s$ be the curve
+
+$$
+t \mapsto (e^{2it}, \; e^{3it} e^{-\pi i s}).
+$$
+
+It runs next to $K,$ and it consists of the points with $u^3 v^{-2} = e^{2 \pi i s}.$ So $T \setminus K$ is the union of these curves, and it is homeomorphic to $(0, 1) \times S^1.$ It is an annulus, and it is homotopy equivalent to its middle curve $K_{1/2}.$
+
+*The two pieces.* Let $V$ be the set of all points of $S^3$ that are close to $T,$ say with $\lvert \lvert z \rvert - \lvert w \rvert \rvert < \frac{1}{10},$ and such that $(u, v) \notin K.$ Let
+
+$$
+\begin{aligned}
+A &= \{ \lvert z \rvert > \lvert w \rvert \} \cup V, \\
+B &= \{ \lvert z \rvert < \lvert w \rvert \} \cup V.
+\end{aligned}
+$$
+
+Both sets are open, $A \cup B = S^3 \setminus K$ and $A \cap B = V.$ The homotopy $(z, w) \mapsto (z, (1 - t) w),$ divided by its length, does not change $u,$ and it does not change $v$ as long as $w \neq 0.$ It makes $\lvert z \rvert$ larger and $\lvert w \rvert$ smaller. So it does not leave $A,$ and it is a deformation retraction of $A$ onto the circle $w = 0.$ In the same way, $B$ has the circle $z = 0$ as a deformation retract. So $\pi_1(A) = \langle x \rangle$ and $\pi_1(B) = \langle y \rangle$ are both isomorphic to $\mathbb{Z}.$
+
+*The relation.* The set $V$ is homeomorphic to $(T \setminus K) \times (-1, 1),$ and so $\pi_1(V)$ is generated by the curve $K_{1/2}.$ In $A,$ it moves to the curve $t \mapsto e^{2it}$ on the circle $w = 0,$ and this is $x^2.$ In $B,$ it moves to a curve that goes three times around the circle $z = 0,$ and this is $y^3.$ By the Seifert-van Kampen theorem, the group is $\langle x, y \mid x^2 = y^3 \rangle.$
+
+*It is not abelian.* We send $x$ to the permutation $(1 \; 2)$ and $y$ to $(1 \; 2 \; 3)$ in the symmetric group $S_3.$ The square of the first one and the third power of the second one are both $1,$ and so this gives a homomorphism from the knot group. It is surjective, and $S_3$ is not abelian. So the knot group is not abelian, and it is not isomorphic to $\mathbb{Z}.$
+
+A homeomorphism of $\mathbb{R}^3$ that sends one knot to the other one would give a homeomorphism of the spaces around them, and an isomorphism of their groups.
+:::
+
+So if you tie a trefoil into a rope and glue its ends together, then nobody can untie it.
+
+## Exercises
+
+:::exercise
+Reduce the word $b a a^{-1} b^{-1} a b b a^{-1} a b^{-1}.$ Then show that in a free group, every element except for $1$ has infinite order. (*Hint*: write the word as $u v u^{-1},$ where $v$ does not begin and end with inverse letters.)
+:::
+
+:::exercise
+Find the fundamental groups of $S^2 \vee S^1,$ of a sphere with three points glued together, and of the torus with a disc glued into the tube along the circle $b.$
+:::
+
+:::exercise
+Let $X$ be $\mathbb{R}^3$ without $n$ different lines through the origin. Show that $\pi_1(X)$ is a free group with $2n - 1$ generators.
+:::
+
+:::exercise
+Show that $\langle a, b \mid a b a b^{-1} \rangle \cong \langle c, d \mid c^2 d^2 \rangle.$ (*Hint*: try $c = ab.$) What does this mean for the Klein bottle? Cut the square and glue it in another way.
+:::
+
+:::exercise
+Show that $\pi_1(M_g)$ is not abelian for $g \geq 2.$ (*Hint*: find a surjective homomorphism to $F_2.$)
+:::
+
+:::exercise
+Let $X = \mathbb{RP}^2 \vee \mathbb{RP}^2.$ Show that $\pi_1(X) \cong \mathbb{Z}/2 * \mathbb{Z}/2,$ and that this group is infinite although both factors have only two elements.
+:::
+
+:::exercise
+Find a cell complex with the fundamental group $\mathbb{Z} \times \mathbb{Z}/3,$ and one with the fundamental group $S_3.$
+:::
+
+:::exercise
+Let $p$ and $q$ be coprime integers with $p, q \geq 2.$ Draw a knot on the torus that goes $p$ times around the hole and $q$ times around the tube. Show that its group is $\langle x, y \mid x^p = y^q \rangle.$ Is this knot knotted? Compute the abelianization of the group. Does it help?
+:::
+
+:::exercise
+In the ring that is covered by two arcs, where exactly does the proof of the theorem fail? Now let $A$ and $B$ be as in the theorem, but let $A \cap B$ consist of *two* contractible pieces. Look at some examples, and guess a formula for $\pi_1(A \cup B).$
+:::
+
+## Outlook
+
+We can now read the fundamental group from the plan of a space, and this chapter could end here. But the group has a second face. In Part 3 we have found the group of the circle with a spiral staircase, a line that lies over the circle. In this post we have seen a tree that belongs to two circles. And over the projective plane lies the sphere, with two opposite points over every point.
+
+There is a general theory behind this. In the next post we begin with *covering spaces*. We will see that they are for the fundamental group what field extensions are for the Galois group.
+
+## References
+
+- <span id="hat02">[Hat02]</span> A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002.
