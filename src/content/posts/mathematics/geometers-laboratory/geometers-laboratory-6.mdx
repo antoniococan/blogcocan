@@ -11,6 +11,8 @@ featured: false
 draft: false
 ---
 
+import roseCircle from "./geometers-laboratory-6-figures/rose-circle-moving.svg";
+import roseCircleStill from "./geometers-laboratory-6-figures/rose-circle.svg";
 import ellipses from "./geometers-laboratory-6-figures/ellipses-moving.svg";
 import ellipsesStill from "./geometers-laboratory-6-figures/ellipses.svg";
 import threePoints from "./geometers-laboratory-6-figures/three-points-moving.svg";
@@ -192,7 +194,24 @@ $$
 
 They are complex *and* at infinity, and so nobody can see them. And here is something surprising: if we fill up the equation of *any* circle $(x - a)^2 + (y - b)^2 = r^2$ and set $w = 0,$ then we always get $x^2 + y^2 = 0.$ So all circles of the world go through the same two points! This is why two circles never meet in more than two points that we can see.
 
-Now a more difficult example. In [Part 2](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-2/) we had a rose with three petals, a curve of degree four. We take the circle $x^2 + y^2 = x,$ which goes through the center of the rose and through the tip of one petal. By Bézout's theorem there must be $4 \cdot 2 = 8$ points. The next command prints each point together with its multiplicity.
+Now a more difficult example. In [Part 2](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-2/) we had a rose with three petals, a curve of degree four. We take the circle $x^2 + y^2 = x,$ which goes through the center of the rose and through the tip of one petal. By Bézout's theorem there must be $4 \cdot 2 = 8$ points. But in the picture we see only two.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={roseCircleStill.src} />
+  <img
+    src={roseCircle.src}
+    alt="A rose with three petals and a circle through its center and the tip of one petal. When the circle moves a little, the center splits into four common points and the tip into two"
+    width="720"
+    height="424"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. When we move the circle a little, the two points split into four and two points.*
+
+The next command prints each point together with its multiplicity.
 
 ```text
 i1 : R = QQ[x,y,w];
@@ -215,7 +234,7 @@ o5 = |2|ideal (w, x  + y )|
      +-+------------------+
 ```
 
-The center $(0, 0)$ counts four times, because there three branches of the rose meet the circle, and one of them even touches it. The tip $(1, 0)$ counts twice, because there both curves have the same tangent. And in the first line we find our two old friends at infinity. They have the number $2$ together, and so each of them counts once. The sum is
+The center $(0, 0)$ counts four times, because there three branches of the rose meet the circle, and one of them even touches it. In the picture we see how these four points separate. The tip $(1, 0)$ counts twice, because there both curves have the same tangent. And in the first line we find our two old friends at infinity. They have the number $2$ together, and so each of them counts once. The sum is
 
 $$
 2 + 4 + 2 = 8.
@@ -244,7 +263,7 @@ Another consequence is a famous theorem that Blaise Pascal found in 1639, when h
   />
 </picture>
 
-*Figure 4. The sides $P_1P_2$ and $P_4P_5,$ $P_2P_3$ and $P_5P_6,$ $P_3P_4$ and $P_6P_1$ meet in three points.*
+*Figure 5. The sides $P_1P_2$ and $P_4P_5,$ $P_2P_3$ and $P_5P_6,$ $P_3P_4$ and $P_6P_1$ meet in three points.*
 
 *The three points in which opposite sides meet lie on one line.* There is a short proof with Bézout's theorem, but let us ask the computer, in the spirit of Part 1. In the projective plane every ellipse becomes a parabola if we choose the coordinates well, and so we can take the six points $P_i = (t_i, t_i^2).$
 
@@ -292,7 +311,7 @@ i2 : degree ideal(random(2, R), random(2, R), random(2, R))
 o2 = 8
 ```
 
-But we have to be careful when a figure is not given by the right number of equations. Take two planes in a space of dimension four that have only the origin in common. Together they have degree $2.$ We cut them with a third plane through the origin:
+But we have to be careful when a figure is not a *complete intersection*, that is, when it needs more equations than the number of dimensions that they take away. Take two planes in a space of dimension four that have only the origin in common. Together they have degree $2.$ We cut them with a third plane through the origin:
 
 ```text
 i1 : R = QQ[x,y,z,w];
@@ -355,7 +374,7 @@ The line $y = mx$ meets the curve $y^2 = x^3 + x^2$ at the origin. Find the mult
 :::
 
 :::exercise
-Cut the curve $(t, t^2, t^3)$ in projective space with a random surface of degree $e = 1, 2, 3, 4.$ In how many points do they meet? Guess a rule.
+Cut the twisted cubic $(t, t^2, t^3)$ in projective space with a random surface of degree $e = 1, 2, 3, 4.$ In how many points do they meet? Guess a rule.
 :::
 
 :::exercise
@@ -367,6 +386,8 @@ Prove by hand that two different irreducible curves of degree two have at most f
 :::
 
 All computations in this post were made with version 1.22 of Macaulay2.
+
+In [Part 7](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-7/) we go back to the singular points and remove them.
 
 ## References
 
