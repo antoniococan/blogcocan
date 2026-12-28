@@ -1,0 +1,513 @@
+---
+title: "Algebraic Topology - 8"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T23:45:00+02:00
+description: "The universal cover: points that are paths, symmetries over a space, octagons, and the Galois correspondence."
+tags:
+  - mathematics
+  - algebraic-topology
+featured: false
+draft: false
+---
+
+import openLoop from "./algebraic-topology-8-figures/open-loop-moving.svg";
+import openLoopStill from "./algebraic-topology-8-figures/open-loop.svg";
+import pointsArePaths from "./algebraic-topology-8-figures/points-are-paths-moving.svg";
+import pointsArePathsStill from "./algebraic-topology-8-figures/points-are-paths.svg";
+import neighbours from "./algebraic-topology-8-figures/neighbours-moving.svg";
+import neighboursStill from "./algebraic-topology-8-figures/neighbours.svg";
+import earring from "./algebraic-topology-8-figures/earring-moving.svg";
+import earringStill from "./algebraic-topology-8-figures/earring.svg";
+import oneFloorUp from "./algebraic-topology-8-figures/one-floor-up-moving.svg";
+import oneFloorUpStill from "./algebraic-topology-8-figures/one-floor-up.svg";
+import shifts from "./algebraic-topology-8-figures/shifts-moving.svg";
+import shiftsStill from "./algebraic-topology-8-figures/shifts.svg";
+import sixPoints from "./algebraic-topology-8-figures/six-points-moving.svg";
+import sixPointsStill from "./algebraic-topology-8-figures/six-points.svg";
+import rolledUp from "./algebraic-topology-8-figures/rolled-up-moving.svg";
+import rolledUpStill from "./algebraic-topology-8-figures/rolled-up.svg";
+import twoLattices from "./algebraic-topology-8-figures/two-lattices-moving.svg";
+import twoLatticesStill from "./algebraic-topology-8-figures/two-lattices.svg";
+import octagons from "./algebraic-topology-8-figures/octagons-moving.svg";
+import octagonsStill from "./algebraic-topology-8-figures/octagons.svg";
+import endlessTree from "./algebraic-topology-8-figures/endless-tree-moving.svg";
+import endlessTreeStill from "./algebraic-topology-8-figures/endless-tree.svg";
+
+## Introduction
+
+In [Part 7](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-7/) we have seen that a covering opens some of the loops of a space, and that it is determined by the loops that stay closed. Two questions were left open. Is there a covering in which *all* loops are open? And does every subgroup of the fundamental group belong to a covering?
+
+In this post we answer both questions with yes, for all spaces that are not too wild. Then we look at the symmetries of a covering, and in the end the whole theory fits into one theorem that looks exactly like Galois theory. This completes the first chapter of this series, about the fundamental group.
+
+In this post we do the following:
+
+- We build the universal cover. Its points are paths.
+- We find the symmetries of a covering.
+- We get all other coverings from the universal cover.
+- We prove the Galois correspondence for coverings.
+- We show that every subgroup of a free group is free.
+
+We follow [[Hat02]](#hat02), Section 1.3 and Section 1.A.
+
+## Opening All Loops
+
+Let us go back to the two circles and to the loop $a b a^{-1} b^{-1}.$ We lift it to the tree from [Part 6](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-6/).
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={openLoopStill.src} />
+  <img
+    src={openLoop.src}
+    alt="A point walks on a tree to the right, up, left and down, and ends at a new place. At the same time a point on two circles walks around a, around b and then back around both"
+    width="720"
+    height="418"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. The loop $a b a^{-1} b^{-1}$ and its lift to the tree.*
+
+The tree is a covering of the two circles. The horizontal edges lie over $a$ and the vertical ones over $b,$ and at every point one edge of each kind comes in and one goes out. Below, the walk comes home. Above, it ends somewhere else. In a tree there are no loops, except for those that go back the way they came. So every loop is opened, if it is possible at all.
+
+:::definition{title="Universal Cover"}
+A *universal cover* of $X$ is a covering $p \colon \tilde{X} \to X$ with a simply connected space $\tilde{X}.$
+:::
+
+For example, $\mathbb{R}$ is the universal cover of the circle, $\mathbb{R}^2$ that of the torus, and $S^n$ that of $\mathbb{RP}^n$ for $n \geq 2.$ Let $X$ be path-connected and locally path-connected. To a universal cover belongs the trivial subgroup, and this lies in all other subgroups. So by the last theorem of Part 7, a universal cover is unique up to a homeomorphism over $X,$ and it lies over all other path-connected coverings of $X.$ This is why we call it universal.
+
+## Points Are Paths
+
+How can we build a universal cover if we only know $X$? Suppose for a moment that we already have one, with a point $\tilde{x}_0$ over $x_0.$ Since it is simply connected, for every point $\tilde{x}$ there is exactly one class of paths from $\tilde{x}_0$ to $\tilde{x}.$ We send this path down to $X.$ So the points above are the same as the classes of paths in $X$ that begin at $x_0.$
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={pointsArePathsStill.src} />
+  <img
+    src={pointsArePaths.src}
+    alt="Two paths lead from a point to a point x on different sides of a hole. Both move a little, but neither can move over the hole"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. Two classes of paths from $x_0$ to $x.$*
+
+And now we turn this around and take it as the *definition*. In the picture, two paths go from $x_0$ to $x$ on different sides of the hole. We cannot move one into the other one, and so they are two different points over $x.$
+
+When are two such points close to each other? A path has moved only a little if we have added a short piece at its end.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={neighboursStill.src} />
+  <img
+    src={neighbours.src}
+    alt="A long path ends in the middle of a small disc U. A short piece at its end moves around in the disc"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. The sheet that belongs to $\gamma$ and $U.$*
+
+If $U$ is a small set around the end of $\gamma,$ then all paths that first follow $\gamma$ and then stay in $U$ form a sheet over $U.$ But for this, only the end of the short piece should be important, and not the way it takes in $U.$ So loops in $U$ must be trivial in $X.$
+
+:::definition{title="Semilocally Simply Connected"}
+A space $X$ is *semilocally simply connected* if every point has a neighbourhood $U$ such that every loop in $U$ is null-homotopic in $X$ as a loop with a fixed base point.
+:::
+
+The loop may leave $U$ during the homotopy. All cell complexes have this property, and they are also locally path-connected [[Hat02, Proposition A.4]](#hat02). But there are spaces without it.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={earringStill.src} />
+  <img
+    src={earring.src}
+    alt="Infinitely many circles that touch in one point. We zoom in without end, and there are always smaller circles"
+    width="720"
+    height="368"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. The Hawaiian earring.*
+
+This is the Hawaiian earring from [Part 5](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-5/). Every neighbourhood of the black point contains whole circles, and these are not trivial: if we send all other circles to the black point, then such a circle becomes the loop around $S^1.$ So the Hawaiian earring has no universal cover. Indeed, if a space has a universal cover, then a loop in an evenly covered set $U$ has a closed lift in a sheet. Above, this lift is null-homotopic, and so the loop is null-homotopic in $X.$
+
+:::theorem{title="The universal cover exists"}
+Let $X$ be path-connected, locally path-connected and semilocally simply connected. Then $X$ has a universal cover.
+:::
+
+:::proof
+Let $\tilde{X}$ be the set of all classes $[\gamma]$ of paths in $X$ with $\gamma(0) = x_0,$ and let $p([\gamma]) = \gamma(1).$ This map is surjective, because $X$ is path-connected.
+
+*Good sets.* We call an open set $U \subseteq X$ *good* if it is path-connected and if every loop in $U$ is null-homotopic in $X.$ Then any two paths in $U$ with the same ends are homotopic in $X.$ By our assumptions, every point has a good neighbourhood inside any given neighbourhood. A path-connected open subset of a good set is good.
+
+*The sheets.* Let $U$ be good, and let $\gamma$ end in $U.$ Let $U_{[\gamma]}$ be the set of all classes $[\gamma \cdot \eta],$ where $\eta$ is a path in $U$ with $\eta(0) = \gamma(1).$
+
+The map $p \colon U_{[\gamma]} \to U$ is surjective because $U$ is path-connected, and it is injective because $U$ is good. If $[\gamma'] \in U_{[\gamma]},$ then $U_{[\gamma']} = U_{[\gamma]},$ because we can go back along $\eta.$ So for a fixed good set $U,$ the sets $U_{[\gamma]}$ divide $p^{-1}(U)$ into disjoint pieces.
+
+*The topology.* We take the sets $U_{[\gamma]}$ as a basis. This is allowed: if $[\gamma]$ lies in two of these sets, then by the last remark they are $U_{[\gamma]}$ and $V_{[\gamma]}.$ Let $W \subseteq U \cap V$ be a good neighbourhood of $\gamma(1).$ Then $W_{[\gamma]}$ lies in both.
+
+*It is a covering.* The bijection $p \colon U_{[\gamma]} \to U$ sends each basic set $V_{[\gamma']} \subseteq U_{[\gamma]}$ to the open set $V,$ and so it is open. It is continuous, because for a good set $V \subseteq U$ the preimage of $V$ in $U_{[\gamma]}$ is $V_{[\gamma']}$ for any $[\gamma'] \in U_{[\gamma]}$ that ends in $V.$ So it is a homeomorphism, and all good sets are evenly covered.
+
+*It is path-connected.* Let $\tilde{x}_0$ be the class of the constant path. For a path $\gamma$ let $\gamma_t$ be the part of $\gamma$ up to the time $t,$ that is, $\gamma_t(s) = \gamma(ts).$ Then $t \mapsto [\gamma_t]$ is a map $I \to \tilde{X}$ from $\tilde{x}_0$ to $[\gamma].$ It is continuous: if $\gamma(t_0)$ lies in the good set $U,$ then for $t$ close to $t_0$ the points $[\gamma_t]$ lie in the sheet $U_{[\gamma_{t_0}]},$ and there the map is $\gamma$ followed by the inverse of $p.$ So it is the lift of $\gamma$ that begins at $\tilde{x}_0.$
+
+*It is simply connected.* Let $\gamma$ be a loop at $x_0$ in the subgroup of the covering. Then its lift at $\tilde{x}_0$ is closed. But we have just seen that this lift ends at $[\gamma].$ So $[\gamma]$ is the class of the constant path, and the subgroup is trivial. By Part 7, it is isomorphic to $\pi_1(\tilde{X}),$ and so $\tilde{X}$ is simply connected.
+:::
+
+This proof is typical for topology. We are looking for a space, and we find it by asking what its points *must* be.
+
+## Symmetries
+
+The staircase over the circle looks the same on every floor. We can move it up by one floor, and nobody will notice.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneFloorUpStill.src} />
+  <img
+    src={oneFloorUp.src}
+    alt="A long staircase over a circle moves up until it lies on itself again, one floor higher"
+    width="720"
+    height="402"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 5. A deck transformation of the staircase.*
+
+:::definition{title="Deck Transformation"}
+Let $p \colon \tilde{X} \to X$ be a covering. A *deck transformation* is a homeomorphism $\tau \colon \tilde{X} \to \tilde{X}$ with $p \circ \tau = p.$ The deck transformations form a group $\mathrm{Deck}(p).$
+:::
+
+So a deck transformation moves every point to a point in the same fibre. For the staircase these are the maps $s \mapsto s + n$ with $n \in \mathbb{Z},$ and the group is $\mathbb{Z}.$ This is the fundamental group of the circle!
+
+The plane lies over the torus, and also over the Klein bottle. We draw a small flag in every square, so that we can see the difference.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={shiftsStill.src} />
+  <img
+    src={shifts.src}
+    alt="Two planes with squares and a flag in every square. The left one is shifted by one square. The right one is shifted by one square and turned over, so that upright flags come to flags that stand on their heads"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 6. Deck transformations over the torus and over the Klein bottle.*
+
+Over the torus, we may shift the plane by whole squares in both directions. The group is $\mathbb{Z} \times \mathbb{Z}.$ Over the Klein bottle, a step to the right also turns the plane over. The flag comes to a flag that stands on its head. If we do this first and then a step up, then we get another result than in the other order. So this group is not abelian, and we know it already: it is the fundamental group of the Klein bottle.
+
+For the sphere over $\mathbb{RP}^n$ there are only two deck transformations, the identity and $x \mapsto -x.$
+
+:::lemma{title="One point is enough"}
+Let $\tilde{X}$ be connected. If two deck transformations agree at one point, then they are equal. In particular, a deck transformation with a fixed point is the identity.
+:::
+
+:::proof
+Both are lifts of $p \colon \tilde{X} \to X.$ So this is the uniqueness of lifts from Part 7.
+:::
+
+Can we move every point of a fibre to every other one? In the examples up to now, this is true. But look at this.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={sixPointsStill.src} />
+  <img
+    src={sixPoints.src}
+    alt="On the left a graph with three points and a loop at only one of them, which stands still. On the right a graph with six points on two circles that turns by a third of a round"
+    width="720"
+    height="368"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 7. Two coverings of two circles.*
+
+On the left is our covering of the two circles with three sheets. The upper point has a loop, and the other two do not. So no symmetry can move the upper point to another place, and by the lemma, only the identity is left. On the right there is a covering with six sheets. It is as symmetric as possible. We see how it turns. It has three rotations, and three more symmetries that exchange the outer circle and the inner one.
+
+:::definition{title="Normal Covering"}
+A covering $p \colon \tilde{X} \to X$ of a path-connected space is *normal* if for any two points in the same fibre there is a deck transformation that sends the first point to the second one.
+:::
+
+The name comes from normal subgroups. To see this, we compare two actions on the fibre over $x_0.$ The fundamental group $\pi_1(X, x_0)$ acts from the right, by lifting loops. The deck transformations act from the left. The two do not disturb each other: if $\tilde{f}$ is a lift of a loop $f$ and $\tau$ is a deck transformation, then $\tau \circ \tilde{f}$ is also a lift of $f.$ So
+
+$$
+\tau(\tilde{x} \cdot g) = \tau(\tilde{x}) \cdot g.
+$$
+
+:::theorem{title="The group of deck transformations"}
+Let $X$ be path-connected and locally path-connected, let $p \colon \tilde{X} \to X$ be a path-connected covering, and let $H \subseteq \pi_1(X, x_0)$ be the subgroup that belongs to the point $\tilde{x}_0.$ Let $N(H)$ be the normalizer of $H,$ that is, the group of all $g \in \pi_1(X, x_0)$ with $g^{-1} H g = H.$ Then
+
+$$
+\mathrm{Deck}(p) \cong N(H) / H.
+$$
+
+The covering is normal if and only if $H$ is a normal subgroup, and then $\mathrm{Deck}(p) \cong \pi_1(X, x_0) / H.$ For the universal cover, $\mathrm{Deck}(p) \cong \pi_1(X, x_0).$
+:::
+
+:::proof
+Every point of the fibre has the form $\tilde{x}_0 \cdot g$ with $g \in \pi_1(X, x_0),$ and by Part 7, the subgroup $g^{-1} H g$ belongs to it. By the last theorem of Part 7, there is a homeomorphism over $X$ that sends $\tilde{x}_0$ to $\tilde{x}_0 \cdot g$ if and only if $H = g^{-1} H g,$ that is, $g \in N(H).$ By the lemma, there is only one. We call it $\tau_g.$
+
+For $g, h \in N(H)$ we have
+
+$$
+\begin{aligned}
+\tau_g(\tau_h(\tilde{x}_0)) &= \tau_g(\tilde{x}_0 \cdot h) = \tau_g(\tilde{x}_0) \cdot h \\
+&= \tilde{x}_0 \cdot g h = \tau_{gh}(\tilde{x}_0).
+\end{aligned}
+$$
+
+So $\tau_g \circ \tau_h = \tau_{gh},$ and $g \mapsto \tau_g$ is a homomorphism $N(H) \to \mathrm{Deck}(p).$ It is surjective, because every deck transformation sends $\tilde{x}_0$ to some point of the fibre. We have $\tau_g = \mathrm{id}$ if and only if $\tilde{x}_0 \cdot g = \tilde{x}_0,$ that is, $g \in H.$ This proves the first statement.
+
+If the covering is normal, then we can move $\tilde{x}_0$ to every point of its fibre. So $N(H)$ is the whole group, and $H$ is normal. Conversely, let $H$ be normal. Then we can move $\tilde{x}_0$ to every point of its fibre. The same is true over any other point of $X,$ because we can take it as the base point: the subgroup there is the image of $H$ under a change of the base point, and so it is normal, too. For the universal cover we have $H = 1.$
+:::
+
+This is remarkable. The loops *in* $X$ are the same as the symmetries *over* $X.$ On the circle, one round is one floor up.
+
+:::example{title="Six points and three points"}
+The covering with three sheets has a subgroup $H$ of index $3$ in $F_2.$ It has no symmetries, and so $N(H) = H.$ This is as far away from normal as possible.
+
+For the covering with six sheets we let $F_2$ act on the three points. Here $a$ acts as a cyclic permutation and $b$ as a transposition. This gives a surjective homomorphism from $F_2$ to the symmetric group $S_3.$ Its kernel is a normal subgroup of index $6,$ and the covering with six sheets belongs to it. So its group of deck transformations is $S_3.$
+
+Readers who know Galois theory can compare this with $\mathbb{Q}(\sqrt[3]{2}).$ This field has degree $3$ over $\mathbb{Q}$ and no symmetries. To get all three roots of $x^3 - 2,$ we need a field of degree $6,$ and its Galois group is $S_3.$
+:::
+
+## Dividing By A Group
+
+We can also go in the other direction. We begin with a space and a group of symmetries, and glue all points together that the group can move to each other.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={rolledUpStill.src} />
+  <img
+    src={rolledUp.src}
+    alt="A staircase with points in three colours is pressed down until it is a circle. The points of each colour come together in one place"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 8. The staircase, divided by some of its symmetries.*
+
+If we press the staircase flat, then infinitely many points come together at every place of the circle. Here we have painted the points in three colours, and we allow only the symmetries that respect the colours. They move the staircase by $3$ points, by $6$ points, and so on.
+
+:::theorem{title="Quotients by a group"}
+Let $G$ be a group of homeomorphisms of a path-connected space $Y.$ Suppose that every point of $Y$ has an open neighbourhood $V$ such that the sets $g(V)$ with $g \in G$ are pairwise disjoint. Let $Y / G$ be the quotient in which $y$ is glued to $g(y)$ for all $g \in G.$ Then:
+
+1. The quotient map $q \colon Y \to Y / G$ is a normal covering, and its group of deck transformations is $G.$
+2. If $Y$ is simply connected and locally path-connected, then $\pi_1(Y / G) \cong G.$
+:::
+
+:::proof
+*1.* For an open set $V \subseteq Y,$ the set $q^{-1}(q(V))$ is the union of all $g(V),$ and so it is open. So $q$ is an open map. For $V$ as in the assumption, $q^{-1}(q(V))$ is the disjoint union of the open sets $g(V),$ and on each of them $q$ is injective, continuous and open. So $q(V)$ is evenly covered.
+
+All elements of $G$ are deck transformations. Two points in the same fibre are $y$ and $g(y)$ for some $g \in G,$ and so the covering is normal. Let $\tau$ be any deck transformation and $y \in Y.$ Then $\tau(y) = g(y)$ for some $g \in G,$ and by the lemma, $\tau = g.$
+
+*2.* Here $q$ is the universal cover, and we use the last theorem.
+:::
+
+:::example{title="Lens spaces"}
+Let $S^3 \subseteq \mathbb{C}^2$ be the unit sphere, let $m \geq 2$ and $\zeta = e^{2 \pi i / m},$ and let $k$ be an integer that is coprime to $m.$ The map
+
+$$
+(z, w) \mapsto (\zeta z, \, \zeta^k w)
+$$
+
+generates a group of $m$ homeomorphisms of $S^3.$ None of them has a fixed point, except for the identity. Because the group is finite and $S^3$ is a Hausdorff space, this is enough for the theorem. The quotient is the *lens space* $L(m, k),$ and $\pi_1(L(m, k)) \cong \mathbb{Z} / m.$ For $m = 2$ it is $\mathbb{RP}^3.$
+:::
+
+## The Galois Correspondence
+
+Now we can find a covering for every subgroup. We take the universal cover, and divide it by the symmetries that belong to the subgroup.
+
+:::theorem{title="The Galois correspondence"}
+Let $X$ be path-connected, locally path-connected and semilocally simply connected. We send a path-connected covering $p \colon \tilde{X} \to X$ with a point $\tilde{x}_0$ over $x_0$ to the subgroup $H = p_*(\pi_1(\tilde{X}, \tilde{x}_0))$ of $\pi_1(X, x_0).$ This is a bijection between
+
+- the path-connected coverings of $X$ with a chosen point over $x_0,$ up to homeomorphisms over $X$ that respect these points,
+- the subgroups of $\pi_1(X, x_0).$
+
+The number of sheets is the index of $H.$ A covering lies over another one if and only if its subgroup is contained in the other one. Normal coverings belong to normal subgroups. If we forget the chosen points, then we get a bijection with the subgroups up to conjugation.
+:::
+
+:::proof
+By Part 7, two coverings with the same subgroup are equal up to a homeomorphism that respects the chosen points. We also have proved the statements about the number of sheets, about coverings that lie over each other, and about the change of the point $\tilde{x}_0.$ The statement about normal coverings is the theorem about deck transformations.
+
+It remains to find a covering for every subgroup $H.$ Let $p \colon \tilde{X} \to X$ be the universal cover with a point $\tilde{x}_0,$ and let $\tau_g$ be the deck transformation with $\tau_g(\tilde{x}_0) = \tilde{x}_0 \cdot g.$ The $\tau_h$ with $h \in H$ form a group. Let $X_H$ be the quotient of $\tilde{X}$ by this group, let $q \colon \tilde{X} \to X_H$ be the quotient map, and let $p_H \colon X_H \to X$ be the map with $p_H \circ q = p.$
+
+*It is a covering.* Let $U \subseteq X$ be path-connected, open and evenly covered. The sheets over $U$ are the path components of $p^{-1}(U),$ and so deck transformations permute them. No sheet is mapped to itself except by the identity, because each sheet contains only one point over each point of $U.$ So the image of a sheet in $X_H$ is a sheet for $p_H,$ and $U$ is evenly covered by $p_H.$
+
+*Its subgroup is* $H.$ Let $g = [f] \in \pi_1(X, x_0),$ and let $\tilde{f}$ be the lift of $f$ to $\tilde{X}$ that begins at $\tilde{x}_0.$ It ends at $\tilde{x}_0 \cdot g = \tau_g(\tilde{x}_0).$ Then $q \circ \tilde{f}$ is the lift to $X_H$ that begins at $q(\tilde{x}_0).$ It is closed if and only if $\tau_g(\tilde{x}_0) = \tau_h(\tilde{x}_0)$ for some $h \in H,$ that is, $g = h \in H.$
+:::
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoLatticesStill.src} />
+  <img
+    src={twoLattices.src}
+    alt="Two diagrams of the same shape. On the left the subgroups 0, 6Z, 2Z, 3Z and Z, on the right the line and the coverings of the circle with 6, 2, 3 sheets and 1 sheet. A golden mark moves through both at the same time"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 9. Subgroups of $\mathbb{Z}$ and coverings of the circle.*
+
+For the circle, we see both sides next to each other. The larger the subgroup, the smaller is the covering. At the top are the trivial group and the universal cover, and at the bottom the whole group and the circle itself.
+
+Now we can complete the table from Part 7.
+
+| Fields | Spaces |
+| --- | --- |
+| a field $K$ | a space $X$ |
+| a finite separable extension $L$ | a covering $\tilde{X}$ |
+| the degree | the number of sheets |
+| the separable closure | the universal cover |
+| the automorphisms of $L$ over $K$ | the deck transformations |
+| the absolute Galois group | the fundamental group |
+| a Galois extension | a normal covering |
+| the fixed field of a subgroup $H$ | the quotient $X_H$ |
+
+Is this only a similarity, or is it the same theory? In the 1960s, Grothendieck found a common theory that contains both, the *étale fundamental group*. In it, fields and spaces are really treated in the same way.
+
+## Octagons
+
+What is the universal cover of a surface with two holes? In Part 5 we have made this surface from an octagon. All eight corners became one point. So above, eight octagons must meet at every corner. In the usual plane, this is not possible, because the corners of a regular octagon are too large. For eight octagons we need corners with $45$ degrees.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={octagonsStill.src} />
+  <img
+    src={octagons.src}
+    alt="A large octagon in a disc. Around it appear eight more octagons, then many smaller ones, until the disc is full"
+    width="720"
+    height="402"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 10. The universal cover of the surface with two holes.*
+
+But there is another plane in which it works, the *hyperbolic plane*. Here we see it as a disc. All octagons in the picture have the same size in the hyperbolic plane, although they look smaller and smaller to us near the edge. In this plane, large polygons have small angles, and there is a regular octagon in which all angles are exactly $45$ degrees.
+
+If we always glue the next octagons to the free sides, then we get a space that is homeomorphic to $\mathbb{R}^2,$ and it lies over the surface $M_2.$ The deck transformations move the octagons, and there are as many octagons as elements in $\pi_1(M_2).$ We do not prove this here. The same is true for all $M_g$ with $g \geq 2$ and polygons with $4g$ sides.
+
+| Space | Universal cover | Fundamental group |
+| --- | --- | --- |
+| $S^1$ | $\mathbb{R}$ | $\mathbb{Z}$ |
+| Torus | $\mathbb{R}^2$ | $\mathbb{Z} \times \mathbb{Z}$ |
+| Klein bottle | $\mathbb{R}^2$ | $\langle a, b \mid a b a^{-1} = b^{-1} \rangle$ |
+| $\mathbb{RP}^n,$ $n \geq 2$ | $S^n$ | $\mathbb{Z} / 2$ |
+| $L(m, k)$ | $S^3$ | $\mathbb{Z} / m$ |
+| $S^1 \vee S^1$ | the tree | $F_2$ |
+| $M_g,$ $g \geq 2$ | the hyperbolic plane | $\pi_1(M_g)$ |
+
+## Subgroups Of Free Groups
+
+At the end, we use topology to prove a theorem of algebra. We come back to the tree and look at it more closely.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={endlessTreeStill.src} />
+  <img
+    src={endlessTree.src}
+    alt="We zoom in without end towards a tip of a tree with four branches at every point, and it always looks the same"
+    width="720"
+    height="368"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 11. The tree over two circles.*
+
+:::theorem{title="Nielsen-Schreier"}
+Every subgroup of a free group is free. If $F$ is free with $k$ generators and $H \subseteq F$ has the finite index $n,$ then $H$ is free with $n(k - 1) + 1$ generators.
+:::
+
+A direct proof with words is not easy. But with coverings, there is almost nothing to do: a free group is the group of a graph, a subgroup gives a covering, a covering of a graph is a graph, and the group of a graph is free. We only have to be careful, because the graphs may be infinite.
+
+:::lemma{title="Infinite graphs"}
+The fundamental group of every connected graph is free.
+:::
+
+:::proof
+*Maximal trees.* Let $X$ be a connected graph. The union of a chain of trees in $X$ is again a tree, because a closed walk has only finitely many edges. So by Zorn's lemma, there is a maximal tree $T.$ It contains all vertices. Otherwise there would be an edge from a vertex of $T$ to a vertex outside of $T,$ and we could make $T$ larger.
+
+*Trees are contractible.* We choose a vertex $r$ of $T.$ From each point there is a unique shortest way to $r.$ For $n \geq 1,$ let the points between the vertices with distance $n$ and $n - 1$ from $r$ wait until the time $2^{-n}.$ Between the times $2^{-n}$ and $2^{-n+1},$ all points that are there move over this edge towards $r$ and stop at its end. Then they go on with the next edge. At the time $1$ all points are at $r.$ On every edge this is continuous, because its points wait at the beginning. So by Part 5, it is a homotopy, and $T$ is contractible.
+
+*The end.* By Part 5, $X$ is homotopy equivalent to $X / T,$ and this is a wedge sum of circles, perhaps infinitely many. By Part 5, every loop and every homotopy meets only finitely many cells, and so it lies in a wedge sum of finitely many circles. There, the group is free by Part 6. So also for infinitely many circles, every element is a word in the circles, and two reduced words are equal only if they are the same. So the group is free.
+:::
+
+Now we can prove the theorem.
+
+:::proof
+Let $F$ be a free group with a set $S$ of generators. Let $X$ be the wedge sum of circles, one for each $s \in S.$ By the proof of the lemma, $\pi_1(X) \cong F.$ By the Galois correspondence, there is a covering $X_H \to X$ with $\pi_1(X_H) \cong H.$ The edges of $X$ have lifts, as in Part 7, and so $X_H$ is a connected graph [[Hat02, Lemma 1A.3]](#hat02). By the lemma, $H$ is free.
+
+The second statement is the corollary about graphs in Part 7, because $X_H$ has $n$ sheets.
+:::
+
+## Exercises
+
+:::exercise
+Draw the universal covers of $S^1 \vee S^2$ and of $\mathbb{RP}^2 \vee \mathbb{RP}^2.$ How do the deck transformations move them?
+:::
+
+:::exercise
+Show that every covering with two sheets and a connected space above is normal. What does this mean for groups?
+:::
+
+:::exercise
+Take the grid in the plane, that is, all points $(x, y)$ such that $x$ or $y$ is an integer. Show that it is a normal covering of $S^1 \vee S^1.$ What is its group of deck transformations, and which subgroup of $F_2$ belongs to it?
+:::
+
+:::exercise
+Let $G$ be the group that is generated by $x \mapsto 2x$ on $\mathbb{R}^2 \setminus \{0\}.$ Show that the quotient is a torus. Which subgroup of $\mathbb{Z} \times \mathbb{Z}$ belongs to this covering?
+:::
+
+:::exercise
+Let $a(x, y) = (x + 1, 1 - y)$ and $b(x, y) = (x, y + 1)$ on $\mathbb{R}^2.$ Show that $a b a^{-1} = b^{-1},$ and that the quotient of $\mathbb{R}^2$ by the group generated by $a$ and $b$ is the Klein bottle.
+:::
+
+:::exercise
+Find all path-connected coverings of $\mathbb{RP}^2 \times \mathbb{RP}^2,$ up to homeomorphisms over it.
+:::
+
+:::exercise
+Let $X$ be a finite connected cell complex. Show that its universal cover is compact if and only if $\pi_1(X)$ is finite.
+:::
+
+:::exercise
+Let $H$ be the subgroup of $F_2$ that belongs to the covering with six sheets. How many generators does it have? Find them in the picture.
+:::
+
+:::exercise
+Let $G$ be a group with a finite set of generators, and let $n \geq 1.$ Show that $G$ has only finitely many subgroups of index $n.$ (*Hint*: how many actions of $G$ on $n$ points are there?)
+:::
+
+## Outlook
+
+The first chapter is complete. We can calculate the fundamental group from a plan, and we have seen what it does: it moves the floors of all coverings.
+
+But the fundamental group also has two weak points. It does not see everything: the sphere $S^2$ has a hole, but no loop can find it. And it is often not abelian, and then it is difficult to work with. In the last posts we have already seen a way out. The Euler characteristic counts pieces of all dimensions, and we can always make a group abelian.
+
+The next chapter brings these ideas together. It is about *homology*. We divide a space into triangles, and we ask which figures have no edge, although they are not the edge of anything. These are the holes.
+
+## References
+
+- <span id="hat02">[Hat02]</span> A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002.
