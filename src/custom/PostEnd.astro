@@ -70,6 +70,7 @@ const name = formatTopicName(slug.split("/").at(-1) ?? "");
 
 <script>
   import "@/scripts/boxPreview";
+  import { addPostButton } from "@/scripts/animations";
 
   // "Show proofs" button under the title, on posts that contain proofs
   function addProofsButton() {
@@ -102,7 +103,7 @@ const name = formatTopicName(slug.split("/").at(-1) ?? "");
 
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "proofs-button";
+    button.className = "proofs-button post-button";
     const label = () =>
       article.classList.contains("proofs-hidden")
         ? "Show proofs"
@@ -116,7 +117,7 @@ const name = formatTopicName(slug.split("/").at(-1) ?? "");
       } catch {}
       proofs.forEach(proof => setOpen(proof, false));
     });
-    dateRow.after(button);
+    addPostButton(button);
   }
   document.addEventListener("astro:page-load", addProofsButton);
 </script>

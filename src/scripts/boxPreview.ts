@@ -41,8 +41,9 @@ function getPost(url: URL): Promise<Document> {
 function copyOf(element: Element) {
   const copy = document.importNode(element, true);
   copy.removeAttribute("id");
+  copy.classList.remove("animation", "is-shown", "is-on");
   copy
-    .querySelectorAll(".box-link, .proof-toggle")
+    .querySelectorAll(".box-link, .proof-toggle, .animation-buttons, object")
     .forEach(item => item.remove());
   copy.querySelectorAll("[id]").forEach(item => item.removeAttribute("id"));
   copy.querySelectorAll("img").forEach(image => {
