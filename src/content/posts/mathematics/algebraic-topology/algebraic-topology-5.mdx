@@ -1,0 +1,630 @@
+---
+title: "Algebraic Topology - 5"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T22:00:00+02:00
+description: "Cell complexes: how to build a space from points, intervals and discs, how to squeeze it, and how to count its pieces."
+tags:
+  - mathematics
+  - algebraic-topology
+featured: false
+draft: false
+---
+
+import glueADisc from "./algebraic-topology-5-figures/glue-a-disc-moving.svg";
+import glueADiscStill from "./algebraic-topology-5-figures/glue-a-disc.svg";
+import torusInSteps from "./algebraic-topology-5-figures/torus-in-steps-moving.svg";
+import torusInStepsStill from "./algebraic-topology-5-figures/torus-in-steps.svg";
+import twoOfEverything from "./algebraic-topology-5-figures/two-of-everything-moving.svg";
+import twoOfEverythingStill from "./algebraic-topology-5-figures/two-of-everything.svg";
+import foldTheTorus from "./algebraic-topology-5-figures/fold-the-torus-moving.svg";
+import foldTheTorusStill from "./algebraic-topology-5-figures/fold-the-torus.svg";
+import threeSquares from "./algebraic-topology-5-figures/three-squares-moving.svg";
+import threeSquaresStill from "./algebraic-topology-5-figures/three-squares.svg";
+import strangeEdge from "./algebraic-topology-5-figures/strange-edge-moving.svg";
+import strangeEdgeStill from "./algebraic-topology-5-figures/strange-edge.svg";
+import octagon from "./algebraic-topology-5-figures/octagon-moving.svg";
+import octagonStill from "./algebraic-topology-5-figures/octagon.svg";
+import tree from "./algebraic-topology-5-figures/tree-moving.svg";
+import treeStill from "./algebraic-topology-5-figures/tree.svg";
+import pinch from "./algebraic-topology-5-figures/pinch-moving.svg";
+import pinchStill from "./algebraic-topology-5-figures/pinch.svg";
+import lightFromAbove from "./algebraic-topology-5-figures/light-from-above-moving.svg";
+import lightFromAboveStill from "./algebraic-topology-5-figures/light-from-above.svg";
+import slidingArc from "./algebraic-topology-5-figures/sliding-arc-moving.svg";
+import slidingArcStill from "./algebraic-topology-5-figures/sliding-arc.svg";
+import euler from "./algebraic-topology-5-figures/euler-moving.svg";
+import eulerStill from "./algebraic-topology-5-figures/euler.svg";
+
+## Introduction
+
+In [Part 4](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-4/) a single group has given us five theorems. For more, we need the fundamental groups of more spaces, and for this, we first need more spaces.
+
+The best way to get a space is to build it. We begin with some points, connect them with intervals, glue in some discs, and then some balls, and so on. Almost all spaces in this series can be made in this way, and the plan of the building tells us a lot about the space. Later, we will read off the fundamental group and the homology directly from it.
+
+In this post we do three things:
+
+- We build spheres, the torus, the Klein bottle, projective spaces and all surfaces with holes.
+- We learn two ways to change a space without changing its shape: we *squeeze* a part of it to a point, or we *slide* the edge of a piece.
+- We count the pieces and find a famous number.
+
+We follow [[Hat02]](#hat02), Chapter 0.
+
+## Gluing A Disc
+
+We take a space $X$ and a loop in it. How do we glue a disc to $X$ along this loop?
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={glueADiscStill.src} />
+  <img
+    src={glueADisc.src}
+    alt="A disc floats over a surface with a golden loop. It comes down until its edge lies exactly on the loop, and its middle stays above like a dome"
+    width="720"
+    height="368"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. A disc is glued to a space $X$ along a loop.*
+
+We need to know where each point of the edge goes, and this is a map from the edge to $X.$ The map does not have to be injective: the loop may cross itself, or go around twice, or stay at one point. And there is no reason to do it only for discs of dimension $2.$
+
+:::definition{title="Attaching A Cell"}
+Let $X$ be a space, let $n \geq 1,$ and let $\varphi \colon S^{n-1} \to X$ be a map. The space
+
+$$
+X \cup_\varphi D^n
+$$
+
+is the quotient of the disjoint union $X \sqcup D^n$ in which every $z \in S^{n-1}$ is glued to $\varphi(z).$ We say that it arises from $X$ by *attaching an* $n$-*cell* with the *attaching map* $\varphi.$
+:::
+
+As a set, the result is $X$ together with the *open* disc, because every point of the edge has found a place in $X.$ We call the image of the open disc an *open cell* and write $e^n$ for it.
+
+:::example{title="Small cases"}
+1. For $n = 1$ the edge $S^0 = \{-1, 1\}$ consists of two points. So a $1$-cell is an interval, and we choose where its two ends go. If they go to the same point, then we get a loop.
+2. Let $X$ be a point. There is only one map $\varphi \colon S^{n-1} \to X,$ and the whole edge of the disc goes to this point. The result is the sphere $S^n.$ For $n = 2,$ think of a round cloth that we pull together at its edge to make a bag.
+3. We can do the same with many cells at once. For $n = 0$ we agree that attaching a $0$-cell means adding a new point.
+:::
+
+## Cell Complexes
+
+Now we do this again and again, one dimension after the other.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={torusInStepsStill.src} />
+  <img
+    src={torusInSteps.src}
+    alt="First there is only a point. Then two circles grow out of it, and then a torus appears that contains them"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. A torus is built in three steps.*
+
+:::definition{title="Cell Complex"}
+A *cell complex* (or *CW complex*) is a space $X$ that is built in the following way.
+
+1. We begin with a discrete set $X^0$ of points, the $0$-cells.
+2. For $n = 1, 2, 3, \ldots$ we get $X^n$ from $X^{n-1}$ by attaching any number of $n$-cells with maps $\varphi_\alpha \colon S^{n-1} \to X^{n-1}.$ The space $X^n$ is the $n$-*skeleton*.
+3. The space $X$ is the union of all $X^n.$ A set $A \subseteq X$ is open if and only if $A \cap X^n$ is open in $X^n$ for every $n.$
+
+If $X = X^n$ for some $n,$ then the smallest such $n$ is the *dimension* of $X.$ If there are only finitely many cells, then $X$ is *finite*.
+:::
+
+A cell complex of dimension $1$ is also called a *graph*. Its $0$-cells are the *vertices*, and its $1$-cells are the *edges*.
+
+For every cell $e^n_\alpha$ there is a map $\Phi_\alpha \colon D^n \to X^n \subseteq X,$ the *characteristic map*. On the open disc it is a homeomorphism onto $e^n_\alpha,$ and on the edge it is the attaching map. The third rule and the quotient topology together give us a simple criterion.
+
+:::lemma{title="Maps from a cell complex"}
+A set $A \subseteq X$ is closed if and only if $\Phi_\alpha^{-1}(A)$ is closed in $D^n$ for every cell. A function $f \colon X \to Y$ is continuous if and only if $f \circ \Phi_\alpha$ is continuous for every cell.
+:::
+
+:::proof
+If $A$ is closed, then its preimages are closed because the maps $\Phi_\alpha$ are continuous. Now let all preimages be closed. We show by induction that $A \cap X^n$ is closed in $X^n.$ For $n = 0$ this is clear. The space $X^n$ is a quotient of $X^{n-1}$ and the discs $D^n_\alpha,$ and so we have to look at the preimages of $A$ in these spaces. They are $A \cap X^{n-1},$ which is closed by induction, and $\Phi_\alpha^{-1}(A).$ So $A \cap X^n$ is closed for all $n,$ and $A$ is closed.
+
+For the second statement, we use this with $A = f^{-1}(C)$ for the closed sets $C \subseteq Y,$ because $\Phi_\alpha^{-1}(f^{-1}(C)) = (f \circ \Phi_\alpha)^{-1}(C).$
+:::
+
+So we can define a map cell by cell, and we only have to check that it is continuous on each disc. This will be very useful.
+
+:::example{title="The sphere in two ways"}
+The sphere $S^n$ is a cell complex with one $0$-cell and one $n$-cell, as we have seen. But we can also build it in a more symmetric way, with *two* cells in every dimension.
+:::
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoOfEverythingStill.src} />
+  <img
+    src={twoOfEverything.src}
+    alt="Two points are connected by two arcs that open to a circle. Then two domes grow over the circle, one up and one down, and form a sphere"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. The sphere with two cells in every dimension.*
+
+The two points are $S^0.$ Two arcs make it a circle $S^1,$ two hemispheres make it a sphere $S^2,$ and two "hemispheres" of dimension $3$ make it $S^3.$ In this way we have $S^0 \subseteq S^1 \subseteq S^2 \subseteq \cdots,$ and there is no reason to stop. The union is a cell complex of infinite dimension, the *infinite sphere* $S^\infty.$
+
+So a space can have many different plans. The number of cells is not determined by the space. We will come back to this at the end.
+
+:::definition{title="Subcomplex"}
+A *subcomplex* of a cell complex $X$ is a closed subset $A \subseteq X$ that is a union of open cells.
+:::
+
+If $A$ contains a cell, then it also contains the image of its edge, because $A$ is closed. So all attaching maps of the cells in $A$ go to $A,$ and $A$ is itself a cell complex. For example, every skeleton $X^n$ is a subcomplex. In the sphere with one $0$-cell and one $2$-cell, the equator is not a subcomplex, but in the second plan it is.
+
+If we have infinitely many cells, then the topology needs some care. The next proposition says that compact sets do not notice this.
+
+:::proposition{title="Compact sets"}
+A compact set $K$ in a cell complex $X$ meets only finitely many open cells.
+:::
+
+:::proof
+Suppose that $K$ meets infinitely many open cells. We choose one point of $K$ in each of them, and let $S$ be the set of these points. We show that *every* subset $T \subseteq S$ is closed in $X.$
+
+By the lemma, we show that $\Phi_\alpha^{-1}(T)$ is closed for every $n$-cell, by induction on $n.$ For $n = 0$ this is clear. For $n \geq 1,$ the set $T \cap X^{n-1}$ is closed in $X^{n-1}$ by induction. So the part of $\Phi_\alpha^{-1}(T)$ on the edge, which is $\varphi_\alpha^{-1}(T \cap X^{n-1}),$ is closed. In the open disc there is at most one more point. So $\Phi_\alpha^{-1}(T)$ is closed.
+
+Therefore, $S$ is a closed subset of $X$ in which every subset is closed. So $S$ is discrete. As a closed subset of the compact set $K,$ it is also compact. But a compact discrete space is finite, a contradiction.
+:::
+
+In particular, a loop in $X$ meets only finitely many cells, and so does a homotopy between two loops.
+
+:::example{title="Infinitely many circles"}
+Let $X$ be the graph with one vertex and infinitely many loops $C_1, C_2, C_3, \ldots$ In the plane, let $H$ be the union of the circles with center $(\frac{1}{n}, 0)$ and radius $\frac{1}{n}.$ They all touch at the origin. The two spaces look the same, but they are not homeomorphic.
+
+If we choose a point $x_n \neq (0, 0)$ on the $n$-th circle of $H,$ then the sequence $(x_n)$ converges to the origin. In $X$ such a sequence never converges, because the set $\{x_1, x_2, \ldots\}$ is closed. Moreover, $H$ is compact, and $X$ is not. The space $H$ is called the *Hawaiian earring*.
+:::
+
+We also need the fact that every cell complex is a Hausdorff space. We do not prove it here, see [[Hat02, Proposition A.3]](#hat02).
+
+## From A Square
+
+We look at the last step of the torus again, where a disc is glued to two circles. What is its attaching map? In Part 0 we have made the torus from a square.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={foldTheTorusStill.src} />
+  <img
+    src={foldTheTorus.src}
+    alt="A flat square is rolled up to a tube. Then the tube is bent until its two ends meet, and it is a torus"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. The square becomes a torus.*
+
+The square is the disc. Its four sides become two circles $a$ and $b,$ and its four corners become one point. So the attaching map goes around the edge of the square and follows the arrows: first $a,$ then $b,$ then $a$ backwards, then $b$ backwards. We write this as a word:
+
+$$
+a \, b \, a^{-1} \, b^{-1}.
+$$
+
+This word contains the whole plan of the torus. And now we can write down other words.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeSquaresStill.src} />
+  <img
+    src={threeSquares.src}
+    alt="Three squares with arrows on their sides. Pairs of points move on opposite sides, in the same direction or in opposite directions, as the arrows say"
+    width="720"
+    height="268"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 5. Points that belong together move together.*
+
+For the Klein bottle we turn one of the arrows. In space we cannot build this surface without letting it pass through itself, but as a cell complex it is as simple as the torus: one point, two circles and a disc with the word $a \, b \, a \, b^{-1}.$ This is one advantage of our method. We do not need a place in which the space lives.
+
+In the third square, both pairs are turned. Here, the corners do *not* all become the same point, only opposite ones do. So we get two points, two edges and a disc.
+
+## Projective Spaces
+
+The third square gives a surface that has its own name. We can make it round.
+
+:::definition{title="Real Projective Space"}
+The *real projective space* $\mathbb{RP}^n$ is the quotient of the sphere $S^n$ in which every point $x$ is glued to its opposite point $-x.$
+:::
+
+A pair of opposite points is the same as a line through the origin of $\mathbb{R}^{n+1}.$ So $\mathbb{RP}^n$ is the space of all these lines.
+
+For $n = 2$ we do not need the whole sphere. Every pair of opposite points has a member in the closed northern hemisphere, and this is a disc. Only on the equator we have both points of a pair. So $\mathbb{RP}^2$ is a disc in which opposite points of the edge are glued together.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={strangeEdgeStill.src} />
+  <img
+    src={strangeEdge.src}
+    alt="A point walks through a disc. When it reaches the edge, it appears again on the opposite side"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 6. A walk through the projective plane.*
+
+If we walk out of the disc on one side, then we come in on the opposite side. The golden path is therefore a *loop*. Part 6 will tell us that it cannot be pulled together to a point, but if we walk along it twice, then this is possible!
+
+The same idea gives us a cell complex in every dimension.
+
+:::proposition{title="Cells of projective space"}
+Let $n \geq 1,$ and let $\varphi \colon S^{n-1} \to \mathbb{RP}^{n-1}$ be the quotient map. Then
+
+$$
+\mathbb{RP}^n \cong \mathbb{RP}^{n-1} \cup_\varphi D^n.
+$$
+
+So $\mathbb{RP}^n$ is a cell complex with exactly one cell in each of the dimensions $0, 1, \ldots, n.$
+:::
+
+:::proof
+Let $h \colon D^n \to S^n$ be the map onto the closed upper hemisphere,
+
+$$
+h(x) = \big( x, \sqrt{1 - \lVert x \rVert^2} \big),
+$$
+
+and let $q \colon S^n \to \mathbb{RP}^n$ be the quotient map. We put $\mathbb{RP}^{n-1}$ into $\mathbb{RP}^n$ with the equator, $\pm y \mapsto \pm (y, 0).$ Together with $q \circ h$ this gives a continuous map
+
+$$
+g \colon \mathbb{RP}^{n-1} \sqcup D^n \to \mathbb{RP}^n.
+$$
+
+It is surjective, because $x$ or $-x$ lies in the upper hemisphere. Which points have the same image? On $\mathbb{RP}^{n-1}$ the map is injective, and so it is on the open disc, because there the last coordinate is positive. A point of the open disc and a point of $\mathbb{RP}^{n-1}$ have different images. Finally, a point $z$ of the edge has the same image as $\pm z = \varphi(z).$ These are exactly the points that we glue in $\mathbb{RP}^{n-1} \cup_\varphi D^n.$
+
+So $g$ gives a continuous bijection from $\mathbb{RP}^{n-1} \cup_\varphi D^n$ to $\mathbb{RP}^n.$ The first space is compact, and the second space is Hausdorff. So the bijection is a homeomorphism. The space $\mathbb{RP}^0$ is a point, and the second statement follows by induction.
+:::
+
+:::example{title="Complex projective space"}
+Let $\mathbb{CP}^n$ be the space of all complex lines through the origin of $\mathbb{C}^{n+1},$ that is, the quotient of $S^{2n+1} \subseteq \mathbb{C}^{n+1}$ in which $x$ is glued to $\lambda x$ for all $\lambda \in \mathbb{C}$ with $\lvert \lambda \rvert = 1.$
+
+In most lines we find exactly one point of the sphere whose last coordinate is a positive real number. These points form an open disc of real dimension $2n.$ The other lines have the last coordinate $0,$ and they form $\mathbb{CP}^{n-1}.$ As in the proof above, we get
+
+$$
+\mathbb{CP}^n \cong \mathbb{CP}^{n-1} \cup_\varphi D^{2n},
+$$
+
+where $\varphi \colon S^{2n-1} \to \mathbb{CP}^{n-1}$ is the quotient map. So $\mathbb{CP}^n$ has one cell in each of the dimensions $0, 2, 4, \ldots, 2n.$ In particular, $\mathbb{CP}^1$ is a point with a $2$-cell, and this is the sphere $S^2.$
+:::
+
+## Surfaces With Many Holes
+
+A square gives a surface with one hole. For two holes we need a polygon with eight sides.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={octagonStill.src} />
+  <img
+    src={octagon.src}
+    alt="An octagon with the sides a, b, a, b, c, d, c, d is cut along a line into two halves with five sides, and then put together again"
+    width="720"
+    height="404"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 7. The octagon and its two halves.*
+
+Why are there two holes? We cut the octagon along the dashed line. The upper half has the four sides of a torus, and one more side, the cut. All corners are the same point, and so the cut is a closed curve. Therefore, the upper half is a torus with a hole, and so is the lower half. When we glue the two halves together again, we join the two tori along the edges of their holes.
+
+:::example{title="The surface of genus g"}
+Let $g \geq 1.$ We take one point, attach $2g$ loops $a_1, b_1, \ldots, a_g, b_g,$ and then one disc with the word
+
+$$
+a_1 b_1 a_1^{-1} b_1^{-1} \; \cdots \; a_g b_g a_g^{-1} b_g^{-1}.
+$$
+
+The result is the closed surface $M_g$ with $g$ holes, the *surface of genus* $g.$ It is a polygon with $4g$ sides that are glued in pairs. For $g = 1$ it is the torus.
+:::
+
+So we can write down a surface with a hundred holes in one line, without drawing it.
+
+## Squeezing
+
+In Part 1 we have seen that two circles that touch, a pair of glasses and the letter $\theta$ have the same shape. There we needed some work. Now we look for a general rule. Here is a graph.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={treeStill.src} />
+  <img
+    src={tree.src}
+    alt="A graph with six points. Five golden edges form a tree. They shrink to a single point, and the other three edges become three loops"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 8. A graph becomes a bouquet of circles.*
+
+We squeeze the golden part to a point. It has no loops, and so nothing should be lost. This is true, and it works in every cell complex.
+
+:::definition{title="Quotient By A Subspace"}
+Let $A \subseteq X$ be nonempty. The space $X / A$ is the quotient of $X$ in which all points of $A$ are glued to one point.
+:::
+
+If $X$ is a cell complex and $A$ is a subcomplex, then $X / A$ is again a cell complex. Its cells are the cells of $X$ that do not lie in $A,$ and one new $0$-cell for $A.$
+
+:::theorem{title="Squeezing a contractible subcomplex"}
+Let $X$ be a cell complex, and let $A \subseteq X$ be a subcomplex that is contractible. Then the quotient map $X \to X / A$ is a homotopy equivalence.
+:::
+
+It is important that $A$ is contractible. Otherwise we can change the shape.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={pinchStill.src} />
+  <img
+    src={pinch.src}
+    alt="The equator of a sphere is pulled together like a belt until it is a point. Two spheres remain that touch"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 9. The equator of the sphere is squeezed to a point.*
+
+The equator is not contractible. If we squeeze it, then the sphere becomes $S^2 \vee S^2,$ and we will see later that these two spaces are not homotopy equivalent.
+
+How can we prove the theorem? Since $A$ is contractible, we can move $A$ inside itself to a point. But what do the other points of $X$ do in the meantime? They have to follow in a continuous way. So we need to extend a homotopy from $A$ to the whole space $X.$ For a single disc, this is a question about a box.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={lightFromAboveStill.src} />
+  <img
+    src={lightFromAbove.src}
+    alt="A box without a lid, and a lamp above it. Many points in the box move away from the lamp until they reach the floor or a wall"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 10. Every point of the box moves away from the lamp.*
+
+Suppose that we know a homotopy on the edge of a disc, and we know where the disc is at the beginning. Then we have a map on the floor $D^n \times \{0\}$ and on the walls $S^{n-1} \times I$ of the box $D^n \times I.$ To define it everywhere, we put a lamp above the box. Every point takes the value of its shadow.
+
+:::lemma{title="The lamp"}
+The set $D^n \times \{0\} \cup S^{n-1} \times I$ is a deformation retract of $D^n \times I.$
+:::
+
+:::proof
+The lamp is at the point $\ell = (0, 2)$ in $\mathbb{R}^n \times \mathbb{R}.$ For $p = (x, t)$ in the box, the ray from $\ell$ through $p$ leaves the box at a unique point $r(p),$ and this point lies on the floor or on a wall. We can write down a formula. If $\lVert x \rVert \leq 1 - \frac{t}{2},$ then the ray hits the floor, and
+
+$$
+r(x, t) = \Big( \frac{2x}{2 - t}, \; 0 \Big).
+$$
+
+If $\lVert x \rVert \geq 1 - \frac{t}{2},$ then it hits a wall, and
+
+$$
+r(x, t) = \Big( \frac{x}{\lVert x \rVert}, \; 2 - \frac{2 - t}{\lVert x \rVert} \Big).
+$$
+
+Both formulas are continuous, and they agree for $\lVert x \rVert = 1 - \frac{t}{2}.$ So $r$ is continuous. Points on the floor and on the walls stay where they are. The box is convex, and so $(p, s) \mapsto (1 - s) p + s \, r(p)$ is a deformation retraction.
+:::
+
+:::proposition{title="Homotopy extension"}
+Let $X$ be a cell complex and $A \subseteq X$ a subcomplex. Let $f \colon X \to Y$ be a map, and let $H \colon A \times I \to Y$ be a homotopy that begins with $H(a, 0) = f(a)$ for all $a \in A.$ Then there is a homotopy $F \colon X \times I \to Y$ with $F(x, 0) = f(x)$ for all $x \in X$ and $F(a, t) = H(a, t)$ for all $a \in A.$
+:::
+
+:::proof
+We define $F$ on one cell after the other. On $X \times \{0\}$ and on $A \times I$ it is given. For a $0$-cell $x$ that is not in $A,$ let $F(x, t) = f(x).$
+
+Now suppose that $F$ is defined on $X^{n-1} \times I,$ and let $e^n_\alpha$ be an $n$-cell that is not in $A.$ The composition of $F$ with $\Phi_\alpha \times \mathrm{id}$ is already defined on the floor and on the walls of the box $D^n \times I.$ We compose it with the retraction $r$ of the box from the lemma. This gives a map on the whole box. On the walls it is the old map, and so it respects the gluing. In this way, we get $F$ on $X^n \times I.$
+
+For all $n$ together, we get a function $F \colon X \times I \to Y,$ and its composition with each $\Phi_\alpha \times \mathrm{id}$ is continuous. As in Part 1, we may check the continuity of a homotopy before the gluing. So $F$ is continuous.
+:::
+
+Now we can prove the theorem.
+
+:::proof
+Let $q \colon X \to X / A$ be the quotient map. Since $A$ is contractible, there is a homotopy $H \colon A \times I \to A$ from $\mathrm{id}_A$ to a constant map with value $a_0 \in A.$ We extend it to a homotopy $F \colon X \times I \to X$ that begins with $\mathrm{id}_X.$ Let $f_t(x) = F(x, t).$ So $f_0 = \mathrm{id}_X,$ $f_t(A) \subseteq A$ for all $t,$ and $f_1(A) = \{a_0\}.$
+
+*The way back.* Since $f_1$ is constant on $A,$ there is a map $p \colon X / A \to X$ with $p \circ q = f_1.$ So $p \circ q$ is homotopic to $\mathrm{id}_X$ by the homotopy $F.$
+
+*The other composition.* Since $f_t(A) \subseteq A,$ the map $q \circ f_t$ sends $A$ to one point. So there are maps $g_t \colon X / A \to X / A$ with $g_t \circ q = q \circ f_t,$ and together they are a homotopy by the lemma about homotopies and gluing in Part 1. We have $g_0 = \mathrm{id},$ and
+
+$$
+g_1 \circ q = q \circ f_1 = q \circ p \circ q.
+$$
+
+Since $q$ is surjective, $g_1 = q \circ p.$ So $q \circ p$ is homotopic to the identity.
+:::
+
+## Graphs
+
+As a first application, we find the shape of every finite graph. A *tree* is a nonempty connected graph without circles, that is, without closed walks that have at least one edge and use no edge twice.
+
+:::lemma{title="Trees"}
+A finite tree with $v$ vertices has $v - 1$ edges, and it is contractible. Every finite connected graph contains a tree that contains all vertices.
+:::
+
+:::proof
+*First statement.* We use induction on $v.$ For $v = 1$ there is no edge, because an edge would be a loop. Let $v \geq 2.$ There is a vertex with only one edge. Otherwise, we could walk through the tree without ever going back along the same edge, and after finitely many steps we would come to a vertex again and close a circle. We take this vertex and its edge away. The rest is a tree with $v - 1$ vertices. It is contractible and has $v - 2$ edges by induction. And it is a deformation retract of the old tree, because we can pull the edge in.
+
+*Second statement.* Let $T$ be a tree in the graph with as many vertices as possible. If a vertex is missing, then there is also an edge from a vertex of $T$ to a vertex that is not in $T,$ because the graph is connected. We add this edge and its end to $T$ and get a larger tree, a contradiction.
+:::
+
+:::theorem{title="The shape of a graph"}
+Let $X$ be a finite connected graph with $v$ vertices and $e$ edges. Then $X$ is homotopy equivalent to the wedge sum of $1 - v + e$ circles.
+:::
+
+:::proof
+Let $T$ be a tree in $X$ that contains all vertices. It is a contractible subcomplex, and so $X \to X / T$ is a homotopy equivalence. The graph $X / T$ has only one vertex. It has $e - (v - 1)$ edges, and each of them is a loop. This is the wedge sum of $1 - v + e$ circles.
+:::
+
+In the picture, there are $6$ vertices and $8$ edges, and so $1 - 6 + 8 = 3$ loops are left. For the glasses and for $\theta$ we have $v = 2$ and $e = 3,$ and both have the shape of two circles. We can choose the tree in many ways, but the number of circles is always the same.
+
+## Sliding
+
+There is a second way to change a complex. We leave all pieces as they are, but we move the edge of one piece to another place.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={slidingArcStill.src} />
+  <img
+    src={slidingArc.src}
+    alt="An arc connects the north pole and the south pole of a sphere from the outside. Its lower end slides up along the sphere to the north pole, and the arc becomes a loop"
+    width="720"
+    height="388"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 11. A sphere with an arc from pole to pole.*
+
+Does this change the shape of the space? The box with the lamp also answers this question.
+
+:::theorem{title="Sliding the edge of a cell"}
+Let $X$ be a space, and let $\varphi, \psi \colon S^{n-1} \to X$ be two homotopic maps. Then $X \cup_\varphi D^n$ and $X \cup_\psi D^n$ are homotopy equivalent.
+:::
+
+:::proof
+Let $H \colon S^{n-1} \times I \to X$ be a homotopy from $\varphi$ to $\psi.$ We glue the whole box to $X,$ and not only a disc. Let $W$ be the quotient of $X \sqcup (D^n \times I)$ in which $(z, t)$ is glued to $H(z, t)$ for all points $(z, t)$ of the walls.
+
+The floor of the box gives us $X \cup_\varphi D^n$ inside $W,$ and the lid gives us $X \cup_\psi D^n.$ By the lemma about the lamp, the box has a deformation retraction onto the floor and the walls. The points on the walls do not move, and so it respects the gluing. If we let the points of $X$ also stay where they are, then we get a deformation retraction of $W$ onto $X \cup_\varphi D^n.$ If we put the lamp under the floor, then we get one onto $X \cup_\psi D^n.$ So both spaces are homotopy equivalent to $W.$
+:::
+
+:::example{title="Two points of a sphere"}
+Take a sphere and glue the north pole to the south pole. What is the shape of this space?
+
+We begin with the sphere with an arc from pole to pole, as in the picture. The arc is a contractible subcomplex, if we choose the poles as $0$-cells. If we squeeze it, then the two poles become one point, and we get our space. On the other hand, we can slide the end of the arc to the north pole, and then the arc is a loop. So
+
+$$
+S^2 / \{N, S\} \simeq S^2 \vee S^1.
+$$
+
+One arc, two ways to look at it, and we have found the answer without any formula.
+:::
+
+## Counting Cells
+
+A space can have many different plans, with different numbers of cells. Is there something that all plans have in common? We draw points and lines in the plane and count.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={eulerStill.src} />
+  <img
+    src={euler.src}
+    alt="Points and lines are added to a polygon one after the other. The number of points minus the number of lines plus the number of faces is always two"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 12. Points minus lines plus faces.*
+
+In every step we do one of two things. Either we add a point *and* a line, or we add a line that cuts a face into two. In both cases, the number of points minus the number of lines plus the number of faces does not change.
+
+:::definition{title="Euler Characteristic"}
+Let $X$ be a finite cell complex, and let $c_n$ be the number of its $n$-cells. The *Euler characteristic* of $X$ is
+
+$$
+\chi(X) = c_0 - c_1 + c_2 - c_3 + \cdots
+$$
+:::
+
+If we put the picture on a sphere, then the outside is also a disc, and the number $2$ is the Euler characteristic of $S^2.$ Let us check this with our plans. One $0$-cell and one $2$-cell give $1 + 1 = 2.$ Two cells in every dimension give $2 - 2 + 2 = 2.$ The cube has $8$ vertices, $12$ edges and $6$ faces, and $8 - 12 + 6 = 2.$
+
+| Space | Cells in dimension 0, 1, 2 | $\chi$ |
+| --- | --- | --- |
+| Sphere $S^2$ | 1, 0, 1 | 2 |
+| Projective plane $\mathbb{RP}^2$ | 1, 1, 1 | 1 |
+| Torus | 1, 2, 1 | 0 |
+| Klein bottle | 1, 2, 1 | 0 |
+| Surface $M_g$ | 1, 2$g$, 1 | $2 - 2g$ |
+
+It is a theorem that $\chi(X)$ depends only on the space and not on the plan, and that homotopy equivalent complexes have the same Euler characteristic. We cannot prove this yet, but it is one of the first gifts of homology. For graphs, it is a good sign that the number of circles is $1 - v + e = 1 - \chi(X).$
+
+There is one more rule that we can prove now.
+
+:::proposition{title="Products"}
+Let $X$ and $Y$ be finite cell complexes. Then $X \times Y$ is a cell complex. Its cells are the products $e^m_\alpha \times e^n_\beta$ of a cell of $X$ and a cell of $Y.$ In particular, $\chi(X \times Y) = \chi(X) \cdot \chi(Y).$
+:::
+
+:::proof
+The disc $D^m \times D^n$ is homeomorphic to $D^{m+n},$ because both are compact convex sets with interior points. Its edge is
+
+$$
+(S^{m-1} \times D^n) \cup (D^m \times S^{n-1}).
+$$
+
+So the map $\Phi_\alpha \times \Phi_\beta$ is a homeomorphism from the open disc onto $e^m_\alpha \times e^n_\beta,$ and it sends the edge to products of cells with a smaller total dimension. If we attach these cells in the order of their dimension, then we get a finite cell complex $Z$ and a continuous bijection $Z \to X \times Y.$ Since $Z$ is compact and $X \times Y$ is Hausdorff, it is a homeomorphism.
+
+The number of cells of dimension $k$ in $X \times Y$ is the sum of $c_m(X) \, c_n(Y)$ over all $m + n = k.$ Since $(-1)^k = (-1)^m (-1)^n,$ the alternating sum is the product of the two alternating sums.
+:::
+
+For example, the torus is $S^1 \times S^1,$ and $S^1$ has one $0$-cell and one $1$-cell. So the torus has the cells that we already know: one point, two circles and one disc.
+
+## Exercises
+
+:::exercise
+Find a cell complex with as few cells as possible for the Möbius band, the cylinder $S^1 \times I$ and a disc with two holes. Compute their Euler characteristics.
+:::
+
+:::exercise
+Write the word $a \, b \, a^{-1} \, b^{-1} \, c \, d \, c^{-1} \, d^{-1}$ around an octagon, and check that all eight corners are glued to one point. Do the same with the word $a \, b \, a \, b.$ How many different points do the four corners give?
+:::
+
+:::exercise
+Which surface do we get from a square with the word $a \, a^{-1} \, b \, b^{-1}$? How many $0$-cells does it have?
+:::
+
+:::exercise
+Show that a disc with the word $a \, a$ is $\mathbb{RP}^2,$ and that $\mathbb{RP}^2$ without an open disc is a Möbius band.
+:::
+
+:::exercise
+Show that $\mathbb{RP}^1$ is homeomorphic to $S^1.$ How often does the attaching map of the $2$-cell in $\mathbb{RP}^2$ go around this circle?
+:::
+
+:::exercise
+Take the torus, and glue one disc into it along the circle $b,$ so that the tube is closed at one place. Show that the result is homotopy equivalent to $S^2 \vee S^1.$ (*Hint*: squeeze the disc, and look at the last example about sliding.)
+:::
+
+:::exercise
+Glue $k \geq 1$ different points of $S^2$ to one point. Show that the result is homotopy equivalent to the wedge sum of $S^2$ and $k - 1$ circles.
+:::
+
+:::exercise
+Draw a connected graph on a sphere such that all faces are discs. Assume that $\chi(S^2) = 2$ for every plan. Show that there are exactly five possible pairs $(p, q)$ such that every face has $p \geq 3$ edges and every vertex has $q \geq 3$ edges. Which solids do they belong to?
+:::
+
+:::exercise
+Show that the infinite sphere $S^\infty$ is contractible. (*Hint*: the map $(x_1, x_2, \ldots) \mapsto (0, x_1, x_2, \ldots)$ is homotopic to the identity and to a constant map.)
+:::
+
+## Outlook
+
+We can now build many spaces, and we know two ways to simplify them. Every finite connected graph has become a wedge sum of circles, and every surface $M_g$ is a wedge sum of circles with one disc.
+
+So what is the fundamental group of such a space? The plan already contains the answer. Every loop gives a generator, and every disc gives a relation, because a loop on the edge of a disc can be pulled together. To make this precise, we need the *Seifert-van Kampen theorem*, which puts the group of a space together from the groups of its pieces. This is the topic of the next post.
+
+## References
+
+- <span id="hat02">[Hat02]</span> A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002.
