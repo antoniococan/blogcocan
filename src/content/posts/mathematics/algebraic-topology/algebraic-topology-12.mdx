@@ -1,0 +1,649 @@
+---
+title: "Algebraic Topology - 12"
+subtitle: "Degree and Cellular Homology"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T23:58:00+02:00
+description: "How often a sphere is wrapped around itself, why a ball cannot be combed, and homology with very few cells."
+tags:
+  - mathematics
+  - algebraic-topology
+featured: false
+draft: false
+---
+
+import fourDegrees from "./algebraic-topology-12-figures/four-degrees-moving.svg";
+import fourDegreesStill from "./algebraic-topology-12-figures/four-degrees.svg";
+import aDoubleCone from "./algebraic-topology-12-figures/a-double-cone-moving.svg";
+import aDoubleConeStill from "./algebraic-topology-12-figures/a-double-cone.svg";
+import aMirror from "./algebraic-topology-12-figures/a-mirror-moving.svg";
+import aMirrorStill from "./algebraic-topology-12-figures/a-mirror.svg";
+import threeMirrors from "./algebraic-topology-12-figures/three-mirrors-moving.svg";
+import threeMirrorsStill from "./algebraic-topology-12-figures/three-mirrors.svg";
+import toTheOtherSide from "./algebraic-topology-12-figures/to-the-other-side-moving.svg";
+import toTheOtherSideStill from "./algebraic-topology-12-figures/to-the-other-side.svg";
+import greenMinusBrown from "./algebraic-topology-12-figures/green-minus-brown-moving.svg";
+import greenMinusBrownStill from "./algebraic-topology-12-figures/green-minus-brown.svg";
+import countTheLetters from "./algebraic-topology-12-figures/count-the-letters-moving.svg";
+import countTheLettersStill from "./algebraic-topology-12-figures/count-the-letters.svg";
+import allButOne from "./algebraic-topology-12-figures/all-but-one-moving.svg";
+import allButOneStill from "./algebraic-topology-12-figures/all-but-one.svg";
+import twoHalves from "./algebraic-topology-12-figures/two-halves-moving.svg";
+import twoHalvesStill from "./algebraic-topology-12-figures/two-halves.svg";
+import threeWays from "./algebraic-topology-12-figures/three-ways-moving.svg";
+import threeWaysStill from "./algebraic-topology-12-figures/three-ways.svg";
+
+## Introduction
+
+At the beginning of [](post:algebraic-topology-11) we glued a disc to a circle such that its rim goes around the circle twice, and we asked what the boundary of this disc is. The answer should be "two times the circle". Then we spent the whole post on building the tools that we need to say this properly. Now we use them.
+
+This gives us the third and last version of homology. *Cellular* homology uses the cells from which a space is built. It needs very few of them, and it does not depend on them. So it has the advantages of both other versions.
+
+In this post we do the following:
+
+- We define the *degree* of a map from a sphere to itself. It says how often the sphere is wrapped around itself.
+- We show that the sphere $S^2$ cannot be combed.
+- We learn to calculate the degree by counting points.
+- We define cellular homology and prove that it is singular homology.
+- We calculate the homology of all surfaces and of all projective spaces.
+
+We follow [[Hat02]](#hat02), Section 2.2.
+
+## How Often Around?
+
+We begin with maps from a circle to a circle. A point $x$ goes around once. What does its image do?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fourDegreesStill.src} />
+  <img
+    src={fourDegrees.src}
+    alt="A point x runs once around a circle. On four other circles its image swings back and forth, goes around once, goes around twice, and goes around once in the other direction"
+    width="720"
+    height="288"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Maps from the circle to the circle.*
+
+The image may go around once, or twice, or once in the other direction. It may also just swing back and forth. Then it goes around zero times. In [](post:algebraic-topology-3) we already had such a number for loops.
+
+For a sphere of higher dimension we cannot follow a point on its way around. But homology does the work for us. We know from [](post:algebraic-topology-11#theorem-homology-of-spheres) that $\tilde{H}_n(S^n) \cong \mathbb{Z}.$ And a homomorphism from $\mathbb{Z}$ to $\mathbb{Z}$ is the multiplication by an integer.
+
+:::definition{title="Degree"}
+Let $n \geq 0,$ and let $f \colon S^n \to S^n$ be a continuous map. The *degree* of $f$ is the integer $\deg f$ with
+
+$$
+f_*(c) = (\deg f) \cdot c
+$$
+
+for all $c \in \tilde{H}_n(S^n).$
+:::
+
+This does not depend on a choice of a generator. Everything that we know about homology now becomes a statement about numbers.
+
+:::proposition{#proposition-properties-of-the-degree title="Properties of the degree"}
+Let $f, g \colon S^n \to S^n$ be continuous.
+
+1. $\deg \operatorname{id} = 1.$
+2. $\deg (f \circ g) = \deg f \cdot \deg g.$
+3. If $f \simeq g,$ then $\deg f = \deg g.$
+4. If $f$ is a homotopy equivalence, then $\deg f = \pm 1.$
+5. If $f$ is not surjective, then $\deg f = 0.$
+:::
+
+:::proof
+The first three statements follow from $\operatorname{id}_* = \operatorname{id},$ from $(f \circ g)_* = f_* \circ g_*$ and from [homotopy invariance](post:algebraic-topology-10#theorem-homotopy-invariance). If $f$ has a homotopy inverse $g,$ then $\deg f \cdot \deg g = 1,$ and so $\deg f = \pm 1.$
+
+Let $y$ be a point that is not in the image of $f.$ Then $f$ is a composition $S^n \to S^n \setminus \{y\} \to S^n.$ The space in the middle is contractible, and its reduced homology is $0.$ So $f_* = 0.$
+:::
+
+:::example{#example-powers title="Powers on the circle"}
+Let $k \in \mathbb{Z}.$ The map $f_k \colon S^1 \to S^1,$ $z \mapsto z^k,$ has the degree $k.$ Indeed, let $\omega$ be the loop that goes around the circle once. Its class generates $H_1(S^1),$ because the circle has a $\Delta$-structure with $\omega$ as its only edge. The loop $f_k \circ \omega$ goes around $k$ times. It is homotopic to $\omega \cdots \omega$ or to $\bar{\omega} \cdots \bar{\omega},$ and by [](post:algebraic-topology-10#lemma-paths-and-chains) its class is $k [\omega].$
+:::
+
+Are there maps of every degree in higher dimensions, too? Yes, we can lift them from one dimension to the next. The suspension of a circle consists of two cones, and it is a sphere $S^2.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aDoubleConeStill.src} />
+  <img
+    src={aDoubleCone.src}
+    alt="Two double cones over a circle. On the left, a line over the point x turns once around. On the right, its image turns twice in the same time"
+    width="720"
+    height="344"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A map of circles and its suspension.*
+
+A map $f \colon S^n \to S^n$ gives a map $Sf \colon S^{n+1} \to S^{n+1}$ of the suspensions. It sends the line over $x$ to the line over $f(x).$
+
+:::proposition{#proposition-suspension title="Suspension"}
+We have $\deg Sf = \deg f.$ In particular, for $n \geq 1$ there are maps $S^n \to S^n$ of every degree.
+:::
+
+:::proof
+Let $X = S^n,$ and let $C_+$ and $C_-$ be the two cones in $SX,$ with $C_+ \cap C_- = X.$ We consider
+
+$$
+\begin{aligned}
+&\tilde{H}_{n+1}(SX) \to H_{n+1}(SX, C_-) \\
+&\quad \leftarrow H_{n+1}(C_+, X) \xrightarrow{\ \partial\ } \tilde{H}_n(X).
+\end{aligned}
+$$
+
+The first and the last map are isomorphisms because cones are contractible. The map in the middle is an isomorphism because both pairs are good and have the same quotient. Since $Sf$ sends $C_+$ to $C_+$ and $C_-$ to $C_-,$ all three maps commute with the homomorphisms of $Sf$ and $f.$ So the two numbers are the same. The last statement follows from [](#example-powers).
+:::
+
+## Mirrors
+
+What is the degree of a reflection? We look at a small loop on a sphere and at its image in a mirror.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aMirrorStill.src} />
+  <img
+    src={aMirror.src}
+    alt="A sphere is cut by a horizontal plane. A loop on the upper half runs against the clock, and its mirror image on the lower half runs with the clock"
+    width="720"
+    height="350"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A loop and its image in a mirror.*
+
+The loop above runs against the clock, and its image below runs with it. A mirror exchanges left and right. So the degree should be $-1.$
+
+:::proposition{#proposition-reflections title="Reflections and opposite points"}
+Let $n \geq 0.$
+
+1. A reflection $r \colon S^n \to S^n$ in a hyperplane through the origin has the degree $-1.$
+2. The antipodal map $S^n \to S^n,$ $x \mapsto -x,$ has the degree $(-1)^{n+1}.$
+3. If $f \colon S^n \to S^n$ has no fixed point, then $\deg f = (-1)^{n+1}.$
+:::
+
+:::proof
+(1) The hyperplane cuts $S^n$ into two closed halves, and both are homeomorphic to $\Delta^n.$ We choose a homeomorphism $\sigma_1$ from $\Delta^n$ to one half and put $\sigma_2 = r \circ \sigma_1.$ These two maps agree on the boundary. So $S^n$ is a $\Delta$-complex, made of two $n$-simplices with the same boundary. A chain $m_1 \sigma_1 + m_2 \sigma_2$ is a cycle if and only if $m_1 + m_2 = 0.$ (For $n = 0$ this is the condition in reduced homology.) So by [](post:algebraic-topology-11#theorem-simplicial-is-singular), the class of $\sigma_1 - \sigma_2$ generates $\tilde{H}_n(S^n).$ The reflection exchanges $\sigma_1$ and $\sigma_2,$ and so it sends this class to its negative.
+
+(2) The antipodal map changes the sign of all $n + 1$ coordinates. So it is a composition of $n + 1$ reflections.
+
+(3) We have $f(x) \neq x = -(-x)$ for all $x.$ So $f(x)$ is never opposite to $-x,$ and by [](post:algebraic-topology-1#proposition-maps-that-are-never-opposite) the map $f$ is homotopic to the antipodal map.
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeMirrorsStill.src} />
+  <img
+    src={threeMirrors.src}
+    alt="A point x on a sphere is reflected in a horizontal plane, then in a second and in a third plane. At the end it is at the opposite point, minus x"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Three reflections bring $x$ to $-x.$*
+
+On $S^2$ we need three mirrors to bring every point to the opposite side. Three is an odd number, and so the antipodal map of $S^2$ has the degree $-1.$ On the circle we need only two, and there the antipodal map is just a rotation, which has the degree $1.$
+
+This small difference between odd and even has a famous consequence. We draw an arrow at every point of a sphere, tangent to the sphere and never of length zero. Is this possible? On a circle it is very easy.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={toTheOtherSideStill.src} />
+  <img
+    src={toTheOtherSide.src}
+    alt="A circle with tangent arrows at ten points. All points move along the circle in the direction of their arrows, until each of them is at the opposite place"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The points of a circle follow their arrows.*
+
+If every point follows its arrow, then it moves along a half circle to the opposite point. So the arrows give a homotopy from the identity to the antipodal map. But this is only possible if both have the same degree.
+
+:::theorem{#theorem-combing-a-sphere title="Combing a sphere"}
+The sphere $S^n$ with $n \geq 1$ has a continuous tangent vector field without zeros if and only if $n$ is odd.
+:::
+
+:::proof
+A tangent vector field without zeros is a continuous map $v \colon S^n \to \mathbb{R}^{n+1} \setminus \{0\}$ such that $v(x)$ is perpendicular to $x$ for all $x.$ We may assume that $\lVert v(x) \rVert = 1.$ Then
+
+$$
+F(x, t) = \cos(\pi t) \, x + \sin(\pi t) \, v(x)
+$$
+
+lies on $S^n,$ and it is a homotopy from the identity to the antipodal map. So $1 = (-1)^{n+1},$ and $n$ is odd.
+
+If $n = 2m - 1$ is odd, then we can take
+
+$$
+v(x_1, x_2, \ldots) = (-x_2, x_1, -x_4, x_3, \ldots).
+$$
+:::
+
+So nobody can comb a hairy ball without a bald spot. At every moment, there is a place on the Earth where the wind does not blow sideways. In [](post:smooth-manifolds-7) we met this theorem from another side.
+
+## Counting Points
+
+How can we calculate a degree without homology? We choose a point $y$ and look at all points that are sent to it.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={greenMinusBrownStill.src} />
+  <img
+    src={greenMinusBrown.src}
+    alt="The graph of a function that goes up, then down, then up again. A horizontal line moves up and down. It meets the graph in one green point, or in two green points and one brown point"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The points that are sent to the same value.*
+
+The picture shows the graph of a map from a circle to a circle, where both circles are cut open. At the green points, the graph goes up, and at the brown points it goes down. When the line moves, a green and a brown point can appear or disappear together. But green minus brown is always $1.$ This is the degree.
+
+:::definition{title="Local Degree"}
+Let $n \geq 1,$ let $f \colon S^n \to S^n,$ and let $y \in S^n$ be a point with only finitely many preimages $x_1, \ldots, x_m.$ We choose disjoint open sets $U_1, \ldots, U_m$ with $x_i \in U_i.$ By excision and because $S^n \setminus \{x_i\}$ is contractible, we have isomorphisms
+
+$$
+\begin{aligned}
+&H_n(U_i, U_i \setminus \{x_i\}) \\
+&\quad \cong H_n(S^n, S^n \setminus \{x_i\}) \cong H_n(S^n),
+\end{aligned}
+$$
+
+and in the same way $H_n(S^n, S^n \setminus \{y\}) \cong H_n(S^n).$ So the homomorphism
+
+$$
+\begin{aligned}
+f_* \colon {}&H_n(U_i, U_i \setminus \{x_i\}) \\
+&\quad \to H_n(S^n, S^n \setminus \{y\})
+\end{aligned}
+$$
+
+is the multiplication by an integer. This integer is the *local degree* $\deg_{x_i} f.$
+:::
+
+It does not depend on the choice of $U_i,$ because we can make $U_i$ smaller without changing the groups. If $f$ is a homeomorphism from $U_i$ to an open set, then the local degree is $\pm 1.$
+
+:::theorem{#theorem-counting-preimages title="Counting preimages"}
+In this situation,
+
+$$
+\deg f = \sum_{i=1}^m \deg_{x_i} f.
+$$
+:::
+
+:::proof
+Let $P = \{x_1, \ldots, x_m\}.$ By excision of the closed set $S^n \setminus \bigcup_i U_i,$ which lies in the open set $S^n \setminus P,$ we have
+
+$$
+\begin{aligned}
+&H_n(S^n, S^n \setminus P) \\
+&\quad \cong \bigoplus_{i=1}^m H_n(U_i, U_i \setminus \{x_i\}).
+\end{aligned}
+$$
+
+We identify all groups on the right side with $H_n(S^n) \cong \mathbb{Z}$ as in the definition. The map $H_n(S^n) \to H_n(S^n, S^n \setminus P)$ sends $1$ to $(1, \ldots, 1).$ Indeed, the $i$-th component is the composition $H_n(S^n) \to H_n(S^n, S^n \setminus P) \to H_n(S^n, S^n \setminus \{x_i\}),$ and this is the identification that we have chosen.
+
+Now consider the square
+
+$$
+\begin{array}{ccc}
+H_n(S^n) & \to & H_n(S^n, S^n \setminus P) \\
+\downarrow & & \downarrow \\
+H_n(S^n) & \to & H_n(S^n, S^n \setminus \{y\})
+\end{array}
+$$
+
+in which both vertical maps come from $f.$ On the way over the lower left corner, $1$ goes to $\deg f.$ On the way over the upper right corner, it goes first to $(1, \ldots, 1)$ and then to the sum of the local degrees.
+:::
+
+If $f$ has only one preimage of $y,$ then the local degree there is the degree. For a homeomorphism, all local degrees are the same as the degree.
+
+## Chains Of Cells
+
+Now we come to the third homology. Let $X$ be a cell complex. As chain groups we want a free abelian group with one generator for each cell. We have found such a group in [](post:algebraic-topology-11#proposition-one-generator-for-each-cell), namely $H_n(X^n, X^{n-1}).$
+
+And the boundary? The boundary of a disc is its rim, and the rim lies in $X^{n-1}.$ This is the map $\partial$ from the long exact sequence. Then we do not look at $X^{n-2}$ any more, and we have arrived in the next chain group.
+
+:::definition{title="Cellular Homology"}
+Let $X$ be a cell complex, with $X^{-1} = \varnothing.$ The group of *cellular* $n$-*chains* is
+
+$$
+C_n^{\mathrm{cell}}(X) = H_n(X^n, X^{n-1}).
+$$
+
+The *cellular boundary map* $d_n$ is the composition
+
+$$
+\begin{aligned}
+&H_n(X^n, X^{n-1}) \xrightarrow{\ \partial_n\ } H_{n-1}(X^{n-1}) \\
+&\quad \xrightarrow{\ j_{n-1}\ } H_{n-1}(X^{n-1}, X^{n-2}).
+\end{aligned}
+$$
+
+The *cellular homology groups* are $H_n^{\mathrm{cell}}(X) = \ker d_n / \operatorname{im} d_{n+1}.$
+:::
+
+We have $d_n d_{n+1} = j_{n-1} \partial_n j_n \partial_{n+1} = 0,$ because $\partial_n$ and $j_n$ are two neighbours in the long exact sequence of $(X^n, X^{n-1}),$ and so $\partial_n j_n = 0.$
+
+The definition uses the cells. But the result does not.
+
+:::theorem{#theorem-cellular-is-singular title="Cellular homology is singular homology"}
+For every cell complex $X$ and all $n,$ we have $H_n^{\mathrm{cell}}(X) \cong H_n(X).$
+:::
+
+:::proof
+*Step 1: skeleta.* We know that $H_k(X^m, X^{m-1}) = 0$ for $k \neq m.$ So by the long exact sequence, the map $H_k(X^{m-1}) \to H_k(X^m)$ is an isomorphism for $k \neq m, m - 1.$ This has two consequences.
+
+- For $k > m,$ we have $H_k(X^m) \cong H_k(X^{m-1}) \cong \cdots \cong H_k(X^0) = 0.$
+- For $k < m,$ we have $H_k(X^m) \cong H_k(X^{m+1}) \cong H_k(X^{m+2}) \cong \cdots$
+
+A singular chain lies in some skeleton, because its image is compact. So every cycle in $X$ lies in some $X^l,$ and if it is a boundary in $X,$ then it is one in some $X^l.$ Hence $H_k(X^m) \to H_k(X)$ is an isomorphism for $k < m.$
+
+*Step 2: the diagram.* By step 1, $H_n(X) \cong H_n(X^{n+1}).$ The long exact sequence of $(X^{n+1}, X^n)$ contains
+
+$$
+\begin{aligned}
+H_{n+1}(X^{n+1}, X^n) &\xrightarrow{\partial_{n+1}} H_n(X^n) \\
+&\to H_n(X^{n+1}) \to 0.
+\end{aligned}
+$$
+
+So $H_n(X) \cong H_n(X^n) / \operatorname{im} \partial_{n+1}.$ The map $j_n \colon H_n(X^n) \to H_n(X^n, X^{n-1})$ is injective, because $H_n(X^{n-1}) = 0$ by step 1. Therefore
+
+$$
+\begin{aligned}
+H_n(X) &\cong \operatorname{im} j_n / \operatorname{im} (j_n \partial_{n+1}) \\
+&= \operatorname{im} j_n / \operatorname{im} d_{n+1}.
+\end{aligned}
+$$
+
+By exactness, $\operatorname{im} j_n = \ker \partial_n.$ And since $j_{n-1}$ is injective as well, $\ker \partial_n = \ker (j_{n-1} \partial_n) = \ker d_n.$ So $H_n(X) \cong \ker d_n / \operatorname{im} d_{n+1}.$
+:::
+
+This has some consequences for which we do not even need to know the boundary maps.
+
+:::corollary{#corollary-few-cells title="Few cells, little homology"}
+Let $X$ be a cell complex.
+
+1. If $X$ has no $n$-cells, then $H_n(X) = 0.$
+2. If $X$ has $c$ cells of dimension $n,$ then $H_n(X)$ is generated by at most $c$ elements.
+3. If $X$ has no two cells in neighbouring dimensions, then $H_n(X)$ is free abelian, with one basis element for each $n$-cell.
+:::
+
+:::proof
+The group $\ker d_n$ is a subgroup of a free abelian group of rank $c.$ So it is generated by at most $c$ elements, and so is its quotient $H_n(X).$ In the third case, all boundary maps are $0,$ because one of the two groups is $0.$
+:::
+
+:::example{title="Complex projective space"}
+In [](post:algebraic-topology-5) we saw that $\mathbb{CP}^n$ has one cell in each of the dimensions $0, 2, 4, \ldots, 2n.$ So $H_k(\mathbb{CP}^n) \cong \mathbb{Z}$ for $k = 0, 2, \ldots, 2n,$ and all other groups are $0.$ With triangles, this would be a very long calculation.
+:::
+
+## The Boundary Of A Cell
+
+How do we calculate $d_n$ in practice? Let us look at the torus. Its disc has the word $a b a^{-1} b^{-1}.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={countTheLettersStill.src} />
+  <img
+    src={countTheLetters.src}
+    alt="A point runs around the rim of a square with the sides a and b. A second point runs over two circles a and b at the same time. The counts for a and b go from one and zero to one and one, zero and one, and zero and zero"
+    width="720"
+    height="312"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The word $a b a^{-1} b^{-1},$ counted letter by letter.*
+
+The rim of the disc runs over $a,$ over $b,$ then back over $a$ and back over $b.$ We only count how often it uses each circle and in which direction. In the end, everything has cancelled, and so the boundary of the disc is $0.$
+
+But how do we count for *one* circle, when the rim uses several of them? We make all the others invisible.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={allButOneStill.src} />
+  <img
+    src={allButOne.src}
+    alt="Three loops that meet in one point. Two of them shrink to this point, and only the green one is left. A point runs over all three loops one after the other"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Only one circle is left.*
+
+All circles but one shrink to a point. What is left is a map from the rim to one circle, and this map has a degree. In higher dimensions it is the same. The rim is a sphere $S^{n-1},$ and if we shrink everything in $X^{n-1}$ except for one open cell $e_\beta,$ then a sphere $S^{n-1}$ is left.
+
+To speak about degrees, we have to fix some directions once and for all. We choose generators $g_n$ of $H_n(D^n, S^{n-1})$ and $s_n$ of $\tilde{H}_n(S^n)$ with $\partial g_n = s_{n-1},$ and homeomorphisms $D^n / S^{n-1} \cong S^n$ that send $g_n$ to $s_n.$ (If the sign is wrong, we compose with a reflection.) For $g_1$ we take the class of the path from the beginning to the end of the interval. Then every $n$-cell $e_\alpha$ with the characteristic map $\Phi_\alpha$ gives a basis element $\Phi_{\alpha *}(g_n)$ of $C_n^{\mathrm{cell}}(X),$ and we write $e_\alpha$ for it, too.
+
+:::theorem{#theorem-the-boundary-of-a-cell title="The boundary of a cell"}
+Let $X$ be a cell complex.
+
+1. For a $1$-cell $e$ we have $d_1(e) = q - p,$ where $p$ is the beginning of $e$ and $q$ is its end.
+2. For an $n$-cell $e_\alpha$ with $n \geq 2$ we have
+
+$$
+d_n(e_\alpha) = \sum_\beta d_{\alpha \beta} \, e_\beta,
+$$
+
+where $\beta$ runs over the $(n-1)$-cells, and $d_{\alpha \beta}$ is the degree of the composition
+
+$$
+\begin{aligned}
+&S^{n-1} \xrightarrow{\varphi_\alpha} X^{n-1} \\
+&\quad \to X^{n-1} / (X^{n-1} \setminus e_\beta) \cong S^{n-1}
+\end{aligned}
+$$
+
+of the attaching map and the quotient map.
+:::
+
+:::proof
+(1) The class $e = \Phi_*(g_1)$ is given by a path from $p$ to $q,$ and its boundary is $q - p.$
+
+(2) By naturality of the long exact sequence,
+
+$$
+\begin{aligned}
+\partial_n(e_\alpha) &= \partial_n \Phi_{\alpha *}(g_n) \\
+&= \varphi_{\alpha *}(\partial g_n) = \varphi_{\alpha *}(s_{n-1}).
+\end{aligned}
+$$
+
+So $d_n(e_\alpha) = j_{n-1} \varphi_{\alpha *}(s_{n-1}).$ This is a finite sum $\sum_\beta m_\beta e_\beta.$ To find $m_\beta,$ we use the homomorphism
+
+$$
+H_{n-1}(X^{n-1}, X^{n-2}) \xrightarrow{\pi_\beta} \tilde{H}_{n-1}(S^{n-1})
+$$
+
+that comes from the quotient map $X^{n-1} \to X^{n-1} / (X^{n-1} \setminus e_\beta) \cong S^{n-1}.$ It sends $e_\beta$ to $s_{n-1}$ by our choices. It sends the other $e_\gamma$ to $0,$ because the whole cell $e_\gamma$ goes to one point. So $\pi_\beta(d_n(e_\alpha)) = m_\beta s_{n-1}.$ On the other hand, $\pi_\beta j_{n-1} \varphi_{\alpha *}$ is the homomorphism of the composition in the theorem, and so it sends $s_{n-1}$ to $d_{\alpha \beta} s_{n-1}.$
+:::
+
+For a $2$-cell that is glued along a word, the degree $d_{\alpha \beta}$ is the sum of all exponents of the letter $\beta.$ This follows from [](post:algebraic-topology-10#lemma-paths-and-chains), because the word becomes a product of loops $\omega,$ $\bar{\omega}$ and constant loops when all other circles are shrunk.
+
+Now we can answer the question about the disc. The projective plane has one point $p,$ one circle $a$ and one disc $e$ with the word $a a.$ So
+
+$$
+d_2(e) = 2a, \quad d_1(a) = p - p = 0,
+$$
+
+and we read off $H_1 \cong \mathbb{Z} / 2$ and $H_2 = 0.$ That is the whole calculation.
+
+## All Surfaces
+
+For the surfaces from [](post:algebraic-topology-6) we only have to look at their words.
+
+:::proposition{#proposition-homology-of-surfaces title="The homology of surfaces"}
+1. For the surface $M_g$ with $g$ holes we have $H_0 \cong \mathbb{Z},$ $H_1 \cong \mathbb{Z}^{2g}$ and $H_2 \cong \mathbb{Z}.$
+2. For the surface $N_h$ with the word $a_1 a_1 \cdots a_h a_h$ we have $H_0 \cong \mathbb{Z},$ $H_1 \cong \mathbb{Z}^{h-1} \oplus \mathbb{Z} / 2$ and $H_2 = 0.$
+:::
+
+:::proof
+There is only one point, and so $d_1 = 0$ in both cases.
+
+(1) In the word $a_1 b_1 a_1^{-1} b_1^{-1} \cdots$ every letter occurs once with the exponent $1$ and once with $-1.$ So $d_2 = 0,$ and the homology groups are the chain groups.
+
+(2) Here $d_2(e) = 2 a_1 + \cdots + 2 a_h = 2c$ with $c = a_1 + \cdots + a_h.$ So $d_2$ is injective, and $H_2 = 0.$ The elements $a_1, \ldots, a_{h-1}, c$ form a basis of $C_1^{\mathrm{cell}} \cong \mathbb{Z}^h.$ So the quotient by $2c$ is $\mathbb{Z}^{h-1} \oplus \mathbb{Z} / 2.$
+:::
+
+For $g = 1$ this is the torus, and for $h = 1$ and $h = 2$ it is the projective plane and the Klein bottle.
+
+:::remark{title="Two kinds of surfaces"}
+In [](post:algebraic-topology-6) we said that the surfaces $N_h$ are *not orientable*, because they contain a Möbius band. Homology sees this in dimension $2.$ On $M_g,$ the whole surface is a cycle, and $H_2 \cong \mathbb{Z}.$ On $N_h$ it is not. If we go around the disc and count, then the letters do not cancel but add up. A choice of a generator of $H_2(M_g)$ is a choice of an *orientation*.
+:::
+
+## Projective Spaces
+
+In dimension $n,$ the projective space $\mathbb{RP}^n$ has one cell in each of the dimensions $0, 1, \ldots, n,$ and the attaching map of the $k$-cell is the quotient map $S^{k-1} \to \mathbb{RP}^{k-1}.$ What is its degree, when we shrink $\mathbb{RP}^{k-2}$ to a point? In the sphere $S^{k-1},$ the space $\mathbb{RP}^{k-2}$ comes from the equator.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoHalvesStill.src} />
+  <img
+    src={twoHalves.src}
+    alt="The equator of a sphere becomes smaller and smaller until it is a point. The upper and the lower half have become two spheres that touch"
+    width="720"
+    height="350"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The equator of a sphere is shrunk to a point.*
+
+So the equator becomes a point, and we get two spheres. Both of them are then laid on the same sphere, and the second one is put there with the antipodal map. If the antipodal map has the degree $1,$ then the two add up to $2.$ If it has the degree $-1,$ then they cancel.
+
+:::theorem{#theorem-homology-of-projective-spaces title="The homology of projective spaces"}
+The cellular boundary maps of $\mathbb{RP}^n$ are $d_k = 0$ for odd $k$ and $d_k = \pm 2$ for even $k$ with $2 \leq k \leq n.$ Therefore
+
+$$
+H_k(\mathbb{RP}^n) \cong \begin{cases} \mathbb{Z} & k = 0, \\ \mathbb{Z} & k = n \text{ odd}, \\ \mathbb{Z} / 2 & k < n \text{ odd}, \\ 0 & \text{otherwise.} \end{cases}
+$$
+:::
+
+:::proof
+For $k = 1$ there is only one point, and so $d_1 = 0.$ Let $k \geq 2,$ and let $f$ be the composition
+
+$$
+\begin{aligned}
+&S^{k-1} \xrightarrow{\varphi} \mathbb{RP}^{k-1} \\
+&\quad \to \mathbb{RP}^{k-1} / \mathbb{RP}^{k-2} \cong S^{k-1}.
+\end{aligned}
+$$
+
+Let $y$ be a point that is not the image of the equator. It has two preimages $x$ and $-x,$ one in each open hemisphere. On each open hemisphere, $f$ is a homeomorphism onto an open set, and so both local degrees are $\pm 1.$ Let $A$ be the antipodal map of $S^{k-1}.$ Then $f \circ A = f.$ So the local degree of $f$ at $-x$ is the local degree of $f$ at $x,$ multiplied by $\deg A = (-1)^k.$ By [](#theorem-counting-preimages),
+
+$$
+\deg f = \pm (1 + (-1)^k).
+$$
+
+This is $0$ for odd $k$ and $\pm 2$ for even $k.$ Now all chain groups are $\mathbb{Z}$ for $0 \leq k \leq n,$ and the complex is
+
+$$
+\cdots \xrightarrow{\ 0\ } \mathbb{Z} \xrightarrow{\ 2\ } \mathbb{Z} \xrightarrow{\ 0\ } \mathbb{Z} \to 0,
+$$
+
+up to signs. For even $k > 0,$ the map $d_k$ is injective, and so $H_k = 0.$ For odd $k < n,$ all chains are cycles, and the boundaries are the multiples of $2.$ For $k = n$ odd, all chains are cycles, and there are no boundaries. For $k = 0$ we have $H_0 \cong \mathbb{Z},$ because $d_1 = 0.$
+:::
+
+## Three Homologies
+
+We have promised three versions of homology, and now we have all of them.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeWaysStill.src} />
+  <img
+    src={threeWays.src}
+    alt="Three squares that all stand for a torus: one made of two triangles, one full of small moving triangles, and one that consists of a single square with its corners and sides"
+    width="720"
+    height="308"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The torus in three versions.*
+
+| | Simplicial | Singular | Cellular |
+| --- | --- | --- | --- |
+| Chains | the triangles that we chose | all maps $\Delta^n \to X$ | the cells |
+| Boundary | the faces, with signs | the faces, with signs | degrees |
+| Good for | seeing what happens | proofs | calculations |
+
+All three give the same groups. So we can always choose the one that suits the question. And finally we can keep an old promise from [](post:algebraic-topology-5).
+
+:::theorem{#theorem-euler-characteristic title="The Euler characteristic"}
+Let $X$ be a finite cell complex with $c_n$ cells of dimension $n.$ Then
+
+$$
+\begin{aligned}
+\chi(X) &= \sum_n (-1)^n c_n \\
+&= \sum_n (-1)^n \operatorname{rank} H_n(X).
+\end{aligned}
+$$
+
+So the Euler characteristic does not depend on the cells, and homotopy equivalent spaces have the same Euler characteristic.
+:::
+
+:::proof
+The proof of [](post:algebraic-topology-9#theorem-euler-and-betti) only uses that the chain groups are free abelian groups of rank $c_n.$ So it also holds for the cellular chain groups. The last statement follows from [](#theorem-cellular-is-singular) and from homotopy invariance.
+:::
+
+For the surfaces we get $\chi(M_g) = 2 - 2g$ and $\chi(N_h) = 2 - h,$ whatever plan we use to build them.
+
+:::takeaway
+The boundary of a cell counts how often its rim is wrapped around the cells below. With this rule, a few cells are enough to calculate the homology of a space.
+:::
+
+## Exercises
+
+:::exercise
+Let $f \colon S^n \to S^n$ be a map with $\deg f \neq (-1)^{n+1}.$ Show that $f$ has a fixed point. Show that every continuous map $S^n \to S^n$ of degree $0$ has a fixed point and also a point $x$ with $f(x) = -x.$
+:::
+
+:::exercise
+Find a map $S^2 \to S^2$ that is surjective and has the degree $0.$
+:::
+
+:::exercise
+Let $p$ be a complex polynomial of degree $k \geq 1.$ It gives a continuous map $S^2 \to S^2$ of the sphere $\mathbb{C} \cup \{\infty\}.$ Show that its degree is $k.$ (*Hint*: first show that $p$ is homotopic to $z \mapsto z^k.$) Use this to prove the fundamental theorem of algebra again.
+:::
+
+:::exercise{title="Groups that act on spheres"}
+Let $n$ be even, and let $G$ be a group of homeomorphisms of $S^n$ such that only the identity has a fixed point. Show that $G$ has at most two elements. (*Hint*: the degree is a homomorphism $G \to \{\pm 1\}.$)
+:::
+
+:::exercise
+Glue a disc to a circle along the map $z \mapsto z^m$ with $m \geq 1.$ Calculate the homology of this space. Then find, for every finitely generated abelian group $G,$ a cell complex $X$ with $H_1(X) \cong G.$
+:::
+
+:::exercise
+Glue two discs to a circle, one along $z \mapsto z^2$ and one along $z \mapsto z^3.$ Calculate the homology of this space.
+:::
+
+:::exercise
+The three-dimensional torus $S^1 \times S^1 \times S^1$ is a cube in which opposite faces are glued. It has $1, 3, 3$ and $1$ cells in the dimensions $0, 1, 2$ and $3.$ Show that all boundary maps are $0,$ and find its homology.
+:::
+
+:::exercise
+Calculate the homology of $S^m \times S^n$ for $m, n \geq 2$ with $\lvert m - n \rvert \geq 2.$ (*Hint*: products of cells, and [](#corollary-few-cells).)
+:::
+
+:::exercise
+Show that the torus and the space $S^2 \vee S^1 \vee S^1$ have the same homology groups. Why are they not homotopy equivalent?
+:::
+
+:::exercise
+Let $X \to Y$ be a covering with $k$ sheets of a finite cell complex $Y.$ Show that $\chi(X) = k \cdot \chi(Y).$ For which $g$ and $h$ can there be a covering $M_g \to M_h$? Compare your answer with [](post:algebraic-topology-7).
+:::
+
+## Outlook
+
+We can now calculate the homology of every space that we have built in this series. But some questions are still open. In all our examples, $H_1$ was the abelianization of the fundamental group. Why? And what do we do with a space that is glued from two large pieces? For the fundamental group we had the Seifert-van Kampen theorem. In the next post we find the same tool for homology, the *Mayer-Vietoris sequence*, and we prove the theorem about $H_1.$
+
+There is also something that homology does not see. The torus and the space $S^2 \vee S^1 \vee S^1$ have the same homology groups. In the torus, the two circles are connected by the surface, and in the other space they have nothing to do with it. Groups alone cannot tell us this. We will need a way to *multiply*, and this will be the subject of the third chapter.
+
+## References
+
+- <span id="hat02">[Hat02]</span> A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002.
