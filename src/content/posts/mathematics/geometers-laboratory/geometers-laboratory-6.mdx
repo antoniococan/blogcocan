@@ -25,7 +25,7 @@ import pascalStill from "./geometers-laboratory-6-figures/pascal.svg";
 
 ## Introduction
 
-In this series we have often asked where two curves meet. In [Part 0](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-0/) a circle and a hyperbola had four common points. In [Part 1](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-1/) we made the circle smaller, and then there were only two of them, but each counted twice.
+In this series we have often asked where two curves meet. In [](post:geometers-laboratory-0) a circle and a hyperbola had four common points. In [](post:geometers-laboratory-1) we made the circle smaller, and then there were only two of them, but each counted twice.
 
 Is there a rule for the number of common points? There is one, and it is one of the most beautiful theorems of geometry. But it is true only if we count in the right way. In this post we learn how to count, and the computer counts with us. As always, we state the theorems without proof. They can be found in the books by Cox, Little and O'Shea [[CLO15]](#clo15) and by Hartshorne [[Har77]](#har77).
 
@@ -46,7 +46,7 @@ Is there a rule for the number of common points? There is one, and it is one of 
   />
 </picture>
 
-*Figure 1. Two ellipses. The number of their common points changes.*
+*Figure. Two ellipses. The number of their common points changes.*
 
 The two ellipses begin with four common points. But then we see three, two, one, and in the end none at all.
 
@@ -107,7 +107,7 @@ There are three ways to lose a point. We know two of them already.
   />
 </picture>
 
-*Figure 2. The curve $y = x^3$ and the lines $y = mx$ for smaller and smaller $m.$*
+*Figure. The curve $y = x^3$ and the lines $y = mx$ for smaller and smaller $m.$*
 
 For $m > 0,$ the line $y = mx$ meets the curve $y = x^3$ in three points, with $x = 0$ and $x = \pm \sqrt{m}.$ For $m = 0$ only the origin is left. But the ideal remembers how many points came together:
 
@@ -122,7 +122,7 @@ o2 = {ideal (y, x )}
 o2 : List
 ```
 
-We see $x^3,$ and this is the number three. In [Part 3](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-3/) we have learned that an ideal is an intersection of primary ideals, and here we can use this.
+We see $x^3,$ and this is the number three. In [](post:geometers-laboratory-3) we have learned that an ideal is an intersection of primary ideals, and here we can use this.
 
 :::definition{title="Intersection Multiplicity"}
 Let $f, g \in \mathbb{C}[x, y]$ be polynomials without a common factor, and let $p$ be a common zero. The *intersection multiplicity* of $f$ and $g$ at $p$ is the degree of the primary component of $(f, g)$ that belongs to $p.$
@@ -143,13 +143,13 @@ Let $f, g \in \mathbb{C}[x, y]$ be polynomials without a common factor, and let 
   />
 </picture>
 
-*Figure 3. Two lines on a floor.*
+*Figure. Two lines on a floor.*
 
-Two lines have degree $1,$ and so they should meet in $1 \cdot 1 = 1$ point. For parallel lines this is wrong in the plane. But when we look at them on a floor, we see that they do meet, on the horizon. This is the idea of the *projective plane*: we add one point for each direction. In [Part 4](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-4/) we have already seen how to write this down. We fill up all monomials with a variable $w$ until they have the same degree, and the points with $w = 0$ are the points at infinity.
+Two lines have degree $1,$ and so they should meet in $1 \cdot 1 = 1$ point. For parallel lines this is wrong in the plane. But when we look at them on a floor, we see that they do meet, on the horizon. This is the idea of the *projective plane*: we add one point for each direction. In [](post:geometers-laboratory-4) we have already seen how to write this down. We fill up all monomials with a variable $w$ until they have the same degree, and the points with $w = 0$ are the points at infinity.
 
 If we allow for all three effects, then the guess is true, without any exception.
 
-:::theorem{title="Bézout"}
+:::theorem{#theorem-bezout title="Bézout"}
 Let $f, g \in \mathbb{C}[x, y, w]$ be homogeneous polynomials of degree $d$ and $e$ without a common factor. Then the curves $f = 0$ and $g = 0$ in the projective plane have only finitely many common points, and their number is
 
 $$
@@ -195,7 +195,7 @@ $$
 
 They are complex *and* at infinity, and so nobody can see them. And here is something surprising: if we fill up the equation of *any* circle $(x - a)^2 + (y - b)^2 = r^2$ and set $w = 0,$ then we always get $x^2 + y^2 = 0.$ So all circles of the world go through the same two points! This is why two circles never meet in more than two points that we can see.
 
-Now a more difficult example. In [Part 2](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-2/) we had a rose with three petals, a curve of degree four. We take the circle $x^2 + y^2 = x,$ which goes through the center of the rose and through the tip of one petal. By Bézout's theorem there must be $4 \cdot 2 = 8$ points. But in the picture we see only two.
+Now a more difficult example. In [](post:geometers-laboratory-2) we had a rose with three petals, a curve of degree four. We take the circle $x^2 + y^2 = x,$ which goes through the center of the rose and through the tip of one petal. By [Bézout's theorem](#theorem-bezout) there must be $4 \cdot 2 = 8$ points. But in the picture we see only two.
 
 {/* Moves, except for readers who have switched animations off */}
 
@@ -210,7 +210,7 @@ Now a more difficult example. In [Part 2](/blogcocan/posts/mathematics/geometers
   />
 </picture>
 
-*Figure 4. When we move the circle a little, the two points split into four and two points.*
+*Figure. When we move the circle a little, the two points split into four and two points.*
 
 The next command prints each point together with its multiplicity.
 
@@ -243,7 +243,7 @@ $$
 
 ## What We See
 
-With Bézout's theorem we can also prove something *without* a computer. If two curves of degree $d$ and $e$ have more than $d \cdot e$ common points, then they must have a common factor.
+With [Bézout's theorem](#theorem-bezout) we can also prove something *without* a computer. If two curves of degree $d$ and $e$ have more than $d \cdot e$ common points, then they must have a common factor.
 
 :::example
 An irreducible curve of degree three has at most one singular point. Suppose that there are two of them, and draw the line through both. A line through a singular point has at least multiplicity $2$ there. So the line and the curve have at least $2 + 2 = 4$ common points. But $3 \cdot 1 = 3,$ and so the line must be a part of the curve. Then the curve is not irreducible.
@@ -264,9 +264,9 @@ Another consequence is a famous theorem that Blaise Pascal found in 1639, when h
   />
 </picture>
 
-*Figure 5. The sides $P_1P_2$ and $P_4P_5,$ $P_2P_3$ and $P_5P_6,$ $P_3P_4$ and $P_6P_1$ meet in three points.*
+*Figure. The sides $P_1P_2$ and $P_4P_5,$ $P_2P_3$ and $P_5P_6,$ $P_3P_4$ and $P_6P_1$ meet in three points.*
 
-*The three points in which opposite sides meet lie on one line.* There is a short proof with Bézout's theorem, but let us ask the computer, in the spirit of Part 1. In the projective plane every ellipse becomes a parabola if we choose the coordinates well, and so we can take the six points $P_i = (t_i, t_i^2).$
+*The three points in which opposite sides meet lie on one line.* There is a short proof with [Bézout's theorem](#theorem-bezout), but let us ask the computer, in the spirit of [](post:geometers-laboratory-1). In the projective plane every ellipse becomes a parabola if we choose the coordinates well, and so we can take the six points $P_i = (t_i, t_i^2).$
 
 In projective coordinates, lines and points are vectors with three entries. The line through two points is their cross product, and the common point of two lines is their cross product, too. Three points lie on one line if and only if their determinant is $0.$
 
@@ -300,7 +300,7 @@ The determinant is $0$ for *all* $t_1, \ldots, t_6,$ and so Pascal's theorem is 
 
 **A common piece.** The curves $xy = 0$ and $x(x + y - 1) = 0$ both contain the line $x = 0,$ and so they have infinitely many common points. You can see this from `dim`, or you can ask for `gcd(f, g)`.
 
-**Reading the number as a number of real points.** Bézout's theorem gives only an upper bound for the points that we can draw.
+**Reading the number as a number of real points.** [Bézout's theorem](#theorem-bezout) gives only an upper bound for the points that we can draw.
 
 **More dimensions.** In projective space of dimension $n,$ there is the same theorem for $n$ equations: if they have only finitely many common zeros, then their number is the product of the degrees. For example, three surfaces of degree two in space meet in eight points:
 
@@ -388,7 +388,7 @@ Prove by hand that two different irreducible curves of degree two have at most f
 
 All computations in this post were made with version 1.22 of Macaulay2.
 
-In [Part 7](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-7/) we go back to the singular points and remove them.
+In [](post:geometers-laboratory-7) we go back to the singular points and remove them.
 
 ## References
 

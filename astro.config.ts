@@ -2,7 +2,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import remarkDirective from "remark-directive";
 import remarkTheorem from "./src/utils/remarkTheorem.mjs";
-import remarkFigure from "./src/utils/remarkFigure.mjs";
+import { checkReferences } from "./src/utils/references.mjs";
 import mermaid from "astro-mermaid";
 
 import {
@@ -44,6 +44,7 @@ export default defineConfig({
         config.features?.showArchives !== false || !/\/archives\/?$/.test(page),
     }),
     inlineTocDeprecation(),
+    checkReferences(),
   ],
   i18n: {
     locales: ["en"],
@@ -55,7 +56,7 @@ export default defineConfig({
   markdown: {
     // Deprecated: the theme no longer uses remark-toc or remark-collapse.
     processor: unified({
-      remarkPlugins: [remarkMath, remarkDirective, remarkTheorem, remarkFigure],
+      remarkPlugins: [remarkMath, remarkDirective, remarkTheorem],
       rehypePlugins: [
         rehypeHeadingIds,
         rehypeInlineToc,

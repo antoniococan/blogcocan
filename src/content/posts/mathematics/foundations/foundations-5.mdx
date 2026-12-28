@@ -46,7 +46,7 @@ $$
 
 ![Two copies of a map from four elements to four elements: on the left a subset A of X and its image, on the right a subset B of Y and its preimage](./foundations-5-figures/images-definition.svg)
 
-*Figure 1. Left: the image $f(A)$ consists of the endpoints of the arrows that start in $A$. Right: the preimage $f^{-1}(B)$ consists of the starting points of the arrows that end in $B$. Not every element of $B$ needs to be hit.*
+*Figure. Left: the image $f(A)$ consists of the endpoints of the arrows that start in $A$. Right: the preimage $f^{-1}(B)$ consists of the starting points of the arrows that end in $B$. Not every element of $B$ needs to be hit.*
 
 :::remark{title="Notation"}
 The preimage $f^{-1}(B)$ is defined for *every* map $f$. The notation doesn't mean that $f$ has an inverse. If $f$ is bijective, then $f^{-1}(B)$ could also mean the image of $B$ under the inverse map $f^{-1} \colon Y \to X$. Fortunately, both readings give the same set (Exercise 3).
@@ -63,7 +63,7 @@ Let $f \colon \mathbb{R} \to \mathbb{R}$, $f(x) = x^2$. Then:
 
 ![The parabola y = x squared, with the interval from 1 to 4 on the vertical axis and its preimage, two intervals, on the horizontal axis](./foundations-5-figures/images-square.svg)
 
-*Figure 2. The preimage of $[1, 4]$ under $x \mapsto x^2$ consists of two intervals.*
+*Figure. The preimage of $[1, 4]$ under $x \mapsto x^2$ consists of two intervals.*
 
 A map $f \colon X \to Y$ is surjective exactly when $f(X) = Y$. If it isn't surjective, we can make it so by shrinking the codomain.
 
@@ -79,7 +79,7 @@ Let $p(x) = f(x)$, and let $\iota$ be the inclusion map $\iota(y) = y$. Then $\i
 
 The following observation connects images and preimages, and it makes many proofs short.
 
-:::lemma{title="Moving between X and Y"}
+:::lemma{#lemma-moving-between-x-and-y title="Moving between X and Y"}
 Let $f \colon X \to Y$ be a map, and let $A \subseteq X$ and $B \subseteq Y$. Then
 
 $$
@@ -103,13 +103,13 @@ Let $f \colon X \to Y$ be a map, and let $A \subseteq X$ and $B \subseteq Y$. Th
 :::
 
 :::proof
-1. We have $f(A) \subseteq f(A)$. By the lemma, with $B = f(A)$, this says that $A \subseteq f^{-1}(f(A))$.
+1. We have $f(A) \subseteq f(A)$. By [](#lemma-moving-between-x-and-y), with $B = f(A)$, this says that $A \subseteq f^{-1}(f(A))$.
 2. Let $y \in f(f^{-1}(B))$. Then $y = f(x)$ for some $x \in f^{-1}(B)$. So $y = f(x) \in B$, and also $y \in f(X)$. Conversely, let $y \in B \cap f(X)$. Then $y = f(x)$ for some $x \in X$. Since $f(x) = y \in B$, we have $x \in f^{-1}(B)$, so $y \in f(f^{-1}(B))$.
 :::
 
 ![A map where the subset A of X has two elements, and a third element outside A has the same value as one of them](./foundations-5-figures/images-back-and-forth.svg)
 
-*Figure 3. The set $f^{-1}(f(A))$ can be larger than $A$. It also contains every element that has the same value as some element of $A$.*
+*Figure. The set $f^{-1}(f(A))$ can be larger than $A$. It also contains every element that has the same value as some element of $A$.*
 
 Equality holds for all subsets exactly when the map is injective or surjective, respectively.
 
@@ -131,7 +131,7 @@ Let $f \colon X \to Y$ be a map. Then:
 
 Preimages respect all the operations on sets.
 
-:::theorem{title="Preimages and set operations"}
+:::theorem{#theorem-preimages-and-set-operations title="Preimages and set operations"}
 Let $f \colon X \to Y$ be a map, let $B \subseteq Y$, and let $(B_i)_{i \in I}$ be a family of subsets of $Y$ with $I \neq \emptyset$. Then:
 
 1. $\displaystyle f^{-1}\Big( \bigcup_{i \in I} B_i \Big) = \bigcup_{i \in I} f^{-1}(B_i)$.
@@ -175,7 +175,7 @@ Similarly, $f(X) \setminus f(A_1) = \emptyset$, but $f(X \setminus A_1) = f(\{2\
 
 ![Two elements 1 and 2 in disjoint subsets A1 and A2 of X, both sent to the same element y](./foundations-5-figures/images-intersection.svg)
 
-*Figure 4. The sets $A_1$ and $A_2$ are disjoint, but their images are not.*
+*Figure. The sets $A_1$ and $A_2$ are disjoint, but their images are not.*
 
 The difference between the two theorems comes from the definitions. To decide whether $x \in f^{-1}(B)$, we look at the single element $f(x)$. To decide whether $y \in f(A)$, we have to find *some* $x \in A$ with $f(x) = y$. If $y$ lies in both $f(A_1)$ and $f(A_2)$, the two sets may provide different elements $x_1$ and $x_2$, and neither needs to lie in $A_1 \cap A_2$. For an injective map this can't happen.
 
@@ -225,7 +225,7 @@ We write $f^{-1}(y)$ instead of $f^{-1}(\{y\})$. It is a subset of $X$, and in g
 
 ![A set X drawn above a set Y of four elements, with the elements of X grouped in columns over the element they are sent to](./foundations-5-figures/images-fibers.svg)
 
-*Figure 5. The fibers of a map $f \colon X \to Y$. The fiber over $y_3$ is empty, since $y_3$ is not a value of $f$.*
+*Figure. The fibers of a map $f \colon X \to Y$. The fiber over $y_3$ is empty, since $y_3$ is not a value of $f$.*
 
 The three basic properties of maps are statements about the size of the fibers.
 
@@ -243,7 +243,7 @@ A map $f \colon X \to Y$ is
 3. This follows from 1 and 2.
 :::
 
-Figure 5 also suggests that the fibers divide $X$ into separate pieces.
+[](#figure-images-fibers) also suggests that the fibers divide $X$ into separate pieces.
 
 :::proposition{title="The fibers cut up the domain"}
 Let $f \colon X \to Y$ be a map. Then every element of $X$ lies in exactly one fiber of $f$. In other words,
@@ -269,7 +269,7 @@ If $X$ and $Y$ are finite, it follows that the number of elements of $X$ is the 
 
 ![Concentric circles around the origin in the plane, labelled with the values 1, 4 and 9](./foundations-5-figures/images-circles.svg)
 
-*Figure 6. Some fibers of $f(a, b) = a^2 + b^2$. Every point other than the origin lies on exactly one circle of this kind.*
+*Figure. Some fibers of $f(a, b) = a^2 + b^2$. Every point other than the origin lies on exactly one circle of this kind.*
 
 Every preimage is built from fibers: for $B \subseteq Y$ we have
 
@@ -277,7 +277,7 @@ $$
 f^{-1}(B) = \bigcup_{y \in B} f^{-1}(y).
 $$
 
-This follows from the theorem on preimages, since $B$ is the union of the sets $\{y\}$ with $y \in B$. If $B = \emptyset$, both sides are empty.
+This follows from the [theorem on preimages](#theorem-preimages-and-set-operations), since $B$ is the union of the sets $\{y\}$ with $y \in B$. If $B = \emptyset$, both sides are empty.
 
 ## Exercises
 

@@ -38,7 +38,7 @@ import filledLoopStill from "./algebraic-topology-2-figures/filled-loop.svg";
 
 ## Introduction
 
-In [Part 0](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-0/) we took a rope, walked around, came back to the starting point, and pulled. If the rope gets caught, then there is a hole. In [Part 1](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-1/) we learned what it means to move a map. Now we put these two ideas together.
+In [](post:algebraic-topology-0) we took a rope, walked around, came back to the starting point, and pulled. If the rope gets caught, then there is a hole. In [](post:algebraic-topology-1) we learned what it means to move a map. Now we put these two ideas together.
 
 We look at the loops in a space, and two loops count as the same if we can move one into the other. The surprise is that they form a *group*. This is the *fundamental group*, and it is the first piece of real algebra that we attach to a space. We follow [[Hat02]](#hat02), Section 1.1.
 
@@ -61,7 +61,7 @@ A *path* in a space $X$ is a map $f \colon I \to X.$ It goes from $f(0)$ to $f(1
   />
 </picture>
 
-*Figure 1. Two ropes with the same ends. Can we move one into the other?*
+*Figure. Two ropes with the same ends. Can we move one into the other?*
 
 On the left, we can move the rope from the top to the bottom. On the right, there is a hole between the two ropes, and it seems that we cannot get past it. This is exactly what we want to notice.
 
@@ -80,9 +80,9 @@ Why do we have to hold the ends? Let us see what happens if we let go of one of 
   />
 </picture>
 
-*Figure 2. If one end is free, then the hole does not matter.*
+*Figure. If one end is free, then the hole does not matter.*
 
-Then we can pull in every rope along itself, no matter how many holes there are. So homotopies as in Part 1 are not good enough here: *all* paths in a path-connected space would be homotopic to each other. The ends must stay where they are.
+Then we can pull in every rope along itself, no matter how many holes there are. So homotopies as in [](post:algebraic-topology-1) are not good enough here: *all* paths in a path-connected space would be homotopic to each other. The ends must stay where they are.
 
 :::definition{title="Homotopy Of Paths"}
 Let $f, g \colon I \to X$ be two paths from $x_0$ to $x_1.$ A *homotopy of paths* from $f$ to $g$ is a homotopy $F \colon I \times I \to X$ from $f$ to $g$ with
@@ -94,10 +94,10 @@ $$
 for all $t \in I.$ If there is one, then we write $f \simeq g.$
 :::
 
-In this post, $\simeq$ between paths always has this meaning. The proof from Part 1 that homotopy is an equivalence relation works without any change, because none of the homotopies there moves an end that did not move before. We write $[f]$ for the class of $f.$
+In this post, $\simeq$ between paths always has this meaning. The proof from [](post:algebraic-topology-1) that homotopy is an equivalence relation works without any change, because none of the homotopies there moves an end that did not move before. We write $[f]$ for the class of $f.$
 
 :::example{title="Convex sets"}
-If $X \subseteq \mathbb{R}^n$ is convex, then any two paths with the same ends are homotopic. The homotopy $F(s, t) = (1 - t) f(s) + t g(s)$ from Part 1 does not move the ends.
+If $X \subseteq \mathbb{R}^n$ is convex, then any two paths with the same ends are homotopic. The homotopy $F(s, t) = (1 - t) f(s) + t g(s)$ from [](post:algebraic-topology-1) does not move the ends.
 :::
 
 ## One After The Other
@@ -117,7 +117,7 @@ If $f$ ends where $g$ begins, then we can walk along $f$ and then along $g.$
   />
 </picture>
 
-*Figure 3. The path $f \cdot g.$*
+*Figure. The path $f \cdot g.$*
 
 :::definition{title="Product Of Paths"}
 Let $f$ and $g$ be paths with $f(1) = g(0).$ Their *product* is the path
@@ -131,7 +131,7 @@ g(2s - 1), & s \geq \tfrac{1}{2}.
 $$
 :::
 
-It is continuous by the lemma about gluing maps from Part 1. If we now move $f$ and $g$ a little, then their product moves with them.
+It is continuous by the [lemma about gluing maps](post:algebraic-topology-1#lemma-gluing-maps) from [](post:algebraic-topology-1). If we now move $f$ and $g$ a little, then their product moves with them.
 
 {/* Moves, except for readers who have switched animations off */}
 
@@ -146,9 +146,9 @@ It is continuous by the lemma about gluing maps from Part 1. If we now move $f$ 
   />
 </picture>
 
-*Figure 4. Two homotopies, side by side.*
+*Figure. Two homotopies, side by side.*
 
-:::lemma{title="The product of classes"}
+:::lemma{#lemma-the-product-of-classes title="The product of classes"}
 If $f \simeq f'$ and $g \simeq g'$ and $f(1) = g(0),$ then $f \cdot g \simeq f' \cdot g'.$ So we can define $[f] \cdot [g] = [f \cdot g].$
 :::
 
@@ -183,13 +183,13 @@ Is this a good multiplication? Let us take three paths $f, g, h$ that fit togeth
   />
 </picture>
 
-*Figure 5. The paths $(f \cdot g) \cdot h$ (green) and $f \cdot (g \cdot h)$ (brown).*
+*Figure. The paths $(f \cdot g) \cdot h$ (green) and $f \cdot (g \cdot h)$ (brown).*
 
 In the first case, we walk along $f$ and $g$ in the first half of the time, and so we have only a quarter for each of them. In the second case, we take our time for $f$ and have to hurry later. But we can change one timetable slowly into the other. This is what the slanted lines in the square say: each horizontal line is one timetable.
 
 This idea is useful in general. A new timetable for a path $f$ is a path $f \circ \varphi,$ also called a *reparametrization* of $f,$ where $\varphi \colon I \to I$ is a map with $\varphi(0) = 0$ and $\varphi(1) = 1.$
 
-:::lemma{title="Reparametrizations"}
+:::lemma{#lemma-reparametrizations title="Reparametrizations"}
 Let $f$ be a path, and let $\varphi \colon I \to I$ be a map with $\varphi(0) = 0$ and $\varphi(1) = 1.$ Then $f \circ \varphi \simeq f.$
 :::
 
@@ -218,11 +218,11 @@ What else do we need for a group? There must be a neutral element, and every ele
   />
 </picture>
 
-*Figure 6. Two more homotopies: $f \cdot c \simeq f$ and $f \cdot \bar{f} \simeq c.$*
+*Figure. Two more homotopies: $f \cdot c \simeq f$ and $f \cdot \bar{f} \simeq c.$*
 
 On the left, we walk along $f$ and then wait. This is again only another timetable. On the right, we go there and back. We can turn around a little earlier, and then even earlier, until we do not leave the house at all.
 
-:::proposition{title="The laws"}
+:::proposition{#proposition-the-laws title="The laws"}
 Let $f, g, h$ be paths with $f(1) = g(0)$ and $g(1) = h(0),$ and let $f$ go from $x_0$ to $x_1.$ Then:
 
 1. $(f \cdot g) \cdot h \simeq f \cdot (g \cdot h),$
@@ -242,9 +242,9 @@ s + \tfrac{1}{4}, & \tfrac{1}{4} \leq s \leq \tfrac{1}{2}, \\
 \end{cases}
 $$
 
-Indeed, $\varphi$ maps these three intervals to $[0, \frac{1}{2}],$ $[\frac{1}{2}, \frac{3}{4}]$ and $[\frac{3}{4}, 1],$ and on these intervals $f \cdot (g \cdot h)$ is given by $f,$ $g$ and $h.$ Now we use the lemma about reparametrizations.
+Indeed, $\varphi$ maps these three intervals to $[0, \frac{1}{2}],$ $[\frac{1}{2}, \frac{3}{4}]$ and $[\frac{3}{4}, 1],$ and on these intervals $f \cdot (g \cdot h)$ is given by $f,$ $g$ and $h.$ Now we use the [lemma about reparametrizations](#lemma-reparametrizations).
 
-*2.* We have $f \cdot c_{x_1} = f \circ \varphi$ with $\varphi(s) = \min(2s, 1),$ and $c_{x_0} \cdot f = f \circ \varphi$ with $\varphi(s) = \max(0, 2s - 1).$ Again we use the lemma.
+*2.* We have $f \cdot c_{x_1} = f \circ \varphi$ with $\varphi(s) = \min(2s, 1),$ and $c_{x_0} \cdot f = f \circ \varphi$ with $\varphi(s) = \max(0, 2s - 1).$ Again we use [](#lemma-reparametrizations).
 
 *3.* We define
 
@@ -272,7 +272,7 @@ $\pi_1(X, x_0)$ is a group. Its neutral element is $[c_{x_0}],$ and the inverse 
 :::
 
 :::proof
-The product is well defined by the lemma about the product of classes. The three laws of the last proposition are associativity, the neutral element and the inverse.
+The product is well defined by the [lemma about the product of classes](#lemma-the-product-of-classes). The three laws of [](#proposition-the-laws) are associativity, the neutral element and the inverse.
 :::
 
 In a convex set, all loops at a point are homotopic, and so $\pi_1(X, x_0) = 1$ is the trivial group. Spaces with this property have a name.
@@ -317,7 +317,7 @@ Suppose that you live at $x_0$ and a friend lives at $x_1.$ Your friend finds an
   />
 </picture>
 
-*Figure 7. The loop $h \cdot f \cdot \bar{h}.$*
+*Figure. The loop $h \cdot f \cdot \bar{h}.$*
 
 You walk along $h$ to your friend, then around the loop, and then the same way home. The loop is now on a leash that is fixed at your house.
 
@@ -371,9 +371,9 @@ is a well-defined homomorphism of groups. We have $(\psi \circ \varphi)_* = \psi
 If $F$ is a homotopy of paths from $f$ to $g,$ then $\varphi \circ F$ is one from $\varphi \circ f$ to $\varphi \circ g.$ So $\varphi_*$ is well defined. From the definition of the product we see that $\varphi \circ (f \cdot g) = (\varphi \circ f) \cdot (\varphi \circ g),$ and so it is a homomorphism. The last two statements are clear.
 :::
 
-In particular, a homeomorphism gives an isomorphism. There is another simple case. Recall from Part 1 that a retraction $r \colon X \to A$ is a map that fixes all points of $A.$
+In particular, a homeomorphism gives an isomorphism. There is another simple case. Recall from [](post:algebraic-topology-1) that a retraction $r \colon X \to A$ is a map that fixes all points of $A.$
 
-:::proposition{title="Retracts"}
+:::proposition{#proposition-retracts title="Retracts"}
 Let $A \subseteq X$ be a retract, and let $x_0 \in A.$ Then the inclusion $i \colon A \to X$ gives an injective homomorphism $i_* \colon \pi_1(A, x_0) \to \pi_1(X, x_0).$
 :::
 
@@ -383,7 +383,7 @@ Let $r \colon X \to A$ be a retraction. Then $r \circ i = \mathrm{id}_A,$ and so
 
 So a space cannot be a retract of a space with a smaller group. This simple remark will be very useful.
 
-We expect even more: homotopy equivalent spaces should have isomorphic groups. In Part 1 the proof for path components took three lines. Here we have one small problem. A homotopy $\varphi_t \colon X \to Y$ may move the base point, and then the loops $\varphi_t \circ f$ live at different places.
+We expect even more: homotopy equivalent spaces should have isomorphic groups. In [](post:algebraic-topology-1) the proof for path components took three lines. Here we have one small problem. A homotopy $\varphi_t \colon X \to Y$ may move the base point, and then the loops $\varphi_t \circ f$ live at different places.
 
 {/* Moves, except for readers who have switched animations off */}
 
@@ -398,11 +398,11 @@ We expect even more: homotopy equivalent spaces should have isomorphic groups. I
   />
 </picture>
 
-*Figure 8. The loops $\varphi_t \circ f$ and the path of their base point.*
+*Figure. The loops $\varphi_t \circ f$ and the path of their base point.*
 
 The picture shows the solution. While the loop moves, we put it on a leash, namely the path along which its base point has moved.
 
-:::lemma{title="When the base point moves"}
+:::lemma{#lemma-when-the-base-point-moves title="When the base point moves"}
 Let $\varphi_t \colon X \to Y$ be a homotopy, $x_0 \in X,$ and let $h(t) = \varphi_t(x_0)$ be the path of the base point. Then
 
 $$
@@ -435,7 +435,7 @@ $$
 \end{aligned}
 $$
 
-Since $\psi \circ \varphi \simeq \mathrm{id}_X,$ the lemma says that the composition of the first two maps is $\beta_h$ for some path $h,$ or its inverse. So it is an isomorphism, and therefore $\psi_*$ is surjective. In the same way, the composition of the last two maps is an isomorphism, and therefore $\psi_*$ is injective. So $\psi_*$ is an isomorphism, and then the first map $\varphi_*$ is one as well.
+Since $\psi \circ \varphi \simeq \mathrm{id}_X,$ [](#lemma-when-the-base-point-moves) says that the composition of the first two maps is $\beta_h$ for some path $h,$ or its inverse. So it is an isomorphism, and therefore $\psi_*$ is surjective. In the same way, the composition of the last two maps is an isomorphism, and therefore $\psi_*$ is injective. So $\psi_*$ is an isomorphism, and then the first map $\varphi_*$ is one as well.
 :::
 
 :::corollary{title="Contractible spaces"}
@@ -443,7 +443,7 @@ Every contractible space is simply connected.
 :::
 
 :::proof
-A contractible space is path-connected by Part 1, and its fundamental group is that of a point. In a point there is only one loop.
+A contractible space is path-connected by [](post:algebraic-topology-1), and its fundamental group is that of a point. In a point there is only one loop.
 :::
 
 For example, the Möbius band, the cylinder and the plane without a point all have the same fundamental group as the circle. We do not know this group yet, but we already know that it is the same for all of them.
@@ -465,7 +465,7 @@ If we glue the two ends of $I$ together, then we get a circle. So a loop at $x_0
   />
 </picture>
 
-*Figure 9. A loop that can be filled with a disc.*
+*Figure. A loop that can be filled with a disc.*
 
 In the disc there are circles that all touch in the point $1.$ If the whole disc is mapped to $X,$ then the images of these circles are loops at $x_0,$ and they become smaller and smaller.
 
@@ -488,7 +488,7 @@ For fixed $t,$ the image is the circle with centre $t$ and radius $1 - t.$ Every
 
 *From 2 to 3.* The map $(z, t) \mapsto G((1 - t) z)$ is a homotopy from $f$ to a constant map.
 
-*From 3 to 1.* Let $f_t$ be a homotopy from $f_0 = f$ to a constant map $f_1,$ and let $h(t) = f_t(1).$ Let $\omega$ be the loop $s \mapsto e^{2 \pi i s}$ on $S^1.$ By the lemma about the moving base point,
+*From 3 to 1.* Let $f_t$ be a homotopy from $f_0 = f$ to a constant map $f_1,$ and let $h(t) = f_t(1).$ Let $\omega$ be the loop $s \mapsto e^{2 \pi i s}$ on $S^1.$ By the [lemma about the moving base point](#lemma-when-the-base-point-moves),
 
 $$
 [f] = (f_0)_*[\omega] = \beta_h((f_1)_*[\omega]) = 1,
@@ -516,7 +516,7 @@ On a sphere, we should be able to pull in every loop. If the loop does not go th
   />
 </picture>
 
-*Figure 10. A loop that does not go through the brown point.*
+*Figure. A loop that does not go through the brown point.*
 
 The sphere without a point is homeomorphic to $\mathbb{R}^n,$ and there all loops can be pulled in. But there is a trap. A loop may go through *every* point of the sphere! There are continuous curves that fill a whole square, and so there are also loops that fill a whole sphere. We need an argument that works for them, too. The idea is to cut the loop into pieces.
 
@@ -533,9 +533,9 @@ The sphere without a point is homeomorphic to $\mathbb{R}^n,$ and there all loop
   />
 </picture>
 
-*Figure 11. At the two places where the loop changes from one region to the other, we pull it to the base point.*
+*Figure. At the two places where the loop changes from one region to the other, we pull it to the base point.*
 
-:::lemma{title="Cutting a loop into pieces"}
+:::lemma{#lemma-cutting-a-loop-into-pieces title="Cutting a loop into pieces"}
 Let $X = A \cup B$ with open sets $A$ and $B$ such that $A \cap B$ is path-connected, and let $x_0 \in A \cap B.$ Then every loop at $x_0$ is homotopic to a product of loops at $x_0,$ each of which lies in $A$ or in $B.$
 :::
 
@@ -561,7 +561,7 @@ For $n \geq 2,$ the sphere $S^n$ is simply connected.
 :::proof
 Let $p \in S^n,$ $A = S^n \setminus \{p\}$ and $B = S^n \setminus \{-p\}.$ Both sets are open, and by stereographic projection they are homeomorphic to $\mathbb{R}^n.$ So they are simply connected. The intersection $A \cap B$ is homeomorphic to $\mathbb{R}^n \setminus \{0\},$ and this is path-connected because $n \geq 2.$
 
-Let $x_0 \in A \cap B.$ By the lemma, every loop at $x_0$ is homotopic to a product of loops in $A$ or in $B.$ Each of these is homotopic to the constant loop. So the product is, too, and $\pi_1(S^n, x_0) = 1.$ Clearly, $S^n$ is path-connected.
+Let $x_0 \in A \cap B.$ By [](#lemma-cutting-a-loop-into-pieces), every loop at $x_0$ is homotopic to a product of loops in $A$ or in $B.$ Each of these is homotopic to the constant loop. So the product is, too, and $\pi_1(S^n, x_0) = 1.$ Clearly, $S^n$ is path-connected.
 :::
 
 Where does the proof fail for the circle? If we take two points out of a circle, then it falls into two pieces. So $A \cap B$ is not path-connected, and we cannot pull the loop to the base point.
@@ -571,7 +571,7 @@ For $n \geq 3,$ the space $\mathbb{R}^n \setminus \{0\}$ is simply connected.
 :::
 
 :::proof
-It is homotopy equivalent to $S^{n-1}$ by Part 1, and $n - 1 \geq 2.$
+It is homotopy equivalent to $S^{n-1}$ by [](post:algebraic-topology-1), and $n - 1 \geq 2.$
 :::
 
 ## Products
@@ -591,7 +591,7 @@ A loop in a product $X \times Y$ is the same as two loops, one in $X$ and one in
   />
 </picture>
 
-*Figure 12. A loop in $X \times Y$ and its two shadows.*
+*Figure. A loop in $X \times Y$ and its two shadows.*
 
 :::proposition{title="The fundamental group of a product"}
 Let $x_0 \in X$ and $y_0 \in Y.$ The two projections $p \colon X \times Y \to X$ and $q \colon X \times Y \to Y$ give an isomorphism
@@ -643,14 +643,14 @@ Show that $\mathbb{R}^n$ without finitely many points is simply connected if $n 
 :::
 
 :::exercise
-Let $f \colon I \to X$ be a loop at $x_0$ and $k \geq 1.$ Use the lemma about reparametrizations to show that all ways to put brackets into $f \cdot f \cdots f$ ($k$ factors) give homotopic loops.
+Let $f \colon I \to X$ be a loop at $x_0$ and $k \geq 1.$ Use the [lemma about reparametrizations](#lemma-reparametrizations) to show that all ways to put brackets into $f \cdot f \cdots f$ ($k$ factors) give homotopic loops.
 :::
 
 ## Outlook
 
 We have a group for every space and a homomorphism for every map, and homotopy equivalent spaces have the same group. But so far, every group that we have calculated is trivial! We still do not know a single loop that cannot be pulled in.
 
-In [the next post](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-3/) this changes. We put a spiral staircase over the circle, as in Part 0, and prove that $\pi_1(S^1) = \mathbb{Z}.$ In [the post after that](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-4/), this one result gives us Brouwer's fixed point theorem for the disc, the fundamental theorem of algebra, and the two places on the earth with the same weather.
+In [](post:algebraic-topology-3) this changes. We put a spiral staircase over the circle, as in [](post:algebraic-topology-0), and prove that $\pi_1(S^1) = \mathbb{Z}.$ In [](post:algebraic-topology-4), this one result gives us [Brouwer's fixed point theorem](post:algebraic-topology-4#theorem-brouwers-fixed-point-theorem) for the disc, the [fundamental theorem of algebra](post:algebraic-topology-4#theorem-fundamental-theorem-of-algebra), and the two places on the earth with the same weather.
 
 ## References
 

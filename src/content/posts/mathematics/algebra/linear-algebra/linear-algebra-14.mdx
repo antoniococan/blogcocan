@@ -14,7 +14,7 @@ draft: false
 
 ## Introduction
 
-From now on we focus on **operators**, linear maps $T \in \mathcal{L}(V)$ from a vector space to itself. The guiding question is the one from Part 10: in which basis does $T$ have the simplest possible matrix?
+From now on we focus on **operators**, linear maps $T \in \mathcal{L}(V)$ from a vector space to itself. The guiding question is the one from [](post:linear-algebra-10): in which basis does $T$ have the simplest possible matrix?
 
 One way to attack this is to break $V$ into pieces that $T$ maps into themselves. If $V = U_1 \oplus \dots \oplus U_m$ and $T$ maps each $U_j$ into $U_j$, then understanding $T$ comes down to understanding its behaviour on each smaller piece. The smallest possible pieces are lines, and a line mapped into itself is spanned by an **eigenvector**. In this post we define invariant subspaces, eigenvalues and eigenvectors, and prove their basic properties. In this arc we do not use determinants at all, following Axler.
 
@@ -74,7 +74,7 @@ The condition $v \neq 0$ matters, since $T0 = \lambda 0$ for every $\lambda$. So
 
 ![The unit circle and its image ellipse under the operator T(x, y) = (2x + y, x + 2y), with eigenvector v1 stretched by 3 along its line, eigenvector v2 fixed, and a vector w whose image Tw points in a different direction](./linear-algebra-14-figures/eigenvectors.svg)
 
-*Figure 1. The operator $T(x, y) = (2x + y,\ x + 2y)$ on $\mathbb{R}^2$ maps the unit circle to an ellipse. The vectors $v_1$ on the line $y = x$ and $v_2$ on the line $y = -x$ stay on their lines: $Tv_1 = 3v_1$ and $Tv_2 = v_2$. A generic vector such as $w = e_1$ is turned to a different direction. So $T$ has eigenvalues $3$ and $1$.*
+*Figure. The operator $T(x, y) = (2x + y,\ x + 2y)$ on $\mathbb{R}^2$ maps the unit circle to an ellipse. The vectors $v_1$ on the line $y = x$ and $v_2$ on the line $y = -x$ stay on their lines: $Tv_1 = 3v_1$ and $Tv_2 = v_2$. A generic vector such as $w = e_1$ is turned to a different direction. So $T$ has eigenvalues $3$ and $1$.*
 
 Since $Tv = \lambda v$ means $(T - \lambda I)v = 0$, the eigenvectors for $\lambda$ are the nonzero vectors in $\ker(T - \lambda I)$.
 
@@ -88,7 +88,7 @@ $$
 So $\lambda$ is an eigenvalue of $T$ if and only if $E(\lambda, T) \neq \{0\}$, and then $E(\lambda, T)$ consists of the eigenvectors for $\lambda$ together with $0$.
 :::
 
-Each eigenspace is invariant under $T$, and $T$ acts on it as multiplication by $\lambda$. In finite dimensions, we get several equivalent descriptions of eigenvalues, using the theorem on invertibility of operators from Part 10.
+Each eigenspace is invariant under $T$, and $T$ acts on it as multiplication by $\lambda$. In finite dimensions, we get several equivalent descriptions of eigenvalues, using the [theorem on invertibility of operators](post:linear-algebra-10#theorem-invertibility-of-operators) from [](post:linear-algebra-10).
 
 :::proposition{title="Characterisations of eigenvalues"}
 Suppose $V$ is finite-dimensional and $\lambda \in \mathbb{F}$. The following are equivalent:
@@ -104,14 +104,14 @@ Suppose $V$ is finite-dimensional and $\lambda \in \mathbb{F}$. The following ar
 :::example{title="Diagonal matrices"}
 Let $T(x, y, z) = (2x, 5y, 8z)$ on $\mathbb{F}^3$. Then $Te_1 = 2e_1$, $Te_2 = 5e_2$ and $Te_3 = 8e_3$, so $2, 5, 8$ are eigenvalues. There are no others: if $T(x, y, z) = \lambda(x, y, z)$ with $(x, y, z) \neq 0$, then some coordinate is nonzero, and that coordinate forces $\lambda \in \{2, 5, 8\}$.
 
-More generally, if $\mathcal{M}(T)$ is diagonal with respect to a basis $v_1, \dots, v_n$, then each $v_j$ is an eigenvector, with eigenvalue the $j$-th diagonal entry. Conversely, a basis consisting of eigenvectors makes the matrix diagonal. We study such operators in Part 17.
+More generally, if $\mathcal{M}(T)$ is diagonal with respect to a basis $v_1, \dots, v_n$, then each $v_j$ is an eigenvector, with eigenvalue the $j$-th diagonal entry. Conversely, a basis consisting of eigenvectors makes the matrix diagonal. We study such operators in [](post:linear-algebra-17).
 :::
 
 :::example{title="The operator in Figure 1"}
 For $T(x, y) = (2x + y,\ x + 2y)$, we have $T(1, 1) = (3, 3) = 3(1, 1)$ and $T(1, -1) = (1, -1)$. So $3$ and $1$ are eigenvalues, with eigenvectors $(1, 1)$ and $(1, -1)$. In the basis $(1, 1), (1, -1)$, the matrix of $T$ is $\begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix}$.
 :::
 
-:::example{title="Rotation: eigenvalues depend on the field"}
+:::example{#example-rotation-eigenvalues-depend-on-the-field title="Rotation: eigenvalues depend on the field"}
 Let $T(x, y) = (-y, x)$, the rotation by $90^\circ$. Over $\mathbb{R}$, $T$ has no eigenvalues: no line through the origin is mapped to itself.
 
 Now consider the same formula on $\mathbb{C}^2$, $T(w, z) = (-z, w)$. If $T(w, z) = \lambda(w, z)$, then $-z = \lambda w$ and $w = \lambda z$, so $w = -\lambda^2 w$ and $z = -\lambda^2 z$. Since $(w, z) \neq 0$, this gives $\lambda^2 = -1$, so $\lambda = \pm i$. And indeed
@@ -120,7 +120,7 @@ $$
 T(1, -i) = (i, 1) = i\,(1, -i), \qquad T(1, i) = (-i, 1) = -i\,(1, i).
 $$
 
-So over $\mathbb{C}$, $T$ has eigenvalues $i$ and $-i$. In Part 15 we will show that *every* operator on a finite-dimensional complex vector space (other than $\{0\}$) has an eigenvalue.
+So over $\mathbb{C}$, $T$ has eigenvalues $i$ and $-i$. In [](post:linear-algebra-15) we will show that *every* operator on a finite-dimensional complex vector space (other than $\{0\}$) has an eigenvalue.
 :::
 
 :::example{title="Projections, reflections and shears"}
@@ -141,12 +141,12 @@ In $\mathbb{R}^2$:
 
 The main theorem of this post says that eigenvectors for different eigenvalues point in genuinely different directions.
 
-:::theorem{title="Eigenvectors for distinct eigenvalues are independent"}
+:::theorem{#theorem-eigenvectors-for-distinct-eigenvalues-are-independent title="Eigenvectors for distinct eigenvalues are independent"}
 Let $\lambda_1, \dots, \lambda_m$ be distinct eigenvalues of $T$, with corresponding eigenvectors $v_1, \dots, v_m$. Then $v_1, \dots, v_m$ is linearly independent.
 :::
 
 :::proof
-Suppose not. By the linear dependence lemma (Part 4), there is a smallest $k$ with $v_k \in \operatorname{span}(v_1, \dots, v_{k - 1})$. Write
+Suppose not. By the [linear dependence lemma](post:linear-algebra-4#lemma-linear-dependence-lemma) ([](post:linear-algebra-4)), there is a smallest $k$ with $v_k \in \operatorname{span}(v_1, \dots, v_{k - 1})$. Write
 
 $$
 v_k = a_1 v_1 + \dots + a_{k - 1} v_{k - 1}.
@@ -172,7 +172,7 @@ If $V$ is finite-dimensional, then $T$ has at most $\dim V$ distinct eigenvalues
 :::
 
 :::proof
-Choosing one eigenvector for each distinct eigenvalue gives a linearly independent list, whose length is at most $\dim V$ by Part 4.
+Choosing one eigenvector for each distinct eigenvalue gives a linearly independent list, whose length is at most $\dim V$ by [](post:linear-algebra-4).
 :::
 
 :::corollary{title="The sum of eigenspaces is direct"}
@@ -184,20 +184,20 @@ $$
 :::
 
 :::proof
-Suppose $u_1 + \dots + u_m = 0$ with $u_j \in E(\lambda_j, T)$. The nonzero $u_j$ are eigenvectors for distinct eigenvalues, and their sum is $0$. By the theorem, there can't be any nonzero ones, so every $u_j = 0$. By the criterion of Part 3, the sum is direct. The inequality follows from Part 6.
+Suppose $u_1 + \dots + u_m = 0$ with $u_j \in E(\lambda_j, T)$. The nonzero $u_j$ are eigenvectors for distinct eigenvalues, and their sum is $0$. By [](#theorem-eigenvectors-for-distinct-eigenvalues-are-independent), there can't be any nonzero ones, so every $u_j = 0$. By the criterion of [](post:linear-algebra-3), the sum is direct. The inequality follows from [](post:linear-algebra-6).
 :::
 
-So an operator on an $n$-dimensional space has at most $n$ eigenvalues, and if it has exactly $n$ distinct eigenvalues, then the corresponding eigenvectors form a basis, in which its matrix is diagonal. In Part 17 we will see what happens when there are fewer.
+So an operator on an $n$-dimensional space has at most $n$ eigenvalues, and if it has exactly $n$ distinct eigenvalues, then the corresponding eigenvectors form a basis, in which its matrix is diagonal. In [](post:linear-algebra-17) we will see what happens when there are fewer.
 
 ## Eigenvalues and Matrices
 
-For a square matrix $A \in M_n(\mathbb{F})$, the eigenvalues and eigenvectors of $A$ are those of the operator $x \mapsto Ax$ on $\mathbb{F}^n$. If $\mathcal{M}(T) = A$ with respect to some basis, then $T$ and $A$ have the same eigenvalues, and the eigenvectors correspond via the coordinate map. In particular, similar matrices have the same eigenvalues, since they represent the same operator (Part 10).
+For a square matrix $A \in M_n(\mathbb{F})$, the eigenvalues and eigenvectors of $A$ are those of the operator $x \mapsto Ax$ on $\mathbb{F}^n$. If $\mathcal{M}(T) = A$ with respect to some basis, then $T$ and $A$ have the same eigenvalues, and the eigenvectors correspond via the coordinate map. In particular, similar matrices have the same eigenvalues, since they represent the same operator ([](post:linear-algebra-10)).
 
-Without determinants, the most direct way to find the eigenvalues of a matrix by hand is to solve $(A - \lambda I)x = 0$ by row reduction, treating $\lambda$ as an unknown, and see for which $\lambda$ there are nonzero solutions. This is what we did in the rotation example. In Part 26 we will see the familiar shortcut $\det(A - \lambda I) = 0$.
+Without determinants, the most direct way to find the eigenvalues of a matrix by hand is to solve $(A - \lambda I)x = 0$ by row reduction, treating $\lambda$ as an unknown, and see for which $\lambda$ there are nonzero solutions. This is what we did in the [rotation example](#example-rotation-eigenvalues-depend-on-the-field). In Part 26 we will see the familiar shortcut $\det(A - \lambda I) = 0$.
 
 ## What's Next
 
-In Part 15 we plug operators into polynomials. This lets us define the **minimal polynomial** of an operator, whose roots are exactly its eigenvalues, and prove that every operator on a nonzero finite-dimensional complex vector space has an eigenvalue.
+In [](post:linear-algebra-15) we plug operators into polynomials. This lets us define the **minimal polynomial** of an operator, whose roots are exactly its eigenvalues, and prove that every operator on a nonzero finite-dimensional complex vector space has an eigenvalue.
 
 ## Exercises
 
@@ -207,7 +207,7 @@ In Part 15 we plug operators into polynomials. This lets us define the **minimal
 4. Suppose $T$ is invertible. Show that $\lambda$ is an eigenvalue of $T$ if and only if $\lambda \neq 0$ and $1/\lambda$ is an eigenvalue of $T^{-1}$.
 5. Suppose $V$ is finite-dimensional and $S, T \in \mathcal{L}(V)$. Show that $ST$ and $TS$ have the same eigenvalues. *Hint:* treat $\lambda = 0$ separately.
 6. Find all eigenvalues and eigenvectors of the forward and backward shifts on $\mathbb{F}^\infty$.
-7. Suppose $V$ is finite-dimensional and $U$ is invariant under $T$. Show that the annihilator $U^0$ is invariant under the dual map $T'$ (Part 12). Deduce that $T$ and $T'$ have the same eigenvalues.
+7. Suppose $V$ is finite-dimensional and $U$ is invariant under $T$. Show that the annihilator $U^0$ is invariant under the dual map $T'$ ([](post:linear-algebra-12)). Deduce that $T$ and $T'$ have the same eigenvalues.
 8. Find an operator on $\mathbb{R}^n$ with exactly $n$ distinct eigenvalues, and one with none (for $n$ even).
 9. Suppose $U$ is invariant under $T$ and $\lambda$ is an eigenvalue of $T/U$. Show that $\lambda$ is an eigenvalue of $T$ if $V$ is finite-dimensional. *Hint:* consider $(T - \lambda I)|_U$.
 10. Show that the operator on $\mathbb{F}_2^2$ given by $T(x, y) = (y,\ x + y)$ has no eigenvalues. Over which fields $\mathbb{F}_p$ does the same formula have an eigenvalue?

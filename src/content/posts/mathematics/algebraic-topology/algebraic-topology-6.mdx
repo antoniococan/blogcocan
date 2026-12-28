@@ -40,13 +40,13 @@ import cutAndGlueStill from "./algebraic-topology-6-figures/cut-and-glue.svg";
 
 ## Introduction
 
-In [Part 5](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-5/) we have learned to build spaces from points, intervals and discs. Now we calculate their fundamental groups. The idea is simple: we divide a space into two pieces that overlap, find the groups of the pieces, and put them together.
+In [](post:algebraic-topology-5) we have learned to build spaces from points, intervals and discs. Now we calculate their fundamental groups. The idea is simple: we divide a space into two pieces that overlap, find the groups of the pieces, and put them together.
 
 But what does "put together" mean for groups? For two circles that touch, the pieces have the groups $\mathbb{Z}$ and $\mathbb{Z}.$ We will see that the answer is not $\mathbb{Z} \times \mathbb{Z},$ but something much larger. So we first need some algebra: free groups, free products, and generators with relations. All of this comes from pictures.
 
 In this post we do the following:
 
-- We prove the Seifert-van Kampen theorem.
+- We prove the [Seifert-van Kampen theorem](#theorem-seifert-van-kampen).
 - We read off the fundamental group of a cell complex from its plan.
 - We show that surfaces with different numbers of holes are really different, and we meet a second family of surfaces.
 - We build a space for every finite list of generators and relations.
@@ -71,7 +71,7 @@ A point walks on two circles that touch. We write down the letter $a$ for a roun
   />
 </picture>
 
-*Figure 1. A walk on two circles.*
+*Figure. A walk on two circles.*
 
 So every walk gives a word. If the point goes around the left circle and immediately back again, then nothing has happened. So we may cancel $a a^{-1},$ and also $a^{-1} a,$ $b b^{-1}$ and $b^{-1} b.$
 
@@ -88,7 +88,7 @@ So every walk gives a word. If the point goes around the left circle and immedia
   />
 </picture>
 
-*Figure 2. A word becomes shorter.*
+*Figure. A word becomes shorter.*
 
 After we have cancelled two letters, there may be new neighbours that also cancel. In the end we get a word in which nothing can be cancelled any more. Can we do more? Is $ab$ the same as $ba$? On the torus this was true, but here we see no reason for it. So we take a group in which there are no rules at all, except for the cancelling.
 
@@ -133,9 +133,9 @@ We can draw the free group with two letters. We start at the black point in the 
   />
 </picture>
 
-*Figure 3. The free group with two letters.*
+*Figure. The free group with two letters.*
 
-The picture is a tree. Two different reduced words always lead to two different places. We will meet this tree again in [Part 8](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-8/), and then it will be a *space* that lies over the two circles.
+The picture is a tree. Two different reduced words always lead to two different places. We will meet this tree again in [](post:algebraic-topology-8), and then it will be a *space* that lies over the two circles.
 
 The free group is "free" because we can send its letters wherever we like.
 
@@ -167,7 +167,7 @@ For example, $F_2 = \mathbb{Z} * \mathbb{Z}.$ In $\mathbb{Z} \times \mathbb{Z}$ 
 
 ## Two Pieces
 
-Let $X = A \cup B$ with two open sets. In [Part 2](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-2/) we have cut a loop into pieces that lie in $A$ or in $B.$ At each cut we went home to the base point and back. For this we needed that the overlap $A \cap B$ is path-connected.
+Let $X = A \cup B$ with two open sets. In [](post:algebraic-topology-2) we have cut a loop into pieces that lie in $A$ or in $B.$ At each cut we went home to the base point and back. For this we needed that the overlap $A \cap B$ is path-connected.
 
 {/* Moves, except for readers who have switched animations off */}
 
@@ -182,7 +182,7 @@ Let $X = A \cup B$ with two open sets. In [Part 2](/blogcocan/posts/mathematics/
   />
 </picture>
 
-*Figure 4. Two sets with a connected overlap, and two sets with an overlap in two pieces.*
+*Figure. Two sets with a connected overlap, and two sets with an overlap in two pieces.*
 
 On the right we see what happens otherwise. Both pieces of the ring have no interesting loops, but the ring has one. No theorem can find it if we only look at the two pieces.
 
@@ -190,7 +190,7 @@ So let $A \cap B$ be path-connected. Every loop in $X$ is a product of loops in 
 
 To say this precisely, we need one more notion. Let $R$ be a subset of a group $G.$ The *normal closure* $\langle\langle R \rangle\rangle$ is the smallest normal subgroup of $G$ that contains $R.$ It consists of all products of elements $g r^{\pm 1} g^{-1}$ with $g \in G$ and $r \in R.$ In the quotient $G / \langle\langle R \rangle\rangle,$ all elements of $R$ become trivial, and we make no other identification than necessary.
 
-:::theorem{title="Seifert-van Kampen"}
+:::theorem{#theorem-seifert-van-kampen title="Seifert-van Kampen"}
 Let $X = A \cup B$ with open sets $A$ and $B$ such that $A,$ $B$ and $A \cap B$ are path-connected, and let $x_0 \in A \cap B.$ For $w \in \pi_1(A \cap B, x_0),$ let $w_A$ and $w_B$ be its images in $\pi_1(A, x_0)$ and in $\pi_1(B, x_0).$ Let $N$ be the normal closure of all elements $w_A w_B^{-1}$ in $\pi_1(A) * \pi_1(B).$ Then the inclusions give an isomorphism
 
 $$
@@ -204,7 +204,7 @@ $$
 \Phi \colon \big( \pi_1(A) * \pi_1(B) \big) / N \to \pi_1(X).
 $$
 
-It is surjective by the lemma about cutting a loop into pieces from Part 2. The difficult part is the other direction. Suppose that a homotopy moves one loop into another one. Why do the two words agree? The homotopy is a map from a square, and we divide the square into small bricks.
+It is surjective by the [lemma about cutting a loop into pieces](post:algebraic-topology-2#lemma-cutting-a-loop-into-pieces) from [](post:algebraic-topology-2). The difficult part is the other direction. Suppose that a homotopy moves one loop into another one. Why do the two words agree? The homotopy is a map from a square, and we divide the square into small bricks.
 
 {/* Moves, except for readers who have switched animations off */}
 
@@ -219,7 +219,7 @@ It is surjective by the lemma about cutting a loop into pieces from Part 2. The 
   />
 </picture>
 
-*Figure 5. A homotopy from $f$ to $g,$ divided into small steps.*
+*Figure. A homotopy from $f$ to $g,$ divided into small steps.*
 
 Every brick is mapped into $A$ or into $B.$ The black path begins as the loop $f$ and ends as the loop $g.$ In each step it moves over only one brick, and so the change happens completely inside $A$ or completely inside $B.$ There, the groups already know that nothing has changed.
 
@@ -243,7 +243,7 @@ Let $Q = (\pi_1(A) * \pi_1(B)) / N.$ We construct a map from $\pi_1(X)$ back to 
 Two special cases are very useful.
 
 :::corollary{title="Two special cases"}
-In the situation of the theorem:
+In the situation of [](#theorem-seifert-van-kampen):
 
 1. If $A \cap B$ is simply connected, then $\pi_1(X) \cong \pi_1(A) * \pi_1(B).$
 2. If $B$ is simply connected, then $\pi_1(X)$ is the quotient of $\pi_1(A)$ by the normal closure of the image of $\pi_1(A \cap B).$
@@ -255,7 +255,7 @@ In the first case there are no relations, and $N = 1.$ In the second case, $\pi_
 
 ## Circles That Touch
 
-Now we can answer the question from the end of [Part 4](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-4/). Let $X = S^1 \vee S^1$ be the two circles $a$ and $b.$ We cannot take the two circles as $A$ and $B,$ because they are not open. So we take a little more.
+Now we can answer the question from the end of [](post:algebraic-topology-4). Let $X = S^1 \vee S^1$ be the two circles $a$ and $b.$ We cannot take the two circles as $A$ and $B,$ because they are not open. So we take a little more.
 
 {/* Moves, except for readers who have switched animations off */}
 
@@ -270,14 +270,14 @@ Now we can answer the question from the end of [Part 4](/blogcocan/posts/mathema
   />
 </picture>
 
-*Figure 6. The set $A$: the first circle and two short ends of the second one.*
+*Figure. The set $A$: the first circle and two short ends of the second one.*
 
 :::theorem{title="The fundamental group of a graph"}
 The fundamental group of the wedge sum of $n$ circles is the free group $F_n,$ and its generators are the $n$ circles. If $X$ is a finite connected graph with $v$ vertices and $e$ edges, then $\pi_1(X) \cong F_{1 - v + e}.$
 :::
 
 :::proof
-We use induction on $n.$ For $n = 1$ this is the theorem of [Part 3](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-3/). Let $X$ be the wedge sum of $n$ circles, and let $n \geq 2.$ We choose a point $p$ on the last circle and a point $q_i$ on each of the other circles, all of them different from the point where the circles touch. Let
+We use induction on $n.$ For $n = 1$ this is [](post:algebraic-topology-3#theorem-the-fundamental-group-of-the-circle). Let $X$ be the wedge sum of $n$ circles, and let $n \geq 2.$ We choose a point $p$ on the last circle and a point $q_i$ on each of the other circles, all of them different from the point where the circles touch. Let
 
 $$
 \begin{aligned}
@@ -288,13 +288,13 @@ $$
 
 These sets are open. The last circle without $p$ and without the common point consists of two half-open intervals next to this point, and we can deform them to it. So $A$ is homotopy equivalent to the wedge sum of the first $n - 1$ circles, and $B$ to the last circle. In the same way, $A \cap B$ is contractible. By the first special case, $\pi_1(X) \cong F_{n-1} * \mathbb{Z} = F_n.$
 
-By Part 5, a finite connected graph is homotopy equivalent to the wedge sum of $1 - v + e$ circles.
+By [](post:algebraic-topology-5), a finite connected graph is homotopy equivalent to the wedge sum of $1 - v + e$ circles.
 :::
 
 In $F_2,$ the words $ab$ and $ba$ are both reduced, and they are different. So $F_2$ is not abelian. This is our first space in which the order of two loops matters.
 
 :::example{title="Holes in the plane"}
-The plane without $n$ points is homotopy equivalent to the wedge sum of $n$ circles, one around each hole. For $n = 2$ we have seen this in [Part 1](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-1/). So its fundamental group is $F_n.$
+The plane without $n$ points is homotopy equivalent to the wedge sum of $n$ circles, one around each hole. For $n = 2$ we have seen this in [](post:algebraic-topology-1). So its fundamental group is $F_n.$
 
 Think of two poles in the ground and a long rope. If you walk around the first pole and then around the second one, then this is not the same as the other way round. And if you walk $a b a^{-1} b^{-1},$ then the rope is caught. But if you take away one of the poles, no matter which one, then you can pull it home!
 :::
@@ -316,11 +316,11 @@ What happens to the fundamental group if we glue a disc to a space?
   />
 </picture>
 
-*Figure 7. A loop at the edge of a disc.*
+*Figure. A loop at the edge of a disc.*
 
 The golden loop can climb over the disc, and so it becomes trivial. In the group, we have to add the relation that this loop is $1.$ Nothing else happens.
 
-:::theorem{title="Attaching a disc"}
+:::theorem{#theorem-attaching-a-disc title="Attaching a disc"}
 Let $X$ be path-connected, and let $Y = X \cup_\varphi D^2.$ Let $x_1 = \varphi(1),$ and let $h$ be a path in $X$ from $x_0$ to $x_1.$ We look at $\varphi$ as a loop at $x_1.$ Then the inclusion $X \to Y$ gives an isomorphism
 
 $$
@@ -339,7 +339,7 @@ $$
 \pi_1(Y, y_0) \cong \pi_1(A, y_0) / \langle\langle [c] \rangle\rangle.
 $$
 
-Now we change the base point. Let $k$ be the path $h,$ and then the straight line in the disc from $1$ to $\frac{1}{2}.$ The isomorphism $\beta_k$ from Part 2 sends $[c]$ to $[k \cdot c \cdot \bar{k}].$ For $\frac{1}{2} \leq r \leq 1$ let $c_r$ be the circle with radius $r,$ and let $k_r$ be the path $h$ followed by the line from $1$ to $r.$ The loops $k_r \cdot c_r \cdot \bar{k}_r$ depend continuously on $r.$ For $r = \frac{1}{2}$ we have $k \cdot c \cdot \bar{k},$ and for $r = 1$ we have $\varphi$ instead of $c$ and the constant path instead of the line. So $[k \cdot c \cdot \bar{k}] = [h \cdot \varphi \cdot \bar{h}],$ and
+Now we change the base point. Let $k$ be the path $h,$ and then the straight line in the disc from $1$ to $\frac{1}{2}.$ The isomorphism $\beta_k$ from [](post:algebraic-topology-2) sends $[c]$ to $[k \cdot c \cdot \bar{k}].$ For $\frac{1}{2} \leq r \leq 1$ let $c_r$ be the circle with radius $r,$ and let $k_r$ be the path $h$ followed by the line from $1$ to $r.$ The loops $k_r \cdot c_r \cdot \bar{k}_r$ depend continuously on $r.$ For $r = \frac{1}{2}$ we have $k \cdot c \cdot \bar{k},$ and for $r = 1$ we have $\varphi$ instead of $c$ and the constant path instead of the line. So $[k \cdot c \cdot \bar{k}] = [h \cdot \varphi \cdot \bar{h}],$ and
 
 $$
 \pi_1(Y, x_0) \cong \pi_1(A, x_0) / \langle\langle [h \cdot \varphi \cdot \bar{h}] \rangle\rangle,
@@ -368,7 +368,7 @@ is the group with the *generators* $S$ and the *relations* $R.$
 
 In this group, all words in $R$ are $1.$ Often we write a relation as an equation, for example $ab = ba$ instead of $a b a^{-1} b^{-1}.$
 
-:::corollary{title="The group of a cell complex"}
+:::corollary{#corollary-the-group-of-a-cell-complex title="The group of a cell complex"}
 Let $X$ be a finite cell complex with only one $0$-cell. Let $a_1, \ldots, a_n$ be its $1$-cells, and let $r_1, \ldots, r_m$ be the words of its $2$-cells. Then
 
 $$
@@ -377,7 +377,7 @@ $$
 :::
 
 :::proof
-The $1$-skeleton is a wedge sum of $n$ circles, and its group is free. We attach the cells one after the other and use the last theorem. Here $x_0 = x_1$ is the $0$-cell, and $h$ is constant.
+The $1$-skeleton is a wedge sum of $n$ circles, and its group is free. We attach the cells one after the other and use [](#theorem-attaching-a-disc). Here $x_0 = x_1$ is the $0$-cell, and $h$ is constant.
 :::
 
 The torus is the most important example. Its disc is the square.
@@ -395,11 +395,11 @@ The torus is the most important example. Its disc is the square.
   />
 </picture>
 
-*Figure 8. The relation of the torus.*
+*Figure. The relation of the torus.*
 
 For the torus we get $\langle a, b \mid ab = ba \rangle.$ In this group we can sort every word and write it as $a^k b^l,$ and so it is $\mathbb{Z} \times \mathbb{Z},$ as we already know. The picture shows the reason: the loop $a b a^{-1} b^{-1}$ is the edge of the square, and through the square we can pull it to a point.
 
-Now we only have to look at the plans from Part 5.
+Now we only have to look at the plans from [](post:algebraic-topology-5).
 
 | Space | Word | Fundamental group |
 | --- | --- | --- |
@@ -428,7 +428,7 @@ In the projective plane, the loop $a$ is not trivial, but $a \cdot a$ is. This i
   />
 </picture>
 
-*Figure 9. Two rounds in the projective plane.*
+*Figure. Two rounds in the projective plane.*
 
 Now we walk this way twice, first on the green path and then on the brown one. Between the two rounds we are at the golden point. It appears two times in the picture, on opposite sides of the edge. We are allowed to move it! If we turn it around the edge, then both paths become shorter and shorter, until nothing is left.
 
@@ -450,14 +450,14 @@ Let $G$ be a group. Its *abelianization* $G^{\mathrm{ab}}$ is the quotient of $G
 
 Isomorphic groups have isomorphic abelianizations. The abelianization is easy to calculate: in $\langle S \mid R \rangle^{\mathrm{ab}}$ all letters may change places, and so a word only depends on how often each letter occurs. Letters with exponent $-1$ are counted negatively.
 
-:::theorem{title="Surfaces with different holes"}
+:::theorem{#theorem-surfaces-with-different-holes title="Surfaces with different holes"}
 We have $\pi_1(M_g)^{\mathrm{ab}} \cong \mathbb{Z}^{2g}.$ In particular, if $M_g$ and $M_h$ are homotopy equivalent, then $g = h.$
 :::
 
 :::proof
 In the relation, every letter occurs once with exponent $1$ and once with exponent $-1.$ So in the abelianization, the relation says nothing. The abelianization of $F_{2g}$ is $\mathbb{Z}^{2g},$ and this proves the first statement.
 
-If $M_g$ and $M_h$ are homotopy equivalent, then their groups are isomorphic by Part 2, and so $\mathbb{Z}^{2g} \cong \mathbb{Z}^{2h}.$ We count the elements of $\mathbb{Z}^{2g} / 2 \mathbb{Z}^{2g}$ and get $2^{2g} = 2^{2h},$ and so $g = h.$
+If $M_g$ and $M_h$ are homotopy equivalent, then their groups are isomorphic by [](post:algebraic-topology-2), and so $\mathbb{Z}^{2g} \cong \mathbb{Z}^{2h}.$ We count the elements of $\mathbb{Z}^{2g} / 2 \mathbb{Z}^{2g}$ and get $2^{2g} = 2^{2h},$ and so $g = h.$
 :::
 
 Later, the abelianization of $\pi_1(X)$ will come back under another name. It is the first homology group $H_1(X).$
@@ -479,7 +479,7 @@ What about the Klein bottle and the projective plane? They have words in which a
   />
 </picture>
 
-*Figure 10. Two plans for the Klein bottle.*
+*Figure. Two plans for the Klein bottle.*
 
 We cut the square along the diagonal $c$ and glue the two triangles along $a.$ For this we have to turn one of them over, and this is allowed, because we only care about the gluing. Now we read the word around the large triangle: $c \, c \, b^{-1} b^{-1}.$ So the Klein bottle consists of two projective planes, each with a hole, that are glued together. This gives us a second family of surfaces.
 
@@ -496,7 +496,7 @@ We have $\pi_1(N_h)^{\mathrm{ab}} \cong \mathbb{Z}^{h-1} \times \mathbb{Z}/2.$ I
 :::proof
 In the abelianization, which we write additively, the relation is $2(a_1 + \cdots + a_h) = 0.$ The elements $s = a_1 + \cdots + a_h$ and $a_2, \ldots, a_h$ are also a basis of $\mathbb{Z}^h,$ because $a_1 = s - a_2 - \cdots - a_h.$ In this basis the relation is $2s = 0,$ and we get $\mathbb{Z}/2 \times \mathbb{Z}^{h-1}.$
 
-For $S^2$ the group is trivial, and for $M_g$ it is $\mathbb{Z}^{2g},$ which has no element of order $2.$ So the surfaces $N_h$ are different from all of these. If $N_h \simeq N_k,$ then we divide $\mathbb{Z}^{h-1} \times \mathbb{Z}/2$ by its subgroup of all elements $2x$ and count: $2^h = 2^k,$ and so $h = k.$ The surfaces $M_g$ are different from each other by the last theorem.
+For $S^2$ the group is trivial, and for $M_g$ it is $\mathbb{Z}^{2g},$ which has no element of order $2.$ So the surfaces $N_h$ are different from all of these. If $N_h \simeq N_k,$ then we divide $\mathbb{Z}^{h-1} \times \mathbb{Z}/2$ by its subgroup of all elements $2x$ and count: $2^h = 2^k,$ and so $h = k.$ The surfaces $M_g$ are different from each other by [](#theorem-surfaces-with-different-holes).
 :::
 
 There is a famous theorem behind this. The *classification of surfaces* says that every compact connected surface without boundary is homeomorphic to one of the spaces in this list. One proves it by cutting and gluing polygons, as in the picture. We do not prove it here, see for example [[Mas91, Chapter I]](#mas91). But we have shown that the list has no repetitions, and this is the part for which one needs algebra.
@@ -519,7 +519,7 @@ We have gone from the plan to the group. We can also go back! If we want a group
   />
 </picture>
 
-*Figure 11. A disc whose edge goes around a circle three times.*
+*Figure. A disc whose edge goes around a circle three times.*
 
 Here the edge of a disc is divided into three equal arcs, and each of them is glued once around the circle $a.$ The word is $a a a,$ and so the group is $\langle a \mid a^3 \rangle = \mathbb{Z} / 3.$
 
@@ -528,7 +528,7 @@ Let $G = \langle a_1, \ldots, a_n \mid r_1, \ldots, r_m \rangle.$ Then there is 
 :::
 
 :::proof
-We take a point and attach a loop for each generator. Every word $r_j$ is a loop in this bouquet, and we attach a disc along it. By the last corollary, $\pi_1(X) \cong G.$
+We take a point and attach a loop for each generator. Every word $r_j$ is a loop in this bouquet, and we attach a disc along it. By [](#corollary-the-group-of-a-cell-complex), $\pi_1(X) \cong G.$
 :::
 
 The same is true for infinitely many generators and relations, see [[Hat02, Corollary 1.28]](#hat02). So *every* group is the fundamental group of a space, and we can use topology to study groups.
@@ -558,7 +558,7 @@ The simplest knot, after the round circle, is the *trefoil*. We can draw it on a
   />
 </picture>
 
-*Figure 12. The trefoil on a torus.*
+*Figure. The trefoil on a torus.*
 
 :::theorem{title="The trefoil is knotted"}
 The knot group of a round circle is $\mathbb{Z}.$ The knot group of the trefoil is
@@ -585,7 +585,7 @@ Before we prove it, let us see where $x$ and $y$ come from. The torus divides th
   />
 </picture>
 
-*Figure 13. The two loops $x$ and $y.$*
+*Figure. The two loops $x$ and $y.$*
 
 Each part has only one interesting loop. Inside it is $x,$ and outside it is $y.$ On the torus itself, we may not touch the knot. But we may walk next to it, all the way along. From the inside, this walk goes twice around the hole, and so it is $x^2.$ From the outside, it goes three times through the hole, and so it is $y^3.$ This is the relation.
 
@@ -615,7 +615,7 @@ $$
 
 Both sets are open, $A \cup B = S^3 \setminus K$ and $A \cap B = V.$ The homotopy $(z, w) \mapsto (z, (1 - t) w),$ divided by its length, does not change $u,$ and it does not change $v$ as long as $w \neq 0.$ It makes $\lvert z \rvert$ larger and $\lvert w \rvert$ smaller. So it does not leave $A,$ and it is a deformation retraction of $A$ onto the circle $w = 0.$ In the same way, $B$ has the circle $z = 0$ as a deformation retract. So $\pi_1(A) = \langle x \rangle$ and $\pi_1(B) = \langle y \rangle$ are both isomorphic to $\mathbb{Z}.$
 
-*The relation.* The set $V$ is homeomorphic to $(T \setminus K) \times (-1, 1),$ and so $\pi_1(V)$ is generated by the curve $K_{1/2}.$ In $A,$ it moves to the curve $t \mapsto e^{2it}$ on the circle $w = 0,$ and this is $x^2.$ In $B,$ it moves to a curve that goes three times around the circle $z = 0,$ and this is $y^3.$ By the Seifert-van Kampen theorem, the group is $\langle x, y \mid x^2 = y^3 \rangle.$
+*The relation.* The set $V$ is homeomorphic to $(T \setminus K) \times (-1, 1),$ and so $\pi_1(V)$ is generated by the curve $K_{1/2}.$ In $A,$ it moves to the curve $t \mapsto e^{2it}$ on the circle $w = 0,$ and this is $x^2.$ In $B,$ it moves to a curve that goes three times around the circle $z = 0,$ and this is $y^3.$ By the [Seifert-van Kampen theorem](#theorem-seifert-van-kampen), the group is $\langle x, y \mid x^2 = y^3 \rangle.$
 
 *It is not abelian.* We send $x$ to the permutation $(1 \; 2)$ and $y$ to $(1 \; 2 \; 3)$ in the symmetric group $S_3.$ The square of the first one and the third power of the second one are both $1,$ and so this gives a homomorphism from the knot group. It is surjective, and $S_3$ is not abelian. So the knot group is not abelian, and it is not isomorphic to $\mathbb{Z}.$
 
@@ -659,14 +659,14 @@ Let $p$ and $q$ be coprime integers with $p, q \geq 2.$ Draw a knot on the torus
 :::
 
 :::exercise
-In the ring that is covered by two arcs, where exactly does the proof of the theorem fail? Now let $A$ and $B$ be as in the theorem, but let $A \cap B$ consist of *two* contractible pieces. Look at some examples, and guess a formula for $\pi_1(A \cup B).$
+In the ring that is covered by two arcs, where exactly does the proof of [](#theorem-seifert-van-kampen) fail? Now let $A$ and $B$ be as in the theorem, but let $A \cap B$ consist of *two* contractible pieces. Look at some examples, and guess a formula for $\pi_1(A \cup B).$
 :::
 
 ## Outlook
 
-We can now read the fundamental group from the plan of a space, and this chapter could end here. But the group has a second face. In Part 3 we have found the group of the circle with a spiral staircase, a line that lies over the circle. In this post we have seen a tree that belongs to two circles. And over the projective plane lies the sphere, with two opposite points over every point.
+We can now read the fundamental group from the plan of a space, and this chapter could end here. But the group has a second face. In [](post:algebraic-topology-3) we have found the group of the circle with a spiral staircase, a line that lies over the circle. In this post we have seen a tree that belongs to two circles. And over the projective plane lies the sphere, with two opposite points over every point.
 
-There is a general theory behind this. In [the next post](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-7/) we begin with *covering spaces*. We will see that they are for the fundamental group what field extensions are for the Galois group.
+There is a general theory behind this. In [](post:algebraic-topology-7) we begin with *covering spaces*. We will see that they are for the fundamental group what field extensions are for the Galois group.
 
 ## References
 

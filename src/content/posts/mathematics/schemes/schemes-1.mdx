@@ -59,7 +59,7 @@ To state Zorn's Lemma, recall that a *partially ordered set* is a set $P$ togeth
 
 A subset $C \subseteq P$ is a *chain* if any two elements of $C$ are comparable, that is, $x \leq y$ or $y \leq x$ for all $x, y \in C$. An *upper bound* of a subset $C \subseteq P$ is an element $u \in P$ with $x \leq u$ for all $x \in C$. An element $m \in P$ is *maximal* if there is no $x \in P$ with $m \leq x$ and $m \neq x$.
 
-:::theorem{title="Zorn's Lemma"}
+:::theorem{#theorem-zorns-lemma title="Zorn's Lemma"}
 
 Let $P$ be a nonempty partially ordered set in which every chain has an upper bound in $P$. Then $P$ has a maximal element.
 
@@ -75,7 +75,7 @@ Every non-zero ring has at least one maximal ideal.
 
 :::proof
 
-Use Zorn's Lemma on the collection of all proper ideals ordered by set inclusion. Take as an upper bounda the union of the chain. This will be an ideal because they are totally ordered.
+Use [Zorn's Lemma](#theorem-zorns-lemma) on the collection of all proper ideals ordered by set inclusion. Take as an upper bounda the union of the chain. This will be an ideal because they are totally ordered.
 
 :::
 
@@ -89,7 +89,7 @@ We have that $\operatorname{Spec} A = \varnothing$ if and only if $A = \langle 0
 Exercise.
 :::
 
-Zorn's Lemma tells us that points exist, but not what they are: it is an existence tool, not a construction. In practice we rarely find prime ideals by testing the definition directly. Instead, we use structural properties of the ring, such as unique factorization, being a principal ideal domain, or being a quotient or localization of a ring we already understand, to reduce the problem to known cases. The [[Examples]]() below show how this works.
+[Zorn's Lemma](#theorem-zorns-lemma) tells us that points exist, but not what they are: it is an existence tool, not a construction. In practice we rarely find prime ideals by testing the definition directly. Instead, we use structural properties of the ring, such as unique factorization, being a principal ideal domain, or being a quotient or localization of a ring we already understand, to reduce the problem to known cases. [](#examples-prime-spectra) below show how this works.
 
 ## Maps Of Rings Induce Maps Of Spectra
 
@@ -196,7 +196,7 @@ The map of sets $\operatorname{Spec}_{\phi}$ does not remember $\phi$. For insta
 
 ### Direct Examples
 
-:::examples
+:::examples{#examples-prime-spectra}
 
 1. Let $k$ be any field. A characterization of fields is that the only ideals are $\langle 0 \rangle$ and $k.$ A prime ideal must be proper and hence $k$ is not prime. In an integral domain, the zero ideal is prime. Hence $\operatorname{Spec} k = \{ \langle 0 \rangle \}.$
 
@@ -285,7 +285,7 @@ Computing $\operatorname{Spec}$ from scratch quickly becomes hard, as the last e
 
 Let $I$ be an ideal of a ring $A$. We show that the prime ideals of $A/I$ correspond to the prime ideals of $A$ containing $I$. In fact, the correspondence holds for all ideals.
 
-:::proposition{title="Correspondence theorem for quotients"}
+:::proposition{#proposition-correspondence-theorem-for-quotients title="Correspondence theorem for quotients"}
 
 Let $A$ be a ring, $I \subseteq A$ an ideal and $\phi \colon A \rightarrow A/I$, $a \mapsto \bar{a} = a + I$, the quotient map. Then the maps
 
@@ -339,7 +339,7 @@ $$
 
 switching to barred generators only when computing inside $A/I$.
 
-:::examples
+:::examples{#examples-spectra-of-quotients}
 
 1. Let $n \geq 2$ be an integer. The prime ideals of $\mathbb{Z}$ are $\langle 0 \rangle$ and $\langle p \rangle$ for primes $p$, and $\langle n \rangle \subseteq \langle p \rangle$ if and only if $p \mid n$. Hence
 
@@ -365,7 +365,7 @@ switching to barred generators only when computing inside $A/I$.
 
    Literally, going down by putting bars on generators, these are the ideals $\langle \overline{y - x^2} \rangle = \langle 0 \rangle$ and $\langle \bar{x} - a, \bar{y} - a^2 \rangle = \langle \bar{x} - a \rangle$ of $A$, where the last equality holds because $\bar{y} - a^2 = \bar{x}^2 - a^2 = (\bar{x} - a)(\bar{x} + a)$. Note that the ideal $I = \langle y - x^2 \rangle$ itself becomes the zero ideal of $A$. Alternatively, the isomorphism $A \cong k[t]$, $\bar{x} \mapsto t$, $\bar{y} \mapsto t^2$, identifies these with the prime ideals $\langle 0 \rangle$ and $\langle t - a \rangle$ of $k[t]$: the parabola has the same points as a line.
 
-4. Let $k$ be an algebraically closed field and consider the union of the two coordinate axes, $A = k[x, y]/\langle xy \rangle$. A prime ideal containing $xy$ contains $x$ or $y$. The prime ideals containing $x$ correspond, by Proposition 5 applied to $k[x, y]/\langle x \rangle \cong k[y]$, to the prime ideals $\langle 0 \rangle$ and $\langle y - b \rangle$ of $k[y]$; going up, these are $\langle x \rangle$ and $\langle x, y - b \rangle$. Similarly, the prime ideals containing $y$ are $\langle y \rangle$ and $\langle x - a, y \rangle$. Hence
+4. Let $k$ be an algebraically closed field and consider the union of the two coordinate axes, $A = k[x, y]/\langle xy \rangle$. A prime ideal containing $xy$ contains $x$ or $y$. The prime ideals containing $x$ correspond, by [](#proposition-correspondence-theorem-for-quotients) applied to $k[x, y]/\langle x \rangle \cong k[y]$, to the prime ideals $\langle 0 \rangle$ and $\langle y - b \rangle$ of $k[y]$; going up, these are $\langle x \rangle$ and $\langle x, y - b \rangle$. Similarly, the prime ideals containing $y$ are $\langle y \rangle$ and $\langle x - a, y \rangle$. Hence
 
    $$
    \operatorname{Spec} A = \{ \langle x \rangle, \langle y \rangle \} \cup \{ \langle x, y - b \rangle : b \in k \} \cup \{ \langle x - a, y \rangle : a \in k \},
@@ -389,7 +389,7 @@ where we write $\frac{a}{s}$ for the class of $(a, s)$. It is a ring under $\fra
 
 We show that the prime ideals of $S^{-1}A$ correspond to the prime ideals of $A$ that do not meet $S$.
 
-:::proposition{title="Correspondence theorem for localizations"}
+:::proposition{#proposition-correspondence-theorem-for-localizations title="Correspondence theorem for localizations"}
 
 Let $A$ be a ring, $S \subseteq A$ a multiplicative subset and $\iota \colon A \rightarrow S^{-1}A$ the localization map. Then the maps
 
@@ -417,7 +417,7 @@ are inverse to each other and preserve inclusion in both directions.
 Exercise. (Hint: $\iota^{-1}(\mathfrak{q})$ does not meet $S$, since $\frac{s}{1}$ is a unit and $\mathfrak{q}$ is proper. The key step in the other direction is that for a prime $\mathfrak{p}$ with $\mathfrak{p} \cap S = \varnothing$ we have $\frac{a}{s} \in S^{-1}\mathfrak{p} \iff a \in \mathfrak{p}$, for *every* representative $\frac{a}{s}$: if $\frac{a}{s} = \frac{b}{t}$ with $b \in \mathfrak{p}$, then $uta = usb \in \mathfrak{p}$ for some $u \in S$, and $ut \notin \mathfrak{p}$.)
 :::
 
-Unlike the correspondence theorem for quotients, this one concerns only prime ideals. For arbitrary ideals the map $\mathfrak{a} \mapsto S^{-1}\mathfrak{a}$ is not injective, even on ideals disjoint from $S$: with $A = \mathbb{Z}$ and $S = \{ 1, 2, 4, \ldots \}$ we have $S^{-1}\langle 6 \rangle = S^{-1}\langle 3 \rangle$.
+Unlike the [correspondence theorem for quotients](#proposition-correspondence-theorem-for-quotients), this one concerns only prime ideals. For arbitrary ideals the map $\mathfrak{a} \mapsto S^{-1}\mathfrak{a}$ is not injective, even on ideals disjoint from $S$: with $A = \mathbb{Z}$ and $S = \{ 1, 2, 4, \ldots \}$ we have $S^{-1}\langle 6 \rangle = S^{-1}\langle 3 \rangle$.
 
 The two most important multiplicative subsets are $S_f = \{ 1, f, f^2, \ldots \}$ for $f \in A$, and $S_{\mathfrak{p}} = A \setminus \mathfrak{p}$ for a prime ideal $\mathfrak{p}$. The latter is multiplicative precisely because $\mathfrak{p}$ is prime. We write
 
@@ -425,7 +425,7 @@ $$
 A_f := S_f^{-1}A, \qquad A_{\mathfrak{p}} := S_{\mathfrak{p}}^{-1}A.
 $$
 
-:::corollary
+:::corollary{#corollary-primes-of-localizations}
 
 Let $A$ be a ring.
 
@@ -436,7 +436,7 @@ Let $A$ be a ring.
 
 :::proof
 
-By the correspondence theorem for localizations it suffices to identify the primes disjoint from $S$.
+By the [correspondence theorem for localizations](#proposition-correspondence-theorem-for-localizations) it suffices to identify the primes disjoint from $S$.
 
 1. For a prime $\mathfrak{p}$ we have $\mathfrak{p} \cap S_f = \varnothing$ if and only if $f^n \notin \mathfrak{p}$ for all $n \geq 0$, if and only if $f \notin \mathfrak{p}$. Indeed, $f^0 = 1 \notin \mathfrak{p}$ since $\mathfrak{p}$ is proper, and $f^n \in \mathfrak{p}$ implies $f \in \mathfrak{p}$ since $\mathfrak{p}$ is prime.
 2. For a prime $\mathfrak{q}$ we have $\mathfrak{q} \cap (A \setminus \mathfrak{p}) = \varnothing$ if and only if every element of $\mathfrak{q}$ lies in $\mathfrak{p}$, that is, $\mathfrak{q} \subseteq \mathfrak{p}$.
@@ -449,7 +449,7 @@ $$
 S^{-1}\mathfrak{p} = \Big\langle \frac{g_1}{1}, \ldots, \frac{g_s}{1} \Big\rangle,
 $$
 
-so going *down* to $S^{-1}A$ means writing the generators as fractions. Going *up*, a prime ideal $\mathfrak{q}$ of $S^{-1}A$ is sent to $\iota^{-1}(\mathfrak{q}) = \{ a \in A : \frac{a}{1} \in \mathfrak{q} \}$. Here one cannot simply clear denominators from arbitrary generators: in $\mathbb{Z}[\frac{1}{2}]$ we have $\langle \frac{6}{1} \rangle = \langle \frac{3}{1} \rangle$, since $\frac{2}{1}$ is a unit, and $\iota^{-1}$ of this ideal is $\langle 3 \rangle$, not $\langle 6 \rangle$. The safe recipe is to write $\mathfrak{q} = S^{-1}\mathfrak{p}$ with $\mathfrak{p}$ a prime of $A$ disjoint from $S$, which Proposition 6 guarantees is possible; then $\iota^{-1}(\mathfrak{q}) = \mathfrak{p}$.
+so going *down* to $S^{-1}A$ means writing the generators as fractions. Going *up*, a prime ideal $\mathfrak{q}$ of $S^{-1}A$ is sent to $\iota^{-1}(\mathfrak{q}) = \{ a \in A : \frac{a}{1} \in \mathfrak{q} \}$. Here one cannot simply clear denominators from arbitrary generators: in $\mathbb{Z}[\frac{1}{2}]$ we have $\langle \frac{6}{1} \rangle = \langle \frac{3}{1} \rangle$, since $\frac{2}{1}$ is a unit, and $\iota^{-1}$ of this ideal is $\langle 3 \rangle$, not $\langle 6 \rangle$. The safe recipe is to write $\mathfrak{q} = S^{-1}\mathfrak{p}$ with $\mathfrak{p}$ a prime of $A$ disjoint from $S$, which [](#proposition-correspondence-theorem-for-localizations) guarantees is possible; then $\iota^{-1}(\mathfrak{q}) = \mathfrak{p}$.
 
 Again the bijection is not an equality: the prime ideals of $S^{-1}A$ consist of fractions. But it preserves inclusions, and the residue fields agree. Indeed, $S^{-1}A/S^{-1}\mathfrak{p}$ is the localization of the domain $A/\mathfrak{p}$ at the image of $S$, which lies between $A/\mathfrak{p}$ and its fraction field, so both have fraction field $\operatorname{Frac}(A/\mathfrak{p})$. One therefore usually identifies the two sides and writes
 
@@ -459,7 +459,7 @@ $$
 
 :::examples
 
-1. Let $A = \mathbb{Z}$ and $f = 2$, so $A_f = \mathbb{Z}[\frac{1}{2}]$. By Corollary 7, its prime ideals correspond to the primes of $\mathbb{Z}$ not containing $2$, so
+1. Let $A = \mathbb{Z}$ and $f = 2$, so $A_f = \mathbb{Z}[\frac{1}{2}]$. By [](#corollary-primes-of-localizations), its prime ideals correspond to the primes of $\mathbb{Z}$ not containing $2$, so
 
    $$
    \operatorname{Spec} \mathbb{Z}[\tfrac{1}{2}] = \{ \langle 0 \rangle \} \cup \{ \langle p \rangle : p \text{ an odd prime} \}.
@@ -467,7 +467,7 @@ $$
 
    Inverting $2$ removes exactly the point $\langle 2 \rangle$. Literally, the point $\langle p \rangle$ is the ideal $\langle \frac{p}{1} \rangle = \{ \frac{pa}{2^n} : a \in \mathbb{Z}, n \geq 0 \}$ of $\mathbb{Z}[\frac{1}{2}]$. Similarly, $\operatorname{Spec} \mathbb{Z}[\frac{1}{6}]$ is $\operatorname{Spec} \mathbb{Z}$ with the two points $\langle 2 \rangle$ and $\langle 3 \rangle$ removed.
 
-2. Let $A = \mathbb{Z}$ and $\mathfrak{p} = \langle p \rangle$ for a prime $p$, so $A_{\mathfrak{p}} = \mathbb{Z}_{\langle p \rangle} = \{ \frac{a}{s} : p \nmid s \}$. By Corollary 7, its prime ideals correspond to the primes of $\mathbb{Z}$ contained in $\langle p \rangle$, so
+2. Let $A = \mathbb{Z}$ and $\mathfrak{p} = \langle p \rangle$ for a prime $p$, so $A_{\mathfrak{p}} = \mathbb{Z}_{\langle p \rangle} = \{ \frac{a}{s} : p \nmid s \}$. By [](#corollary-primes-of-localizations), its prime ideals correspond to the primes of $\mathbb{Z}$ contained in $\langle p \rangle$, so
 
    $$
    \operatorname{Spec} \mathbb{Z}_{\langle p \rangle} = \{ \langle 0 \rangle, \langle p \rangle \}.
@@ -477,7 +477,7 @@ $$
 
 3. Let $A = \mathbb{Z}$ and $S = \mathbb{Z} \setminus \{ 0 \}$, which is $A \setminus \mathfrak{p}$ for the prime $\mathfrak{p} = \langle 0 \rangle$. Then $S^{-1}\mathbb{Z} = \mathbb{Q}$, and the only prime of $\mathbb{Z}$ contained in $\langle 0 \rangle$ is $\langle 0 \rangle$ itself, so $\operatorname{Spec} \mathbb{Q} = \{ \langle 0 \rangle \}$, as it must be for a field. Note that $\langle 0 \rangle$ is maximal in $\mathbb{Q}$ but not in $\mathbb{Z}$: unlike for quotients, maximal ideals need not correspond to maximal ideals under localization.
 
-4. Let $k$ be an algebraically closed field, $A = k[x]$ and $f = x$, so $A_x = k[x, \frac{1}{x}]$. By our computation of $\operatorname{Spec} k[x]$ and Corollary 7,
+4. Let $k$ be an algebraically closed field, $A = k[x]$ and $f = x$, so $A_x = k[x, \frac{1}{x}]$. By our computation of $\operatorname{Spec} k[x]$ and [](#corollary-primes-of-localizations),
 
    $$
    \operatorname{Spec} k[x, \tfrac{1}{x}] = \{ \langle 0 \rangle \} \cup \{ \langle x - a \rangle : a \in k, \ a \neq 0 \},
@@ -485,7 +485,7 @@ $$
 
    the line with the origin removed. Localizing instead at $\mathfrak{p} = \langle x \rangle$ gives $\operatorname{Spec} k[x]_{\langle x \rangle} = \{ \langle 0 \rangle, \langle x \rangle \}$: only the origin and the generic point survive.
 
-5. Let $k$ be an algebraically closed field, $A = k[x, y]$ and $f = y - x^2$. By our computation of $\operatorname{Spec} k[x, y]$ and Corollary 7, the points of $\operatorname{Spec} A_f$ are the primes of $k[x, y]$ not containing $y - x^2$:
+5. Let $k$ be an algebraically closed field, $A = k[x, y]$ and $f = y - x^2$. By our computation of $\operatorname{Spec} k[x, y]$ and [](#corollary-primes-of-localizations), the points of $\operatorname{Spec} A_f$ are the primes of $k[x, y]$ not containing $y - x^2$:
 
    - $\langle 0 \rangle$;
    - $\langle g \rangle$ for $g$ irreducible and not a constant multiple of $y - x^2$;
@@ -493,7 +493,7 @@ $$
 
    So $\operatorname{Spec} A_f$ is the plane with the parabola removed: both the classical points $(a, a^2)$ and the point $\langle y - x^2 \rangle$ are thrown out. Curves crossing the parabola, such as the $x$-axis $\langle y \rangle$, survive as points; only their intersection points with the parabola disappear.
 
-6. Let $k$ be an algebraically closed field, $A = k[x, y]$ and $\mathfrak{p} = \langle x, y \rangle$, the origin. By Corollary 7, the points of $\operatorname{Spec} A_{\mathfrak{p}}$ are the primes contained in $\langle x, y \rangle$:
+6. Let $k$ be an algebraically closed field, $A = k[x, y]$ and $\mathfrak{p} = \langle x, y \rangle$, the origin. By [](#corollary-primes-of-localizations), the points of $\operatorname{Spec} A_{\mathfrak{p}}$ are the primes contained in $\langle x, y \rangle$:
 
    - $\langle 0 \rangle$;
    - $\langle g \rangle$ for $g$ irreducible with $g(0, 0) = 0$;
@@ -501,7 +501,7 @@ $$
 
    These are the whole plane, the irreducible curves through the origin, and the origin. All other points are thrown out: $A_{\mathfrak{p}}$ only sees what passes through the origin.
 
-7. Localization can be combined with quotients. Let $k$ be an algebraically closed field, $A = k[x, y]/\langle xy \rangle$, the union of the two axes, and $f = \bar{x}$. By our computation of $\operatorname{Spec} A$ in the examples on quotients, the primes not containing $\bar{x}$ are $\langle y \rangle$ and $\langle x - a, y \rangle$ with $a \neq 0$. These are the $x$-axis with the origin removed, which matches $\operatorname{Spec} k[x, \frac{1}{x}]$ from Example 4. Indeed, in $A_{\bar{x}}$ we have $\frac{\bar{y}}{1} = \frac{\bar{x}\bar{y}}{\bar{x}} = 0$, and one checks that $A_{\bar{x}} \cong k[x, \frac{1}{x}]$. Inverting $x$ kills the $y$-axis, even though $\bar{x}$ is a zero divisor in $A$.
+7. Localization can be combined with quotients. Let $k$ be an algebraically closed field, $A = k[x, y]/\langle xy \rangle$, the union of the two axes, and $f = \bar{x}$. By our computation of $\operatorname{Spec} A$ in the [examples on quotients](#examples-spectra-of-quotients), the primes not containing $\bar{x}$ are $\langle y \rangle$ and $\langle x - a, y \rangle$ with $a \neq 0$. These are the $x$-axis with the origin removed, which matches $\operatorname{Spec} k[x, \frac{1}{x}]$ from Example 4. Indeed, in $A_{\bar{x}}$ we have $\frac{\bar{y}}{1} = \frac{\bar{x}\bar{y}}{\bar{x}} = 0$, and one checks that $A_{\bar{x}} \cong k[x, \frac{1}{x}]$. Inverting $x$ kills the $y$-axis, even though $\bar{x}$ is a zero divisor in $A$.
 
 :::
 

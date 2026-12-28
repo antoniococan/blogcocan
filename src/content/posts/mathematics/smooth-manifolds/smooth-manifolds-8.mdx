@@ -28,15 +28,15 @@ import kleinBottleStill from "./smooth-manifolds-8-figures/klein-bottle.svg";
 
 ## Introduction
 
-In [Part 6](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-6/) we learned that a smooth map $F \colon M \to N$ has a linear map $dF_p \colon T_pM \to T_{F(p)}N$ at every point. Linear maps are easy to understand. In good bases, every linear map only keeps some coordinates and replaces the others by $0.$ So we can hope that the differential tells us what the map $F$ itself looks like near $p.$
+In [](post:smooth-manifolds-6) we learned that a smooth map $F \colon M \to N$ has a linear map $dF_p \colon T_pM \to T_{F(p)}N$ at every point. Linear maps are easy to understand. In good bases, every linear map only keeps some coordinates and replaces the others by $0.$ So we can hope that the differential tells us what the map $F$ itself looks like near $p.$
 
-In this post we see that this is true, as long as the rank of the differential does not change. This is one of the most useful facts in the whole theory. Then we go from the local to the global again and ask when we can put a manifold into another one, and we use the bump functions from [Part 4](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-4/) to put every compact manifold into some $\mathbb{R}^k.$
+In this post we see that this is true, as long as the rank of the differential does not change. This is one of the most useful facts in the whole theory. Then we go from the local to the global again and ask when we can put a manifold into another one, and we use the bump functions from [](post:smooth-manifolds-4) to put every compact manifold into some $\mathbb{R}^k.$
 
 We follow the fourth chapter of Lee's *Introduction to Smooth Manifolds* [[Lee13]](#lee13). As always, $M$ and $N$ are smooth manifolds of dimensions $m$ and $n,$ and neighbourhoods are open.
 
 ## Arrows That Do Not Disappear
 
-We have seen in Part 6 that a smooth map can squash an arrow to $0.$ Here are two smooth curves in the plane. A point moves along each of them, and it carries its velocity.
+We have seen in [](post:smooth-manifolds-6) that a smooth map can squash an arrow to $0.$ Here are two smooth curves in the plane. A point moves along each of them, and it carries its velocity.
 
 {/* Moves, except for readers who have switched animations off */}
 
@@ -51,7 +51,7 @@ We have seen in Part 6 that a smooth map can squash an arrow to $0.$ Here are tw
   />
 </picture>
 
-*Figure 1. Two curves in the plane with their velocities.*
+*Figure. Two curves in the plane with their velocities.*
 
 The curve on the left crosses itself, but it is nice and round at every point. The curve on the right has a sharp tip, although it is given by the smooth map $t \mapsto (t^2, t^3).$ What is the difference? On the left, the arrow never disappears. On the right, the velocity is $(2t, 3t^2),$ and at $t = 0$ this is $0.$ The point stops for a moment, and then it can leave in a new direction.
 
@@ -72,7 +72,7 @@ The next map goes in the other direction, from a bigger manifold to a smaller on
   />
 </picture>
 
-*Figure 2. The map $F$ forgets one of the two angles of the torus.*
+*Figure. The map $F$ forgets one of the two angles of the torus.*
 
 Here some arrows have to disappear, because the torus has more dimensions than the circle. If an arrow points along the golden circle, then its image is $0.$ But every arrow *on the circle* is the image of some arrow on the torus. So $dF_p$ is surjective.
 
@@ -84,19 +84,19 @@ In other words, an immersion has rank $m$ everywhere, and a submersion has rank 
 
 :::example{title="Immersions"}
 1. A smooth curve $\gamma$ is an immersion if and only if its velocity is never $0.$
-2. The inclusion $S^m \to \mathbb{R}^{m+1}$ is an immersion, by Part 6.
+2. The inclusion $S^m \to \mathbb{R}^{m+1}$ is an immersion, by [](post:smooth-manifolds-6).
 3. The map $x \mapsto (x, 0)$ from $\mathbb{R}^m$ to $\mathbb{R}^{m+k}$ is an immersion.
 :::
 
 :::example{title="Submersions"}
 1. The projection $\mathbb{R}^{n+k} \to \mathbb{R}^n,$ $(x, y) \mapsto x,$ is a submersion. More generally, so are the projections of a product $M \times N$ to $M$ and to $N.$
 2. The projection $\pi \colon TM \to M$ of the tangent bundle is a submersion, because in charts it is $(x, v) \mapsto x.$ The same is true for every vector bundle.
-3. The shadow map $S^2 \to \mathbb{R}^2$ from Part 6 is not a submersion, because its rank is only $1$ on the equator.
+3. The shadow map $S^2 \to \mathbb{R}^2$ from [](post:smooth-manifolds-6) is not a submersion, because its rank is only $1$ on the equator.
 :::
 
 ## The Inverse Function Theorem
 
-Let us begin with the case where $dF_p$ is both injective and surjective. In Part 6 we saw that a local diffeomorphism has this property at every point. Is the converse true? Let us look at the map $F(z) = z^2$ of the complex plane, or in real coordinates
+Let us begin with the case where $dF_p$ is both injective and surjective. In [](post:smooth-manifolds-6) we saw that a local diffeomorphism has this property at every point. Is the converse true? Let us look at the map $F(z) = z^2$ of the complex plane, or in real coordinates
 
 $$
 F(x, y) = (x^2 - y^2, 2xy).
@@ -117,11 +117,11 @@ Its differential is an isomorphism at every point except $0.$
   />
 </picture>
 
-*Figure 3. The map $z \mapsto z^2$ on the plane. Each small square is only bent a little.*
+*Figure. The map $z \mapsto z^2$ on the plane. Each small square is only bent a little.*
 
 A small square is bent a little, but nothing is torn, folded or squashed. So near every point $z \neq 0,$ the map looks like a diffeomorphism. But it is not a diffeomorphism on the whole, because $z$ and $-z$ have the same image. This is what happens in general.
 
-:::theorem{title="Inverse function theorem"}
+:::theorem{#theorem-inverse-function-theorem title="Inverse function theorem"}
 Let $F \colon M \to N$ be a smooth map and let $p \in M$ such that $dF_p$ is an isomorphism. Then there are neighbourhoods $U$ of $p$ and $V$ of $F(p)$ such that $F$ restricts to a diffeomorphism $U \to V.$
 :::
 
@@ -136,7 +136,7 @@ A smooth map $F \colon M \to N$ is a local diffeomorphism if and only if $dF_p$ 
 :::
 
 :::proof
-One direction is the corollary on diffeomorphisms in Part 6, and the other one is the inverse function theorem.
+One direction is the [corollary on diffeomorphisms](post:smooth-manifolds-6#corollary-diffeomorphisms) in [](post:smooth-manifolds-6), and the other one is the [inverse function theorem](#theorem-inverse-function-theorem).
 :::
 
 ## Good Coordinates
@@ -156,7 +156,7 @@ Now let the dimensions be different. What does a submersion look like near a poi
   />
 </picture>
 
-*Figure 4. In good coordinates, a submersion is a projection and an immersion is an inclusion.*
+*Figure. In good coordinates, a submersion is a projection and an immersion is an inclusion.*
 
 The same is true for immersions, and even for all maps whose rank is constant.
 
@@ -189,7 +189,7 @@ $$
 \end{pmatrix},
 $$
 
-and it is invertible. By the inverse function theorem, $\varphi$ is a diffeomorphism from a neighbourhood $U$ of $0$ to a neighbourhood of $0,$ and we may choose $U$ such that $\varphi(U)$ is an open cube $C.$ In this chart, the first component of $F$ is simply $x$:
+and it is invertible. By the [inverse function theorem](#theorem-inverse-function-theorem), $\varphi$ is a diffeomorphism from a neighbourhood $U$ of $0$ to a neighbourhood of $0,$ and we may choose $U$ such that $\varphi(U)$ is an open cube $C.$ In this chart, the first component of $F$ is simply $x$:
 
 $$
 F(\varphi^{-1}(x, y)) = (x, \tilde{R}(x, y))
@@ -226,7 +226,7 @@ $$
 
 For an immersion we have $r = m,$ and for a submersion $r = n.$ So we get two simple pictures.
 
-:::corollary{title="Normal forms"}
+:::corollary{#corollary-normal-forms title="Normal forms"}
 Near every point and in suitable smooth charts,
 
 1. an immersion is the inclusion $x \mapsto (x, 0)$ of $\mathbb{R}^m$ into $\mathbb{R}^n,$
@@ -291,7 +291,7 @@ Now we turn to immersions. Near every point, an immersion puts a small piece of 
   />
 </picture>
 
-*Figure 5. Three immersions into the plane. The curve in the middle is defined on an open interval, and its two ends come closer and closer to its own centre.*
+*Figure. Three immersions into the plane. The curve in the middle is defined on an open interval, and its two ends come closer and closer to its own centre.*
 
 The first curve crosses itself: two different points have the same image. The second curve is more subtle. It is the map
 
@@ -308,14 +308,14 @@ A smooth map $F \colon M \to N$ is an *embedding* if it is an immersion and a ho
 So an embedding is injective, and points of $M$ whose images are close to each other are close to each other in $M.$ The inclusion of the sphere $S^m$ into $\mathbb{R}^{m+1}$ is an embedding.
 
 :::example{title="A line that is too long"}
-In Part 3 we have wound a line around the torus with $\gamma(t) = (E(t), E(\alpha t)),$ where $E(t) = (\cos t, \sin t).$ This is an immersion. If $\alpha$ is irrational, it is also injective. But it is not an embedding.
+In [](post:smooth-manifolds-3) we have wound a line around the torus with $\gamma(t) = (E(t), E(\alpha t)),$ where $E(t) = (\cos t, \sin t).$ This is an immersion. If $\alpha$ is irrational, it is also injective. But it is not an embedding.
 
 To see this, consider the points $\gamma(2\pi k) = (E(0), E(2\pi \alpha k))$ for $k = 0, 1, 2, \ldots$ They are infinitely many different points on a circle. Since the circle is compact, for every $\varepsilon > 0$ there are numbers $k < l$ such that $E(2\pi \alpha k)$ and $E(2\pi \alpha l)$ have a distance smaller than $\varepsilon.$ If we rotate the circle back, then we see that $E(2\pi \alpha (l - k))$ and $E(0)$ also have a distance smaller than $\varepsilon.$ So there are points $\gamma(2\pi k_j)$ with $k_j \geq 1$ that converge to $\gamma(0).$ But the numbers $2\pi k_j$ do not converge to $0.$
 :::
 
 In both examples, the problem comes from the ends of the line, which are "far away". If $M$ is compact, there is nothing far away.
 
-:::proposition{title="Compact manifolds"}
+:::proposition{#proposition-compact-manifolds title="Compact manifolds"}
 If $M$ is compact, then every injective immersion $F \colon M \to N$ is an embedding.
 :::
 
@@ -327,7 +327,7 @@ And if we make $M$ smaller, then every immersion is an embedding. By the normal 
 
 ## Every Compact Manifold Fits Into Some Space
 
-In Part 5 we said that nobody has told us where to put the projective plane. Our manifolds are abstract spaces, without a space around them. Can we always find one?
+In [](post:smooth-manifolds-5) we said that nobody has told us where to put the projective plane. Our manifolds are abstract spaces, without a space around them. Can we always find one?
 
 If there is not enough room, things may cross. A famous example is the *Klein bottle*. Like the torus, it is built from a square by gluing opposite sides. But for one of the two pairs, we turn one side around before we glue. We can also say that it is the plane $\mathbb{R}^2,$ where we identify $(u, v)$ with $(u, v + 2\pi)$ and with $(u + 2\pi, -v).$
 
@@ -344,7 +344,7 @@ If there is not enough room, things may cross. A famous example is the *Klein bo
   />
 </picture>
 
-*Figure 6. A figure eight moves around a circle and makes half a turn on the way.*
+*Figure. A figure eight moves around a circle and makes half a turn on the way.*
 
 Such a surface is given, for example, by the map $(u, v) \mapsto (r \cos u, r \sin u, z)$ with
 
@@ -372,9 +372,9 @@ But with more room, we can lift a crossing apart.
   />
 </picture>
 
-*Figure 7. The two dots lie over the same point of the shadow, but they are different points in space.*
+*Figure. The two dots lie over the same point of the shadow, but they are different points in space.*
 
-This gives us hope that there is always an embedding, if we only take enough dimensions. For compact manifolds, we have everything we need for the proof. The idea is simple: each chart puts a piece of $M$ into $\mathbb{R}^m,$ and we write *all charts at once* next to each other. The bump functions from Part 4 make sure that everything is defined on the whole of $M.$
+This gives us hope that there is always an embedding, if we only take enough dimensions. For compact manifolds, we have everything we need for the proof. The idea is simple: each chart puts a piece of $M$ into $\mathbb{R}^m,$ and we write *all charts at once* next to each other. The bump functions from [](post:smooth-manifolds-4) make sure that everything is defined on the whole of $M.$
 
 :::theorem{title="Embedding compact manifolds"}
 Let $M$ be a compact smooth manifold. Then there is an embedding of $M$ into $\mathbb{R}^k$ for some $k.$
@@ -383,7 +383,7 @@ Let $M$ be a compact smooth manifold. Then there is an embedding of $M$ into $\m
 :::proof
 For every $p \in M$ there is a smooth chart $(U, \varphi)$ such that $\varphi(p) = 0$ and $\varphi(U)$ contains the closed ball with centre $0$ and radius $3.$ Let $B \subseteq U$ be the preimage of the open ball with radius $1.$ Since $M$ is compact, it is covered by finitely many of these sets $B.$ We call them $B_1, \ldots, B_l,$ and their charts $(U_1, \varphi_1), \ldots, (U_l, \varphi_l).$
 
-Let $H$ be the hill from Part 4, which is $1$ on the ball with radius $1$ and $0$ outside the ball with radius $2.$ As in Part 4, the function $\psi_i$ that is $H \circ \varphi_i$ on $U_i$ and $0$ outside of $U_i$ is smooth on $M.$ For the same reason, the map $\psi_i \varphi_i \colon M \to \mathbb{R}^m,$ which is $0$ outside of $U_i,$ is smooth. Now let
+Let $H$ be the hill from [](post:smooth-manifolds-4), which is $1$ on the ball with radius $1$ and $0$ outside the ball with radius $2.$ As in [](post:smooth-manifolds-4), the function $\psi_i$ that is $H \circ \varphi_i$ on $U_i$ and $0$ outside of $U_i$ is smooth on $M.$ For the same reason, the map $\psi_i \varphi_i \colon M \to \mathbb{R}^m,$ which is $0$ outside of $U_i,$ is smooth. Now let
 
 $$
 \begin{aligned}
@@ -396,18 +396,18 @@ $$
 
 **$F$ is an immersion.** Let $p \in M,$ and choose $i$ with $p \in B_i.$ On $B_i$ we have $\psi_i \varphi_i = \varphi_i.$ So if $dF_p(v) = 0,$ then $d(\varphi_i)_p(v) = 0.$ Since $\varphi_i$ is a diffeomorphism onto its image, it follows that $v = 0.$
 
-Since $M$ is compact, $F$ is an embedding by the last proposition.
+Since $M$ is compact, $F$ is an embedding by [](#proposition-compact-manifolds).
 :::
 
 :::remark
-Our proof needs a lot of room. One can do much better: every smooth manifold of dimension $m \geq 1,$ compact or not, can be embedded into $\mathbb{R}^{2m}.$ This is a famous theorem of Whitney [[Whi44]](#whi44). For the projective plane this gives $\mathbb{R}^4,$ and you can find such an embedding in the exercises. It cannot be embedded into $\mathbb{R}^3.$
+Our proof needs a lot of room. One can do much better: every smooth manifold of dimension $m \geq 1,$ compact or not, can be embedded into $\mathbb{R}^{2m}.$ This is a famous theorem of Whitney [[Whi44]](#whi44). For the projective plane this gives $\mathbb{R}^4,$ and you can find such an embedding in [](#exercise-the-projective-plane-in-r4). It cannot be embedded into $\mathbb{R}^3.$
 :::
 
 So have we wasted our time with abstract manifolds, if all of them are subsets of some $\mathbb{R}^k$? No. There are many different embeddings, and none of them is better than the others. The abstract point of view shows us which properties belong to the manifold itself, and which only come from the way in which we have put it into space.
 
 ## Outlook
 
-The normal forms tell us what happens near a point. For an immersion, the image is locally as flat as $\mathbb{R}^m \times \{0\}$ in $\mathbb{R}^n.$ For a submersion, the points with the same image form a flat piece as well. In [Part 9](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-9/) we turn this into a definition and study *submanifolds*. We will see that a single equation is often enough to describe a manifold, and we will use this to find many new examples.
+The normal forms tell us what happens near a point. For an immersion, the image is locally as flat as $\mathbb{R}^m \times \{0\}$ in $\mathbb{R}^n.$ For a submersion, the points with the same image form a flat piece as well. In [](post:smooth-manifolds-9) we turn this into a definition and study *submanifolds*. We will see that a single equation is often enough to describe a manifold, and we will use this to find many new examples.
 
 ## Exercises
 
@@ -427,7 +427,7 @@ Let $M$ be compact and not empty, let $N$ be connected, and let $m = n.$ Show th
 Let $F \colon M \to N$ be a surjective submersion, and let $G \colon N \to P$ be any map to a smooth manifold $P.$ Show that $G$ is smooth if and only if $G \circ F$ is smooth.
 :::
 
-:::exercise
+:::exercise{#exercise-the-torus-in-space}
 Show that the map
 
 $$
@@ -440,7 +440,7 @@ $$
 is an immersion $\mathbb{R}^2 \to \mathbb{R}^3,$ and that it gives an embedding of the torus $S^1 \times S^1$ into $\mathbb{R}^3.$
 :::
 
-:::exercise
+:::exercise{#exercise-the-projective-plane-in-r4}
 Consider the map $S^2 \to \mathbb{R}^4,$
 
 $$

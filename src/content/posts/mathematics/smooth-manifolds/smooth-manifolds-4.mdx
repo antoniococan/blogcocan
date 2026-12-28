@@ -30,9 +30,9 @@ import multiplyBumpStill from "./smooth-manifolds-4-figures/multiply-with-a-bump
 
 ## Introduction
 
-In [Part 3](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-3/) we learned what smooth maps are. Everything there was *local*: we looked at a map near one point, in one chart. But often we want to build something on the *whole* manifold, and we only know how to do it in each chart. How do we put the pieces together?
+In [](post:smooth-manifolds-3) we learned what smooth maps are. Everything there was *local*: we looked at a map near one point, in one chart. But often we want to build something on the *whole* manifold, and we only know how to do it in each chart. How do we put the pieces together?
 
-The answer is a tool called a *partition of unity*. We will use it again and again in this series. It is also the place where we finally need that manifolds are Hausdorff and second countable, as promised in [Part 1](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-1/).
+The answer is a tool called a *partition of unity*. We will use it again and again in this series. It is also the place where we finally need that manifolds are Hausdorff and second countable, as promised in [](post:smooth-manifolds-1).
 
 We follow the second chapter of Lee's *Introduction to Smooth Manifolds* [[Lee13]](#lee13). As always, $M$ is a smooth manifold of dimension $m,$ and neighbourhoods are open.
 
@@ -53,7 +53,7 @@ Suppose that we have a smooth function $f_1$ on the left part of the real line a
   />
 </picture>
 
-*Figure 1. The golden function follows $f_1$ on the left and $f_2$ on the right.*
+*Figure. The golden function follows $f_1$ on the left and $f_2$ on the right.*
 
 The idea is to fade from one to the other, like with two songs. We take smooth functions $\rho_1$ and $\rho_2$ with values between $0$ and $1$ that always add up to $1,$ and we use them as weights:
 
@@ -90,7 +90,7 @@ $$
   />
 </picture>
 
-*Figure 2. The function $f$ and its first two derivatives (not drawn to the same scale).*
+*Figure. The function $f$ and its first two derivatives (not drawn to the same scale).*
 
 It is $0$ for a long time, and then it starts to rise so gently that not even its derivatives notice.
 
@@ -153,7 +153,7 @@ Now we turn the step around an axis, and it becomes a hill.
   />
 </picture>
 
-*Figure 3. The function $h$ and the hill $H(x) = h(|x|).$*
+*Figure. The function $h$ and the hill $H(x) = h(|x|).$*
 
 :::lemma{title="The hill"}
 The function $H \colon \mathbb{R}^m \to \mathbb{R},$ $H(x) = h(|x|),$ is smooth. It is $1$ for $|x| \leq 1,$ it is $0$ for $|x| \geq 2,$ and it is strictly between $0$ and $1$ otherwise.
@@ -178,7 +178,7 @@ With a chart, we can put such a hill on any manifold.
   />
 </picture>
 
-*Figure 4. A bump function around a point of the sphere. The darker the gold, the closer the value is to $1.$*
+*Figure. A bump function around a point of the sphere. The darker the gold, the closer the value is to $1.$*
 
 The spot is golden only inside the dashed line. To say this precisely, we need a word for the place where a function lives.
 
@@ -210,7 +210,7 @@ $$
 On $V \setminus K$ both lines give $0,$ so $\psi$ is well defined. The set $K$ is compact, and since $M$ is Hausdorff, $K$ is closed. So $V$ and $M \setminus K$ are two open sets that cover $M,$ and $\psi$ is smooth on each of them. Hence $\psi$ is smooth. It is $1$ on the preimage of the open ball with radius $1,$ and its support is contained in $K \subseteq U.$
 :::
 
-Here we really need that $M$ is Hausdorff. On the line with two origins from Part 1, there is no bump function around $0_1$ whose support does not contain $0_2.$ Every continuous function has the same value at $0_1$ and at $0_2.$
+Here we really need that $M$ is Hausdorff. On the line with two origins from [](post:smooth-manifolds-1), there is no bump function around $0_1$ whose support does not contain $0_2.$ Every continuous function has the same value at $0_1$ and at $0_2.$
 
 ## Hills That Add Up To One
 
@@ -231,13 +231,13 @@ The first problem is that we may need infinitely many hills, and then the sum ma
   />
 </picture>
 
-*Figure 5. There may be infinitely many sets, but every point has a neighbourhood that meets only finitely many of them.*
+*Figure. There may be infinitely many sets, but every point has a neighbourhood that meets only finitely many of them.*
 
 :::definition{title="Locally Finite"}
 A family $(A_i)_{i \in I}$ of subsets of $M$ is *locally finite* if every point of $M$ has a neighbourhood that meets only finitely many of the sets $A_i.$
 :::
 
-:::lemma{title="Locally finite families"}
+:::lemma{#lemma-locally-finite-families title="Locally finite families"}
 Let $(\psi_i)_{i \in I}$ be a family of smooth functions $M \to \mathbb{R}$ whose supports form a locally finite family. Then the sum $\psi = \sum_{i \in I} \psi_i$ is a smooth function, and
 
 $$
@@ -272,7 +272,7 @@ The second problem is that the hills will not add up to $1$ by themselves. But t
   />
 </picture>
 
-*Figure 6. Six hills before and after the division.*
+*Figure. Six hills before and after the division.*
 
 This works as long as the sum is never $0,$ that is, as long as every point lies on at least one hill. Now we can say what we want.
 
@@ -293,7 +293,7 @@ $$
 \rho_k = \frac{\psi_k}{\psi}
 $$
 
-form a smooth partition of unity subordinate to the cover by the intervals $(k - 3, k + 3)$ with $k \in \mathbb{Z}.$ This looks almost like Figure 6.
+form a smooth partition of unity subordinate to the cover by the intervals $(k - 3, k + 3)$ with $k \in \mathbb{Z}.$ This looks almost like [](#figure-divide).
 :::
 
 ## They Always Exist
@@ -315,14 +315,14 @@ If $M$ is not compact, we work our way from the inside to the outside. We fill $
   />
 </picture>
 
-*Figure 7. The golden ring is $K_{j+1} \setminus \operatorname{int} K_j,$ and the green region around it is a little larger.*
+*Figure. The golden ring is $K_{j+1} \setminus \operatorname{int} K_j,$ and the green region around it is a little larger.*
 
-:::lemma{title="Exhaustion by compact sets"}
+:::lemma{#lemma-exhaustion-by-compact-sets title="Exhaustion by compact sets"}
 There are compact subsets $K_1 \subseteq K_2 \subseteq \ldots$ of $M$ with $K_j \subseteq \operatorname{int} K_{j+1}$ for all $j$ and $M = \bigcup_{j} K_j.$
 :::
 
 :::proof
-Since $M$ is second countable, it has a countable basis. By Part 1, every point has a neighbourhood with compact closure. If $p \in M$ and $W$ is such a neighbourhood, then there is a member $B$ of the basis with $p \in B \subseteq W,$ and the closure of $B$ is compact as well. So the members of the basis with compact closure cover $M.$ Let us call them $B_1, B_2, \ldots$ (If there are only finitely many, we repeat the last one.)
+Since $M$ is second countable, it has a countable basis. By [](post:smooth-manifolds-1), every point has a neighbourhood with compact closure. If $p \in M$ and $W$ is such a neighbourhood, then there is a member $B$ of the basis with $p \in B \subseteq W,$ and the closure of $B$ is compact as well. So the members of the basis with compact closure cover $M.$ Let us call them $B_1, B_2, \ldots$ (If there are only finitely many, we repeat the last one.)
 
 Let $K_1 = \overline{B_1}.$ If $K_j$ is already constructed, then it is compact and covered by the $B_i,$ so there is a number $n \geq j + 1$ with $K_j \subseteq B_1 \cup \ldots \cup B_n.$ Let
 
@@ -333,12 +333,12 @@ $$
 This is a finite union of compact sets, and so it is compact. The open set $B_1 \cup \ldots \cup B_n$ is contained in the interior of $K_{j+1},$ and so $K_j \subseteq \operatorname{int} K_{j+1}.$ Since $n \geq j + 1,$ the set $K_{j+1}$ contains $B_{j+1},$ and therefore the $K_j$ cover $M.$
 :::
 
-:::theorem{title="Existence of partitions of unity"}
+:::theorem{#theorem-existence-of-partitions-of-unity title="Existence of partitions of unity"}
 Let $M$ be a smooth manifold and let $(U_\alpha)_{\alpha \in I}$ be an open cover of $M.$ Then there is a smooth partition of unity subordinate to $(U_\alpha)_{\alpha \in I}.$
 :::
 
 :::proof
-**The rings.** Let $K_1 \subseteq K_2 \subseteq \ldots$ be as in the lemma, and let $K_j = \varnothing$ for $j \leq 0.$ For $j \geq 0$ let
+**The rings.** Let $K_1 \subseteq K_2 \subseteq \ldots$ be as in [](#lemma-exhaustion-by-compact-sets), and let $K_j = \varnothing$ for $j \leq 0.$ For $j \geq 0$ let
 
 $$
 \begin{aligned}
@@ -353,7 +353,7 @@ The set $R_j$ is a closed subset of $K_{j+1},$ so it is compact. The set $W_j$ i
 
 We do this for every $j$ and collect all these bump functions in one family $(\psi_i)_{i \in J}.$ For each $i$ we remember the index $\alpha(i)$ that we have chosen, so $\operatorname{supp} \psi_i \subseteq U_{\alpha(i)}.$ The family of supports is locally finite, because every point lies in some $W_j,$ and $W_j$ meets only the supports that come from $W_k$ with $|j - k| \leq 2.$ These are finitely many.
 
-**Dividing by the sum.** By the lemma on locally finite families, $\psi = \sum_i \psi_i$ is smooth. It is positive everywhere, because every point lies in some $R_j,$ and there at least one of the hills has the value $1.$ So the functions $\psi_i / \psi$ are smooth, and they add up to $1.$
+**Dividing by the sum.** By the [lemma on locally finite families](#lemma-locally-finite-families), $\psi = \sum_i \psi_i$ is smooth. It is positive everywhere, because every point lies in some $R_j,$ and there at least one of the hills has the value $1.$ So the functions $\psi_i / \psi$ are smooth, and they add up to $1.$
 
 **Sorting.** For $\alpha \in I$ let
 
@@ -361,7 +361,7 @@ $$
 \rho_\alpha = \sum_{i \, : \, \alpha(i) = \alpha} \frac{\psi_i}{\psi},
 $$
 
-where the empty sum is $0.$ These functions are smooth, they have values in $[0, 1],$ and they add up to $1.$ By the lemma on locally finite families, the support of $\rho_\alpha$ is contained in the union of the supports of the $\psi_i$ with $\alpha(i) = \alpha,$ and hence in $U_\alpha.$ Every $W_j$ meets the supports of only finitely many $\psi_i,$ and so it meets the supports of only finitely many $\rho_\alpha.$ So the family of supports is locally finite.
+where the empty sum is $0.$ These functions are smooth, they have values in $[0, 1],$ and they add up to $1.$ By the [lemma on locally finite families](#lemma-locally-finite-families), the support of $\rho_\alpha$ is contained in the union of the supports of the $\psi_i$ with $\alpha(i) = \alpha,$ and hence in $U_\alpha.$ Every $W_j$ meets the supports of only finitely many $\psi_i,$ and so it meets the supports of only finitely many $\rho_\alpha.$ So the family of supports is locally finite.
 :::
 
 This is where it pays off that $M$ is second countable. We used it to fill $M$ with countably many compact sets.
@@ -370,7 +370,7 @@ This is where it pays off that $M$ is second countable. We used it to fill $M$ w
 
 We can now solve many problems in the same way: solve them locally, and glue with a partition of unity. Here are two examples.
 
-:::corollary{title="Bump functions for closed sets"}
+:::corollary{#corollary-bump-functions-for-closed-sets title="Bump functions for closed sets"}
 Let $A \subseteq M$ be closed, and let $U \subseteq M$ be open with $A \subseteq U.$ Then there is a smooth function $\psi \colon M \to [0, 1]$ that is $1$ on $A$ and whose support is contained in $U.$
 :::
 
@@ -393,14 +393,14 @@ The second example is about functions that are only defined on a part of $M.$ Th
   />
 </picture>
 
-*Figure 8. The function $f$ is only defined on the golden interval. The product $\psi f$ is smooth on the whole line.*
+*Figure. The function $f$ is only defined on the golden interval. The product $\psi f$ is smooth on the whole line.*
 
 :::corollary{title="Extending smooth functions"}
 Let $A \subseteq M$ be closed, let $U \subseteq M$ be open with $A \subseteq U,$ and let $f \colon U \to \mathbb{R}$ be smooth. Then there is a smooth function $\tilde{f} \colon M \to \mathbb{R}$ with $\tilde{f} = f$ on $A$ and $\operatorname{supp} \tilde{f} \subseteq U.$
 :::
 
 :::proof
-Let $\psi$ be as in the last corollary. Define $\tilde{f} = \psi f$ on $U$ and $\tilde{f} = 0$ on $M \setminus \operatorname{supp} \psi.$ These two open sets cover $M,$ and on the overlap both definitions give $0.$ So $\tilde{f}$ is smooth, and it has the right properties.
+Let $\psi$ be as in [](#corollary-bump-functions-for-closed-sets). Define $\tilde{f} = \psi f$ on $U$ and $\tilde{f} = 0$ on $M \setminus \operatorname{supp} \psi.$ These two open sets cover $M,$ and on the overlap both definitions give $0.$ So $\tilde{f}$ is smooth, and it has the right properties.
 :::
 
 The set $A$ has to be closed. The function $f(x) = 1/x$ is smooth on $(0, \infty),$ but it cannot be extended to a smooth function on $\mathbb{R}.$ On the other hand, closed sets can be as wild as they like: one can show that *every* closed subset of $M$ is the set of zeros of a smooth function $M \to [0, \infty),$ see the second chapter of [[Lee13]](#lee13).
@@ -411,7 +411,7 @@ Later we will use partitions of unity for much more important things. With them 
 
 ## Outlook
 
-With bump functions we can change a smooth function far away from a point without changing it near the point. This sounds like a small technical trick, but it is the reason why the next definition works. In [Part 5](/blogcocan/posts/mathematics/smooth-manifolds/smooth-manifolds-5/) we ask what an arrow on a manifold is, if there is no space around the manifold in which it could live. We will see that a *tangent vector* is a way to differentiate functions.
+With bump functions we can change a smooth function far away from a point without changing it near the point. This sounds like a small technical trick, but it is the reason why the next definition works. In [](post:smooth-manifolds-5) we ask what an arrow on a manifold is, if there is no space around the manifold in which it could live. We will see that a *tangent vector* is a way to differentiate functions.
 
 ## Exercises
 

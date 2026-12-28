@@ -1,5 +1,6 @@
 import type { CollectionEntry } from "astro:content";
 import { formatTopicName } from "./getTopicTree";
+import { getPart } from "./references.mjs";
 
 type Post = Pick<CollectionEntry<"posts">, "id" | "data">;
 
@@ -29,9 +30,11 @@ export function postTitle({ id, data }: Post): PostTitle {
   const { title, subtitle } = data;
 
   // "Algebraic Topology - 7", perhaps with "(In Progress)" at the end
-  const numbered = title.match(/^(.+) - (\d+)( \(.+\))?$/);
+  const numbered = title.match(/^(.+) - (\d+(?:\.\d+)?)( \(.+\))?$/);
   if (numbered && subtitle) {
-    const [, series, part, note = ""] = numbered;
+    const [, series, order, note = ""] = numbered;
+    // Its place in the series, so that no number is missing or there twice
+    const part = getPart(id) ?? order;
     const name = `${subtitle}${note}`;
     const above = `${series} ${part}`;
 

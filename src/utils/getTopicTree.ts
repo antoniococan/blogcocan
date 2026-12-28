@@ -97,16 +97,22 @@ export function getSeriesSlug(post: Post): string {
 
 /**
  * Sorts a series from its first part to its last. Numbered posts come first,
- * in numeric order; the rest follow in the order they were published.
+ * in the order of the numbers in their titles; the rest follow in the order
+ * they were published. A folder can hold two series: then one follows the other.
  */
 export function sortForReading(posts: Post[]): Post[] {
-  const isNumbered = (post: Post) => /-\d+$/.test(post.id);
+  const numbered = (post: Post) =>
+    post.data.title.match(/^(.+) - (\d+(?:\.\d+)?)( \(.+\))?$/);
 
   return [...posts].sort((a, b) => {
-    if (isNumbered(a) !== isNumbered(b)) return isNumbered(a) ? -1 : 1;
-    if (isNumbered(a)) {
-      return a.id.localeCompare(b.id, "en", { numeric: true });
+    const [first, second] = [numbered(a), numbered(b)];
+    if (first && second) {
+      return (
+        first[1].localeCompare(second[1], "en") ||
+        Number(first[2]) - Number(second[2])
+      );
     }
+    if (first || second) return first ? -1 : 1;
     return a.data.pubDatetime.getTime() - b.data.pubDatetime.getTime();
   });
 }

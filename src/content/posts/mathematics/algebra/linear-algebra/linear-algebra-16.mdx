@@ -14,7 +14,7 @@ draft: false
 
 ## Introduction
 
-The simplest matrix an operator can have is a diagonal one, but not every operator has one. The shear $(x, y) \mapsto (x + y, y)$ from Part 14 has too few eigenvectors. The next best thing is an **upper-triangular** matrix, with zeros below the diagonal. In this post we show that such a matrix exists exactly when the minimal polynomial splits into linear factors. In particular, every operator on a finite-dimensional complex vector space has an upper-triangular matrix. We also show that the eigenvalues can be read off from the diagonal.
+The simplest matrix an operator can have is a diagonal one, but not every operator has one. The shear $(x, y) \mapsto (x + y, y)$ from [](post:linear-algebra-14) has too few eigenvectors. The next best thing is an **upper-triangular** matrix, with zeros below the diagonal. In this post we show that such a matrix exists exactly when the minimal polynomial splits into linear factors. In particular, every operator on a finite-dimensional complex vector space has an upper-triangular matrix. We also show that the eigenvalues can be read off from the diagonal.
 
 Throughout, $V$ is a finite-dimensional vector space over a field $\mathbb{F}$, with $n = \dim V \geq 1$, and $T \in \mathcal{L}(V)$.
 
@@ -58,11 +58,11 @@ with $V_k = \operatorname{span}(v_1, \dots, v_k)$. Such a chain is called a **fl
 
 ![A line span(v1) inside a plane span(v1, v2) in three-dimensional space; T maps v1 to a multiple Tv1 on the line and v2 to Tv2 in the plane, while v3 points out of the plane; beside it, an upper-triangular 3 by 3 matrix with λ1, λ2, λ3 on the diagonal](./linear-algebra-16-figures/upper-triangular-flag.svg)
 
-*Figure 1. An invariant flag in $\mathbb{R}^3$. $T$ maps the line $\operatorname{span}(v_1)$ into itself and the plane $\operatorname{span}(v_1, v_2)$ into itself. With respect to $v_1, v_2, v_3$, its matrix is upper-triangular.*
+*Figure. An invariant flag in $\mathbb{R}^3$. $T$ maps the line $\operatorname{span}(v_1)$ into itself and the plane $\operatorname{span}(v_1, v_2)$ into itself. With respect to $v_1, v_2, v_3$, its matrix is upper-triangular.*
 
 ## The Diagonal of an Upper-Triangular Matrix
 
-:::proposition{title="The diagonal entries kill T"}
+:::proposition{#proposition-the-diagonal-entries-kill-t title="The diagonal entries kill T"}
 Suppose $\mathcal{M}(T)$ is upper-triangular with respect to some basis, with diagonal $\lambda_1, \dots, \lambda_n$. Then
 
 $$
@@ -89,9 +89,9 @@ Suppose $\mathcal{M}(T)$ is upper-triangular with respect to some basis. Then th
 :::proof
 Let the diagonal be $\lambda_1, \dots, \lambda_n$.
 
-*Each $\lambda_k$ is an eigenvalue.* By the previous proof, $T - \lambda_k I$ maps $V_k$ into $V_{k - 1}$. Since $\dim V_k = k > k - 1 = \dim V_{k - 1}$, the restriction of $T - \lambda_k I$ to $V_k$ is not injective (Part 8). So $T - \lambda_k I$ is not injective, and $\lambda_k$ is an eigenvalue.
+*Each $\lambda_k$ is an eigenvalue.* By the previous proof, $T - \lambda_k I$ maps $V_k$ into $V_{k - 1}$. Since $\dim V_k = k > k - 1 = \dim V_{k - 1}$, the restriction of $T - \lambda_k I$ to $V_k$ is not injective ([](post:linear-algebra-8)). So $T - \lambda_k I$ is not injective, and $\lambda_k$ is an eigenvalue.
 
-*Every eigenvalue is some $\lambda_k$.* By the previous proposition, the polynomial $(z - \lambda_1) \cdots (z - \lambda_n)$ kills $T$, so the minimal polynomial divides it (Part 15). The eigenvalues are roots of the minimal polynomial, hence among $\lambda_1, \dots, \lambda_n$.
+*Every eigenvalue is some $\lambda_k$.* By [](#proposition-the-diagonal-entries-kill-t), the polynomial $(z - \lambda_1) \cdots (z - \lambda_n)$ kills $T$, so the minimal polynomial divides it ([](post:linear-algebra-15)). The eigenvalues are roots of the minimal polynomial, hence among $\lambda_1, \dots, \lambda_n$.
 :::
 
 :::corollary{title="Invertibility of upper-triangular matrices"}
@@ -129,7 +129,7 @@ $$
 U = \operatorname{im}(T - \lambda_m I).
 $$
 
-This subspace is invariant under $T$ (Part 15). Let $q = (z - \lambda_1) \cdots (z - \lambda_{m - 1})$. Every $u \in U$ has the form $u = (T - \lambda_m I)v$, so
+This subspace is invariant under $T$ ([](post:linear-algebra-15)). Let $q = (z - \lambda_1) \cdots (z - \lambda_{m - 1})$. Every $u \in U$ has the form $u = (T - \lambda_m I)v$, so
 
 $$
 q(T)u = q(T)(T - \lambda_m I)v = p(T)v = 0.
@@ -155,10 +155,10 @@ If $\mathbb{F} = \mathbb{C}$ (or any algebraically closed field), every operator
 :::
 
 :::proof
-By the fundamental theorem of algebra, every polynomial over $\mathbb{C}$ splits.
+By the [fundamental theorem of algebra](post:linear-algebra-15#theorem-fundamental-theorem-of-algebra), every polynomial over $\mathbb{C}$ splits.
 :::
 
-Note that, by the theorem on eigenvalues, the minimal polynomial splits if and only if all of its roots lie in $\mathbb{F}$, so these roots are exactly the eigenvalues of $T$.
+Note that, by the [theorem on eigenvalues](post:linear-algebra-15#theorem-eigenvalues-and-the-minimal-polynomial), the minimal polynomial splits if and only if all of its roots lie in $\mathbb{F}$, so these roots are exactly the eigenvalues of $T$.
 
 ## Examples
 
@@ -196,7 +196,7 @@ Over $\mathbb{F}_2$, the operator $T(x, y) = (y,\ x + y)$ has minimal polynomial
 
 ## What's Next
 
-In Part 17 we characterise the operators that have a **diagonal** matrix: those whose minimal polynomial splits into *distinct* linear factors. Equivalently, those for which $V$ is the direct sum of the eigenspaces.
+In [](post:linear-algebra-17) we characterise the operators that have a **diagonal** matrix: those whose minimal polynomial splits into *distinct* linear factors. Equivalently, those for which $V$ is the direct sum of the eigenspaces.
 
 ## Exercises
 
@@ -208,4 +208,4 @@ In Part 17 we characterise the operators that have a **diagonal** matrix: those 
 6. Give an operator on $\mathbb{R}^3$ that has an eigenvalue but no upper-triangular matrix.
 7. Suppose $\mathbb{F} = \mathbb{C}$ and $T^2$ has an eigenvalue $\mu$. Show that $T$ has an eigenvalue $\lambda$ with $\lambda^2 = \mu$.
 8. Which operators on $\mathbb{F}_2^2$ have an upper-triangular matrix? *Hint:* there are only a few possible minimal polynomials.
-9. **(Harder.)** Suppose $\mathbb{F} = \mathbb{C}$ and $S, T \in \mathcal{L}(V)$ commute. Show that there is a basis with respect to which both $\mathcal{M}(S)$ and $\mathcal{M}(T)$ are upper-triangular. *Hint:* first show that $S$ and $T$ have a common eigenvector, using Exercise 3 of Part 14.
+9. **(Harder.)** Suppose $\mathbb{F} = \mathbb{C}$ and $S, T \in \mathcal{L}(V)$ commute. Show that there is a basis with respect to which both $\mathcal{M}(S)$ and $\mathcal{M}(T)$ are upper-triangular. *Hint:* first show that $S$ and $T$ have a common eigenvector, using Exercise 3 of [](post:linear-algebra-14).

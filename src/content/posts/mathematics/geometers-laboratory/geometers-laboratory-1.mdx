@@ -25,13 +25,13 @@ import doublePointsStill from "./geometers-laboratory-1-figures/double-points.sv
 
 ## Introduction
 
-In [Part 0](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-0/) we have set up our laboratory and made a first experiment. The computer gave us an answer at once. But how does it do this? In this post we look inside the machine. We ask the simplest question that one can ask about an ideal, and we meet the tool that is behind almost every answer: the *Gröbner basis*.
+In [](post:geometers-laboratory-0) we have set up our laboratory and made a first experiment. The computer gave us an answer at once. But how does it do this? In this post we look inside the machine. We ask the simplest question that one can ask about an ideal, and we meet the tool that is behind almost every answer: the *Gröbner basis*.
 
 As always, we state the theorems without proof. They can be found in the book by Cox, Little and O'Shea [[CLO15]](#clo15), most of them in the second chapter, and the one about counting solutions in the fifth.
 
 ## The Question
 
-Take some equations, for example the circle and the hyperbola from Part 0:
+Take some equations, for example the circle and the hyperbola from [](post:geometers-laboratory-0):
 
 $$
 x^2 + y^2 = 5, \quad xy = 2.
@@ -70,7 +70,7 @@ In one variable, the division always begins with the highest power of $x.$ With 
   />
 </picture>
 
-*Figure 1. Two ways to put the monomials in order, from small to large.*
+*Figure. Two ways to put the monomials in order, from small to large.*
 
 :::definition{title="Monomial Order"}
 A *monomial order* is a total order on the monomials such that
@@ -222,7 +222,7 @@ Let us draw the monomials $x^a y^b$ as the points $(a, b)$ of a grid. Then the d
   />
 </picture>
 
-*Figure 2. The division of $f = y^4 - 5y^2 + 4$ by the three polynomials of the Gröbner basis. The dots are the monomials that occur.*
+*Figure. The division of $f = y^4 - 5y^2 + 4$ by the three polynomials of the Gröbner basis. The dots are the monomials that occur.*
 
 In every step the largest monomial is replaced by smaller ones, and so the journey must come to an end.
 
@@ -241,15 +241,15 @@ The same grid shows us something else. We mark all monomials that are multiples 
   />
 </picture>
 
-*Figure 3. The leading monomials form a staircase. Only $1,$ $x,$ $y$ and $y^2$ are not under it.*
+*Figure. The leading monomials form a staircase. Only $1,$ $x,$ $y$ and $y^2$ are not under it.*
 
-Only the four monomials $1, x, y$ and $y^2$ are not under the staircase. So every polynomial leaves a remainder of the form $a + bx + cy + dy^2.$ Four monomials, and in Part 0 we have found four solutions. This is not a coincidence.
+Only the four monomials $1, x, y$ and $y^2$ are not under the staircase. So every polynomial leaves a remainder of the form $a + bx + cy + dy^2.$ Four monomials, and in [](post:geometers-laboratory-0) we have found four solutions. This is not a coincidence.
 
 :::theorem{title="Counting solutions"}
 Let $I \subseteq \mathbb{C}[x_1, \ldots, x_n]$ be an ideal. The equations of $I$ have only finitely many solutions if and only if there are only finitely many monomials that are not multiples of a leading monomial of $I.$ In this case, their number is the number of solutions, counted with multiplicity.
 :::
 
-(*Counted with multiplicity* means, for example, that a point where a line touches a circle counts twice. We come back to this in [Part 6](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-6/).)
+(*Counted with multiplicity* means, for example, that a point where a line touches a circle counts twice. We come back to this in [](post:geometers-laboratory-6).)
 
 So the computer can count the solutions *without finding them*. This is what it does when we ask for the `degree` of such an ideal. The command `basis(R/I)` shows the monomials that are left.
 
@@ -270,7 +270,7 @@ With ideal membership, we can also let the computer prove theorems about triangl
   />
 </picture>
 
-*Figure 4. The three altitudes of a triangle.*
+*Figure. The three altitudes of a triangle.*
 
 *The three altitudes of a triangle meet in one point.* We choose coordinates such that the corners are $A = (0, 0),$ $B = (b, 0)$ and $C = (c, d).$ A point $(x, y)$ lies on the altitude through a corner if the line from this corner to the point is orthogonal to the opposite side. This gives three equations:
 
@@ -333,7 +333,7 @@ Everybody can check this by hand. The computer has found the proof, and we have 
   />
 </picture>
 
-*Figure 5. For $x^2 + y^2 = 4$ the circle only touches the hyperbola, and both points lie on the line $x = y.$*
+*Figure. For $x^2 + y^2 = 4$ the circle only touches the hyperbola, and both points lie on the line $x = y.$*
 
 Both points lie on the line $x = y.$ So the equation $x - y = 0$ is true for all solutions. But the computer says:
 
@@ -363,7 +363,7 @@ o5 = 0
 o5 : R
 ```
 
-The polynomial $x - y$ is not in the ideal, but its square is. Here the two points count twice, and the ideal remembers this, while the set of points does not. This is exactly what the Nullstellensatz from Part 0 says: a polynomial that is $0$ on all complex solutions is in the *radical* of the ideal, but perhaps not in the ideal itself. So we have to know what we are asking:
+The polynomial $x - y$ is not in the ideal, but its square is. Here the two points count twice, and the ideal remembers this, while the set of points does not. This is exactly what the [Nullstellensatz](post:geometers-laboratory-0#theorem-hilberts-nullstellensatz) from [](post:geometers-laboratory-0) says: a polynomial that is $0$ on all complex solutions is in the *radical* of the ideal, but perhaps not in the ideal itself. So we have to know what we are asking:
 
 - `f % I == 0` asks whether $f$ is in the ideal.
 - `f % radical I == 0` asks whether $f$ is $0$ at all complex solutions.
@@ -381,7 +381,7 @@ o2 = | y4-5y2+4 2x+y3-5y |
 o2 : Matrix R  <--- R
 ```
 
-The first element contains only $y,$ and it is our polynomial $f = y^4 - 5y^2 + 4.$ So we can solve it for $y$ and then find $x$ from the second element. This is very useful, and it is the topic of [the next post](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-2/). But it has a price. Here are two equations in three variables, first with the usual order and then with the lexicographic one. We ask for the number of polynomials in the Gröbner basis and for the length of the longest one.
+The first element contains only $y,$ and it is our polynomial $f = y^4 - 5y^2 + 4.$ So we can solve it for $y$ and then find $x$ from the second element. This is very useful, and it is the topic of [](post:geometers-laboratory-2). But it has a price. Here are two equations in three variables, first with the usual order and then with the lexicographic one. We ask for the number of polynomials in the Gröbner basis and for the length of the longest one.
 
 ```text
 i1 : R = QQ[x,y,z];
@@ -471,7 +471,7 @@ Use the staircase to count the solutions of $x^3 + y^2 = 1,$ $\; xy = 1.$ How ma
 
 All computations in this post were made with version 1.22 of Macaulay2.
 
-In [Part 2](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-2/) we use a monomial order to make variables disappear, and find the equations of curves and surfaces.
+In [](post:geometers-laboratory-2) we use a monomial order to make variables disappear, and find the equations of curves and surfaces.
 
 ## References
 

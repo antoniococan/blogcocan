@@ -28,7 +28,7 @@ A matrix is diagonal with respect to $v_1, \dots, v_n$ exactly when $Tv_k = \lam
 
 ![A grid built on two eigenvectors v1 and v2, and its image under T: the grid is stretched by 2 along v1 and squashed by one half along v2, so each cell keeps its directions](./linear-algebra-17-figures/diagonalisation-grid.svg)
 
-*Figure 1. A diagonalisable operator, viewed in a basis of eigenvectors $v_1, v_2$. $T$ stretches the $v_1$ direction by $2$ and the $v_2$ direction by $\tfrac12$. The grid of parallelograms built on $v_1, v_2$ is mapped to a grid with the same directions. In this basis, $\mathcal{M}(T) = \begin{pmatrix} 2 & 0 \\ 0 & \tfrac12 \end{pmatrix}$.*
+*Figure. A diagonalisable operator, viewed in a basis of eigenvectors $v_1, v_2$. $T$ stretches the $v_1$ direction by $2$ and the $v_2$ direction by $\tfrac12$. The grid of parallelograms built on $v_1, v_2$ is mapped to a grid with the same directions. In this basis, $\mathcal{M}(T) = \begin{pmatrix} 2 & 0 \\ 0 & \tfrac12 \end{pmatrix}$.*
 
 :::example
 Let $T(x, y) = (41x + 7y,\ -20x + 74y)$ on $\mathbb{R}^2$. Its matrix in the standard basis is not very illuminating. But
@@ -42,13 +42,13 @@ so with respect to the basis $(1, 4), (7, 5)$, the matrix of $T$ is $\begin{pmat
 
 :::examples{title="Non-examples"}
 - The shear $(x, y) \mapsto (x + y, y)$ has only the eigenvalue $1$, and its eigenspace is the $x$-axis. There are not enough eigenvectors to form a basis.
-- The rotation of $\mathbb{R}^2$ by $90^\circ$ has no eigenvectors at all over $\mathbb{R}$. Over $\mathbb{C}$, it is diagonalisable (Part 16).
+- The rotation of $\mathbb{R}^2$ by $90^\circ$ has no eigenvectors at all over $\mathbb{R}$. Over $\mathbb{C}$, it is diagonalisable ([](post:linear-algebra-16)).
 - A nonzero operator $N$ with $N^2 = 0$ is never diagonalisable. Its only eigenvalue is $0$, so a diagonal matrix for it would be the zero matrix.
 :::
 
 ## Conditions in Terms of Eigenspaces
 
-Recall from Part 14 that $E(\lambda, T) = \ker(T - \lambda I)$, and that the sum of the eigenspaces for distinct eigenvalues is always direct.
+Recall from [](post:linear-algebra-14) that $E(\lambda, T) = \ker(T - \lambda I)$, and that the sum of the eigenspaces for distinct eigenvalues is always direct.
 
 :::theorem{title="Conditions for diagonalisability"}
 Let $\lambda_1, \dots, \lambda_m$ be the distinct eigenvalues of $T$. The following are equivalent:
@@ -60,16 +60,16 @@ Let $\lambda_1, \dots, \lambda_m$ be the distinct eigenvalues of $T$. The follow
 :::
 
 :::proof
-(1 ⇔ 2) This is the remark before Figure 1.
+(1 ⇔ 2) This is the remark before [](#figure-diagonalisation-grid).
 
-(2 ⇒ 3) Every vector is a combination of eigenvectors, so $V$ is the sum of the eigenspaces. The sum is direct by Part 14.
+(2 ⇒ 3) Every vector is a combination of eigenvectors, so $V$ is the sum of the eigenspaces. The sum is direct by [](post:linear-algebra-14).
 
-(3 ⇒ 4) The dimension of a direct sum is the sum of the dimensions (Part 6).
+(3 ⇒ 4) The dimension of a direct sum is the sum of the dimensions ([](post:linear-algebra-6)).
 
-(4 ⇒ 2) Choose a basis of each $E(\lambda_k, T)$ and put them together. This list has length $n$, and it is linearly independent: the sum of the eigenspaces is direct, so a linear combination equal to $0$ has each eigenspace-part equal to $0$, and then all coefficients vanish. A linearly independent list of length $n$ is a basis (Part 6), and it consists of eigenvectors.
+(4 ⇒ 2) Choose a basis of each $E(\lambda_k, T)$ and put them together. This list has length $n$, and it is linearly independent: the sum of the eigenspaces is direct, so a linear combination equal to $0$ has each eigenspace-part equal to $0$, and then all coefficients vanish. A linearly independent list of length $n$ is a basis ([](post:linear-algebra-6)), and it consists of eigenvectors.
 :::
 
-:::corollary{title="Enough distinct eigenvalues"}
+:::corollary{#corollary-enough-distinct-eigenvalues title="Enough distinct eigenvalues"}
 If $T$ has $n = \dim V$ distinct eigenvalues, then $T$ is diagonalisable.
 :::
 
@@ -77,13 +77,13 @@ If $T$ has $n = \dim V$ distinct eigenvalues, then $T$ is diagonalisable.
 Each of the $n$ eigenspaces has dimension at least $1$, and their dimensions add up to at most $n$. So each has dimension $1$, and condition (4) holds.
 :::
 
-For example, an upper-triangular matrix with distinct diagonal entries is diagonalisable. The converse of the corollary is false: the identity is diagonal but has only one eigenvalue.
+For example, an upper-triangular matrix with distinct diagonal entries is diagonalisable. The converse of [](#corollary-enough-distinct-eigenvalues) is false: the identity is diagonal but has only one eigenvalue.
 
 ## The Minimal Polynomial Criterion
 
-For upper-triangular matrices, the minimal polynomial had to split (Part 16). For diagonal ones, it must split *with no repeated factor*.
+For upper-triangular matrices, the minimal polynomial had to split ([](post:linear-algebra-16)). For diagonal ones, it must split *with no repeated factor*.
 
-:::lemma{title="Kernel of a product"}
+:::lemma{#lemma-kernel-of-a-product title="Kernel of a product"}
 For $S, T \in \mathcal{L}(V)$,
 
 $$
@@ -110,9 +110,9 @@ for some *distinct* $\lambda_1, \dots, \lambda_m \in \mathbb{F}$.
 :::
 
 :::proof
-(⇒) Suppose $V$ has a basis of eigenvectors, and let $\lambda_1, \dots, \lambda_m$ be the distinct eigenvalues. Let $q = (z - \lambda_1) \cdots (z - \lambda_m)$. For each basis vector $v$, with eigenvalue $\lambda_k$, the factor $T - \lambda_k I$ kills $v$. The factors commute, so $q(T)v = 0$. Hence $q(T) = 0$, and the minimal polynomial divides $q$. Since every eigenvalue is a root of the minimal polynomial (Part 15), the minimal polynomial is exactly $q$.
+(⇒) Suppose $V$ has a basis of eigenvectors, and let $\lambda_1, \dots, \lambda_m$ be the distinct eigenvalues. Let $q = (z - \lambda_1) \cdots (z - \lambda_m)$. For each basis vector $v$, with eigenvalue $\lambda_k$, the factor $T - \lambda_k I$ kills $v$. The factors commute, so $q(T)v = 0$. Hence $q(T) = 0$, and the minimal polynomial divides $q$. Since every eigenvalue is a root of the minimal polynomial ([](post:linear-algebra-15)), the minimal polynomial is exactly $q$.
 
-(⇐) Suppose the minimal polynomial is $p = (z - \lambda_1) \cdots (z - \lambda_m)$ with distinct $\lambda_k$. These are exactly the eigenvalues of $T$ (Part 15). Since $p(T) = 0$, applying the lemma $m - 1$ times gives
+(⇐) Suppose the minimal polynomial is $p = (z - \lambda_1) \cdots (z - \lambda_m)$ with distinct $\lambda_k$. These are exactly the eigenvalues of $T$ ([](post:linear-algebra-15)). Since $p(T) = 0$, applying [](#lemma-kernel-of-a-product) $m - 1$ times gives
 
 $$
 n = \dim \ker p(T) \leq \dim \ker(T - \lambda_1 I) + \dots + \dim \ker(T - \lambda_m I) = \sum_{k = 1}^m \dim E(\lambda_k, T).
@@ -123,7 +123,7 @@ The sum of the eigenspaces is direct, so the right-hand side is also at most $n$
 
 This criterion is very useful, because it can often be checked without finding any eigenvectors.
 
-:::examples
+:::examples{#examples-diagonalisable-operators}
 - **Projections.** If $P^2 = P$, the minimal polynomial divides $z(z - 1)$, which has distinct roots. So every projection is diagonalisable, with eigenvalues among $0, 1$.
 - **Involutions.** If $T^2 = I$ and $2 \neq 0$ in $\mathbb{F}$, the minimal polynomial divides $z^2 - 1 = (z - 1)(z + 1)$, which has distinct roots since $1 \neq -1$. So $T$ is diagonalisable. Over $\mathbb{F}_2$ this fails: $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ satisfies $T^2 = I$ but is not diagonalisable.
 - **Finite fields.** Over $\mathbb{F}_p$, if $T^p = T$, then $T$ is diagonalisable. Indeed, every $a \in \mathbb{F}_p$ satisfies $a^p = a$ (Fermat's little theorem), so $z^p - z = \prod_{a \in \mathbb{F}_p} (z - a)$, with distinct roots.
@@ -131,19 +131,19 @@ This criterion is very useful, because it can often be checked without finding a
 - **Nilpotent operators.** If $N^k = 0$ and $N \neq 0$, the minimal polynomial is a power $z^j$ with $j \geq 2$, so $N$ is not diagonalisable.
 :::
 
-:::corollary{title="Restrictions of diagonalisable operators"}
+:::corollary{#corollary-restrictions-of-diagonalisable-operators title="Restrictions of diagonalisable operators"}
 If $T$ is diagonalisable and $U$ is invariant under $T$, then $T|_U$ is diagonalisable.
 :::
 
 :::proof
-The minimal polynomial of $T|_U$ divides that of $T$ (Part 15), so it is also a product of distinct linear factors.
+The minimal polynomial of $T|_U$ divides that of $T$ ([](post:linear-algebra-15)), so it is also a product of distinct linear factors.
 :::
 
 This corollary is not obvious from the eigenvector point of view: a basis of eigenvectors of $V$ need not contain a basis of $U$.
 
 ## Diagonalising Matrices
 
-For a matrix $A \in M_n(\mathbb{F})$, "diagonalisable" means that the operator $x \mapsto Ax$ is diagonalisable. In matrix language (Part 10), this says $A$ is similar to a diagonal matrix.
+For a matrix $A \in M_n(\mathbb{F})$, "diagonalisable" means that the operator $x \mapsto Ax$ is diagonalisable. In matrix language ([](post:linear-algebra-10)), this says $A$ is similar to a diagonal matrix.
 
 :::proposition{title="Diagonalising a matrix"}
 $A \in M_n(\mathbb{F})$ is diagonalisable if and only if there is an invertible $Q$ and a diagonal $D$ with
@@ -156,7 +156,7 @@ In that case, the columns of $Q$ are eigenvectors of $A$, and the diagonal entri
 :::
 
 :::proof
-If $v_1, \dots, v_n$ is a basis of eigenvectors with $Av_k = \lambda_k v_k$, let $Q$ have columns $v_1, \dots, v_n$ and let $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$. Then $Q$ is the change-of-basis matrix from the eigenbasis to the standard basis, so $Q^{-1}AQ = D$ by Part 10. Conversely, if $AQ = QD$, comparing columns gives $Av_k = \lambda_k v_k$ for the columns $v_k$ of $Q$, which form a basis since $Q$ is invertible.
+If $v_1, \dots, v_n$ is a basis of eigenvectors with $Av_k = \lambda_k v_k$, let $Q$ have columns $v_1, \dots, v_n$ and let $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$. Then $Q$ is the change-of-basis matrix from the eigenbasis to the standard basis, so $Q^{-1}AQ = D$ by [](post:linear-algebra-10). Conversely, if $AQ = QD$, comparing columns gives $Av_k = \lambda_k v_k$ for the columns $v_k$ of $Q$, which form a basis since $Q$ is invertible.
 :::
 
 The main practical benefit is that powers become easy:
@@ -214,7 +214,7 @@ Let $S, T \in \mathcal{L}(V)$ be diagonalisable. Then there is a basis of $V$ wi
 :::proof
 (⇒) Diagonal matrices commute, and $\mathcal{M}(ST) = \mathcal{M}(S)\mathcal{M}(T)$.
 
-(⇐) Since $S$ is diagonalisable, $V = E(\lambda_1, S) \oplus \dots \oplus E(\lambda_m, S)$. Each $E(\lambda_k, S)$ is invariant under $T$: if $Sv = \lambda_k v$, then $S(Tv) = T(Sv) = \lambda_k Tv$. By the corollary on restrictions, $T|_{E(\lambda_k, S)}$ is diagonalisable, so each $E(\lambda_k, S)$ has a basis of eigenvectors of $T$. These vectors are also eigenvectors of $S$, since they lie in an eigenspace of $S$. Putting these bases together gives a basis of $V$ consisting of common eigenvectors of $S$ and $T$.
+(⇐) Since $S$ is diagonalisable, $V = E(\lambda_1, S) \oplus \dots \oplus E(\lambda_m, S)$. Each $E(\lambda_k, S)$ is invariant under $T$: if $Sv = \lambda_k v$, then $S(Tv) = T(Sv) = \lambda_k Tv$. By the [corollary on restrictions](#corollary-restrictions-of-diagonalisable-operators), $T|_{E(\lambda_k, S)}$ is diagonalisable, so each $E(\lambda_k, S)$ has a basis of eigenvectors of $T$. These vectors are also eigenvectors of $S$, since they lie in an eigenspace of $S$. Putting these bases together gives a basis of $V$ consisting of common eigenvectors of $S$ and $T$.
 :::
 
 ## What's Next
@@ -231,5 +231,5 @@ This finishes the arc on eigenvalues. In Part 18 we start studying **inner produ
 6. Suppose $T$ has $n$ distinct eigenvalues and $ST = TS$. Show that $S$ is diagonalisable, and in fact that $S$ is a polynomial in $T$.
 7. Solve the recurrence $a_{k + 2} = a_{k + 1} + 2a_k$, $a_0 = 0$, $a_1 = 1$, by diagonalising a $2 \times 2$ matrix.
 8. Is differentiation diagonalisable on $\operatorname{span}(e^x, e^{2x}, e^{3x})$? On $\operatorname{span}(e^x, xe^x)$?
-9. Suppose $T$ is diagonalisable. Show that the trace of $T$ (Part 10) equals $\sum_k (\dim E(\lambda_k, T))\,\lambda_k$.
-10. Show that over $\mathbb{F}_2$, the operator $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ satisfies $T^2 = I$ but is not diagonalisable. Why doesn't this contradict the example on involutions?
+9. Suppose $T$ is diagonalisable. Show that the trace of $T$ ([](post:linear-algebra-10)) equals $\sum_k (\dim E(\lambda_k, T))\,\lambda_k$.
+10. Show that over $\mathbb{F}_2$, the operator $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ satisfies $T^2 = I$ but is not diagonalisable. Why doesn't this contradict the [example on involutions](#examples-diagonalisable-operators)?

@@ -23,7 +23,7 @@ import eyeStill from "./geometers-laboratory-3-figures/eye.svg";
 
 ## Introduction
 
-At the end of [Part 2](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-2/) something went wrong. We wanted the equation of a surface, and the computer gave us this surface *and* a plane. We could see the two pieces because the polynomial had two factors.
+At the end of [](post:geometers-laboratory-2) something went wrong. We wanted the equation of a surface, and the computer gave us this surface *and* a plane. We could see the two pieces because the polynomial had two factors.
 
 But what if there is more than one equation? In this post we learn how to take a figure apart into its pieces, how to throw away a piece that we do not want, and what the pieces of a machine mean. As always, we state the theorems without proof. They can be found in the fourth chapter of the book by Cox, Little and O'Shea [[CLO15]](#clo15).
 
@@ -50,7 +50,7 @@ Which points lie on both of them?
   />
 </picture>
 
-*Figure 1. The surfaces $z = xy$ and $xz = y^2,$ and the points that lie on both of them.*
+*Figure. The surfaces $z = xy$ and $xz = y^2,$ and the points that lie on both of them.*
 
 In the picture we see two pieces, a straight line and a curve that touches it. *How can we find the equations of each piece?*
 
@@ -66,7 +66,7 @@ $$
 y \, (x^2 - y) = 0.
 $$
 
-If $y = 0,$ then also $z = xy = 0,$ and this is the line. If $y = x^2,$ then $z = x^3,$ and this is the curve $(t, t^2, t^3).$ It is the *twisted cubic*, which we have already seen in [Part 0](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-0/). So there are factors, but they were hidden in the ideal. We want the computer to find them.
+If $y = 0,$ then also $z = xy = 0,$ and this is the line. If $y = x^2,$ then $z = x^3,$ and this is the curve $(t, t^2, t^3).$ It is the *twisted cubic*, which we have already seen in [](post:geometers-laboratory-0). So there are factors, but they were hidden in the ideal. We want the computer to find them.
 
 ## The Theory We Need
 
@@ -156,7 +156,7 @@ o4 = ideal (y  - x*z, x*y - z, x  - y)
 o4 : Ideal of R
 ```
 
-The line is gone. And now we can also repair the experiment from Part 2 in a nicer way. There, the wrong plane came from the forbidden values $s = 0$ and $t = 0.$ So we remove everything with $st = 0$ *before* we eliminate:
+The line is gone. And now we can also repair the experiment from [](post:geometers-laboratory-2) in a nicer way. There, the wrong plane came from the forbidden values $s = 0$ and $t = 0.$ So we remove everything with $st = 0$ *before* we eliminate:
 
 ```text
 i1 : R = QQ[s,t,x,y,z];
@@ -173,7 +173,7 @@ o3 = ideal(x y - z )
 o3 : Ideal of R
 ```
 
-This is the right equation $x^2 y = z^3.$ The trick with the extra variable $u$ in Part 2 did the same thing: it is one way to calculate a saturation.
+This is the right equation $x^2 y = z^3.$ The trick with the extra variable $u$ in [](post:geometers-laboratory-2) did the same thing: it is one way to calculate a saturation.
 
 ## What We See
 
@@ -192,7 +192,7 @@ What are pieces good for? Let us look at a small machine. It has four rods. The 
   />
 </picture>
 
-*Figure 2. The same machine in its two modes.*
+*Figure. The same machine in its two modes.*
 
 It has two *modes*. In the first one, the rods form a parallelogram, and both cranks turn in the same direction. In the second one, the long rods cross, and the cranks turn against each other. Can the computer find these modes?
 
@@ -253,7 +253,7 @@ There are exactly two such positions. The first one is $(x, y) = (1, 0)$ and $(u
 
 ## What Decompose Forgets
 
-The command `decompose` finds the pieces as sets. But we know from Part 1 that an ideal knows more than its zeros. What can get lost? We take a line and a point next to it, and let the point move towards the line.
+The command `decompose` finds the pieces as sets. But we know from [](post:geometers-laboratory-1) that an ideal knows more than its zeros. What can get lost? We take a line and a point next to it, and let the point move towards the line.
 
 {/* Moves, except for readers who have switched animations off */}
 
@@ -268,7 +268,7 @@ The command `decompose` finds the pieces as sets. But we know from Part 1 that a
   />
 </picture>
 
-*Figure 3. The ideal $(x) \cap (x - e, \, y)$ describes a line and a point. What remains for $e = 0$?*
+*Figure. The ideal $(x) \cap (x - e, \, y)$ describes a line and a point. What remains for $e = 0$?*
 
 For $e \neq 0,$ the ideal of the line $x = 0$ together with the point $(e, 0)$ is
 
@@ -307,7 +307,7 @@ An ideal $Q \neq (1)$ is *primary* if $fg \in Q$ implies $f \in Q$ or $g^m \in Q
 
 These ideals play the role of the *powers* of primes. If $Q$ is primary, then its radical $\sqrt{Q}$ is prime.
 
-:::theorem{title="Lasker and Noether"}
+:::theorem{#theorem-lasker-and-noether title="Lasker and Noether"}
 Every ideal $I \neq (1)$ of $k[x_1, \ldots, x_n]$ is an intersection of finitely many primary ideals,
 
 $$
@@ -323,7 +323,7 @@ In our example the radicals are $(x)$ and $(x, y).$ The first one is a minimal p
 
 ## What Can Go Wrong
 
-**The hidden parts are not unique.** The theorem says only that the *radicals* are unique. The embedded part itself can look different:
+**The hidden parts are not unique.** [](#theorem-lasker-and-noether) says only that the *radicals* are unique. The embedded part itself can look different:
 
 ```text
 i1 : R = QQ[x,y];
@@ -358,7 +358,7 @@ Both are correct. So if your computer and your friend's computer do not agree, p
   />
 </picture>
 
-*Figure 4. The curves $y^2 = x^3 - x$ and $x^4 = 2y^2.$*
+*Figure. The curves $y^2 = x^3 - x$ and $x^4 = 2y^2.$*
 
 ```text
 i1 : R = QQ[x,y];
@@ -468,7 +468,7 @@ Show by hand that $(x) \cap (x^2, y) = (x^2, xy).$ (*Hint*: a polynomial is in a
 
 All computations in this post were made with version 1.22 of Macaulay2.
 
-In [Part 4](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-4/) we measure the pieces: which dimension do they have, and which degree?
+In [](post:geometers-laboratory-4) we measure the pieces: which dimension do they have, and which degree?
 
 ## References
 
