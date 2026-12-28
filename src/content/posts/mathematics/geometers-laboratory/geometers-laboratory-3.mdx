@@ -1,0 +1,470 @@
+---
+title: "The Geometer’s Laboratory - 3"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T12:00:00+02:00
+description: "What are the pieces? Prime ideals, a machine with two modes, and a point that hides inside a line."
+tags:
+  - mathematics
+  - algebraic-geometry
+  - macaulay2
+featured: false
+draft: false
+---
+
+import twoSurfaces from "./geometers-laboratory-3-figures/two-surfaces-moving.svg";
+import twoSurfacesStill from "./geometers-laboratory-3-figures/two-surfaces.svg";
+import linkage from "./geometers-laboratory-3-figures/linkage-moving.svg";
+import linkageStill from "./geometers-laboratory-3-figures/linkage.svg";
+import embedded from "./geometers-laboratory-3-figures/embedded-moving.svg";
+import embeddedStill from "./geometers-laboratory-3-figures/embedded.svg";
+import eye from "./geometers-laboratory-3-figures/eye-moving.svg";
+import eyeStill from "./geometers-laboratory-3-figures/eye.svg";
+
+## Introduction
+
+At the end of [Part 2](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-2/) something went wrong. We wanted the equation of a surface, and the computer gave us this surface *and* a plane. We could see the two pieces because the polynomial had two factors.
+
+But what if there is more than one equation? In this post we learn how to take a figure apart into its pieces, how to throw away a piece that we do not want, and what the pieces of a machine mean. As always, we state the theorems without proof. They can be found in the fourth chapter of the book by Cox, Little and O'Shea [[CLO15]](#clo15).
+
+## The Question
+
+Let us take two surfaces, a saddle and a cone:
+
+$$
+z = xy, \quad xz = y^2.
+$$
+
+Which points lie on both of them?
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoSurfacesStill.src} />
+  <img
+    src={twoSurfaces.src}
+    alt="On the left a saddle and a cone cut through each other. On the right the points that they have in common: a straight line and a twisted curve that touch at the origin"
+    width="720"
+    height="350"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. The surfaces $z = xy$ and $xz = y^2,$ and the points that lie on both of them.*
+
+In the picture we see two pieces, a straight line and a curve that touches it. *How can we find the equations of each piece?*
+
+## A Guess
+
+With one equation, we know what to do: we factor. For example, $x^2 - y^2 = (x - y)(x + y),$ and so the equation $x^2 - y^2 = 0$ describes two lines.
+
+So let us factor our two polynomials $z - xy$ and $xz - y^2.$ But neither of them has any factors! Each of the two surfaces is only one piece. The pieces appear when we take both equations *together*.
+
+By hand, we can put $z = xy$ into the second equation. This gives $x^2 y - y^2 = 0,$ and now we can factor:
+
+$$
+y \, (x^2 - y) = 0.
+$$
+
+If $y = 0,$ then also $z = xy = 0,$ and this is the line. If $y = x^2,$ then $z = x^3,$ and this is the curve $(t, t^2, t^3).$ So there are factors, but they were hidden in the ideal. We want the computer to find them.
+
+## The Theory We Need
+
+First we have to say what a piece is. The line and the curve in our picture cannot be taken apart any further.
+
+:::definition{title="Irreducible Set"}
+A nonempty set $V \subseteq \mathbb{C}^n$ that is described by polynomial equations is *irreducible* if it is not the union of two smaller sets that are also described by polynomial equations.
+:::
+
+:::theorem{title="Decomposition into pieces"}
+Every set $V \subseteq \mathbb{C}^n$ that is described by polynomial equations is a union of finitely many irreducible sets,
+
+$$
+V = V_1 \cup \cdots \cup V_s,
+$$
+
+such that none of them contains another one. The sets $V_1, \ldots, V_s$ are unique up to their order.
+:::
+
+They are called the *irreducible components* of $V.$ This is like the prime factors of a number, and in algebra there are indeed primes behind it. An ideal $P \neq (1)$ is *prime* if $fg \in P$ implies $f \in P$ or $g \in P.$
+
+:::theorem{title="Pieces are prime ideals"}
+A set $V$ that is described by polynomial equations is irreducible if and only if the ideal of all polynomials that are $0$ on $V$ is prime. If $I \subseteq \mathbb{C}[x_1, \ldots, x_n]$ is an ideal, then the components of its zero set belong to the *minimal primes* $P_1, \ldots, P_s$ of $I,$ that is, the smallest prime ideals that contain $I.$ They satisfy
+
+$$
+\sqrt{I} = P_1 \cap \cdots \cap P_s.
+$$
+:::
+
+So our task is to find the minimal primes of an ideal. This is hard work by hand, but the computer has a command for it.
+
+## The Computation
+
+The command is `decompose`. It gives us a list, and `netList` prints it nicely with one ideal in each box.
+
+```text
+i1 : R = QQ[x,y,z];
+
+i2 : I = ideal(z - x*y, x*z - y^2);
+
+o2 : Ideal of R
+
+i3 : netList decompose I
+
+     +---------------------------------+
+o3 = |ideal (z, y)                     |
+     +---------------------------------+
+     |        2                  2     |
+     |ideal (y  - x*z, x*y - z, x  - y)|
+     +---------------------------------+
+```
+
+The first piece is the line $y = z = 0.$ The second one is our curve, and it comes with three equations. The new one is $x^2 = y,$ the factor that we found by hand. Neither of our two surfaces knew it alone.
+
+## Taking a Piece Away
+
+Often we already know a piece, and we do not want it. For example, we know that the line lies on both surfaces, and we ask what else there is. This is like division: the number $12$ without all its factors $2$ is $3.$
+
+:::definition{title="Saturation"}
+Let $I$ and $J$ be ideals of $k[x_1, \ldots, x_n].$ The *saturation* $I : J^\infty$ consists of all polynomials $f$ such that for every $g \in J$ there is a number $m$ with $f g^m \in I.$
+:::
+
+:::theorem{title="Saturation removes a piece"}
+Let $I$ and $J$ be ideals of $\mathbb{C}[x_1, \ldots, x_n].$ The zero set of $I : J^\infty$ is the Zariski closure of the points that are zeros of $I$ but not zeros of $J.$
+:::
+
+So the pieces inside the zero set of $J$ disappear, and all other pieces stay. For our surfaces this means:
+
+```text
+i1 : R = QQ[x,y,z];
+
+i2 : I = ideal(z - x*y, x*z - y^2);
+
+o2 : Ideal of R
+
+i3 : L = ideal(y, z);
+
+o3 : Ideal of R
+
+i4 : saturate(I, L)
+
+             2                  2
+o4 = ideal (y  - x*z, x*y - z, x  - y)
+
+o4 : Ideal of R
+```
+
+The line is gone. And now we can also repair the experiment from Part 2 in a nicer way. There, the wrong plane came from the forbidden values $s = 0$ and $t = 0.$ So we remove everything with $st = 0$ *before* we eliminate:
+
+```text
+i1 : R = QQ[s,t,x,y,z];
+
+i2 : I = ideal(t*x - s^2, s*y - t^2, z - s);
+
+o2 : Ideal of R
+
+i3 : eliminate({s,t}, saturate(I, ideal(s*t)))
+
+            2     3
+o3 = ideal(x y - z )
+
+o3 : Ideal of R
+```
+
+This is the right equation $x^2 y = z^3.$ The trick with the extra variable $u$ in Part 2 did the same thing: it is one way to calculate a saturation.
+
+## What We See
+
+What are pieces good for? Let us look at a small machine. It has four rods. The lower rod is fixed and has the length $2,$ the rods on the left and on the right have the length $1,$ and the upper rod has the length $2$ again. How can it move?
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={linkageStill.src} />
+  <img
+    src={linkage.src}
+    alt="Two copies of a machine with four rods. On the left both cranks turn in the same direction and the rods form a parallelogram. On the right the cranks turn against each other and the long rods cross"
+    width="720"
+    height="294"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. The same machine in its two modes.*
+
+It has two *modes*. In the first one, the rods form a parallelogram, and both cranks turn in the same direction. In the second one, the long rods cross, and the cranks turn against each other. Can the computer find these modes?
+
+The fixed joints are $(0, 0)$ and $(2, 0),$ and the moving joints are $(x, y)$ and $(u, v).$ The lengths of the three moving rods give us three equations in four variables:
+
+$$
+\begin{aligned}
+x^2 + y^2 &= 1, \\
+(u - 2)^2 + v^2 &= 1, \\
+(x - u)^2 + (y - v)^2 &= 4.
+\end{aligned}
+$$
+
+```text
+i1 : R = QQ[x,y,u,v];
+
+i2 : I = ideal(x^2 + y^2 - 1, (u-2)^2 + v^2 - 1, (x-u)^2 + (y-v)^2 - 4);
+
+o2 : Ideal of R
+
+i3 : D = decompose I;
+
+i4 : #D
+
+o4 = 2
+
+i5 : D_0
+
+                               2    2
+o5 = ideal (y - v, x - u + 2, u  + v  - 4u + 3)
+
+o5 : Ideal of R
+```
+
+The solutions have two pieces, one for each mode! In the first one we read $y = v$ and $u = x + 2.$ This says that the upper rod is always parallel to the lower one, and so this is the parallelogram. The second piece must be the other mode. (Its equations are a bit longer, and so we do not print them.)
+
+Can the machine change from one mode to the other? For this it has to be in a position that belongs to both pieces. The common zeros of two ideals are the zeros of their *sum*:
+
+```text
+i1 : R = QQ[x,y,u,v];
+
+i2 : I = ideal(x^2 + y^2 - 1, (u-2)^2 + v^2 - 1, (x-u)^2 + (y-v)^2 - 4);
+
+o2 : Ideal of R
+
+i3 : D = decompose I;
+
+i4 : netList decompose(D_0 + D_1)
+
+     +--------------------------+
+o4 = |ideal (v, u - 3, y, x - 1)|
+     +--------------------------+
+     |ideal (v, u - 1, y, x + 1)|
+     +--------------------------+
+```
+
+There are exactly two such positions. The first one is $(x, y) = (1, 0)$ and $(u, v) = (3, 0),$ and the second one is $(x, y) = (-1, 0)$ and $(u, v) = (1, 0).$ In both of them, all rods lie on one line. So when the machine is flat, a small push decides how it goes on. Engineers have to know such positions, and we have found them without building anything.
+
+## What Decompose Forgets
+
+The command `decompose` finds the pieces as sets. But we know from Part 1 that an ideal knows more than its zeros. What can get lost? We take a line and a point next to it, and let the point move towards the line.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={embeddedStill.src} />
+  <img
+    src={embedded.src}
+    alt="A point moves along the horizontal axis until it falls into a vertical line. There a small horizontal arrow remains"
+    width="720"
+    height="340"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. The ideal $(x) \cap (x - e, \, y)$ describes a line and a point. What remains for $e = 0$?*
+
+For $e \neq 0,$ the ideal of the line $x = 0$ together with the point $(e, 0)$ is
+
+$$
+(x) \cap (x - e, \, y) = (x^2 - ex, \; xy).
+$$
+
+For $e = 0$ this becomes $(x^2, xy).$ Its zeros are only the line. But the ideal is not $(x),$ because $x$ itself is not in it. The ideal still remembers the point.
+
+```text
+i1 : R = QQ[x,y];
+
+i2 : I = ideal(x^2, x*y);
+
+o2 : Ideal of R
+
+i3 : decompose I
+
+o3 = {ideal x}
+
+o3 : List
+
+i4 : primaryDecomposition I
+
+                          2
+o4 = {ideal x, ideal (y, x )}
+
+o4 : List
+```
+
+With `decompose` we see only the line. With `primaryDecomposition` there is a second part. Let us say what kind of parts these are.
+
+:::definition{title="Primary Ideal"}
+An ideal $Q \neq (1)$ is *primary* if $fg \in Q$ implies $f \in Q$ or $g^m \in Q$ for some $m \geq 1.$
+:::
+
+These ideals play the role of the *powers* of primes. If $Q$ is primary, then its radical $\sqrt{Q}$ is prime.
+
+:::theorem{title="Lasker and Noether"}
+Every ideal $I \neq (1)$ of $k[x_1, \ldots, x_n]$ is an intersection of finitely many primary ideals,
+
+$$
+I = Q_1 \cap \cdots \cap Q_s.
+$$
+
+If the radicals of the $Q_i$ are different and none of the $Q_i$ can be left out, then the prime ideals $\sqrt{Q_1}, \ldots, \sqrt{Q_s}$ do not depend on the choice.
+:::
+
+Emanuel Lasker proved this for polynomials in 1905, when he was the world champion in chess. Emmy Noether found the general reason behind it in 1921.
+
+In our example the radicals are $(x)$ and $(x, y).$ The first one is a minimal prime, and it belongs to the line. The second one contains the first one, and so it belongs to a point that hides *inside* the line. It is called an *embedded* point.
+
+## What Can Go Wrong
+
+**The hidden parts are not unique.** The theorem says only that the *radicals* are unique. The embedded part itself can look different:
+
+```text
+i1 : R = QQ[x,y];
+
+i2 : I = ideal(x^2, x*y);
+
+o2 : Ideal of R
+
+i3 : intersect(ideal(x), ideal(x^2, y)) == I
+
+o3 = true
+
+i4 : intersect(ideal(x), ideal(x^2, x + y)) == I
+
+o4 = true
+```
+
+Both are correct. So if your computer and your friend's computer do not agree, perhaps nobody has made a mistake. (The parts for the minimal primes are always unique.)
+
+**Do not count with your eyes.** How many pieces do these curves have?
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={eyeStill.src} />
+  <img
+    src={eye.src}
+    alt="On the left points move on an oval and on a curve next to it. On the right points move on two parabolas that touch"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. The curves $y^2 = x^3 - x$ and $x^4 = 2y^2.$*
+
+```text
+i1 : R = QQ[x,y];
+
+i2 : decompose ideal(y^2 - x^3 + x)
+
+             3    2
+o2 = {ideal(x  - y  - x)}
+
+o2 : List
+
+i3 : decompose ideal(x^4 - 2*y^2)
+
+             4     2
+o3 = {ideal(x  - 2y )}
+
+o3 : List
+```
+
+Both are only one piece for the computer, but for two different reasons.
+
+The left curve really is irreducible. The oval and the curve next to it are the real points of one complex curve, and over the complex numbers they are connected. There is no polynomial that is $0$ on the oval but not on the other part.
+
+On the right we see two parabolas, $x^2 = \sqrt{2} \, y$ and $x^2 = -\sqrt{2} \, y.$ But the computer calculates over $\mathbb{Q},$ and there is no $\sqrt{2}.$ We have to give it this number:
+
+```text
+i1 : K = toField(QQ[r]/(r^2 - 2));
+
+i2 : R = K[x,y];
+
+i3 : factor(x^4 - 2*y^2)
+
+       2         2
+o3 = (x  - r*y)(x  + r*y)
+
+o3 : Expression of class Product
+```
+
+So the question "How many pieces?" makes sense only when we say over which field.
+
+**It can take long.** Decomposing is among the harder things that we can ask for, because the computer needs many Gröbner bases and has to factor polynomials. If only one piece disturbs us and we know it, then `saturate` is usually the better choice.
+
+## Try It Yourself
+
+The commands of this post:
+
+| Command | What it does |
+|---|---|
+| `decompose I` | the minimal primes, that is, the pieces |
+| `primaryDecomposition I` | also the multiplicities and the hidden parts |
+| `associatedPrimes I` | the radicals of these parts |
+| `saturate(I, J)` | removes the pieces inside the zeros of $J$ |
+| `I + J` | the common zeros |
+| `intersect(I, J)` | the union of the zeros |
+| `isPrime I` | tests whether $I$ is prime |
+
+And the complete code of the main experiments:
+
+```text
+-- a line and a curve
+R = QQ[x,y,z]
+I = ideal(z - x*y, x*z - y^2)
+netList decompose I
+saturate(I, ideal(y, z))
+
+-- the machine with two modes
+R = QQ[x,y,u,v]
+I = ideal(x^2 + y^2 - 1, (u-2)^2 + v^2 - 1,
+  (x-u)^2 + (y-v)^2 - 4)
+D = decompose I
+netList decompose(D_0 + D_1)
+
+-- a hidden point
+R = QQ[x,y]
+primaryDecomposition ideal(x^2, x*y)
+```
+
+:::exercise
+What are the pieces of $xy = 0,$ $xz = 0,$ $yz = 0$ in space? Draw them, and then ask the computer.
+:::
+
+:::exercise
+The two cylinders $x^2 + y^2 = 1$ and $x^2 + z^2 = 1$ cut each other. Show that the points on both of them form two ellipses.
+:::
+
+:::exercise
+Find by hand all lines that are described by $x^2 = y^2$ and $x^3 = xz^2,$ and then check your answer.
+:::
+
+:::exercise
+Change the length of the upper rod of our machine from $2$ to $3/2.$ How many modes does it have now?
+:::
+
+:::exercise
+The matrix
+
+$$
+\begin{pmatrix} a & b & c \\ d & e & f \end{pmatrix}
+$$
+
+has three $2 \times 2$ minors. Suppose that $ae - bd = 0$ and $bf - ce = 0.$ Must the third one, $af - cd,$ also be $0$? Decompose the ideal and explain what you see.
+:::
+
+:::exercise
+Show by hand that $(x) \cap (x^2, y) = (x^2, xy).$ (*Hint*: a polynomial is in an ideal that is generated by monomials if and only if all its monomials are.)
+:::
+
+All computations in this post were made with version 1.22 of Macaulay2.
+
+## References
+
+- <span id="clo15">[CLO15]</span> D. A. Cox, J. Little and D. O'Shea, *Ideals, Varieties, and Algorithms*, 4th ed., Undergraduate Texts in Mathematics, Springer, 2015.
