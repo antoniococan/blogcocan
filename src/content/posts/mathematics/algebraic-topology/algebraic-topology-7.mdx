@@ -1,0 +1,596 @@
+---
+title: "Algebraic Topology - 7"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T23:30:00+02:00
+description: "Covering spaces: staircases over any space, loops that move the floors, and a familiar picture from Galois theory."
+tags:
+  - mathematics
+  - algebraic-topology
+featured: false
+draft: false
+---
+
+import pancakes from "./algebraic-topology-7-figures/pancakes-moving.svg";
+import pancakesStill from "./algebraic-topology-7-figures/pancakes.svg";
+import threeFloors from "./algebraic-topology-7-figures/three-floors-moving.svg";
+import threeFloorsStill from "./algebraic-topology-7-figures/three-floors.svg";
+import planeOverTorus from "./algebraic-topology-7-figures/plane-over-torus-moving.svg";
+import planeOverTorusStill from "./algebraic-topology-7-figures/plane-over-torus.svg";
+import sphereOverPlane from "./algebraic-topology-7-figures/sphere-over-plane-moving.svg";
+import sphereOverPlaneStill from "./algebraic-topology-7-figures/sphere-over-plane.svg";
+import torusOverKlein from "./algebraic-topology-7-figures/torus-over-klein-moving.svg";
+import torusOverKleinStill from "./algebraic-topology-7-figures/torus-over-klein.svg";
+import threeHolesTwoHoles from "./algebraic-topology-7-figures/three-holes-two-holes-moving.svg";
+import threeHolesTwoHolesStill from "./algebraic-topology-7-figures/three-holes-two-holes.svg";
+import brokenStaircase from "./algebraic-topology-7-figures/broken-staircase-moving.svg";
+import brokenStaircaseStill from "./algebraic-topology-7-figures/broken-staircase.svg";
+import threeOverOne from "./algebraic-topology-7-figures/three-over-one-moving.svg";
+import threeOverOneStill from "./algebraic-topology-7-figures/three-over-one.svg";
+import threeLoopsAbove from "./algebraic-topology-7-figures/three-loops-above-moving.svg";
+import threeLoopsAboveStill from "./algebraic-topology-7-figures/three-loops-above.svg";
+import lineWithLoops from "./algebraic-topology-7-figures/line-with-loops-moving.svg";
+import lineWithLoopsStill from "./algebraic-topology-7-figures/line-with-loops.svg";
+import twoWays from "./algebraic-topology-7-figures/two-ways-moving.svg";
+import twoWaysStill from "./algebraic-topology-7-figures/two-ways.svg";
+import tower from "./algebraic-topology-7-figures/tower-moving.svg";
+import towerStill from "./algebraic-topology-7-figures/tower.svg";
+
+## Introduction
+
+In [Part 3](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-3/) we have put a staircase over the circle, and it has told us that $\pi_1(S^1) = \mathbb{Z}.$ In [Part 6](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-6/) we have seen that the group of two circles is much larger, and we have drawn it as a tree. In this post we find out that this is one and the same idea.
+
+A *covering space* of $X$ is a space that lies over $X$ in several floors, like a staircase. If we walk around a loop in $X,$ then our shadow above may end on another floor. So the loops in $X$ move the floors, and by watching the floors we learn something about the loops.
+
+In this post we do the following:
+
+- We define covering spaces and look at many of them.
+- We lift paths and homotopies, as we did for the circle.
+- We see how the fundamental group moves the points over a base point.
+- We find out which maps have a lift.
+- We find all coverings of the circle.
+
+We follow [[Hat02]](#hat02), Section 1.3. In the next post we will find *all* coverings of a space, and we will see that they are the same as the subgroups of its fundamental group.
+
+## Pancakes
+
+What was so good about the staircase? Over a small arc of the circle we had many copies of this arc, one on every floor, and they did not touch each other. This is all that we need.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={pancakesStill.src} />
+  <img
+    src={pancakes.src}
+    alt="Four discs float over a golden disc U like a stack of pancakes. They come down and each of them fits exactly onto U"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. The sheets over a small open set $U.$*
+
+:::definition{title="Covering Space"}
+A *covering* of a space $X$ is a map $p \colon \tilde{X} \to X$ with the following property. Every point of $X$ has an open neighbourhood $U$ such that $p^{-1}(U)$ is a nonempty disjoint union of open sets, and $p$ maps each of them homeomorphically onto $U.$ These open sets are the *sheets* over $U,$ and $U$ is called *evenly covered*. The space $\tilde{X}$ is a *covering space* of $X,$ and the set $p^{-1}(x)$ is the *fibre* over $x.$
+:::
+
+In every sheet over $U$ there is exactly one point over $x.$ So over all points of $U$ there are equally many points. If $X$ is connected, then this number is the same for all points of $X,$ because the set of all points with a given number is open. It is called the *number of sheets*, and it may be infinite.
+
+Our first example is the staircase $\mathbb{R} \to S^1.$ It has infinitely many sheets. But a staircase does not have to be infinite.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeFloorsStill.src} />
+  <img
+    src={threeFloors.src}
+    alt="A point runs around a circle, and above it a second point runs on a closed staircase with three floors. A counter shows the rounds. After three rounds the second point is back"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. A covering of the circle with three sheets.*
+
+Here the staircase has three floors, and after the third one it comes back to the first. So the space above is again a circle.
+
+:::example{title="Coverings of the circle"}
+For $n \geq 1$ the map $S^1 \to S^1,$ $z \mapsto z^n,$ is a covering with $n$ sheets. Over a small arc there are $n$ small arcs, and they are $n$ times shorter.
+:::
+
+:::example{title="The plane over the torus"}
+The map $\mathbb{R}^2 \to S^1 \times S^1$ from Part 3 is a covering with infinitely many sheets. In general, if $p \colon \tilde{X} \to X$ and $q \colon \tilde{Y} \to Y$ are coverings, then $p \times q \colon \tilde{X} \times \tilde{Y} \to X \times Y$ is a covering as well.
+:::
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={planeOverTorusStill.src} />
+  <img
+    src={planeOverTorus.src}
+    alt="On the left a plane with squares, in which many points walk around squares at the same time. On the right a point on a torus walks around both circles and back"
+    width="720"
+    height="364"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. The plane lies over the torus.*
+
+On the torus we walk around the green circle, then around the golden one, and then back around both. Above, we walk around a square. The other points in the plane lie over the same point of the torus, and so they all walk in the same way.
+
+:::example{title="The sphere over projective space"}
+The quotient map $S^n \to \mathbb{RP}^n$ is a covering with two sheets. Over a small piece of $\mathbb{RP}^n$ there are two small caps of the sphere that lie opposite to each other.
+:::
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={sphereOverPlaneStill.src} />
+  <img
+    src={sphereOverPlane.src}
+    alt="Two opposite points with small discs around them move on a sphere. On the right a single point moves in a disc and jumps to the opposite side when it reaches the edge"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. The sphere lies over the projective plane.*
+
+Also surfaces can lie over other surfaces.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={torusOverKleinStill.src} />
+  <img
+    src={torusOverKlein.src}
+    alt="Two squares next to each other with two moving points, and a single square with one moving point. When the point leaves the single square on the right, it comes back upside down on the left"
+    width="720"
+    height="268"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 5. The torus lies over the Klein bottle.*
+
+If we put two squares of a Klein bottle next to each other, the second one upside down, then the outer sides fit together like the sides of a torus. So the torus is a covering space of the Klein bottle with two sheets. In a similar way, a surface with three holes lies over a surface with two holes.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeHolesTwoHolesStill.src} />
+  <img
+    src={threeHolesTwoHoles.src}
+    alt="Two opposite points walk half a round around the middle hole of a surface with three holes. At the same time one point walks a whole round around a hole of a surface with two holes"
+    width="720"
+    height="294"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 6. A surface with three holes lies over a surface with two holes.*
+
+On the left, we turn the surface by half a round around the middle hole. No point stays where it is. If we glue every point to its partner, then the surface with two holes remains.
+
+:::example{title="A staircase that ends"}
+Let $p \colon (0, 3) \to S^1$ be the restriction of the staircase to an open interval. It is surjective, and near every point *above*, it is a homeomorphism onto an open arc. But it is not a covering. Look at small arcs around the point $1 \in S^1$: over them, there are also pieces near $0$ and near $3,$ and these are only halves of the arc.
+:::
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={brokenStaircaseStill.src} />
+  <img
+    src={brokenStaircase.src}
+    alt="A point runs around a circle. Above it a second point runs up a staircase, comes to its open end and falls down"
+    width="720"
+    height="352"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 7. The interval $(0, 3)$ is not a covering space of the circle.*
+
+This is not a small technical problem. On a staircase that ends, we cannot follow every path.
+
+## Lifting
+
+:::definition{title="Lift"}
+Let $p \colon \tilde{X} \to X$ be a covering, and let $f \colon Y \to X$ be a map. A *lift* of $f$ is a map $\tilde{f} \colon Y \to \tilde{X}$ with $p \circ \tilde{f} = f.$
+:::
+
+We go through the statements of Part 3 again. The proofs are almost the same, only with sheets instead of floors.
+
+:::theorem{title="Lifts are unique"}
+Let $Y$ be connected, and let $\tilde{f}$ and $\tilde{g}$ be two lifts of $f \colon Y \to X.$ If they agree at one point, then they are equal.
+:::
+
+:::proof
+Let $y \in Y,$ and let $U$ be an evenly covered neighbourhood of $f(y).$ Let $\tilde{U}$ and $\tilde{V}$ be the sheets over $U$ with $\tilde{f}(y) \in \tilde{U}$ and $\tilde{g}(y) \in \tilde{V}.$ In a neighbourhood $W$ of $y,$ the images of $\tilde{f}$ and $\tilde{g}$ lie in these sheets.
+
+If $\tilde{f}(y) = \tilde{g}(y),$ then $\tilde{U} = \tilde{V}.$ Since $p$ is injective on this sheet, the lifts agree on all of $W.$ If $\tilde{f}(y) \neq \tilde{g}(y),$ then $\tilde{U} \neq \tilde{V},$ and the lifts are different at all points of $W.$ So the set of points where they agree is open, and its complement is open, too. Since $Y$ is connected and the set is not empty, it is all of $Y.$
+:::
+
+:::theorem{title="Paths and homotopies have lifts"}
+Let $p \colon \tilde{X} \to X$ be a covering.
+
+1. Let $f \colon I \to X$ be a path and $\tilde{x} \in p^{-1}(f(0)).$ Then there is exactly one lift $\tilde{f} \colon I \to \tilde{X}$ of $f$ with $\tilde{f}(0) = \tilde{x}.$
+2. Let $F \colon I \times I \to X$ be a map and $\tilde{x} \in p^{-1}(F(0, 0)).$ Then there is exactly one lift $\tilde{F}$ of $F$ with $\tilde{F}(0, 0) = \tilde{x}.$
+:::
+
+:::proof
+The lifts are unique by the last theorem.
+
+If the image of a map from a connected space lies in an evenly covered set $U,$ then we find a lift easily. We take the sheet over $U$ that contains the given point, and compose the map with the inverse of $p$ on this sheet.
+
+*1.* By Lebesgue's lemma, we can divide $I$ into small intervals such that each of them is mapped into an evenly covered set. We lift one interval after the other. Each time we begin at the point where the last lift has ended.
+
+*2.* By Lebesgue's lemma, we can divide $I \times I$ into small squares such that each of them is mapped into an evenly covered set. We lift one square after the other, row by row, from the left to the right. Each new square meets the old ones in its left side, in its lower side, or in both. This set is connected and contains the lower left corner. So if the new lift agrees with the old one at this corner, then they agree on the whole set, and they fit together.
+:::
+
+A constant path has a constant lift. This small remark has an important consequence.
+
+:::corollary{title="The end stays"}
+Let $f$ and $g$ be homotopic paths in $X,$ and let $\tilde{f}$ and $\tilde{g}$ be their lifts that begin at the same point. Then $\tilde{f}$ and $\tilde{g}$ are homotopic, and in particular, they end at the same point.
+:::
+
+:::proof
+Let $F$ be a homotopy of paths from $f$ to $g,$ and let $\tilde{F}$ be its lift that begins at $\tilde{f}(0).$ On the left side of the square, $F$ is constant, and so $\tilde{F}$ is constant there. Therefore, the lower side of $\tilde{F}$ is $\tilde{f}$ and the upper side is $\tilde{g},$ by uniqueness. On the right side $F$ is constant as well, and so $\tilde{F}$ is. So $\tilde{F}$ is a homotopy of paths.
+:::
+
+## Loops Move The Floors
+
+Let us fix a base point $x_0 \in X.$ Over it there is the fibre $p^{-1}(x_0).$ Now we walk around a loop at $x_0,$ and we let *all* points of the fibre walk at the same time.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeOverOneStill.src} />
+  <img
+    src={threeOverOne.src}
+    alt="On the left a graph with three points and arrows a and b. Three points walk on it at the same time and change their places. On the right one point walks around the circles a and b"
+    width="720"
+    height="360"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 8. A covering of two circles with three sheets.*
+
+On the right we see two circles that touch, and on the left a covering with three sheets. If the point on the right walks around $a,$ then the three points on the left change their places: $1$ goes to $2,$ $2$ goes to $3,$ and $3$ goes to $1.$ If it walks around $b,$ then $2$ and $3$ are exchanged, and $1$ comes home. So each loop gives a permutation of the three points.
+
+:::definition{title="The Action On The Fibre"}
+Let $p \colon \tilde{X} \to X$ be a covering, let $\tilde{x} \in p^{-1}(x_0)$ and $[f] \in \pi_1(X, x_0).$ We define
+
+$$
+\tilde{x} \cdot [f] = \tilde{f}(1),
+$$
+
+where $\tilde{f}$ is the lift of $f$ that begins at $\tilde{x}.$
+:::
+
+By the last corollary, this depends only on the class of $f.$ The lift of $f \cdot g$ first follows $\tilde{f}$ and then the lift of $g$ that begins at the end of $\tilde{f}.$ So we have
+
+$$
+\tilde{x} \cdot ([f] \cdot [g]) = (\tilde{x} \cdot [f]) \cdot [g].
+$$
+
+This means that $\pi_1(X, x_0)$ acts on the fibre from the right.
+
+Which loops in $X$ come home when we lift them? Exactly the images of the loops above.
+
+:::theorem{title="The covering and its subgroup"}
+Let $p \colon \tilde{X} \to X$ be a covering with $\tilde{X}$ path-connected, and let $\tilde{x}_0 \in p^{-1}(x_0).$ Then:
+
+1. The homomorphism $p_* \colon \pi_1(\tilde{X}, \tilde{x}_0) \to \pi_1(X, x_0)$ is injective.
+2. Let $H$ be its image. A loop $f$ at $x_0$ has a closed lift at $\tilde{x}_0$ if and only if $[f] \in H.$
+3. The map $\pi_1(X, x_0) \to p^{-1}(x_0),$ $g \mapsto \tilde{x}_0 \cdot g,$ is surjective. Two elements $g$ and $g'$ have the same image if and only if $H g = H g'.$
+
+In particular, the number of sheets is the index of $H$ in $\pi_1(X, x_0).$
+:::
+
+:::proof
+*1.* Let $\tilde{f}$ be a loop at $\tilde{x}_0$ such that $f = p \circ \tilde{f}$ is homotopic to the constant path. By the corollary, $\tilde{f}$ is homotopic to the lift of the constant path, and this is constant. So $[\tilde{f}] = 1.$
+
+*2.* If the lift $\tilde{f}$ is closed, then $[f] = p_*[\tilde{f}] \in H.$ Conversely, let $[f] = p_*[\tilde{g}]$ for a loop $\tilde{g}$ at $\tilde{x}_0.$ Then $f$ is homotopic to $p \circ \tilde{g}.$ So their lifts at $\tilde{x}_0$ end at the same point, and this is $\tilde{x}_0.$
+
+*3.* Let $\tilde{x} \in p^{-1}(x_0).$ Since $\tilde{X}$ is path-connected, there is a path $\tilde{f}$ from $\tilde{x}_0$ to $\tilde{x}.$ Then $f = p \circ \tilde{f}$ is a loop, and $\tilde{x}_0 \cdot [f] = \tilde{x}.$ So the map is surjective. We have $\tilde{x}_0 \cdot g = \tilde{x}_0 \cdot g'$ if and only if $\tilde{x}_0 \cdot (g g'^{-1}) = \tilde{x}_0.$ By 2, this means that $g g'^{-1} \in H,$ that is, $H g = H g'.$
+:::
+
+So a covering makes the fundamental group *smaller*. The space above has fewer loops, because some of them have been opened. The more sheets we have, the smaller is the subgroup. In the extreme case, there are no loops left at all.
+
+:::corollary{title="No loops above"}
+Let $p \colon \tilde{X} \to X$ be a covering, and let $\tilde{X}$ be simply connected. Then $g \mapsto \tilde{x}_0 \cdot g$ is a bijection from $\pi_1(X, x_0)$ to the fibre $p^{-1}(x_0).$
+:::
+
+:::proof
+Here we have $H = 1.$
+:::
+
+:::example{title="Projective space, again"}
+Let $n \geq 2.$ The sphere $S^n$ is simply connected, and it lies over $\mathbb{RP}^n$ with two sheets. So $\pi_1(\mathbb{RP}^n)$ has exactly two elements, and
+
+$$
+\pi_1(\mathbb{RP}^n) \cong \mathbb{Z} / 2.
+$$
+
+This is much shorter than our calculation with cells in Part 6. We can also see the loop. It is the image of a path on the sphere from $x$ to $-x.$ And if we walk along it twice, then we come back to $x.$
+:::
+
+For the circle, the points over $1$ are the integers, and we get the bijection from Part 3. For $z \mapsto z^n,$ the loop $\omega_k$ has a closed lift if and only if $n$ divides $k.$ So the subgroup is $n \mathbb{Z} \subseteq \mathbb{Z},$ and its index is $n.$
+
+What happens if we choose another point of the fibre? In the covering with three sheets, the lift of $b$ is closed at $1,$ but not at $2.$
+
+:::proposition{title="Another point of the fibre"}
+In the situation of the theorem, let $g \in \pi_1(X, x_0)$ and $\tilde{x}_1 = \tilde{x}_0 \cdot g.$ Then the subgroup that belongs to $\tilde{x}_1$ is $g^{-1} H g.$
+:::
+
+:::proof
+We have $\tilde{x}_1 \cdot k = \tilde{x}_1$ if and only if $\tilde{x}_0 \cdot (g k g^{-1}) = \tilde{x}_0,$ that is, $g k g^{-1} \in H.$
+:::
+
+So if we forget the base point above, then the covering gives a subgroup *up to conjugation*.
+
+## Coverings Of Two Circles
+
+For two circles that touch, we can draw as many coverings as we like. Over the point where they touch there are some points. From each of them, one edge $a$ and one edge $b$ goes out, and one edge $a$ and one edge $b$ comes in. This is the only rule.
+
+:::proposition{title="Two permutations"}
+Let $M$ be a nonempty set, and let $\alpha$ and $\beta$ be two permutations of $M.$ Then there is a covering of $S^1 \vee S^1$ with the fibre $M$ on which the loop $a$ acts as $\alpha$ and the loop $b$ acts as $\beta.$
+:::
+
+:::proof
+We take the elements of $M$ as vertices. For each $m \in M$ we attach an edge from $m$ to $\alpha(m)$ and an edge from $m$ to $\beta(m).$ We send all vertices to the point where the circles touch, the first kind of edges around the circle $a,$ and the second kind around $b.$
+
+Over an open arc of a circle that does not contain the vertex, there is one copy of the arc in every edge of the right kind. A small neighbourhood of the vertex below is a cross with four arms. Since $\alpha$ and $\beta$ are permutations, at each vertex above there also are exactly four arms, one of each kind. So this is a covering.
+:::
+
+Let us look at a small example with two points above.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeLoopsAboveStill.src} />
+  <img
+    src={threeLoopsAbove.src}
+    alt="A graph with two points, two edges a between them and a loop b at each point. One edge a shrinks to a point, and three loops are left"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 9. A covering of two circles with two sheets.*
+
+Here $a$ exchanges the two points, and $b$ fixes both. If we squeeze one edge, then three loops are left. So the group above is free with three generators. And by our theorem, it is a subgroup of index $2$ in the group below, which is free with *two* generators!
+
+If we begin on the left, then these three loops are
+
+$$
+b, \quad a^2, \quad a b a^{-1}.
+$$
+
+So these three elements of $F_2$ generate a free group $F_3$ inside $F_2.$ For vector spaces, something like this is impossible. For free groups it is the rule, and the subgroup can even have infinitely many generators.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={lineWithLoopsStill.src} />
+  <img
+    src={lineWithLoops.src}
+    alt="A line with a loop at every whole number, and below two circles that touch. A point walks one step to the right, around a loop, back, and around another loop the other way, and a point below walks around the circles"
+    width="720"
+    height="360"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 10. A covering of two circles with infinitely many sheets.*
+
+:::example{title="A line with loops"}
+Here the points above are the integers. The loop $a$ goes from $n$ to $n + 1,$ and $b$ comes home everywhere. To the loop at the number $n$ belongs the word $a^n b a^{-n}.$
+
+The part of the graph between $-n$ and $n$ is homotopy equivalent to $2n + 1$ circles, and so its group is free with the generators $a^k b a^{-k}$ for $-n \leq k \leq n.$ By Part 5, every loop and every homotopy lies in such a finite part. So the whole group is free with the infinitely many generators $a^k b a^{-k}$ for $k \in \mathbb{Z},$ and it is a subgroup of $F_2.$
+:::
+
+In the picture we walk the word $a b a^{-1} b^{-1}.$ In the space below, this loop is not trivial. Above it is closed, but still not trivial. If we want to open it as well, then we need an even larger covering. This is the tree from Part 6, and in the next post we will see why.
+
+## Which Maps Have A Lift?
+
+Paths always have lifts. What about maps from other spaces? Take the circle itself, and try to lift the identity $S^1 \to S^1$ to the staircase $\mathbb{R}.$
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoWaysStill.src} />
+  <img
+    src={twoWays.src}
+    alt="Two points start together and walk around a circle in different directions until they meet. Above, their shadows walk up and down a staircase and end one above the other"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 11. The identity of the circle has no lift.*
+
+We begin at one point, and then we have no choice, because paths have unique lifts. But there are two ways to the opposite point, and above, they end on different floors. So there is no lift. The reason is a loop, the circle itself, that is not closed above. The next theorem says that this is the only thing that can go wrong.
+
+For this we need that $Y$ is not too wild. A space is *locally path-connected* if every neighbourhood of a point contains an open neighbourhood of this point that is path-connected. All cell complexes have this property [[Hat02, Proposition A.4]](#hat02).
+
+:::theorem{title="The lifting criterion"}
+Let $p \colon \tilde{X} \to X$ be a covering with $p(\tilde{x}_0) = x_0.$ Let $Y$ be path-connected and locally path-connected, and let $f \colon Y \to X$ be a map with $f(y_0) = x_0.$ Then $f$ has a lift $\tilde{f}$ with $\tilde{f}(y_0) = \tilde{x}_0$ if and only if
+
+$$
+f_*(\pi_1(Y, y_0)) \subseteq p_*(\pi_1(\tilde{X}, \tilde{x}_0)).
+$$
+:::
+
+:::proof
+If there is a lift, then $f_* = p_* \circ \tilde{f}_*,$ and so the condition is true.
+
+Now let the condition be true. For $y \in Y$ we choose a path $\gamma$ from $y_0$ to $y,$ and we lift the path $f \circ \gamma$ to a path that begins at $\tilde{x}_0.$ Let $\tilde{f}(y)$ be its end.
+
+*This does not depend on the path.* Let $\gamma'$ be another path from $y_0$ to $y.$ Then $\gamma \cdot \bar{\gamma}'$ is a loop in $Y.$ By the condition, its image in $X$ has a closed lift at $\tilde{x}_0.$ The first half of this closed lift is the lift of $f \circ \gamma.$ The second half, walked backwards, is the lift of $f \circ \gamma'$ that begins at $\tilde{x}_0.$ Both meet in the middle, and so they have the same end.
+
+*It is continuous.* Let $y \in Y,$ let $U$ be an evenly covered neighbourhood of $f(y),$ and let $\tilde{U}$ be the sheet that contains $\tilde{f}(y).$ There is a path-connected open neighbourhood $V$ of $y$ with $f(V) \subseteq U.$ For $y' \in V$ we first walk along $\gamma$ to $y$ and then on a path in $V$ to $y'.$ The image of this second path lies in $U,$ and so its lift stays in the sheet $\tilde{U}.$ So on $V,$ the map $\tilde{f}$ is the composition of $f$ with the inverse of $p \colon \tilde{U} \to U.$ This is continuous.
+
+Clearly, $p \circ \tilde{f} = f$ and $\tilde{f}(y_0) = \tilde{x}_0.$
+:::
+
+In particular, if $Y$ is also simply connected, then *every* map $Y \to X$ has a lift. This gives us some results almost for free.
+
+:::corollary{title="Maps to the circle"}
+Every map $S^n \to S^1$ with $n \geq 2$ is null-homotopic. The same is true for every map $\mathbb{RP}^n \to S^1$ with $n \geq 2.$
+:::
+
+:::proof
+Let $Y$ be one of these spaces, and let $f \colon Y \to S^1$ be a map. The group $\pi_1(Y)$ is trivial or $\mathbb{Z}/2,$ and a homomorphism from it to $\mathbb{Z}$ is trivial, because in $\mathbb{Z}$ only $0$ has finite order. So $f$ has a lift $\tilde{f} \colon Y \to \mathbb{R}.$ Since $\mathbb{R}$ is contractible, $\tilde{f}$ is homotopic to a constant map. We compose the homotopy with $p,$ and $f$ is homotopic to a constant map, too.
+:::
+
+## Counting Again
+
+Discs are simply connected, and so we can lift the cells of a cell complex.
+
+:::proposition{title="Cells above"}
+Let $X$ be a finite cell complex, and let $p \colon \tilde{X} \to X$ be a covering with $n$ sheets, where $n$ is finite. Then $\tilde{X}$ is a finite cell complex with exactly $n$ cells over each cell of $X.$ In particular,
+
+$$
+\chi(\tilde{X}) = n \cdot \chi(X).
+$$
+:::
+
+:::proof
+Let $\Phi \colon D^k \to X$ be the characteristic map of a cell $e^k.$ By the lifting criterion and uniqueness, it has exactly one lift for each point over $\Phi(0),$ so it has $n$ lifts. Over each point $\Phi(z)$ they have $n$ different values, because two different lifts never agree at a point. So these are all points over $\Phi(z).$ On the open disc $\Phi$ is injective, and so the lifts are injective there. Therefore, $p^{-1}(e^k)$ is the disjoint union of the images of the open disc under the $n$ lifts.
+
+The edge of $D^k$ is mapped to $X^{k-1}$ by $\Phi,$ and so it is mapped to $p^{-1}(X^{k-1})$ by each lift. If we attach the lifted cells to $p^{-1}(X^{k-1}),$ then we get a continuous bijection to $p^{-1}(X^k).$ By induction, the first space is compact, and the second one is Hausdorff, because $X$ is Hausdorff and $p$ is a covering. So it is a homeomorphism.
+:::
+
+:::corollary{title="Which surface covers which?"}
+If there is a covering $M_h \to M_g$ with $n$ sheets, then
+
+$$
+h - 1 = n (g - 1).
+$$
+
+If $\tilde{X}$ is a connected covering space with $n$ sheets of the wedge sum of $k$ circles, then its group is free with $n(k - 1) + 1$ generators.
+:::
+
+:::proof
+We have $2 - 2h = n (2 - 2g).$ For the second statement, $\tilde{X}$ is a finite connected graph with $\chi(\tilde{X}) = n(1 - k).$ By Part 6, its group is free with $1 - \chi(\tilde{X})$ generators.
+:::
+
+For the surfaces with three and two holes we have $2 = 2 \cdot 1,$ and this is right. For the three loops we have $n = k = 2,$ and $2 \cdot 1 + 1 = 3.$
+
+## When Are Two Coverings The Same?
+
+Every covering gives a subgroup of the fundamental group. How much does this subgroup know about the covering? It knows everything.
+
+:::theorem{title="The subgroup knows the covering"}
+Let $X$ be path-connected and locally path-connected. Let $p_1 \colon \tilde{X}_1 \to X$ and $p_2 \colon \tilde{X}_2 \to X$ be two path-connected coverings with points $\tilde{x}_1$ and $\tilde{x}_2$ over $x_0,$ and let $H_1$ and $H_2$ be their subgroups of $\pi_1(X, x_0).$
+
+1. There is a map $h \colon \tilde{X}_1 \to \tilde{X}_2$ with $p_2 \circ h = p_1$ and $h(\tilde{x}_1) = \tilde{x}_2$ if and only if $H_1 \subseteq H_2.$
+2. There is a homeomorphism with this property if and only if $H_1 = H_2.$
+:::
+
+:::proof
+The spaces $\tilde{X}_1$ and $\tilde{X}_2$ are also locally path-connected, because they locally look like $X.$
+
+*1.* The map $h$ is a lift of $p_1$ to the covering $p_2.$ So this is the lifting criterion.
+
+*2.* If $h$ is such a homeomorphism, then we use 1 for $h$ and for $h^{-1}.$ Conversely, let $H_1 = H_2.$ By 1, there are maps $h \colon \tilde{X}_1 \to \tilde{X}_2$ and $k \colon \tilde{X}_2 \to \tilde{X}_1$ over $X.$ The composition $k \circ h$ is a lift of $p_1$ to the covering $p_1,$ and it sends $\tilde{x}_1$ to $\tilde{x}_1.$ The identity is another one. So $k \circ h = \mathrm{id}$ by uniqueness, and in the same way, $h \circ k = \mathrm{id}.$
+:::
+
+The first part says that a covering with a smaller subgroup lies *over* a covering with a larger one. For the circle we can see this.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={towerStill.src} />
+  <img
+    src={tower.src}
+    alt="Three circles in a row with arrows between them. The point on the first circle goes around once, the second one twice and the third one six times"
+    width="720"
+    height="288"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 12. A tower of coverings.*
+
+When the point on the left goes around once, the point in the middle goes around twice, and the point on the right six times. The subgroups are $6 \mathbb{Z} \subseteq 3 \mathbb{Z} \subseteq \mathbb{Z}.$
+
+:::corollary{title="All coverings of the circle"}
+Every path-connected covering of the circle is equal to $\mathbb{R} \to S^1$ or to $z \mapsto z^n$ with $n \geq 1,$ up to a homeomorphism over $S^1.$
+:::
+
+:::proof
+Every subgroup of $\mathbb{Z}$ is $0$ or $n \mathbb{Z}$ with $n \geq 1.$ The group of $\mathbb{R}$ is trivial, and so its subgroup is $0.$ To the map $z \mapsto z^n$ belongs $n \mathbb{Z}.$ Now we use the theorem.
+:::
+
+So if somebody builds a staircase over a circle, no matter how complicated, then it is one of these.
+
+## A Familiar Picture
+
+Readers who know Galois theory have perhaps seen all of this before. There, one studies the fields that lie over a field $K.$
+
+| Fields | Spaces |
+| --- | --- |
+| a field $K$ | a space $X$ |
+| an extension $L$ of $K$ | a covering $\tilde{X}$ of $X$ |
+| the degree of $L$ over $K$ | the number of sheets |
+| a tower of fields | a tower of coverings |
+| a subgroup of the Galois group | a subgroup of $\pi_1(X)$ |
+
+In Galois theory, a larger field belongs to a smaller group. Here, a covering with more sheets belongs to a smaller group. This is not an accident, and we will continue this table in the next post.
+
+## Exercises
+
+:::exercise
+Show that the map $\mathbb{C} \to \mathbb{C},$ $z \mapsto z^2,$ is not a covering, but that it becomes one if we take out $0$ on both sides.
+:::
+
+:::exercise
+Find all coverings of $S^1 \vee S^1$ with two sheets and a connected space above, up to homeomorphisms over $S^1 \vee S^1.$ (*Hint*: there are three.) For each of them, find generators of the subgroup of $F_2.$
+:::
+
+:::exercise
+In the covering with three sheets from the picture, find a loop whose lift is closed at all three points, but which is not trivial. How many generators does the group above have? Find them.
+:::
+
+:::exercise
+Show that every map $\mathbb{RP}^2 \to S^1 \times S^1$ and every map $S^2 \to S^1 \times S^1$ is null-homotopic.
+:::
+
+:::exercise
+Is there a covering of the surface $M_2$ by the torus? Is there one of the torus by $M_2$? For which $g$ is there a covering $M_g \to M_2$? (*Hint*: arrange some holes in a circle around one more hole, and turn.)
+:::
+
+:::exercise
+We have seen the torus over the Klein bottle. Find the subgroup of index $2$ in $\langle a, b \mid a b a^{-1} = b^{-1} \rangle$ that belongs to it, and check by hand that it is isomorphic to $\mathbb{Z} \times \mathbb{Z}.$
+:::
+
+:::exercise
+Let $X$ be simply connected and locally path-connected. Show that every path-connected covering $\tilde{X} \to X$ is a homeomorphism.
+:::
+
+:::exercise
+Let $\tilde{X} \to X$ be a covering, and let $\tilde{X}$ be compact. Show that all fibres are finite.
+:::
+
+:::exercise
+Let $p_1 \colon \tilde{X}_1 \to X$ and $p_2 \colon \tilde{X}_2 \to X$ be as in the last theorem, and let $h \colon \tilde{X}_1 \to \tilde{X}_2$ be a map with $p_2 \circ h = p_1.$ Show that $h$ is a covering.
+:::
+
+## Outlook
+
+We know that a covering is determined by its subgroup. But does every subgroup have a covering? For the circle, this is true. For two circles, we have found many subgroups by drawing graphs. The most interesting subgroup is the trivial one. It belongs to a covering in which all loops are open, the *universal cover*.
+
+In the next post we build it, and then we get all other coverings from it. We also look at the symmetries of a covering, the *deck transformations*. Then we have the complete picture, and it looks exactly like Galois theory.
+
+## References
+
+- <span id="hat02">[Hat02]</span> A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002.
