@@ -40,6 +40,8 @@ $$
 
 where $t$ is the time. Or we can give an *equation*, which tells us whether a point $(x, y)$ is on the curve. The first way is good for drawing, and the second one is good for testing. *How do we get from the first to the second?*
 
+We have seen this curve through the window in [Part 0](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-0/). There the computer gave us the equation at once. Now we want to know how it does this.
+
 {/* Moves, except for readers who have switched animations off */}
 
 <picture>
@@ -345,7 +347,7 @@ o2 = ideal(y z - x )
 o2 : Ideal of R
 ```
 
-The equation is $x^2 = y^2 z.$ But all points $(0, 0, z)$ satisfy this equation, also those with $z < 0,$ and $s^2$ is never negative. This is the stick of the umbrella. Where does it come from? For $s = i$ and $t = 0$ our formula gives the point $(0, 0, -1).$ So the stick consists of real points that come from *complex* values of $s.$ This is the letter $\mathbb{C}$ in the theorem.
+The equation is $x^2 = y^2 z.$ But all points $(0, 0, z)$ satisfy this equation, also those with $z < 0,$ and $s^2$ is never negative. This is the stick of the umbrella. Where does it come from? For $s = i$ and $t = 0$ our formula gives the point $(0, 0, -1).$ So the stick consists of real points that come from *complex* values of $s.$ This is the letter $\mathbb{C}$ in the theorem. (We will meet the umbrella again in [Part 7](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-7/).)
 
 **Do not multiply by zero.** Formulas often have denominators. This example is from [[CLO15]](#clo15):
 
@@ -376,7 +378,7 @@ o4 : Expression of class Product
 
 There are two factors, and so two pieces: the surface $x^2 y = z^3$ and the plane $z = 0.$ But the plane is wrong! It comes from $s = t = 0.$ There the three equations $tx = s^2,$ $sy = t^2$ and $z = s$ become $0 = 0,$ $0 = 0$ and $z = 0,$ and so $x$ and $y$ can be anything. By multiplying we have allowed values that were forbidden.
 
-There is a nice trick against this. We take one more variable $u$ and add the equation $1 = stu.$ Now neither $s$ nor $t$ can be $0.$ Then we eliminate $u$ as well.
+There is a nice trick against this. We take one more variable $u$ and add the equation $1 = stu.$ Now neither $s$ nor $t$ can be $0.$ Then we eliminate $u$ as well. (In [Part 3](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-3/) there is an even shorter way.)
 
 ```text
 i1 : R = QQ[s,t,u,x,y,z];
@@ -395,7 +397,7 @@ o3 : Ideal of R
 
 **It can take long.** The Gröbner bases for elimination are often much larger than the usual ones. It helps to use as few variables as possible, and to try it first over a finite field, as in Part 1.
 
-And finally, this is a one-way street. From a formula we can always get equations, but not the other way round: most curves have no such formula at all.
+And finally, this is a one-way street. From a formula we can always get equations, but not the other way round: most curves have no such formula at all. The reason is their *genus*, and we meet it in [Part 4](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-4/) and [Part 5](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-5/).
 
 ## Try It Yourself
 
@@ -470,6 +472,8 @@ Show that Steiner's equation is satisfied by every point $(x, 0, 0).$ Which of t
 :::
 
 All computations in this post were made with version 1.22 of Macaulay2.
+
+In [Part 3](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-3/) we learn how to separate the pieces of a figure, such as the surface and the wrong plane in our last example.
 
 ## References
 

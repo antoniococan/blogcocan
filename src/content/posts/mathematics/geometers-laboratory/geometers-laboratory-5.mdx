@@ -47,7 +47,7 @@ Let a point move along a curve, and let us draw the tangent at each moment. Here
 
 *Figure 1. The curves $y^2 = x^3 - x + 1,$ $y^2 = x^3 + x^2$ and $y^2 = x^3.$*
 
-On the left, every point has exactly one tangent. In the middle, the curve passes through the origin twice, in two different directions. On the right, the point comes to a stop at the origin and turns around. *How can we find such points from the equation?*
+On the left, every point has exactly one tangent. In the middle, the curve passes through the origin twice, in two different directions. Such a crossing is called a *node*. On the right, the point comes to a stop at the origin and turns around. Such a sharp point is called a *cusp*. *How can we find such points from the equation?*
 
 ## A Guess
 
@@ -78,7 +78,7 @@ $$
 f(p + (h, k)) \approx \frac{\partial f}{\partial x}(p) \cdot h + \frac{\partial f}{\partial y}(p) \cdot k.
 $$
 
-If one of the two derivatives is not $0,$ then setting the right-hand side equal to $0$ gives a line, and this is the tangent. But if both are $0,$ then there is no line. This is our test.
+If one of the two derivatives is not $0,$ then setting the right-hand side equal to $0$ gives a line, and this is the tangent. But if both are $0,$ then there is no line. This is the test that we used in the first experiment in [Part 0](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-0/), and now we write it down for any number of variables.
 
 :::definition{title="Singular Point"}
 Let $f \in \mathbb{C}[x_1, \ldots, x_n]$ be a polynomial without multiple factors. A point $p$ with $f(p) = 0$ is a *singular point* of the zero set of $f$ if
@@ -255,7 +255,11 @@ These are *three* lines: $y = 0$ and the two lines $y = \pm \sqrt{-2} \, x.$ So 
 
 ## What We See
 
-Most curves are smooth. But when we change the coefficients slowly, then a singular point can appear for a moment. We look at the curves $y^2 = x^3 - 3x + c.$
+Most curves are smooth. But when we change the coefficients slowly, then a singular point can appear for a moment. In Part 0 we did this with the curves $y^2 = x^3 - 3x + c,$ and we found that they are singular only for $c = 2$ and $c = -2.$ Now we change *two* coefficients:
+
+$$
+y^2 = x^3 + ax + b.
+$$
 
 {/* Moves, except for readers who have switched animations off */}
 
@@ -263,21 +267,21 @@ Most curves are smooth. But when we change the coefficients slowly, then a singu
   <source media="(prefers-reduced-motion: reduce)" srcset={familyStill.src} />
   <img
     src={family.src}
-    alt="An oval grows out of a single point, meets the curve next to it, and becomes one curve with it. A slider shows the value of c"
+    alt="On the left a point moves in a plane that contains a curve with a sharp point. On the right a curve changes at the same time. When the point is on the curve on the left, the curve on the right has a crossing, a sharp point or a single extra point"
     width="720"
-    height="350"
+    height="364"
     loading="lazy"
   />
 </picture>
 
-*Figure 4. The curves $y^2 = x^3 - 3x + c.$*
+*Figure 4. Every point $(a, b)$ on the left belongs to a curve $y^2 = x^3 + ax + b$ on the right.*
 
-For which $c$ does this happen? We treat $c$ as one more variable, but we do *not* take the derivative with respect to it. Then we eliminate $x$ and $y$ as in Part 2.
+For which $a$ and $b$ is the curve singular? We treat $a$ and $b$ as two more variables, but we do *not* take the derivatives with respect to them. Then we eliminate $x$ and $y$ as in Part 2.
 
 ```text
-i1 : R = QQ[x,y,c];
+i1 : R = QQ[x,y,a,b];
 
-i2 : f = y^2 - x^3 + 3*x - c;
+i2 : f = y^2 - x^3 - a*x - b;
 
 i3 : J = ideal(f, diff(x, f), diff(y, f));
 
@@ -285,21 +289,31 @@ o3 : Ideal of R
 
 i4 : eliminate({x,y}, J)
 
-            2
-o4 = ideal(c  - 4)
+             3      2
+o4 = ideal(4a  + 27b )
 
 o4 : Ideal of R
-
-i5 : netList decompose J
-
-     +-----------------------+
-o5 = |ideal (c - 2, y, x - 1)|
-     +-----------------------+
-     |ideal (c + 2, y, x + 1)|
-     +-----------------------+
 ```
 
-The curve is singular only for $c^2 = 4.$ For $c = -2$ a single point appears at $(-1, 0),$ and it grows into an oval. For $c = 2$ the oval meets the other part of the curve at $(1, 0).$ So the *shape* of the curve changes exactly when it becomes singular. The polynomial $c^2 - 4$ is called the *discriminant* of the family.
+So the curve is singular if and only if
+
+$$
+4a^3 + 27b^2 = 0.
+$$
+
+This is the gold curve on the left-hand side of the picture. It is called the *discriminant* of the family. For $a = -3$ we get $27(b^2 - 4) = 0,$ and this is our old result. The *shape* of the curve changes exactly when we cross the discriminant. On its lower branch, a single point appears and grows into an oval. On its upper branch, the oval meets the other part of the curve in a node.
+
+And at $a = b = 0$ we have the cusp $y^2 = x^3.$ This is the worst curve in the family, and the discriminant knows it, because there it is singular itself:
+
+```text
+i1 : R = QQ[a,b];
+
+i2 : decompose ideal singularLocus ideal(4*a^3 + 27*b^2)
+
+o2 = {ideal (b, a)}
+
+o2 : List
+```
 
 The same happens with surfaces:
 
@@ -342,19 +356,19 @@ i5 : tau(y^3 + 2*x^2*y - x^4)
 o5 = 4
 ```
 
-The crossing gets the number $1,$ the sharp point $2,$ and our wolf in sheep's clothing $4.$ This number is called the *Tjurina number*.
+The node gets the number $1,$ the cusp $2,$ and our wolf in sheep's clothing $4.$ This number is called the *Tjurina number*.
 
 Singular points also change the genus from Part 4.
 
-:::theorem{title="Crossings reduce the genus"}
-Let $C$ be an irreducible curve of degree $d$ in the projective plane over $\mathbb{C},$ and suppose that its only singular points are $r$ simple crossings, that is, crossings of two branches with different tangents. If we pull the branches at the crossings apart, then we get a smooth curve of genus
+:::theorem{title="Nodes reduce the genus"}
+Let $C$ be an irreducible curve of degree $d$ in the projective plane over $\mathbb{C},$ and suppose that its only singular points are $r$ nodes, that is, crossings of two branches with different tangents. If we pull the branches at the nodes apart, then we get a smooth curve of genus
 
 $$
 g = \frac{(d - 1)(d - 2)}{2} - r.
 $$
 :::
 
-A smooth curve of degree three has genus $1,$ and so it is a torus. The curve $y^2 = x^3 + x^2$ has one crossing, and so it has genus $0.$ This explains why there was the simple formula $(t^2 - 1, \, t^3 - t)$ in Part 2: only curves of genus $0$ have such a formula. How we pull the branches apart is the topic of [Part 7](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-7/).
+A smooth curve of degree three has genus $1,$ and so it is a torus. The curve $y^2 = x^3 + x^2$ has one node, and so it has genus $0.$ This explains why there was the simple formula $(t^2 - 1, \, t^3 - t)$ in Part 2: only curves of genus $0$ have such a formula. How we pull the branches apart is the topic of [Part 7](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-7/).
 
 ## What Can Go Wrong
 
@@ -425,8 +439,8 @@ I = ideal(x^2*y^2 + y^2*z^2 + z^2*x^2 - x*y*z)
 decompose ideal singularLocus I
 
 -- when does a curve become singular?
-R = QQ[x,y,c]
-f = y^2 - x^3 + 3*x - c
+R = QQ[x,y,a,b]
+f = y^2 - x^3 - a*x - b
 J = ideal(f, diff(x, f), diff(y, f))
 eliminate({x,y}, J)
 ```
@@ -436,7 +450,7 @@ Find the singular points of the rose $(x^2 + y^2)^2 = x^3 - 3xy^2$ from Part 2, 
 :::
 
 :::exercise
-For which $a$ and $b$ is the curve $y^2 = x^3 + ax + b$ singular? Find one polynomial in $a$ and $b$ that answers this question.
+For which $c$ is the curve $y^2 = x^4 - 2x^2 + c$ singular? How many singular points are there in each case? Make a sketch.
 :::
 
 :::exercise
@@ -456,6 +470,8 @@ What does the computer say about the circle $x^2 + y^2 = 1$ over `ZZ/2`? Explain
 :::
 
 All computations in this post were made with version 1.22 of Macaulay2.
+
+In [Part 6](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-6/) we let two curves meet and count their common points. And in [Part 7](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-7/) we make singular curves smooth.
 
 ## References
 
