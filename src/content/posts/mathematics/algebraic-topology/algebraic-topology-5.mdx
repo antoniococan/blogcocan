@@ -34,6 +34,10 @@ import slidingArc from "./algebraic-topology-5-figures/sliding-arc-moving.svg";
 import slidingArcStill from "./algebraic-topology-5-figures/sliding-arc.svg";
 import euler from "./algebraic-topology-5-figures/euler-moving.svg";
 import eulerStill from "./algebraic-topology-5-figures/euler.svg";
+import coneAndSuspension from "./algebraic-topology-5-figures/cone-and-suspension-moving.svg";
+import coneAndSuspensionStill from "./algebraic-topology-5-figures/cone-and-suspension.svg";
+import coneOnTop from "./algebraic-topology-5-figures/cone-on-top-moving.svg";
+import coneOnTopStill from "./algebraic-topology-5-figures/cone-on-top.svg";
 
 ## Introduction
 
@@ -68,7 +72,7 @@ We take a space $X$ and a loop in it. How do we glue a disc to $X$ along this lo
 
 *Figure 1. A disc is glued to a space $X$ along a loop.*
 
-We need to know where each point of the edge goes, and this is a map from the edge to $X.$ The map does not have to be injective: the loop may cross itself, or go around twice, or stay at one point. And there is no reason to do it only for discs of dimension $2.$
+We need to know where each point of the edge goes, and this is a map from the edge to $X.$ (In definitions and proofs, we call the edge $S^{n-1}$ of the disc $D^n$ its *boundary*, because a graph has edges, too.) The map does not have to be injective: the loop may cross itself, or go around twice, or stay at one point. And there is no reason to do it only for discs of dimension $2.$
 
 :::definition{title="Attaching A Cell"}
 Let $X$ be a space, let $n \geq 1,$ and let $\varphi \colon S^{n-1} \to X$ be a map. The space
@@ -154,7 +158,7 @@ The sphere $S^n$ is a cell complex with one $0$-cell and one $n$-cell, as we hav
 
 The two points are $S^0.$ Two arcs make it a circle $S^1,$ two hemispheres make it a sphere $S^2,$ and two "hemispheres" of dimension $3$ make it $S^3.$ In this way we have $S^0 \subseteq S^1 \subseteq S^2 \subseteq \cdots,$ and there is no reason to stop. The union is a cell complex of infinite dimension, the *infinite sphere* $S^\infty.$
 
-So a space can have many different plans. The number of cells is not determined by the space. We will come back to this at the end.
+So a space can have many different plans. The precise word is *cell structure*. The number of cells is not determined by the space. We will come back to this at the end.
 
 :::definition{title="Subcomplex"}
 A *subcomplex* of a cell complex $X$ is a closed subset $A \subseteq X$ that is a union of open cells.
@@ -171,7 +175,7 @@ A compact set $K$ in a cell complex $X$ meets only finitely many open cells.
 :::proof
 Suppose that $K$ meets infinitely many open cells. We choose one point of $K$ in each of them, and let $S$ be the set of these points. We show that *every* subset $T \subseteq S$ is closed in $X.$
 
-By the lemma, we show that $\Phi_\alpha^{-1}(T)$ is closed for every $n$-cell, by induction on $n.$ For $n = 0$ this is clear. For $n \geq 1,$ the set $T \cap X^{n-1}$ is closed in $X^{n-1}$ by induction. So the part of $\Phi_\alpha^{-1}(T)$ on the edge, which is $\varphi_\alpha^{-1}(T \cap X^{n-1}),$ is closed. In the open disc there is at most one more point. So $\Phi_\alpha^{-1}(T)$ is closed.
+By the lemma, we show that $\Phi_\alpha^{-1}(T)$ is closed for every $n$-cell, by induction on $n.$ For $n = 0$ this is clear. For $n \geq 1,$ the set $T \cap X^{n-1}$ is closed in $X^{n-1}$ by induction. So the part of $\Phi_\alpha^{-1}(T)$ on the boundary, which is $\varphi_\alpha^{-1}(T \cap X^{n-1}),$ is closed. In the open disc there is at most one more point. So $\Phi_\alpha^{-1}(T)$ is closed.
 
 Therefore, $S$ is a closed subset of $X$ in which every subset is closed. So $S$ is discrete. As a closed subset of the compact set $K,$ it is also compact. But a compact discrete space is finite, a contradiction.
 :::
@@ -179,7 +183,7 @@ Therefore, $S$ is a closed subset of $X$ in which every subset is closed. So $S$
 In particular, a loop in $X$ meets only finitely many cells, and so does a homotopy between two loops.
 
 :::example{title="Infinitely many circles"}
-Let $X$ be the graph with one vertex and infinitely many loops $C_1, C_2, C_3, \ldots$ In the plane, let $H$ be the union of the circles with center $(\frac{1}{n}, 0)$ and radius $\frac{1}{n}.$ They all touch at the origin. The two spaces look the same, but they are not homeomorphic.
+Let $X$ be the graph with one vertex and infinitely many loops $C_1, C_2, C_3, \ldots$ In the plane, let $H$ be the union of the circles with centre $(\frac{1}{n}, 0)$ and radius $\frac{1}{n}.$ They all touch at the origin. The two spaces look the same, but they are not homeomorphic.
 
 If we choose a point $x_n \neq (0, 0)$ on the $n$-th circle of $H,$ then the sequence $(x_n)$ converges to the origin. In $X$ such a sequence never converges, because the set $\{x_1, x_2, \ldots\}$ is closed. Moreover, $H$ is compact, and $X$ is not. The space $H$ is called the *Hawaiian earring*.
 :::
@@ -188,7 +192,7 @@ We also need the fact that every cell complex is a Hausdorff space. We do not pr
 
 ## From A Square
 
-We look at the last step of the torus again, where a disc is glued to two circles. What is its attaching map? In Part 0 we have made the torus from a square.
+We look at the last step of the torus again, where a disc is glued to two circles. What is its attaching map? In [Part 0](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-0/) we have made the torus from a square.
 
 {/* Moves, except for readers who have switched animations off */}
 
@@ -286,7 +290,7 @@ $$
 g \colon \mathbb{RP}^{n-1} \sqcup D^n \to \mathbb{RP}^n.
 $$
 
-It is surjective, because $x$ or $-x$ lies in the upper hemisphere. Which points have the same image? On $\mathbb{RP}^{n-1}$ the map is injective, and so it is on the open disc, because there the last coordinate is positive. A point of the open disc and a point of $\mathbb{RP}^{n-1}$ have different images. Finally, a point $z$ of the edge has the same image as $\pm z = \varphi(z).$ These are exactly the points that we glue in $\mathbb{RP}^{n-1} \cup_\varphi D^n.$
+It is surjective, because $x$ or $-x$ lies in the upper hemisphere. Which points have the same image? On $\mathbb{RP}^{n-1}$ the map is injective, and so it is on the open disc, because there the last coordinate is positive. A point of the open disc and a point of $\mathbb{RP}^{n-1}$ have different images. Finally, a point $z \in S^{n-1}$ has the same image as $\pm z = \varphi(z).$ These are exactly the points that we glue in $\mathbb{RP}^{n-1} \cup_\varphi D^n.$
 
 So $g$ gives a continuous bijection from $\mathbb{RP}^{n-1} \cup_\varphi D^n$ to $\mathbb{RP}^n.$ The first space is compact, and the second space is Hausdorff. So the bijection is a homeomorphism. The space $\mathbb{RP}^0$ is a point, and the second statement follows by induction.
 :::
@@ -336,6 +340,53 @@ The result is the closed surface $M_g$ with $g$ holes, the *surface of genus* $g
 
 So we can write down a surface with a hundred holes in one line, without drawing it.
 
+## Cones And Suspensions
+
+There are two simple ways to make a new space from an old one. We take a cylinder $X \times I$ and squeeze its ends.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={coneAndSuspensionStill.src} />
+  <img
+    src={coneAndSuspension.src}
+    alt="Two cylinders made of wires. In the left one, the upper circle shrinks to a point, and it becomes a cone. In the right one, both circles shrink to points, and it becomes a sphere"
+    width="720"
+    height="350"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 8. The cone and the suspension of a circle.*
+
+:::definition{title="Cone And Suspension"}
+Let $X$ be a nonempty space. The *cone* $CX$ is the quotient of $X \times I$ in which all points of $X \times \{1\}$ are glued to one point. The *suspension* $SX$ is the quotient of $X \times I$ in which all points of $X \times \{0\}$ are glued to one point, and all points of $X \times \{1\}$ are glued to another point.
+:::
+
+We find $X$ in its cone as $X \times \{0\}.$ So every space lies inside a space without holes. The suspension consists of two cones that are glued along $X.$
+
+:::proposition{title="Cones and suspensions"}
+1. The cone $CX$ is contractible.
+2. We have $C S^n \cong D^{n+1}$ and $S S^n \cong S^{n+1}.$
+:::
+
+:::proof
+*1.* The homotopy $((x, s), t) \mapsto (x, \, s + t(1 - s))$ on $X \times I$ is constant on $X \times \{1\}.$ So by the lemma about homotopies and gluing from [Part 1](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-1/), it gives a homotopy on $CX.$ It begins with the identity and ends with a constant map.
+
+*2.* We define maps $g \colon S^n \times I \to D^{n+1}$ and $h \colon S^n \times I \to S^{n+1}$ by
+
+$$
+\begin{aligned}
+g(x, s) &= (1 - s) x, \\
+h(x, s) &= (\sin(\pi s) x, \, \cos(\pi s)).
+\end{aligned}
+$$
+
+They are continuous and surjective. The first one only glues the points with $s = 1,$ and the second one only glues the points with $s = 0$ to one point and the points with $s = 1$ to another one. Since $S^n \times I$ is compact and the other spaces are Hausdorff spaces, they are quotient maps.
+:::
+
+So the suspension makes a sphere into the sphere of the next dimension. This is a good way to go from one dimension to the next, and in the chapter on homology we will use it often.
+
 ## Squeezing
 
 In Part 1 we have seen that two circles that touch, a pair of glasses and the letter $\theta$ have the same shape. There we needed some work. Now we look for a general rule. Here is a graph.
@@ -353,7 +404,7 @@ In Part 1 we have seen that two circles that touch, a pair of glasses and the le
   />
 </picture>
 
-*Figure 8. A graph becomes a bouquet of circles.*
+*Figure 9. A graph becomes a bouquet of circles.*
 
 We squeeze the golden part to a point. It has no loops, and so nothing should be lost. This is true, and it works in every cell complex.
 
@@ -382,7 +433,7 @@ It is important that $A$ is contractible. Otherwise we can change the shape.
   />
 </picture>
 
-*Figure 9. The equator of the sphere is squeezed to a point.*
+*Figure 10. The equator of the sphere is squeezed to a point.*
 
 The equator is not contractible. If we squeeze it, then the sphere becomes $S^2 \vee S^2,$ and we will see later that these two spaces are not homotopy equivalent.
 
@@ -401,28 +452,31 @@ How can we prove the theorem? Since $A$ is contractible, we can move $A$ inside 
   />
 </picture>
 
-*Figure 10. Every point of the box moves away from the lamp.*
+*Figure 11. Every point of the box moves away from the lamp.*
 
-Suppose that we know a homotopy on the edge of a disc, and we know where the disc is at the beginning. Then we have a map on the floor $D^n \times \{0\}$ and on the walls $S^{n-1} \times I$ of the box $D^n \times I.$ To define it everywhere, we put a lamp above the box. Every point takes the value of its shadow.
+Suppose that we know a homotopy on the edge of a disc, and we know where the disc is at the beginning. Then we have a map on the floor $D^n \times \{0\}$ and on the walls $S^{n-1} \times I$ of the box $D^n \times I.$ To define it everywhere, we put a lamp above the box. Every point takes the value of its shadow. Here is the formal statement.
 
-:::lemma{title="The lamp"}
+:::lemma{title="A retraction for the disc"}
 The set $D^n \times \{0\} \cup S^{n-1} \times I$ is a deformation retract of $D^n \times I.$
 :::
 
 :::proof
-The lamp is at the point $\ell = (0, 2)$ in $\mathbb{R}^n \times \mathbb{R}.$ For $p = (x, t)$ in the box, the ray from $\ell$ through $p$ leaves the box at a unique point $r(p),$ and this point lies on the floor or on a wall. We can write down a formula. If $\lVert x \rVert \leq 1 - \frac{t}{2},$ then the ray hits the floor, and
+We project from the point $\ell = (0, 2)$ in $\mathbb{R}^n \times \mathbb{R}.$ For $(x, t) \in D^n \times I$ let
 
 $$
-r(x, t) = \Big( \frac{2x}{2 - t}, \; 0 \Big).
+r(x, t) = \Big( \frac{2x}{2 - t}, \; 0 \Big)
+\quad \text{if } \lVert x \rVert \leq 1 - \tfrac{t}{2},
 $$
 
-If $\lVert x \rVert \geq 1 - \frac{t}{2},$ then it hits a wall, and
+and
 
 $$
-r(x, t) = \Big( \frac{x}{\lVert x \rVert}, \; 2 - \frac{2 - t}{\lVert x \rVert} \Big).
+r(x, t) = \Big( \frac{x}{\lVert x \rVert}, \; 2 - \frac{2 - t}{\lVert x \rVert} \Big)
 $$
 
-Both formulas are continuous, and they agree for $\lVert x \rVert = 1 - \frac{t}{2}.$ So $r$ is continuous. Points on the floor and on the walls stay where they are. The box is convex, and so $(p, s) \mapsto (1 - s) p + s \, r(p)$ is a deformation retraction.
+if $\lVert x \rVert \geq 1 - \frac{t}{2}.$ In both cases, $r(x, t)$ lies on the line through $\ell$ and $(x, t).$ In the first case, it lies in $D^n \times \{0\}.$ In the second case, the last coordinate lies between $0$ and $1,$ because $1 - \frac{t}{2} \leq \lVert x \rVert \leq 1 \leq 2 - t,$ and so $r(x, t) \in S^{n-1} \times I.$
+
+Both formulas are continuous, and they agree for $\lVert x \rVert = 1 - \frac{t}{2}.$ So $r$ is continuous. We have $r(x, 0) = (x, 0),$ and $r(x, t) = (x, t)$ if $\lVert x \rVert = 1.$ So $r$ is a retraction onto the subset. Since $D^n \times I$ is convex, $(p, s) \mapsto (1 - s) p + s \, r(p)$ is a deformation retraction.
 :::
 
 :::proposition{title="Homotopy extension"}
@@ -430,11 +484,11 @@ Let $X$ be a cell complex and $A \subseteq X$ a subcomplex. Let $f \colon X \to 
 :::
 
 :::proof
-We define $F$ on one cell after the other. On $X \times \{0\}$ and on $A \times I$ it is given. For a $0$-cell $x$ that is not in $A,$ let $F(x, t) = f(x).$
+On $X \times \{0\}$ and on $A \times I,$ the map $F$ is given by $f$ and $H.$ For a $0$-cell $x$ that is not in $A,$ let $F(x, t) = f(x).$
 
-Now suppose that $F$ is defined on $X^{n-1} \times I,$ and let $e^n_\alpha$ be an $n$-cell that is not in $A.$ The composition of $F$ with $\Phi_\alpha \times \mathrm{id}$ is already defined on the floor and on the walls of the box $D^n \times I.$ We compose it with the retraction $r$ of the box from the lemma. This gives a map on the whole box. On the walls it is the old map, and so it respects the gluing. In this way, we get $F$ on $X^n \times I.$
+Now let $n \geq 1,$ suppose that $F$ is defined on $X^{n-1} \times I,$ and let $e^n_\alpha$ be an $n$-cell that is not in $A.$ The composition of $F$ with $\Phi_\alpha \times \mathrm{id}$ is already defined on the set $D^n \times \{0\} \cup S^{n-1} \times I,$ and it is continuous there. We compose it with the retraction $r$ from the lemma and get a map on $D^n \times I.$ On $S^{n-1} \times I$ it agrees with the old map, and so it respects the gluing. In this way, we get $F$ on $X^n \times I.$
 
-For all $n$ together, we get a function $F \colon X \times I \to Y,$ and its composition with each $\Phi_\alpha \times \mathrm{id}$ is continuous. As in Part 1, we may check the continuity of a homotopy before the gluing. So $F$ is continuous.
+For all $n$ together, we get a function $F \colon X \times I \to Y,$ and its composition with each $\Phi_\alpha \times \mathrm{id}$ is continuous. By the lemma about maps from a cell complex, $X$ is a quotient of the disjoint union of all discs $D^n_\alpha.$ So by the lemma about homotopies and gluing from Part 1, $F$ is continuous.
 :::
 
 Now we can prove the theorem.
@@ -442,7 +496,7 @@ Now we can prove the theorem.
 :::proof
 Let $q \colon X \to X / A$ be the quotient map. Since $A$ is contractible, there is a homotopy $H \colon A \times I \to A$ from $\mathrm{id}_A$ to a constant map with value $a_0 \in A.$ We extend it to a homotopy $F \colon X \times I \to X$ that begins with $\mathrm{id}_X.$ Let $f_t(x) = F(x, t).$ So $f_0 = \mathrm{id}_X,$ $f_t(A) \subseteq A$ for all $t,$ and $f_1(A) = \{a_0\}.$
 
-*The way back.* Since $f_1$ is constant on $A,$ there is a map $p \colon X / A \to X$ with $p \circ q = f_1.$ So $p \circ q$ is homotopic to $\mathrm{id}_X$ by the homotopy $F.$
+*The homotopy inverse.* Since $f_1$ is constant on $A,$ there is a map $p \colon X / A \to X$ with $p \circ q = f_1.$ So $p \circ q$ is homotopic to $\mathrm{id}_X$ by the homotopy $F.$
 
 *The other composition.* Since $f_t(A) \subseteq A,$ the map $q \circ f_t$ sends $A$ to one point. So there are maps $g_t \colon X / A \to X / A$ with $g_t \circ q = q \circ f_t,$ and together they are a homotopy by the lemma about homotopies and gluing in Part 1. We have $g_0 = \mathrm{id},$ and
 
@@ -453,6 +507,33 @@ $$
 Since $q$ is surjective, $g_1 = q \circ p.$ So $q \circ p$ is homotopic to the identity.
 :::
 
+What can we do if $A$ is not contractible? Then we can still understand $X / A,$ with the help of a cone.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={coneOnTopStill.src} />
+  <img
+    src={coneOnTop.src}
+    alt="A cone stands on a green circle A in a plane. The cone becomes smaller and smaller, the circle shrinks with it, and in the end there is only a point"
+    width="720"
+    height="368"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 12. The space $X$ with a cone over $A.$*
+
+:::corollary{title="A cone instead of a quotient"}
+Let $X$ be a cell complex and $A \subseteq X$ a nonempty subcomplex. Let $X \cup CA$ be the space in which the subset $A$ of the cone $CA$ is glued to $A \subseteq X.$ Then $X \cup CA \simeq X / A.$
+:::
+
+:::proof
+The space $X \cup CA$ is a cell complex. Its cells are the cells of $X,$ one new $0$-cell for the top of the cone, and an $(n+1)$-cell $e^n \times (0, 1)$ for each $n$-cell $e^n$ of $A.$ The cone $CA$ is a contractible subcomplex, and so $X \cup CA \simeq (X \cup CA) / CA$ by the theorem. In this quotient all points of the cone become one point, and so it is homeomorphic to $X / A.$
+:::
+
+For example, a sphere with a cone over its equator is homotopy equivalent to $S^2 \vee S^2.$ This corollary will be important for the homology of a quotient.
+
 ## Graphs
 
 As a first application, we find the shape of every finite graph. A *tree* is a nonempty connected graph without circles, that is, without closed walks that have at least one edge and use no edge twice.
@@ -462,7 +543,9 @@ A finite tree with $v$ vertices has $v - 1$ edges, and it is contractible. Every
 :::
 
 :::proof
-*First statement.* We use induction on $v.$ For $v = 1$ there is no edge, because an edge would be a loop. Let $v \geq 2.$ There is a vertex with only one edge. Otherwise, we could walk through the tree without ever going back along the same edge, and after finitely many steps we would come to a vertex again and close a circle. We take this vertex and its edge away. The rest is a tree with $v - 1$ vertices. It is contractible and has $v - 2$ edges by induction. And it is a deformation retract of the old tree, because we can pull the edge in.
+*First statement.* We use induction on $v.$ For $v = 1$ there is no edge, because an edge would be a loop. Let $v \geq 2.$ We show that there is a vertex with only one edge. Suppose that every vertex has at least two edges. Then we can choose vertices $v_0, v_1, v_2, \ldots$ such that $v_i$ and $v_{i+1}$ are connected by an edge $e_i$ with $e_i \neq e_{i+1}$ for all $i.$ Since there are only finitely many vertices, there are $i < j$ with $v_i = v_j,$ and we choose them with the smallest possible $j.$ Then the edges $e_i, \ldots, e_{j-1}$ form a closed walk that uses no edge twice. This is a contradiction.
+
+Now we remove a vertex with only one edge, together with this edge but without its other end. The rest is a tree with $v - 1$ vertices. By induction, it is contractible and has $v - 2$ edges. It is a deformation retract of the original tree, because one end of an interval is a deformation retract of the interval.
 
 *Second statement.* Let $T$ be a tree in the graph with as many vertices as possible. If a vertex is missing, then there is also an edge from a vertex of $T$ to a vertex that is not in $T,$ because the graph is connected. We add this edge and its end to $T$ and get a larger tree, a contradiction.
 :::
@@ -494,18 +577,18 @@ There is a second way to change a complex. We leave all pieces as they are, but 
   />
 </picture>
 
-*Figure 11. A sphere with an arc from pole to pole.*
+*Figure 13. A sphere with an arc from pole to pole.*
 
-Does this change the shape of the space? The box with the lamp also answers this question.
+Does this change the shape of the space? It does not. We glue not only a disc to the space, but a whole box, and then we use the lamp twice: once above the box, and once below it.
 
-:::theorem{title="Sliding the edge of a cell"}
+:::theorem{title="Homotopic attaching maps"}
 Let $X$ be a space, and let $\varphi, \psi \colon S^{n-1} \to X$ be two homotopic maps. Then $X \cup_\varphi D^n$ and $X \cup_\psi D^n$ are homotopy equivalent.
 :::
 
 :::proof
-Let $H \colon S^{n-1} \times I \to X$ be a homotopy from $\varphi$ to $\psi.$ We glue the whole box to $X,$ and not only a disc. Let $W$ be the quotient of $X \sqcup (D^n \times I)$ in which $(z, t)$ is glued to $H(z, t)$ for all points $(z, t)$ of the walls.
+Let $H \colon S^{n-1} \times I \to X$ be a homotopy from $\varphi$ to $\psi.$ Let $W$ be the quotient of $X \sqcup (D^n \times I)$ in which $(z, t)$ is glued to $H(z, t)$ for all $(z, t) \in S^{n-1} \times I.$ The subset $D^n \times \{0\}$ gives us $X \cup_\varphi D^n$ inside $W,$ and $D^n \times \{1\}$ gives us $X \cup_\psi D^n.$
 
-The floor of the box gives us $X \cup_\varphi D^n$ inside $W,$ and the lid gives us $X \cup_\psi D^n.$ By the lemma about the lamp, the box has a deformation retraction onto the floor and the walls. The points on the walls do not move, and so it respects the gluing. If we let the points of $X$ also stay where they are, then we get a deformation retraction of $W$ onto $X \cup_\varphi D^n.$ If we put the lamp under the floor, then we get one onto $X \cup_\psi D^n.$ So both spaces are homotopy equivalent to $W.$
+By the lemma about the retraction for the disc, there is a deformation retraction of $D^n \times I$ onto $D^n \times \{0\} \cup S^{n-1} \times I.$ It is constant on $S^{n-1} \times I.$ So together with the constant homotopy on $X,$ it respects the gluing, and it gives a deformation retraction of $W$ onto $X \cup_\varphi D^n.$ If we replace $t$ by $1 - t$ in the lemma, then we get a deformation retraction of $W$ onto $X \cup_\psi D^n$ in the same way. So both spaces are homotopy equivalent to $W.$
 :::
 
 :::example{title="Two points of a sphere"}
@@ -537,7 +620,7 @@ A space can have many different plans, with different numbers of cells. Is there
   />
 </picture>
 
-*Figure 12. Points minus lines plus faces.*
+*Figure 14. Points minus lines plus faces.*
 
 In every step we do one of two things. Either we add a point *and* a line, or we add a line that cuts a face into two. In both cases, the number of points minus the number of lines plus the number of faces does not change.
 
@@ -559,7 +642,7 @@ If we put the picture on a sphere, then the outside is also a disc, and the numb
 | Klein bottle | 1, 2, 1 | 0 |
 | Surface $M_g$ | 1, 2$g$, 1 | $2 - 2g$ |
 
-It is a theorem that $\chi(X)$ depends only on the space and not on the plan, and that homotopy equivalent complexes have the same Euler characteristic. We cannot prove this yet, but it is one of the first gifts of homology. For graphs, it is a good sign that the number of circles is $1 - v + e = 1 - \chi(X).$
+It is a theorem that $\chi(X)$ depends only on the space and not on the cell structure, and that homotopy equivalent complexes have the same Euler characteristic. We cannot prove this yet, but it is one of the first gifts of homology. For graphs, it is a good sign that the number of circles is $1 - v + e = 1 - \chi(X).$
 
 There is one more rule that we can prove now.
 
@@ -568,13 +651,13 @@ Let $X$ and $Y$ be finite cell complexes. Then $X \times Y$ is a cell complex. I
 :::
 
 :::proof
-The disc $D^m \times D^n$ is homeomorphic to $D^{m+n},$ because both are compact convex sets with interior points. Its edge is
+The disc $D^m \times D^n$ is homeomorphic to $D^{m+n},$ because both are compact convex sets with interior points. Its boundary is
 
 $$
 (S^{m-1} \times D^n) \cup (D^m \times S^{n-1}).
 $$
 
-So the map $\Phi_\alpha \times \Phi_\beta$ is a homeomorphism from the open disc onto $e^m_\alpha \times e^n_\beta,$ and it sends the edge to products of cells with a smaller total dimension. If we attach these cells in the order of their dimension, then we get a finite cell complex $Z$ and a continuous bijection $Z \to X \times Y.$ Since $Z$ is compact and $X \times Y$ is Hausdorff, it is a homeomorphism.
+So the map $\Phi_\alpha \times \Phi_\beta$ is a homeomorphism from the open disc onto $e^m_\alpha \times e^n_\beta,$ and it sends the boundary to products of cells with a smaller total dimension. If we attach these cells in the order of their dimension, then we get a finite cell complex $Z$ and a continuous bijection $Z \to X \times Y.$ Since $Z$ is compact and $X \times Y$ is Hausdorff, it is a homeomorphism.
 
 The number of cells of dimension $k$ in $X \times Y$ is the sum of $c_m(X) \, c_n(Y)$ over all $m + n = k.$ Since $(-1)^k = (-1)^m (-1)^n,$ the alternating sum is the product of the two alternating sums.
 :::
@@ -612,7 +695,11 @@ Glue $k \geq 1$ different points of $S^2$ to one point. Show that the result is 
 :::
 
 :::exercise
-Draw a connected graph on a sphere such that all faces are discs. Assume that $\chi(S^2) = 2$ for every plan. Show that there are exactly five possible pairs $(p, q)$ such that every face has $p \geq 3$ edges and every vertex has $q \geq 3$ edges. Which solids do they belong to?
+Let $X$ be a nonempty finite cell complex. Show that $SX$ is a finite cell complex, and that $\chi(SX) = 2 - \chi(X).$ Check this for the spheres.
+:::
+
+:::exercise
+Draw a connected graph on a sphere such that all faces are discs. Assume that $\chi(S^2) = 2$ for every cell structure. Show that there are exactly five possible pairs $(p, q)$ such that every face has $p \geq 3$ edges and every vertex has $q \geq 3$ edges. Which solids do they belong to?
 :::
 
 :::exercise
