@@ -1,0 +1,476 @@
+---
+title: "The Geometer’s Laboratory - 2"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T11:00:00+02:00
+description: "What is the equation of this curve or surface? Elimination, shadows, a rose, and a surface from Rome."
+tags:
+  - mathematics
+  - algebraic-geometry
+  - macaulay2
+featured: false
+draft: false
+---
+
+import turningLine from "./geometers-laboratory-2-figures/turning-line-moving.svg";
+import turningLineStill from "./geometers-laboratory-2-figures/turning-line.svg";
+import rose from "./geometers-laboratory-2-figures/rose-moving.svg";
+import roseStill from "./geometers-laboratory-2-figures/rose.svg";
+import shadow from "./geometers-laboratory-2-figures/shadow-moving.svg";
+import shadowStill from "./geometers-laboratory-2-figures/shadow.svg";
+import steiner from "./geometers-laboratory-2-figures/steiner-moving.svg";
+import steinerStill from "./geometers-laboratory-2-figures/steiner.svg";
+import hole from "./geometers-laboratory-2-figures/hole-moving.svg";
+import holeStill from "./geometers-laboratory-2-figures/hole.svg";
+import umbrella from "./geometers-laboratory-2-figures/umbrella-moving.svg";
+import umbrellaStill from "./geometers-laboratory-2-figures/umbrella.svg";
+
+## Introduction
+
+In [Part 1](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-1/) we have met Gröbner bases, and at the end we saw something strange. With the lexicographic order, one of the polynomials in the Gröbner basis contained only $y.$ The variable $x$ had disappeared.
+
+In this post we make this happen on purpose. We remove variables that we do not want to see. This is called *elimination*, and with it we can find the equation of a curve or a surface that is given by a formula. As always, we state the theorems without proof. They can be found in the third chapter of the book by Cox, Little and O'Shea [[CLO15]](#clo15).
+
+## The Question
+
+A curve can be given in two ways. We can say how a point *moves* on it, for example
+
+$$
+x = t^2 - 1, \quad y = t^3 - t,
+$$
+
+where $t$ is the time. Or we can give an *equation*, which tells us whether a point $(x, y)$ is on the curve. The first way is good for drawing, and the second one is good for testing. *How do we get from the first to the second?*
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={turningLineStill.src} />
+  <img
+    src={turningLine.src}
+    alt="A line turns around the origin. It meets a looped curve in one more point, and this point draws the curve"
+    width="720"
+    height="352"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. The point $(t^2 - 1, \, t^3 - t)$ lies on the line through the origin with slope $t.$*
+
+## A Guess
+
+Here we can find the equation by hand. We see that $y = t \cdot x.$ So $t = y/x,$ and when we put this into $x = t^2 - 1$ and multiply by $x^2,$ we get
+
+$$
+y^2 = x^3 + x^2.
+$$
+
+This was easy, but it was a trick. We were lucky that we could solve for $t.$ What about the next curve?
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={roseStill.src} />
+  <img
+    src={rose.src}
+    alt="A line turns around the center of a circle, and a point running to and fro on it draws a rose with three petals"
+    width="720"
+    height="358"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. The curve $(\cos 3\theta \cos\theta, \, \cos 3\theta \sin\theta).$*
+
+Its points are $x = \cos 3\theta \cos \theta$ and $y = \cos 3\theta \sin \theta.$ It surely has an equation, too. But how should we solve this for $\theta$? We need a method that works without tricks.
+
+## The Theory We Need
+
+Let us look at the first curve again, but now we do not hide $t.$ The two equations
+
+$$
+x - (t^2 - 1) = 0, \quad y - (t^3 - t) = 0
+$$
+
+have three variables, and so they describe a curve in space. We draw $t$ as the height.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={shadowStill.src} />
+  <img
+    src={shadow.src}
+    alt="A curve in space without a crossing, and below it its shadow on a plane, which is the looped curve. The crossing is the shadow of two points of the curve in space"
+    width="720"
+    height="420"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. The equations $x = t^2 - 1$ and $y = t^3 - t$ describe a curve in the space with the coordinates $x, y$ and $t.$ Our curve in the plane is its shadow.*
+
+When we forget $t,$ each point of the curve in space falls down to its shadow. So our question is: *what is the equation of the shadow?* It must be an equation that follows from the two equations above and does not contain $t.$ In Part 1 we have learned what "follows from" means: the polynomial is in the ideal. This leads us to the definition.
+
+:::definition{title="Elimination Ideal"}
+Let $I \subseteq k[t_1, \ldots, t_m, x_1, \ldots, x_n]$ be an ideal. The *elimination ideal* of $I$ is
+
+$$
+I \cap k[x_1, \ldots, x_n].
+$$
+
+It consists of all polynomials in $I$ that do not contain $t_1, \ldots, t_m.$
+:::
+
+There are infinitely many polynomials in $I.$ How do we find those without $t$? This is where the monomial order helps. Suppose that every monomial with some $t_i$ is larger than all monomials without. If the leading monomial of a polynomial does not contain any $t_i,$ then the whole polynomial does not contain any $t_i.$
+
+:::theorem{title="Elimination theorem"}
+Let $G$ be a Gröbner basis of $I$ for a monomial order in which every monomial that contains some $t_i$ is larger than every monomial in $x_1, \ldots, x_n.$ Then the polynomials in $G$ that do not contain $t_1, \ldots, t_m$ form a Gröbner basis of the elimination ideal.
+:::
+
+So we calculate one Gröbner basis and keep only the polynomials that we like. The lexicographic order with the $t_i$ first is such an order.
+
+And what does the elimination ideal describe? For a set $M \subseteq \mathbb{C}^n,$ the *Zariski closure* of $M$ is the set of all points at which every polynomial that is $0$ on $M$ is also $0.$ It is the smallest set that contains $M$ and can be described by polynomial equations.
+
+:::theorem{title="Closure theorem"}
+Let $I \subseteq \mathbb{C}[t_1, \ldots, t_m, x_1, \ldots, x_n]$ be an ideal, and let $M \subseteq \mathbb{C}^n$ be the shadow of its zero set, that is, its image under $(t, x) \mapsto x.$ Then the zero set of the elimination ideal is the Zariski closure of $M.$
+:::
+
+So elimination gives us the best equations that we can hope for. But there are two small traps in this theorem: the word *closure* and the letter $\mathbb{C}.$ We will fall into both of them below.
+
+## The Computation
+
+The command is `eliminate`. We tell it which variables should disappear.
+
+```text
+i1 : R = QQ[t,x,y];
+
+i2 : I = ideal(x - (t^2 - 1), y - (t^3 - t));
+
+o2 : Ideal of R
+
+i3 : eliminate(t, I)
+
+            3    2    2
+o3 = ideal(x  + x  - y )
+
+o3 : Ideal of R
+```
+
+This is our equation $y^2 = x^3 + x^2,$ and we did not need a trick. We can also look at the whole Gröbner basis for the lexicographic order:
+
+```text
+i1 : R = QQ[t,x,y, MonomialOrder => Lex];
+
+i2 : gens gb ideal(x - (t^2 - 1), y - (t^3 - t))
+
+o2 = | x3+x2-y2 ty-x2-x tx-y t2-x-1 |
+
+             1       4
+o2 : Matrix R  <--- R
+```
+
+The first polynomial is the only one without $t.$ (Macaulay2 leaves out the signs `^` and `*` here, so `x3` is $x^3.$) The command `eliminate` does the same, but with an order that is usually faster than the lexicographic one.
+
+Now the rose. The computer does not know the cosine, but it does not have to. We write $c = \cos \theta$ and $s = \sin \theta.$ All that we have to tell about them is $c^2 + s^2 = 1.$ And from school we know that $\cos 3\theta = 4c^3 - 3c.$
+
+```text
+i1 : R = QQ[c,s,x,y];
+
+i2 : r = 4*c^3 - 3*c;
+
+i3 : I = ideal(c^2 + s^2 - 1, x - r*c, y - r*s);
+
+o3 : Ideal of R
+
+i4 : eliminate({c,s}, I)
+
+            4     2 2    4    3       2
+o4 = ideal(x  + 2x y  + y  - x  + 3x*y )
+
+o4 : Ideal of R
+```
+
+So the rose has the equation
+
+$$
+(x^2 + y^2)^2 = x^3 - 3xy^2.
+$$
+
+This would not have been much fun by hand.
+
+## What We See
+
+With surfaces it works in the same way. We take the unit sphere and move each point $(a, b, c)$ to the point $(bc, ac, ab).$ What do we get?
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={steinerStill.src} />
+  <img
+    src={steiner.src}
+    alt="On the left a point and its opposite point move on a sphere. On the right their common image moves on a surface that crosses itself"
+    width="720"
+    height="360"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. The map $(a, b, c) \mapsto (bc, ac, ab)$ on the sphere.*
+
+Jakob Steiner found this surface in 1844, during a stay in Rome, and it is also called the *Roman surface*. Opposite points of the sphere go to the same point, because the signs cancel. What is its equation?
+
+This time we use a second way to ask the same question. A polynomial $f(x, y, z)$ is $0$ on the surface if we get $0$ when we replace $x, y, z$ by $bc, ac, ab.$ This replacement is a ring map, and we are looking for its kernel.
+
+:::theorem{title="Equations are a kernel"}
+Let $k$ be an infinite field, let $p_1, \ldots, p_n \in k[t_1, \ldots, t_m],$ and let
+
+$$
+\begin{aligned}
+\varphi \colon k[x_1, \ldots, x_n] &\to k[t_1, \ldots, t_m], \\
+x_i &\mapsto p_i.
+\end{aligned}
+$$
+
+Then $\ker \varphi$ consists of all polynomials that are $0$ at every point $(p_1(t), \ldots, p_n(t))$ with $t \in k^m.$ It is the elimination ideal of $(x_1 - p_1, \ldots, x_n - p_n).$
+:::
+
+On our sphere, the variables $a, b, c$ are not free, and so we take the quotient by the equation of the sphere.
+
+```text
+i1 : S = QQ[a,b,c]/(a^2 + b^2 + c^2 - 1);
+
+i2 : R = QQ[x,y,z];
+
+i3 : phi = map(S, R, {b*c, a*c, a*b});
+
+o3 : RingMap S <--- R
+
+i4 : ker phi
+
+            2 2    2 2    2 2
+o4 = ideal(x y  + x z  + y z  - x*y*z)
+
+o4 : Ideal of R
+```
+
+One equation of degree four:
+
+$$
+x^2y^2 + y^2z^2 + z^2x^2 = xyz.
+$$
+
+We can check at least one half of this by hand. If we put in $x = bc,$ $y = ac$ and $z = ab,$ then the left-hand side is $a^2b^2c^2(a^2 + b^2 + c^2),$ and the right-hand side is $a^2b^2c^2.$ On the sphere they are equal.
+
+## Solving Equations
+
+Elimination can do more than find equations of curves. If we eliminate all variables except one, then we can *solve* a system of equations. Which three numbers have the sum $6,$ the product $6,$ and squares with the sum $14$?
+
+```text
+i1 : R = QQ[x,y,z];
+
+i2 : I = ideal(x + y + z - 6, x^2 + y^2 + z^2 - 14, x*y*z - 6);
+
+o2 : Ideal of R
+
+i3 : J = eliminate({x,y}, I)
+
+            3     2
+o3 = ideal(z  - 6z  + 11z - 6)
+
+o3 : Ideal of R
+
+i4 : factor J_0
+
+o4 = (z - 3)(z - 2)(z - 1)
+
+o4 : Expression of class Product
+```
+
+So $z$ is $1,$ $2$ or $3.$ Because the equations do not change when we swap the variables, the same is true for $x$ and $y,$ and the solutions are $(1, 2, 3)$ and its permutations. In general, we find the values of one variable, put them into the other equations, and continue with the next variable.
+
+## What Can Go Wrong
+
+**The shadow can have holes.** What is the shadow of the hyperbola $xy = 1$ on the $x$-axis?
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={holeStill.src} />
+  <img
+    src={hole.src}
+    alt="Points move on the two branches of a hyperbola, and their shadows move on the horizontal axis. The shadows come close to zero but never reach it"
+    width="720"
+    height="364"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 5. The shadow of the hyperbola $xy = 1$ on the $x$-axis is the axis without the point $0.$*
+
+```text
+i1 : R = QQ[x,y];
+
+i2 : eliminate(y, ideal(x*y - 1))
+
+o2 = ideal ()
+
+o2 : Ideal of R
+```
+
+The answer is the zero ideal, that is, no equation at all. So the computer describes the whole axis, but the point $0$ is not in the shadow. This is not a mistake. A polynomial that is $0$ at all other points of the axis is also $0$ at this point, and so no equation can see the hole. This is the word *closure* in the theorem.
+
+**The equation can have more real points than the formula.** Here is a famous surface, *Whitney's umbrella*. Its points are $(st, \, t, \, s^2).$
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={umbrellaStill.src} />
+  <img
+    src={umbrella.src}
+    alt="A surface that crosses itself along a vertical half line. A horizontal line sweeps over the surface, and a dashed stick continues the half line downwards"
+    width="720"
+    height="372"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 6. The surface $(st, \, t, \, s^2),$ and the stick that belongs to its equation.*
+
+```text
+i1 : R = QQ[s,t,x,y,z];
+
+i2 : eliminate({s,t}, ideal(x - s*t, y - t, z - s^2))
+
+            2     2
+o2 = ideal(y z - x )
+
+o2 : Ideal of R
+```
+
+The equation is $x^2 = y^2 z.$ But all points $(0, 0, z)$ satisfy this equation, also those with $z < 0,$ and $s^2$ is never negative. This is the stick of the umbrella. Where does it come from? For $s = i$ and $t = 0$ our formula gives the point $(0, 0, -1).$ So the stick consists of real points that come from *complex* values of $s.$ This is the letter $\mathbb{C}$ in the theorem.
+
+**Do not multiply by zero.** Formulas often have denominators. This example is from [[CLO15]](#clo15):
+
+$$
+x = \frac{s^2}{t}, \quad y = \frac{t^2}{s}, \quad z = s.
+$$
+
+The computer wants polynomials, and so we multiply by the denominators.
+
+```text
+i1 : R = QQ[s,t,x,y,z];
+
+i2 : I = ideal(t*x - s^2, s*y - t^2, z - s);
+
+o2 : Ideal of R
+
+i3 : J = eliminate({s,t}, I);
+
+o3 : Ideal of R
+
+i4 : factor J_0
+
+          2     3
+o4 = (z)(x y - z )
+
+o4 : Expression of class Product
+```
+
+There are two factors, and so two pieces: the surface $x^2 y = z^3$ and the plane $z = 0.$ But the plane is wrong! It comes from $s = t = 0.$ There the three equations $tx = s^2,$ $sy = t^2$ and $z = s$ become $0 = 0,$ $0 = 0$ and $z = 0,$ and so $x$ and $y$ can be anything. By multiplying we have allowed values that were forbidden.
+
+There is a nice trick against this. We take one more variable $u$ and add the equation $1 = stu.$ Now neither $s$ nor $t$ can be $0.$ Then we eliminate $u$ as well.
+
+```text
+i1 : R = QQ[s,t,u,x,y,z];
+
+i2 : I = ideal(t*x - s^2, s*y - t^2, z - s, 1 - s*t*u);
+
+o2 : Ideal of R
+
+i3 : eliminate({s,t,u}, I)
+
+            2     3
+o3 = ideal(x y - z )
+
+o3 : Ideal of R
+```
+
+**It can take long.** The Gröbner bases for elimination are often much larger than the usual ones. It helps to use as few variables as possible, and to try it first over a finite field, as in Part 1.
+
+And finally, this is a one-way street. From a formula we can always get equations, but not the other way round: most curves have no such formula at all.
+
+## Try It Yourself
+
+The commands of this post:
+
+| Command | What it does |
+|---|---|
+| `eliminate(t, I)` | removes the variable $t$ |
+| `eliminate({s,t}, I)` | removes several variables |
+| `map(S, R, {...})` | the ring map from $R$ to $S$ |
+| `ker phi` | its kernel |
+| `factor f` | the factors of a polynomial |
+
+And the complete code of the main experiments:
+
+```text
+-- the curve with a loop
+R = QQ[t,x,y]
+I = ideal(x - (t^2 - 1), y - (t^3 - t))
+eliminate(t, I)
+
+-- the rose
+R = QQ[c,s,x,y]
+r = 4*c^3 - 3*c
+I = ideal(c^2 + s^2 - 1, x - r*c, y - r*s)
+eliminate({c,s}, I)
+
+-- Steiner's surface
+S = QQ[a,b,c]/(a^2 + b^2 + c^2 - 1)
+R = QQ[x,y,z]
+ker map(S, R, {b*c, a*c, a*b})
+```
+
+:::exercise
+Find the equations of the curve $(t, t^2, t^3)$ in space. How many polynomials does the computer give you?
+:::
+
+:::exercise
+Find the equation of the curve
+
+$$
+x = \frac{1 - t^2}{1 + t^2}, \quad y = \frac{2t}{1 + t^2}.
+$$
+
+Which point of the curve that you get does not belong to any $t$?
+:::
+
+:::exercise
+Find an equation for the curve $(\cos \theta, \, \sin 2\theta).$ Sketch it first.
+:::
+
+:::exercise
+Find a polynomial with rational coefficients that has the zero $\sqrt{2} + \sqrt{3}.$ (*Hint*: eliminate $a$ and $b$ from $a^2 = 2,$ $b^2 = 3$ and $x = a + b.$)
+:::
+
+:::exercise
+A torus has the points
+
+$$
+\begin{aligned}
+x &= (2 + \cos \alpha) \cos \beta, \\
+y &= (2 + \cos \alpha) \sin \beta, \\
+z &= \sin \alpha.
+\end{aligned}
+$$
+
+Find its equation. What is its degree?
+:::
+
+:::exercise
+Show that Steiner's equation is satisfied by every point $(x, 0, 0).$ Which of these points come from real points of the sphere?
+:::
+
+All computations in this post were made with version 1.22 of Macaulay2.
+
+## References
+
+- <span id="clo15">[CLO15]</span> D. A. Cox, J. Little and D. O'Shea, *Ideals, Varieties, and Algorithms*, 4th ed., Undergraduate Texts in Mathematics, Springer, 2015.
