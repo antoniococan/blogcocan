@@ -96,7 +96,7 @@ Let $g, h \colon S^1 \to \mathbb{C} \setminus \{0\}$ be maps.
 
 1. *Moving.* If $g$ and $h$ are homotopic as maps to $\mathbb{C} \setminus \{0\},$ then $W(g) = W(h).$
 2. *Filling.* If $g$ is the restriction of a map $G \colon D^2 \to \mathbb{C} \setminus \{0\},$ then $W(g) = 0.$
-3. *The dog.* If $\lvert g(z) - h(z) \rvert < \lvert g(z) \rvert$ for all $z \in S^1,$ then $W(g) = W(h).$
+3. *Small distance.* If $\lvert g(z) - h(z) \rvert < \lvert g(z) \rvert$ for all $z \in S^1,$ then $W(g) = W(h).$
 :::
 
 :::proof
@@ -104,7 +104,7 @@ Let $g, h \colon S^1 \to \mathbb{C} \setminus \{0\}$ be maps.
 
 *2.* The map $(z, t) \mapsto G((1 - t) z)$ is a homotopy in $\mathbb{C} \setminus \{0\}$ from $g$ to the constant map with value $G(0).$ A constant map has degree $0.$ Now we use the first rule.
 
-*3.* The dog is at $h(z)$ and the owner is at $g(z).$ We pull the dog to its owner:
+*3.* We define
 
 $$
 F(z, t) = g(z) - t (g(z) - h(z)).
@@ -113,7 +113,7 @@ $$
 Since $t \lvert g(z) - h(z) \rvert < \lvert g(z) \rvert,$ this is never $0.$ So $F$ is a homotopy in $\mathbb{C} \setminus \{0\}$ from $g$ to $h,$ and we use the first rule.
 :::
 
-The second rule is the key to everything that follows. *A loop that can be filled with a disc does not go around the hole.*
+In the third rule, $g(z)$ is the owner, $h(z)$ is the dog, and the tree stands at $0.$ But the second rule is the key to everything that follows. *A loop that can be filled with a disc does not go around the hole.*
 
 ## The Disc And Its Edge
 
@@ -125,7 +125,7 @@ Can we push a disc onto its edge, such that the points on the edge stay where th
   <source media="(prefers-reduced-motion: reduce)" srcset={tearingStill.src} />
   <img
     src={tearing.src}
-    alt="All points of a disc are pushed outwards to the edge. A hole opens in the center and grows"
+    alt="All points of a disc are pushed outwards to the edge. A hole opens in the centre and grows"
     width="720"
     height="348"
     loading="lazy"
@@ -134,17 +134,17 @@ Can we push a disc onto its edge, such that the points on the edge stay where th
 
 *Figure 3. An attempt to push the disc onto its edge.*
 
-If we push everything outwards, then the disc tears in the center. Perhaps we have only been clumsy, and there is a better way? No.
+If we push everything outwards, then the disc tears in the centre. Perhaps we have only been clumsy, and there is a better way? No.
 
 :::theorem{title="No retraction"}
-There is no retraction from the disc $D^2$ onto its edge $S^1.$
+There is no retraction from the disc $D^2$ onto its boundary $S^1.$
 :::
 
 :::proof
-Suppose that $r \colon D^2 \to S^1$ is a retraction. Then the identity $\mathrm{id} \colon S^1 \to S^1$ is the restriction of $r,$ and so its winding number is $0$ by the second rule. But the identity goes around once.
+Suppose that $r \colon D^2 \to S^1$ is a retraction. Then the identity $\mathrm{id} \colon S^1 \to S^1$ is the restriction of $r,$ and so its winding number is $0$ by the second rule. But the degree of the identity is $1.$ This is a contradiction.
 :::
 
-This is what we said in Part 0: a hole cannot come from nothing. And now we get Brouwer's theorem.
+We can also see this with the proposition about retracts from [Part 2](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-2/): the group $\mathbb{Z}$ of the circle cannot lie in the trivial group of the disc. This is what we said in [Part 0](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-0/): a hole cannot come from nothing. And now we get Brouwer's theorem.
 
 :::theorem{title="Brouwer's fixed point theorem"}
 Every map $f \colon D^2 \to D^2$ has a fixed point, that is, a point $x$ with $f(x) = x.$
@@ -225,7 +225,7 @@ Now we come to algebra. Let us take a polynomial $p$ and a circle of radius $R$ 
 
 *Figure 6. The image of a circle under a polynomial of degree three.*
 
-If $R$ is very small, then all points of the circle are close to $0,$ and their images are close to $p(0).$ So the image is a tiny loop near $p(0),$ and it does not go around $0.$ (If $p(0) = 0,$ then we have already found a root.) If $R$ is very large, then the term $z^n$ is much larger than all other terms, and the image goes around $0$ exactly $n$ times. Somewhere in between, the number has changed. So the loop must have crossed $0,$ and this means that $p$ has a root.
+If $R$ is very small, then all points of the circle are close to $0,$ and their images are close to $p(0).$ So the image is a tiny loop near $p(0),$ and it does not go around $0.$ (If $p(0) = 0,$ then we have already found a root.) If $R$ is very large, then the term $z^n$ is much larger than all other terms. So $p(z)$ is a dog on a short leash with the owner $z^n,$ and the image goes around $0$ exactly $n$ times. Somewhere in between, the number has changed. So the loop must have crossed $0,$ and this means that $p$ has a root.
 
 :::theorem{title="Fundamental theorem of algebra"}
 Every polynomial of degree $n \geq 1$ with complex coefficients has a root in $\mathbb{C}.$
@@ -243,7 +243,7 @@ $$
 \end{aligned}
 $$
 
-So $z^n$ is the owner and $p(z)$ is the dog. By the third rule, the maps $z \mapsto (Rz)^n$ and $z \mapsto p(Rz)$ on $S^1$ have the same winding number, and this is $n.$
+By the third rule, the maps $z \mapsto (Rz)^n$ and $z \mapsto p(Rz)$ on $S^1$ have the same winding number, and this is $n.$
 
 But $z \mapsto p(Rz)$ is also defined on the whole disc $D^2,$ and by our assumption it is never $0$ there. By the second rule, its winding number is $0.$ So $n = 0,$ a contradiction.
 :::
@@ -382,7 +382,7 @@ If $f$ measures the temperature and the air pressure, then this is the statement
 
 *Figure 10. One map from the sphere to the plane, and one pair of opposite points with the same image.*
 
-:::corollary{title="No picture of the sphere without overlaps"}
+:::corollary{title="No injective map to the plane"}
 There is no injective map $S^2 \to \mathbb{R}^2.$ In particular, $S^2$ is not homeomorphic to a subset of the plane.
 :::
 
@@ -461,21 +461,21 @@ $$
 
 *The map $f \colon S^2 \to \mathbb{R}^2$ is continuous.* Let $v = (a, b, c)$ with $(a, b) \neq (0, 0),$ and let $v_k \to v.$ If a point $(x, y)$ does not lie on the line $ax + by + c = 0,$ then for large $k$ it lies in $H(v_k)$ if and only if it lies in $H(v).$ A line has area $0,$ and so by dominated convergence, the areas converge. Now let $v = (0, 0, \pm 1).$ Then $H(v)$ is the whole plane or empty. Since $A$ and $B$ are bounded, for all $v'$ close to $v$ the half-plane $H(v')$ also contains all of $A$ and $B$ or nothing of them, and so $f$ is constant near $v.$
 
-*The cut.* By the Borsuk-Ulam theorem, there is a point $v$ with $f(v) = f(-v).$ If $v = (0, 0, \pm 1),$ then one of $f(v)$ and $f(-v)$ is $(\lvert A \rvert, \lvert B \rvert)$ and the other one is $(0, 0).$ So both areas are $0,$ and every line does what we want. Otherwise, $H(v)$ and $H(-v)$ are the two sides of a line. They contain the same area of $A$ and the same area of $B,$ and the line itself has area $0.$ So the line halves both sets.
+*The line.* By the Borsuk-Ulam theorem, there is a point $v$ with $f(v) = f(-v).$ If $v = (0, 0, \pm 1),$ then one of $f(v)$ and $f(-v)$ is $(\lvert A \rvert, \lvert B \rvert)$ and the other one is $(0, 0).$ So both areas are $0,$ and every line does what we want. Otherwise, $H(v)$ and $H(-v)$ are the two sides of a line. They contain the same area of $A$ and the same area of $B,$ and the line itself has area $0.$ So the line halves both sets.
 :::
 
 A real sandwich has *three* parts, two slices of bread and the ham, and it lies in space. There, we can halve all three with one plane. The proof is the same, but it needs the Borsuk-Ulam theorem for maps $S^3 \to \mathbb{R}^3.$ The circle is not enough for this, because $S^2$ has no interesting loops. We will come back to it when we have homology.
 
 ## The Plane Is Not Space
 
-At the end of Part 1 we could show that $\mathbb{R}$ is not homeomorphic to $\mathbb{R}^n$ for $n \geq 2,$ because a point divides a line. For the plane, path components were not enough. Now we are ready.
+At the end of [Part 1](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-1/) we could show that $\mathbb{R}$ is not homeomorphic to $\mathbb{R}^n$ for $n \geq 2,$ because a point divides a line. For the plane, path components were not enough. Now we are ready.
 
 :::theorem{title="The plane is not space"}
 The plane $\mathbb{R}^2$ is not homeomorphic to $\mathbb{R}^n$ for any $n \neq 2.$
 :::
 
 :::proof
-For $n = 0$ this is clear, and for $n = 1$ we have proved it in Part 1. Let $n \geq 3,$ and suppose that $h \colon \mathbb{R}^2 \to \mathbb{R}^n$ is a homeomorphism. Then $\mathbb{R}^2 \setminus \{0\}$ is homeomorphic to $\mathbb{R}^n \setminus \{h(0)\}.$ The fundamental group of the first space is $\mathbb{Z}$ by Part 3, and the second space is simply connected by Part 2. This is a contradiction.
+For $n = 0$ this is clear, and for $n = 1$ we have proved it in Part 1. Let $n \geq 3,$ and suppose that $h \colon \mathbb{R}^2 \to \mathbb{R}^n$ is a homeomorphism. Then $\mathbb{R}^2 \setminus \{0\}$ is homeomorphic to $\mathbb{R}^n \setminus \{h(0)\}.$ The first space is homotopy equivalent to the circle, and its fundamental group is $\mathbb{Z}$ by Part 3. The second space is simply connected by Part 2. This is a contradiction.
 :::
 
 If we take a point out of the plane, then we can catch it with a loop. In space, the loop slips over the point.
@@ -500,6 +500,10 @@ The wind on a round island is described by a map $w \colon D^2 \to \mathbb{R}^2.
 
 :::exercise
 Let $p(z) = z^5 + 7z + 2.$ How often does the image of the unit circle under $p$ go around $0$? And the image of the circle with radius $2$? What do you guess about the roots?
+:::
+
+:::exercise
+Show that a homeomorphism $D^2 \to D^2$ maps $S^1$ to $S^1.$ (*Hint*: take one point out of the disc. When is the rest simply connected?) So we were allowed to use this for the Möbius band in Part 1.
 :::
 
 :::exercise

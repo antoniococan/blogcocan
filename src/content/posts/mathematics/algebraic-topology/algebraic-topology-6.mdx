@@ -34,6 +34,8 @@ import trefoil from "./algebraic-topology-6-figures/trefoil-moving.svg";
 import trefoilStill from "./algebraic-topology-6-figures/trefoil.svg";
 import insideAndOutside from "./algebraic-topology-6-figures/inside-and-outside-moving.svg";
 import insideAndOutsideStill from "./algebraic-topology-6-figures/inside-and-outside.svg";
+import cutAndGlue from "./algebraic-topology-6-figures/cut-and-glue-moving.svg";
+import cutAndGlueStill from "./algebraic-topology-6-figures/cut-and-glue.svg";
 
 ## Introduction
 
@@ -45,7 +47,7 @@ In this post we do the following:
 
 - We prove the Seifert-van Kampen theorem.
 - We read off the fundamental group of a cell complex from its plan.
-- We show that surfaces with different numbers of holes are really different.
+- We show that surfaces with different numbers of holes are really different, and we meet a second family of surfaces.
 - We build a space for every finite list of generators and relations.
 - We prove that the trefoil knot is knotted.
 
@@ -164,7 +166,7 @@ For example, $F_2 = \mathbb{Z} * \mathbb{Z}.$ In $\mathbb{Z} \times \mathbb{Z}$ 
 
 ## Two Pieces
 
-Let $X = A \cup B$ with two open sets. In Part 2 we have cut a loop into pieces that lie in $A$ or in $B.$ At each cut we went home to the base point and back. For this we needed that the overlap $A \cap B$ is path-connected.
+Let $X = A \cup B$ with two open sets. In [Part 2](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-2/) we have cut a loop into pieces that lie in $A$ or in $B.$ At each cut we went home to the base point and back. For this we needed that the overlap $A \cap B$ is path-connected.
 
 {/* Moves, except for readers who have switched animations off */}
 
@@ -223,7 +225,7 @@ Every brick is mapped into $A$ or into $B.$ The black path begins as the loop $f
 :::proof
 Let $Q = (\pi_1(A) * \pi_1(B)) / N.$ We construct a map from $\pi_1(X)$ back to $Q.$
 
-*Ways home.* For each point $x \in X$ we choose a path $\gamma_x$ from $x_0$ to $x.$ If $x \in A \cap B,$ then we choose it in $A \cap B,$ and otherwise in $A$ or in $B,$ where $x$ lies. For $x_0$ we choose the constant path.
+*Paths from the base point.* For each point $x \in X$ we choose a path $\gamma_x$ from $x_0$ to $x.$ If $x \in A \cap B,$ then we choose it in $A \cap B,$ and otherwise in $A$ or in $B,$ where $x$ lies. For $x_0$ we choose the constant path.
 
 *Paths in one piece.* Let $f$ be a path from $x$ to $y$ that lies in $A.$ Then $\gamma_x \cdot f \cdot \bar{\gamma}_y$ is a loop in $A$ at $x_0.$ Let $\rho(f) \in Q$ be its class. For a path in $B$ we do the same with $\pi_1(B).$ If $f$ lies in $A \cap B,$ then we have two definitions. But then the whole loop lies in $A \cap B,$ and by the definition of $N,$ both classes are the same in $Q.$ We have two rules:
 
@@ -232,7 +234,7 @@ Let $Q = (\pi_1(A) * \pi_1(B)) / N.$ We construct a map from $\pi_1(X)$ back to 
 
 *All paths.* Let $f$ be any path in $X.$ By Lebesgue's lemma, we can cut it into finitely many pieces $f_1, \ldots, f_m$ that lie in $A$ or in $B.$ We set $\rho(f) = \rho(f_1) \cdots \rho(f_m).$ If we cut a piece again, then the product does not change by the second rule. Any two ways to cut have a common refinement, and so $\rho(f)$ is well defined.
 
-*Homotopies.* Let $f$ and $g$ be loops at $x_0,$ and let $F \colon I \times I \to X$ be a homotopy of paths from $f$ to $g.$ Again by Lebesgue's lemma, we can divide the square into small rectangles, the bricks, such that $F$ maps each of them into $A$ or into $B.$ We look at paths in the square from the lower left corner to the upper right corner that run along the edges of the bricks. The first path goes along the lower side and then up the right side. There, $F$ is $f$ and then constant, and so $\rho$ gives $\rho(f).$ In each step, we take one brick. The path runs along its lower side and its right side, and we replace this by its left side and its upper side. In the brick, both ways are homotopic, because it is convex. So their images are homotopic in $A$ or in $B,$ and $\rho$ does not change by the first rule. We go through the lowest row from right to left, then through the next row, and so on. The last path goes up the left side and then along the upper side, and $\rho$ gives $\rho(g).$ So $\rho(f) = \rho(g).$
+*Homotopies.* Let $f$ and $g$ be loops at $x_0,$ and let $F \colon I \times I \to X$ be a homotopy of paths from $f$ to $g.$ Again by Lebesgue's lemma, we can divide the square into small rectangles such that $F$ maps each of them into $A$ or into $B.$ We look at paths in the square from the lower left corner to the upper right corner that consist of sides of the rectangles. The first path goes along the lower side and then up the right side. There, $F$ is $f$ and then constant, and so $\rho$ gives $\rho(f).$ In each step, we choose a rectangle such that the path contains its lower side and its right side, and we replace these by its left side and its upper side. In the rectangle, both paths are homotopic, because it is convex. So their images are homotopic in $A$ or in $B,$ and $\rho$ does not change by the first rule. We go through the lowest row from right to left, then through the next row, and so on. The last path goes up the left side and then along the upper side, and $\rho$ gives $\rho(g).$ So $\rho(f) = \rho(g).$
 
 *The end.* So we have a map $\rho \colon \pi_1(X, x_0) \to Q,$ and it is a homomorphism. If $f$ is a loop at $x_0$ in $A,$ then $\rho(f)$ is the class of $f,$ because $\gamma_{x_0}$ is constant, and the same is true for $B.$ These classes generate $Q,$ and so $\rho \circ \Phi = \mathrm{id}_Q.$ Therefore, $\Phi$ is injective. We already know that it is surjective.
 :::
@@ -252,7 +254,7 @@ In the first case there are no relations, and $N = 1.$ In the second case, $\pi_
 
 ## Circles That Touch
 
-Now we can answer the question from the end of Part 4. Let $X = S^1 \vee S^1$ be the two circles $a$ and $b.$ We cannot take the two circles as $A$ and $B,$ because they are not open. So we take a little more.
+Now we can answer the question from the end of [Part 4](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-4/). Let $X = S^1 \vee S^1$ be the two circles $a$ and $b.$ We cannot take the two circles as $A$ and $B,$ because they are not open. So we take a little more.
 
 {/* Moves, except for readers who have switched animations off */}
 
@@ -274,7 +276,7 @@ The fundamental group of the wedge sum of $n$ circles is the free group $F_n,$ a
 :::
 
 :::proof
-We use induction on $n.$ For $n = 1$ this is the theorem of Part 3. Let $X$ be the wedge sum of $n$ circles, and let $n \geq 2.$ We choose a point $p$ on the last circle and a point $q_i$ on each of the other circles, all of them different from the point where the circles touch. Let
+We use induction on $n.$ For $n = 1$ this is the theorem of [Part 3](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-3/). Let $X$ be the wedge sum of $n$ circles, and let $n \geq 2.$ We choose a point $p$ on the last circle and a point $q_i$ on each of the other circles, all of them different from the point where the circles touch. Let
 
 $$
 \begin{aligned}
@@ -283,7 +285,7 @@ B &= X \setminus \{q_1, \ldots, q_{n-1}\}.
 \end{aligned}
 $$
 
-These sets are open. We can pull in the short ends, and so $A$ is homotopy equivalent to the wedge sum of the first $n - 1$ circles, and $B$ to the last circle. In the same way, $A \cap B$ is contractible. By the first special case, $\pi_1(X) \cong F_{n-1} * \mathbb{Z} = F_n.$
+These sets are open. The last circle without $p$ and without the common point consists of two half-open intervals next to this point, and we can deform them to it. So $A$ is homotopy equivalent to the wedge sum of the first $n - 1$ circles, and $B$ to the last circle. In the same way, $A \cap B$ is contractible. By the first special case, $\pi_1(X) \cong F_{n-1} * \mathbb{Z} = F_n.$
 
 By Part 5, a finite connected graph is homotopy equivalent to the wedge sum of $1 - v + e$ circles.
 :::
@@ -291,7 +293,7 @@ By Part 5, a finite connected graph is homotopy equivalent to the wedge sum of $
 In $F_2,$ the words $ab$ and $ba$ are both reduced, and they are different. So $F_2$ is not abelian. This is our first space in which the order of two loops matters.
 
 :::example{title="Holes in the plane"}
-The plane without $n$ points is homotopy equivalent to the wedge sum of $n$ circles, one around each hole. For $n = 2$ we have seen this in Part 1. So its fundamental group is $F_n.$
+The plane without $n$ points is homotopy equivalent to the wedge sum of $n$ circles, one around each hole. For $n = 2$ we have seen this in [Part 1](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-1/). So its fundamental group is $F_n.$
 
 Think of two poles in the ground and a long rope. If you walk around the first pole and then around the second one, then this is not the same as the other way round. And if you walk $a b a^{-1} b^{-1},$ then the rope is caught. But if you take away one of the poles, no matter which one, then you can pull it home!
 :::
@@ -328,7 +330,7 @@ If we attach a cell of dimension $n \geq 3,$ then the inclusion gives an isomorp
 :::
 
 :::proof
-Let $A$ be $Y$ without the center of the disc, and let $B$ be the open disc. Both sets are open. If we push the points of the disc away from the center, then we get a deformation retraction of $A$ onto $X.$ The set $B$ is contractible, and $A \cap B$ is an open disc without its center. So it is homotopy equivalent to $S^{n-1}.$
+Let $A$ be $Y$ without the centre of the disc, and let $B$ be the open disc. Both sets are open. The homotopy $(x, s) \mapsto (1 - s) x + s \frac{x}{\lVert x \rVert}$ on $D^n \setminus \{0\}$ is constant on $S^{n-1}.$ So it respects the gluing, and it gives a deformation retraction of $A$ onto $X.$ The set $B$ is contractible, and $A \cap B$ is an open disc without its centre. So it is homotopy equivalent to $S^{n-1}.$
 
 *Let* $n = 2.$ We take the base point $y_0 = \frac{1}{2}$ in the disc. The group $\pi_1(A \cap B, y_0)$ is generated by the circle $c$ with radius $\frac{1}{2}.$ By the second special case,
 
@@ -336,7 +338,7 @@ $$
 \pi_1(Y, y_0) \cong \pi_1(A, y_0) / \langle\langle [c] \rangle\rangle.
 $$
 
-Now we change the base point. Let $k$ be the path $h,$ and then the straight line in the disc from $1$ to $\frac{1}{2}.$ The isomorphism $\beta_k$ from Part 2 sends $[c]$ to $[k \cdot c \cdot \bar{k}].$ If we push $c$ to the edge of the disc, then we see that this is $[h \cdot \varphi \cdot \bar{h}].$ So
+Now we change the base point. Let $k$ be the path $h,$ and then the straight line in the disc from $1$ to $\frac{1}{2}.$ The isomorphism $\beta_k$ from Part 2 sends $[c]$ to $[k \cdot c \cdot \bar{k}].$ For $\frac{1}{2} \leq r \leq 1$ let $c_r$ be the circle with radius $r,$ and let $k_r$ be the path $h$ followed by the line from $1$ to $r.$ The loops $k_r \cdot c_r \cdot \bar{k}_r$ depend continuously on $r.$ For $r = \frac{1}{2}$ we have $k \cdot c \cdot \bar{k},$ and for $r = 1$ we have $\varphi$ instead of $c$ and the constant path instead of the line. So $[k \cdot c \cdot \bar{k}] = [h \cdot \varphi \cdot \bar{h}],$ and
 
 $$
 \pi_1(Y, x_0) \cong \pi_1(A, x_0) / \langle\langle [h \cdot \varphi \cdot \bar{h}] \rangle\rangle,
@@ -365,7 +367,7 @@ is the group with the *generators* $S$ and the *relations* $R.$
 
 In this group, all words in $R$ are $1.$ Often we write a relation as an equation, for example $ab = ba$ instead of $a b a^{-1} b^{-1}.$
 
-:::corollary{title="The plan is the answer"}
+:::corollary{title="The group of a cell complex"}
 Let $X$ be a finite cell complex with only one $0$-cell. Let $a_1, \ldots, a_n$ be its $1$-cells, and let $r_1, \ldots, r_m$ be the words of its $2$-cells. Then
 
 $$
@@ -457,9 +459,47 @@ In the relation, every letter occurs once with exponent $1$ and once with expone
 If $M_g$ and $M_h$ are homotopy equivalent, then their groups are isomorphic by Part 2, and so $\mathbb{Z}^{2g} \cong \mathbb{Z}^{2h}.$ We count the elements of $\mathbb{Z}^{2g} / 2 \mathbb{Z}^{2g}$ and get $2^{2g} = 2^{2h},$ and so $g = h.$
 :::
 
-For the Klein bottle, the relation becomes $a^2 = 1,$ and the abelianization is $\mathbb{Z} / 2 \times \mathbb{Z}.$ For the projective plane it is $\mathbb{Z} / 2.$ So both are different from all surfaces $M_g.$
-
 Later, the abelianization of $\pi_1(X)$ will come back under another name. It is the first homology group $H_1(X).$
+
+## Cut And Glue
+
+What about the Klein bottle and the projective plane? They have words in which a letter occurs twice in the *same* direction. We can give the Klein bottle a word that looks more like $a a.$
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={cutAndGlueStill.src} />
+  <img
+    src={cutAndGlue.src}
+    alt="A square with sides a and b is cut along a diagonal c. One of the two triangles is turned over, moved below the other one, and glued to it along a. The result is a triangle with the sides c, c, b, b"
+    width="720"
+    height="380"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 10. Two plans for the Klein bottle.*
+
+We cut the square along the diagonal $c$ and glue the two triangles along $a.$ For this we have to turn one of them over, and this is allowed, because we only care about the gluing. Now we read the word around the large triangle: $c \, c \, b^{-1} b^{-1}.$ So the Klein bottle consists of two projective planes, each with a hole, that are glued together. This gives us a second family of surfaces.
+
+:::definition{title="The Surfaces With Double Letters"}
+Let $h \geq 1.$ The surface $N_h$ is the cell complex with one $0$-cell, the $1$-cells $a_1, \ldots, a_h,$ and one $2$-cell with the word $a_1 a_1 a_2 a_2 \cdots a_h a_h.$
+:::
+
+So $N_1$ is the projective plane and $N_2$ is the Klein bottle. All these surfaces contain a Möbius band, and one can show that none of the surfaces $M_g$ does. One says that $N_h$ is *not orientable*. We will come back to this word in the chapter on cohomology.
+
+:::proposition{title="They are all different"}
+We have $\pi_1(N_h)^{\mathrm{ab}} \cong \mathbb{Z}^{h-1} \times \mathbb{Z}/2.$ In particular, no two of the spaces $S^2, M_1, M_2, \ldots, N_1, N_2, \ldots$ are homotopy equivalent.
+:::
+
+:::proof
+In the abelianization, which we write additively, the relation is $2(a_1 + \cdots + a_h) = 0.$ The elements $s = a_1 + \cdots + a_h$ and $a_2, \ldots, a_h$ are also a basis of $\mathbb{Z}^h,$ because $a_1 = s - a_2 - \cdots - a_h.$ In this basis the relation is $2s = 0,$ and we get $\mathbb{Z}/2 \times \mathbb{Z}^{h-1}.$
+
+For $S^2$ the group is trivial, and for $M_g$ it is $\mathbb{Z}^{2g},$ which has no element of order $2.$ So the surfaces $N_h$ are different from all of these. If $N_h \simeq N_k,$ then we divide $\mathbb{Z}^{h-1} \times \mathbb{Z}/2$ by its subgroup of all elements $2x$ and count: $2^h = 2^k,$ and so $h = k.$ The surfaces $M_g$ are different from each other by the last theorem.
+:::
+
+There is a famous theorem behind this. The *classification of surfaces* says that every compact connected surface without boundary is homeomorphic to one of the spaces in this list. One proves it by cutting and gluing polygons, as in the picture. We do not prove it here, see for example [[Mas91, Chapter I]](#mas91). But we have shown that the list has no repetitions, and this is the part for which one needs algebra.
+
 
 ## Every Group Is A Group Of Loops
 
@@ -478,7 +518,7 @@ We have gone from the plan to the group. We can also go back! If we want a group
   />
 </picture>
 
-*Figure 10. A disc whose edge goes around a circle three times.*
+*Figure 11. A disc whose edge goes around a circle three times.*
 
 Here the edge of a disc is divided into three equal arcs, and each of them is glued once around the circle $a.$ The word is $a a a,$ and so the group is $\langle a \mid a^3 \rangle = \mathbb{Z} / 3.$
 
@@ -517,7 +557,7 @@ The simplest knot, after the round circle, is the *trefoil*. We can draw it on a
   />
 </picture>
 
-*Figure 11. The trefoil on a torus.*
+*Figure 12. The trefoil on a torus.*
 
 :::theorem{title="The trefoil is knotted"}
 The knot group of a round circle is $\mathbb{Z}.$ The knot group of the trefoil is
@@ -544,7 +584,7 @@ Before we prove it, let us see where $x$ and $y$ come from. The torus divides th
   />
 </picture>
 
-*Figure 12. The two loops $x$ and $y.$*
+*Figure 13. The two loops $x$ and $y.$*
 
 Each part has only one interesting loop. Inside it is $x,$ and outside it is $y.$ On the torus itself, we may not touch the knot. But we may walk next to it, all the way along. From the inside, this walk goes twice around the hole, and so it is $x^2.$ From the outside, it goes three times through the hole, and so it is $y^3.$ This is the relation.
 
@@ -561,7 +601,7 @@ $$
 t \mapsto (e^{2it}, \; e^{3it} e^{-\pi i s}).
 $$
 
-It runs next to $K,$ and it consists of the points with $u^3 v^{-2} = e^{2 \pi i s}.$ So $T \setminus K$ is the union of these curves, and it is homeomorphic to $(0, 1) \times S^1.$ It is an annulus, and it is homotopy equivalent to its middle curve $K_{1/2}.$
+It does not meet $K,$ and it consists of the points with $u^3 v^{-2} = e^{2 \pi i s}.$ So $T \setminus K$ is the union of these curves, and it is homeomorphic to $(0, 1) \times S^1.$ It is an annulus, and it is homotopy equivalent to its middle curve $K_{1/2}.$
 
 *The two pieces.* Let $V$ be the set of all points of $S^3$ that are close to $T,$ say with $\lvert \lvert z \rvert - \lvert w \rvert \rvert < \frac{1}{10},$ and such that $(u, v) \notin K.$ Let
 
@@ -598,7 +638,7 @@ Let $X$ be $\mathbb{R}^3$ without $n$ different lines through the origin. Show t
 :::
 
 :::exercise
-Show that $\langle a, b \mid a b a b^{-1} \rangle \cong \langle c, d \mid c^2 d^2 \rangle.$ (*Hint*: try $c = ab.$) What does this mean for the Klein bottle? Cut the square and glue it in another way.
+Glue a torus with a hole and a projective plane with a hole together along their boundary circles. Show that the result has the word $a \, b \, a^{-1} \, b^{-1} \, c \, c,$ and that its fundamental group is isomorphic to that of $N_3.$ (*Hint*: cut and glue, or change the generators.)
 :::
 
 :::exercise
@@ -630,3 +670,4 @@ There is a general theory behind this. In [the next post](/blogcocan/posts/mathe
 ## References
 
 - <span id="hat02">[Hat02]</span> A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002.
+- <span id="mas91">[Mas91]</span> W. S. Massey, *A Basic Course in Algebraic Topology*, Graduate Texts in Mathematics 127, Springer, 1991.

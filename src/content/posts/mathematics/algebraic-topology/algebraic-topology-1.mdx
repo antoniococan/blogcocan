@@ -98,13 +98,13 @@ Let $Y \subseteq \mathbb{R}^n$ be convex. Then any two maps $f, g \colon X \to Y
 :::
 
 :::proof
-Every point walks on the straight line from $f(x)$ to $g(x)$:
+We define
 
 $$
 F(x, t) = (1 - t) f(x) + t g(x).
 $$
 
-Since $Y$ is convex, this point is in $Y.$ The map $F$ is continuous, because it is built from continuous maps by sums and products.
+For fixed $x,$ this is a point on the line segment from $f(x)$ to $g(x).$ Since $Y$ is convex, it lies in $Y.$ The map $F$ is continuous, because it is built from continuous maps by sums and products. We have $F(x, 0) = f(x)$ and $F(x, 1) = g(x).$
 :::
 
 So in $\mathbb{R}^n$ there is nothing to see: all maps are homotopic to each other. It becomes interesting when there is a hole in the way.
@@ -145,7 +145,7 @@ Homotopy is an equivalence relation on the set of all maps $X \to Y.$
 :::proof
 *Reflexive.* The map $F(x, t) = f(x)$ is a homotopy from $f$ to $f.$
 
-*Symmetric.* If $F$ is a homotopy from $f$ to $g,$ then we let the time run backwards: $(x, t) \mapsto F(x, 1 - t)$ is a homotopy from $g$ to $f.$
+*Symmetric.* If $F$ is a homotopy from $f$ to $g,$ then $(x, t) \mapsto F(x, 1 - t)$ is a homotopy from $g$ to $f.$
 
 *Transitive.* Let $F$ be a homotopy from $f$ to $g,$ and $G$ one from $g$ to $h.$ We define
 
@@ -188,7 +188,7 @@ In a sphere, there are no straight lines. But we can still take the straight lin
   <source media="(prefers-reduced-motion: reduce)" srcset={pushedOutStill.src} />
   <img
     src={pushedOut.src}
-    alt="Two gold points move along chords of a circle. Two brown points move with them on the circle, on the ray from the center"
+    alt="Two gold points move along chords of a circle. Two brown points move with them on the circle, on the ray from the centre"
     width="720"
     height="344"
     loading="lazy"
@@ -197,7 +197,7 @@ In a sphere, there are no straight lines. But we can still take the straight lin
 
 *Figure 4. The gold point moves on a straight line, and the brown point is its shadow on the sphere.*
 
-There is only one way in which this can fail: the line may go through the center, and then we do not know in which direction we should push. This happens exactly if the two points are opposite to each other.
+There is only one way in which this can fail: the line may go through the centre, and then we do not know in which direction we should push. This happens exactly if the two points are opposite to each other.
 
 :::proposition{title="Maps that are never opposite"}
 Let $f, g \colon X \to S^n$ be maps with $f(x) \neq -g(x)$ for all $x \in X.$ Then $f \simeq g.$
@@ -223,7 +223,7 @@ If $f \colon X \to S^n$ is not surjective, then $f$ is null-homotopic.
 Let $p$ be a point that is not in the image of $f,$ and let $g$ be the constant map with value $-p.$ Then $f(x) \neq p = -g(x)$ for all $x,$ and so $f \simeq g.$
 :::
 
-What about surjective maps? The identity of $S^1,$ for example, goes around the circle once. It seems impossible to move it into a constant map without tearing it. This is true, but we cannot prove it yet. It will be the main result of Part 3, and it is the first place where we really need algebra.
+What about surjective maps? The identity of $S^1,$ for example, goes around the circle once. It seems impossible to move it into a constant map without tearing it. This is true, but we cannot prove it yet. It will be the main result of [Part 3](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-3/), and it is the first place where we really need algebra.
 
 ## Squeezing A Space
 
@@ -440,12 +440,12 @@ A torus is a square whose opposite sides are glued together. We take the square 
   />
 </picture>
 
-*Figure 9. A torus with a hole, drawn as a square. Sides with the same color are glued together.*
+*Figure 9. A torus with a hole, drawn as a square. Sides with the same colour are glued together.*
 
 In the end, only the four sides of the square are left. But two of them are glued together to one circle, and so are the other two. All four corners are the same point, and so the two circles touch there. Such a space has a name.
 
 :::definition{title="Wedge Sum"}
-Let $X$ and $Y$ be spaces with chosen points $x_0 \in X$ and $y_0 \in Y.$ The *wedge sum* $X \vee Y$ is the quotient of the disjoint union $X \sqcup Y$ in which $x_0$ and $y_0$ are glued to one point.
+Let $X$ and $Y$ be spaces with chosen points $x_0 \in X$ and $y_0 \in Y.$ The *wedge sum* $X \vee Y$ is the quotient of the disjoint union $X \sqcup Y$ in which $x_0$ and $y_0$ are glued to one point. In the same way, we define the wedge sum of any family of spaces with chosen points: all chosen points are glued to one point.
 :::
 
 So $S^1 \vee S^1$ is the figure eight. In space, the same movement looks like this.
@@ -470,15 +470,15 @@ Let $T'$ be a torus without an open disc. Then $T'$ is homotopy equivalent to $S
 :::
 
 :::proof
-Let $Q$ be the square $[-1, 1]^2$ without the open disc of radius $\frac{1}{2}$ around the origin, and let $q \colon Q \to T'$ be the gluing map. For $p = (x, y)$ let $\lVert p \rVert_\infty = \max(\lvert x \rvert, \lvert y \rvert).$ This is $1$ exactly on the four sides, and it is never $0$ on $Q.$ We push every point outwards along its ray:
+Let $Q$ be the square $[-1, 1]^2$ without the open disc of radius $\frac{1}{2}$ around the origin, and let $q \colon Q \to T'$ be the gluing map. For $p = (x, y)$ let $\lVert p \rVert_\infty = \max(\lvert x \rvert, \lvert y \rvert).$ This is $1$ exactly on the four sides, and it is never $0$ on $Q.$ We define
 
 $$
 F(p, t) = (1 - t) p + t \frac{p}{\lVert p \rVert_\infty}.
 $$
 
-This is continuous. Since $\lVert p \rVert_\infty \leq 1,$ the point $F(p, t)$ is a multiple of $p$ with a factor of at least $1,$ and so it does not fall into the hole. It also does not leave the square, because it lies on the line segment between $p$ and a point on one of the sides. So $F$ is a map $Q \times I \to Q.$ The points on the four sides do not move, and for $t = 1$ all points are on the sides.
+This is continuous. Since $\lVert p \rVert_\infty \leq 1,$ the point $F(p, t)$ is a multiple of $p$ with a factor of at least $1,$ and so its distance from the origin is at least $\frac{1}{2}.$ It also lies in the square, because it is a point on the line segment between $p$ and a point on one of the sides. So $F$ is a map $Q \times I \to Q.$ For a point $p$ on one of the four sides we have $F(p, t) = p$ for all $t,$ and for $t = 1$ all points $F(p, 1)$ are on the sides.
 
-Only points on the sides are glued together. Since they do not move, $q \circ F$ has the same value at glued points at all times. By the lemma about homotopies and gluing, there is a continuous map $G \colon T' \times I \to T'$ with $G(q(p), t) = q(F(p, t)),$ and it is a deformation retraction of $T'$ onto the image of the four sides.
+Only points on the sides are glued together. Since $F(p, t) = p$ for these points, $q \circ F$ has the same value at glued points at all times. By the lemma about homotopies and gluing, there is a continuous map $G \colon T' \times I \to T'$ with $G(q(p), t) = q(F(p, t)),$ and it is a deformation retraction of $T'$ onto the image of the four sides.
 
 It remains to describe this image. The horizontal sides become one circle $a$ and the vertical sides become one circle $b,$ and the only common point is the image of the corners. So we get a continuous bijection from $S^1 \vee S^1$ to $a \cup b.$ Since $S^1 \vee S^1$ is compact and $T'$ is a Hausdorff space, it is a homeomorphism.
 :::
@@ -515,13 +515,13 @@ The space $Y$ is a deformation retract of $M_f,$ and $f$ is the composition of t
 :::
 
 :::proof
-We define the homotopy before the gluing. On $Y$ nothing moves, and on the cylinder we set
+We define a homotopy on $(X \times I) \sqcup Y.$ On $Y$ let $F(y, t) = y,$ and on $X \times I$ let
 
 $$
 F((x, s), t) = (x, \; s + t(1 - s)).
 $$
 
-For $s = 1$ this is $(x, 1)$ at all times, and the point $f(x)$ does not move either, so glued points stay together. By the lemma, we get a homotopy on $M_f.$ It begins with the identity and does not move $Y.$ For $t = 1,$ the point $(x, s)$ goes to $(x, 1),$ and this is the point $f(x) \in Y.$ In particular, the point $(x, 0)$ of the upper end goes to $f(x).$
+We have $F((x, 1), t) = (x, 1)$ and $F(f(x), t) = f(x)$ for all $t.$ So $F$ respects the gluing, and by the lemma about homotopies and gluing we get a homotopy on $M_f.$ It begins with the identity, and it is constant on $Y.$ For $t = 1,$ the point $(x, s)$ goes to $(x, 1),$ and this is the point $f(x) \in Y.$ In particular, the point $(x, 0)$ of the upper end goes to $f(x).$
 :::
 
 So up to homotopy equivalence, every map is an inclusion. One can show even more: two spaces $X$ and $Y$ are homotopy equivalent if and only if there is a third space that contains both of them as deformation retracts [[Hat02, Corollary 0.21]](#hat02). For the figure eight, the glasses and the letter $\theta,$ this third space was the disc with two holes.

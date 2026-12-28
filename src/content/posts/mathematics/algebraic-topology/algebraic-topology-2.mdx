@@ -32,6 +32,8 @@ import threeLoops from "./algebraic-topology-2-figures/three-loops-moving.svg";
 import threeLoopsStill from "./algebraic-topology-2-figures/three-loops.svg";
 import twoShadows from "./algebraic-topology-2-figures/two-shadows-moving.svg";
 import twoShadowsStill from "./algebraic-topology-2-figures/two-shadows.svg";
+import filledLoop from "./algebraic-topology-2-figures/filled-loop-moving.svg";
+import filledLoopStill from "./algebraic-topology-2-figures/filled-loop.svg";
 
 ## Introduction
 
@@ -184,20 +186,20 @@ Is this a good multiplication? Let us take three paths $f, g, h$ that fit togeth
 
 In the first case, we walk along $f$ and $g$ in the first half of the time, and so we have only a quarter for each of them. In the second case, we take our time for $f$ and have to hurry later. But we can change one timetable slowly into the other. This is what the slanted lines in the square say: each horizontal line is one timetable.
 
-This idea is useful in general. A new timetable for a path $f$ is a path $f \circ \varphi,$ where $\varphi \colon I \to I$ is a map with $\varphi(0) = 0$ and $\varphi(1) = 1.$
+This idea is useful in general. A new timetable for a path $f$ is a path $f \circ \varphi,$ also called a *reparametrization* of $f,$ where $\varphi \colon I \to I$ is a map with $\varphi(0) = 0$ and $\varphi(1) = 1.$
 
-:::lemma{title="Another timetable"}
+:::lemma{title="Reparametrizations"}
 Let $f$ be a path, and let $\varphi \colon I \to I$ be a map with $\varphi(0) = 0$ and $\varphi(1) = 1.$ Then $f \circ \varphi \simeq f.$
 :::
 
 :::proof
-The interval is convex, and so we can move $\varphi$ on straight lines to the identity. We set
+Let
 
 $$
 F(s, t) = f\big( (1 - t) \varphi(s) + t s \big).
 $$
 
-This is continuous, and for $s = 0$ and $s = 1$ we get $f(0)$ and $f(1)$ at all times.
+This is defined because $I$ is convex, and it is continuous. We have $F(s, 0) = f(\varphi(s))$ and $F(s, 1) = f(s).$ For $s = 0$ and $s = 1$ we get $F(0, t) = f(0)$ and $F(1, t) = f(1)$ for all $t.$ So $F$ is a homotopy of paths.
 :::
 
 What else do we need for a group? There must be a neutral element, and every element must have an inverse. For a point $x \in X$ let $c_x$ be the constant path at $x$: we stay at home. For a path $f$ let $\bar{f}(s) = f(1 - s)$ be the way back.
@@ -228,7 +230,7 @@ Let $f, g, h$ be paths with $f(1) = g(0)$ and $g(1) = h(0),$ and let $f$ go from
 :::
 
 :::proof
-*1.* We have $(f \cdot g) \cdot h = (f \cdot (g \cdot h)) \circ \varphi$ with the timetable
+*1.* We have $(f \cdot g) \cdot h = (f \cdot (g \cdot h)) \circ \varphi$ with
 
 $$
 \varphi(s) =
@@ -239,11 +241,11 @@ s + \tfrac{1}{4}, & \tfrac{1}{4} \leq s \leq \tfrac{1}{2}, \\
 \end{cases}
 $$
 
-Indeed, $\varphi$ maps these three intervals to $[0, \frac{1}{2}],$ $[\frac{1}{2}, \frac{3}{4}]$ and $[\frac{3}{4}, 1],$ and there $f \cdot (g \cdot h)$ runs through $f,$ $g$ and $h.$ Now we use the lemma.
+Indeed, $\varphi$ maps these three intervals to $[0, \frac{1}{2}],$ $[\frac{1}{2}, \frac{3}{4}]$ and $[\frac{3}{4}, 1],$ and on these intervals $f \cdot (g \cdot h)$ is given by $f,$ $g$ and $h.$ Now we use the lemma about reparametrizations.
 
 *2.* We have $f \cdot c_{x_1} = f \circ \varphi$ with $\varphi(s) = \min(2s, 1),$ and $c_{x_0} \cdot f = f \circ \varphi$ with $\varphi(s) = \max(0, 2s - 1).$ Again we use the lemma.
 
-*3.* At time $t$ we go only as far as $f(1 - t)$ and then turn around:
+*3.* We define
 
 $$
 H_t(s) =
@@ -368,7 +370,19 @@ is a well-defined homomorphism of groups. We have $(\psi \circ \varphi)_* = \psi
 If $F$ is a homotopy of paths from $f$ to $g,$ then $\varphi \circ F$ is one from $\varphi \circ f$ to $\varphi \circ g.$ So $\varphi_*$ is well defined. From the definition of the product we see that $\varphi \circ (f \cdot g) = (\varphi \circ f) \cdot (\varphi \circ g),$ and so it is a homomorphism. The last two statements are clear.
 :::
 
-In particular, a homeomorphism gives an isomorphism. But even more should be true: homotopy equivalent spaces should have isomorphic groups. In Part 1 the proof for path components took three lines. Here we have one small problem. A homotopy $\varphi_t \colon X \to Y$ may move the base point, and then the loops $\varphi_t \circ f$ live at different places.
+In particular, a homeomorphism gives an isomorphism. There is another simple case. Recall from Part 1 that a retraction $r \colon X \to A$ is a map that fixes all points of $A.$
+
+:::proposition{title="Retracts"}
+Let $A \subseteq X$ be a retract, and let $x_0 \in A.$ Then the inclusion $i \colon A \to X$ gives an injective homomorphism $i_* \colon \pi_1(A, x_0) \to \pi_1(X, x_0).$
+:::
+
+:::proof
+Let $r \colon X \to A$ be a retraction. Then $r \circ i = \mathrm{id}_A,$ and so $r_* \circ i_* = \mathrm{id}.$ Therefore, $i_*$ is injective.
+:::
+
+So a space cannot be a retract of a space with a smaller group. This simple remark will be very useful.
+
+We expect even more: homotopy equivalent spaces should have isomorphic groups. In Part 1 the proof for path components took three lines. Here we have one small problem. A homotopy $\varphi_t \colon X \to Y$ may move the base point, and then the loops $\varphi_t \circ f$ live at different places.
 
 {/* Moves, except for readers who have switched animations off */}
 
@@ -402,7 +416,7 @@ $$
 h_t \cdot (\varphi_t \circ f) \cdot \bar{h}_t.
 $$
 
-For every $t$ this is a loop at $\varphi_0(x_0),$ and it depends continuously on $t.$ So it is a homotopy of paths. For $t = 0$ the leash is constant, and we get a loop that is homotopic to $\varphi_0 \circ f.$ For $t = 1$ we get $h \cdot (\varphi_1 \circ f) \cdot \bar{h}.$ So $(\varphi_0)_*([f]) = \beta_h((\varphi_1)_*([f])).$
+For every $t$ this is a loop at $\varphi_0(x_0),$ and it depends continuously on $t.$ So it is a homotopy of paths. For $t = 0$ the path $h_0$ is constant, and we get a loop that is homotopic to $\varphi_0 \circ f.$ For $t = 1$ we get $h \cdot (\varphi_1 \circ f) \cdot \bar{h}.$ So $(\varphi_0)_*([f]) = \beta_h((\varphi_1)_*([f])).$
 :::
 
 :::theorem{title="Homotopy equivalent spaces have the same group"}
@@ -433,6 +447,57 @@ A contractible space is path-connected by Part 1, and its fundamental group is t
 
 For example, the Möbius band, the cylinder and the plane without a point all have the same fundamental group as the circle. We do not know this group yet, but we already know that it is the same for all of them.
 
+## When Is A Loop Trivial?
+
+If we glue the two ends of $I$ together, then we get a circle. So a loop at $x_0$ is the same as a map $f \colon S^1 \to X$ with $f(1) = x_0.$ The loop itself is then the path $s \mapsto f(e^{2 \pi i s}).$ When can we pull it in completely? Exactly if we can fill it with a disc.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={filledLoopStill.src} />
+  <img
+    src={filledLoop.src}
+    alt="On the left, circles in a disc that all touch in one point become smaller and smaller. On the right, their images shrink to the base point"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 9. A loop that can be filled with a disc.*
+
+In the disc there are circles that all touch in the point $1.$ If the whole disc is mapped to $X,$ then the images of these circles are loops at $x_0,$ and they become smaller and smaller.
+
+:::proposition{title="Loops that can be filled"}
+Let $f \colon S^1 \to X$ be a map with $f(1) = x_0.$ The following are equivalent:
+
+1. The class of the loop $f$ in $\pi_1(X, x_0)$ is trivial.
+2. There is a map $G \colon D^2 \to X$ with $G = f$ on $S^1.$
+3. The map $f$ is null-homotopic.
+:::
+
+:::proof
+*From 1 to 2.* Let $F$ be a homotopy of paths from $s \mapsto f(e^{2 \pi i s})$ to the constant path. Then $F$ has the value $x_0$ on the three sides $s = 0,$ $s = 1$ and $t = 1$ of the square $I \times I.$ We define $q \colon I \times I \to D^2$ by
+
+$$
+q(s, t) = t + (1 - t) e^{2 \pi i s}.
+$$
+
+For fixed $t,$ the image is the circle with centre $t$ and radius $1 - t.$ Every point of $D^2$ except for $1$ lies on exactly one of these circles, and the three sides are mapped to $1.$ So $q$ is continuous and surjective, and it only glues the three sides to one point. Since $I \times I$ is compact and $D^2$ is a Hausdorff space, $q$ is a quotient map. So there is a map $G \colon D^2 \to X$ with $G \circ q = F.$ For $t = 0$ we get $G(e^{2 \pi i s}) = f(e^{2 \pi i s}).$
+
+*From 2 to 3.* The map $(z, t) \mapsto G((1 - t) z)$ is a homotopy from $f$ to a constant map.
+
+*From 3 to 1.* Let $f_t$ be a homotopy from $f_0 = f$ to a constant map $f_1,$ and let $h(t) = f_t(1).$ Let $\omega$ be the loop $s \mapsto e^{2 \pi i s}$ on $S^1.$ By the lemma about the moving base point,
+
+$$
+[f] = (f_0)_*[\omega] = \beta_h((f_1)_*[\omega]) = 1,
+$$
+
+because $f_1 \circ \omega$ is constant.
+:::
+
+So for the question whether a loop is trivial, we do not have to hold the base point.
+
 ## Spheres
 
 On a sphere, we should be able to pull in every loop. If the loop does not go through a point $p,$ then this is easy: it can flee from $p.$
@@ -450,7 +515,7 @@ On a sphere, we should be able to pull in every loop. If the loop does not go th
   />
 </picture>
 
-*Figure 9. A loop that does not go through the brown point.*
+*Figure 10. A loop that does not go through the brown point.*
 
 The sphere without a point is homeomorphic to $\mathbb{R}^n,$ and there all loops can be pulled in. But there is a trap. A loop may go through *every* point of the sphere! There are continuous curves that fill a whole square, and so there are also loops that fill a whole sphere. We need an argument that works for them, too. The idea is to cut the loop into pieces.
 
@@ -467,7 +532,7 @@ The sphere without a point is homeomorphic to $\mathbb{R}^n,$ and there all loop
   />
 </picture>
 
-*Figure 10. At the two places where the loop changes from one region to the other, we pull it to the base point.*
+*Figure 11. At the two places where the loop changes from one region to the other, we pull it to the base point.*
 
 :::lemma{title="Cutting a loop into pieces"}
 Let $X = A \cup B$ with open sets $A$ and $B$ such that $A \cap B$ is path-connected, and let $x_0 \in A \cap B.$ Then every loop at $x_0$ is homotopic to a product of loops at $x_0,$ each of which lies in $A$ or in $B.$
@@ -476,7 +541,7 @@ Let $X = A \cup B$ with open sets $A$ and $B$ such that $A \cap B$ is path-conne
 :::proof
 Let $f \colon I \to X$ be a loop at $x_0.$ The sets $f^{-1}(A)$ and $f^{-1}(B)$ form an open cover of the compact interval $I.$ By Lebesgue's lemma, there is a partition $0 = s_0 < s_1 < \cdots < s_m = 1$ such that $f$ maps each interval $[s_{i-1}, s_i]$ into $A$ or into $B.$ If two neighbouring intervals are mapped into the same set, then we join them. So we may assume that the sets alternate, and then $f(s_i) \in A \cap B$ for $0 < i < m.$
 
-Let $f_i$ be the piece of $f$ on $[s_{i-1}, s_i],$ with a new timetable. Since $A \cap B$ is path-connected, there is a path $g_i$ in $A \cap B$ from $x_0$ to $f(s_i).$ Now we go to $x_0$ and back at each of these points:
+Let $f_i$ be the restriction of $f$ to $[s_{i-1}, s_i],$ reparametrized to a path $I \to X.$ Since $A \cap B$ is path-connected, there is a path $g_i$ in $A \cap B$ from $x_0$ to $f(s_i).$ Since $\bar{g}_i \cdot g_i$ is homotopic to a constant path, we have
 
 $$
 \begin{aligned}
@@ -525,7 +590,7 @@ A loop in a product $X \times Y$ is the same as two loops, one in $X$ and one in
   />
 </picture>
 
-*Figure 11. A loop in $X \times Y$ and its two shadows.*
+*Figure 12. A loop in $X \times Y$ and its two shadows.*
 
 :::proposition{title="The fundamental group of a product"}
 Let $x_0 \in X$ and $y_0 \in Y.$ The two projections $p \colon X \times Y \to X$ and $q \colon X \times Y \to Y$ give an isomorphism
@@ -557,11 +622,11 @@ Let $X$ be path-connected. Show that $\pi_1(X, x_0)$ is abelian if and only if t
 :::
 
 :::exercise
-A loop at $x_0$ is the same as a map $S^1 \to X$ that sends $1$ to $x_0.$ Show that the following are equivalent: the class of the loop in $\pi_1(X, x_0)$ is trivial; the map $S^1 \to X$ is null-homotopic; the map $S^1 \to X$ is the restriction of a map $D^2 \to X.$
+Let $f$ and $g$ be loops at $x_0,$ and look at them as maps $S^1 \to X.$ Show that these maps are homotopic if and only if $[f]$ and $[g]$ are conjugate in $\pi_1(X, x_0).$
 :::
 
 :::exercise
-Let $A \subseteq X$ be a retract, and let $x_0 \in A.$ Show that the inclusion $A \to X$ gives an injective homomorphism $\pi_1(A, x_0) \to \pi_1(X, x_0).$ What follows for the circle and the disc, if we already knew that $\pi_1(S^1) \neq 1$?
+Let $X$ be path-connected. Show that $X$ is simply connected if and only if any two maps $S^1 \to X$ are homotopic.
 :::
 
 :::exercise
@@ -577,7 +642,7 @@ Show that $\mathbb{R}^n$ without finitely many points is simply connected if $n 
 :::
 
 :::exercise
-Let $f \colon I \to X$ be a loop at $x_0$ and $k \geq 1.$ Describe a timetable that shows that all ways to put brackets into $f \cdot f \cdots f$ ($k$ factors) give homotopic loops.
+Let $f \colon I \to X$ be a loop at $x_0$ and $k \geq 1.$ Use the lemma about reparametrizations to show that all ways to put brackets into $f \cdot f \cdots f$ ($k$ factors) give homotopic loops.
 :::
 
 ## Outlook
