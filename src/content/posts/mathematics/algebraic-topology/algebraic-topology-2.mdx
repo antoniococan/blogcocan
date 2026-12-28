@@ -1,0 +1,591 @@
+---
+title: "Algebraic Topology - 2"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T19:00:00+02:00
+description: "The fundamental group: ropes with fixed ends, timetables, loops on a leash, and why every loop on a sphere can be pulled in."
+tags:
+  - mathematics
+  - algebraic-topology
+featured: false
+draft: false
+---
+
+import fixedEnds from "./algebraic-topology-2-figures/fixed-ends-moving.svg";
+import fixedEndsStill from "./algebraic-topology-2-figures/fixed-ends.svg";
+import freeEnd from "./algebraic-topology-2-figures/free-end-moving.svg";
+import freeEndStill from "./algebraic-topology-2-figures/free-end.svg";
+import firstFThenG from "./algebraic-topology-2-figures/first-f-then-g-moving.svg";
+import firstFThenGStill from "./algebraic-topology-2-figures/first-f-then-g.svg";
+import sideBySide from "./algebraic-topology-2-figures/side-by-side-moving.svg";
+import sideBySideStill from "./algebraic-topology-2-figures/side-by-side.svg";
+import timetable from "./algebraic-topology-2-figures/timetable-moving.svg";
+import timetableStill from "./algebraic-topology-2-figures/timetable.svg";
+import waitingAndReturning from "./algebraic-topology-2-figures/waiting-and-returning-moving.svg";
+import waitingAndReturningStill from "./algebraic-topology-2-figures/waiting-and-returning.svg";
+import leash from "./algebraic-topology-2-figures/leash-moving.svg";
+import leashStill from "./algebraic-topology-2-figures/leash.svg";
+import draggedLoop from "./algebraic-topology-2-figures/dragged-loop-moving.svg";
+import draggedLoopStill from "./algebraic-topology-2-figures/dragged-loop.svg";
+import fleeingLoop from "./algebraic-topology-2-figures/fleeing-loop-moving.svg";
+import fleeingLoopStill from "./algebraic-topology-2-figures/fleeing-loop.svg";
+import threeLoops from "./algebraic-topology-2-figures/three-loops-moving.svg";
+import threeLoopsStill from "./algebraic-topology-2-figures/three-loops.svg";
+import twoShadows from "./algebraic-topology-2-figures/two-shadows-moving.svg";
+import twoShadowsStill from "./algebraic-topology-2-figures/two-shadows.svg";
+
+## Introduction
+
+In [Part 0](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-0/) we took a rope, walked around, came back to the starting point, and pulled. If the rope gets caught, then there is a hole. In [Part 1](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-1/) we learned what it means to move a map. Now we put these two ideas together.
+
+We look at the loops in a space, and two loops count as the same if we can move one into the other. The surprise is that they form a *group*. This is the *fundamental group*, and it is the first piece of real algebra that we attach to a space. We follow [[Hat02]](#hat02), Section 1.1.
+
+As before, $I = [0, 1],$ and maps are continuous.
+
+## Ropes With Fixed Ends
+
+A *path* in a space $X$ is a map $f \colon I \to X.$ It goes from $f(0)$ to $f(1).$ We think of it as a rope that lies in $X.$ Now we hold both ends and move the rest.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fixedEndsStill.src} />
+  <img
+    src={fixedEnds.src}
+    alt="Left: a rope between two fixed points moves up and down. Right: there is a hole between a green and a gold rope, and the green one cannot pass it"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. Two ropes with the same ends. Can we move one into the other?*
+
+On the left, we can move the rope from the top to the bottom. On the right, there is a hole between the two ropes, and it seems that we cannot get past it. This is exactly what we want to notice.
+
+Why do we have to hold the ends? Let us see what happens if we let go of one of them.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={freeEndStill.src} />
+  <img
+    src={freeEnd.src}
+    alt="A loop around a hole is opened, and its free end is pulled back along the loop to the starting point"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. If one end is free, then the hole does not matter.*
+
+Then we can pull in every rope along itself, no matter how many holes there are. So homotopies as in Part 1 are not good enough here: *all* paths in a path-connected space would be homotopic to each other. The ends must stay where they are.
+
+:::definition{title="Homotopy Of Paths"}
+Let $f, g \colon I \to X$ be two paths from $x_0$ to $x_1.$ A *homotopy of paths* from $f$ to $g$ is a homotopy $F \colon I \times I \to X$ from $f$ to $g$ with
+
+$$
+F(0, t) = x_0, \quad F(1, t) = x_1
+$$
+
+for all $t \in I.$ If there is one, then we write $f \simeq g.$
+:::
+
+In this post, $\simeq$ between paths always has this meaning. The proof from Part 1 that homotopy is an equivalence relation works without any change, because none of the homotopies there moves an end that did not move before. We write $[f]$ for the class of $f.$
+
+:::example{title="Convex sets"}
+If $X \subseteq \mathbb{R}^n$ is convex, then any two paths with the same ends are homotopic. The homotopy $F(s, t) = (1 - t) f(s) + t g(s)$ from Part 1 does not move the ends.
+:::
+
+## One After The Other
+
+If $f$ ends where $g$ begins, then we can walk along $f$ and then along $g.$
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={firstFThenGStill.src} />
+  <img
+    src={firstFThenG.src}
+    alt="A point walks along a green path f and then along a gold path g. A slider below shows the time"
+    width="720"
+    height="350"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. The path $f \cdot g.$*
+
+:::definition{title="Product Of Paths"}
+Let $f$ and $g$ be paths with $f(1) = g(0).$ Their *product* is the path
+
+$$
+(f \cdot g)(s) =
+\begin{cases}
+f(2s), & s \leq \tfrac{1}{2}, \\
+g(2s - 1), & s \geq \tfrac{1}{2}.
+\end{cases}
+$$
+:::
+
+It is continuous by the lemma about gluing maps from Part 1. If we now move $f$ and $g$ a little, then their product moves with them.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={sideBySideStill.src} />
+  <img
+    src={sideBySide.src}
+    alt="Two squares F and G are next to each other. While a line rises through both, two ropes with a common end move at the same time"
+    width="720"
+    height="322"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. Two homotopies, side by side.*
+
+:::lemma{title="The product of classes"}
+If $f \simeq f'$ and $g \simeq g'$ and $f(1) = g(0),$ then $f \cdot g \simeq f' \cdot g'.$ So we can define $[f] \cdot [g] = [f \cdot g].$
+:::
+
+:::proof
+Let $F$ and $G$ be homotopies of paths from $f$ to $f'$ and from $g$ to $g'.$ We put the two squares side by side:
+
+$$
+H(s, t) =
+\begin{cases}
+F(2s, t), & s \leq \tfrac{1}{2}, \\
+G(2s - 1, t), & s \geq \tfrac{1}{2}.
+\end{cases}
+$$
+
+For $s = \frac{1}{2}$ we have $F(1, t) = f(1) = g(0) = G(0, t),$ because the ends do not move. So $H$ is well defined and continuous, and it is a homotopy of paths from $f \cdot g$ to $f' \cdot g'.$
+:::
+
+## The Laws
+
+Is this a good multiplication? Let us take three paths $f, g, h$ that fit together. Then $(f \cdot g) \cdot h$ and $f \cdot (g \cdot h)$ are *not* the same path. Both go the same way, but with different timetables.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={timetableStill.src} />
+  <img
+    src={timetable.src}
+    alt="A square is divided into three parts by slanted lines. On the right two points walk along the same way with different timetables"
+    width="720"
+    height="322"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 5. The paths $(f \cdot g) \cdot h$ (green) and $f \cdot (g \cdot h)$ (brown).*
+
+In the first case, we walk along $f$ and $g$ in the first half of the time, and so we have only a quarter for each of them. In the second case, we take our time for $f$ and have to hurry later. But we can change one timetable slowly into the other. This is what the slanted lines in the square say: each horizontal line is one timetable.
+
+This idea is useful in general. A new timetable for a path $f$ is a path $f \circ \varphi,$ where $\varphi \colon I \to I$ is a map with $\varphi(0) = 0$ and $\varphi(1) = 1.$
+
+:::lemma{title="Another timetable"}
+Let $f$ be a path, and let $\varphi \colon I \to I$ be a map with $\varphi(0) = 0$ and $\varphi(1) = 1.$ Then $f \circ \varphi \simeq f.$
+:::
+
+:::proof
+The interval is convex, and so we can move $\varphi$ on straight lines to the identity. We set
+
+$$
+F(s, t) = f\big( (1 - t) \varphi(s) + t s \big).
+$$
+
+This is continuous, and for $s = 0$ and $s = 1$ we get $f(0)$ and $f(1)$ at all times.
+:::
+
+What else do we need for a group? There must be a neutral element, and every element must have an inverse. For a point $x \in X$ let $c_x$ be the constant path at $x$: we stay at home. For a path $f$ let $\bar{f}(s) = f(1 - s)$ be the way back.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={waitingAndReturningStill.src} />
+  <img
+    src={waitingAndReturning.src}
+    alt="Left: a square with a slanted line, the waiting time becomes shorter. Right: a path that goes there and back becomes shorter until nothing is left"
+    width="720"
+    height="322"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 6. Two more homotopies: $f \cdot c \simeq f$ and $f \cdot \bar{f} \simeq c.$*
+
+On the left, we walk along $f$ and then wait. This is again only another timetable. On the right, we go there and back. We can turn around a little earlier, and then even earlier, until we do not leave the house at all.
+
+:::proposition{title="The laws"}
+Let $f, g, h$ be paths with $f(1) = g(0)$ and $g(1) = h(0),$ and let $f$ go from $x_0$ to $x_1.$ Then:
+
+1. $(f \cdot g) \cdot h \simeq f \cdot (g \cdot h),$
+2. $f \cdot c_{x_1} \simeq f$ and $c_{x_0} \cdot f \simeq f,$
+3. $f \cdot \bar{f} \simeq c_{x_0}$ and $\bar{f} \cdot f \simeq c_{x_1}.$
+:::
+
+:::proof
+*1.* We have $(f \cdot g) \cdot h = (f \cdot (g \cdot h)) \circ \varphi$ with the timetable
+
+$$
+\varphi(s) =
+\begin{cases}
+2s, & 0 \leq s \leq \tfrac{1}{4}, \\
+s + \tfrac{1}{4}, & \tfrac{1}{4} \leq s \leq \tfrac{1}{2}, \\
+\tfrac{1}{2}(s + 1), & \tfrac{1}{2} \leq s \leq 1.
+\end{cases}
+$$
+
+Indeed, $\varphi$ maps these three intervals to $[0, \frac{1}{2}],$ $[\frac{1}{2}, \frac{3}{4}]$ and $[\frac{3}{4}, 1],$ and there $f \cdot (g \cdot h)$ runs through $f,$ $g$ and $h.$ Now we use the lemma.
+
+*2.* We have $f \cdot c_{x_1} = f \circ \varphi$ with $\varphi(s) = \min(2s, 1),$ and $c_{x_0} \cdot f = f \circ \varphi$ with $\varphi(s) = \max(0, 2s - 1).$ Again we use the lemma.
+
+*3.* At time $t$ we go only as far as $f(1 - t)$ and then turn around:
+
+$$
+H_t(s) =
+\begin{cases}
+f(2s(1 - t)), & \!\!\! s \leq \tfrac{1}{2}, \\
+f(2(1 - s)(1 - t)), & \!\!\! s \geq \tfrac{1}{2}.
+\end{cases}
+$$
+
+Both lines agree for $s = \frac{1}{2},$ and so $H(s, t) = H_t(s)$ is continuous. For $t = 0$ we get $f \cdot \bar{f},$ and for $t = 1$ the constant path at $f(0) = x_0.$ For $s = 0$ and $s = 1$ we always have $f(0) = x_0.$ The second statement follows if we replace $f$ by $\bar{f}.$
+:::
+
+## The Fundamental Group
+
+Not all paths can be multiplied with each other: one has to end where the other one begins. This problem disappears if all paths begin and end at the same point. A path $f$ with $f(0) = f(1) = x_0$ is a *loop* at the *base point* $x_0.$
+
+:::definition{title="Fundamental Group"}
+Let $X$ be a space and $x_0 \in X.$ The *fundamental group* $\pi_1(X, x_0)$ is the set of homotopy classes $[f]$ of loops at $x_0,$ with the product $[f] \cdot [g] = [f \cdot g].$
+:::
+
+:::theorem{title="It is a group"}
+$\pi_1(X, x_0)$ is a group. Its neutral element is $[c_{x_0}],$ and the inverse of $[f]$ is $[\bar{f}].$
+:::
+
+:::proof
+The product is well defined by the lemma about the product of classes. The three laws of the last proposition are associativity, the neutral element and the inverse.
+:::
+
+In a convex set, all loops at a point are homotopic, and so $\pi_1(X, x_0) = 1$ is the trivial group. Spaces with this property have a name.
+
+:::definition{title="Simply Connected Space"}
+A space $X$ is *simply connected* if it is path-connected and $\pi_1(X, x_0) = 1$ for some $x_0 \in X.$
+:::
+
+:::proposition{title="Only one way"}
+A space $X$ is simply connected if and only if for any two points $x_0, x_1 \in X$ there is exactly one homotopy class of paths from $x_0$ to $x_1.$
+:::
+
+:::proof
+There is at least one class for any two points if and only if $X$ is path-connected.
+
+Suppose that $X$ is simply connected. We will see in the next section that then $\pi_1(X, x_0) = 1$ for *every* point $x_0.$ Let $f$ and $g$ be two paths from $x_0$ to $x_1.$ Then $f \cdot \bar{g}$ is a loop at $x_0,$ and so $f \cdot \bar{g} \simeq c_{x_0}.$ By the laws,
+
+$$
+\begin{aligned}
+f &\simeq f \cdot (\bar{g} \cdot g) \simeq (f \cdot \bar{g}) \cdot g \\
+&\simeq c_{x_0} \cdot g \simeq g.
+\end{aligned}
+$$
+
+Conversely, if there is only one class of paths from $x_0$ to $x_0,$ then $\pi_1(X, x_0) = 1.$
+:::
+
+## Does The Base Point Matter?
+
+Suppose that you live at $x_0$ and a friend lives at $x_1.$ Your friend finds an interesting loop $f$ at $x_1.$ Can you use it as well? If there is a path $h$ from $x_0$ to $x_1,$ then you can.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={leashStill.src} />
+  <img
+    src={leash.src}
+    alt="A point walks along a path h, then around a loop f, and back along h"
+    width="720"
+    height="350"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 7. The loop $h \cdot f \cdot \bar{h}.$*
+
+You walk along $h$ to your friend, then around the loop, and then the same way home. The loop is now on a leash that is fixed at your house.
+
+:::proposition{title="Change of the base point"}
+Let $h$ be a path from $x_0$ to $x_1.$ Then
+
+$$
+\begin{aligned}
+\beta_h \colon \pi_1(X, x_1) &\to \pi_1(X, x_0), \\
+[f] &\mapsto [h \cdot f \cdot \bar{h}],
+\end{aligned}
+$$
+
+is an isomorphism of groups.
+:::
+
+:::proof
+We do not write brackets in products of three paths, because we only need them up to homotopy. By the laws, $\beta_h$ is well defined, and
+
+$$
+\begin{aligned}
+\beta_h([f]) \cdot \beta_h([g]) &= [h \cdot f \cdot \bar{h} \cdot h \cdot g \cdot \bar{h}] \\
+&= [h \cdot f \cdot g \cdot \bar{h}] \\
+&= \beta_h([f] \cdot [g]).
+\end{aligned}
+$$
+
+So $\beta_h$ is a homomorphism. It has the inverse $\beta_{\bar{h}},$ because $\bar{h} \cdot h \cdot f \cdot \bar{h} \cdot h \simeq f,$ and in the same way for the other composition.
+:::
+
+So for a path-connected space, the group does not depend on the base point up to isomorphism, and we often write $\pi_1(X).$ But we have to be careful: the isomorphism depends on the path $h.$ Two different leashes can give two different isomorphisms.
+
+## Maps Become Homomorphisms
+
+We have promised that continuous maps become homomorphisms. This is now easy. A map $\varphi \colon X \to Y$ sends every loop $f$ at $x_0$ to the loop $\varphi \circ f$ at $\varphi(x_0).$
+
+:::proposition{title="Induced homomorphisms"}
+Let $\varphi \colon X \to Y$ be a map and $y_0 = \varphi(x_0).$ Then
+
+$$
+\begin{aligned}
+\varphi_* \colon \pi_1(X, x_0) &\to \pi_1(Y, y_0), \\
+[f] &\mapsto [\varphi \circ f],
+\end{aligned}
+$$
+
+is a well-defined homomorphism of groups. We have $(\psi \circ \varphi)_* = \psi_* \circ \varphi_*$ and $(\mathrm{id}_X)_* = \mathrm{id}.$
+:::
+
+:::proof
+If $F$ is a homotopy of paths from $f$ to $g,$ then $\varphi \circ F$ is one from $\varphi \circ f$ to $\varphi \circ g.$ So $\varphi_*$ is well defined. From the definition of the product we see that $\varphi \circ (f \cdot g) = (\varphi \circ f) \cdot (\varphi \circ g),$ and so it is a homomorphism. The last two statements are clear.
+:::
+
+In particular, a homeomorphism gives an isomorphism. But even more should be true: homotopy equivalent spaces should have isomorphic groups. In Part 1 the proof for path components took three lines. Here we have one small problem. A homotopy $\varphi_t \colon X \to Y$ may move the base point, and then the loops $\varphi_t \circ f$ live at different places.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={draggedLoopStill.src} />
+  <img
+    src={draggedLoop.src}
+    alt="A loop changes its shape while its base point moves along a path. The path behind it is drawn as a leash"
+    width="720"
+    height="350"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 8. The loops $\varphi_t \circ f$ and the path of their base point.*
+
+The picture shows the solution. While the loop moves, we put it on a leash, namely the path along which its base point has moved.
+
+:::lemma{title="When the base point moves"}
+Let $\varphi_t \colon X \to Y$ be a homotopy, $x_0 \in X,$ and let $h(t) = \varphi_t(x_0)$ be the path of the base point. Then
+
+$$
+(\varphi_0)_* = \beta_h \circ (\varphi_1)_*.
+$$
+:::
+
+:::proof
+Let $h_t(s) = h(ts).$ This is the part of $h$ from $\varphi_0(x_0)$ to $\varphi_t(x_0).$ For a loop $f$ at $x_0$ we look at
+
+$$
+h_t \cdot (\varphi_t \circ f) \cdot \bar{h}_t.
+$$
+
+For every $t$ this is a loop at $\varphi_0(x_0),$ and it depends continuously on $t.$ So it is a homotopy of paths. For $t = 0$ the leash is constant, and we get a loop that is homotopic to $\varphi_0 \circ f.$ For $t = 1$ we get $h \cdot (\varphi_1 \circ f) \cdot \bar{h}.$ So $(\varphi_0)_*([f]) = \beta_h((\varphi_1)_*([f])).$
+:::
+
+:::theorem{title="Homotopy equivalent spaces have the same group"}
+Let $\varphi \colon X \to Y$ be a homotopy equivalence. Then $\varphi_* \colon \pi_1(X, x_0) \to \pi_1(Y, \varphi(x_0))$ is an isomorphism for every $x_0 \in X.$
+:::
+
+:::proof
+Let $\psi$ be a homotopy inverse of $\varphi.$ We look at the maps
+
+$$
+\begin{aligned}
+\pi_1(X, x_0) &\xrightarrow{\ \varphi_*\ } \pi_1(Y, \varphi(x_0)) \\
+&\xrightarrow{\ \psi_*\ } \pi_1(X, \psi\varphi(x_0)) \\
+&\xrightarrow{\ \varphi_*\ } \pi_1(Y, \varphi\psi\varphi(x_0)).
+\end{aligned}
+$$
+
+Since $\psi \circ \varphi \simeq \mathrm{id}_X,$ the lemma says that the composition of the first two maps is $\beta_h$ for some path $h,$ or its inverse. So it is an isomorphism, and therefore $\psi_*$ is surjective. In the same way, the composition of the last two maps is an isomorphism, and therefore $\psi_*$ is injective. So $\psi_*$ is an isomorphism, and then the first map $\varphi_*$ is one as well.
+:::
+
+:::corollary{title="Contractible spaces"}
+Every contractible space is simply connected.
+:::
+
+:::proof
+A contractible space is path-connected by Part 1, and its fundamental group is that of a point. In a point there is only one loop.
+:::
+
+For example, the Möbius band, the cylinder and the plane without a point all have the same fundamental group as the circle. We do not know this group yet, but we already know that it is the same for all of them.
+
+## Spheres
+
+On a sphere, we should be able to pull in every loop. If the loop does not go through a point $p,$ then this is easy: it can flee from $p.$
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fleeingLoopStill.src} />
+  <img
+    src={fleeingLoop.src}
+    alt="A loop on a sphere moves away from a brown point until it is a point on the opposite side"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 9. A loop that does not go through the brown point.*
+
+The sphere without a point is homeomorphic to $\mathbb{R}^n,$ and there all loops can be pulled in. But there is a trap. A loop may go through *every* point of the sphere! There are continuous curves that fill a whole square, and so there are also loops that fill a whole sphere. We need an argument that works for them, too. The idea is to cut the loop into pieces.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeLoopsStill.src} />
+  <img
+    src={threeLoops.src}
+    alt="A loop runs through two regions A and B that overlap. At two places it is pulled to the base point, and then it consists of three loops"
+    width="720"
+    height="346"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 10. At the two places where the loop changes from one region to the other, we pull it to the base point.*
+
+:::lemma{title="Cutting a loop into pieces"}
+Let $X = A \cup B$ with open sets $A$ and $B$ such that $A \cap B$ is path-connected, and let $x_0 \in A \cap B.$ Then every loop at $x_0$ is homotopic to a product of loops at $x_0,$ each of which lies in $A$ or in $B.$
+:::
+
+:::proof
+Let $f \colon I \to X$ be a loop at $x_0.$ The sets $f^{-1}(A)$ and $f^{-1}(B)$ form an open cover of the compact interval $I.$ By Lebesgue's lemma, there is a partition $0 = s_0 < s_1 < \cdots < s_m = 1$ such that $f$ maps each interval $[s_{i-1}, s_i]$ into $A$ or into $B.$ If two neighbouring intervals are mapped into the same set, then we join them. So we may assume that the sets alternate, and then $f(s_i) \in A \cap B$ for $0 < i < m.$
+
+Let $f_i$ be the piece of $f$ on $[s_{i-1}, s_i],$ with a new timetable. Since $A \cap B$ is path-connected, there is a path $g_i$ in $A \cap B$ from $x_0$ to $f(s_i).$ Now we go to $x_0$ and back at each of these points:
+
+$$
+\begin{aligned}
+f \simeq {} & (f_1 \cdot \bar{g}_1) \cdot (g_1 \cdot f_2 \cdot \bar{g}_2) \\
+& \cdots (g_{m-1} \cdot f_m).
+\end{aligned}
+$$
+
+Each factor is a loop at $x_0,$ and it lies in $A$ or in $B.$
+:::
+
+:::theorem{title="Spheres are simply connected"}
+For $n \geq 2,$ the sphere $S^n$ is simply connected.
+:::
+
+:::proof
+Let $p \in S^n,$ $A = S^n \setminus \{p\}$ and $B = S^n \setminus \{-p\}.$ Both sets are open, and by stereographic projection they are homeomorphic to $\mathbb{R}^n.$ So they are simply connected. The intersection $A \cap B$ is homeomorphic to $\mathbb{R}^n \setminus \{0\},$ and this is path-connected because $n \geq 2.$
+
+Let $x_0 \in A \cap B.$ By the lemma, every loop at $x_0$ is homotopic to a product of loops in $A$ or in $B.$ Each of these is homotopic to the constant loop. So the product is, too, and $\pi_1(S^n, x_0) = 1.$ Clearly, $S^n$ is path-connected.
+:::
+
+Where does the proof fail for the circle? If we take two points out of a circle, then it falls into two pieces. So $A \cap B$ is not path-connected, and we cannot pull the loop to the base point.
+
+:::corollary{title="Space without a point"}
+For $n \geq 3,$ the space $\mathbb{R}^n \setminus \{0\}$ is simply connected.
+:::
+
+:::proof
+It is homotopy equivalent to $S^{n-1}$ by Part 1, and $n - 1 \geq 2.$
+:::
+
+## Products
+
+A loop in a product $X \times Y$ is the same as two loops, one in $X$ and one in $Y.$
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoShadowsStill.src} />
+  <img
+    src={twoShadows.src}
+    alt="A point runs around a loop in a square. Its shadows move on the lower side and on the left side"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 11. A loop in $X \times Y$ and its two shadows.*
+
+:::proposition{title="The fundamental group of a product"}
+Let $x_0 \in X$ and $y_0 \in Y.$ The two projections $p \colon X \times Y \to X$ and $q \colon X \times Y \to Y$ give an isomorphism
+
+$$
+\begin{aligned}
+\pi_1(X \times Y) &\to \pi_1(X) \times \pi_1(Y), \\
+[f] &\mapsto (p_*[f], \, q_*[f]).
+\end{aligned}
+$$
+
+with the base points $(x_0, y_0),$ $x_0$ and $y_0.$
+:::
+
+:::proof
+It is a homomorphism, because $p_*$ and $q_*$ are. A map into a product is continuous if and only if both of its components are. So loops $f$ in $X \times Y$ are the same as pairs $(f_1, f_2)$ of loops, and therefore the homomorphism is surjective. In the same way, homotopies of loops in $X \times Y$ are the same as pairs of homotopies. So if $f_1$ and $f_2$ are homotopic to constant loops, then $f$ is as well, and the homomorphism is injective.
+:::
+
+For example, the torus is $S^1 \times S^1,$ and so its fundamental group is $\pi_1(S^1) \times \pi_1(S^1).$ Once more, everything depends on the circle.
+
+## Exercises
+
+:::exercise
+Let $f$ and $g$ be paths from $x_0$ to $x_1.$ Show that $f \simeq g$ if and only if $f \cdot \bar{g} \simeq c_{x_0}.$
+:::
+
+:::exercise
+Let $X$ be path-connected. Show that $\pi_1(X, x_0)$ is abelian if and only if the isomorphism $\beta_h$ depends only on the ends of $h,$ for all paths $h$ in $X.$
+:::
+
+:::exercise
+A loop at $x_0$ is the same as a map $S^1 \to X$ that sends $1$ to $x_0.$ Show that the following are equivalent: the class of the loop in $\pi_1(X, x_0)$ is trivial; the map $S^1 \to X$ is null-homotopic; the map $S^1 \to X$ is the restriction of a map $D^2 \to X.$
+:::
+
+:::exercise
+Let $A \subseteq X$ be a retract, and let $x_0 \in A.$ Show that the inclusion $A \to X$ gives an injective homomorphism $\pi_1(A, x_0) \to \pi_1(X, x_0).$ What follows for the circle and the disc, if we already knew that $\pi_1(S^1) \neq 1$?
+:::
+
+:::exercise
+Let $X = A \cup B$ with open and simply connected sets $A$ and $B$ such that $A \cap B$ is nonempty and path-connected. Show that $X$ is simply connected. Find an example that shows that we cannot leave out the condition on $A \cap B.$
+:::
+
+:::exercise
+Let $G$ be a topological group with neutral element $e,$ and let $f$ and $g$ be loops at $e.$ Show that $\pi_1(G, e)$ is abelian. (*Hint*: look at the map $I \times I \to G,$ $(s, t) \mapsto f(s) g(t).$ Which paths do you see on the sides and on the diagonal of the square?)
+:::
+
+:::exercise
+Show that $\mathbb{R}^n$ without finitely many points is simply connected if $n \geq 3.$
+:::
+
+:::exercise
+Let $f \colon I \to X$ be a loop at $x_0$ and $k \geq 1.$ Describe a timetable that shows that all ways to put brackets into $f \cdot f \cdots f$ ($k$ factors) give homotopic loops.
+:::
+
+## Outlook
+
+We have a group for every space and a homomorphism for every map, and homotopy equivalent spaces have the same group. But so far, every group that we have calculated is trivial! We still do not know a single loop that cannot be pulled in.
+
+In the next post this changes. We put a spiral staircase over the circle, as in Part 0, and prove that $\pi_1(S^1) = \mathbb{Z}.$ From this one result we get Brouwer's fixed point theorem for the disc, the fundamental theorem of algebra, and the two places on the earth with the same weather.
+
+## References
+
+- <span id="hat02">[Hat02]</span> A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002.
