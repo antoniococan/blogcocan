@@ -1,11 +1,10 @@
-
 ---
 title: "Motivating Schemes - 1"
 subtitle: "Algebraically Closed Fields"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-02T23:34:00+02:00
-modDatetime: 2026-12-08T13:45:00+02:00
-description: "Systems of polynomials over algebraically closed fields, why we need more points, and which notion of solution to use."
+modDatetime: 2026-12-28T21:00:00+02:00
+description: "What is a solution of a system of polynomial equations? Four wishes, three descriptions of a point, and a first crack in a perfect theory."
 tags:
   - mathematics
   - algebraic-geometry
@@ -13,355 +12,339 @@ featured: false
 draft: false
 ---
 
-In this post series, I will motivate the need for the spectrum instead of starting with the definition of the spectrum of a ring as it's usually done.
-
-Pre-requisites needed to understand this series of posts:
-
-- Theory of affine varieties over an algebraically closed field. Essentially only know what an affine algebraic set is (the zero set to a system of polynomials in multiple variables).
-- A course on basic abstract algebra: groups, rings, and fields. Groups are not needed.
-- Basics of field theory. Know what a field extension is and what a finite field extension is and how to adjoin fields by roots. Galois theory is not needed.
-- Basic commutative algebra is helpful but not needed. We simply need Krull's Lemma on existence of maximal ideals in non-zero rings and Zariski's Lemma. We state both and both statements can be used as a black box.
+import threeFaces from "./motivating-schemes-1-figures/three-faces-moving.svg";
+import threeFacesStill from "./motivating-schemes-1-figures/three-faces.svg";
+import shadowOnTheLine from "./motivating-schemes-1-figures/shadow-on-the-line-moving.svg";
+import shadowOnTheLineStill from "./motivating-schemes-1-figures/shadow-on-the-line.svg";
+import saddle from "./motivating-schemes-1-figures/saddle-moving.svg";
+import saddleStill from "./motivating-schemes-1-figures/saddle.svg";
 
 ## Introduction
 
-One of the fundamental problems in algebraic geometry is to understand the solutions of systems of polynomial equations. We thus study the solutions of a system of polynomial equations
- 
+Every book on scheme theory begins in the same way: take a ring $A,$ and call its *prime ideals* points. Why? In this short series I do not want to start with this definition. I want to arrive at it. We begin with one simple question,
+
+*what is a solution of a system of polynomial equations?*
+
+and we ask it again and again, over more and more general coefficients. The answer has to change every time, and in the end it is a scheme.
+
+More precisely, I want to argue that schemes are forced on us by four modest wishes.
+
+1. **We want to solve equations over any field and over any ring:** over $\mathbb{R}$ and $\mathbb{Q},$ over finite fields and over the integers $\mathbb{Z},$ and not only over $\mathbb{C}.$ This wish will turn points into prime ideals.
+2. **We want ring homomorphisms to give maps between our geometric objects.** This wish will explain why we need *all* prime ideals and not only the maximal ones.
+3. **We want to remember multiplicities,** such as the double intersection point of a circle and its tangent line. This wish will explain why a scheme remembers a ring and not only a set of points.
+4. **We want to study families of geometric objects,** and to understand the general member of a family as well as the exceptional ones. This wish will lead us to points whose coordinates are not numbers.
+
+Here is the way that we will go.
+
+| Part | The equations have coefficients in | A point is |
+|---|---|---|
+| [](post:motivating-schemes-1) | an algebraically closed field | a solution in this field |
+| [](post:motivating-schemes-2) | any field $k$ | a solution in a larger field, up to equivalence |
+| [](post:motivating-schemes-3) | any ring $R$ | a solution in any field to which $R$ has a map, up to equivalence |
+| [](post:motivating-schemes-4) | any ring $R$ | the same, but now we also remember the ring |
+
+**What we need.** The reader should know what an affine algebraic set is, that is, the set of zeros of a system of polynomials (see [](post:intro-algebraic-geometry-1)). From algebra we use rings, ideals, quotient rings and finite field extensions. Galois theory is not needed. Two deeper facts, Zariski's Lemma and Krull's Lemma, are stated where we need them and can be used as black boxes.
+
+Good books on schemes that also explain the ideas are [[EH00]](#eh00) and [[Vak25]](#vak25). The commutative algebra is in [[Rei95]](#rei95).
+
+Throughout, rings are commutative with $1,$ and ring homomorphisms send $1$ to $1.$
+
+## One System, One Ring
+
+Let $k$ be a field, and let $f_1, \ldots, f_r \in k[x_1, \ldots, x_n].$ We look at the system
+
 $$
 \tag{1}
-	\begin{cases}
-		f_{1}(x_{1}, \ldots, x_{n}) = 0 \\
-		\vdots \\
-		f_{r}(x_{1}, \ldots, x_{n}) = 0.
-	\end{cases}
-$$
-
-over an algebraically closed field $k$, such as $\mathbb{C}$. The solution set $\mathbb{V}(f_1, \ldots, f_r)$ to system $(1)$ is our *geometric object* of interest. In this post I want to argue that *schemes* are forced on us by four modest wishes:
- 
-1. **We want to solve equations over any field or ring:** over $\mathbb{R}$, over $\mathbb{Q}$, over finite fields and over the integers $\mathbb{Z}$, not only over $\mathbb{C}$.
-
-   This wish will turn points into prime ideals.
-
-2. **We want ring homomorphisms to give maps between our geometric objects.**
-
-   This wish will explain why we need *all* prime ideals and not only the maximal ones.
-
-3. **We want to remember multiplicities**, such as the double intersection point of a circle and its tangent line from [](post:intro-algebraic-geometry-0).
-
-   This wish will explain why a scheme remembers a ring and not only a set of points.
-
-4. **We want to study families of geometric objects, and understand how their properties change as parameters vary.** In particular, we want to understand the behaviour of a general member of a family, as well as exceptional members.
-
-   This wish will lead us to generic points and generic fibres, and explain why we should consider points that are not necessarily represented by tuples in our ground field.
-
-Throughout, rings are commutative with $1$, and ring homomorphisms send $1$ to $1.$
-
-## Systems Of Polynomials Over Algebraically Closed Fields
-
-Let $k$ be an algebraically closed field, such as $\mathbb{C},$ and let $f_1, \ldots, f_r \in k[x_1, \ldots, x_n].$ We are then interested in studying the system $f_1 = \ldots = f_r = 0.$
-
-We want to understand what kind of object a *solution* to the above system should be. Over an algebraically closed field there are three equivalent ways to describe the *solutions* of the system $f_1 = \ldots = f_r = 0:$
-
-1. As points $a \in k^{n}$ such that $f_1(a) = \ldots = f_r(a) = 0,$ that is, the points of $\mathbb{V}_{k}(f_1, \ldots, f_r) = \mathbb{V}_{k}(\langle f_1, \ldots, f_r \rangle).$
-
-2. As $k-$algebra homomorphisms $\varphi \colon k[x_1, \ldots, x_n] / \langle f_1, \ldots, f_r \rangle \rightarrow k,$ that is, ring homomorphisms with $\varphi(c) = c$ for $c \in k.$
-
-   We write $\operatorname{Hom}_{k-\text{alg}}(k[x_1, \ldots, x_n] / \langle f_1, \ldots, f_r \rangle, k)$ for the collection of all such $k$-algebra homomorphisms.
-
-3. As maximal ideals of $k[x_1, \ldots, x_n] / \langle f_1, \ldots, f_r \rangle.$ We write $\operatorname{mSpec}(k[x_1, \ldots, x_n] / \langle f_1, \ldots, f_r \rangle)$ for the maximal ideals of the ring $k[x_1, \ldots, x_n] / \langle f_1, \ldots, f_r \rangle.$
-
-Let us see why the above three notions are equivalent and their collections are bijective.
-
-What is a solution of $f_1 = \ldots = f_r = 0,$ and how can we describe the set of all solutions?
-
-The first obvious answer is that a solution should be a point solving the system.
-
-:::definition{title="Solutions over an algebraically closed field"}
-
-Let $k$ be an algebraically closed field and let $f_1, \ldots, f_r \in k[x_1, \ldots, x_n].$ A $k-$*valued solution* or a $k-$*rational point* of the system $f_1 = \ldots = f_r = 0$ is a point $a = (a_1, \ldots, a_n) \in k^{n}$ such that $f_1(a) = \ldots = f_r(a) = 0.$
-
-The collection of all $k-$valued solutions is denoted by $\mathbb{V}_{k}(f_1, \ldots, f_r).$
-
-:::
-
-This description uses the coordinates $x_1, \ldots, x_n$ and the particular equations $f_1, \ldots, f_r.$ The coordinate ring $k[x_1, \ldots, x_n] / \langle f_1, \ldots, f_r \rangle$ is independent of such choices up to isomorphism so it is natural to ask whether points can be read off from the coordinate ring. There are two ways, one as $k-$algebra homomorphisms and second as maximal ideals.
-
-To lighten notation, from now on we write
-
-$$
-A = k[x_1, \ldots, x_n] / \langle f_1, \ldots, f_r \rangle,
-$$
-
-$\mathfrak{a} = \langle f_1, \ldots, f_r \rangle,$ and $\bar f = f + \langle f_1, \ldots, f_r \rangle$ for the coset (equivalence class) of $f$ in $A.$
-
-For each point $a \in k^n$ we have an *evaluation homomorphism* $\operatorname{ev}_{a} \colon k[x_1, \ldots, x_n] \rightarrow k$ given by $f \mapsto \operatorname{ev}_{a}(f) = f(a)$ which is a $k-$algebra homomorphism. This evaluation also makes sense on the coordinate ring $A$ precisely when $a$ is a $k-$valued solution as we show next.
-
-:::proposition{title="Points and homomorphisms"}
-
-We have that $a \in \mathbb{V}_{k}(f_1, \ldots, f_r)$ if and only if there is a well-defined $k$-algebra homomorphism $\overline{\operatorname{ev}}_{a} \colon A \to k$ given by $\bar f \mapsto \overline{\operatorname{ev}}_{a}(\bar f) = f(a)$ with $\overline{\operatorname{ev}}_{a}(\bar x_i) = a_i$ for $i = 1, \ldots, n.$
-
-   Moreover every $k$-algebra homomorphism $\varphi \colon A \to k$ arises uniquely in this way, from the point $a = (\varphi(\bar{x}_1), \ldots, \varphi(\bar{x}_n)),$ that is, if $\varphi \colon A \rightarrow k$ is a $k-$algebra homomorphism, then $a = (\varphi(\bar{x}_1), \ldots, \varphi(\bar{x}_n)) \in \mathbb{V}_{k}(f_1, \ldots, f_r)$ and $\varphi = \overline{\operatorname{ev}}_{a}.$
-
-In particular, we have the following bijection of sets
-
-$$
-\mathbb{V}_{k}(f_1, \ldots, f_r) \cong \operatorname{Hom}_{k-\text{alg}}(A, k),
-$$
-
-via bijection $a \mapsto \overline{\operatorname{ev}}_{a}$ with inverse given by $\varphi \mapsto (\varphi(\bar x_1), \ldots, \varphi(\bar x_n)).$
-
-:::
-
-:::proof
-
-$(\Rightarrow)$ Suppose that $a \in k^n$ is a solution to $(1).$ We construct the desired homomorphism $\varphi$ to be the evaluation
-
-$$
-\begin{aligned}
-\overline{\operatorname{ev}}_{a} \colon & A \to k, \\
-& \bar f \mapsto \overline{\operatorname{ev}}_{a}(\bar f) = f(a).
-\end{aligned}
-$$
-
-We show that $\overline{\operatorname{ev}}_{a}$ is well-defined, and showing that it is a $k-$algebra homomorphism and that $\overline{\operatorname{ev}}_{a}(\bar x_i) = a_i$ are left as an exercise. Suppose that $\bar f = \bar g.$ Then by definition of the equivalence relation of cosets we have that $f - g \in \langle f_1, \ldots, f_r \rangle.$ In particular this means that $f - g = \sum_{i = 1}^{r} h_i f_i.$ But then $(f - g)(a) = 0$ since $f_i(a) = 0$ by hypothesis, which implies that $f(a) = g(a),$ that is, $\overline{\operatorname{ev}}_{a}(\bar f) = \overline{\operatorname{ev}}_{a}(\bar g).$ Consequently, $\overline{\operatorname{ev}}_{a}$ is well-defined.
-
-$(\Leftarrow)$ Suppose that such a $\varphi$ exists. We need to show that $f_1(a) = \ldots = f_r(a) = 0.$ Since $\varphi$ is a $k-$algebra homomorphism, it preserves constants, sums, and products and hence $\varphi(\bar f) = f(\varphi(\bar x_1), \ldots, \varphi(\bar x_n))$ for every $f \in k[x_1, \ldots, x_n].$ In particular, this is true for all $f_1, \ldots, f_r.$ We then have for all $i = 1, \ldots, r$ that
-
-$$
-\begin{aligned}
-f_i(a_1, \ldots, a_n) &= f_i(\varphi(\bar x_1), \ldots, \varphi(\bar x_n)) \\
-&= \varphi(\bar f_i) \\
-&= \varphi(\bar 0) \\
-&= 0.
-\end{aligned}
-$$
-
-□
-
-:::
-
-:::remark
-
-The above proof never uses that that $k$ is algebraically closed, or even that $k$ is a field. In fact, as we will see this argument works over any ring.
-
-Algebraic closedness only enters in the next step, which asks which ideals are kernels of such homomorphisms. For this we will need a form of the Nullstellensatz known as *Zariski's Lemma*.
-
-:::
-
-Before stating Zariski's Lemma, recall that a $k-$algebra $A$ is said to be *finitely generated* as a $k-$algebra if there are finitely many $x_1, \ldots, x_n \in A$ such that $A = k[x_1, \ldots, x_n].$ Furthermore, any quotient $A / \mathfrak{a}$ of a finitely generated $k-$algebra is a finitely generated $k-$algebra by taking the cosets of the generators as generators.
-
-:::theorem{#theorem-zariskis-lemma title="Zariski's Lemma"}
-
-Let $k$ be a field and let $L$ be a field that is finitely generated as a $k-$algebra. Then $L$ is a finite field extension of $k.$ In particular, if $k$ is algebraically closed, then $L = k.$
-
-:::
-
-A homomorphism $A \rightarrow k$ still refers to something outside $A$, namely the target $k$. Can we describe it by something that lives entirely inside $A$?
-
-The natural candidate is its kernel: the set of functions that vanish at the corresponding point.
-
-:::proposition{#proposition-homomorphisms-and-maximal-ideals title="Homomorphisms and maximal ideals"}
-
-Let $k$ be an algebraically closed field and let $A$ be a finitely generated $k-$algebra.
-
-Then
-
-1. For a $k-$algebra homomorphism $\varphi \colon A \rightarrow k$ we have that its kernel $\operatorname{ker}(\varphi)$ is a maximal ideal of $A.$
-2. Conversely, for every maximal ideal $\mathfrak{m} \subset A$ there exists a unique $k-$algebra homomorphism $\varphi \colon A \rightarrow k$ such that $\operatorname{ker}(\varphi) = \mathfrak{m}.$
-
-In particular, we have the following bijection of sets
-
-$$
-\operatorname{Hom}_{k-\text{alg}}(A, k) \cong \operatorname{mSpec} A
-$$
-
-via bijection 
-
-:::
-
-:::proof
-
-1. If $\varphi$ is a homomorphism, then the First Isomorphism Theorem implies that $A / \operatorname{ker}(\varphi) \cong \operatorname{im} \varphi.$ Note that $\operatorname{im} \varphi \subseteq k.$ Let $c \in k.$ But then $c = \varphi(c) \in \operatorname{im} \varphi.$ Hence $\operatorname{im} \varphi = k$ and $\varphi$ is therefore surjective. Consequently, $A / \operatorname{ker}(\varphi) \cong k.$ In particular, the quotient $A / \operatorname{ker}(\varphi)$ is a field which is equivalent to $\operatorname{ker}(\varphi)$ being a maximal ideal.
-
-2. We are going to use [Zariski's Lemma](#theorem-zariskis-lemma). Suppose that $\mathfrak{m} \subset A$ is a maximal ideal. Then $A / \mathfrak{m}$ is a field. Since $A$ is finitely generated as a $k-$algebra, so is any quotient of it. Thus $A / \mathfrak{m}$ is finitely generated as a $k-$algebra. It follows from Zariski's Lemma that $A / \mathfrak{m}$ is a finite field extension of $k,$ that is, $k$ is a subfield of $A / \mathfrak{m}.$ 
-Moreover, since $k$ is algebraically closed, [Zariski's Lemma](#theorem-zariskis-lemma) implies that $A / \mathfrak{m} \cong k.$ This means that there exists some isomorphism $\psi \colon A / \mathfrak{m} \rightarrow k.$ Composing with the quotient map $\kappa : A \rightarrow A / \mathfrak{m}$ which maps $x \mapsto \kappa(x) = \bar x = x + \mathfrak{m}$ yields a homomorphism $\varphi = \psi \circ \kappa \colon A \rightarrow k.$ We then have that
-
-□
-
-:::
- 
-:::remark
- 
-It matters that we only allow homomorphisms that fix $k$. The field $\mathbb{C}$ has many ring automorphisms besides the identity and complex conjugation, so arbitrary ring homomorphisms $A \to \mathbb{C}$ would produce far too many "points".
- 
-:::
-
-Composing the above two results then matches a solution $a \in \mathbb{V}(f_1, \ldots, f_r)$ with the maximal ideal $\operatorname{ker}(\overline{\operatorname{ev}}_{a}).$ This correspondence also has a direct description, which deserves its own statement, because it is the one we will have to repair over potentially non-algebraically closed fields, and later over rings.
-
-:::proposition{title="Points and maximal ideals"}
-
-Let $k$ be any field. The following are equivalent.
-
-1. $a \in \mathbb{V}_{k}(f_1, \ldots, f_r).$
-2. The ideal $\mathfrak{m}_{a} = \langle \bar x_1 - a_1, \ldots, \bar x_n - a_n \rangle$ is a maximal ideal of $A.$ In this case, $\mathfrak{m}_{a} = \{ \bar f \in A : f(a) = 0 \}$ is the ideal of functions vanishing at the point $a.$
-
-   Moreover, if $k$ is algebraically closed, then every maximal ideal $\mathfrak{m}$ of $A$ arises uniquely in this way, from the point $a$ with $\bar x_i - a_i \in \mathfrak{m}$ for all $i = 1, \ldots, n.$
-
-In particular, we have the following bijection of sets
-
-$$
-\mathbb{V}_{k}(f_1, \ldots, f_r) \cong \operatorname{mSpec} A,
-$$
-
-via bijection $a \mapsto \operatorname{ker}(\overline{\operatorname{ev}}_{a})$ with inverse 
-
-:::
-
-:::proof
-
-:::
-
-## The Need For More Points
-
-So far, we have considered solutions of a fixed system of polynomial equations over an algebraically closed field $k$. However, in algebraic geometry we are often interested in studying families of geometric objects, where the defining equations depend on parameters.
-
-In such situations, we would like to understand how the geometric properties of our objects change as the parameters vary. In particular, we are often interested in the behavior of a general member of the family, as opposed to particular members that might exhibit exceptional behavior.
-
-Let us illustrate this with an example. Consider the saddle surface $S$ in $\mathbb{C}^{3}$ given by the system $xy - z = 0.$ We can intersect this surface with horizontal planes $H_c$ given by $z - c = 0$ for a parameter $c \in \mathbb{C}.$ Each intersection gives us a curve $C_{c} = S \cap H_c$ which is obtained by solving the system
-
-$$
 \begin{cases}
-xy - z = 0 \\
-z - c = 0.
+f_1(x_1, \ldots, x_n) = 0 \\
+\quad \vdots \\
+f_r(x_1, \ldots, x_n) = 0.
 \end{cases}
 $$
 
-Substituting $z = c$ into the equation of the saddle we obtain that $C_{c}$ is given by $xy - c = 0.$ Thus we have a family of curves parametrized by $c \in \mathbb{C}.$ An interesting geometric question is: Are all the curves in this family smooth?
+To this system belongs a ring, the *coordinate ring*
 
-Setting the gradient of its defining polynomial to zero $\nabla(xy - c) = (y, x) = (0, 0)$ yields $x = 0 = y.$ Thus the only possible singularity is $(0, 0).$ Does this point lie in our family $C_c?$ We have that $(0, 0) \in C_c$ precisely when $c = 0.$ Thus for all parameters $c \neq 0$ the curve $C_c$ is smooth and for $c = 0,$ the curve $C_0$ is singular.
+$$
+A = k[x_1, \ldots, x_n] / \langle f_1, \ldots, f_r \rangle.
+$$
 
-Thus, the general member of our family is smooth, but there is an exceptional member which is singular. This is an example of what we call *generic behavior* and *exceptional behavior*. In particular this means that for *most values* of $c$ we have that the curves are smooth. And for *few values* the curves are singular. In our simple example, we could determine the behavior of every individual curve by choosing a particular value of $c$. We know precisely that the exceptional set consists of the parameter value $c = 0$.
+We write $\bar f$ for the class of a polynomial $f$ in $A.$ What does this ring mean? In $A,$ the elements $\bar x_1, \ldots, \bar x_n$ satisfy the equations, because $f_i(\bar x_1, \ldots, \bar x_n) = \bar f_i = 0.$ And they satisfy only those equations that follow from $(1).$ So we can think of $\bar x_1, \ldots, \bar x_n$ as a solution about which we know nothing except for the equations themselves.
 
-But in more complicated families, determining all the exceptional parameter values can be considerably harder. We would like a systematic way of studying the behavior of a general member of a family, without having to treat each parameter value separately.
+The ring has a great advantage. The same geometric object can be given by many different systems, in different variables. The ring does not depend on such choices, up to isomorphism. So here is the guiding idea of the whole series: *everything that we want to know about the system should be visible in the ring $A.$*
 
-Let us return to our example. So far, we have considered particular values $c \in \mathbb{C}.$ Each choice gives us a particular curve $xy - c = 0.$ But what if we want to study the general member of this family, without choosing a particular complex number for $c?$ The idea is to regard the parameter itself as an indeterminate.
+In this post, $k$ is **algebraically closed**, such as $k = \mathbb{C}.$ In this case there is no doubt about what a solution is.
 
-Let $t$ be *transcendental* over $\mathbb{C},$ which means that $t$ is not a root of any nonzero polynomial with complex coefficients. We can then form the field of rational functions $\mathbb{C}(t)$ which consists of fractions of polynomials in $t$ such that $p(t)/q(t)$ with $p, q \in \mathbb{C}[t]$ and $q(t) \neq 0.$ The reason we consider the field $\mathbb{C}(t)$ rather than just the polynomial ring $\mathbb{C}[t],$ is that we want to work over a field. Passing to the field of rational functions allows us to divide by every nonzero polynomial in $t.$
+:::definition{title="Solutions over an algebraically closed field"}
 
-We can now consider our original equation over this larger field such that $C_{\operatorname{gen}}$ is given by $xy - t = 0$ over $\mathbb{C}(t).$ The idea is that, instead of choosing a particular member $C_{c}$ we have constructed a single curve over the field $\mathbb{C}(t)$ that describes the general member of the family. For our simple example, this is not necessary. In more complicated situations, studying the generic fibre provides a systematic starting point for understanding which geometric properties hold for general parameter values and which specializations might behave differently.
-
-
-
-
-
-
-Consequently, they are not $\mathbb{C}-$rational points as per our definition. This suggests that perhaps we have been too restrictive in our original definition of a point. Our geometric problem has shown that it is useful to consider solutions with coordinates in larger fields, especially when studying families of solutions and their generic behavior.
-
-This suggests that:
-
-   **We should consider solutions in arbitrary field extensions.**
-
-Furthermore, two solutions should be the same if no equation over kcan tell them apart.
-
-:::definition{title="Field-valued points"}
-
-Let $k$ be an algebraically closed field and let $f_1, \ldots, f_r \in k[x_1, \ldots, f_r].$
-
-A *field-valued solution of the system* $f_1 = \ldots = f_r = 0$ is a pair $(K, a),$ where $K$ is a field extension of $k$ and $a = (a_1, \ldots, a_n) \in K^n$ satisfies $f_1(a) = \ldots = f_r(a) = 0.$
-
-The point $a$ is called a $K-$*valued* solution of the system $f_1 = \ldots = f_r = 0$ and for fixed $K$ we denote the collection of all $K-$valued solutions by $\mathbb{V}_{K}(f_1, \ldots, f_r).$
-
-Two field-valued solutions $(K, a)$ and $(K', a')$ are called *equivalent*, denoted $(K, a) \sim (K', a'),$ if for every $g \in k[x_1, \ldots, x_n]$ we have that $g(a) = 0$ if and only if $g(a') = 0.$
-
-We write $[K, a]$ for the corresponding equivalence class and call it a *point of the system*.
+A *solution* of the system $(1),$ or a $k$*-rational point*, is a tuple $a = (a_1, \ldots, a_n) \in k^n$ with $f_1(a) = \ldots = f_r(a) = 0.$ The set of all solutions is denoted by $\mathbb{V}_k(f_1, \ldots, f_r),$ or simply by $\mathbb{V}_k.$
 
 :::
 
-In particular, our new points need not be represented by tuples in $k^n.$ What do these new points correspond to? We will see that they correspond to prime ideals and not maximal ideals.
+But how does the ring $A$ see a solution? There are two ways, and in the end all three descriptions are the same.
 
-But first, let us look at the homomorphisms. We defined two field-valued solutions $(K, a)$ and $(K, a')$ to be the precisely when $g(a) = 0$ if and only if $g(a') = 0.$ Notice that this means that $g(a) = 0$ if and only if $\bar g \in \operatorname{ker}(\overline{\operatorname{ev}}_{a}).$ Thus we should define $k-$algebra homomorphisms $\varphi \colon A \rightarrow K$ and $\varphi' \colon A \rightarrow K'$ to be equivalent precisely when $\operatorname{ker} \varphi = \operatorname{ker} \varphi'.$ With this we get that field-valued solutions are the same as pairs of homomorphisms.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeFacesStill.src} />
+  <img
+    src={threeFaces.src}
+    alt="A point runs around a circle. Next to it, two sliders show the values of x and y. On the right, a bundle of short lines goes through the same point"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
 
-:::proposition
+*Figure. A solution, seen in three ways.*
 
-Let $k$ be an algebraically closed field and let $f_1, \ldots, f_r \in k[x_1, \ldots, x_n].$ For every field extension $K/k$ and every $a \in K^n,$ the following are equivalent.
+## A Solution Is A Homomorphism
 
-1. $(K, a)$ is a field-valued solution of the system $f_1 = \ldots = f_r = 0.$
-2. There exists a well-defined $k-$algebra homomorphism $\overline{\operatorname{ev}}_{K, a} \colon R \rightarrow K$ given by $\bar f \mapsto \overline{\operatorname{ev}}_{K, a}(f) = f(a).$
+What can we do with a solution $a?$ We can put it into polynomials. This gives the *evaluation* $k[x_1, \ldots, x_n] \to k,$ $f \mapsto f(a).$ It sends sums to sums, products to products, and every constant to itself. In other words, it is a homomorphism of $k$-algebras. And because $a$ is a solution, the evaluation does not notice whether we change $f$ by a combination of the $f_i.$ So it makes sense on $A.$
 
-   Moreoever, every $k-$algebra $\varphi \colon R \rightarrow K$ arises uniquely in this way from the solution $a = (\varphi(\bar x_1), \ldots, \varphi(\bar x_n)).$
+:::proposition{title="Points and homomorphisms"}
 
-In particular, for every field extension $K/k,$ we have the bijection of sets
+For a solution $a \in \mathbb{V}_k,$ the map
 
 $$
-\mathbb{V}_{K}(f_1, \ldots, f_r) \cong \operatorname{Hom}_{k-\text{alg}}(R, K).
+\overline{\operatorname{ev}}_a \colon A \to k, \quad \bar f \mapsto f(a)
 $$
 
-For two field-valued solutions $(K, a)$ and $(K', a')$ we have that $(K, a) \sim (K', a')$ if and only if $\operatorname{ker}(\overline{\operatorname{ev}}_{K, a}) = \operatorname{ker}(\overline{\operatorname{ev}}_{K', a'}).$
-
-Hence we have the bijection
+is a well-defined homomorphism of $k$-algebras. Moreover, the map $a \mapsto \overline{\operatorname{ev}}_a$ is a bijection
 
 $$
-\{ \text{field-valued solutions} \} / \sim \cong \{ (K, \varphi) : K/k, \varphi \in \operatorname{Hom}_{k-\text{alg}}(R, K) \} / \sim.
+\mathbb{V}_k \longrightarrow \operatorname{Hom}_{k\text{-alg}}(A, k),
+$$
+
+and its inverse sends $\varphi$ to the point $(\varphi(\bar x_1), \ldots, \varphi(\bar x_n)).$
+
+:::
+
+:::proof
+
+*Well defined.* Let $\bar f = \bar g.$ Then $f - g = \sum_i h_i f_i$ for some polynomials $h_i,$ and so $f(a) - g(a) = \sum_i h_i(a) f_i(a) = 0.$ The map is a homomorphism of $k$-algebras because the evaluation of polynomials is one.
+
+*From a homomorphism to a point.* Let $\varphi \colon A \to k$ be a homomorphism of $k$-algebras, and let $a_i = \varphi(\bar x_i).$ Since $\varphi$ respects sums, products and constants, we have
+
+$$
+\varphi(\bar f) = f(\varphi(\bar x_1), \ldots, \varphi(\bar x_n)) = f(a)
+$$
+
+for every polynomial $f.$ In particular, $f_i(a) = \varphi(\bar f_i) = \varphi(0) = 0,$ so $a$ is a solution. The formula also says that $\varphi = \overline{\operatorname{ev}}_a.$
+
+*Inverse to each other.* We have just seen that we come back to $\varphi.$ If we begin with a point $a,$ then $\overline{\operatorname{ev}}_a(\bar x_i) = a_i,$ and so we come back to $a.$
+
+:::
+
+So a solution is a way to give a value to every element of $A$ that is compatible with all calculations. It is enough to choose the values of $\bar x_1, \ldots, \bar x_n,$ and the equations tell us which choices are allowed.
+
+:::remark{title="What we did not use"}
+
+This proof never uses that $k$ is algebraically closed. It does not even use that $k$ is a field. We will come back to this in every part of the series: the step from solutions to homomorphisms works *everywhere*.
+
+:::
+
+:::remark{title="Constants must stay constant"}
+
+It matters that our homomorphisms do not move the elements of $k.$ The field $\mathbb{C}$ has very many ring automorphisms besides the identity and the complex conjugation, and with all ring homomorphisms $A \to \mathbb{C}$ we would get far too many "points".
+
+:::
+
+## A Solution Is A Maximal Ideal
+
+A homomorphism $A \to k$ still talks about something outside of $A,$ namely about $k.$ Is there a description that lives inside the ring? We look at the set of all functions that vanish at the point, that is, at the *kernel* of the evaluation.
+
+To go back from an ideal to a point, we need our first black box. It is a form of Hilbert's Nullstellensatz. A $k$-algebra is called *finitely generated* if it is a quotient of a polynomial ring $k[x_1, \ldots, x_n].$
+
+:::theorem{#theorem-zariskis-lemma title="Zariski's Lemma"}
+
+Let $k$ be any field, and let $L$ be a field that is finitely generated as a $k$-algebra. Then $L$ is a finite field extension of $k.$ In particular, if $k$ is algebraically closed, then $L = k.$
+
+:::
+
+Here "$L = k$" means that the map $k \to L$ is an isomorphism.
+
+:::proposition{#proposition-homomorphisms-and-maximal-ideals title="Homomorphisms and maximal ideals"}
+
+Let $k$ be algebraically closed, and let $A$ be a finitely generated $k$-algebra. Then the map $\varphi \mapsto \ker \varphi$ is a bijection
+
+$$
+\operatorname{Hom}_{k\text{-alg}}(A, k) \longrightarrow \operatorname{mSpec} A,
+$$
+
+where $\operatorname{mSpec} A$ is the set of all maximal ideals of $A.$
+
+:::
+
+:::proof
+
+*The kernel is maximal.* A homomorphism $\varphi \colon A \to k$ of $k$-algebras is surjective, because $\varphi(c) = c$ for all $c \in k.$ So $A / \ker \varphi \cong k$ is a field, and $\ker \varphi$ is a maximal ideal.
+
+*Injective.* Let $\ker \varphi = \ker \psi,$ and let $f \in A.$ The element $f - \varphi(f)$ lies in $\ker \varphi,$ where we see the number $\varphi(f)$ as a constant in $A.$ So it lies in $\ker \psi,$ and this says that $\psi(f) = \varphi(f).$
+
+*Surjective.* Let $\mathfrak{m} \subset A$ be a maximal ideal. Then $A / \mathfrak{m}$ is a field, and it is finitely generated as a $k$-algebra because $A$ is. By [Zariski's Lemma](#theorem-zariskis-lemma), the map $k \to A / \mathfrak{m}$ is an isomorphism. The composition $A \to A / \mathfrak{m} \cong k$ is a homomorphism of $k$-algebras with the kernel $\mathfrak{m}.$
+
+:::
+
+Now we put the two bijections together. We can even write down the maximal ideal that belongs to a point.
+
+:::theorem{#theorem-three-descriptions title="Three descriptions of a solution"}
+
+Let $k$ be algebraically closed. Then there are bijections
+
+$$
+\mathbb{V}_k \leftrightarrow \operatorname{Hom}_{k\text{-alg}}(A, k) \leftrightarrow \operatorname{mSpec} A,
+$$
+
+$$
+a \leftrightarrow \overline{\operatorname{ev}}_a \leftrightarrow \mathfrak{m}_a,
+$$
+
+where
+
+$$
+\begin{aligned}
+\mathfrak{m}_a &= \{ \bar f \in A : f(a) = 0 \} \\
+&= \langle \bar x_1 - a_1, \ldots, \bar x_n - a_n \rangle.
+\end{aligned}
 $$
 
 :::
 
 :::proof
 
-First, as before we have a correspondence between solutions and $k-$algebra homomorphisms. Indeed, from any field-valued solution $(K, a)$ we obtain a $k-$algebra homomorphism given by evaluation $\operatorname{ev}_{a} \colon k[x_1, \ldots, x_n] \rightarrow K$ such that $f \mapsto \operatorname{ev}_{a}(f) = f(a).$ We can then induce a well-defined $k-$algebra homomorphism $\overline{\operatorname{ev}}_{a} \colon R \rightarrow K$ given by $\bar f \mapsto \overline{\operatorname{ev}}_{a}(f) = f(a)$. It is well-defined because $a \in K^n$ solves $f_1(a) = \ldots = f_r(a) = 0.$
+The two bijections are those of the last two propositions, and the kernel of $\overline{\operatorname{ev}}_a$ is $\{ \bar f : f(a) = 0 \}$ by definition. It remains to show that this ideal is generated by the elements $\bar x_i - a_i.$ These elements vanish at $a,$ so they lie in $\mathfrak{m}_a.$ Conversely, let $f(a) = 0.$ If we write $x_i = (x_i - a_i) + a_i$ in the polynomial $f$ and multiply out, then we get
 
-We can reverse this construction. Suppose we are given a field extension $K/k$ and a $k-$algebra homomorphism $\varphi \colon R \rightarrow K.$ Consider the tuple $a = (\varphi(\bar x_1), \ldots, \varphi(\bar x_n)).$ We claim that $(K, a)$ is a field-valued solution. Indeed, since $f_1, \ldots, f_r$ are zero in $R$ it follows that $\bar f_1, \ldots, \bar f_r = 0.$ Applying $\varphi$ yields $\varphi(\bar f_1) = \ldots = \varphi(\bar f_r) = 0.$ By construction this is precisely $f_1(a) = \ldots = f_r(a) = 0.$ Hence $a$ is a $K-$valued solution.
+$$
+f = f(a) + \sum_{i=1}^n (x_i - a_i) h_i
+$$
 
-Notice also that $(K, a) \sim (K', a')$ if and only if $\operatorname{ker}(\overline{\operatorname{ev}}_{K, a}) = \operatorname{ker}(\overline{\operatorname{ev}}_{K', a'}).$
+for some polynomials $h_i.$ Since $f(a) = 0,$ the class $\bar f$ lies in the ideal generated by the $\bar x_i - a_i.$
 
 :::
 
-Before, the kernels were maximal ideals when field stayed the same. Is the same true? Not anymore. Kernels of homomorphisms into fields are no longer maximal. This holds true for rings and not only $k-$algebras.
+For example, the points of the line are the elements $a \in k,$ and the maximal ideals of $k[x]$ are the ideals $\langle x - a \rangle.$ The points of the circle $x^2 + y^2 = 1$ are the maximal ideals $\langle \bar x - a, \bar y - b \rangle$ of $k[x, y] / \langle x^2 + y^2 - 1 \rangle$ with $a^2 + b^2 = 1.$
 
-:::proposition
+And if the system has no solution? Then $A$ has no maximal ideal, and this happens only for the zero ring. (This is Krull's Lemma, which we will meet in [](post:motivating-schemes-2).) So over an algebraically closed field, a system has no solution only if $1$ is a combination of $f_1, \ldots, f_r,$ that is, only if the equations contradict each other in the most obvious way. This is the *weak Nullstellensatz*.
 
-If $\varphi \colon A \rightarrow K$ is a ring homomorphism from a ring $A$ into a field $K,$ then $\operatorname{ker}$ is a prime ideal.
+## Maps Between Solution Sets
+
+Let us look at our second wish. Suppose that we have two systems, with the coordinate rings $A$ and $B.$ A homomorphism $\varphi \colon A \to B$ of $k$-algebras gives a map between the solution sets, but in the *opposite* direction. In the language of homomorphisms this is very easy to see. A solution of the second system is a homomorphism $B \to k,$ and we compose it with $\varphi \colon$
+
+$$
+A \xrightarrow{\ \varphi\ } B \longrightarrow k.
+$$
+
+This is a homomorphism $A \to k,$ and so it is a solution of the first system.
+
+For example, let $A = k[x]$ and $B = k[x, y] / \langle xy - 1 \rangle,$ and let $\varphi$ send $x$ to $\bar x.$ A solution of the second system is a point $(a, b)$ of the hyperbola $xy = 1,$ and the map sends it to the point $a$ of the line.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={shadowOnTheLineStill.src} />
+  <img
+    src={shadowOnTheLine.src}
+    alt="Two points move along the two branches of a hyperbola. Under each of them a second point moves along the horizontal axis, but it never reaches zero"
+    width="720"
+    height="358"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The map $(x, y) \mapsto x$ from the hyperbola $xy = 1$ to the line.*
+
+What does this map do with maximal ideals? The kernel of $B \to k$ is a maximal ideal $\mathfrak{n},$ and the kernel of the composition is $\varphi^{-1}(\mathfrak{n}).$
+
+:::proposition{#proposition-preimages-of-maximal-ideals title="Preimages of maximal ideals"}
+
+Let $k$ be algebraically closed, and let $\varphi \colon A \to B$ be a homomorphism of finitely generated $k$-algebras. If $\mathfrak{n} \subset B$ is a maximal ideal, then $\varphi^{-1}(\mathfrak{n}) \subset A$ is a maximal ideal.
 
 :::
 
 :::proof
 
+By [](#proposition-homomorphisms-and-maximal-ideals), $\mathfrak{n}$ is the kernel of a homomorphism $\psi \colon B \to k$ of $k$-algebras. Then $\varphi^{-1}(\mathfrak{n})$ is the kernel of $\psi \circ \varphi \colon A \to k,$ and so it is maximal by the same proposition.
+
 :::
 
-Now comes an important observation. The kernel of a ring homomorphism is a prime ideal and need not be maximal.
+So maximal ideals behave well, at least here. We should remember this proposition, because in [](post:motivating-schemes-3) it will fail.
 
-Remarkably every prime ideal arises as the kernel of a homomorphism into a suitable field. So let $\mathfrak{p}$ be a prime ideal of $R.$ Consequently the quotient $R/\mathfrak{p}$ is an integral domain. Since we have an integral domain, we can construct the field of fractions $\operatorname{Frac}(R / \mathfrak{p}).$ We then have a ring homomorphism $R \rightarrow R / \mathfrak{p}$ given by $\bar f \mapsto \bar f + \mathfrak{p}$ and another ring homomorphism $R / \mathfrak{p} \rightarrow \operatorname{Frac}(R / \mathfrak{p})$ given by $\bar f + \mathfrak{p} \mapsto \bar f + \mathfrak{p}/1 + \mathfrak{p}.$
+## The First Crack: Families
 
-The composition of these two yields a ring homomorphism $R \rightarrow \operatorname{Frac}(R / \mathfrak{p})$ with kernel $\operatorname{ker} = \mathfrak{p}.$ Also notice that $\operatorname{Frac}(R / \mathfrak{p})$ is a field extension of $R.$
+Everything fits together, and so one could stop here. Over $\mathbb{C},$ classical algebraic geometry is a perfect theory with points that are tuples of numbers. Why should we want more?
 
-We can also get the field-valued solution back by simply taking $a_{\mathfrak{p}} = (\frac{\bar x_1 + \mathfrak{p}}{1}, \ldots, \frac{\bar x_n + \mathfrak{p}}{1} )\in \operatorname{Frac}(R / \mathfrak{p})^{n}.$
+Let us look at the fourth wish. In geometry we often study not one object, but a whole *family* of objects that depends on a parameter. Here is a simple example. We cut the surface $z = xy$ in $\mathbb{C}^3$ with the planes $z = c.$
 
-Thus from a prime ideal $\mathfrak{p}$ we can construct a field-valued solution $(\operatorname{Frac}(R / \mathfrak{p}), a_{\mathfrak{p}}).$
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={saddleStill.src} />
+  <img
+    src={saddle.src}
+    alt="A horizontal plane moves up and down through a saddle surface. The curve in which they meet is a hyperbola. At height zero it becomes two crossing lines, and then the hyperbola lies in the other two corners"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
 
-## Which Notion Of Solution To Use?
+*Figure. The curves $xy = c$ as slices of the surface $z = xy.$*
 
-Algebraic geometry uses the prime ideals $\operatorname{Spec}.$ But why? If we have three equivalent ways to view a *solution*, then why not uses the classes $[K, a]$ or $[K, \varphi]?$ Why use the prime ideals $\mathfrak{p}?$
+For every number $c \in \mathbb{C}$ we get a curve $C_c$ with the equation $xy = c.$ When is it smooth? A singular point is a point of the curve at which both partial derivatives of $xy - c$ vanish. They are $y$ and $x,$ so the only candidate is $(0, 0),$ and this point lies on $C_c$ only for $c = 0.$ So $C_0$ is singular, and it consists of two lines that cross. All other curves are smooth.
 
-1. The equivalence classes aren't sets. There are fields of every size, so the pairs $(K, a).$ and even a single class $[K, a],$ form a collection too large to be a set. You can't put a topology on that or glue it. $\operatorname{Spec} A$ is an honest set. Choosing $\operatorname{Spec}$ amounts to choosing one canonical representative per class.
+We say that the *general member* of the family is smooth, and that $C_0$ is an *exceptional member*. Here we could check every curve. In a family of surfaces with ten parameters this is hopeless. So we would like to study "the general member" directly, without choosing a number for $c.$
 
-2. By definition, two solutions are equivalent exactly when they satisfy the same polynomials, so the prime $\mathfrak{p}$ is the class with nothing extra attached. The pair $(K, a)$ carries a choice of field and a choice of conjugate, and the equivalence relation was built to forget both. Classes $[K, \varphi]$ have the same issue: a homomorphism class is determined by its kernel, so carrying $\varphi$ around is pure overhead.
+There is a very natural way to do it. We do not choose a number. We take a *variable* $t$ and look at the curve
 
-3. The point $(K, a)$ depends on coordinates, while a prime doesn't. A tuple $a \in K^n$ depends on the chosen variables $x_1, \ldots, x_n.$ Rewrite $A$ with different generators and every tuple changes, but the primes don't. (Homomorphism classes are also coordinate-free, which is why they serve as the bridge between the two descriptions, but they still have problem 1.)
+$$
+xy = t.
+$$
 
-4. Everything you want to do with points is easy to say with primes.
-   - "$g$ vanishes at the point" means $g \in \mathfrak{p}.$
-   - "This point specializes to that one" (lies in its closure) means $\mathfrak{p} \subseteq \mathfrak{q}.$
-   - Etc.
+Its coefficients do not lie in $\mathbb{C}$ any more. They lie in the field $\mathbb{C}(t)$ of rational functions, whose elements are fractions $p(t) / q(t)$ of polynomials with $q \neq 0.$ This is one single curve, and it knows a lot about all the others:
 
-   With classes, each of these needs its own definition and a proof that it doesn't depend on the representative.
+- Is it smooth? The only candidate is again $(0, 0),$ and it does not lie on the curve, because $t \neq 0$ in $\mathbb{C}(t).$ So the general member is smooth. The calculation uses only that $t \neq 0,$ and so it stays correct for every number $c \neq 0.$
+- It has solutions such as $(1, t)$ and $(t^2, 1/t).$ If we put in a number $c \neq 0$ for $t,$ then they become the points $(1, c)$ and $(c^2, 1/c)$ of the curve $C_c.$ One solution of the general member is a whole family of solutions.
 
-5. The one alternative to classes fails in general. The only way to avoid equivalence classes without passing to primes is Weil's solution: fix one huge field $\Omega$ and use honest solutions in $\Omega^n$. That works over a field, but over $\mathbb{Z}$ it is impossible, because no field contains both $\mathbb{Q}$ and $\mathbb{F}_{p}.$ $\operatorname{Spec}$ works uniformly for every ring, including rings that aren't given by finitely many equations at all. This is the real historical reason, that Grothendieck's $\operatorname{Spec}$  replaced Weil's foundations.
+So even if we only care about complex geometry, we are led to a system over the field $\mathbb{C}(t).$ And this field is *not* algebraically closed. For example, the equation $y^2 = t$ has no solution in $\mathbb{C}(t).$ Our perfect theory does not apply to the general member of a family!
 
-Nothing is lost by this choice. The field-valued solutions come back from $\operatorname{Spec}.$ For a field $K$, a map $\operatorname{Spec} K \rightarrow X$ is exactly a point $\mathfrak{p}$ together with an embedding $\kappa(\mathfrak{p}) \rightarrow K$, which is a representative of the class $[K, a]$. So the classes stay as the intuition behind points, and $\operatorname{Spec}$ is the set-theoretically honest way to work with them.
+## Where We Are
 
-## Outlook
+:::takeaway
 
-In [](post:motivating-schemes-2) we will seek to generalize the theory to accommodate systems of polynomials over arbitrary fields, and more generally, over arbitrary rings. In each case we first look for the places where the theory breaks, with examples, and then see how to fix it.
+Over an algebraically closed field, a solution is the same as a homomorphism $A \to k,$ and the same as a maximal ideal of $A.$ The first step works everywhere. The second step needs that $k$ is algebraically closed.
 
-## Summary
+:::
+
+Two things push us further. We want to solve equations over $\mathbb{R},$ over $\mathbb{Q}$ and over finite fields. And even over $\mathbb{C},$ families lead us to fields such as $\mathbb{C}(t).$ So in [](post:motivating-schemes-2) we take an arbitrary field, look at what breaks, and repair it.
 
 ## Exercises
+
+:::exercise
+
+Let $k$ be algebraically closed. Find all maximal ideals of $k[x, y] / \langle xy \rangle$ and of $k[x, y] / \langle x^2, y \rangle.$ To which points do they belong?
+
+:::
+
+:::exercise
+
+Let $k$ be *any* field, let $a \in k^n,$ and let $I_a = \langle \bar x_1 - a_1, \ldots, \bar x_n - a_n \rangle \subseteq A.$ Show that $I_a$ is a maximal ideal if $a$ is a solution, and that $I_a = A$ if it is not.
+
+:::
+
+:::exercise
+
+Let $\varphi \colon k[x, y] \to k[t]$ be given by $x \mapsto t^2$ and $y \mapsto t^3.$ Which map between solution sets belongs to it? What is its image, and which equation does the image satisfy?
+
+:::
+
+:::exercise
+
+Consider the family of curves $y^2 = x^2 (x + c)$ with the parameter $c \in \mathbb{C}.$ Which members are smooth? Is the general member, over $\mathbb{C}(t),$ smooth?
+
+:::
+
+:::exercise
+
+Show that the equation $y^2 = t$ has no solution in $\mathbb{C}(t).$ (*Hint*: compare the degrees of the numerator and the denominator.)
+
+:::
+
+## References
+
+- <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
+- <span id="rei95">[Rei95]</span> M. Reid, *Undergraduate Commutative Algebra*, London Mathematical Society Student Texts 29, Cambridge University Press, 1995.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025.
