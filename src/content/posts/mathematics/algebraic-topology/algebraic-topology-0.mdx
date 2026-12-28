@@ -1,0 +1,342 @@
+---
+title: "Algebraic Topology - 0"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T08:00:00+02:00
+description: "A tour in pictures: what a hole is, and three ways to find it with loops, with edges and with measurements. No definitions yet."
+tags:
+  - mathematics
+  - algebraic-topology
+featured: false
+draft: false
+---
+
+import cup from "./algebraic-topology-0-figures/cup-and-doughnut-moving.svg";
+import cupStill from "./algebraic-topology-0-figures/cup-and-doughnut.svg";
+import letters from "./algebraic-topology-0-figures/letters-moving.svg";
+import lettersStill from "./algebraic-topology-0-figures/letters.svg";
+import loops from "./algebraic-topology-0-figures/loops-moving.svg";
+import loopsStill from "./algebraic-topology-0-figures/loops.svg";
+import order from "./algebraic-topology-0-figures/first-a-then-b-moving.svg";
+import orderStill from "./algebraic-topology-0-figures/first-a-then-b.svg";
+import lift from "./algebraic-topology-0-figures/spiral-staircase-moving.svg";
+import liftStill from "./algebraic-topology-0-figures/spiral-staircase.svg";
+import discCloses from "./algebraic-topology-0-figures/disc-closes-moving.svg";
+import discClosesStill from "./algebraic-topology-0-figures/disc-closes.svg";
+import cube from "./algebraic-topology-0-figures/cube-to-sphere-moving.svg";
+import cubeStill from "./algebraic-topology-0-figures/cube-to-sphere.svg";
+import edge from "./algebraic-topology-0-figures/edge-of-triangles-moving.svg";
+import edgeStill from "./algebraic-topology-0-figures/edge-of-triangles.svg";
+import loopSplits from "./algebraic-topology-0-figures/loop-splits-moving.svg";
+import loopSplitsStill from "./algebraic-topology-0-figures/loop-splits.svg";
+import crossings from "./algebraic-topology-0-figures/crossings-moving.svg";
+import crossingsStill from "./algebraic-topology-0-figures/crossings.svg";
+import alwaysMeet from "./algebraic-topology-0-figures/always-meet-moving.svg";
+import alwaysMeetStill from "./algebraic-topology-0-figures/always-meet.svg";
+import fixedPoint from "./algebraic-topology-0-figures/fixed-point-moving.svg";
+import fixedPointStill from "./algebraic-topology-0-figures/fixed-point.svg";
+
+## Introduction
+
+This post opens a series on algebraic topology. The main reference is Hatcher's *Algebraic Topology* [[Hat02]](#hat02), which is also freely available on the homepage of the author. Two other good books are Bredon's *Topology and Geometry* [[Bre93]](#bre93) and May's *A Concise Course in Algebraic Topology* [[May99]](#may99), which is short and written for readers who like abstract arguments.
+
+In this post there are no definitions and no proofs. We only want to meet the main ideas: what the questions are, what the answers look like, and what everything will be called. The serious work starts in the next post, where we begin to define everything properly.
+
+The whole series is about one simple question: *what is a hole?*
+
+## What Is A Hole?
+
+There is an old joke that a topologist cannot tell a coffee cup from a doughnut. Here is the reason.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={cupStill.src} />
+  <img
+    src={cup.src}
+    alt="A cup with a handle is slowly bent into a doughnut. The hole of the handle becomes the hole of the doughnut"
+    width="720"
+    height="326"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. A cup is bent into a doughnut, and back again.*
+
+If the cup is made of clay, then we can bend it into a doughnut without tearing it and without gluing anything together. In topology, two spaces are the same if we can go from one to the other in this way, and back again. More precisely, there should be a continuous map from one to the other with a continuous inverse. Such a map is called a *homeomorphism*.
+
+Almost everything changes on the way: lengths, angles, the shape. But one thing survives. The cup has a hole, namely in its handle, and it becomes the hole of the doughnut. (The place where we pour in the coffee is not a hole in this sense. It is only a dent.)
+
+If we only care about holes, then we can be even more generous. We allow ourselves to squeeze a space, so that thick things become thin.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={lettersStill.src} />
+  <img
+    src={letters.src}
+    alt="Thick letters A, B and C become thin and then turn into a circle, two circles that touch, and a point"
+    width="720"
+    height="320"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. What is left of A, B and C if we squeeze them.*
+
+Now A is a circle, B is two circles that touch, and C is only a point. A thick letter and a thin letter are not homeomorphic, but they have the same holes. We will say that they are *homotopy equivalent*. This is the notion of "the same" that we will use most of the time.
+
+## From Spaces To Algebra
+
+Suppose somebody gives us two spaces and asks whether they are the same. If they are, then we can show it by finding a map. But what if they are not? We have tried a hundred maps, and none of them worked. This proves nothing. Perhaps the next one works.
+
+Here is the idea that gives the subject its name. To every space $X$ we assign something from algebra, such as a number or a group. We do it in such a way that equal spaces get equal groups. If now two spaces have *different* groups, then the spaces must be different, and we never have to look at all the maps.
+
+We even do a little more. A continuous map $X \to Y$ will give us a homomorphism between the groups. So a question about spaces and continuous maps, where everything is soft, becomes a question about groups and homomorphisms, where we can calculate.
+
+How do we get a group from a space? We will see three answers, one after the other.
+
+## Catching Holes With Loops
+
+How can we notice a hole if we live inside the space and cannot look at it from the outside? We take a long rope, walk around, come back to the starting point, and then we pull.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={loopsStill.src} />
+  <img
+    src={loops.src}
+    alt="A loop on a sphere shrinks to a point. A loop around the tube of a torus slides back and forth but cannot shrink"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. On a sphere every loop can be pulled together. On a torus some loops are caught.*
+
+On a sphere we can always pull in the whole rope. On a torus it may get caught, and then we know that there is a hole.
+
+We will call two loops the same if one can be moved into the other without leaving the space, while the starting point stays where it is. And we can do something with loops that looks like algebra. We can walk along one loop, and then along another one.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={orderStill.src} />
+  <img
+    src={order.src}
+    alt="A point walks around the left one of two holes and then around the right one"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. First the loop $a$ around one hole, then the loop $b$ around the other.*
+
+This is a multiplication! There is also a loop that does nothing, namely if we just stay at home. And every loop has an inverse, where we walk the same way back. So the loops in a space $X$ form a group, the *fundamental group* $\pi_1(X).$ In general the order matters: to walk around the first hole and then around the second one is not the same as to do it the other way round.
+
+The first group that we will calculate is the fundamental group of the circle. How many different loops are there? A loop can go around once, twice, or in the other direction. Intuitively, only the number of rounds should count. But how do we count the rounds of a loop that goes forwards and backwards and changes its mind all the time? Here is a beautiful trick. We put a spiral staircase over the circle.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={liftStill.src} />
+  <img
+    src={lift.src}
+    alt="A point runs around a circle twice. Above it, a second point runs up a spiral staircase and ends two floors higher"
+    width="720"
+    height="328"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 5. Whoever goes around the circle twice arrives two floors higher on the staircase.*
+
+While we run around on the circle, our shadow runs on the staircase, always exactly above us. When we are back at the starting point, the shadow is above the starting point as well, but perhaps on a different floor. The number of the floor is the number of rounds. So the fundamental group of the circle is the group $\mathbb{Z}$ of integers.
+
+The staircase is an example of a *covering space*. We will see that the covering spaces of $X$ and the subgroups of $\pi_1(X)$ are two sides of the same thing. Readers who know Galois theory will feel at home there.
+
+## Building Spaces
+
+Before we can calculate much, we need a good supply of spaces. The best way to get them is to build them from simple pieces: points, intervals, discs, balls and so on. We begin with some points, connect them with intervals, glue in some discs, and continue like this. What we get is called a *cell complex*.
+
+The sphere, for example, can be built from a single point and a single disc.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={discClosesStill.src} />
+  <img
+    src={discCloses.src}
+    alt="A round disc bends upwards like a bowl, and its edge is pulled together until it is a sphere"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 6. A disc becomes a sphere when its whole edge is pulled together to one point.*
+
+We can also build it from more pieces, for example from the corners, edges and faces of a cube.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={cubeStill.src} />
+  <img
+    src={cube.src}
+    alt="A cube turns and is blown up until it is a sphere that is divided by curved edges into six pieces"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 7. A cube, blown up to a sphere. The corners, edges and faces are still there.*
+
+A cube has $8$ corners, $12$ edges and $6$ faces, and $8 - 12 + 6 = 2.$ Try it with a pyramid: there we have $5 - 8 + 5 = 2.$ And with one point, no intervals and one disc, we get $1 - 0 + 1 = 2.$ However we build the sphere, the result is always $2.$ For the torus it is always $0.$ This number is called the *Euler characteristic*, and it is the oldest example of what we are looking for: a piece of algebra that belongs to the space and not to the way in which we have cut it into pieces.
+
+## Holes And Edges
+
+The fundamental group has two weaknesses. It is often hard to calculate with, because the order matters. And loops only see some of the holes. On a sphere every loop can be pulled together, and still a sphere is hollow. Our rope does not notice this.
+
+So we need a second way to find holes. It begins with an observation about edges.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={edgeStill.src} />
+  <img
+    src={edge.src}
+    alt="A large triangle is divided into nine small ones. Every small triangle has arrows along its edges. The inner arrows cancel and only the arrows on the outer edge remain"
+    width="720"
+    height="322"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 8. Every small triangle has an edge that goes around it. When we put them together, only the outer edge is left.*
+
+Every triangle has an edge, which goes around it once. If we put many triangles next to each other, then every inner edge occurs twice, once in each direction, and these two cancel. What remains is the edge of the whole region.
+
+Now think of a loop. If it is the edge of some region in our space, then the region fills it, and there is no hole. But if a loop is *not* the edge of anything, then it must go around a hole. So a hole is a loop without a filling. In the same way, a closed surface that is not the edge of anything three-dimensional goes around a hollow space. This works in every dimension, and it leads to the *homology groups* $H_0(X), H_1(X), H_2(X), \ldots$
+
+In homology, two loops count as the same if together they are the edge of a region. This is more generous than before.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={loopSplitsStill.src} />
+  <img
+    src={loopSplits.src}
+    alt="A loop around two holes becomes narrow in the middle and splits into two loops, one around each hole"
+    width="720"
+    height="330"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 9. A loop around both holes splits into two loops, one around each hole.*
+
+The big loop and the two small loops together form the edge of the region between them. So for homology, the big loop is the *sum* of the two small ones. The order does not matter any more, and we can calculate with loops as with numbers.
+
+We will meet three versions of homology. *Simplicial* homology uses triangles, and there we can see everything. *Singular* homology uses all continuous maps, and there we can prove things. *Cellular* homology uses the pieces from which we have built the space, and there we can calculate quickly. And then we will show that all three give the same answer.
+
+## Measuring Loops
+
+The third answer turns the question around. So far, we have looked for loops. Now we look for ways to *measure* loops. We draw a golden circle on a torus and let it watch: how often does a loop cross it?
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={crossingsStill.src} />
+  <img
+    src={crossings.src}
+    alt="A loop goes around a torus and crosses a golden circle once. It is deformed until it crosses the circle three times, twice in one direction and once in the other"
+    width="720"
+    height="336"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 10. Crossings in one direction count $+1$ (green), and crossings in the other direction count $-1$ (dark).*
+
+We count with a sign, depending on the direction. If we move the loop, then new crossings can appear, but they always come in pairs, one with $+1$ and one with $-1.$ So the sum does not change. It is a number that belongs to the loop, and it tells us how often the loop goes around the hole of the torus.
+
+Something that measures loops in this way will be called a *cohomology class*, and these classes form the *cohomology groups* $H^0(X), H^1(X), H^2(X), \ldots$ At first sight this is only a mirror image of homology. But the mirror image can do something that the original cannot: two cohomology classes can be *multiplied*. Behind this multiplication, there is a picture.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={alwaysMeetStill.src} />
+  <img
+    src={alwaysMeet.src}
+    alt="Two loops move on a torus, one around the hole and one around the tube. They always have one point in common"
+    width="720"
+    height="336"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 11. Two loops on a torus. They move, but they never let go of each other.*
+
+The two loops can move around as they like, but they will always meet. We can see this meeting as the product of the two loops. Homology alone does not notice it. There are spaces that have the same homology groups as the torus, but in which the two loops can be pulled apart. The *cup product* tells them apart.
+
+In the end, everything comes together in *Poincaré duality*. It says that on a closed space without bad points, such as the sphere or the torus, holes always come in pairs that fit together, just like the two loops above. This will be the finale of the series.
+
+## Where We Are Going
+
+We do not only want to count holes. With them, we can also prove theorems that have nothing to do with holes at first sight. Here are some that we will meet.
+
+**Something stays in its place.** Take a disc and map it to itself in any continuous way. We may turn it, bend it, fold it or squeeze it. Then there is always at least one point that ends exactly where it started.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fixedPointStill.src} />
+  <img
+    src={fixedPoint.src}
+    alt="A disc with a grid is turned, bent and made smaller, and lies inside the original disc. One point does not move"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 12. A map from a disc to itself. The brown point ends exactly where it started.*
+
+This is *Brouwer's fixed point theorem*. What does it have to do with holes? Suppose that every point $x$ were moved to a different point $f(x).$ Then we could walk from $f(x)$ straight through $x$ until we reach the edge of the disc. In this way, we could push the whole disc onto its edge, without tearing it and without moving the edge. But the edge is a circle and has a hole, and the disc has none. A hole cannot come from nothing.
+
+**Two places with the same weather.** At every moment there are two opposite points on the earth with the same temperature *and* the same air pressure. This follows from the *Borsuk-Ulam theorem*.
+
+**Every polynomial has a root.** The *fundamental theorem of algebra* says that every polynomial of positive degree with complex coefficients has a root in $\mathbb{C}.$ We will prove it by counting how often a loop goes around the origin.
+
+**Space is not a plane.** The spaces $\mathbb{R}^2$ and $\mathbb{R}^3$ are not homeomorphic, and neither are $\mathbb{R}^m$ and $\mathbb{R}^n$ for $m \neq n.$ This sounds obvious, but it is surprisingly hard to prove without homology. With homology it takes a few lines.
+
+## The Words We Have Met
+
+Here are the words from this post, together with the pictures to keep in mind:
+
+- *Homotopy equivalence:* two spaces that become the same when we are allowed to squeeze them.
+- *Fundamental group:* the loops in a space, where we can walk along one after the other.
+- *Covering space:* a staircase over a space, on which loops can end on a different floor.
+- *Cell complex:* a space that is built from points, intervals, discs and balls.
+- *Euler characteristic:* corners minus edges plus faces.
+- *Homology:* closed loops and surfaces that are not the edge of anything.
+- *Cohomology:* ways to measure loops and surfaces.
+- *Cup product:* a multiplication that notices when loops cannot be pulled apart.
+- *Poincaré duality:* holes that come in pairs.
+
+None of these are definitions yet. But when the definitions come, we will already know what they are supposed to describe.
+
+## Outlook
+
+The series has three chapters, one for each of the three answers: the *fundamental group*, *homology* and *cohomology*. We assume that the reader knows basic topology, such as continuous maps, compactness and connectedness, and what a group and a quotient group are. All other algebra is explained when we need it.
+
+In the next post we start at the beginning, with *homotopy*. We make precise what it means to move one map into another and to squeeze a space, and we prove that a torus with a hole is the same as two circles.
+
+## References
+
+- <span id="bre93">[Bre93]</span> G. E. Bredon, *Topology and Geometry*, Graduate Texts in Mathematics 139, Springer, 1993.
+- <span id="hat02">[Hat02]</span> A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002.
+- <span id="may99">[May99]</span> J. P. May, *A Concise Course in Algebraic Topology*, University of Chicago Press, 1999.
