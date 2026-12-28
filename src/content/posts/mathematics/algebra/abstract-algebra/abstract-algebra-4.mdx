@@ -1,0 +1,579 @@
+---
+title: "Abstract Algebra - 4"
+subtitle: "Homomorphisms and Isomorphisms"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-29T02:30:00+02:00
+description: "Maps that respect the product, what they forget, what it means that two groups are the same, and the rotations of a cube."
+tags:
+  - mathematics
+  - algebra
+featured: false
+draft: false
+---
+
+import aSmallerTable from "./abstract-algebra-4-figures/a-smaller-table-moving.svg";
+import aSmallerTableStill from "./abstract-algebra-4-figures/a-smaller-table.svg";
+import twoWaysOneResult from "./abstract-algebra-4-figures/two-ways-one-result-moving.svg";
+import twoWaysOneResultStill from "./abstract-algebra-4-figures/two-ways-one-result.svg";
+import aSlideRule from "./abstract-algebra-4-figures/a-slide-rule-moving.svg";
+import aSlideRuleStill from "./abstract-algebra-4-figures/a-slide-rule.svg";
+import twelveHoursOnFour from "./abstract-algebra-4-figures/twelve-hours-on-four-moving.svg";
+import twelveHoursOnFourStill from "./abstract-algebra-4-figures/twelve-hours-on-four.svg";
+import theLineAroundTheCircle from "./abstract-algebra-4-figures/the-line-around-the-circle-moving.svg";
+import theLineAroundTheCircleStill from "./abstract-algebra-4-figures/the-line-around-the-circle.svg";
+import addingAndMultiplying from "./abstract-algebra-4-figures/adding-and-multiplying-moving.svg";
+import addingAndMultiplyingStill from "./abstract-algebra-4-figures/adding-and-multiplying.svg";
+import fiveGroupsWithEight from "./abstract-algebra-4-figures/five-groups-with-eight-moving.svg";
+import fiveGroupsWithEightStill from "./abstract-algebra-4-figures/five-groups-with-eight.svg";
+import theMirrorHasTurned from "./abstract-algebra-4-figures/the-mirror-has-turned-moving.svg";
+import theMirrorHasTurnedStill from "./abstract-algebra-4-figures/the-mirror-has-turned.svg";
+import everyElementMovesTheGroup from "./abstract-algebra-4-figures/every-element-moves-the-group-moving.svg";
+import everyElementMovesTheGroupStill from "./abstract-algebra-4-figures/every-element-moves-the-group.svg";
+import fourDiagonals from "./abstract-algebra-4-figures/four-diagonals-moving.svg";
+import fourDiagonalsStill from "./abstract-algebra-4-figures/four-diagonals.svg";
+
+## Introduction
+
+In the last three posts we met many groups, and again and again we said that two groups are "the same" up to the names of their elements. It is time to say precisely what this means. For this we need *maps between groups*.
+
+Not every map is interesting. A group is more than a set, because we can multiply in it. So we only look at maps that respect the multiplication. They are called *homomorphisms*. If such a map is also bijective, then it is an *isomorphism*, and the two groups differ only in the names of their elements. If it is not bijective, then it forgets something. This is also useful, because we can measure exactly how much it forgets.
+
+In this post we do the following:
+
+- We define homomorphisms and find many of them that we already know.
+- We study the *kernel*, which contains everything that a homomorphism forgets.
+- We define isomorphisms and learn how to show that two groups are isomorphic, or that they are not.
+- We look at the isomorphisms from a group to itself.
+- We prove Cayley's theorem: every group is a group of permutations.
+- We find out which group the rotations of a cube form.
+
+We follow Sections 1.6, 3.1, 4.2 and 4.4 of [[DF04]](#df04) and Sections 2.5 and 2.6 of [[Art11]](#art11).
+
+## Maps That Respect The Product
+
+Let us look at the table of the square once more. This time we only want to know whether a motion is a turn or a flip.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aSmallerTableStill.src} />
+  <img
+    src={aSmallerTable.src}
+    alt="The table of the eight motions of a square, with one color for turns and one for flips. The colors form four large blocks. Next to it is a table with two rows and two columns and the entries 1 and minus 1. Two frames move through both tables at the same time"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Turns and flips in $D_4.$*
+
+A turn and a turn give a turn. A turn and a flip give a flip. A flip and a flip give a turn. So to know whether $ab$ is a turn or a flip, we do not have to know $a$ and $b.$ It is enough to know this for both of them. If we write $1$ for "turn" and $-1$ for "flip", then we see the table of the group $\{1, -1\}$ inside the large table.
+
+So we have a map $\varphi : D_4 \to \{1, -1\},$ and there are two ways to calculate with it. We can multiply first and then apply $\varphi,$ or we can apply $\varphi$ first and then multiply. Both ways give the same result.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoWaysOneResultStill.src} />
+  <img
+    src={twoWaysOneResult.src}
+    alt="Four boxes with the texts a, b, and phi of a, phi of b, and ab, and phi of ab. Two frames go from the first box to the last one, one on the upper way and one on the lower way, and they arrive together"
+    width="720"
+    height="314"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A homomorphism: both ways give the same result.*
+
+:::definition{#definition-homomorphism title="Homomorphism"}
+Let $G$ and $H$ be groups. A map $\varphi : G \to H$ is called a *homomorphism* if
+
+$$
+\varphi(ab) = \varphi(a) \varphi(b)
+$$
+
+for all $a, b \in G.$
+:::
+
+On the left-hand side we multiply in $G,$ and on the right-hand side we multiply in $H.$ These can be very different operations. If the operation in $G$ is an addition and in $H$ a multiplication, then the condition is $\varphi(a + b) = \varphi(a) \varphi(b).$
+
+:::example{#example-homomorphisms title="Homomorphisms"}
+We already know all of these.
+
+1. The sign $\operatorname{sgn} : S_n \to \{1, -1\}$ is a homomorphism by [](post:abstract-algebra-3#theorem-sign).
+2. The determinant $\det : \operatorname{GL}_n(\mathbb{R}) \to \mathbb{R}^\times$ is one, because $\det(AB) = \det A \det B.$
+3. The map $\mathbb{Z} \to \mathbb{Z}/n,$ $k \mapsto \bar{k}$ is one, because $\overline{k + l} = \bar{k} + \bar{l}.$
+4. For every element $a$ of a group $G$ we have the homomorphism $\mathbb{Z} \to G,$ $k \mapsto a^k,$ because $a^{k+l} = a^k a^l.$
+5. The map $G \to H$ that sends everything to $e$ is a homomorphism. It is called *trivial*.
+6. The map $\mathbb{Z} \to \mathbb{Z},$ $x \mapsto x + 1$ is *not* a homomorphism, because $(x + 1) + (y + 1) \neq (x + y) + 1.$
+:::
+
+Before there were pocket calculators, people used a homomorphism to multiply numbers.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aSlideRuleStill.src} />
+  <img
+    src={aSlideRule.src}
+    alt="Two rulers with the numbers from 1 to 10 and from 1 to 5, whose distances become smaller and smaller. The upper ruler moves, and the products 2 times 3, 2 times 4, 3 times 3 and 2 times 5 can be read off"
+    width="720"
+    height="300"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Multiplying with a slide rule.*
+
+On a *slide rule*, the number $x$ stands at the distance $\log x$ from the beginning. If we put two distances one after the other, then we add them. And because of
+
+$$
+\log(xy) = \log x + \log y,
+$$
+
+we then read off the product. So the logarithm is a homomorphism from the group $\mathbb{R}_{> 0}$ of the positive numbers with the multiplication to the group $\mathbb{R}$ with the addition.
+
+The definition only speaks about products. The rest comes for free.
+
+:::proposition{#proposition-rules-for-homomorphisms title="Rules for homomorphisms"}
+Let $\varphi : G \to H$ be a homomorphism, and let $a \in G.$
+
+1. $\varphi(e) = e.$
+2. $\varphi(a^{-1}) = \varphi(a)^{-1}.$
+3. $\varphi(a^k) = \varphi(a)^k$ for all $k \in \mathbb{Z}.$
+4. If $a$ has finite order, then the order of $\varphi(a)$ divides the order of $a.$
+:::
+
+:::proof
+(1) By [](#definition-homomorphism) we have $\varphi(e) \varphi(e) = \varphi(ee) = \varphi(e) = \varphi(e) e.$ By [](post:abstract-algebra-1#proposition-cancellation) we can cancel $\varphi(e),$ and so $\varphi(e) = e.$
+
+(2) By [](#definition-homomorphism) and (1) we have $\varphi(a) \varphi(a^{-1}) = \varphi(a a^{-1}) = \varphi(e) = e,$ and in the same way $\varphi(a^{-1}) \varphi(a) = e.$ So $\varphi(a^{-1})$ is the inverse of $\varphi(a).$
+
+(3) For $k \geq 0$ this follows from [](#definition-homomorphism) and (1) by induction. For $k < 0$ we use (2).
+
+(4) Let $n$ be the order of $a.$ Then $\varphi(a)^n = \varphi(a^n) = \varphi(e) = e.$ By [](post:abstract-algebra-2#proposition-order), the order of $\varphi(a)$ divides $n.$
+:::
+
+If $\varphi : G \to H$ and $\psi : H \to K$ are homomorphisms, then $\psi \circ \varphi$ is also one, because $\psi(\varphi(ab)) = \psi(\varphi(a)\varphi(b)) = \psi(\varphi(a)) \psi(\varphi(b)).$
+
+## What A Homomorphism Forgets
+
+A homomorphism can send many elements to the same one. Let us look at the map from a clock with $12$ hours to a clock with $4$ hours that sends $k$ to its remainder modulo $4.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twelveHoursOnFourStill.src} />
+  <img
+    src={twelveHoursOnFour.src}
+    alt="Twelve colored points on a clock with twelve hours fly to a clock with four hours. On every hour of the small clock there are three points in the end. The points 0, 4 and 8 are connected by a triangle"
+    width="720"
+    height="350"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The homomorphism $\mathbb{Z}/12 \to \mathbb{Z}/4.$*
+
+The hours $0, 4, 8$ all go to $0.$ And over *every* hour of the small clock there are exactly three hours of the large one. This is not an accident.
+
+:::definition{#definition-kernel-and-image title="Kernel And Image"}
+Let $\varphi : G \to H$ be a homomorphism.
+
+1. The *kernel* of $\varphi$ is $\ker \varphi = \{a \in G : \varphi(a) = e\}.$
+2. The *image* of $\varphi$ is $\operatorname{im} \varphi = \{\varphi(a) : a \in G\}.$
+:::
+
+:::proposition{#proposition-kernel-and-image title="Kernel and image are subgroups"}
+Let $\varphi : G \to H$ be a homomorphism. Then $\ker \varphi$ is a subgroup of $G,$ and $\operatorname{im} \varphi$ is a subgroup of $H.$ Moreover, if $k \in \ker \varphi$ and $g \in G,$ then $g k g^{-1} \in \ker \varphi.$
+:::
+
+:::proof
+By [](#proposition-rules-for-homomorphisms) we have $\varphi(e) = e.$ So $e$ lies in the kernel and also in the image, and both are not empty. We use [](post:abstract-algebra-2#proposition-subgroup-criterion).
+
+*Kernel.* Let $a, b \in \ker \varphi.$ By [](#definition-kernel-and-image) this means that $\varphi(a) = e = \varphi(b).$ So $\varphi(ab^{-1}) = \varphi(a) \varphi(b)^{-1} = e,$ and $ab^{-1} \in \ker \varphi.$
+
+*Image.* Let $x, y \in \operatorname{im} \varphi.$ By [](#definition-kernel-and-image) there are $a, b \in G$ with $x = \varphi(a)$ and $y = \varphi(b).$ So $xy^{-1} = \varphi(ab^{-1}) \in \operatorname{im} \varphi.$
+
+*The last statement.* If $\varphi(k) = e,$ then $\varphi(g k g^{-1}) = \varphi(g) \, e \, \varphi(g)^{-1} = e.$
+:::
+
+The kernel tells us exactly which elements have the same image.
+
+:::theorem{#theorem-fibres title="Elements with the same image"}
+Let $\varphi : G \to H$ be a homomorphism with the kernel $K,$ and let $a, b \in G.$
+
+1. We have $\varphi(a) = \varphi(b)$ if and only if $b = ak$ for some $k \in K.$
+2. For every $a \in G,$ the map $K \to \{b \in G : \varphi(b) = \varphi(a)\},$ $k \mapsto ak$ is a bijection.
+3. $\varphi$ is injective if and only if $K = \{e\}.$
+4. If $G$ is finite, then $\lvert G \rvert = \lvert \ker \varphi \rvert \cdot \lvert \operatorname{im} \varphi \rvert.$
+:::
+
+:::proof
+(1) If $b = ak$ with $k \in K,$ then $\varphi(b) = \varphi(a) \varphi(k) = \varphi(a).$ Conversely, let $\varphi(a) = \varphi(b),$ and let $k = a^{-1} b.$ Then $b = ak,$ and $\varphi(k) = \varphi(a)^{-1} \varphi(b) = e.$ So $k \in K$ by [](#definition-kernel-and-image).
+
+(2) By (1) the map goes to the given set and is surjective. It is injective by [](post:abstract-algebra-1#proposition-cancellation).
+
+(3) If $K = \{e\}$ and $\varphi(a) = \varphi(b),$ then $b = ae = a$ by (1). Conversely, if $\varphi$ is injective, then only $e$ goes to $e.$
+
+(4) Every element of $G$ has exactly one image. By (2), every element of $\operatorname{im} \varphi$ is the image of exactly $\lvert K \rvert$ elements.
+:::
+
+So to show that a homomorphism is injective, we only have to look at *one* element of $H,$ namely $e.$ If the homomorphism forgets nothing there, then it forgets nothing at all.
+
+:::example{#example-kernels title="Kernels"}
+1. The kernel of the sign is the alternating group $A_n.$ For $n \geq 2$ the image is $\{1, -1\},$ and so $n! = \lvert A_n \rvert \cdot 2.$
+2. The kernel of the determinant is $\operatorname{SL}_n(\mathbb{R}).$
+3. For $a \in G,$ the kernel of $\mathbb{Z} \to G,$ $k \mapsto a^k$ is $n\mathbb{Z}$ if $a$ has the order $n,$ and $\{0\}$ if $a$ has infinite order. The image is $\langle a \rangle.$
+:::
+
+The next example is one of the most beautiful homomorphisms in mathematics. We wind the line around the circle.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theLineAroundTheCircleStill.src} />
+  <img
+    src={theLineAroundTheCircle.src}
+    alt="On the left a point moves along a line with the marks 0, two pi and four pi. On the right the same line is a spiral above a circle, and the point moves on the spiral while its shadow runs around the circle"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The homomorphism $t \mapsto e^{it}.$*
+
+The map $\mathbb{R} \to \mathbb{C}^\times,$ $t \mapsto e^{it} = \cos t + i \sin t$ is a homomorphism from the addition to the multiplication, because $e^{i(s+t)} = e^{is} e^{it}.$ Its image is the circle of all $z$ with $\lvert z \rvert = 1.$ Its kernel consists of all $t$ for which we are back at $1.$ These are the multiples of a full turn, and so the kernel is $2\pi\mathbb{Z}.$
+
+## When Two Groups Are The Same
+
+Now we come to the maps that forget nothing.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={addingAndMultiplyingStill.src} />
+  <img
+    src={addingAndMultiplying.src}
+    alt="Two circles with four numbers each, 0, 1, 2, 3 on the left and 1, 2, 4, 3 on the right. Two rings go around both circles at the same time"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The groups $\mathbb{Z}/4$ and $(\mathbb{Z}/5)^\times.$*
+
+On the left we add $1$ again and again on a clock with $4$ hours. On the right we multiply by $2$ again and again modulo $5.$ The numbers are different, and even the operations are different. But if we rename $0, 1, 2, 3$ to $1, 2, 4, 3,$ then the left picture becomes the right one.
+
+:::definition{#definition-isomorphism title="Isomorphism"}
+A bijective homomorphism $\varphi : G \to H$ is called an *isomorphism*. If there is an isomorphism $G \to H,$ then $G$ and $H$ are called *isomorphic*, and we write $G \cong H.$
+:::
+
+So an isomorphism is a list of new names, such that the table of $G$ becomes the table of $H.$ In the picture it is the map $\mathbb{Z}/4 \to (\mathbb{Z}/5)^\times,$ $\bar{k} \mapsto \bar{2}^k.$
+
+:::proposition{#proposition-inverse-isomorphism title="Isomorphisms can be undone"}
+If $\varphi : G \to H$ is an isomorphism, then $\varphi^{-1} : H \to G$ is also an isomorphism. If $\psi : H \to K$ is another isomorphism, then $\psi \circ \varphi$ is one, too.
+:::
+
+:::proof
+Let $x, y \in H,$ and let $a = \varphi^{-1}(x)$ and $b = \varphi^{-1}(y).$ By [](#definition-homomorphism) we have $\varphi(ab) = \varphi(a) \varphi(b) = xy.$ So $\varphi^{-1}(xy) = ab = \varphi^{-1}(x) \varphi^{-1}(y).$ Hence $\varphi^{-1}$ is a homomorphism, and it is bijective. So it is an isomorphism by [](#definition-isomorphism). The composition of two bijective homomorphisms is a bijective homomorphism.
+:::
+
+Now we can say several older results in the right way.
+
+:::theorem{#theorem-cyclic-groups-again title="Cyclic groups"}
+Every infinite cyclic group is isomorphic to $\mathbb{Z},$ and every cyclic group with $n$ elements is isomorphic to $\mathbb{Z}/n.$
+:::
+
+:::proof
+Let $a$ be a generator. By [](post:abstract-algebra-2#theorem-cyclic-groups), the maps $k \mapsto a^k$ and $\bar{k} \mapsto a^k$ are bijections that send sums to products. So they are isomorphisms by [](#definition-isomorphism).
+:::
+
+:::example{#example-isomorphisms title="Isomorphic groups"}
+1. The logarithm is an isomorphism $\mathbb{R}_{> 0} \to \mathbb{R}.$ Its inverse is the exponential function.
+2. The turns of a square, the clock with four hours, the powers of $i$ and $(\mathbb{Z}/5)^\times$ are all isomorphic to $\mathbb{Z}/4.$
+3. By [](post:abstract-algebra-1#proposition-small-groups), every group with at most four elements is isomorphic to exactly one of $\{e\},$ $\mathbb{Z}/2,$ $\mathbb{Z}/3,$ $\mathbb{Z}/4$ and $\mathbb{Z}/2 \times \mathbb{Z}/2.$
+4. We have $D_3 \cong S_3.$ Every symmetry of a triangle permutes the three corners, and this gives a homomorphism $D_3 \to S_3.$ A symmetry that keeps all corners is $e.$ So the kernel is $\{e\},$ and the map is injective by [](#theorem-fibres). Both groups have six elements, and so it is bijective.
+:::
+
+The last example shows a trick that we will use very often. If $G$ and $H$ are finite with the same number of elements, then it is enough to find a homomorphism with the kernel $\{e\}.$ Here is another example. In [](post:abstract-algebra-1) we saw that two clocks with $2$ and $3$ hours visit all six pairs.
+
+:::theorem{#theorem-chinese-remainder title="Chinese remainder theorem"}
+Let $m, n \geq 1$ with $\gcd(m, n) = 1.$ Then the map
+
+$$
+\begin{gathered}
+\mathbb{Z}/mn \to \mathbb{Z}/m \times \mathbb{Z}/n, \\
+k \mapsto (k \bmod m, \; k \bmod n)
+\end{gathered}
+$$
+
+is an isomorphism.
+:::
+
+:::proof
+If $k$ and $l$ have the same remainder modulo $mn,$ then they also have the same remainders modulo $m$ and modulo $n.$ So the map is well defined. It is a homomorphism because we add in both components. Let $k$ be in the kernel. By [](#definition-kernel-and-image) this means that $m$ and $n$ divide $k.$ So $\operatorname{lcm}(m, n)$ divides $k.$ Since $\gcd(m, n) = 1,$ we have $\operatorname{lcm}(m, n) = mn,$ and so $k = 0$ in $\mathbb{Z}/mn.$ By [](#theorem-fibres) the map is injective. Both groups have $mn$ elements, and so it is bijective.
+:::
+
+So if we choose any remainder modulo $m$ and any remainder modulo $n,$ then there is always a number with these two remainders. This was known in China more than $1500$ years ago.
+
+## When Two Groups Are Not The Same
+
+To show that two groups are isomorphic, we have to find an isomorphism. But how can we show that there is *none*? We look for a property that does not depend on the names of the elements.
+
+:::proposition{#proposition-invariants title="What an isomorphism keeps"}
+Let $\varphi : G \to H$ be an isomorphism.
+
+1. $G$ and $H$ have the same number of elements.
+2. $G$ is abelian if and only if $H$ is abelian.
+3. $G$ is cyclic if and only if $H$ is cyclic.
+4. $\operatorname{ord}(\varphi(a)) = \operatorname{ord}(a)$ for all $a \in G.$ So for every $n,$ both groups have the same number of elements of order $n.$
+:::
+
+:::proof
+(1) This holds because $\varphi$ is bijective.
+
+(2) Let $G$ be abelian, and let $x = \varphi(a)$ and $y = \varphi(b)$ be elements of $H.$ Then $xy = \varphi(ab) = \varphi(ba) = yx.$ For the converse we use $\varphi^{-1},$ which is an isomorphism by [](#proposition-inverse-isomorphism).
+
+(3) If $G = \langle a \rangle,$ then every element of $H$ has the form $\varphi(a^k) = \varphi(a)^k.$ So $H = \langle \varphi(a) \rangle.$ For the converse we use $\varphi^{-1}.$
+
+(4) We have $\varphi(a)^k = \varphi(a^k),$ and since $\varphi$ is injective, this is $e$ if and only if $a^k = e.$ So by [](post:abstract-algebra-2#definition-order) both orders are the same.
+:::
+
+For example, $S_3$ and $\mathbb{Z}/6$ both have six elements, but only the second one is abelian. The groups $\mathbb{Z}$ and $\mathbb{Q}$ are not isomorphic, because $\mathbb{Q}$ is not cyclic. And $\mathbb{R}^\times$ and $\mathbb{C}^\times$ are not isomorphic, because $i \in \mathbb{C}^\times$ has the order $4,$ but $\mathbb{R}^\times$ has no element of order $4.$
+
+Now we compare groups with eight elements. We know four of them: $\mathbb{Z}/8,$ $\mathbb{Z}/4 \times \mathbb{Z}/2,$ $\mathbb{Z}/2 \times \mathbb{Z}/2 \times \mathbb{Z}/2$ and $D_4.$ Here is a fifth one.
+
+:::example{#example-quaternion-group title="The quaternion group"}
+The *quaternion group* is $Q_8 = \{\pm 1, \pm i, \pm j, \pm k\}$ with the rules
+
+$$
+\begin{gathered}
+i^2 = j^2 = k^2 = -1, \\
+ij = k, \quad jk = i, \quad ki = j, \\
+ji = -k, \quad kj = -i, \quad ik = -j.
+\end{gathered}
+$$
+
+To see that this is a group, we can take the complex matrices
+
+$$
+\begin{gathered}
+i = \begin{pmatrix} \mathrm{i} & 0 \\ 0 & -\mathrm{i} \end{pmatrix}, \quad
+j = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \\
+k = \begin{pmatrix} 0 & \mathrm{i} \\ \mathrm{i} & 0 \end{pmatrix},
+\end{gathered}
+$$
+
+where $\mathrm{i}$ is the imaginary unit and $1$ is the identity matrix. They satisfy these rules. So the eight matrices $\pm 1, \pm i, \pm j, \pm k$ form a finite set that is closed under multiplication, and this is a subgroup of $\operatorname{GL}_2(\mathbb{C}).$
+:::
+
+For each of these groups we count how many elements of order $1, 2, 4$ and $8$ it has.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fiveGroupsWithEightStill.src} />
+  <img
+    src={fiveGroupsWithEight.src}
+    alt="Five diagrams with eight points each. The points stand in columns for the orders 1, 2, 4 and 8. The numbers are 1, 1, 2, 4 and 1, 3, 4, 0 and 1, 7, 0, 0 and 1, 5, 2, 0 and 1, 1, 6, 0"
+    width="720"
+    height="272"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The orders of the elements in five groups.*
+
+All five pictures are different. So by [](#proposition-invariants), no two of these groups are isomorphic. For example, $D_4$ has five elements of order $2,$ namely $r^2$ and the four flips, but $Q_8$ has only one, namely $-1.$ In fact, every group with eight elements is isomorphic to one of these five.
+
+## A Group Seen From Another Side
+
+There are also isomorphisms from a group to itself.
+
+:::definition{#definition-automorphism title="Automorphism"}
+An *automorphism* of a group $G$ is an isomorphism $G \to G.$ The set of all automorphisms of $G$ is written as $\operatorname{Aut}(G).$
+:::
+
+By [](#proposition-inverse-isomorphism), $\operatorname{Aut}(G)$ is a group with the composition of maps as multiplication. So the symmetries of a group form a group again! Here is where many automorphisms come from. We take a flip of the square, but before it we turn the square back, and after it we turn it forward again.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theMirrorHasTurnedStill.src} />
+  <img
+    src={theMirrorHasTurned.src}
+    alt="On the left a square is turned by a quarter to the right, flipped at a vertical mirror and turned back to the left. On the right a square is flipped once at a horizontal mirror. Both squares end in the same position"
+    width="720"
+    height="330"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The motions $r s r^{-1}$ and $r^2 s$ are equal.*
+
+The result is again a flip, but at a different mirror. The mirror has been turned with the square. So $r s r^{-1}$ does the same as $s,$ seen by somebody who has turned their head.
+
+:::proposition{#proposition-conjugation-automorphism title="Conjugation is an automorphism"}
+Let $G$ be a group. For $g \in G$ let $c_g : G \to G,$ $c_g(a) = g a g^{-1}.$
+
+1. Every $c_g$ is an automorphism of $G.$
+2. The map $G \to \operatorname{Aut}(G),$ $g \mapsto c_g$ is a homomorphism. Its kernel is the *centre* $Z(G) = \{g \in G : ga = ag \text{ for all } a \in G\}.$
+:::
+
+:::proof
+(1) We have $c_g(a) c_g(b) = g a g^{-1} g b g^{-1} = g (ab) g^{-1} = c_g(ab).$ So $c_g$ is a homomorphism by [](#definition-homomorphism). It is bijective, because $c_{g^{-1}}$ is its inverse map.
+
+(2) We have $c_g(c_h(a)) = g h a h^{-1} g^{-1} = (gh) a (gh)^{-1} = c_{gh}(a).$ So the map is a homomorphism. By [](#definition-kernel-and-image), $g$ lies in the kernel if and only if $g a g^{-1} = a$ for all $a \in G,$ and this means $ga = ag$ for all $a \in G.$
+:::
+
+The automorphisms $c_g$ are called *inner* automorphisms. In an abelian group they are all trivial, but there can still be other automorphisms.
+
+:::proposition{#proposition-automorphisms-of-clocks title="Automorphisms of a clock"}
+For $n \geq 1$ we have $\operatorname{Aut}(\mathbb{Z}/n) \cong (\mathbb{Z}/n)^\times.$ The class $\bar{a}$ belongs to the automorphism $x \mapsto \bar{a} x.$
+:::
+
+:::proof
+For $\bar{a} \in (\mathbb{Z}/n)^\times$ let $\mu_a(x) = \bar{a} x.$ This is a homomorphism because $\bar{a}(x + y) = \bar{a}x + \bar{a}y.$ It is bijective because we can multiply by the inverse of $\bar{a}.$ So we have a map $(\mathbb{Z}/n)^\times \to \operatorname{Aut}(\mathbb{Z}/n),$ and it is a homomorphism because $\mu_a(\mu_b(x)) = \bar{a}\bar{b}x.$ If $\mu_a$ is the identity, then $\bar{a} = \mu_a(\bar{1}) = \bar{1}.$ So the kernel is trivial, and the map is injective by [](#theorem-fibres).
+
+It is also surjective. Let $\varphi$ be an automorphism, and let $\bar{a} = \varphi(\bar{1}).$ By [](#proposition-rules-for-homomorphisms), $\varphi(\bar{k}) = k \varphi(\bar{1}) = \bar{a} \bar{k}$ for all $k.$ Since $\varphi$ is surjective, there is a $k$ with $\bar{a}\bar{k} = \bar{1}.$ So $\bar{a} \in (\mathbb{Z}/n)^\times,$ and $\varphi = \mu_a.$
+:::
+
+## Every Group Moves Itself
+
+At the beginning of this series, groups were collections of motions. Then we gave an abstract definition with three rules. Is there a group in this sense that is *not* a collection of motions? No! Every group moves a set, namely itself. Here is the group $D_3.$ For each element $g,$ the arrows go from $x$ to $gx.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={everyElementMovesTheGroupStill.src} />
+  <img
+    src={everyElementMovesTheGroup.src}
+    alt="The six elements of the group of the triangle in two triangles. For each of the five elements different from e, arrows show where the six elements go. Next to it the permutation is written with cycles"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The group $D_3$ moves itself.*
+
+Every element of the group gives us a permutation of the six elements. For example, $r$ gives two circles of length $3,$ and $s$ gives three exchanges.
+
+:::theorem{#theorem-cayley title="Cayley's theorem"}
+Every group $G$ is isomorphic to a subgroup of the symmetric group $S_G.$ In particular, every group with $n$ elements is isomorphic to a subgroup of $S_n.$
+:::
+
+:::proof
+For $g \in G$ let $\lambda_g : G \to G,$ $\lambda_g(x) = gx.$ This map is a bijection by [](post:abstract-algebra-1#proposition-cancellation). So $\lambda_g \in S_G$ by [](post:abstract-algebra-1#definition-symmetric-group). We have $\lambda_g(\lambda_h(x)) = g(hx) = (gh)x = \lambda_{gh}(x).$ So the map $\lambda : G \to S_G,$ $g \mapsto \lambda_g$ is a homomorphism by [](#definition-homomorphism).
+
+If $\lambda_g$ is the identity, then $g = \lambda_g(e) = e.$ So $\ker \lambda = \{e\},$ and $\lambda$ is injective by [](#theorem-fibres). By [](#proposition-kernel-and-image) its image is a subgroup of $S_G.$ Hence $\lambda : G \to \operatorname{im} \lambda$ is a bijective homomorphism, and $G \cong \operatorname{im} \lambda$ by [](#definition-isomorphism).
+
+If $G$ has $n$ elements, then we number them from $1$ to $n,$ and so $S_G \cong S_n.$
+:::
+
+So when we calculate with permutations, we calculate in all finite groups at once. But the theorem is not always economical. For $D_3$ it gives a subgroup of $S_6,$ which has $720$ elements, but we already know that $D_3 \cong S_3.$
+
+## The Rotations Of A Cube
+
+At the end we use everything that we have learned. Which group do the rotations of a cube form?
+
+First we count them. We can bring the upper face to the place of any of the $6$ faces, and then we can still turn the cube in $4$ ways. So there are $6 \cdot 4 = 24$ rotations. This is $4!,$ the number of elements of $S_4.$ So we should look for *four* things that the rotations permute. The cube has $6$ faces, $8$ corners and $12$ edges. But it has four *diagonals*, which connect opposite corners.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fourDiagonalsStill.src} />
+  <img
+    src={fourDiagonals.src}
+    alt="Three cubes with four colored diagonals. The first one turns by quarters around the middles of two faces, the second one by thirds around a diagonal, and the third one by halves around the middles of two edges"
+    width="720"
+    height="336"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The rotations of a cube permute its four diagonals.*
+
+:::theorem{#theorem-rotations-of-the-cube title="The rotations of a cube"}
+The group of rotations of a cube is isomorphic to $S_4.$
+:::
+
+:::proof
+Let $G$ be the group of rotations. We put the centre of the cube at $0,$ so that rotations are linear maps with the determinant $1.$ Every rotation permutes the four diagonals. If we do one rotation after the other, then we do one permutation after the other. So we have a homomorphism $\varphi : G \to S_4.$
+
+We show that the kernel is trivial. Let $R \in \ker \varphi.$ Then $R$ sends each diagonal to itself. The vectors
+
+$$
+\begin{aligned}
+v_1 &= (1, 1, 1), & v_2 &= (1, -1, -1), \\
+v_3 &= (-1, 1, -1), & v_4 &= (-1, -1, 1)
+\end{aligned}
+$$
+
+are corners on the four different diagonals. So $R v_i = \varepsilon_i v_i$ with $\varepsilon_i \in \{1, -1\}.$ We have $v_4 = -v_1 - v_2 - v_3,$ and if we apply $R,$ then we get
+
+$$
+\begin{gathered}
+\varepsilon_4 v_4 = -\varepsilon_1 v_1 - \varepsilon_2 v_2 - \varepsilon_3 v_3.
+\end{gathered}
+$$
+
+Since $v_1, v_2, v_3$ are linearly independent, we can compare the coefficients, and so $\varepsilon_1 = \varepsilon_2 = \varepsilon_3 = \varepsilon_4.$ Hence $R$ is the identity or $-1$ times the identity. But the second map has the determinant $-1,$ and so it is not a rotation. So $\ker \varphi = \{e\}.$
+
+By [](#theorem-fibres), $\varphi$ is injective. Both groups have $24$ elements, and so $\varphi$ is bijective. By [](#definition-isomorphism) it is an isomorphism.
+:::
+
+The picture shows how the kinds of rotations and the cycle types fit together. A quarter turn around the middle of a face is a $4$-cycle. A third of a turn around a corner is a $3$-cycle. Half a turn around the middle of an edge is a transposition. And half a turn around the middle of a face is a product of two disjoint transpositions.
+
+:::takeaway
+A homomorphism is a map that respects the product. Its kernel says what it forgets. If it forgets nothing and reaches everything, then the two groups are the same, up to the names of their elements.
+:::
+
+## Exercises
+
+:::exercise
+Which of these maps are homomorphisms? Find the kernel and the image of those that are.
+
+1. $\mathbb{R}^\times \to \mathbb{R}^\times,$ $x \mapsto \lvert x \rvert.$
+2. $\mathbb{R} \to \mathbb{R},$ $x \mapsto x^2.$
+3. $\mathbb{C}^\times \to \mathbb{C}^\times,$ $z \mapsto z^2.$
+4. $\mathbb{Z}/12 \to \mathbb{Z}/12,$ $x \mapsto 3x.$
+:::
+
+:::exercise
+Show that a group $G$ is abelian if and only if the map $G \to G,$ $a \mapsto a^{-1}$ is a homomorphism. Show the same for the map $a \mapsto a^2.$
+:::
+
+:::exercise
+Let $\varphi : \mathbb{Z} \to G$ be a homomorphism. Show that $\varphi$ is determined by $\varphi(1),$ and that every element of $G$ is possible for $\varphi(1).$
+:::
+
+:::exercise
+How many homomorphisms $\mathbb{Z}/m \to \mathbb{Z}/n$ are there? Begin with $\mathbb{Z}/4 \to \mathbb{Z}/6.$
+:::
+
+:::exercise
+Find a number between $0$ and $104$ with the remainder $2$ modulo $3,$ the remainder $3$ modulo $5$ and the remainder $2$ modulo $7.$ Why is there only one?
+:::
+
+:::exercise
+Show that $(\mathbb{Z}/8)^\times,$ $(\mathbb{Z}/10)^\times$ and $(\mathbb{Z}/12)^\times$ have four elements each. Which of them are isomorphic?
+:::
+
+:::exercise
+Show that $\mathbb{C}^\times \cong \mathbb{R}_{> 0} \times \{z \in \mathbb{C} : \lvert z \rvert = 1\}.$
+:::
+
+:::exercise
+Show that the groups $\mathbb{Q}$ and $\mathbb{Q}_{> 0},$ with the addition and with the multiplication, are not isomorphic. (*Hint*: in $\mathbb{Q}$ every element can be divided by $2.$)
+:::
+
+:::exercise
+Show that $S_3$ has exactly six automorphisms and that all of them are inner. (*Hint*: an automorphism permutes the three transpositions.)
+:::
+
+:::exercise
+Find all automorphisms of $\mathbb{Z}/2 \times \mathbb{Z}/2.$ Which group do they form?
+:::
+
+:::exercise
+Write down the subgroup of $S_4$ that we get from Cayley's theorem for $\mathbb{Z}/4$ and for $\mathbb{Z}/2 \times \mathbb{Z}/2.$ Do these subgroups contain odd permutations?
+:::
+
+:::exercise
+A rotation of a cube also permutes the three lines through the middles of opposite faces. Show that this gives a surjective homomorphism $S_4 \to S_3,$ and find its kernel.
+:::
+
+## Outlook
+
+For a homomorphism, the elements of $G$ fall into parts of equal size, one for each element of the image. Each part is a shifted copy of the kernel. In the next post we do the same with *any* subgroup $H$ of $G,$ even without a homomorphism. The shifted copies are called *cosets*, and by counting them we get *Lagrange's theorem*: the number of elements of $H$ divides the number of elements of $G.$ This will also answer the question about the subgroups of the square, and it gives us famous theorems of Fermat and Euler about prime numbers.
+
+## References
+
+- <span id="art11">[Art11]</span> M. Artin, *Algebra*, 2nd edition, Pearson, 2011.
+- <span id="df04">[DF04]</span> D. S. Dummit and R. M. Foote, *Abstract Algebra*, 3rd edition, Wiley, 2004.

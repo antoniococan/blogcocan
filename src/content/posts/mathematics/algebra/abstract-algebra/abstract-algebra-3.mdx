@@ -71,7 +71,7 @@ Here is a permutation $\sigma$ of the numbers from $1$ to $8.$ An arrow goes fro
 
 In the row, the arrows look like a tangle. But if we move the numbers to other places, then we see three circles. The number $1$ goes to $4,$ then to $2,$ then to $6$ and back to $1.$ In the same way, $3$ goes to $7,$ then to $8$ and back to $3.$ And $5$ stays where it is.
 
-:::definition{title="Cycle"}
+:::definition{#definition-cycle title="Cycle"}
 Let $a_1, a_2, \ldots, a_k$ be different elements of $\{1, \ldots, n\},$ with $k \geq 2.$ The *cycle* $(a_1 \; a_2 \; \cdots \; a_k)$ is the permutation with
 
 $$
@@ -88,7 +88,7 @@ If $\sigma$ and $\tau$ are disjoint cycles, then $\sigma\tau = \tau\sigma.$
 :::
 
 :::proof
-Let $i$ appear in $\sigma.$ Then $\sigma(i)$ also appears in $\sigma,$ and $\tau$ keeps both $i$ and $\sigma(i).$ So $\sigma\tau(i) = \sigma(i) = \tau\sigma(i).$ In the same way, both products send $i$ to $\tau(i)$ if $i$ appears in $\tau.$ If $i$ appears in neither of them, then both products keep $i.$
+Let $i$ appear in $\sigma.$ Then $\sigma(i)$ also appears in $\sigma.$ By [](#definition-cycle), the two cycles have no number in common, and so $\tau$ keeps both $i$ and $\sigma(i).$ So $\sigma\tau(i) = \sigma(i) = \tau\sigma(i).$ In the same way, both products send $i$ to $\tau(i)$ if $i$ appears in $\tau.$ If $i$ appears in neither of them, then both products keep $i.$
 :::
 
 :::theorem{#theorem-cycle-decomposition title="Cycle decomposition"}
@@ -215,7 +215,7 @@ What happens to a permutation $\tau$ when we give new names to the numbers? Let 
 
 On the left, $\tau$ sends $a$ to $\tau(a).$ On the right, the same arrow goes from $\sigma(a)$ to $\sigma(\tau(a)).$ So the permutation on the right goes back to the old name with $\sigma^{-1},$ then applies $\tau,$ and then goes to the new name with $\sigma.$ It is $\sigma\tau\sigma^{-1}.$
 
-:::definition{title="Conjugate Elements"}
+:::definition{#definition-conjugate-elements title="Conjugate Elements"}
 Two elements $a$ and $b$ of a group $G$ are called *conjugate* if there is a $g \in G$ with $b = g a g^{-1}.$
 :::
 
@@ -280,7 +280,7 @@ If books stand in the wrong order on a shelf, then we can sort them by exchangin
 
 *Figure. Every step removes one inversion.*
 
-:::definition{title="Inversion"}
+:::definition{#definition-inversion title="Inversion"}
 An *inversion* of $\sigma \in S_n$ is a pair $i < j$ with $\sigma(i) > \sigma(j).$ The number of inversions is written as $\operatorname{inv}(\sigma).$
 :::
 
@@ -296,7 +296,7 @@ Every permutation is a product of transpositions. More precisely:
 :::proof
 (1) The right transposition comes first. So on the right-hand side, $a_1$ goes to $a_2,$ and no other factor moves $a_2.$ For $1 < i < k,$ the factor $(a_1 \; a_i)$ sends $a_i$ to $a_1,$ and the next factor $(a_1 \; a_{i+1})$ sends $a_1$ to $a_{i+1},$ which then stays. Finally, $a_k$ goes to $a_1$ with the last factor. This is the cycle on the left. With [](#theorem-cycle-decomposition) we see that every permutation is a product of transpositions.
 
-(2) We use induction on $\operatorname{inv}(\sigma).$ If there is no inversion, then $\sigma(1) < \sigma(2) < \cdots < \sigma(n),$ and so $\sigma = e.$ Otherwise there is an $i$ with $\sigma(i) > \sigma(i+1).$ Let $s = (i \;\; i{+}1).$ The list of values of $\sigma s$ is the list of values of $\sigma$ with the entries at $i$ and $i + 1$ exchanged. So the inversion of these two entries disappears, and for all other pairs of entries nothing changes. Hence $\operatorname{inv}(\sigma s) = \operatorname{inv}(\sigma) - 1.$ By induction, $\sigma s$ is a product of $\operatorname{inv}(\sigma) - 1$ transpositions of this form, and $\sigma = (\sigma s)s.$
+(2) We use induction on $\operatorname{inv}(\sigma).$ If there is no inversion, then by [](#definition-inversion) we have $\sigma(1) < \sigma(2) < \cdots < \sigma(n),$ and so $\sigma = e.$ Otherwise there is an $i$ with $\sigma(i) > \sigma(i+1).$ Let $s = (i \;\; i{+}1).$ The list of values of $\sigma s$ is the list of values of $\sigma$ with the entries at $i$ and $i + 1$ exchanged. So the inversion of these two entries disappears, and for all other pairs of entries nothing changes. Hence $\operatorname{inv}(\sigma s) = \operatorname{inv}(\sigma) - 1.$ By induction, $\sigma s$ is a product of $\operatorname{inv}(\sigma) - 1$ transpositions of this form, and $\sigma = (\sigma s)s.$
 :::
 
 There are many ways to write a permutation as a product of transpositions. For example,
@@ -355,7 +355,7 @@ $$
 \end{cases}
 $$
 
-We have $\varepsilon_\sigma(i, j) = \varepsilon_\sigma(j, i),$ and it is $-1$ if and only if the pair of $i$ and $j$ gives an inversion. So $\operatorname{sgn}(\sigma)$ is the product of the numbers $\varepsilon_\sigma(i, j)$ over all pairs $\{i, j\}.$ Now
+We have $\varepsilon_\sigma(i, j) = \varepsilon_\sigma(j, i),$ and by [](#definition-inversion) it is $-1$ if and only if the pair of $i$ and $j$ gives an inversion. So by [](#definition-sign), $\operatorname{sgn}(\sigma)$ is the product of the numbers $\varepsilon_\sigma(i, j)$ over all pairs $\{i, j\}.$ Now
 
 $$
 \begin{gathered}
@@ -374,7 +374,7 @@ and so $\varepsilon_{\sigma\tau}(i, j) = \varepsilon_\sigma(\tau(i), \tau(j)) \,
 :::
 
 :::proof
-(1) The transposition $(1 \; 2)$ has exactly one inversion, so it is odd. By [](#theorem-conjugate-permutations) every transposition is $\sigma \, (1 \; 2) \, \sigma^{-1}$ for some $\sigma.$ By [](#theorem-sign) its sign is $\operatorname{sgn}(\sigma) \cdot (-1) \cdot \operatorname{sgn}(\sigma^{-1}).$ And $\operatorname{sgn}(\sigma)\operatorname{sgn}(\sigma^{-1}) = \operatorname{sgn}(e) = 1.$
+(1) The transposition $(1 \; 2)$ has exactly one inversion, and so it is odd by [](#definition-sign). By [](#theorem-conjugate-permutations) every transposition is $\sigma \, (1 \; 2) \, \sigma^{-1}$ for some $\sigma.$ By [](#theorem-sign) its sign is $\operatorname{sgn}(\sigma) \cdot (-1) \cdot \operatorname{sgn}(\sigma^{-1}).$ And $\operatorname{sgn}(\sigma)\operatorname{sgn}(\sigma^{-1}) = \operatorname{sgn}(e) = 1.$
 
 (2) This follows from (1) and [](#theorem-sign).
 
@@ -431,7 +431,7 @@ For the last statement, we have $c(e) = n.$ If $\sigma$ is a product of $m$ tran
 
 ## The Alternating Group
 
-:::definition{title="Alternating Group"}
+:::definition{#definition-alternating-group title="Alternating Group"}
 The *alternating group* $A_n$ is the set of all even permutations in $S_n.$
 :::
 
