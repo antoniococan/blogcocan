@@ -1,0 +1,423 @@
+---
+title: "The Geometer’s Laboratory - 4"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T13:00:00+02:00
+description: "How big is a figure? Dimension, degree, and a polynomial that can tell a sphere from a torus."
+tags:
+  - mathematics
+  - algebraic-geometry
+  - macaulay2
+featured: false
+draft: false
+---
+
+import cutting from "./geometers-laboratory-4-figures/cutting-moving.svg";
+import cuttingStill from "./geometers-laboratory-4-figures/cutting.svg";
+import counting from "./geometers-laboratory-4-figures/counting-moving.svg";
+import countingStill from "./geometers-laboratory-4-figures/counting.svg";
+import sixPoints from "./geometers-laboratory-4-figures/six-points-moving.svg";
+import sixPointsStill from "./geometers-laboratory-4-figures/six-points.svg";
+import sphereTorus from "./geometers-laboratory-4-figures/sphere-torus-moving.svg";
+import sphereTorusStill from "./geometers-laboratory-4-figures/sphere-torus.svg";
+
+## Introduction
+
+In [Part 3](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-3/) we have taken figures apart. Now we want to *measure* them. Is it a curve or a surface? How complicated is it? In this post we give two numbers to every figure, its *dimension* and its *degree*, and the computer finds both of them by counting monomials.
+
+As always, we state the theorems without proof. Those about dimension can be found in the ninth chapter of the book by Cox, Little and O'Shea [[CLO15]](#clo15), and those about degree and genus in the book by Hartshorne [[Har77]](#har77).
+
+## The Question
+
+How can we measure a figure? We can cut it.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={cuttingStill.src} />
+  <img
+    src={cutting.src}
+    alt="On the left a moving plane cuts a sphere in a circle. On the right a turning line cuts a curve with two ovals always in four points"
+    width="720"
+    height="358"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. We measure a figure by cutting it.*
+
+If we cut a surface with a plane, then we get a curve. If we cut this curve with another plane, then we get points. So a surface has dimension $2$: we need two cuts until only points are left. A curve has dimension $1,$ and points have dimension $0.$
+
+And when only points are left, we can count them. A line meets a circle in two points, and it meets the curve on the right-hand side of the picture in four. This number is the *degree*. *How can we find these two numbers from the equations?*
+
+## A Guess
+
+Space has dimension $3.$ One equation gives a surface, two equations give a curve, and three equations give points. So let us guess that every equation takes away one dimension:
+
+$$
+\text{dimension} = \text{variables} - \text{equations}.
+$$
+
+We test this with the curve $(t, t^2, t^3)$ from Part 3, which came with three equations, and with the two equations $xz = 0,$ $yz = 0.$
+
+```text
+i1 : R = QQ[x,y,z];
+
+i2 : C = ideal(x^2 - y, x*y - z, y^2 - x*z);
+
+o2 : Ideal of R
+
+i3 : dim C
+
+o3 = 1
+
+i4 : dim ideal(x*z, y*z)
+
+o4 = 2
+```
+
+The guess is wrong both times. Three equations in space give a curve, and two equations give something of dimension $2.$ In the first case, one equation follows from the others. In the second case, the two equations have the factor $z$ in common, and so all points with $z = 0$ are solutions. Only one half of our guess is true.
+
+:::theorem{title="One equation takes away at most one dimension"}
+If $r$ polynomial equations in $n$ variables have a common zero in $\mathbb{C}^n,$ then every irreducible component of their zero set has dimension at least $n - r.$
+:::
+
+So counting equations is not enough. We have to count something else.
+
+## The Theory We Need
+
+In [Part 1](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-1/) we marked all monomials that are multiples of a leading monomial. They form a staircase, and the monomials that are not under it are the possible remainders. For finitely many solutions, only finitely many monomials are left. What happens for a curve or a surface? Then infinitely many are left, but we can watch *how fast* their number grows.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={countingStill.src} />
+  <img
+    src={counting.src}
+    alt="Three grids of monomials with a growing triangle. Next to the first staircase the number of free points stops at four, next to the second it grows by two in every step, and in the empty grid it grows faster and faster"
+    width="720"
+    height="336"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. The number of monomials of degree at most $s$ that are not under the staircase.*
+
+On the left, four monomials are left, and the number stops growing. In the middle, two columns are left, and the number grows by $2$ in each step. On the right there is no equation at all, and we get the triangle numbers, which grow like $s^2/2.$
+
+:::definition{title="Hilbert Function"}
+Let $I \subseteq k[x_1, \ldots, x_n]$ be an ideal, and choose a monomial order that compares the degree first. The *Hilbert function* $H_I(s)$ is the number of monomials of degree at most $s$ that are not multiples of a leading monomial of $I.$
+:::
+
+In other words, $H_I(s)$ is the number of independent polynomials of degree at most $s$ when we do not distinguish between polynomials that are equal modulo $I.$ So it does not depend on the order that we have chosen.
+
+:::theorem{title="Hilbert"}
+For every ideal $I$ there is a polynomial $P_I$ with $H_I(s) = P_I(s)$ for all sufficiently large $s.$
+:::
+
+This polynomial is the *Hilbert polynomial* of $I.$ It knows both of our numbers.
+
+:::definition{title="Dimension and Degree"}
+Let $I \neq (1),$ and let
+
+$$
+P_I(s) = a_d s^d + \cdots + a_1 s + a_0
+$$
+
+with $a_d \neq 0.$ Then $d$ is the *dimension* of $I,$ and $d! \cdot a_d$ is the *degree* of $I.$
+:::
+
+In the picture the polynomials are $4,$ $2s + 1$ and $\frac{1}{2}s^2 + \frac{3}{2}s + 1.$ So we have dimension $0$ and degree $4,$ dimension $1$ and degree $2,$ and dimension $2$ and degree $1.$ And this is what we wanted:
+
+:::theorem{title="Counting is cutting"}
+Let $I \subseteq \mathbb{C}[x_1, \ldots, x_n]$ be an ideal of dimension $d$ and degree $e.$ If we add $d$ linear equations with general coefficients, then finitely many solutions are left, and their number is $e,$ counted with multiplicity.
+:::
+
+Here *general* means that the statement is true for almost all coefficients. When we choose them at random, we will practically always be lucky.
+
+## The Computation
+
+Let us count for the curve $(t, t^2, t^3).$ The ring `S` below contains exactly the monomials that are not under the staircase, and `basis(0, s, S)` lists those of degree $0$ up to $s.$
+
+```text
+i1 : R = QQ[x,y,z];
+
+i2 : C = ideal(x^2 - y, x*y - z, y^2 - x*z);
+
+o2 : Ideal of R
+
+i3 : leadTerm C
+
+o3 = | y2 xy x2 |
+
+             1       3
+o3 : Matrix R  <--- R
+
+i4 : S = R/ideal leadTerm C;
+
+i5 : apply(7, s -> numColumns basis(0, s, S))
+
+o5 = {1, 4, 7, 10, 13, 16, 19}
+
+o5 : List
+
+i6 : (dim C, degree C)
+
+o6 = (1, 3)
+
+o6 : Sequence
+```
+
+We see $1, 4, 7, 10, \ldots,$ and this is $3s + 1.$ So the dimension is $1$ and the degree is $3.$ The commands `dim` and `degree` tell us the same at once.
+
+Now we check it in a second way, and we cut. We take five random planes:
+
+```text
+i1 : R = QQ[x,y,z];
+
+i2 : C = ideal(x^2 - y, x*y - z, y^2 - x*z);
+
+o2 : Ideal of R
+
+i3 : plane = () -> ideal(random(1, R) - 1);
+
+i4 : apply(5, k -> (D := C + plane(); (dim D, degree D)))
+
+o4 = {(0, 3), (0, 3), (0, 3), (0, 3), (0, 3)}
+
+o4 : List
+```
+
+Each time we get dimension $0$ and three points. We can also see this by hand: if we put $(t, t^2, t^3)$ into the equation of a plane, then we get a cubic equation for $t.$
+
+## What We See
+
+The Hilbert polynomial tells us what happens for large $s.$ But the small numbers have their own stories. Take six points in the plane. Do they lie on a *conic*, that is, on a curve of degree two?
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={sixPointsStill.src} />
+  <img
+    src={sixPoints.src}
+    alt="Five points on a circle and a sixth one that moves away from it. The numbers next to the picture change from 1, 3, 5, 6 to 1, 3, 6, 6"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. Do six points lie on a conic? The third number tells us.*
+
+A polynomial of degree at most two has six coefficients, for $1,$ $x,$ $y,$ $x^2,$ $xy$ and $y^2.$ If a conic goes through all six points, then there is one relation between these six monomials on our points, and only five independent ones are left. So we have to look at $H_I(2).$ The ideal of the six points is the intersection of the ideals of the single points.
+
+```text
+i1 : R = QQ[x,y];
+
+i2 : pt = (a,b) -> ideal(x - a, y - b);
+
+i3 : P = {pt(0,5), pt(3,4), pt(4,-3), pt(-5,0), pt(-3,-4)};
+
+i4 : f = I -> (S := R/ideal leadTerm I;
+         apply(5, s -> numColumns basis(0, s, S)));
+
+i5 : f intersect append(P, pt(5,0))
+
+o5 = {1, 3, 5, 6, 6}
+
+o5 : List
+
+i6 : f intersect append(P, pt(6,0))
+
+o6 = {1, 3, 6, 6, 6}
+
+o6 : List
+```
+
+The first five points lie on the circle $x^2 + y^2 = 25.$ With $(5, 0)$ we get the number $5,$ and so all six points lie on a conic. With $(6, 0)$ we get $6,$ and there is no such conic. In the end both lists stop at $6,$ because in both cases we have six points.
+
+## Two Curves of Degree Three
+
+Our curve $(t, t^2, t^3)$ has degree three. Another curve of degree three is $y^2 = x^3 - x$ in the plane $z = 0,$ the one with the oval from Part 3. Can we tell them apart by numbers?
+
+For this we want to see the whole curve, also its points at *infinity*. We take one more variable $w$ and fill up every monomial with it until all monomials of an equation have the same degree. For example, $x^2 - y$ becomes $x^2 - yw.$ Such polynomials are called *homogeneous*. For $w = 1$ we get the old equation back, and the new points with $w = 0$ are the points at infinity. We say that we now look at curves in *projective space*.
+
+For homogeneous equations, Macaulay2 can write down the Hilbert polynomial. (It counts the monomials of degree *exactly* $i$ in the variables $x, y, z, w.$ This is the same as counting the monomials of degree *at most* $i$ in $x, y, z,$ because $w$ fills up the rest.)
+
+```text
+i1 : R = QQ[x,y,z,w];
+
+i2 : C = ideal(x^2 - y*w, x*y - z*w, y^2 - x*z);
+
+o2 : Ideal of R
+
+i3 : hilbertPolynomial(C, Projective => false)
+
+o3 = 3i + 1
+
+o3 : QQ[i]
+
+i4 : E = ideal(z, y^2*w - x^3 + x*w^2);
+
+o4 : Ideal of R
+
+i5 : hilbertPolynomial(E, Projective => false)
+
+o5 = 3i
+
+o5 : QQ[i]
+```
+
+The first coefficient is $3$ in both cases, and this is the degree. But the last one is different: $1$ and $0.$ What does it mean?
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={sphereTorusStill.src} />
+  <img
+    src={sphereTorus.src}
+    alt="On the left a loop on a sphere shrinks and grows. On the right a loop goes around a torus"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. The complex points of the two curves, together with their points at infinity.*
+
+:::theorem{title="The genus of a curve"}
+Let $C$ be a smooth irreducible curve of degree $d$ in projective space over $\mathbb{C}.$ Then its Hilbert polynomial is
+
+$$
+P_C(s) = d \cdot s + 1 - g,
+$$
+
+where $g$ is the *genus* of $C,$ that is, the number of holes of the surface that is formed by its complex points.
+:::
+
+(*Smooth* means that the curve does not cross itself and has no sharp points. How to test this is the topic of the next post, and both of our curves are smooth.)
+
+So the first curve is a sphere, and the second one is a torus with one hole. This is remarkable: we have only counted monomials, and the answer tells us about the *shape*. In particular, there is no change of coordinates that turns one of these curves into the other.
+
+## What Can Go Wrong
+
+**Small pieces are invisible.** The equations $xz = 0,$ $yz = 0$ describe the plane $z = 0$ and the line $x = y = 0.$ The computer says dimension $2$ and degree $1.$ This is the plane alone! The dimension is always that of the largest piece, and the degree counts only the pieces of this dimension. If you are not sure, use `decompose` first.
+
+**Multiple pieces count more than once.** The ideal $(x^2)$ in the plane describes a line, but it has degree $2.$ If you want the degree of the set, ask for `degree radical I`.
+
+**The computer thinks of complex points.** The equation $x^2 + y^2 = 0$ has only one real solution, but its dimension is $1.$ Over $\mathbb{C}$ it describes two lines.
+
+**Homogeneous equations have one dimension more.** For our two curves in projective space, `dim` gives $2$ and not $1,$ because the computer counts the variable $w$ as well. So we have to subtract $1.$
+
+**There can be too much at infinity.** The two equations $x^2 = y$ and $xy = z$ are enough to describe the curve $(t, t^2, t^3).$ But look what happens when we fill them up with $w$:
+
+```text
+i1 : R = QQ[x,y,z,w];
+
+i2 : J = ideal(x^2 - y*w, x*y - z*w);
+
+o2 : Ideal of R
+
+i3 : netList decompose J
+
+     +-------------------------------------+
+o3 = |ideal (w, x)                         |
+     +-------------------------------------+
+     |        2                    2       |
+     |ideal (y  - x*z, x*y - z*w, x  - y*w)|
+     +-------------------------------------+
+
+i4 : degree J
+
+o4 = 4
+```
+
+There is a line $x = w = 0$ that lies completely at infinity, and the degree is $4$ instead of $3.$ The right way is to calculate a Gröbner basis first, and then to fill up all of its elements. The command `homogenize` does the filling.
+
+```text
+i1 : R = QQ[x,y,z,w];
+
+i2 : I = ideal(x^2 - y, x*y - z);
+
+o2 : Ideal of R
+
+i3 : ideal homogenize(gens gb I, w)
+
+             2                    2
+o3 = ideal (y  - x*z, x*y - z*w, x  - y*w)
+
+o3 : Ideal of R
+```
+
+These are the three equations that we have used above.
+
+## Try It Yourself
+
+The commands of this post:
+
+| Command | What it does |
+|---|---|
+| `dim I`, `degree I` | the dimension and the degree |
+| `leadTerm I` | the leading monomials |
+| `basis(0, s, S)` | the monomials of degree at most $s$ in $S$ |
+| `random(1, R)` | a random linear form |
+| `hilbertPolynomial(I, Projective => false)` | the Hilbert polynomial of a homogeneous ideal |
+| `homogenize(M, w)` | fills up all entries of a matrix with $w$ |
+
+And the complete code of the main experiments:
+
+```text
+-- counting
+R = QQ[x,y,z]
+C = ideal(x^2 - y, x*y - z, y^2 - x*z)
+S = R/ideal leadTerm C
+apply(7, s -> numColumns basis(0, s, S))
+(dim C, degree C)
+
+-- cutting
+D = C + ideal(random(1, R) - 1)
+(dim D, degree D)
+
+-- two curves of degree three
+R = QQ[x,y,z,w]
+C = ideal(x^2 - y*w, x*y - z*w, y^2 - x*z)
+E = ideal(z, y^2*w - x^3 + x*w^2)
+hilbertPolynomial(C, Projective => false)
+hilbertPolynomial(E, Projective => false)
+```
+
+:::exercise
+Find the dimension and the degree of Steiner's surface $x^2y^2 + y^2z^2 + z^2x^2 = xyz$ from [Part 2](/blogcocan/posts/mathematics/geometers-laboratory/geometers-laboratory-2/). Then check them by cutting twice.
+:::
+
+:::exercise
+Four points in the plane can lie on a line or not. Which lists do you expect for their Hilbert functions? Check your answer with an example of each kind.
+:::
+
+:::exercise
+The machine from Part 3 has two modes. Find the degree of each of them, and compare their sum with the degree of the whole ideal.
+:::
+
+:::exercise
+Find the Hilbert polynomials of random homogeneous polynomials of degree $1, 2, 3, 4, 5$ in `QQ[x,y,w]`. Guess a formula for the genus of a smooth plane curve of degree $d.$
+:::
+
+:::exercise
+The matrix
+
+$$
+\begin{pmatrix} a & b & c \\ d & e & f \end{pmatrix}
+$$
+
+has three $2 \times 2$ minors. Which dimension do you expect if all three of them are $0$? Ask the computer. (*Hint*: `minors(2, M)`.)
+:::
+
+:::exercise
+Compare the curve that is given by $(s^4, \, s^3 t, \, st^3, \, t^4)$ with the curve that is described by two random homogeneous polynomials of degree $2$ in `QQ[x,y,z,w]`. Do they have the same degree? Do they have the same genus? (*Hint*: `ker` from Part 2 gives you the ideal of the first one.)
+:::
+
+All computations in this post were made with version 1.22 of Macaulay2.
+
+## References
+
+- <span id="clo15">[CLO15]</span> D. A. Cox, J. Little and D. O'Shea, *Ideals, Varieties, and Algorithms*, 4th ed., Undergraduate Texts in Mathematics, Springer, 2015.
+- <span id="har77">[Har77]</span> R. Hartshorne, *Algebraic Geometry*, Graduate Texts in Mathematics 52, Springer, 1977.
