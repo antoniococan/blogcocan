@@ -1,0 +1,577 @@
+---
+title: "Abstract Algebra - 1"
+subtitle: "Symmetries and Groups"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-29T01:00:00+02:00
+description: "Calculating with motions: the definition of a group, clocks, polygons, permutations, and all groups with at most four elements."
+tags:
+  - mathematics
+  - algebra
+featured: false
+draft: false
+---
+
+import flipTurnFlip from "./abstract-algebra-1-figures/flip-turn-flip-moving.svg";
+import flipTurnFlipStill from "./abstract-algebra-1-figures/flip-turn-flip.svg";
+import readingTheTable from "./abstract-algebra-1-figures/reading-the-table-moving.svg";
+import readingTheTableStill from "./abstract-algebra-1-figures/reading-the-table.svg";
+import threeInARow from "./abstract-algebra-1-figures/three-in-a-row-moving.svg";
+import threeInARowStill from "./abstract-algebra-1-figures/three-in-a-row.svg";
+import undoneInReverse from "./abstract-algebra-1-figures/undone-in-reverse-moving.svg";
+import undoneInReverseStill from "./abstract-algebra-1-figures/undone-in-reverse.svg";
+import noTwoArrowsMeet from "./abstract-algebra-1-figures/no-two-arrows-meet-moving.svg";
+import noTwoArrowsMeetStill from "./abstract-algebra-1-figures/no-two-arrows-meet.svg";
+import theLineOnAClock from "./abstract-algebra-1-figures/the-line-on-a-clock-moving.svg";
+import theLineOnAClockStill from "./abstract-algebra-1-figures/the-line-on-a-clock.svg";
+import timesTwo from "./abstract-algebra-1-figures/times-two-moving.svg";
+import timesTwoStill from "./abstract-algebra-1-figures/times-two.svg";
+import mirrorsOfPolygons from "./abstract-algebra-1-figures/mirrors-of-polygons-moving.svg";
+import mirrorsOfPolygonsStill from "./abstract-algebra-1-figures/mirrors-of-polygons.svg";
+import oneAfterTheOther from "./abstract-algebra-1-figures/one-after-the-other-moving.svg";
+import oneAfterTheOtherStill from "./abstract-algebra-1-figures/one-after-the-other.svg";
+import twoClocks from "./abstract-algebra-1-figures/two-clocks-moving.svg";
+import twoClocksStill from "./abstract-algebra-1-figures/two-clocks.svg";
+import aRectangle from "./abstract-algebra-1-figures/a-rectangle-moving.svg";
+import aRectangleStill from "./abstract-algebra-1-figures/a-rectangle.svg";
+
+## Introduction
+
+In [](post:abstract-algebra-0) we turned and flipped a square, and we calculated with these motions as if they were numbers. In this post we make this precise. We write down the few rules that such a calculation needs, and we call everything that satisfies them a *group*.
+
+The definition is only four lines long. But it has two sides. It is weak enough to include motions, numbers, clocks and orders of things. And it is strong enough that we can prove theorems about all of them at once.
+
+In this post we do the following:
+
+- We calculate with the eight motions of a square and find the definition of a group.
+- We see what follows from the definition alone.
+- We meet the most important examples: clocks, dihedral groups and symmetric groups.
+- We build new groups from old ones and find all groups with at most four elements.
+
+We follow Chapter 1 of [[DF04]](#df04) and Chapter 2 of [[Art11]](#art11). We use sets and maps, and from the arithmetic of whole numbers we use the division with remainder and the greatest common divisor.
+
+## Calculating With Motions
+
+We need names for the eight motions of the square. Let $r$ be the turn by a quarter, against the clock. Let $s$ be the flip around the vertical line through the middle. And let $e$ be the motion that does nothing.
+
+If $a$ and $b$ are motions, then $ab$ means: *first* $b,$ *then* $a.$ This looks strange, but it is the same as for maps, where $(f \circ g)(x) = f(g(x))$ means that we first apply $g.$ We write $r^2 = rr$ and so on. So we have
+
+$$
+r^4 = e, \quad s^2 = e.
+$$
+
+The eight positions of the square are reached by the motions
+
+$$
+e, \; r, \; r^2, \; r^3, \; s, \; rs, \; r^2 s, \; r^3 s.
+$$
+
+But what is $sr?$ It must be one of the eight. To find it, we flip the square, turn it and flip it back.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={flipTurnFlipStill.src} />
+  <img
+    src={flipTurnFlip.src}
+    alt="On the left a square is flipped, turned by a quarter and flipped back. On the right the same square is turned once by a quarter in the other direction. At the end, both have their corners in the same places"
+    width="720"
+    height="320"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Flip, turn, flip is the same as one turn in the other direction.*
+
+While the square lies on its other side, a turn to the left looks like a turn to the right. So $s r s$ is the turn by a quarter in the other direction, which is $r^{-1} = r^3.$ If we multiply $srs = r^{-1}$ by $s$ from the right, then we get the rule
+
+$$
+sr = r^{-1} s.
+$$
+
+With this rule and with $r^4 = s^2 = e$ we can calculate everything. We move each $s$ to the right, and every time it jumps over an $r,$ this $r$ turns into $r^{-1}.$ For example,
+
+$$
+(rs)(rs) = r (s r) s = r r^{-1} s s = e.
+$$
+
+We can collect all $64$ products in a table. In the row of $a$ and the column of $b$ we write $ab.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={readingTheTableStill.src} />
+  <img
+    src={readingTheTable.src}
+    alt="The multiplication table of the eight motions, with sand color for turns and green for flips. A row and a column are marked, and the entry where they meet is shown on the right as an equation"
+    width="720"
+    height="300"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The table of the group of the square.*
+
+The colors show something that we could have expected: two turns give a turn, two flips give a turn, and a turn and a flip give a flip. But the table contains more. What did we use when we made it?
+
+- We combined two motions and got a motion again.
+- We did not write brackets in $r s r s,$ and we could decide which part to calculate first.
+- There is a motion that does nothing.
+- Every motion can be undone.
+
+The second point is so natural that one can easily overlook it. Why are we allowed to leave out the brackets?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeInARowStill.src} />
+  <img
+    src={threeInARow.src}
+    alt="Four columns with five points each, connected by the arrows of three maps h, g and f. Five colored points walk along the arrows from the first column to the last one"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Three maps, one after the other.*
+
+In $f(gh)$ we take a break after $h$ and do the other two in one step. In $(fg)h$ we take the break at a different place. But in both cases, every point goes the same way. So the rule holds whenever we combine *maps*.
+
+## The Definition
+
+These four points are the definition.
+
+:::definition{#definition-group title="Group"}
+A *group* is a set $G$ together with a map $G \times G \to G,$ $(a, b) \mapsto ab,$ such that the following holds.
+
+1. *Associativity:* $(ab)c = a(bc)$ for all $a, b, c \in G.$
+2. *Identity:* there is an element $e \in G$ such that $ea = a = ae$ for all $a \in G.$
+3. *Inverses:* for every $a \in G$ there is an element $b \in G$ such that $ab = e = ba.$
+
+A group is called *abelian* if also $ab = ba$ for all $a, b \in G.$ The number of elements of $G$ is called the *order* of $G$ and is written as $\lvert G \rvert.$ It can be infinite.
+:::
+
+The first of our four points is hidden in the words "a map $G \times G \to G$": the result must lie in $G$ again.
+
+The map is usually called the *multiplication*, but it can be anything. If $G$ is abelian, then we often write it as an addition $a + b.$ Then the identity is written as $0,$ and the inverse of $a$ is written as $-a.$
+
+:::example{#example-groups-of-numbers title="Groups of numbers"}
+1. The integers $\mathbb{Z}$ with the addition form an abelian group. The identity is $0,$ and the inverse of $a$ is $-a.$ In the same way, $\mathbb{Q},$ $\mathbb{R}$ and $\mathbb{C}$ are groups with the addition.
+2. The nonzero rational numbers $\mathbb{Q}^\times = \mathbb{Q} \setminus \{0\}$ with the multiplication form an abelian group. The identity is $1,$ and the inverse of $a$ is $1/a.$ In the same way, we have $\mathbb{R}^\times$ and $\mathbb{C}^\times.$
+3. The natural numbers $0, 1, 2, \ldots$ with the addition are *not* a group, because $1$ has no inverse. The nonzero integers with the multiplication are not a group either, because $2$ has no inverse among them.
+4. The integers with the subtraction are not a group, because $(a - b) - c$ and $a - (b - c)$ are different in general.
+:::
+
+:::example{#example-matrices title="Groups of matrices"}
+Let $n \geq 1.$ The invertible real $n \times n$ matrices with the matrix multiplication form a group. It is called the *general linear group* $\operatorname{GL}_n(\mathbb{R}).$ The product of two invertible matrices is invertible, and the identity is the identity matrix. The multiplication is associative because matrices are linear maps, and their product is the composition. For $n \geq 2$ this group is not abelian, since
+
+$$
+\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix},
+$$
+
+but in the other order we get a matrix with $1$ in the upper left corner.
+:::
+
+## What Follows From The Definition
+
+The definition says that there is *an* identity and that every element has *an* inverse. Could there be several? They cannot, and we do not need to know anything about the group to see this.
+
+:::proposition{#proposition-uniqueness title="Identity and inverses are unique"}
+Let $G$ be a group.
+
+1. There is only one identity $e \in G.$
+2. Every $a \in G$ has only one inverse. We write it as $a^{-1}.$
+3. We have $(a^{-1})^{-1} = a$ and $(ab)^{-1} = b^{-1} a^{-1}$ for all $a, b \in G.$
+:::
+
+:::proof
+(1) Let $e$ and $e'$ be identities. Then $e = e e' = e',$ first because $e'$ is an identity and then because $e$ is one.
+
+(2) Let $b$ and $c$ be inverses of $a.$ Then
+
+$$
+b = be = b(ac) = (ba)c = ec = c.
+$$
+
+(3) The equations $a a^{-1} = e = a^{-1} a$ say that $a$ is the inverse of $a^{-1}.$ For the second statement we calculate
+
+$$
+\begin{aligned}
+(ab)(b^{-1} a^{-1}) &= a (b b^{-1}) a^{-1} \\
+&= a a^{-1} = e,
+\end{aligned}
+$$
+
+and in the same way $(b^{-1} a^{-1})(ab) = e.$ So $b^{-1} a^{-1}$ is the inverse of $ab.$
+:::
+
+Note that the order changes in $(ab)^{-1} = b^{-1} a^{-1}.$ This is something that we know from everyday life. In the morning we put on socks and then shoes. In the evening we take off the shoes first.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={undoneInReverseStill.src} />
+  <img
+    src={undoneInReverse.src}
+    alt="A square is turned, then flipped, then flipped back and then turned back. The four steps are listed next to it, and the current one is marked"
+    width="720"
+    height="324"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. What was done last is undone first.*
+
+Because of the associativity, a product of three elements does not need brackets. The same is true for longer products.
+
+:::proposition{#proposition-no-brackets title="No brackets are needed"}
+Let $a_1, \ldots, a_n$ be elements of a group. The product $a_1 a_2 \cdots a_n$ does not depend on how we put the brackets.
+:::
+
+:::proof
+We define a standard product by $p_1 = a_1$ and $p_n = p_{n-1} a_n,$ so that all brackets are on the left. We show by induction on $n$ that every choice of brackets gives $p_n.$ For $n = 1$ there is nothing to show.
+
+Let $n \geq 2.$ The last multiplication in any choice of brackets has the form $x y,$ where $x$ is a product of $a_1, \ldots, a_k$ and $y$ is a product of $a_{k+1}, \ldots, a_n,$ with $1 \leq k < n.$ By induction, both do not depend on their brackets. If $k = n - 1,$ then $x y = p_{n-1} a_n = p_n.$ If $k < n - 1,$ then we can write $y = y' a_n,$ where $y'$ is a product of $a_{k+1}, \ldots, a_{n-1}.$ Then $x y = x (y' a_n) = (x y') a_n.$ By induction, $x y' = p_{n-1},$ and so $x y = p_n.$
+:::
+
+So we can write *powers*. For $a \in G$ and $n \geq 1,$ let $a^n = a \cdots a$ with $n$ factors, let $a^0 = e,$ and let $a^{-n} = (a^{-1})^n.$ Then the usual rules hold for all integers $m$ and $n \colon$
+
+$$
+a^m a^n = a^{m+n}, \quad (a^m)^n = a^{mn}.
+$$
+
+But in general $(ab)^n$ is *not* $a^n b^n.$ For the square, $(rs)^2 = e,$ and $r^2 s^2 = r^2.$ In an additive group we write $na$ instead of $a^n.$
+
+The next property is what makes groups so rigid. We multiply all elements by the same element $a.$ On a clock, this just turns everything a little.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={noTwoArrowsMeetStill.src} />
+  <img
+    src={noTwoArrowsMeet.src}
+    alt="The numbers 0 to 4 in two columns. Colored points move along arrows from every number to the number that is larger by 2 on a clock with five hours. Next to it is the addition table, and the row of 2 is marked"
+    width="720"
+    height="324"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Adding $2$ in $\mathbb{Z}/5,$ and the table of $\mathbb{Z}/5.$*
+
+:::proposition{#proposition-cancellation title="Cancellation"}
+Let $G$ be a group and $a, b, c \in G.$
+
+1. If $ab = ac,$ then $b = c.$ If $ba = ca,$ then $b = c.$
+2. The equation $ax = b$ has exactly one solution $x \in G,$ namely $x = a^{-1} b.$ The equation $xa = b$ has exactly one solution, namely $x = b a^{-1}.$
+3. The maps $G \to G,$ $x \mapsto ax$ and $x \mapsto xa$ are bijective.
+:::
+
+:::proof
+(1) If $ab = ac,$ then $b = a^{-1}(ab) = a^{-1}(ac) = c.$ The other statement is proved in the same way, by multiplying with $a^{-1}$ from the right.
+
+(2) If $ax = b,$ then $x = a^{-1} a x = a^{-1} b.$ Conversely, $a (a^{-1} b) = b.$ The other equation is similar.
+
+(3) This is the same statement as (2): every $b$ is hit exactly once.
+:::
+
+For the table of a finite group this means that *every row and every column contains each element exactly once*, as in a sudoku. This is a good test when we write down a table. (But not every such table comes from a group. The associativity cannot be seen so easily.)
+
+## Clocks
+
+We now come to the first important family of groups. We know it from everyday life: four hours after $10$ o'clock it is $2$ o'clock.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theLineOnAClockStill.src} />
+  <img
+    src={theLineOnAClock.src}
+    alt="Thirteen points on a line, colored in turn with six colors. The line is bent until it is wound twice around a circle, and points of the same color lie on top of each other"
+    width="720"
+    height="346"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The integers, wound around a clock.*
+
+Take a clock with $n$ hours, numbered $0, 1, \ldots, n - 1,$ and wind the line of all integers around it. Two integers come to the same place if and only if their difference is a multiple of $n.$ We call them *congruent modulo* $n$ and write
+
+$$
+a \equiv b \pmod n.
+$$
+
+This is an equivalence relation. The class of $a$ is $\bar{a} = \{a + kn : k \in \mathbb{Z}\},$ and every class contains exactly one of the numbers $0, \ldots, n - 1,$ namely the remainder of $a$ when we divide it by $n.$ So the classes are the hours of the clock.
+
+:::proposition{#proposition-clocks title="The integers modulo n"}
+Let $n \geq 1,$ and let $\mathbb{Z}/n$ be the set of all classes modulo $n.$ Then
+
+$$
+\bar{a} + \bar{b} = \overline{a + b}, \quad \bar{a} \cdot \bar{b} = \overline{ab}
+$$
+
+are well defined, and $\mathbb{Z}/n$ with the addition is an abelian group of order $n.$
+:::
+
+:::proof
+We have to show that the results do not depend on the numbers $a$ and $b$ that we have chosen in the classes. Let $a' = a + kn$ and $b' = b + ln.$ Then
+
+$$
+\begin{aligned}
+a' + b' &= (a + b) + (k + l) n, \\
+a' b' &= ab + (al + kb + kln) n.
+\end{aligned}
+$$
+
+So $a' + b'$ and $a + b$ are in the same class, and so are $a'b'$ and $ab.$
+
+The group rules follow from the rules for integers. For example, $(\bar{a} + \bar{b}) + \bar{c} = \overline{a + b + c} = \bar{a} + (\bar{b} + \bar{c}).$ The identity is $\bar{0},$ and the inverse of $\bar{a}$ is $\overline{-a}.$
+:::
+
+If it is clear that we calculate modulo $n,$ then we leave out the bars. So we write $3 + 4 = 2$ in $\mathbb{Z}/5.$
+
+What about the multiplication? With $0$ it cannot be a group. But can we take the other elements? We multiply all of them by $2$ and watch what happens.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={timesTwoStill.src} />
+  <img
+    src={timesTwo.src}
+    alt="Two clocks with seven and with six hours. Every number moves to its double. On the clock with seven hours, all places are taken once. On the clock with six hours, the points fall together in pairs, and one lands on 0"
+    width="720"
+    height="340"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Multiplication by $2$ modulo $7$ and modulo $6.$*
+
+Modulo $7,$ the numbers only change their places. But modulo $6$ some of them fall together, and $3$ even falls on $0.$ So by [](#proposition-cancellation), the nonzero elements of $\mathbb{Z}/6$ cannot be a group. The problem is that $2$ and $6$ have a common divisor.
+
+:::proposition{#proposition-units-modulo-n title="The units modulo n"}
+Let $n \geq 1.$ An element $\bar{a} \in \mathbb{Z}/n$ has an inverse for the multiplication if and only if $\gcd(a, n) = 1.$ These elements form an abelian group with the multiplication. It is written as $(\mathbb{Z}/n)^\times.$
+:::
+
+:::proof
+Let $\gcd(a, n) = 1.$ Then there are integers $u$ and $v$ with $ua + vn = 1$ (this is Bézout's identity from the arithmetic of integers). So $\bar{u} \cdot \bar{a} = \bar{1}.$ Conversely, if $\bar{u} \cdot \bar{a} = \bar{1},$ then $ua + vn = 1$ for some integer $v.$ Every common divisor of $a$ and $n$ divides $1,$ and so $\gcd(a, n) = 1.$
+
+If $\bar{a}$ and $\bar{b}$ have the inverses $\bar{u}$ and $\bar{v},$ then $\bar{a} \bar{b}$ has the inverse $\bar{v} \bar{u}.$ So the product of two such elements is again one. The class $\bar{1}$ is the identity, and the multiplication is associative and commutative because this is true for integers.
+:::
+
+For a prime number $p,$ all elements except for $0$ have an inverse, and so $(\mathbb{Z}/p)^\times$ has the order $p - 1.$ For $n = 8$ we get $(\mathbb{Z}/8)^\times = \{1, 3, 5, 7\}.$ In this group, $3^2 = 9 = 1,$ $5^2 = 25 = 1$ and $7^2 = 49 = 1.$
+
+## The Symmetries Of A Polygon
+
+What we did with the square also works for a regular polygon with $n$ corners. We can turn it by $360/n$ degrees, and we can flip it. Where are the lines around which we can flip?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={mirrorsOfPolygonsStill.src} />
+  <img
+    src={mirrorsOfPolygons.src}
+    alt="A regular pentagon and a regular hexagon with their lines of symmetry. One after the other, the lines are marked, and the polygon is flipped around the marked line"
+    width="720"
+    height="340"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The flips of a pentagon and of a hexagon.*
+
+There are always $n$ of them. If $n$ is odd, then each goes through one corner and through the middle of the opposite side. If $n$ is even, then half of them go through two corners, and the other half go through the middles of two sides.
+
+:::definition{title="Dihedral Group"}
+Let $n \geq 3.$ The *dihedral group* $D_n$ is the group of all symmetries of a regular polygon with $n$ corners. These are the linear maps $\mathbb{R}^2 \to \mathbb{R}^2$ that keep all distances and send the polygon onto itself, where the centre of the polygon is $0.$ The multiplication is the composition of maps.
+:::
+
+This is a group: the composition of two symmetries is a symmetry, the composition of maps is associative, the identity map is a symmetry, and a symmetry is bijective and its inverse is again a symmetry.
+
+:::theorem{#theorem-dihedral-group title="The dihedral group"}
+Let $r \in D_n$ be the turn by $360/n$ degrees, and let $s \in D_n$ be one of the flips. Then
+
+$$
+\begin{aligned}
+D_n = \{&e, r, \ldots, r^{n-1}, \\
+&s, rs, \ldots, r^{n-1} s\}.
+\end{aligned}
+$$
+
+These $2n$ elements are different, and we have
+
+$$
+r^n = e, \quad s^2 = e, \quad sr = r^{-1} s.
+$$
+:::
+
+:::proof
+A symmetry sends corners to corners, because the corners are the points of the polygon with the largest distance from the centre. Let $P$ and $Q$ be two neighbouring corners. As vectors they form a basis of $\mathbb{R}^2,$ and so a linear map is determined by the images of $P$ and $Q.$ There are at most $n$ possibilities for the image of $P.$ The image of $Q$ is a neighbour of the image of $P,$ because distances are kept, and so there are at most $2$ possibilities. Hence $\lvert D_n \rvert \leq 2n.$
+
+The turns $e, r, \ldots, r^{n-1}$ are different, because they send $P$ to different corners. The elements $r^k s$ are different from each other by [](#proposition-cancellation). A turn has the determinant $1,$ and $r^k s$ has the determinant $-1.$ So all $2n$ elements are different, and they are all of $D_n.$
+
+It is clear that $r^n = e$ and $s^2 = e.$ The element $rs$ has the determinant $-1.$ So it is one of the elements $r^k s.$ These maps keep all lengths and have the determinant $-1.$ So they are reflections, and $(rs)^2 = e.$ Therefore $r s r s = e,$ and we get $s r = r^{-1} s^{-1} = r^{-1} s.$
+:::
+
+Here we used from linear algebra that a length-preserving linear map of the plane with the determinant $-1$ is a reflection in a line.
+
+So the group of the square is $D_4,$ with $8$ elements. (Some books, such as [[DF04]](#df04), write $D_{2n}$ for our $D_n,$ because it has $2n$ elements.) Because of $sr = r^{-1} s,$ and because $r \neq r^{-1}$ for $n \geq 3,$ the group $D_n$ is not abelian.
+
+## The Orders Of Things
+
+The last family is the largest one. We forget about geometry and take any set $X.$ What can we do with it? We can move its elements around.
+
+:::definition{title="Symmetric Group"}
+Let $X$ be a set. The *symmetric group* $S_X$ is the group of all bijective maps $X \to X,$ with the composition of maps as multiplication. For $X = \{1, 2, \ldots, n\}$ we write $S_n.$ The elements of $S_n$ are called *permutations*.
+:::
+
+It is a group for the same reasons as before: the composition of bijective maps is bijective, the composition is associative, and bijective maps have inverses.
+
+We can draw a permutation with strands. To multiply two of them, we put one below the other.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneAfterTheOtherStill.src} />
+  <img
+    src={oneAfterTheOther.src}
+    alt="Four colored strands run down through two sections, tau and sigma. Next to them are four strands that go directly from the beginning to the end. Points run down along all strands at the same time"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The product $\sigma\tau$ of two permutations.*
+
+How many permutations of $n$ things are there? For the image of $1$ we have $n$ possibilities, then $n - 1$ for the image of $2,$ and so on. So
+
+$$
+\lvert S_n \rvert = n! = n (n-1) \cdots 2 \cdot 1.
+$$
+
+These numbers grow very fast: $6,$ $24,$ $120,$ $720.$ For the order of a deck of $52$ cards there are more possibilities than there are atoms in the Earth.
+
+:::proposition{title="Most symmetric groups are not abelian"}
+The group $S_n$ is abelian if and only if $n \leq 2.$
+:::
+
+:::proof
+The groups $S_1$ and $S_2$ have one and two elements, and they are abelian. Let $n \geq 3.$ Let $\sigma$ exchange $1$ and $2,$ let $\tau$ exchange $2$ and $3,$ and let both keep everything else. Then $\sigma \tau (3) = \sigma(2) = 1$ and $\tau \sigma (3) = \tau(3) = 2.$ So $\sigma \tau \neq \tau \sigma.$
+:::
+
+A symmetry of a triangle permutes its three corners, and it is determined by this permutation. There are $6$ symmetries and $6$ permutations. So for the triangle, *every* order of the corners comes from a symmetry. For the square, this is no longer true. It has $8$ symmetries, but its corners have $24$ orders. For example, we cannot exchange two neighbours and leave the other two where they are.
+
+## Two Groups Side By Side
+
+We can put two groups together and calculate in both at the same time.
+
+:::definition{title="Direct Product"}
+Let $G$ and $H$ be groups. The *direct product* $G \times H$ is the set of all pairs $(g, h)$ with $g \in G$ and $h \in H,$ with the multiplication
+
+$$
+(g, h) (g', h') = (gg', hh').
+$$
+:::
+
+The rules hold because they hold in both components. The identity is $(e, e),$ and the inverse of $(g, h)$ is $(g^{-1}, h^{-1}).$ If both groups are finite, then $\lvert G \times H \rvert = \lvert G \rvert \cdot \lvert H \rvert.$
+
+For example, take two clocks and let them run at the same speed.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoClocksStill.src} />
+  <img
+    src={twoClocks.src}
+    alt="Two pairs of clocks. The first pair has 2 and 3 hours, and its hands run through all six pairs of numbers. The second pair has 2 and 2 hours, and its hands only jump back and forth between two of the four pairs"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two clocks that run at the same time.*
+
+If one clock has $2$ hours and the other one has $3,$ then after six steps we have seen all six pairs. So $\mathbb{Z}/2 \times \mathbb{Z}/3$ behaves like one clock with six hours. But with two clocks that both have $2$ hours, we are back after two steps, and we never see $(0, 1)$ and $(1, 0).$ So $\mathbb{Z}/2 \times \mathbb{Z}/2$ does not behave like a clock with four hours.
+
+This group has another face. We can find it in the symmetries of a rectangle that is not a square.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aRectangleStill.src} />
+  <img
+    src={aRectangle.src}
+    alt="A rectangle with colored corners is turned by a half, twice. Then it is flipped sideways twice, and then it is flipped upwards twice. Each time, the second motion brings it back"
+    width="720"
+    height="318"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The symmetries of a rectangle.*
+
+There are three motions that do something: the turn by a half and two flips. Each of them undoes itself, and two different ones together give the third.
+
+## The Smallest Groups
+
+How many groups are there with a given number of elements? Of course we do not want to count two groups as different if only the *names* of the elements are different. We will make this precise in a later post. For now, we just try to fill in the table.
+
+:::proposition{#proposition-small-groups title="Groups with at most four elements"}
+Up to the names of the elements, there is one group with one element, one with two elements and one with three elements. There are two groups with four elements, $\mathbb{Z}/4$ and $\mathbb{Z}/2 \times \mathbb{Z}/2.$ All of them are abelian.
+:::
+
+:::proof
+We use that every row and every column of the table contains each element exactly once. The row and the column of $e$ are clear.
+
+*One and two elements.* For $G = \{e\}$ there is nothing to do. For $G = \{e, a\},$ the row of $a$ begins with $a,$ and so it ends with $aa = e.$
+
+*Three elements.* Let $G = \{e, a, b\}.$ If $ab = a$ or $ab = b,$ then by cancellation $b = e$ or $a = e.$ So $ab = e.$ Then the row of $a$ is $a, b, e,$ that is, $aa = b,$ and the row of $b$ is $b, e, a.$ This is the table of $\mathbb{Z}/3$ with $a = 1$ and $b = 2.$
+
+*Four elements.* Let $G = \{e, a, b, c\}.$
+
+First case: $x x = e$ for all $x \in G.$ As above, $ab$ is not $a$ and not $b.$ It is also not $e,$ because $aa = e$ and $a \neq b.$ So $ab = c.$ In the same way, the product of two different elements of $a, b, c$ is always the third one. This is the table of $\mathbb{Z}/2 \times \mathbb{Z}/2$ with $a = (1, 0),$ $b = (0, 1)$ and $c = (1, 1).$
+
+Second case: there is an element $x$ with $xx \neq e.$ We call it $a.$ Then $aa \neq a,$ and we may choose the names such that $aa = b.$ The row of $a$ begins with $a, b,$ and the entries $ab$ and $ac$ are $e$ and $c$ in some order. Since $ac = c$ would give $a = e,$ we have $ac = e$ and $ab = c.$ So $b = a^2,$ $c = a^3$ and $a^4 = a a^3 = ac = e.$ All products are now known, because all elements are powers of $a.$ This is the table of $\mathbb{Z}/4$ with $a = 1.$
+:::
+
+So we have already met both groups with four elements several times. The turns of a square, the clock with four hours and the powers of $i$ have the table of $\mathbb{Z}/4.$ The symmetries of a rectangle and $(\mathbb{Z}/8)^\times$ have the table of $\mathbb{Z}/2 \times \mathbb{Z}/2.$
+
+:::takeaway
+A group is a set in which we can combine elements, with three rules: the brackets do not matter, there is an identity, and everything can be undone. The rules are few, but they leave surprisingly little freedom.
+:::
+
+## Exercises
+
+:::exercise
+Calculate $r^2 s \cdot r^3$ and $(r^3 s)^{-1}$ in $D_4.$ Which elements $x \in D_4$ satisfy $x^2 = e?$
+:::
+
+:::exercise
+Which of the following are groups? The even integers with the addition, the odd integers with the addition, the positive real numbers with the multiplication, the real numbers with $a * b = a + b + 1,$ and the subsets of a set with the union.
+:::
+
+:::exercise
+Let $G$ be a group such that $a^2 = e$ for all $a \in G.$ Show that $G$ is abelian.
+:::
+
+:::exercise
+Let $G$ be a group. Show that $G$ is abelian if and only if $(ab)^2 = a^2 b^2$ for all $a, b \in G.$
+:::
+
+:::exercise
+Let $G$ be a finite group with an even number of elements. Show that there is an element $a \neq e$ with $a^2 = e.$ (*Hint*: put every element together with its inverse.)
+:::
+
+:::exercise
+Write down the multiplication table of $(\mathbb{Z}/5)^\times$ and of $(\mathbb{Z}/12)^\times.$ Which of the two groups with four elements are they?
+:::
+
+:::exercise
+Find an element $x \in \mathbb{Z}/n$ with $17 x = 1$ for $n = 60.$
+:::
+
+:::exercise
+Show that $r^k s$ is a flip for every $k,$ and that the product of two flips in $D_n$ is a turn. By which angle do we turn, if the lines of the two flips meet at the angle $\alpha?$
+:::
+
+:::exercise{title="Half of the rules are enough"}
+Let $G$ be a set with an associative multiplication. Suppose that there is an $e \in G$ with $ea = a$ for all $a \in G,$ and that for every $a \in G$ there is a $b \in G$ with $ba = e.$ Show that $G$ is a group.
+:::
+
+:::exercise
+Let $G$ be a finite set with an associative multiplication in which both cancellation rules hold, and let $G$ be nonempty. Show that $G$ is a group. Why is this wrong for infinite sets?
+:::
+
+:::exercise
+Let $G$ and $H$ be groups. When is $G \times H$ abelian?
+:::
+
+## Outlook
+
+We have seen many groups, and some of them contain others. The turns form a group inside of $D_4,$ and the even integers form a group inside of $\mathbb{Z}.$ In the next post we study such *subgroups*. The simplest ones come from a single element: we take $a$ and all its powers. Then either we come back to $e$ after some steps, or we never do. This leads to the *order* of an element and to *cyclic* groups, and we will see that every cyclic group is a clock or the group $\mathbb{Z}.$
+
+## References
+
+- <span id="art11">[Art11]</span> M. Artin, *Algebra*, 2nd edition, Pearson, 2011.
+- <span id="df04">[DF04]</span> D. S. Dummit and R. M. Foote, *Abstract Algebra*, 3rd edition, Wiley, 2004.
