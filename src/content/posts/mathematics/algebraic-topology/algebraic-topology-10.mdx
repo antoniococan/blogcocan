@@ -1,0 +1,617 @@
+---
+title: "Algebraic Topology - 10"
+subtitle: "Singular Homology"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T23:55:00+02:00
+description: "All triangles at once, tubes and prisms, and why homology does not see homotopies."
+tags:
+  - mathematics
+  - algebraic-topology
+featured: false
+draft: false
+---
+
+import fewAndMany from "./algebraic-topology-10-figures/few-and-many-moving.svg";
+import fewAndManyStill from "./algebraic-topology-10-figures/few-and-many.svg";
+import anyTriangle from "./algebraic-topology-10-figures/any-triangle-moving.svg";
+import anyTriangleStill from "./algebraic-topology-10-figures/any-triangle.svg";
+import squeezedToAPoint from "./algebraic-topology-10-figures/squeezed-to-a-point-moving.svg";
+import squeezedToAPointStill from "./algebraic-topology-10-figures/squeezed-to-a-point.svg";
+import onePieceOnly from "./algebraic-topology-10-figures/one-piece-only-moving.svg";
+import onePieceOnlyStill from "./algebraic-topology-10-figures/one-piece-only.svg";
+import twoPathsOneTriangle from "./algebraic-topology-10-figures/two-paths-one-triangle-moving.svg";
+import twoPathsOneTriangleStill from "./algebraic-topology-10-figures/two-paths-one-triangle.svg";
+import squareAndDiagonal from "./algebraic-topology-10-figures/square-and-diagonal-moving.svg";
+import squareAndDiagonalStill from "./algebraic-topology-10-figures/square-and-diagonal.svg";
+import carriedAlong from "./algebraic-topology-10-figures/carried-along-moving.svg";
+import carriedAlongStill from "./algebraic-topology-10-figures/carried-along.svg";
+import thereAndBack from "./algebraic-topology-10-figures/there-and-back-moving.svg";
+import thereAndBackStill from "./algebraic-topology-10-figures/there-and-back.svg";
+import aTube from "./algebraic-topology-10-figures/a-tube-moving.svg";
+import aTubeStill from "./algebraic-topology-10-figures/a-tube.svg";
+import prismInThree from "./algebraic-topology-10-figures/prism-in-three-moving.svg";
+import prismInThreeStill from "./algebraic-topology-10-figures/prism-in-three.svg";
+import aroundTheSquare from "./algebraic-topology-10-figures/around-the-square-moving.svg";
+import aroundTheSquareStill from "./algebraic-topology-10-figures/around-the-square.svg";
+
+## Introduction
+
+In [](post:algebraic-topology-9) we defined homology with triangles. A hole is a cycle that is not a boundary, and we could calculate everything with matrices. But one thing was missing. We had to *choose* the triangles, and we do not know whether another choice gives the same groups. We also could not say what a continuous map does with homology.
+
+In this post we solve both problems with one definition. The price is that we can no longer calculate directly. The reward is that we can *prove* things.
+
+In this post we do the following:
+
+- We define singular homology, which needs no choice at all.
+- We calculate it for a point and for the pieces of a space.
+- We see what loops have to do with $H_1.$
+- We show that continuous maps give homomorphisms of homology groups.
+- We prove that homotopic maps give the *same* homomorphism.
+
+The last point is the main theorem of this post. It says that homology only depends on the shape of a space.
+
+We follow [[Hat02]](#hat02), Section 2.1.
+
+## No Choice
+
+How can we avoid a choice? There is a radical answer. We do not choose some triangles in $X.$ We take *all* of them.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fewAndManyStill.src} />
+  <img
+    src={fewAndMany.src}
+    alt="On the left a square that is cut into two triangles. On the right a square with many small triangles of all shapes that move around and overlap"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A few triangles, and all triangles.*
+
+But what is a triangle in a space $X$ that does not consist of triangles? For loops we had the same question once. A loop was not a subset of $X$ but a *map* into $X,$ and it was allowed to cross itself or to stand still. We do the same here.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={anyTriangleStill.src} />
+  <img
+    src={anyTriangle.src}
+    alt="On the left a triangle with a small grid. On the right its image in a space X, which moves, bends, folds over and becomes almost a line"
+    width="720"
+    height="336"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A singular triangle.*
+
+A triangle in $X$ is a continuous map from the standard triangle to $X.$ The image may be curved, it may be folded, and it may even be a line or a point. We do not ask for anything except for continuity.
+
+:::definition{title="Singular Simplex"}
+Let $X$ be a space and $n \geq 0.$ A *singular* $n$-*simplex* in $X$ is a continuous map $\sigma \colon \Delta^n \to X.$
+:::
+
+The word "singular" means that the image may have such bad places. A singular $0$-simplex is a point of $X,$ and a singular $1$-simplex is a path in $X.$
+
+Everything else is as before. Nothing in the last post used that there are only few simplices.
+
+:::definition{#definition-singular-homology title="Singular Homology"}
+Let $C_n(X)$ be the free abelian group whose basis is the set of all singular $n$-simplices in $X,$ with $C_n(X) = 0$ for $n < 0.$ Its elements are finite sums $\sum_j m_j \sigma_j$ with $m_j \in \mathbb{Z},$ and they are called *singular chains*. The *boundary map* $\partial_n \colon C_n(X) \to C_{n-1}(X)$ is the homomorphism with
+
+$$
+\partial_n(\sigma) = \sum_{i=0}^n (-1)^i \, \sigma|_{[v_0, \ldots, \hat{v}_i, \ldots, v_n]},
+$$
+
+where $v_0, \ldots, v_n$ are the vertices of $\Delta^n,$ and $\partial_0 = 0.$ The $n$-th *singular homology group* of $X$ is
+
+$$
+H_n(X) = \ker \partial_n \, / \operatorname{im} \partial_{n+1}.
+$$
+:::
+
+As before, we identify each face with $\Delta^{n-1}$ by the affine map that keeps the order of the vertices. The proof of $\partial_{n-1} \partial_n = 0$ from [](post:algebraic-topology-9#theorem-a-boundary-has-no-boundary) works word for word, because it only speaks about leaving out vertices.
+
+From now on, $C_n(X)$ and $H_n(X)$ always mean the *singular* groups. If $X$ is a $\Delta$-complex, then we write $C_n^\Delta(X)$ and $H_n^\Delta(X)$ for the groups from the last post.
+
+Look at what we have won. The definition uses only the space $X$ and nothing else. So homeomorphic spaces have isomorphic homology groups, and there is nothing to prove. And look at what we have lost. If $X$ contains a path that is not constant, then $C_1(X)$ has uncountably many basis elements. We cannot write down the matrix of $\partial$ any more. We need theorems.
+
+## The Homology Of A Point
+
+There is one space for which we can calculate everything by hand. Let $X$ be a point. In every dimension there is exactly one map $\Delta^n \to X.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={squeezedToAPointStill.src} />
+  <img
+    src={squeezedToAPoint.src}
+    alt="A segment, a triangle and a tetrahedron shrink to points. Below them are the sums of the signs, which are zero, one and zero"
+    width="720"
+    height="308"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. All simplices of a point, and the signs of their faces.*
+
+So for every $n$ there is one singular simplex $\sigma_n,$ and all its faces are the same simplex $\sigma_{n-1}.$ In the boundary, it occurs $n + 1$ times with the signs $+, -, +, \ldots,$ and the only question is whether they cancel.
+
+:::proposition{#proposition-homology-of-a-point title="The homology of a point"}
+If $X$ is a point, then $H_0(X) \cong \mathbb{Z},$ and $H_n(X) = 0$ for all $n \geq 1.$
+:::
+
+:::proof
+For $n \geq 1$ we have $\partial_n \sigma_n = \sum_{i=0}^n (-1)^i \sigma_{n-1}.$ This is $0$ if $n$ is odd, and it is $\sigma_{n-1}$ if $n$ is even.
+
+Let $n$ be odd. Then all $n$-chains are cycles. The number $n + 1$ is even, and so $\partial_{n+1}$ is surjective. Hence $H_n(X) = 0.$ Let $n \geq 2$ be even. Then $\partial_n$ is injective, there are no cycles except for $0,$ and $H_n(X) = 0.$
+
+Finally, $\partial_0 = 0$ and $\partial_1 = 0.$ So $H_0(X) = C_0(X) \cong \mathbb{Z}.$
+:::
+
+This may look like a lot of work for a point. But soon we will see that every contractible space has the same homology as a point, and then this small calculation is worth much more.
+
+## The Pieces Of A Space
+
+What if a space has several pieces?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onePieceOnlyStill.src} />
+  <img
+    src={onePieceOnly.src}
+    alt="Two separate regions. A green triangle turns and moves in the left one, and a golden triangle in the right one"
+    width="720"
+    height="320"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Every simplex lies in one piece.*
+
+The simplex $\Delta^n$ is path-connected, and so its image lies in *one* path component. This means that the components do not know anything about each other.
+
+:::proposition{#proposition-path-components title="Path components"}
+Let $X_\alpha$ be the path components of $X.$
+
+1. For all $n,$ we have $H_n(X) \cong \bigoplus_\alpha H_n(X_\alpha).$
+2. If $X$ is nonempty and path-connected, then $H_0(X) \cong \mathbb{Z},$ and the class of every point is a generator.
+
+So $H_0(X)$ is a free abelian group with one basis element for every path component.
+:::
+
+:::proof
+(1) Every singular simplex has a path-connected image, and so it lies in exactly one $X_\alpha.$ Hence $C_n(X) = \bigoplus_\alpha C_n(X_\alpha).$ The faces of a simplex in $X_\alpha$ lie in $X_\alpha.$ So $\partial_n$ sends $C_n(X_\alpha)$ to $C_{n-1}(X_\alpha),$ and the kernels, the images and the quotients split in the same way.
+
+(2) Let $\varepsilon \colon C_0(X) \to \mathbb{Z}$ be the homomorphism with $\varepsilon(x) = 1$ for every point $x.$ It is surjective because $X \neq \varnothing.$ We show that $\ker \varepsilon = \operatorname{im} \partial_1.$
+
+The boundary of a path $\sigma$ is $\sigma(v_1) - \sigma(v_0),$ and $\varepsilon$ sends it to $0.$ So $\operatorname{im} \partial_1 \subseteq \ker \varepsilon.$ Conversely, let $\sum_j m_j x_j \in \ker \varepsilon.$ We choose a point $x_0 \in X$ and, for every $j,$ a path $\sigma_j$ from $x_0$ to $x_j.$ Then
+
+$$
+\begin{aligned}
+\partial \Bigl( \sum_j m_j \sigma_j \Bigr) &= \sum_j m_j (x_j - x_0) \\
+&= \sum_j m_j x_j,
+\end{aligned}
+$$
+
+because $\sum_j m_j = 0.$ So $\varepsilon$ gives an isomorphism $H_0(X) \to \mathbb{Z}.$
+:::
+
+## Loops And One-Dimensional Homology
+
+Let us look at dimension $1.$ A path $f \colon I \to X$ is a singular $1$-simplex, if we identify $I = [0, 1]$ with $\Delta^1.$ Its boundary is $f(1) - f(0).$ So a loop is a cycle! In the first chapter we multiplied loops, and now we can add them. How are these two things related?
+
+Let $f$ and $g$ be paths such that $g$ begins where $f$ ends. We draw $f$ on one side of a triangle and $g$ on the next one.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoPathsOneTriangleStill.src} />
+  <img
+    src={twoPathsOneTriangle.src}
+    alt="A triangle with the path f on the left side, g on the right side and f times g at the bottom. Two points move together, one on the bottom and one exactly above it"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The paths $f,$ $g$ and $f \cdot g$ on the sides of a triangle.*
+
+On the third side we write $f \cdot g,$ and we make everything constant along the vertical lines. The three sides fit together, and so we get a map from the triangle to $X.$ Its boundary says that $f \cdot g$ and $f + g$ are homologous.
+
+What about homotopies? A homotopy of paths is a map from a square. A square is not a triangle, but it consists of two.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={squareAndDiagonalStill.src} />
+  <img
+    src={squareAndDiagonal.src}
+    alt="A square is cut by its diagonal. A horizontal line moves up in the square, and at the same time a curve moves from f to g in the space next to it, with fixed ends"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A homotopy of paths, cut into two triangles.*
+
+:::lemma{#lemma-paths-and-chains title="Paths and chains"}
+We write $c \sim c'$ if the difference of two chains $c, c' \in C_1(X)$ is a boundary. Let $f$ and $g$ be paths in $X.$
+
+1. If $f$ is constant, then $f \sim 0.$
+2. If $f$ and $g$ are homotopic with fixed endpoints, then $f \sim g.$
+3. If $f(1) = g(0),$ then $f \cdot g \sim f + g.$
+4. If $\bar{f}$ is the path $f$ in the opposite direction, then $\bar{f} \sim -f.$
+:::
+
+:::proof
+(1) Let $f$ be constant with the value $x,$ and let $\sigma \colon \Delta^2 \to X$ be constant with the value $x.$ Then $\partial \sigma = f - f + f = f.$
+
+(2) Let $F \colon I \times I \to X$ be the homotopy, with $F(s, 0) = f(s)$ and $F(s, 1) = g(s).$ We cut the square along the diagonal and define two singular simplices, $\sigma_1$ on the triangle with the vertices $(0, 0), (1, 0), (1, 1)$ and $\sigma_2$ on the triangle with the vertices $(0, 0), (0, 1), (1, 1),$ in this order. Let $d$ be the restriction of $F$ to the diagonal, and let $c_0$ and $c_1$ be the constant paths at $f(0)$ and $f(1).$ Then
+
+$$
+\begin{aligned}
+\partial \sigma_1 &= c_1 - d + f, \\
+\partial \sigma_2 &= g - d + c_0.
+\end{aligned}
+$$
+
+So $\partial(\sigma_1 - \sigma_2) = f - g + c_1 - c_0,$ and $c_0 \sim 0 \sim c_1$ by (1).
+
+(3) Let $r \colon \Delta^2 \to [v_0, v_2]$ be the affine map that fixes $v_0$ and $v_2$ and sends $v_1$ to the midpoint of $[v_0, v_2].$ Let $\sigma = (f \cdot g) \circ r,$ where we see $f \cdot g$ as a map on the edge $[v_0, v_2].$ On $[v_0, v_1],$ the map $\sigma$ is $f,$ and on $[v_1, v_2]$ it is $g.$ So $\partial \sigma = g - f \cdot g + f.$
+
+(4) The path $f \cdot \bar{f}$ is homotopic to a constant path, with fixed endpoints. So $f + \bar{f} \sim f \cdot \bar{f} \sim 0$ by (3), (2) and (1).
+:::
+
+:::corollary{#corollary-from-loops-to-homology title="From loops to homology"}
+Let $x_0 \in X.$ The map
+
+$$
+\pi_1(X, x_0) \to H_1(X), \quad [f] \mapsto [f]
+$$
+
+is a well-defined homomorphism.
+:::
+
+:::proof
+A loop is a cycle. The map is well defined by part (2) of [](#lemma-paths-and-chains), and it is a homomorphism by part (3).
+:::
+
+The group $H_1(X)$ is abelian, and so all commutators go to $0.$ Later in this chapter we will show that nothing else gets lost: for a path-connected space, $H_1(X)$ is the abelianization of $\pi_1(X, x_0).$
+
+:::remark{title="What does a cycle of dimension 2 look like?"}
+Take a cycle $\sum_j \pm \sigma_j$ of singular triangles. Since the boundary is zero, the edges cancel in pairs. We can use these pairs as a plan and glue the triangles along them. The result is a closed surface, perhaps with several pieces, and the maps $\sigma_j$ fit together to a map from this surface to $X.$ So a class in $H_2(X)$ comes from a map of a closed surface to $X,$ and it is zero if the triangles can be filled with tetrahedra. This picture is good to keep in mind, although we will not use it in proofs. See [[Hat02]](#hat02), Section 2.1 for the details.
+:::
+
+## What A Map Does
+
+Let $f \colon X \to Y$ be a continuous map. If $\sigma \colon \Delta^n \to X$ is a singular simplex in $X,$ then $f \circ \sigma$ is a singular simplex in $Y.$ This is why we wanted maps and not subsets. The image may be folded or flattened, but it is always allowed.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={carriedAlongStill.src} />
+  <img
+    src={carriedAlong.src}
+    alt="Six triangles form a hexagon, and a point runs around it. A map carries them to another region, where they are bent, and the image of the point runs around the images"
+    width="720"
+    height="344"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The image of the boundary is the boundary of the image.*
+
+On the left, there are six triangles, and their boundary is a closed path. The map $f$ carries the triangles to $Y,$ and the boundary comes along. It does not matter whether we first take the boundary and then apply $f,$ or the other way round. This small observation is all we need. It is useful to separate the algebra from the geometry.
+
+:::definition{title="Chain Complex And Chain Map"}
+A *chain complex* $C$ is a sequence of abelian groups $C_n$ and homomorphisms
+
+$$
+\cdots \to C_{n+1} \xrightarrow{\partial_{n+1}} C_n \xrightarrow{\partial_n} C_{n-1} \to \cdots
+$$
+
+with $\partial_n \partial_{n+1} = 0$ for all $n.$ Its homology groups are $H_n(C) = \ker \partial_n / \operatorname{im} \partial_{n+1}.$
+
+A *chain map* $\varphi \colon C \to D$ is a sequence of homomorphisms $\varphi_n \colon C_n \to D_n$ with $\partial_n \varphi_n = \varphi_{n-1} \partial_n$ for all $n.$
+:::
+
+:::lemma{#lemma-chain-maps title="Chain maps and homology"}
+A chain map $\varphi \colon C \to D$ gives homomorphisms $\varphi_* \colon H_n(C) \to H_n(D)$ with $\varphi_*[z] = [\varphi_n(z)].$
+:::
+
+:::proof
+If $\partial z = 0,$ then $\partial \varphi(z) = \varphi(\partial z) = 0.$ So $\varphi$ sends cycles to cycles. If $z = \partial w,$ then $\varphi(z) = \partial \varphi(w).$ So $\varphi$ sends boundaries to boundaries, and $\varphi_*$ is well defined.
+:::
+
+:::proposition{#proposition-maps-and-homology title="Maps and homology"}
+Let $f \colon X \to Y$ be continuous. The homomorphisms
+
+$$
+f_\# \colon C_n(X) \to C_n(Y), \quad \sigma \mapsto f \circ \sigma
+$$
+
+form a chain map, and they give homomorphisms $f_* \colon H_n(X) \to H_n(Y).$ Moreover, $(g \circ f)_* = g_* \circ f_*$ for all $g \colon Y \to Z,$ and $\operatorname{id}_* = \operatorname{id}.$
+:::
+
+:::proof
+For a singular simplex $\sigma$ we have
+
+$$
+\begin{aligned}
+f_\#(\partial \sigma) &= \sum_i (-1)^i f \circ \sigma|_{[v_0, \ldots, \hat{v}_i, \ldots, v_n]} \\
+&= \partial (f \circ \sigma).
+\end{aligned}
+$$
+
+So $f_\#$ is a chain map, and [](#lemma-chain-maps) gives $f_*.$ The last two statements hold for every singular simplex, because $(g \circ f) \circ \sigma = g \circ (f \circ \sigma).$
+:::
+
+These are the same rules as for the fundamental group in [](post:algebraic-topology-2). But here we need no base point.
+
+Already these rules have a consequence. Recall that a subspace $A \subseteq X$ is a *retract* of $X$ if there is a continuous map $r \colon X \to A$ with $r(a) = a$ for all $a \in A.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={thereAndBackStill.src} />
+  <img
+    src={thereAndBack.src}
+    alt="A circle A, a ring X that contains this circle, and the circle again. A point runs around on all three at the same time. In the ring, golden points move inwards to the circle"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A circle inside a ring, and the map that pushes the ring onto the circle.*
+
+A cycle in $A$ goes to $X$ and comes back unchanged. So its class cannot disappear in $X.$
+
+:::corollary{#corollary-retracts title="Retracts"}
+Let $A$ be a retract of $X,$ and let $i \colon A \to X$ be the inclusion. Then $i_* \colon H_n(A) \to H_n(X)$ is injective for all $n.$
+:::
+
+:::proof
+We have $r \circ i = \operatorname{id}_A,$ and so $r_* \circ i_* = \operatorname{id}$ on $H_n(A).$
+:::
+
+## Homotopic Maps
+
+Now we come to the main theorem. Let $f, g \colon X \to Y$ be homotopic, and let $z$ be a cycle in $X.$ Then we have two cycles in $Y,$ namely $f_\#(z)$ and $g_\#(z).$ How can we see that they are homologous?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aTubeStill.src} />
+  <img
+    src={aTube.src}
+    alt="A closed curve moves up from its place at the bottom to a second curve at the top, and leaves a tube behind"
+    width="720"
+    height="352"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A homotopy moves a cycle and leaves a tube.*
+
+The homotopy moves one cycle to the other, and on the way it sweeps out a tube. The boundary of the tube consists of the two cycles, with opposite signs. So their difference is a boundary. This is the whole idea.
+
+To make it a proof, we need the tube as a *chain*. If $\sigma$ is one simplex of the cycle, then the homotopy gives a map from $\Delta^n \times I,$ and this is a prism, not a simplex. For $n = 1$ it is a square, and we have already cut it into two triangles. For $n = 2$ we need three tetrahedra.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={prismInThreeStill.src} />
+  <img
+    src={prismInThree.src}
+    alt="A prism over a triangle comes apart into three tetrahedra and is put together again"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A prism consists of three simplices.*
+
+The rule is the same in all dimensions. Let $v_0, \ldots, v_n$ be the vertices of the bottom $\Delta^n \times \{0\},$ and let $w_0, \ldots, w_n$ be the ones above them. We begin at the bottom with $v_0, \ldots, v_i,$ then we climb up to $w_i,$ and we go on at the top. This gives the simplices
+
+$$
+[v_0, \ldots, v_i, w_i, \ldots, w_n] \quad \text{for } i = 0, \ldots, n.
+$$
+
+What is the boundary of a prism? We look at the square.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aroundTheSquareStill.src} />
+  <img
+    src={aroundTheSquare.src}
+    alt="A point walks around a square: along the bottom, up on the right, back along the top and down on the left. On the bottom and on the right it walks with the arrows, and on the other two sides against them"
+    width="720"
+    height="330"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The boundary of a square.*
+
+We walk along the bottom, up on one side, back along the top and down on the other side. So the boundary is the bottom minus the top, together with the two sides, which stand over the boundary of the edge. In every dimension there is such a formula, and it has three parts: top, bottom and sides. If we use a whole *cycle*, then the sides cancel, because they stand over the boundary of the cycle. What is left is the top and the bottom. (In the proof we walk in the other direction, so that the top gets the sign $+$ and the bottom the sign $-.$)
+
+:::theorem{#theorem-homotopy-invariance title="Homotopic maps"}
+If $f, g \colon X \to Y$ are homotopic, then $f_* = g_* \colon H_n(X) \to H_n(Y)$ for all $n.$
+:::
+
+:::proof
+Let $F \colon X \times I \to Y$ be a homotopy with $F(x, 0) = f(x)$ and $F(x, 1) = g(x).$ For a singular simplex $\sigma \colon \Delta^n \to X$ we have the map
+
+$$
+F_\sigma = F \circ (\sigma \times \operatorname{id}) \colon \Delta^n \times I \to Y.
+$$
+
+Let $v_i = (e_i, 0)$ and $w_i = (e_i, 1),$ where $e_0, \ldots, e_n$ are the vertices of $\Delta^n.$ For points $p_0, \ldots, p_m$ of $\Delta^n \times I,$ we write $F_\sigma|[p_0, \ldots, p_m]$ for the composition of $F_\sigma$ with the affine map $\Delta^m \to \Delta^n \times I$ that sends the vertices to $p_0, \ldots, p_m.$ We define the *prism operator* $P \colon C_n(X) \to C_{n+1}(Y)$ by
+
+$$
+\begin{aligned}
+P(\sigma) = {}&\sum_{i=0}^n (-1)^i \\[-0.6em]
+&\quad F_\sigma|[v_0, \ldots, v_i, w_i, \ldots, w_n].
+\end{aligned}
+$$
+
+We claim that
+
+$$
+\partial P = g_\# - f_\# - P \partial.
+$$
+
+*Proof of the claim.* In $\partial P(\sigma)$ we leave out one vertex $v_j$ with $j \leq i$ or one vertex $w_j$ with $j \geq i.$ The vertex $w_j$ has the position $j + 1.$ So $\partial P(\sigma)$ is the sum of
+
+$$
+\begin{aligned}
+\sum_{j \leq i} \, &(-1)^{i+j} \\[-0.6em]
+&F_\sigma|[v_0, \ldots, \hat{v}_j, \ldots, v_i, w_i, \ldots, w_n]
+\end{aligned}
+$$
+
+and
+
+$$
+\begin{aligned}
+\sum_{j \geq i} \, &(-1)^{i+j+1} \\[-0.6em]
+&F_\sigma|[v_0, \ldots, v_i, w_i, \ldots, \hat{w}_j, \ldots, w_n].
+\end{aligned}
+$$
+
+First we look at the terms with $i = j.$ In the first sum they are
+
+$$
+F_\sigma|[v_0, \ldots, v_{i-1}, w_i, \ldots, w_n],
+$$
+
+and in the second sum they are
+
+$$
+-F_\sigma|[v_0, \ldots, v_i, w_{i+1}, \ldots, w_n].
+$$
+
+The term for $i$ in the second sum cancels the term for $i + 1$ in the first sum. Two terms are left. For $i = 0,$ the first sum gives $F_\sigma|[w_0, \ldots, w_n] = g \circ \sigma.$ For $i = n,$ the second sum gives $-F_\sigma|[v_0, \ldots, v_n] = -f \circ \sigma.$
+
+Now we look at the terms with $i \neq j$ and compare them with $P(\partial \sigma).$ In $\partial \sigma$ we leave out $e_j$ with the sign $(-1)^j,$ and then we take the prism over this face. A vertex $e_i$ with $i < j$ has the position $i$ in the face, and a vertex $e_i$ with $i > j$ has the position $i - 1.$ So $P(\partial \sigma)$ is the sum of
+
+$$
+\begin{aligned}
+\sum_{i < j} \, &(-1)^{i+j} \\[-0.6em]
+&F_\sigma|[v_0, \ldots, v_i, w_i, \ldots, \hat{w}_j, \ldots, w_n]
+\end{aligned}
+$$
+
+and
+
+$$
+\begin{aligned}
+\sum_{i > j} \, &(-1)^{i+j-1} \\[-0.6em]
+&F_\sigma|[v_0, \ldots, \hat{v}_j, \ldots, v_i, w_i, \ldots, w_n].
+\end{aligned}
+$$
+
+These are the terms of $\partial P(\sigma)$ with $i \neq j,$ with the opposite signs. This proves the claim.
+
+*The end.* Let $z \in C_n(X)$ be a cycle. Then $P(\partial z) = 0,$ and so $g_\#(z) - f_\#(z) = \partial P(z)$ is a boundary. Hence $g_*[z] = f_*[z].$
+:::
+
+:::corollary{#corollary-homotopy-equivalent-spaces title="Homotopy equivalent spaces"}
+If $f \colon X \to Y$ is a homotopy equivalence, then $f_* \colon H_n(X) \to H_n(Y)$ is an isomorphism for all $n.$ In particular, a contractible space has the homology of a point.
+:::
+
+:::proof
+Let $g \colon Y \to X$ be a map with $g \circ f \simeq \operatorname{id}_X$ and $f \circ g \simeq \operatorname{id}_Y.$ By [](#proposition-maps-and-homology) and [](#theorem-homotopy-invariance), $g_* \circ f_* = \operatorname{id}$ and $f_* \circ g_* = \operatorname{id}.$ For the last statement we use [](#proposition-homology-of-a-point).
+:::
+
+So the discs $D^n,$ the spaces $\mathbb{R}^n,$ all nonempty convex sets and all trees have the homology of a point. We could not see this directly, because even a disc has a gigantic number of singular simplices. An annulus and a Möbius band have the same homology groups as a circle.
+
+## The Algebra Behind It
+
+The equation in the last proof is so useful that it has a name.
+
+:::definition{title="Chain Homotopy"}
+Let $\varphi, \psi \colon C \to D$ be chain maps. A *chain homotopy* from $\varphi$ to $\psi$ is a sequence of homomorphisms $P_n \colon C_n \to D_{n+1}$ with
+
+$$
+\partial_{n+1} P_n + P_{n-1} \partial_n = \psi_n - \varphi_n
+$$
+
+for all $n.$
+:::
+
+:::proposition{#proposition-chain-homotopic-maps title="Chain homotopic maps"}
+If there is a chain homotopy from $\varphi$ to $\psi,$ then $\varphi_* = \psi_*.$
+:::
+
+:::proof
+For a cycle $z,$ we have $\psi(z) - \varphi(z) = \partial P(z) + P(\partial z) = \partial P(z).$
+:::
+
+We have seen such an equation before. In [](post:algebraic-topology-9#theorem-a-simplex-has-no-holes) we connected every simplex with the vertex $v_0,$ and we found $\partial s(c) + s(\partial c) = c$ in all dimensions $k \geq 1.$ In dimension $0$ we have $\partial s(v_i) = v_i - v_0.$ Together, this says that $s$ is a chain homotopy from $\varphi$ to the identity, where $\varphi$ sends every vertex to $v_0$ and all simplices of higher dimension to $0.$ The cone and the prism are two examples of the same thing: *a figure of one dimension more, whose boundary shows that two cycles are the same.*
+
+## The Two Homologies
+
+Let $X$ be a $\Delta$-complex. Now we have two kinds of homology groups. The small groups $H_n^\Delta(X)$ come from a few simplices, and we can calculate them. The groups $H_n(X)$ come from all singular simplices, and they do not depend on any choice. How are they related?
+
+Every simplex of a $\Delta$-complex *is* a map $\sigma \colon \Delta^n \to X,$ and so it is also a singular simplex. This gives us an inclusion
+
+$$
+C_n^\Delta(X) \to C_n(X).
+$$
+
+It is a chain map, because both boundary maps have the same formula. So we get homomorphisms
+
+$$
+H_n^\Delta(X) \to H_n(X).
+$$
+
+It is a theorem that these are isomorphisms. In particular, all $\Delta$-structures on $X$ give the same homology groups, and we may calculate with the smallest one. We will prove it in the next post, where we learn how to divide a space into parts. For a point and for dimension $0$ we can already see it now.
+
+:::takeaway
+Singular homology belongs to the space alone. Continuous maps give homomorphisms, and homotopic maps give the same homomorphism. So homotopy equivalent spaces have isomorphic homology groups.
+:::
+
+## Exercises
+
+:::exercise
+Let $X$ be a discrete space with $m$ points. Calculate all homology groups of $X,$ directly from the definition.
+:::
+
+:::exercise
+Let $f \colon X \to Y$ be a constant map. Show that $f_* = 0$ on $H_n(X)$ for all $n \geq 1.$ What is $f_*$ on $H_0(X)?$
+:::
+
+:::exercise
+Let $f \colon X \to Y$ be continuous. Describe $f_* \colon H_0(X) \to H_0(Y)$ in terms of path components. When is it injective, and when is it surjective?
+:::
+
+:::exercise
+Let $x_0, x_1 \in X,$ and let $h$ be a path from $x_0$ to $x_1.$ Show that for a loop $f$ at $x_1,$ the loops $f$ and $h \cdot f \cdot \bar{h}$ have the same class in $H_1(X).$ Why does this explain that $H_1$ needs no base point?
+:::
+
+:::exercise
+Write out the proof that $\partial P = g_\# - f_\# - P \partial$ for $n = 1.$ Which triangles do you get, and which edges cancel?
+:::
+
+:::exercise{title="The cone in a convex set"}
+Let $X \subseteq \mathbb{R}^m$ be convex, and let $p \in X.$ For a singular simplex $\sigma \colon \Delta^n \to X,$ let $s(\sigma) \colon \Delta^{n+1} \to X$ be the map
+
+$$
+\begin{aligned}
+&(t_0, \ldots, t_{n+1}) \mapsto \\
+&\quad t_0 \, p + (1 - t_0) \, \sigma \Bigl( \frac{(t_1, \ldots, t_{n+1})}{1 - t_0} \Bigr),
+\end{aligned}
+$$
+
+with the value $p$ for $t_0 = 1.$ Show that this is continuous and that $\partial s + s \partial = \operatorname{id}$ in all dimensions $n \geq 1.$ Conclude again that $H_n(X) = 0$ for $n \geq 1.$
+:::
+
+:::exercise
+Show that chain homotopy is an equivalence relation on the chain maps from $C$ to $D,$ and that it is compatible with composition.
+:::
+
+:::exercise{title="Brouwer in all dimensions"}
+Suppose that we already know that $H_{n-1}(S^{n-1})$ is not isomorphic to $H_{n-1}(D^n).$ (We will prove this in the next post.) Use [](#corollary-retracts) to show that $S^{n-1}$ is not a retract of $D^n$ for $n \geq 1.$ Then follow [](post:algebraic-topology-4) and prove that every continuous map $D^n \to D^n$ has a fixed point.
+:::
+
+:::exercise
+Let $X$ be a finite $\Delta$-complex. Show that the homomorphism $H_0^\Delta(X) \to H_0(X)$ is an isomorphism.
+:::
+
+## Outlook
+
+Our new homology is a good theory. It needs no choices, it respects maps, and it does not see homotopies. But at the moment we know it only for contractible spaces and in dimension $0.$ We cannot even prove that $H_1(S^1)$ is not zero!
+
+What is missing is a way to divide a problem into smaller ones, as the Seifert-van Kampen theorem did for the fundamental group. In the next post we study a space $X$ together with a part $A,$ and we ask how the homology of $A,$ of $X$ and of $X / A$ are connected. The answer is a *long exact sequence*, one of the most useful tools of this subject. With it, we get the homology of all spheres in a few lines, and we prove that the triangles from the last post always give the right answer.
+
+## References
+
+- <span id="hat02">[Hat02]</span> A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002.
