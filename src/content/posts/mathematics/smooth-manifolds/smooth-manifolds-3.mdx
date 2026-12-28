@@ -24,6 +24,8 @@ import ellipsoid from "./smooth-manifolds-3-figures/sphere-and-ellipsoid-moving.
 import ellipsoidStill from "./smooth-manifolds-3-figures/sphere-and-ellipsoid.svg";
 import cube from "./smooth-manifolds-3-figures/cube-moving.svg";
 import cubeStill from "./smooth-manifolds-3-figures/cube.svg";
+import lineAndCircle from "./smooth-manifolds-3-figures/line-and-circle-moving.svg";
+import lineAndCircleStill from "./smooth-manifolds-3-figures/line-and-circle.svg";
 
 ## Introduction
 
@@ -374,6 +376,52 @@ $$
 is a diffeomorphism! Its coordinate representation in the chart $\psi$ and the identity is $F(\psi^{-1}(t)) = t,$ and the same holds for its inverse. So $\mathbb{R}'$ and $\mathbb{R}$ are different as smooth structures on the same set, but they are diffeomorphic. Nobody who only does calculus can tell them apart.
 :::
 
+Here is an example that is less obvious. In Part 2 we met the projective line $\mathbb{RP}^1,$ the space of all lines through the origin in the plane. What does this space look like? Let us turn a line and see what happens.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={lineAndCircleStill.src} />
+  <img
+    src={lineAndCircle.src}
+    alt="A line through the origin turns in the plane. On the right a point moves on a circle with twice the angle, so it is back when the line has made half a turn"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 8. A line with the angle $\theta$ and the point of the circle with the angle $2\theta.$*
+
+After *half* a turn, we have the same line again. So the lines form a closed loop, and if we double the angle, then we get each point of the circle exactly once.
+
+:::proposition{title="The projective line is a circle"}
+The map
+
+$$
+\begin{aligned}
+&F \colon \mathbb{RP}^1 \to S^1, \\
+&F([x_0 : x_1]) = \frac{(x_0^2 - x_1^2, \; 2 x_0 x_1)}{x_0^2 + x_1^2},
+\end{aligned}
+$$
+
+is a diffeomorphism.
+:::
+
+:::proof
+For $x = (\cos \theta, \sin \theta)$ we get $F([x]) = (\cos 2\theta, \sin 2\theta).$ So $F$ is the map from the picture, and its values are in $S^1.$ It is well defined, because the fraction does not change if we replace $x$ by $\lambda x.$
+
+In the chart $\varphi_0([x]) = x_1 / x_0 = v$ of $\mathbb{RP}^1,$ the map is
+
+$$
+v \mapsto \left( \frac{1 - v^2}{1 + v^2}, \; \frac{2v}{1 + v^2} \right),
+$$
+
+and in the chart $\varphi_1([x]) = x_0 / x_1 = u$ it is similar. So $F$ is smooth.
+
+For the inverse, let $(a, b) \in S^1.$ If $a \neq -1,$ let $G(a, b) = [1 + a : b],$ and if $a \neq 1,$ let $G(a, b) = [b : 1 - a].$ If both are defined, they are the same line, because $(1 + a)(1 - a) = 1 - a^2 = b^2.$ In the charts $\varphi_0$ and $\varphi_1,$ the map $G$ is given by $\frac{b}{1 + a}$ and $\frac{b}{1 - a},$ so it is smooth. With the formulas above, one checks that $G \circ F$ and $F \circ G$ are the identity.
+:::
+
 In Part 1 we said that invariance of dimension is a deep theorem. For smooth manifolds it is a matter of linear algebra.
 
 :::theorem{title="Diffeomorphic manifolds have the same dimension"}
@@ -471,7 +519,7 @@ Show that the ring $C^\infty(M)$ depends only on $M$ up to diffeomorphism: if $F
 :::
 
 :::exercise
-Show that $\mathbb{RP}^1$ is diffeomorphic to $S^1.$
+Show that the complex projective line $\mathbb{CP}^1$ from the exercises in Part 2 is diffeomorphic to $S^2.$ *Hint:* compare the transition map $w = 1/z$ with the transition map between the two stereographic projections, where we regard $\mathbb{R}^2$ as $\mathbb{C}.$
 :::
 
 ## References

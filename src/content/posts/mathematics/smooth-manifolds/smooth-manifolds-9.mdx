@@ -20,6 +20,8 @@ import sheetsAndCone from "./smooth-manifolds-9-figures/sheets-and-cone-moving.s
 import sheetsAndConeStill from "./smooth-manifolds-9-figures/sheets-and-cone.svg";
 import rotation from "./smooth-manifolds-9-figures/rotation-moving.svg";
 import rotationStill from "./smooth-manifolds-9-figures/rotation.svg";
+import sphereAndCylinder from "./smooth-manifolds-9-figures/sphere-and-cylinder-moving.svg";
+import sphereAndCylinderStill from "./smooth-manifolds-9-figures/sphere-and-cylinder.svg";
 
 ## Introduction
 
@@ -288,6 +290,69 @@ If we multiply such a matrix with a vector $x,$ we get the cross product $\omega
 
 So the tangent space of the rotations at $I$ is the space of all *angular velocities*. An abstract calculation with kernels has given us something that we can see.
 
+## Intersections
+
+If we take two equations at the same time, we get the intersection of two submanifolds. When is it a submanifold again? Let us push a cylinder through a sphere.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={sphereAndCylinderStill.src} />
+  <img
+    src={sphereAndCylinder.src}
+    alt="A vertical cylinder moves sideways through a sphere. The intersection consists of two closed curves, then it is a figure eight, and then it is one closed curve"
+    width="720"
+    height="346"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 6. The intersection of a sphere with a cylinder.*
+
+Almost always the intersection consists of smooth curves. Only at one moment it is a figure eight. At this moment the cylinder touches the sphere from the inside, and at the point where they touch, both have the *same* tangent plane. At all other points of the intersection the two tangent planes are different, and so together they span the whole space.
+
+:::definition{title="Transversal"}
+Two submanifolds $S$ and $S'$ of $M$ are *transversal* if
+
+$$
+T_pS + T_pS' = T_pM
+$$
+
+for every $p \in S \cap S'.$
+:::
+
+To use our theorem, we need equations. This is not a problem, because near every point *every* submanifold is given by equations.
+
+:::proposition{title="Local equations"}
+Let $S \subseteq M$ be a submanifold of dimension $k$ and let $p \in S.$ Then there is a neighbourhood $U$ of $p$ in $M$ and a submersion $F \colon U \to \mathbb{R}^{m-k}$ with $U \cap S = F^{-1}(0).$
+:::
+
+:::proof
+Let $(U, \varphi)$ be an adapted chart around $p,$ and let $F$ consist of the last $m - k$ coordinates of $\varphi.$
+:::
+
+:::theorem{title="Transversal intersections"}
+Let $S$ and $S'$ be transversal submanifolds of $M$ with $S \cap S' \neq \varnothing.$ Then $S \cap S'$ is a submanifold of $M,$ its codimension is the sum of the codimensions of $S$ and $S',$ and
+
+$$
+T_p(S \cap S') = T_pS \cap T_pS'.
+$$
+:::
+
+:::proof
+Let $a$ and $b$ be the codimensions of $S$ and $S',$ and let $p \in S \cap S'.$ Choose a neighbourhood $U$ of $p$ and submersions $F \colon U \to \mathbb{R}^a$ and $G \colon U \to \mathbb{R}^b$ with $U \cap S = F^{-1}(0)$ and $U \cap S' = G^{-1}(0).$ Let $H = (F, G) \colon U \to \mathbb{R}^{a + b}.$ Then $U \cap S \cap S' = H^{-1}(0).$
+
+We show that $0$ is a regular value of $H.$ Let $q \in H^{-1}(0).$ The kernel of $dH_q$ is the intersection of the kernels of $dF_q$ and $dG_q,$ that is, $T_qS \cap T_qS'.$ By the dimension formula from linear algebra, this space has the dimension
+
+$$
+(m - a) + (m - b) - m = m - a - b,
+$$
+
+because $T_qS + T_qS' = T_qM$ has dimension $m.$ So $dH_q$ has rank $a + b,$ and it is surjective. Now the theorem on regular level sets gives both statements near $p.$
+:::
+
+For example, two surfaces in $\mathbb{R}^3$ that are transversal meet in a curve, and a curve and a surface that are transversal meet in single points. If the sum of the codimensions is bigger than $m,$ then transversal means that $S$ and $S'$ do not meet at all.
+
 ## Are There Many Regular Values?
 
 For the torus, there were only four critical values, and for the hyperboloids only one. Were we lucky? No. It is always like this.
@@ -325,7 +390,7 @@ Show that the curve $\{ (t^2, t^3) : t \in \mathbb{R} \}$ with the sharp tip is 
 :::
 
 :::exercise
-Let $S \subseteq M$ be a submanifold of dimension $k$ and let $p \in S.$ Show that there is a neighbourhood $U$ of $p$ in $M$ and a submersion $F \colon U \to \mathbb{R}^{m-k}$ with $U \cap S = F^{-1}(0).$ So near every point, *every* submanifold is given by equations.
+For $a > 0$ let $C_a \subseteq \mathbb{R}^3$ be the cylinder $(x - a)^2 + y^2 = \frac{1}{4}.$ For which $a$ is it transversal to the sphere $S^2$? What does the intersection look like for the other values of $a$?
 :::
 
 :::exercise

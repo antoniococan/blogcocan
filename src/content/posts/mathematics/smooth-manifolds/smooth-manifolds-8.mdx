@@ -22,6 +22,8 @@ import threeCurves from "./smooth-manifolds-8-figures/three-curves-moving.svg";
 import threeCurvesStill from "./smooth-manifolds-8-figures/three-curves.svg";
 import moreSpace from "./smooth-manifolds-8-figures/more-space-moving.svg";
 import moreSpaceStill from "./smooth-manifolds-8-figures/more-space.svg";
+import kleinBottle from "./smooth-manifolds-8-figures/klein-bottle-moving.svg";
+import kleinBottleStill from "./smooth-manifolds-8-figures/klein-bottle.svg";
 
 ## Introduction
 
@@ -326,7 +328,35 @@ And if we make $M$ smaller, then every immersion is an embedding. By the normal 
 
 In Part 5 we said that nobody has told us where to put the projective plane. Our manifolds are abstract spaces, without a space around them. Can we always find one?
 
-If there is not enough room, things may cross. But with more room, we can lift the crossing apart.
+If there is not enough room, things may cross. A famous example is the *Klein bottle*. Like the torus, it is built from a square by gluing opposite sides. But for one of the two pairs, we turn one side around before we glue. We can also say that it is the plane $\mathbb{R}^2,$ where we identify $(u, v)$ with $(u, v + 2\pi)$ and with $(u + 2\pi, -v).$
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={kleinBottleStill.src} />
+  <img
+    src={kleinBottle.src}
+    alt="A closed surface that is made by moving a figure eight around a circle. On the right the figure eight makes half a turn while it goes around once"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 6. A figure eight moves around a circle and makes half a turn on the way.*
+
+Such a surface is given, for example, by the map $(u, v) \mapsto (r \cos u, r \sin u, z)$ with
+
+$$
+\begin{aligned}
+r &= 3 + \cos \tfrac{u}{2} \sin v - \sin \tfrac{u}{2} \sin 2v, \\
+z &= \sin \tfrac{u}{2} \sin v + \cos \tfrac{u}{2} \sin 2v.
+\end{aligned}
+$$
+
+It has the same value at points that we identify, and one can check that its differential is injective everywhere. So it is an immersion of the Klein bottle into $\mathbb{R}^3.$ But it is not an embedding, because the figure eight crosses itself. One can show that there is no embedding of the Klein bottle into $\mathbb{R}^3$ at all.
+
+But with more room, we can lift a crossing apart.
 
 {/* Moves, except for readers who have switched animations off */}
 
@@ -341,7 +371,7 @@ If there is not enough room, things may cross. But with more room, we can lift t
   />
 </picture>
 
-*Figure 6. The two dots lie over the same point of the shadow, but they are different points in space.*
+*Figure 7. The two dots lie over the same point of the shadow, but they are different points in space.*
 
 This gives us hope that there is always an embedding, if we only take enough dimensions. For compact manifolds, we have everything we need for the proof. The idea is simple: each chart puts a piece of $M$ into $\mathbb{R}^m,$ and we write *all charts at once* next to each other. The bump functions from Part 4 make sure that everything is defined on the whole of $M.$
 
