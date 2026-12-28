@@ -1,0 +1,31 @@
+---
+// A list of posts with their descriptions, on the page of a topic
+import type { CollectionEntry } from "astro:content";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { postTitle } from "@/utils/postTitle";
+
+interface Props {
+  posts: CollectionEntry<"posts">[];
+  class?: string;
+}
+
+const { posts, class: className } = Astro.props;
+---
+
+<ol class:list={["border-border border-t", className]}>
+  {
+    posts.map(post => (
+      <li class="border-border border-b">
+        <a
+          href={getPostUrl(post.id, post.filePath, Astro.currentLocale)}
+          class="group grid gap-x-8 py-4 sm:grid-cols-[17rem_minmax(0,1fr)]"
+        >
+          <span class="text-accent font-semibold group-hover:underline">
+            {postTitle(post).inSeries}
+          </span>
+          <span>{post.data.description}</span>
+        </a>
+      </li>
+    ))
+  }
+</ol>

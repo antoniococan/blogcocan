@@ -6,8 +6,8 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Main from "@/components/Main.astro";
 import { formatTopicName, type TopicNode } from "@/utils/getTopicTree";
-import { getPostUrl } from "@/utils/getPostPaths";
-import { postTitle } from "@/utils/postTitle";
+import { getChapters } from "@/utils/getChapters";
+import PostList from "@/custom/PostList.astro";
 import config from "@/config";
 
 interface Props {
@@ -20,6 +20,8 @@ const { topic, posts } = Astro.props;
 const locale = Astro.currentLocale ?? config.site.lang;
 
 const topicSegments = topic.slug.split("/");
+
+const { opening, chapters } = await getChapters(topic.slug, posts);
 
 const breadcrumbs = topicSegments.map((segment, index) => ({
   name: formatTopicName(segment),
@@ -137,24 +139,28 @@ const description =
 
     <!-- Articles, from the first part to the last -->
 
+    {opening.length > 0 && <PostList posts={opening} />}
+
     {
-      posts.length > 0 && (
-        <ol class="border-border border-t">
-          {posts.map(post => (
-            <li class="border-border border-b">
-              <a
-                href={getPostUrl(post.id, post.filePath, locale)}
-                class="group grid gap-x-8 py-4 sm:grid-cols-[17rem_minmax(0,1fr)]"
-              >
-                <span class="text-accent font-semibold group-hover:underline">
-                  {postTitle(post).inSeries}
-                </span>
-                <span>{post.data.description}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      )
+      chapters.map(({ number, title, description, posts: chapterPosts }) => (
+        <section
+          class:list={["mt-12", { "opacity-70": chapterPosts.length === 0 }]}
+        >
+          <h2 class="text-accent text-2xl font-semibold">
+            <span class="chapter-number">Chapter {number}</span> {title}
+          </h2>
+          {(description || chapterPosts.length === 0) && (
+            <p class="mt-1 italic">
+              {[description, chapterPosts.length === 0 && "In preparation."]
+                .filter(Boolean)
+                .join(" ")}
+            </p>
+          )}
+          {chapterPosts.length > 0 && (
+            <PostList posts={chapterPosts} class="mt-4" />
+          )}
+        </section>
+      ))
     }
   </Main>
 

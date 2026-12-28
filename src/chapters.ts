@@ -1,0 +1,56 @@
+/**
+ * The chapters of a series. A series that is not in this list has no chapters,
+ * and then its posts stand in one list.
+ *
+ * - The name in front of the brackets is the folder of the series, inside of
+ *   src/content/posts/.
+ * - `from` is the file name of the first post of the chapter, without ".mdx".
+ *   The chapter goes on until the next one begins, so a new post at the end of
+ *   the series needs no change here.
+ * - A chapter without `from` is shown as "In preparation".
+ * - `description` can be left out.
+ * - The numbers I, II, III, ... are written automatically.
+ *
+ * Posts before the first chapter, such as an opening post, stand at the top.
+ */
+export type Chapter = {
+  title: string;
+  description?: string;
+  from?: string;
+};
+
+export const chapters: Record<string, Chapter[]> = {
+  "mathematics/algebraic-topology": [
+    {
+      title: "The Fundamental Group",
+      description: "Loops, and what they tell us about a space.",
+      from: "algebraic-topology-1",
+    },
+    {
+      title: "Homology",
+      description: "Holes of every dimension, and three ways to find them.",
+      from: "algebraic-topology-9",
+    },
+    {
+      title: "Cohomology",
+      description: "Ways to measure loops and surfaces.",
+    },
+  ],
+
+  "mathematics/schemes": [
+    {
+      title: "Motivating Schemes",
+      description: "What is a solution of a system of polynomial equations?",
+      from: "motivating-schemes-1",
+    },
+    {
+      title: "Schemes",
+      description: "From the spectrum of a ring to the geometry of schemes.",
+      from: "schemes-1",
+    },
+    {
+      title: "Further Topics",
+      from: "schemes-short-version",
+    },
+  ],
+};
