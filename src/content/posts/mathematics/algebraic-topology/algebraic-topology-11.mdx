@@ -1,0 +1,690 @@
+---
+title: "Algebraic Topology - 11"
+subtitle: "Exact Sequences and Excision"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T23:57:00+02:00
+description: "How to ignore a part of a space, the homology of all spheres, and why triangles always give the right answer."
+tags:
+  - mathematics
+  - algebraic-topology
+featured: false
+draft: false
+---
+
+import theRimWrapsTwice from "./algebraic-topology-11-figures/the-rim-wraps-twice-moving.svg";
+import theRimWrapsTwiceStill from "./algebraic-topology-11-figures/the-rim-wraps-twice.svg";
+import endsInA from "./algebraic-topology-11-figures/ends-in-a-moving.svg";
+import endsInAStill from "./algebraic-topology-11-figures/ends-in-a.svg";
+import aDomeOnA from "./algebraic-topology-11-figures/a-dome-on-a-moving.svg";
+import aDomeOnAStill from "./algebraic-topology-11-figures/a-dome-on-a.svg";
+import theLongWay from "./algebraic-topology-11-figures/the-long-way-moving.svg";
+import theLongWayStill from "./algebraic-topology-11-figures/the-long-way.svg";
+import cutOut from "./algebraic-topology-11-figures/cut-out-moving.svg";
+import cutOutStill from "./algebraic-topology-11-figures/cut-out.svg";
+import untilTheyAreSmall from "./algebraic-topology-11-figures/until-they-are-small-moving.svg";
+import untilTheyAreSmallStill from "./algebraic-topology-11-figures/until-they-are-small.svg";
+import rimToAPoint from "./algebraic-topology-11-figures/rim-to-a-point-moving.svg";
+import rimToAPointStill from "./algebraic-topology-11-figures/rim-to-a-point.svg";
+import cutAtTheEquator from "./algebraic-topology-11-figures/cut-at-the-equator-moving.svg";
+import cutAtTheEquatorStill from "./algebraic-topology-11-figures/cut-at-the-equator.svg";
+import takeOutAPoint from "./algebraic-topology-11-figures/take-out-a-point-moving.svg";
+import takeOutAPointStill from "./algebraic-topology-11-figures/take-out-a-point.svg";
+import pointsComeTogether from "./algebraic-topology-11-figures/points-come-together-moving.svg";
+import pointsComeTogetherStill from "./algebraic-topology-11-figures/points-come-together.svg";
+import oneSideRemains from "./algebraic-topology-11-figures/one-side-remains-moving.svg";
+import oneSideRemainsStill from "./algebraic-topology-11-figures/one-side-remains.svg";
+
+## Introduction
+
+Three versions of homology were promised in [](post:algebraic-topology-0). In [](post:algebraic-topology-9) we met *simplicial* homology, which we can calculate, but which depends on a choice of triangles. In [](post:algebraic-topology-10) we met *singular* homology, which needs no choice, but which we can hardly calculate. The third one, *cellular* homology, will have both advantages. It uses the cells from which a space is built, and there are often very few of them.
+
+This post does not contain the third homology yet. It builds the bridge to it. We begin with a simple question about one disc, and we see that three tools are missing. Then we make these tools. On the way we solve the problems that are still open: we find the homology of all spheres, and we prove that the triangles always give the right answer.
+
+In this post we do the following:
+
+- We define the homology of a space *relative* to a part of it.
+- We connect the homology of the part, of the space and of the pair in one long exact sequence.
+- We prove that we may cut out pieces that do not matter. This is *excision*.
+- We calculate the homology of all spheres and prove that $\mathbb{R}^m$ and $\mathbb{R}^n$ are different.
+- We prove that simplicial and singular homology are the same.
+
+We follow [[Hat02]](#hat02), Section 2.1. This is the most technical post of the chapter. Readers who are in a hurry can believe the three theorems with the names [long exact sequence](#theorem-long-exact-sequence-of-a-pair), [excision](#theorem-excision) and [quotients](#theorem-quotients) and look at their proofs later.
+
+## A Disc And Its Rim
+
+We want to calculate with cells as we did with triangles. The projective plane consists of one point, one circle and one disc. The rim of the disc is glued to the circle, and it goes around it *twice*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theRimWrapsTwiceStill.src} />
+  <img
+    src={theRimWrapsTwice.src}
+    alt="On the left a disc, with a point that runs once around its rim. On the right a circle and a curve that winds around it twice. A second point runs along this curve at the same time"
+    width="720"
+    height="330"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The rim of the disc goes around the circle twice.*
+
+What should the boundary of this disc be? If there is any justice, it should be *two times the circle*. For a triangle, we could read the boundary from its three edges. But here the rim is just a map from a circle to a circle, and it might also go forwards and backwards many times. So we have to give a precise meaning to three things.
+
+1. **A number for the way around.** We want to say "two times". For this we need to know that the homology $H_1(S^1)$ is really $\mathbb{Z},$ and in higher dimensions that $H_n(S^n) \cong \mathbb{Z}.$ Until now, we do not even know that $H_1(S^1) \neq 0.$
+2. **A disc alone is not a cycle.** Its rim is not zero. We only want to say that it is zero *if we do not look at the circle*. So we need a homology that ignores a part of the space.
+3. **One generator for each cell.** If we ignore everything except for the open discs, then each disc should count exactly once, and nothing else should be left.
+
+We begin with the second point, because everything else will follow from it.
+
+## Ignoring A Part
+
+Let $A$ be a subspace of $X.$ We decide not to look into $A.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={endsInAStill.src} />
+  <img
+    src={endsInA.src}
+    alt="A space X with a part A. A path begins in A, goes through the rest of X and ends in A. Its two ends move around in A"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A path with its ends in $A.$*
+
+A path whose ends lie in $A$ is not closed. But if everything in $A$ counts as nothing, then its boundary is nothing, and we may treat it as a cycle.
+
+In algebra, there is a standard way to make something count as nothing: we divide by it. The singular chains of $A$ form a subgroup of the singular chains of $X,$ and the boundary of a chain in $A$ lies in $A$ again.
+
+:::definition{title="Relative Homology"}
+Let $X$ be a space and $A \subseteq X$ a subspace. We call $(X, A)$ a *pair*. The group of *relative chains* is
+
+$$
+C_n(X, A) = C_n(X) / C_n(A).
+$$
+
+The boundary map of $X$ gives a boundary map $\partial_n \colon C_n(X, A) \to C_{n-1}(X, A)$ with $\partial_{n-1} \partial_n = 0.$ The homology groups of this chain complex are the *relative homology groups* $H_n(X, A).$
+:::
+
+So a class in $H_n(X, A)$ is given by a chain $c$ in $X$ whose boundary lies in $A.$ Such a chain is called a *relative cycle*. It is zero in $H_n(X, A)$ if and only if $c = \partial w + a$ for some chains $w \in C_{n+1}(X)$ and $a \in C_n(A).$ For $A = \varnothing$ we get $H_n(X)$ back.
+
+A *map of pairs* $f \colon (X, A) \to (Y, B)$ is a continuous map $f \colon X \to Y$ with $f(A) \subseteq B.$ It gives homomorphisms $f_* \colon H_n(X, A) \to H_n(Y, B).$ If two maps of pairs are homotopic, and $A$ stays in $B$ during the whole homotopy, then they give the same homomorphism. Indeed, the prism operator from [](post:algebraic-topology-10#theorem-homotopy-invariance) sends chains in $A$ to chains in $B,$ and so the same formula holds for relative chains.
+
+## The Long Exact Sequence
+
+How are $H_n(A),$ $H_n(X)$ and $H_n(X, A)$ related? A cycle in $A$ is also a cycle in $X,$ and a cycle in $X$ is also a relative cycle. But there is one more connection, and it is the most interesting one.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aDomeOnAStill.src} />
+  <img
+    src={aDomeOnA.src}
+    alt="A dome rises over a flat region A. A point runs around the curve on which the dome stands"
+    width="720"
+    height="352"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A relative cycle of dimension $2$ and its boundary.*
+
+A relative cycle is like a dome that stands on $A.$ Its boundary is a closed curve *in* $A.$ So a relative cycle of dimension $n$ gives a cycle of dimension $n - 1$ in $A.$ Is this curve a boundary? In $X$ it certainly is, because the dome fills it. But in $A$ alone there may be nothing to fill it.
+
+If we put these three connections one after the other, then we get a long way through all dimensions.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theLongWayStill.src} />
+  <img
+    src={theLongWay.src}
+    alt="Three rows for the dimensions n plus one, n and n minus one. A point goes from A to X, then to X relative to A, and from there down to A in the next row, and so on"
+    width="720"
+    height="292"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The way through all dimensions.*
+
+:::definition{title="Exact Sequence"}
+A sequence of homomorphisms
+
+$$
+\cdots \to G_{n+1} \xrightarrow{\varphi_{n+1}} G_n \xrightarrow{\varphi_n} G_{n-1} \to \cdots
+$$
+
+is *exact* at $G_n$ if $\ker \varphi_n = \operatorname{im} \varphi_{n+1}.$ It is *exact* if this holds at every place.
+:::
+
+In other words, an exact sequence is a chain complex without homology. In an exact sequence, an element dies in one step if and only if it was born in the step before. Here are some small cases, which we will use all the time.
+
+- $0 \to A \to B$ is exact if and only if $A \to B$ is injective.
+- $A \to B \to 0$ is exact if and only if $A \to B$ is surjective.
+- $0 \to A \to B \to 0$ is exact if and only if $A \to B$ is an isomorphism.
+
+The next theorem is pure algebra. A sequence $0 \to A \to B \to C \to 0$ of *chain complexes* is exact if it is exact in every dimension.
+
+:::theorem{#theorem-long-exact-sequence title="From short to long"}
+Let $0 \to A \xrightarrow{i} B \xrightarrow{j} C \to 0$ be an exact sequence of chain complexes and chain maps. Then there are homomorphisms $\partial \colon H_n(C) \to H_{n-1}(A)$ such that the sequence
+
+$$
+\begin{aligned}
+&\cdots \to H_n(A) \to H_n(B) \to H_n(C) \\
+&\quad \to H_{n-1}(A) \to H_{n-1}(B) \to \cdots
+\end{aligned}
+$$
+
+with the maps $i_*,$ $j_*$ and $\partial$ is exact.
+:::
+
+:::proof
+*The map* $\partial.$ Let $c \in C_n$ be a cycle. Since $j$ is surjective, $c = j(b)$ for some $b \in B_n.$ Then $j(\partial b) = \partial j(b) = 0,$ and so $\partial b = i(a)$ for a unique $a \in A_{n-1}.$ We have $i(\partial a) = \partial i(a) = \partial \partial b = 0,$ and so $a$ is a cycle. We put $\partial [c] = [a].$
+
+*It is well defined.* If we choose another $b'$ with $j(b') = c,$ then $b' - b = i(a')$ for some $a',$ and $a$ changes to $a + \partial a'.$ If we replace $c$ by $c + \partial c',$ then we choose $b'$ with $j(b') = c'$ and replace $b$ by $b + \partial b'.$ This does not change $\partial b.$ So the class $[a]$ depends only on $[c].$ It is clear that $\partial$ is a homomorphism.
+
+*Exact at* $H_n(B).$ We have $j_* i_* = 0$ because $j i = 0.$ Let $b$ be a cycle with $j_*[b] = 0,$ so $j(b) = \partial c'.$ Choose $b'$ with $j(b') = c'.$ Then $j(b - \partial b') = 0,$ and so $b - \partial b' = i(a).$ Here $a$ is a cycle because $i(\partial a) = \partial b = 0.$ So $[b] = i_*[a].$
+
+*Exact at* $H_n(C).$ If $c = j(b)$ for a cycle $b,$ then $\partial b = 0$ and $\partial [c] = 0.$ Conversely, let $\partial [c] = 0.$ With the notation from above, $a = \partial a'$ for some $a' \in A_n.$ Then $b - i(a')$ is a cycle, and $j(b - i(a')) = c.$ So $[c]$ lies in the image of $j_*.$
+
+*Exact at* $H_{n-1}(A).$ We have $i_* \partial [c] = [\partial b] = 0.$ Conversely, let $a$ be a cycle in $A_{n-1}$ with $i(a) = \partial b$ for some $b \in B_n.$ Then $\partial j(b) = j(i(a)) = 0,$ so $j(b)$ is a cycle, and $\partial [j(b)] = [a].$
+:::
+
+If we use this for the chains of $A,$ of $X$ and of the pair, then we get our long way.
+
+:::theorem{#theorem-long-exact-sequence-of-a-pair title="Long exact sequence of a pair"}
+For every pair $(X, A)$ there is an exact sequence
+
+$$
+\begin{aligned}
+&\cdots \to H_n(A) \to H_n(X) \to H_n(X, A) \\
+&\quad \xrightarrow{\ \partial\ } H_{n-1}(A) \to H_{n-1}(X) \to \cdots
+\end{aligned}
+$$
+
+The map $\partial$ sends the class of a relative cycle $c$ to the class of its boundary $\partial c$ in $A.$ A map of pairs gives homomorphisms from the sequence of one pair to the sequence of the other, and all squares commute.
+:::
+
+:::proof
+The sequence $0 \to C_n(A) \to C_n(X) \to C_n(X, A) \to 0$ is exact by definition, and so we can use [](#theorem-long-exact-sequence). In its proof, $b$ is the chain $c$ itself, seen in $X,$ and $a = \partial c.$ For a map of pairs $f,$ the squares commute because $f_\#$ commutes with $\partial.$
+:::
+
+:::example{title="A disc and its rim"}
+What does the sequence say for the disc $D^2$ and its rim $S^1$? The disc is contractible, and so $H_2(D^2) = H_1(D^2) = 0.$ The sequence contains the piece
+
+$$
+0 \to H_2(D^2, S^1) \xrightarrow{\ \partial\ } H_1(S^1) \to 0.
+$$
+
+So $\partial$ is an isomorphism. The relative homology of the disc is the homology of its rim, one dimension lower. We do not know any of the two groups yet, but we know that they are the same.
+:::
+
+There is a small nuisance in dimension $0.$ A point has $H_0 \cong \mathbb{Z},$ and this group appears as an exception in many formulas. We can remove it.
+
+:::definition{title="Reduced Homology"}
+Let $X$ be a nonempty space. The *reduced homology groups* $\tilde{H}_n(X)$ are the homology groups of the chain complex
+
+$$
+\cdots \to C_1(X) \xrightarrow{\partial_1} C_0(X) \xrightarrow{\ \varepsilon\ } \mathbb{Z} \to 0,
+$$
+
+where $\varepsilon$ sends every point to $1.$
+:::
+
+So $\tilde{H}_n(X) = H_n(X)$ for $n \geq 1,$ and $H_0(X) \cong \tilde{H}_0(X) \oplus \mathbb{Z}.$ A contractible space has $\tilde{H}_n = 0$ for *all* $n.$ If $A$ is not empty, then the long exact sequence of $(X, A)$ also holds with $\tilde{H}_n(A)$ and $\tilde{H}_n(X)$ instead of $H_n(A)$ and $H_n(X).$ The proof is the same, because the new group $\mathbb{Z}$ is the same for $A$ and for $X$ and disappears in the quotient.
+
+If we compare two exact sequences, then the following lemma is very useful. It says that an isomorphism on both sides gives an isomorphism in the middle.
+
+:::lemma{#lemma-five-lemma title="Five lemma"}
+Consider two exact sequences and homomorphisms between them such that all squares commute:
+
+$$
+\footnotesize
+\begin{array}{ccccccccc}
+A & \to & B & \to & C & \to & D & \to & E \\
+\downarrow & & \downarrow & & \downarrow & & \downarrow & & \downarrow \\
+A' & \to & B' & \to & C' & \to & D' & \to & E'
+\end{array}
+$$
+
+If the maps from $A,$ $B,$ $D$ and $E$ are isomorphisms, then so is the map $C \to C'.$
+:::
+
+:::proof
+We write $x'$ for the image of an element $x$ in the lower row.
+
+*Injective.* Let $c \in C$ with $c' = 0.$ Then the image of $c$ in $D$ goes to $0$ in $D',$ and so it is $0.$ Hence $c$ comes from some $b \in B.$ The element $b' \in B'$ goes to $c' = 0,$ and so it comes from some element of $A',$ which has the form $a'$ with $a \in A.$ The image of $a$ in $B$ and $b$ have the same image in $B',$ and so they are equal. So $c$ is the image of $a$ in $C,$ and this is $0.$
+
+*Surjective.* Let $y \in C',$ and let $d'$ be its image in $D',$ with $d \in D.$ The image of $d'$ in $E'$ is $0,$ and so the image of $d$ in $E$ is $0.$ Hence $d$ comes from some $c \in C.$ The element $y - c'$ goes to $0$ in $D',$ and so it comes from an element of $B',$ which has the form $b'.$ Let $c_1$ be the image of $b$ in $C.$ Then $c_1' = y - c',$ and $y = (c + c_1)'.$
+:::
+
+## Cutting Out
+
+If we do not look into $A,$ then it should not matter what is there. So let us cut out a piece $Z$ of $A.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={cutOutStill.src} />
+  <img
+    src={cutOut.src}
+    alt="A space X with a part A. A hole inside of A becomes larger. A path outside, with its ends in A, does not change"
+    width="720"
+    height="340"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The hole inside of $A$ does not matter.*
+
+The relative cycles that we see outside of $A$ do not change. This sounds obvious, but it has a difficulty. A singular simplex can be large. It may begin outside of $A$ and reach deep into $Z.$ If we cut out $Z,$ then this simplex is lost.
+
+The solution is to make the simplices small. We say that a chain is *small* if each of its simplices lies in one of two given sets.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={untilTheyAreSmallStill.src} />
+  <img
+    src={untilTheyAreSmall.src}
+    alt="A triangle lies across two overlapping regions U and V. It is cut into 6, then 36 and then 216 triangles, until each of them lies in one of the two regions"
+    width="720"
+    height="346"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A triangle is cut until all pieces lie in $U$ or in $V.$*
+
+For a triangle we do this with the *barycentric subdivision*. We connect the centre of the triangle with the corners and with the midpoints of the edges, and we get six smaller triangles. If we repeat this often enough, then every small triangle lies in one of the two sets. In dimension $n$ the subdivision works by induction: first we divide the faces, and then we connect all pieces with the centre.
+
+:::proposition{#proposition-small-chains title="Small chains are enough"}
+Let $U, V \subseteq X$ be subspaces whose interiors cover $X.$ Let $C_n(U + V) \subseteq C_n(X)$ be the group of all sums of a chain in $U$ and a chain in $V.$ Then the inclusion $C_n(U + V) \to C_n(X)$ gives isomorphisms of all homology groups.
+:::
+
+:::proof
+We construct homomorphisms $S \colon C_n(X) \to C_n(X)$ (the subdivision) and $T \colon C_n(X) \to C_{n+1}(X)$ with
+
+$$
+\partial S = S \partial, \quad \partial T + T \partial = \operatorname{id} - S.
+$$
+
+*Step 1: simplices in a convex set.* Let $Y$ be a convex set. For $w_0, \ldots, w_n \in Y$ we write $[w_0, \ldots, w_n]$ for the affine map $\Delta^n \to Y$ with these images of the vertices. Let $L_n$ be the free abelian group on all these maps. It is useful to put $L_{-1} = \mathbb{Z},$ generated by the empty simplex $[\,],$ and $\partial [w_0] = [\,].$ For a point $b \in Y$ we define the *cone* $b \colon L_n \to L_{n+1}$ by $b [w_0, \ldots, w_n] = [b, w_0, \ldots, w_n].$ As in [](post:algebraic-topology-9#theorem-a-simplex-has-no-holes), we have
+
+$$
+\partial (b \lambda) = \lambda - b(\partial \lambda)
+$$
+
+for all $\lambda \in L_n$ and $n \geq -1,$ where $\partial = 0$ on $L_{-1}.$
+
+*Step 2: subdivision.* For a simplex $\lambda = [w_0, \ldots, w_n],$ let $b_\lambda = \frac{1}{n+1} \sum_i w_i$ be its centre. We put $S = \operatorname{id}$ and $T = 0$ on $L_{-1},$ and then, by induction,
+
+$$
+S \lambda = b_\lambda (S \partial \lambda), \quad T \lambda = b_\lambda (\lambda - T \partial \lambda).
+$$
+
+By induction, $S$ is a chain map:
+
+$$
+\begin{aligned}
+\partial S \lambda &= S \partial \lambda - b_\lambda (\partial S \partial \lambda) \\
+&= S \partial \lambda - b_\lambda (S \partial \partial \lambda) = S \partial \lambda.
+\end{aligned}
+$$
+
+For $T$ we use $\partial T \partial \lambda = \partial \lambda - S \partial \lambda - T \partial \partial \lambda = \partial \lambda - S \partial \lambda,$ which holds by induction, and get
+
+$$
+\begin{aligned}
+\partial T \lambda &= \lambda - T \partial \lambda - b_\lambda (\partial \lambda - \partial T \partial \lambda) \\
+&= \lambda - T \partial \lambda - b_\lambda (S \partial \lambda) \\
+&= \lambda - T \partial \lambda - S \lambda.
+\end{aligned}
+$$
+
+*Step 3: the pieces are small.* The diameter of $[w_0, \ldots, w_n]$ is the largest distance of two of the $w_i.$ We claim that each simplex in $S \lambda$ has a diameter of at most $\frac{n}{n+1}$ times the diameter $d$ of $\lambda.$ Its vertices are centres of faces of $\lambda,$ one inside the other. If neither of two such vertices is $b_\lambda,$ then both lie in a proper face, and the claim follows by induction, because $\frac{n-1}{n} \leq \frac{n}{n+1}.$ If one of them is $b_\lambda,$ then its distance to a point of $\lambda$ is at most the largest distance to a vertex $w_i,$ and
+
+$$
+\begin{aligned}
+\lvert b_\lambda - w_i \rvert &\leq \frac{1}{n+1} \sum_{j \neq i} \lvert w_j - w_i \rvert \\
+&\leq \frac{n}{n+1} \, d.
+\end{aligned}
+$$
+
+*Step 4: all spaces.* Let $\sigma \colon \Delta^n \to X$ be a singular simplex. We apply $S$ and $T$ to the identity of $\Delta^n,$ which is $[e_0, \ldots, e_n],$ and put $S \sigma = \sigma_\#(S [e_0, \ldots, e_n])$ and $T \sigma = \sigma_\#(T [e_0, \ldots, e_n]).$ The constructions are compatible with affine maps, and so with the faces. So the two formulas hold for $S$ and $T$ on $C_n(X).$ All simplices in $S \sigma$ and $T \sigma$ have their image inside the image of $\sigma.$ So $S$ and $T$ send small chains to small chains.
+
+For $m \geq 1$ let $D_m = \sum_{i=0}^{m-1} T S^i.$ Then
+
+$$
+\begin{aligned}
+\partial D_m + D_m \partial &= \sum_{i=0}^{m-1} (S^i - S^{i+1}) \\
+&= \operatorname{id} - S^m.
+\end{aligned}
+$$
+
+*Step 5: the end.* For every singular simplex $\sigma$ there is an $m$ such that $S^m \sigma$ is small. Indeed, the interiors of $\sigma^{-1}(U)$ and $\sigma^{-1}(V)$ cover the compact space $\Delta^n.$ By Lebesgue's lemma, every subset with a small enough diameter lies in one of them, and by step 3 the diameters go to $0.$ So for every *chain* $c$ there is an $m$ such that $S^m c$ is small.
+
+*Surjective on homology:* let $z$ be a cycle in $C_n(X),$ and let $S^m z$ be small. Then $z - S^m z = \partial D_m z,$ and so $z$ is homologous to the small cycle $S^m z.$
+
+*Injective on homology:* let $z$ be a small cycle with $z = \partial w$ for some $w \in C_{n+1}(X).$ Let $S^m w$ be small. Then $S^m z = \partial S^m w$ is the boundary of a small chain. Moreover, $z - S^m z = \partial D_m z,$ and $D_m z$ is small because $z$ is. So $z$ is the boundary of a small chain.
+:::
+
+:::theorem{#theorem-excision title="Excision"}
+Let $Z \subseteq A \subseteq X$ be such that the closure of $Z$ lies in the interior of $A.$ Then for all $n$ the inclusion gives an isomorphism
+
+$$
+H_n(X \setminus Z, A \setminus Z) \cong H_n(X, A).
+$$
+:::
+
+:::proof
+Let $B = X \setminus Z.$ Then $A \setminus Z = A \cap B.$ The interior of $B$ is the complement of the closure of $Z,$ and so the interiors of $A$ and $B$ cover $X.$
+
+The inclusion of $C_n(B)$ in $C_n(A + B)$ gives an isomorphism
+
+$$
+\begin{aligned}
+&C_n(B) / C_n(A \cap B) \\
+&\quad \cong C_n(A + B) / C_n(A),
+\end{aligned}
+$$
+
+because both groups are free with the simplices in $B$ that do not lie in $A$ as a basis. So $H_n(B, A \cap B)$ is the homology of $C_n(A + B) / C_n(A).$
+
+We compare the long exact sequences for $C_n(A) \subseteq C_n(A + B)$ and for $C_n(A) \subseteq C_n(X).$ On $H_n(A)$ we have the identity, and $C_n(A + B) \to C_n(X)$ gives isomorphisms by [](#proposition-small-chains). By the [five lemma](#lemma-five-lemma), the homology of $C_n(A + B) / C_n(A)$ is $H_n(X, A).$
+:::
+
+## Pulling The Rim Together
+
+There is a second way to ignore $A.$ We can make it a single point. For the disc and its rim we know what happens.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={rimToAPointStill.src} />
+  <img
+    src={rimToAPoint.src}
+    alt="A flat disc bends upwards to a bowl. Its rim becomes smaller and smaller, until it is a point and the disc has become a sphere"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A disc becomes a sphere.*
+
+If we pull the rim of a disc together to a point, then we get a sphere. Do we get the same result as with relative homology? Yes, if $A$ lies in $X$ in a reasonable way.
+
+:::definition{title="Good Pair"}
+A pair $(X, A)$ is *good* if $A$ is nonempty and closed, and if there is an open set $V \supseteq A$ and a deformation retraction of $V$ onto $A.$
+:::
+
+For example, $(D^n, S^{n-1})$ is good for $n \geq 1,$ because we can take the disc without its centre for $V.$ In the same way, for a cell complex $X$ and $n \geq 1,$ the pair $(X^n, X^{n-1})$ is good if $X^{n-1} \neq \varnothing.$ We take away the centre of each $n$-cell and push everything outwards. (By the [lemma about homotopies and gluing](post:algebraic-topology-1#lemma-homotopies-and-gluing), this is continuous.)
+
+:::theorem{#theorem-quotients title="Quotients"}
+Let $(X, A)$ be a good pair. Then the quotient map $q \colon X \to X / A$ gives isomorphisms
+
+$$
+\begin{aligned}
+H_n(X, A) &\cong H_n(X / A, A / A) \\
+&\cong \tilde{H}_n(X / A)
+\end{aligned}
+$$
+
+for all $n.$
+:::
+
+:::proof
+Let $V$ be as in the definition. The inclusion $A \to V$ is a homotopy equivalence. We compare the long exact sequences of $(X, A)$ and $(X, V).$ By the [five lemma](#lemma-five-lemma), $H_n(X, A) \to H_n(X, V)$ is an isomorphism. The deformation retraction of $V$ keeps the points of $A$ fixed, and so it gives a deformation retraction of $V / A$ onto the point $A / A.$ Hence $H_n(X / A, A / A) \to H_n(X / A, V / A)$ is an isomorphism, too. Now we look at the diagram
+
+$$
+\footnotesize
+\begin{array}{ccc}
+H_n(X, A) & \to & H_n(X / A, A / A) \\
+\downarrow & & \downarrow \\
+H_n(X, V) & \to & H_n(X / A, V / A) \\
+\uparrow & & \uparrow \\
+H_n(X \setminus A, V \setminus A) & \to & H_n(\tfrac{X}{A} \setminus \tfrac{A}{A}, \tfrac{V}{A} \setminus \tfrac{A}{A})
+\end{array}
+$$
+
+in which the horizontal maps come from $q.$ The two upper vertical maps are isomorphisms, as we have seen. The two lower ones are isomorphisms by [excision](#theorem-excision), because $A$ is closed and $V$ is open. The map at the bottom is an isomorphism because $q$ is a homeomorphism outside of $A.$ So the map at the top is an isomorphism.
+
+For the second isomorphism, we use the long exact sequence of the pair $(X / A, A / A)$ in reduced homology, where all groups of the point $A / A$ are $0.$
+:::
+
+## The Spheres
+
+Now the work is done, and we can collect the fruits. A disc with its rim pulled together is a sphere, and the rim itself is a sphere of one dimension less.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={cutAtTheEquatorStill.src} />
+  <img
+    src={cutAtTheEquator.src}
+    alt="The upper half of a sphere is lifted, and the cut is a circle. Next to it, the upper half of a circle is lifted, and the cut consists of two points. Next to it there are two points"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. From the sphere to the circle, and from the circle to two points.*
+
+So we can go down step by step. From the sphere we come to the circle along which we cut it, and from the circle to the two points at which we cut it. And two points are easy.
+
+:::theorem{#theorem-homology-of-spheres title="The homology of spheres"}
+For $n \geq 0$ we have
+
+$$
+\tilde{H}_k(S^n) \cong \begin{cases} \mathbb{Z} & \text{if } k = n, \\ 0 & \text{otherwise.} \end{cases}
+$$
+:::
+
+:::proof
+The sphere $S^0$ consists of two points. So $H_0(S^0) \cong \mathbb{Z}^2$ and $\tilde{H}_0(S^0) \cong \mathbb{Z},$ and the other groups are $0.$
+
+Let $n \geq 1.$ We have $D^n / S^{n-1} \cong S^n,$ and so $\tilde{H}_k(S^n) \cong H_k(D^n, S^{n-1})$ by [](#theorem-quotients). Since $D^n$ is contractible, $\tilde{H}_k(D^n) = 0$ for all $k.$ So the long exact sequence of the pair says that
+
+$$
+\partial \colon H_k(D^n, S^{n-1}) \to \tilde{H}_{k-1}(S^{n-1})
+$$
+
+is an isomorphism for all $k.$ Together, $\tilde{H}_k(S^n) \cong \tilde{H}_{k-1}(S^{n-1}),$ and the theorem follows by induction.
+:::
+
+Finally we know that $H_1(S^1) \cong \mathbb{Z}.$ The first of our three tools is ready. And we get two famous theorems for free. In [](post:algebraic-topology-4) we proved the first one for the disc $D^2.$
+
+:::theorem{#theorem-brouwer-in-all-dimensions title="Brouwer's fixed point theorem in all dimensions"}
+Let $n \geq 1.$
+
+1. The sphere $S^{n-1}$ is not a retract of $D^n.$
+2. Every continuous map $f \colon D^n \to D^n$ has a fixed point.
+:::
+
+:::proof
+(1) If there were a retraction, then $\tilde{H}_{n-1}(S^{n-1}) \to \tilde{H}_{n-1}(D^n)$ would be injective, as in [](post:algebraic-topology-10#corollary-retracts). But the first group is $\mathbb{Z},$ and the second one is $0.$
+
+(2) Assume that $f(x) \neq x$ for all $x.$ Let $r(x)$ be the point where the ray from $f(x)$ through $x$ leaves the disc. As in [](post:algebraic-topology-4), $r$ is continuous, and $r(x) = x$ for all $x \in S^{n-1}.$ So $r$ is a retraction onto $S^{n-1},$ and this contradicts (1).
+:::
+
+The second one is about dimension. Is $\mathbb{R}^2$ really different from $\mathbb{R}^3$? In [](post:algebraic-topology-1) we could only show that a line is not a plane. We took out a point and counted the pieces. Now we take out a point and look at the homology.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={takeOutAPointStill.src} />
+  <img
+    src={takeOutAPoint.src}
+    alt="On the left, points in a plane without its centre move onto a circle. On the right, points in space without the centre move onto a sphere"
+    width="720"
+    height="344"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. What is left when we take out a point.*
+
+:::theorem{#theorem-invariance-of-dimension title="Invariance of dimension"}
+If $\mathbb{R}^m$ and $\mathbb{R}^n$ are homeomorphic, then $m = n.$
+:::
+
+:::proof
+If one of the numbers is $0,$ then one of the spaces is a point, and so is the other. Let $m, n \geq 1,$ and let $h \colon \mathbb{R}^m \to \mathbb{R}^n$ be a homeomorphism. Then $\mathbb{R}^m \setminus \{0\}$ and $\mathbb{R}^n \setminus \{h(0)\}$ are homeomorphic. These spaces are homotopy equivalent to $S^{m-1}$ and $S^{n-1}.$ So $\tilde{H}_{m-1}(S^{n-1}) \cong \tilde{H}_{m-1}(S^{m-1}) \cong \mathbb{Z},$ and by [](#theorem-homology-of-spheres), $m - 1 = n - 1.$
+:::
+
+This was one of the promises of the very first post. It looks obvious, but there are continuous *surjective* maps from a line onto a plane, and so it cannot be too obvious.
+
+## One Generator For Each Cell
+
+The third tool is about cell complexes. We look at the $n$-skeleton and ignore the $(n-1)$-skeleton.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={pointsComeTogetherStill.src} />
+  <img
+    src={pointsComeTogether.src}
+    alt="A graph with four points and five edges. All points move to the centre, and the edges become five loops that meet in one point"
+    width="720"
+    height="336"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The graph, when all points become one.*
+
+In dimension $1,$ all points come together, and every edge becomes a circle. In dimension $2,$ all points and edges come together, and every disc becomes a sphere. So we get a bouquet of spheres, one for each cell. This means that there should be exactly one copy of $\mathbb{Z}$ for each cell.
+
+:::proposition{#proposition-one-generator-for-each-cell title="One generator for each cell"}
+Let $X$ be a cell complex and $n \geq 0,$ with $X^{-1} = \varnothing.$ Then $H_k(X^n, X^{n-1}) = 0$ for $k \neq n,$ and the characteristic maps give an isomorphism
+
+$$
+\bigoplus_\alpha H_n(D^n_\alpha, S^{n-1}_\alpha) \cong H_n(X^n, X^{n-1}),
+$$
+
+where $\alpha$ runs over all $n$-cells. In particular, $H_n(X^n, X^{n-1})$ is a free abelian group with one basis element for each $n$-cell.
+:::
+
+:::proof
+For $n = 0$ the space $X^0$ is discrete, and we know its homology from [](post:algebraic-topology-10#proposition-path-components). Let $n \geq 1,$ and assume that there is at least one $n$-cell. Let $D$ be the disjoint union of all discs $D^n_\alpha,$ and let $S$ be the union of their boundaries. The characteristic maps form a map of pairs $\Phi \colon (D, S) \to (X^n, X^{n-1}).$ By the definition of a cell complex, it gives a homeomorphism $D / S \to X^n / X^{n-1}.$ Both pairs are good. So by [](#theorem-quotients), $\Phi_*$ is an isomorphism from $H_k(D, S)$ to $H_k(X^n, X^{n-1}).$ The homology of a disjoint union is a direct sum, and $H_k(D^n, S^{n-1}) \cong \tilde{H}_k(S^n)$ is $\mathbb{Z}$ for $k = n$ and $0$ for $k \neq n.$
+:::
+
+## Triangles Give The Right Answer
+
+Now we can pay an old debt. Let $X$ be a $\Delta$-complex. Every simplex of $X$ is also a singular simplex, and in [](post:algebraic-topology-10) we got homomorphisms $H_n^\Delta(X) \to H_n(X).$ We want to show that they are isomorphisms.
+
+By the last proposition, $H_n(X^n, X^{n-1})$ has one copy of $\mathbb{Z}$ for each $n$-simplex. But is the simplex itself a *generator* of this $\mathbb{Z},$ or perhaps only two times a generator? We look at the boundary of the simplex and squeeze all its faces to a point, except for one.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneSideRemainsStill.src} />
+  <img
+    src={oneSideRemains.src}
+    alt="The two golden sides of a triangle become shorter until they are a single point. The green side at the bottom bends until it is a circle"
+    width="720"
+    height="336"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two sides of a triangle shrink to a point.*
+
+The boundary of a triangle is a circle. If we shrink two of its sides to a point, then it is still a circle, and the third side alone goes around it once. So the whole question about the triangle becomes a question about one of its edges. We can go down step by step again.
+
+:::lemma{#lemma-the-simplex-is-a-generator title="The simplex is a generator"}
+The identity map $\Delta^n \to \Delta^n$ is a relative cycle of $(\Delta^n, \partial \Delta^n),$ and its class $a_n$ generates the group $H_n(\Delta^n, \partial \Delta^n) \cong \mathbb{Z}.$ Here, $\partial \Delta^n$ is the union of all proper faces.
+:::
+
+:::proof
+The boundary of the identity consists of the faces, and so it lies in $\partial \Delta^n.$ For $n = 0,$ the group $H_0(\Delta^0)$ is generated by the class of the point.
+
+Let $n \geq 1.$ Let $F$ be the face $[v_1, \ldots, v_n],$ and let $\Lambda$ be the union of all other proper faces of dimension $n - 1.$ They all contain $v_0,$ and so $\Lambda$ can be contracted to $v_0$ along straight lines. We consider
+
+$$
+\begin{aligned}
+&H_n(\Delta^n, \partial \Delta^n) \xrightarrow{\ \partial\ } \tilde{H}_{n-1}(\partial \Delta^n) \\
+&\quad \to H_{n-1}(\partial \Delta^n, \Lambda) \\
+&\quad \leftarrow H_{n-1}(F, \partial F).
+\end{aligned}
+$$
+
+The first map is an isomorphism because $\Delta^n$ is contractible, and the second one because $\Lambda$ is contractible. The third map comes from the inclusion. The pairs $(\partial \Delta^n, \Lambda)$ and $(F, \partial F)$ are good (or $n = 1$ and $\partial F = \varnothing,$ where the statement is clear), and the quotients $\partial \Delta^n / \Lambda$ and $F / \partial F$ are homeomorphic. So the third map is an isomorphism by [](#theorem-quotients).
+
+The first map sends $a_n$ to the class of $\sum_i (-1)^i [v_0, \ldots, \hat{v}_i, \ldots, v_n].$ In $H_{n-1}(\partial \Delta^n, \Lambda),$ all terms with $i \geq 1$ are $0,$ because they lie in $\Lambda.$ What remains is the face $F,$ and this is the image of the class $a_{n-1}$ of $F \cong \Delta^{n-1}.$ By induction, $a_{n-1}$ is a generator, and so $a_n$ is one, too.
+:::
+
+:::theorem{#theorem-simplicial-is-singular title="Simplicial homology is singular homology"}
+Let $X$ be a $\Delta$-complex. Then the homomorphisms $H_n^\Delta(X) \to H_n(X)$ are isomorphisms for all $n.$
+:::
+
+:::proof
+*Finite dimension.* We show the statement for the skeleta $X^k$ by induction on $k.$ For $k = 0$ the space is discrete, and both sides are free on the points for $n = 0,$ and $0$ otherwise.
+
+Let $k \geq 1.$ We define $H_n^\Delta(X^k, X^{k-1})$ as the homology of the quotients $C_n^\Delta(X^k) / C_n^\Delta(X^{k-1}).$ These quotients are $0$ for $n \neq k,$ and for $n = k$ they are free on the $k$-simplices. So $H_n^\Delta(X^k, X^{k-1})$ is $0$ for $n \neq k,$ and it is free on the $k$-simplices for $n = k.$ By [](#proposition-one-generator-for-each-cell) and [](#lemma-the-simplex-is-a-generator), the map
+
+$$
+H_n^\Delta(X^k, X^{k-1}) \to H_n(X^k, X^{k-1})
+$$
+
+is an isomorphism for all $n,$ because it sends the simplex $\sigma$ to $\sigma_*(a_k).$
+
+By [](#theorem-long-exact-sequence), there are long exact sequences for $X^{k-1}, X^k$ and the pair in both theories, and our maps connect them. By induction, the maps for $X^{k-1}$ are isomorphisms, and we have just seen it for the pair. By the [five lemma](#lemma-five-lemma), the maps for $X^k$ are isomorphisms.
+
+*Infinite dimension.* A singular chain consists of finitely many simplices, and their images are compact. So by the [proposition about compact sets](post:algebraic-topology-5#proposition-compact-sets), it lies in some $X^k.$ Let $z$ be a singular $n$-cycle in $X.$ It lies in some $X^k,$ and there it is homologous to a simplicial cycle. So the map is surjective. Let $z$ be a simplicial $n$-cycle with $z = \partial w$ for a singular chain $w.$ Then $w$ lies in some $X^k,$ and we may choose $k$ so large that $z$ does, too. By the first part, $z$ is the boundary of a simplicial chain in $X^k.$ So the map is injective.
+:::
+
+So all calculations from [](post:algebraic-topology-9) are true for the spaces themselves, whatever triangles we choose. The torus has $H_1 \cong \mathbb{Z}^2$ and $H_2 \cong \mathbb{Z},$ and the projective plane has $H_1 \cong \mathbb{Z} / 2.$ And we get one more gift.
+
+:::corollary{#corollary-euler-characteristic title="Euler characteristic"}
+If two finite $\Delta$-complexes are homotopy equivalent, then they have the same Euler characteristic.
+:::
+
+:::proof
+By [](post:algebraic-topology-9#theorem-euler-and-betti), the Euler characteristic is the alternating sum of the ranks of the groups $H_n^\Delta(X) \cong H_n(X),$ and homotopy equivalent spaces have isomorphic homology groups.
+:::
+
+:::takeaway
+The homology of a part, of the whole and of the pair are connected in one long exact sequence. Excision tells us that the inside of the part does not matter. Together they give the homology of all spheres, and they show that triangles always give the right answer.
+:::
+
+## Exercises
+
+:::exercise
+Let $A \subseteq X$ be a point. Show that $H_n(X, A) \cong \tilde{H}_n(X)$ for all $n.$
+:::
+
+:::exercise
+Let $0 \to A \to B \to C \to 0$ be an exact sequence of finitely generated abelian groups. Show that $\operatorname{rank} B = \operatorname{rank} A + \operatorname{rank} C.$ What do you get for a longer exact sequence of finite length?
+:::
+
+:::exercise
+Calculate $H_n(X, A)$ for $X = S^2$ and a set $A$ of $m \geq 1$ points. Which picture belongs to the group $H_1(X, A)$?
+:::
+
+:::exercise
+Let $M$ be the Möbius band, and let $A$ be its boundary circle. Calculate the map $H_1(A) \to H_1(M)$ and the groups $H_n(M, A).$ Which space is $M / A$?
+:::
+
+:::exercise
+Show that $H_1(X, A) = 0$ if $X$ is simply connected and $A$ is path-connected and nonempty. (*Hint*: first show $H_1(X) = 0$ by putting a cycle together from loops, or use a $\Delta$-complex.)
+:::
+
+:::exercise{title="Suspension"}
+Let $X$ be a nonempty space, and let $SX$ be its suspension from [](post:algebraic-topology-5). Show that $\tilde{H}_{n+1}(SX) \cong \tilde{H}_n(X)$ for all $n.$ (*Hint*: the suspension consists of two cones, and a cone is contractible.)
+:::
+
+:::exercise
+Let $(X_\alpha, x_\alpha)$ be good pairs of a space and a point. Show that $\tilde{H}_n \bigl( \bigvee_\alpha X_\alpha \bigr) \cong \bigoplus_\alpha \tilde{H}_n(X_\alpha).$
+:::
+
+:::exercise{title="Local homology"}
+Let $x \in \mathbb{R}^n.$ Show that $H_k(\mathbb{R}^n, \mathbb{R}^n \setminus \{x\})$ is $\mathbb{Z}$ for $k = n$ and $0$ otherwise. Then use excision to show the following: if nonempty open sets $U \subseteq \mathbb{R}^m$ and $V \subseteq \mathbb{R}^n$ are homeomorphic, then $m = n.$
+:::
+
+:::exercise
+Take three half-planes that meet in one common line. Use local homology to show that this space is not homeomorphic to a plane near the line.
+:::
+
+:::exercise
+Give an example of an exact sequence $0 \to \mathbb{Z} \to B \to \mathbb{Z} / 2 \to 0$ with $B \cong \mathbb{Z},$ and another one with $B \cong \mathbb{Z} \oplus \mathbb{Z} / 2.$ So an exact sequence does not always determine the group in the middle.
+:::
+
+## Outlook
+
+Let us go back to the disc whose rim goes around a circle twice. All three tools are ready.
+
+1. The group $H_1(S^1)$ is $\mathbb{Z},$ and more generally $H_n(S^n) \cong \mathbb{Z}.$ So a map $S^n \to S^n$ multiplies by an integer, and this integer will be called its *degree*.
+2. Relative homology allows us to ignore the lower skeleton.
+3. The group $H_n(X^n, X^{n-1})$ has exactly one generator for each $n$-cell.
+
+In the next post we take the groups $H_n(X^n, X^{n-1})$ as our chain groups. The boundary map comes from the long exact sequence, and we will see that it counts how often the rim of a cell goes around the cells below. This is *cellular homology*, the third and last version. For the projective plane, the whole calculation will fit into one line, and the number $2$ will be the degree of a map.
+
+## References
+
+- <span id="hat02">[Hat02]</span> A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002.
