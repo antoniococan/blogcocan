@@ -618,7 +618,10 @@ const ogImage = ogImageUrl
     }
 
     function activate(image) {
-      open(image.currentSrc || image.src, image.alt, image);
+      // An animation that is on also moves in the large picture
+      const isOn = image.closest(".animation.is-on");
+      const src = (isOn && image.dataset.animation) || image.currentSrc;
+      open(src || image.src, image.alt, image);
     }
 
     article.addEventListener("click", e => {

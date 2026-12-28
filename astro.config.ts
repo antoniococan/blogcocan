@@ -2,6 +2,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import remarkDirective from "remark-directive";
 import remarkTheorem from "./src/utils/remarkTheorem.mjs";
+import remarkAnimation from "./src/utils/remarkAnimation.mjs";
 import { checkReferences } from "./src/utils/references.mjs";
 import mermaid from "astro-mermaid";
 
@@ -56,7 +57,12 @@ export default defineConfig({
   markdown: {
     // Deprecated: the theme no longer uses remark-toc or remark-collapse.
     processor: unified({
-      remarkPlugins: [remarkMath, remarkDirective, remarkTheorem],
+      remarkPlugins: [
+        remarkMath,
+        remarkDirective,
+        remarkTheorem,
+        remarkAnimation,
+      ],
       rehypePlugins: [
         rehypeHeadingIds,
         rehypeInlineToc,

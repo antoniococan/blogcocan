@@ -145,6 +145,105 @@
     }
   }
 
+  /* Animations: the buttons stand on the gold line, where other pictures have
+     the diamond. So they never cover the picture. */
+  .app-prose picture.animation.animation {
+    display: grid;
+    position: relative;
+    margin-bottom: 1.3rem;
+
+    > img,
+    > object {
+      grid-area: 1 / 1;
+      justify-self: center;
+    }
+
+    > object {
+      width: 100%;
+      height: auto;
+      opacity: 0;
+      /* A click goes to the still picture, which opens the large one */
+      pointer-events: none;
+    }
+
+    &.is-shown > object {
+      opacity: 1;
+    }
+
+    &.is-shown > img {
+      opacity: 0;
+    }
+
+    &::after {
+      margin-top: 1.35rem;
+    }
+  }
+
+  .app-prose .animation-buttons {
+    display: flex;
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    gap: 0.35rem;
+    padding-inline: 0.6rem;
+    background: var(--background);
+    transform: translate(-50%, 50%);
+
+    button {
+      display: flex;
+      position: relative;
+      align-items: center;
+      gap: 0.4rem;
+      height: 1.9rem;
+      padding: 0 0.8rem;
+      border: 1px solid var(--gold);
+      border-radius: 1rem;
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    /* Larger than it looks, for fingers */
+    button::before {
+      content: "";
+      position: absolute;
+      inset: -8px -3px;
+    }
+
+    @media (hover: hover) {
+      button:hover {
+        background: var(--accent);
+        color: var(--accent-foreground);
+      }
+    }
+
+    button[hidden] {
+      display: none;
+    }
+
+    .animation-reset {
+      padding: 0 0.5rem;
+    }
+
+    svg {
+      width: 0.85rem;
+      height: 0.85rem;
+      fill: currentColor;
+    }
+  }
+
+  @media print {
+    .app-prose .animation-buttons,
+    .app-prose .animation > object {
+      display: none;
+    }
+
+    .app-prose .animation.is-shown > img {
+      opacity: 1;
+    }
+  }
+
   .app-prose :is(picture, p:has(> img:only-child)) + .figure-caption {
     margin: 0 auto 2.4rem;
   }
@@ -165,7 +264,7 @@
   /* Diagrams are drawn on paper, so they keep it in the dark theme. The filter
      turns the bright paper into old parchment. The shadows are the edges of the
      paper. They take no space, so nothing moves when the theme changes. */
-  html[data-theme="dark"] .app-prose img {
+  html[data-theme="dark"] .app-prose :is(img, object) {
     background: #fbf5e6;
     box-shadow:
       0 -5px 0 #fbf5e6,
