@@ -1,103 +1,374 @@
-
 ---
-title: "Motivating Schemes - 4 (In Progress)"
+title: "Motivating Schemes - 4"
+subtitle: "The Two Routes Meet"
 author: "Antonio Cocan"
-pubDatetime: 2026-12-02T23:34:00+02:00
-modDatetime: 2026-12-02T23:35:00+02:00
-description: "Motivating schemes. Part 4."
+pubDatetime: 2026-12-28T21:00:00+02:00
+modDatetime: 2026-12-28T21:00:00+02:00
+description: "Points forget multiplicities and rings remember them: solutions in rings, small arrows, gluing, and what a scheme is."
 tags:
   - mathematics
   - algebraic-geometry
 featured: false
-draft: true
+draft: false
 ---
+
+import arrowRemains from "./motivating-schemes-4-figures/arrow-remains-moving.svg";
+import arrowRemainsStill from "./motivating-schemes-4-figures/arrow-remains.svg";
+import tangentArrows from "./motivating-schemes-4-figures/tangent-arrows-moving.svg";
+import tangentArrowsStill from "./motivating-schemes-4-figures/tangent-arrows.svg";
+import gluedLines from "./motivating-schemes-4-figures/glued-lines-moving.svg";
+import gluedLinesStill from "./motivating-schemes-4-figures/glued-lines.svg";
 
 ## Introduction
 
-## Systems Of Polynomials Over Rings (In Progress)
- 
-We now let $k = A$ be any ring (commutative with multiplicative identity), such as $\mathbb{Z}$. We are then interested in solving a system of equations $f_1, \ldots, f_r \in A[x_1, \ldots, x_n].$ Number theory is full of such systems: Fermat's Last Theorem, for instance, is a statement about the integer solutions of $x^n + y^n = z^n$. We write
- 
+We have come a long way. In [](post:motivating-schemes-1) a point was a tuple of numbers. In [](post:motivating-schemes-2) it became a solution in a larger field, and in [](post:motivating-schemes-3) a solution in any field to which the coefficient ring $R$ has a map. Every time, the points were certain ideals of the coordinate ring $A,$ and at the end they were all the prime ideals. So we have arrived at the set $\operatorname{Spec} A.$
+
+Is this set the geometric object that we were looking for? Let us check our four wishes. We can solve equations over any ring. Ring homomorphisms give maps. General members of families are there, as points whose coordinates are not numbers. But one wish is still open: we wanted to remember **multiplicities**.
+
+In this last part we will see that the set $\operatorname{Spec} A$ forgets them, and that the second route from [](post:motivating-schemes-3), solutions in *rings*, remembers them. In fact, it remembers everything. Then we bring the two routes together, and the notion of a scheme is what comes out.
+
+As before, $R$ is a ring, $f_1, \ldots, f_r \in R[x_1, \ldots, x_n],$ and
+
 $$
-R = A[x_1, \ldots, x_n] / \langle f_1, \ldots, f_r \rangle,
+A = R[x_1, \ldots, x_n] / \langle f_1, \ldots, f_r \rangle.
 $$
- 
-and $\mathbb{V}_A(f_1, \ldots, f_r) \subseteq A^n$ for the set of solutions with coordinates in $A$. As before, however, the set of solutions in $A$ is too naïve a concept to capture the geometry.
 
-**(No solutions in the ring)** Let $A = \mathbb{Z}$ and consider $f(x) = x^2 - 2.$ Then over $\mathbb{Z}$ we have no solutions. Thus $\mathbb{V}_{\mathbb{Z}}(x^2 - 2) = \varnothing.$ Again, the ring $\mathbb{Z}[x] / \langle x^2 - 2 \rangle$ is not the trivial ring $\langle 0 \rangle$ and by Krull's Lemma we have that it contains at least one maximal ideal.
+## What Points Forget
 
-Over $\mathbb{Q}(\sqrt{2}), \mathbb{R}$ or $\mathbb{C}$ we have $\sqrt{2}$ as a solution. Thus although there are no solutions over $\mathbb{Z},$ there are solutions over fields that contain $\mathbb{Z}.$
+Let $k = \mathbb{C}.$ We cut the circle $x^2 + y^2 = 1$ with the horizontal line $y = c.$ The common points satisfy $y = c$ and
 
-This suggests that we should *consider solutions in fields containing the ring*. However, it turns out that this does not suffice since there are fields having solutions to our systems, but do not contain the ring.
+$$
+x^2 = 1 - c^2.
+$$
 
-**(Solutions in a field not containing the ring)** Let $A = \mathbb{Z}$ and consider $f(x) = 5x^2 + 3x + 10.$ Then
+For $c \neq \pm 1$ there are two of them. Now we move the line up to $c = 1.$ The two points come together, and the line becomes a tangent line.
 
-Notice that (for instance using the quadratic formula), the solutions are $\frac{-3 + \sqrt{-191}}{10}$ and $\frac{-3 - \sqrt{-191}}{10}$. Thus over fields like $K = \mathbb{Q}(\sqrt{-191})$ or $K = \mathbb{C},$ we have $\mathbb{V}_{K} = \{ \frac{-3 + \sqrt{-191}}{10}, \frac{-3 - \sqrt{-191}}{10} \}.$
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={arrowRemainsStill.src} />
+  <img
+    src={arrowRemains.src}
+    alt="A horizontal line moves up through a circle until it touches it at the top. The two common points move together. When they have met, one point is left with an arrow on both sides"
+    width="720"
+    height="364"
+    loading="lazy"
+  />
+</picture>
 
-However, we can also consider this system over a finite field such as $\mathbb{Z} / \langle 5 \rangle.$ But then some of the coefficients of $5x^2 + 3x + 10$ reduce modulo $5$ since $5 \equiv 0 \pmod{5}$ and $10 \equiv 0 \pmod{5}.$ In particular, we have that $f(x) = 3x.$ This has solution $0.$
+*Figure. Two points meet, and a direction remains.*
 
-Let us examine how we interpreted the system from $\mathbb{Z}$ to $\mathbb{Z} / \langle 5 \rangle.$
+For $c = 1$ the equation is $x^2 = 0.$ Its solutions in fields are the same as those of the equation $x = 0,$ because in a field $a^2 = 0$ implies $a = 0.$ So the two systems have the same points, namely one. But they should not be the same! The equation $x^2 = 0$ comes from a line that *touches* the circle, and we would like to count its point twice.
 
-Notice something important here: the field $\mathbb{Z} / \langle 5 \rangle$ does not contain a copy of $\mathbb{Z}.$ Rather, there exists a ring homomorphism $\mathbb{Z} \rightarrow \mathbb{Z} / \langle 5 \rangle$ which allows us to change the coefficients of our system when moving from $\mathbb{Z}$ to $\mathbb{Z} / \langle 5 \rangle.$
+The rings know the difference. Look at the dimension of the coordinate rings as vector spaces over $k \colon$
 
-This suggests:
+| System | Ring | Number of points | Dimension |
+|---|---|---|---|
+| $x^2 = 1 - c^2,$ $c \neq \pm 1$ | $k[x] / \langle x^2 - 1 + c^2 \rangle$ | $2$ | $2$ |
+| $x^2 = 0$ | $k[x] / \langle x^2 \rangle$ | $1$ | $2$ |
+| $x = 0$ | $k[x] / \langle x \rangle$ | $1$ | $1$ |
 
-   **We should not restrict ourselves to fields containing $A.$ Instead, we should consider arbitrary fields equipped with a homomorphism from $A.$**
+When the two points meet, the number of points jumps from $2$ to $1.$ The dimension of the ring stays $2.$
 
-:::remark{title="Why not finite ring extensions?"}
+How much does the set of points forget in general? We can say it exactly. An element $f$ of a ring is called *nilpotent* if $f^m = 0$ for some $m \geq 1.$ In a field, only $0$ is nilpotent.
 
-We have seen that over a ground field $k$ (not necessarily algebraically closed), we can look for solutions in finite field extenions $K/k.$ This raises a natural question: Why not do the same thing for an arbitrary ring $A?$ Instead of considering arbitrary fields $K$ equipped with a homomorphism $A \rightarrow K,$ why not consider finite ring extensions $B/A?$
+:::proposition{#proposition-nilpotent-functions title="What vanishes at every point"}
 
-There is indeed a well-developed theory of finite ring extensions. However, the problem is that finite ring extensions only allow us to see solutions whose coordinates are integral over $A.$ There is no reason that all solutions should have this property. In short: not every solution to a system over a ring $A$ is contained in a finite ring extension of $A.$
-
-So then why not consider ring extensions that are not necessarily finite? We could certainly consider arbitrary ring extensions $B/A$, rather than restricting ourselves to fields. In fact, this leads to an even richer perspective: solutions in arbitrary rings allow us to capture families of solutions and infinitesimal information. This is known as the *functor of points view*.s They are two perspectives on the same geometric object. The spectrum gives its underlying points and topology, while the functor of points remembers how the object behaves when tested against arbitrary rings.
-
-However, at this stage, our goal is to generalize the notion of an individual solution from classical algebraic geometry. We therefore consider solutions with coordinates in fields $K$, equipped with a ring homomorphism $A\to K$.
-
-We will see that this choice has a remarkable consequence: two such solutions should be identified precisely when their corresponding homomorphisms have the same kernel, and the resulting equivalence classes are exactly the prime ideals of $R$.
+An element $f \in A$ lies in every prime ideal of $A$ if and only if $f$ is nilpotent.
 
 :::
 
-So perhaps the right thing to do for systems of polynomials over an arbitrary ring $A,$ is to allow any field $K$ together with a ring homomorphism $\varphi \colon A \rightarrow K.$ Then given such a homommorphism we can apply $\varphi$ to the coefficients of our polynomials $f_i \in A[x_1, \ldots, x_n]$ to get a system in $K[x_1, \ldots, x_n]$ instead.
+:::proof
 
-This works because given a ring homomorphism $\varphi \colon A \rightarrow K,$ the universal property of polynomial rings gives a unique ring homomorphism $\widetilde{\varphi} \colon A[x_1, \ldots, x_n] \rightarrow K[x_1, \ldots, x_n]$ that extends $\varphi$ and fixes the variables $x_1, \ldots, x_n.$ Explicitly, the homomorphism $\widetilde{\varphi}$ applies $\varphi$ to the coefficients of a polynomial while leaving the variables unchanged.
+Let $f^m = 0,$ and let $\mathfrak{p}$ be a prime ideal. Then $f^m \in \mathfrak{p},$ and so $f \in \mathfrak{p}.$
 
-More explicitly, if
-
-$$
-f = \sum_{\alpha} a_{\alpha} x^{\alpha} \in A[x_1, \ldots, x_n].
-$$
-
-where $\alpha = (\alpha_1, \ldots, \alpha_n)$ and $x^{\alpha} = x_{1}^{\alpha_{1}} \cdot \ldots \cdot x_{n}^{\alpha_{n}},$ then
-
-$$
-\widetilde{\varphi}(f) = \sum_{\alpha} \varphi(a_{\alpha}) x^{\alpha}.
-$$
-
-Thus, for each $f_i \in A[x_1, \ldots, x_n]$ we obtain a polynomial $\widetilde{\varphi}(f_i) \in K[x_1, \ldots, x_n].$ We can then look for solutions in $K$ to our translated system $\widetilde{\varphi}(f_i).$
-
-:::definition{title="Field-valued solutions"}
-
-Let $A$ be a ring and let $f_1, \ldots, f_r \in A[x_1, \ldots, x_n].$
-
-A *field-valued solution* of the system $f_1 = \ldots = f_r = 0$ is a triple $(K, \varphi, a),$ where $K$ is a field, $\varphi \colon A \rightarrow K$ is a ring homomorphism and $a = (a_1, \ldots, a_n) \in K^n$ is a solution of the system $\widetilde{\varphi}(f_1)(a) = \ldots = \widetilde{\varphi}(f_r)(a) = 0.$
-
-The point $a$ is called a $K-$*valued solution* of the system with respect to $\varphi.$
-
-Two field-valued solutions $(K, \varphi, a)$ and $(K', \varphi', a')$ are said to be *equivalent*, denoted by $(K, \varphi, a) \sim (K', \varphi', a'),$ if for every $f \in A[x_1, \ldots, x_n]$ we have that $\widetilde{\varphi}(f)(a) = 0$ if and only if $\widetilde{\varphi'}(f)(a') = 0.$ We denote the collection of all such triples by
-
-We write $[K, \varphi, a]$ for the equivalence class of $(K, \varphi, a)$ and call such an equivalence class a *point of the system over* $A.$ The collection of all such equivalence classes is denoted by
+Conversely, assume that $f$ is not nilpotent. We look at the ring $A_f = A[y] / \langle fy - 1 \rangle,$ in which $f$ has an inverse. This ring is the localization of $A$ at the powers of $f,$ and an element of $A$ becomes $0$ in it only if it is killed by a power of $f.$ Since $1 \cdot f^m \neq 0$ for all $m,$ we have $1 \neq 0$ in $A_f.$ By [Krull's Lemma](post:motivating-schemes-2#theorem-krulls-lemma), $A_f$ has a maximal ideal $\mathfrak{m},$ and so there is a homomorphism $\chi \colon A \to A_f \to A_f / \mathfrak{m}$ into a field. The element $\chi(f)$ has an inverse, and so it is not $0.$ So $\ker \chi$ is a prime ideal that does not contain $f.$
 
 :::
 
-**Still things to be added in between here**
+So nilpotent elements are invisible for all solutions in fields. The class of $x$ in $k[x] / \langle x^2 \rangle$ is such an element. It is zero at the only point, and still it is not zero.
 
-However, the kernel of a ring homomorphism $\varphi \colon A \rightarrow K$ is a prime ideal and not always a maximal ideal! Hence a ring map gives a prime ideal. The converse is also true:
+## The Second Route
 
-In particular, this means that we need to enlarge the collection of maximal ideals to that of prime ideals!
+In [](post:motivating-schemes-3) we came to a fork. We could look for solutions in fields or in arbitrary rings, and we took the first way. Now we go back to the fork. Fields cannot see nilpotent elements, because they have none. But there are other rings.
 
-## Outlook
+:::definition{title="Ring-valued solutions"}
 
-## Summary
+Let $B$ be a ring. A *solution of the system in* $B$ is a pair $(\varphi, b),$ where $\varphi \colon R \to B$ is a ring homomorphism and $b \in B^n$ satisfies $f_1^{\varphi}(b) = \ldots = f_r^{\varphi}(b) = 0.$
+
+:::
+
+The first step of the old theory works here as well. It has worked in every part of this series.
+
+:::theorem{#theorem-solutions-in-rings title="Solutions are homomorphisms"}
+
+Let $B$ be a ring. The map that sends $(\varphi, b)$ to the homomorphism $\bar g \mapsto g^{\varphi}(b)$ is a bijection between the solutions of the system in $B$ and the ring homomorphisms $A \to B.$ The inverse sends $\chi$ to $(\chi \circ \iota, (\chi(\bar x_1), \ldots, \chi(\bar x_n))).$
+
+:::
+
+:::proof
+
+Look at the proofs in [](post:motivating-schemes-3), up to [](post:motivating-schemes-3#proposition-solutions-and-homomorphisms). They only use that $K$ is a ring, and so they hold with $B$ instead of $K.$
+
+:::
+
+What do such solutions look like? In [](post:motivating-schemes-3) we saw that they need not be single points. Here are three kinds.
+
+**Several points at once.** A solution in a product $B \times C$ is the same as a solution in $B$ together with a solution in $C.$
+
+**Whole families.** The parabola $y = x^2$ over $\mathbb{Q}$ has the solution $(t, t^2)$ in the ring $\mathbb{Q}[t].$ For every number $c$ we have the homomorphism $\mathbb{Q}[t] \to \mathbb{Q}$ with $t \mapsto c,$ and it makes the point $(c, c^2)$ out of this solution.
+
+**More precise solutions.** The equation $x^2 + 1 = 0$ has the solution $2$ modulo $5.$ In the ring $\mathbb{Z} / 25$ it has the solution $7,$ because $7^2 + 1 = 50.$ And $7$ is again $2$ modulo $5.$ So we have found the solution $2$ with one more digit. The next digit gives $57$ modulo $125,$ because $57^2 + 1 = 3250 = 26 \cdot 125.$
+
+The last example looks like a decimal expansion: a point, and then a small correction. The same thing exists in geometry.
+
+## Small Arrows
+
+We need a ring with an element that is so small that its square is zero.
+
+:::definition{title="Dual numbers"}
+
+Let $k$ be a field. The ring of *dual numbers* over $k$ is $k[\varepsilon] = k[e] / \langle e^2 \rangle,$ where $\varepsilon$ is the class of $e.$ Its elements are $a + v \varepsilon$ with $a, v \in k,$ and $\varepsilon^2 = 0.$
+
+:::
+
+Now look at the two equations that had the same points.
+
+- The equation $x = 0$ has only the solution $0$ in $k[\varepsilon].$
+- The equation $x^2 = 0$ has the solutions $v \varepsilon$ for all $v \in k,$ because $(v \varepsilon)^2 = 0.$
+
+So the dual numbers see the difference that no field can see! But what is the solution $v \varepsilon?$ It is not a new point. If we put $\varepsilon = 0,$ it becomes the old point $0.$ It is the point $0$ together with a *direction* $v.$ The next proposition says that this is always so.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={tangentArrowsStill.src} />
+  <img
+    src={tangentArrows.src}
+    alt="On the left a point with a tangent arrow runs around a circle. On the right an arrow turns around the crossing of two lines and can point in every direction"
+    width="720"
+    height="330"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Points with small arrows on $x^2 + y^2 = 1$ and on $xy = 0.$*
+
+:::proposition{#proposition-dual-numbers title="Solutions in the dual numbers"}
+
+Let $f_1, \ldots, f_r \in k[x_1, \ldots, x_n],$ and let $a, v \in k^n.$ Then $a + v\varepsilon = (a_1 + v_1 \varepsilon, \ldots, a_n + v_n \varepsilon)$ is a solution of the system in $k[\varepsilon]$ if and only if $a$ is a solution in $k$ and
+
+$$
+\sum_{i=1}^n \frac{\partial f_j}{\partial x_i}(a) \, v_i = 0 \quad \text{for } j = 1, \ldots, r.
+$$
+
+:::
+
+:::proof
+
+We claim that for every polynomial $f \in k[x_1, \ldots, x_n]$
+
+$$
+f(a + v \varepsilon) = f(a) + \varepsilon \sum_{i=1}^n \frac{\partial f}{\partial x_i}(a) \, v_i.
+$$
+
+Both sides are $k$-linear in $f,$ and so it is enough to look at monomials. The formula is clear for $f = 1$ and for $f = x_i.$ If it holds for $f$ and for $g,$ then we multiply the two expressions. Because $\varepsilon^2 = 0,$ we get $f(a) g(a)$ plus $\varepsilon$ times
+
+$$
+\sum_{i=1}^n \Bigl( f \frac{\partial g}{\partial x_i} + g \frac{\partial f}{\partial x_i} \Bigr)(a) \, v_i,
+$$
+
+and by the product rule this is the formula for $fg.$ So it holds for all monomials. An element $c + d \varepsilon$ is zero if and only if $c = 0$ and $d = 0,$ and the proposition follows.
+
+:::
+
+The equations for $v$ are the equations of the *tangent space* at $a.$ So a solution in the dual numbers is a point together with a tangent vector. We never spoke of limits or of the real numbers, and so we now have tangent vectors over every field, even over $\mathbb{F}_2.$
+
+For the circle $x^2 + y^2 = 1$ at $(a, b),$ the condition is $2 (a v_1 + b v_2) = 0.$ If $2 \neq 0$ in $k,$ then $v$ is perpendicular to the radius. For the crossing $xy = 0$ at the origin, the condition is $0 = 0,$ and every $v$ is allowed. This is how the dual numbers see a singular point. And for $x^2 = 0$ the condition is again $0 = 0.$ The two points of the circle have met, but the arrow between them has survived.
+
+:::remark{title="The third wish"}
+
+The third wish is fulfilled if we do not throw away the ring. The point of $k[x] / \langle x^2 \rangle$ is a point with a small arrow attached, and this is what "multiplicity two" looks like here.
+
+:::
+
+## The Solutions Know The Ring
+
+How much do solutions in rings remember? Everything! If we know the solutions of a system in *all* rings, and we know how they change when we go from one ring to another, then we know the coordinate ring $A.$
+
+The reason is very short. Among all solutions there is a special one. It lives in the ring $A$ itself, and it is $(\bar x_1, \ldots, \bar x_n).$ As a homomorphism $A \to A$ it is the identity. We have met it on the first pages of [](post:motivating-schemes-1), as the solution about which we know nothing except for the equations. The view that a geometric object *is* the collection of its solutions in all rings is called the *functor of points*, see Chapter VI of [[EH00]](#eh00). Every other solution $\chi \colon A \to B$ is made from this one by applying $\chi$ to its coordinates.
+
+Let $A$ and $A'$ be the coordinate rings of two systems. Suppose that for every ring $B$ we have a map
+
+$$
+\eta_B \colon \operatorname{Hom}(A', B) \to \operatorname{Hom}(A, B)
+$$
+
+that makes solutions of the first system out of solutions of the second. We call the family $\eta$ *natural* if it is compatible with changing the ring, that is, if
+
+$$
+\eta_C(\psi \circ \chi) = \psi \circ \eta_B(\chi)
+$$
+
+for all homomorphisms $\chi \colon A' \to B$ and $\psi \colon B \to C.$ For example, a formula with polynomials always gives a natural family.
+
+:::theorem{#theorem-yoneda title="Yoneda's Lemma for rings"}
+
+Let $\eta$ be a natural family as above.
+
+1. There is exactly one ring homomorphism $\varphi \colon A \to A'$ with $\eta_B(\chi) = \chi \circ \varphi$ for all $B$ and all $\chi \colon A' \to B.$
+2. If all maps $\eta_B$ are bijections, then $\varphi$ is an isomorphism.
+
+:::
+
+:::proof
+
+(1) If there is such a $\varphi,$ then we take $B = A'$ and $\chi = \operatorname{id}$ and get $\varphi = \eta_{A'}(\operatorname{id}).$ So there is at most one. Now we define $\varphi$ by this formula. For $\chi \colon A' \to B$ we use that $\eta$ is natural and get
+
+$$
+\begin{aligned}
+\eta_B(\chi) &= \eta_B(\chi \circ \operatorname{id}) \\
+&= \chi \circ \eta_{A'}(\operatorname{id}) = \chi \circ \varphi.
+\end{aligned}
+$$
+
+(2) Let all $\eta_B$ be bijections. Then there is a $\chi \colon A' \to A$ with $\eta_A(\chi) = \operatorname{id}_A,$ which means that $\chi \circ \varphi = \operatorname{id}_A.$ Moreover,
+
+$$
+\begin{aligned}
+\eta_{A'}(\varphi \circ \chi) &= \varphi \circ \chi \circ \varphi \\
+&= \varphi = \eta_{A'}(\operatorname{id}_{A'}).
+\end{aligned}
+$$
+
+Since $\eta_{A'}$ is injective, $\varphi \circ \chi = \operatorname{id}_{A'}.$ So $\varphi$ is an isomorphism.
+
+:::
+
+This tells us two things. First, a system "up to change of variables" is the same thing as its ring. We have not lost anything when we replaced equations by rings. Second, a map from the solutions of one system to the solutions of another is the same as a ring homomorphism in the *reverse* direction. In [](post:motivating-schemes-1) we saw how a homomorphism gives a map. Now we know that there are no other natural maps.
+
+## The Two Routes Meet
+
+Let us compare what we have.
+
+| | Solutions in fields | Solutions in rings |
+|---|---|---|
+| What we get | the set $\operatorname{Spec} A$ | the ring $A$ |
+| Good for | points, pictures, geometry | multiplicities, directions, families |
+| What is missing | nilpotent elements | the points |
+
+Each route has what the other one lacks. So the geometric object should be *both*: the space $\operatorname{Spec} A$ together with the ring $A.$ But how do they belong together? The answer is a very old idea. The elements of $A$ are the *functions* on the space.
+
+For an element $f \in A$ and a point $\mathfrak{p} \in \operatorname{Spec} A,$ the *value* $f(\mathfrak{p})$ is the class of $f$ in the residue field $\kappa(\mathfrak{p}).$ If $\mathfrak{p}$ is the point of a solution $a,$ then this is nothing but $f(a).$ The function vanishes at $\mathfrak{p}$ if and only if $f \in \mathfrak{p}.$
+
+For example, the number $15$ is a function on $\operatorname{Spec} \mathbb{Z}.$ Its value at the point $\langle 7 \rangle$ is $1 \in \mathbb{F}_7.$ It has zeros at $\langle 3 \rangle$ and at $\langle 5 \rangle.$ To factor a number means to find its zeros!
+
+There is one thing to get used to. A function in this sense is *not* determined by its values. By [](#proposition-nilpotent-functions), a function with the value $0$ at every point need not be $0.$ It is only nilpotent. This is no accident. It is precisely the multiplicity that the points forget. So we cannot reconstruct the functions from the space, and we have to carry them along.
+
+## Gluing
+
+Are we done? Is a geometric object a pair $(\operatorname{Spec} A, A)?$ These objects are called *affine schemes*, and they contain all systems of polynomial equations over all rings. One last step is missing, because some of the most important spaces do not come from a single ring.
+
+We know one from [](post:intro-algebraic-geometry-0). Two parallel lines should meet in a point at infinity, and so we want to add one point to the line. We can do this with two copies of the line. One has the coordinate $t,$ the other has the coordinate $s.$ We glue them outside of the two origins by the rule $s = 1/t.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={gluedLinesStill.src} />
+  <img
+    src={gluedLines.src}
+    alt="Two parallel lines are bent until they lie on top of each other and form a circle. Dashed lines connect the points that are glued"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The projective line, made from two lines.*
+
+In the picture, every point of one line lies on a point of the other. Only the two origins have no partner. The origin of the second line is the point at infinity of the first, because $s$ goes to $0$ when $t$ becomes large. The result is the *projective line* $\mathbb{P}^1.$
+
+:::proposition{title="The projective line has few functions"}
+
+Let $k$ be a field. Suppose that a polynomial $f \in k[t]$ and a polynomial $g \in k[s]$ agree on the glued part, that is, $f(t) = g(1/t)$ in $k[t, 1/t].$ Then $f$ and $g$ are the same constant.
+
+:::
+
+:::proof
+
+In $k[t, 1/t]$ the powers $t^m$ with $m \in \mathbb{Z}$ are linearly independent over $k.$ On the left there are only powers with $m \geq 0,$ and on the right only powers with $m \leq 0.$ So only the power $m = 0$ can occur.
+
+:::
+
+So the ring of all functions on $\mathbb{P}^1$ is just $k,$ and the ring $k$ has only one prime ideal. It knows nothing about the projective line! This is why it is not enough to remember one ring for the whole space. We have to remember a ring of functions for *every open piece* of the space, and how these rings fit together. On one line it is $k[t],$ on the other $k[s],$ and on the common part $k[t, 1/t].$ Such a system of rings is called a *sheaf*.
+
+Now we can say what a scheme is.
+
+:::takeaway
+
+A *scheme* is a space together with a ring of functions on every open part, such that around every point it looks like $\operatorname{Spec} A$ for some ring $A.$
+
+:::
+
+This is not yet a definition. (The precise one is in every book on the subject, for example in [[Har77]](#har77), [[GW20]](#gw20) and [[EH00]](#eh00).) We have to say what "open" means for prime ideals, what the functions on an open part are, and what "looks like" means. But nothing in it should come as a surprise any more.
+
+## The Four Wishes
+
+Let us look back at the four wishes from the beginning.
+
+| Wish | What it forced on us |
+|---|---|
+| Solve equations over any field and ring | a point is a solution in some field, up to equivalence, and this is a prime ideal |
+| Ring homomorphisms give maps | *all* prime ideals, not only the maximal ones |
+| Remember multiplicities | remember the ring of functions, with its nilpotent elements |
+| Study families | generic points, whose coordinates are not numbers, and solutions in rings |
+
+We never wanted to generalize for its own sake. We only asked what a solution of a system of polynomial equations is, and we did not accept any answer that fails for $\mathbb{Q},$ for $\mathbb{Z},$ for a tangent line or for a family.
+
+The series *Schemes* now builds what we have found, step by step. In [](post:schemes-1) we study the set $\operatorname{Spec} A$ and its maps, with many examples. In [](post:schemes-2) it becomes a topological space, in [](post:schemes-3) it gets its functions, and in [](post:schemes-4) the pieces are glued to schemes.
 
 ## Exercises
+
+:::exercise
+
+Find all solutions of $x^2 = x$ in $k[\varepsilon].$ Why do the points $0$ and $1$ have no small arrows?
+
+:::
+
+:::exercise
+
+Find all solutions of $x^2 = 0$ in $\mathbb{Z} / 8$ and of $x^2 = -1$ in $\mathbb{Z} / 4$ and $\mathbb{Z} / 125.$
+
+:::
+
+:::exercise
+
+We cut the parabola $y = x^2$ with the line $y = 2cx - c^2.$ Find the coordinate ring of the intersection, its points and its dimension over $k.$
+
+:::
+
+:::exercise
+
+Use [](#proposition-dual-numbers) to find the tangent vectors to the cusp $y^2 = x^3$ at every point $(a^2, a^3)$ over $\mathbb{C}.$ What is special at the origin?
+
+:::
+
+:::exercise
+
+Consider the function $x$ on $\operatorname{Spec} A$ for $A = \mathbb{Z}[x] / \langle x^2 + 1 \rangle.$ What are its values at the points over $2,$ over $3$ and over $5?$
+
+:::
+
+:::exercise
+
+Solutions of the equation $xy = 1$ in a ring $B$ correspond to the units of $B.$ Show this. Which natural map belongs to the homomorphism $\mathbb{Z}[t] \to \mathbb{Z}[x, y] / \langle xy - 1 \rangle$ with $t \mapsto \bar x?$ Is it injective for every $B?$ Is it surjective?
+
+:::
+
+:::exercise
+
+Show that $n$ is nilpotent in $\mathbb{Z} / m$ if and only if every prime factor of $m$ divides $n,$ once with the definition and once with [](#proposition-nilpotent-functions).
+
+:::
+
+## References
+
+- <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
+- <span id="gw20">[GW20]</span> U. Görtz and T. Wedhorn, *Algebraic Geometry I: Schemes*, 2nd edition, Springer Spektrum, 2020.
+- <span id="har77">[Har77]</span> R. Hartshorne, *Algebraic Geometry*, Graduate Texts in Mathematics 52, Springer, 1977.
+- <span id="rei95">[Rei95]</span> M. Reid, *Undergraduate Commutative Algebra*, London Mathematical Society Student Texts 29, Cambridge University Press, 1995.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025.
