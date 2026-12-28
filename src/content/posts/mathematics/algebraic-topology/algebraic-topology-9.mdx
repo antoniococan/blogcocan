@@ -1,0 +1,613 @@
+---
+title: "Algebraic Topology - 9"
+subtitle: "Simplicial Homology"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T23:50:00+02:00
+description: "Spaces made of triangles, boundaries without boundaries, and how to calculate holes of every dimension."
+tags:
+  - mathematics
+  - algebraic-topology
+featured: false
+draft: false
+---
+
+import threeLoops from "./algebraic-topology-9-figures/three-loops-one-sum-moving.svg";
+import threeLoopsStill from "./algebraic-topology-9-figures/three-loops-one-sum.svg";
+import simplicesGrow from "./algebraic-topology-9-figures/simplices-grow-moving.svg";
+import simplicesGrowStill from "./algebraic-topology-9-figures/simplices-grow.svg";
+import twoTriangles from "./algebraic-topology-9-figures/two-triangles-one-torus-moving.svg";
+import twoTrianglesStill from "./algebraic-topology-9-figures/two-triangles-one-torus.svg";
+import aroundATriangle from "./algebraic-topology-9-figures/around-a-triangle-moving.svg";
+import aroundATriangleStill from "./algebraic-topology-9-figures/around-a-triangle.svg";
+import oppositeDirections from "./algebraic-topology-9-figures/opposite-directions-moving.svg";
+import oppositeDirectionsStill from "./algebraic-topology-9-figures/opposite-directions.svg";
+import overTheTriangles from "./algebraic-topology-9-figures/over-the-triangles-moving.svg";
+import overTheTrianglesStill from "./algebraic-topology-9-figures/over-the-triangles.svg";
+import twiceAround from "./algebraic-topology-9-figures/twice-around-moving.svg";
+import twiceAroundStill from "./algebraic-topology-9-figures/twice-around.svg";
+import blownUp from "./algebraic-topology-9-figures/blown-up-moving.svg";
+import blownUpStill from "./algebraic-topology-9-figures/blown-up.svg";
+import aConeOfTriangles from "./algebraic-topology-9-figures/a-cone-of-triangles-moving.svg";
+import aConeOfTrianglesStill from "./algebraic-topology-9-figures/a-cone-of-triangles.svg";
+import pairsDisappear from "./algebraic-topology-9-figures/pairs-disappear-moving.svg";
+import pairsDisappearStill from "./algebraic-topology-9-figures/pairs-disappear.svg";
+import finerAndFiner from "./algebraic-topology-9-figures/finer-and-finer-moving.svg";
+import finerAndFinerStill from "./algebraic-topology-9-figures/finer-and-finer.svg";
+
+## Introduction
+
+The first chapter of this series was about loops. With loops we have found the hole of the circle and the holes of a torus. But the hole of the sphere $S^2$ was invisible for us, because on a sphere every loop can be pulled together. In this post we begin the second chapter, about *homology*. It finds the holes of every dimension, and it gives us *abelian* groups, which are much easier to work with.
+
+The idea comes from [](post:algebraic-topology-0): a hole is something closed that is not the edge of anything. We now make this precise in the most concrete way there is. We build our spaces from triangles, and then everything is a matter of counting.
+
+In this post we do the following:
+
+- We build spaces from points, edges, triangles and tetrahedra.
+- We define the boundary of a figure and show that a boundary has no boundary.
+- We define the homology groups and calculate them for the torus, the projective plane and all spheres.
+- We understand why the Euler characteristic is an alternating sum.
+- We see how to calculate homology with matrices.
+
+We follow [[Hat02]](#hat02), Section 2.1. The calculations with matrices are explained in detail in Chapter 1 of [[Mun84]](#mun84).
+
+## Adding Loops
+
+We begin with a graph that has two points and three edges $a, b, c,$ all with an arrow from left to right.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeLoopsStill.src} />
+  <img
+    src={threeLoops.src}
+    alt="A graph with two points and three edges a, b and c between them. A point walks over a and back over b, then over b and back over c, then over a and back over c"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Three loops, written as sums of edges.*
+
+If we walk over $a$ and back over $b,$ then we write $a - b.$ The minus sign says that we walk against the arrow. In the same way we get the loops $b - c$ and $a - c.$ And now something very simple happens:
+
+$$
+(a - b) + (b - c) = a - c.
+$$
+
+One loop is the sum of the other two. So there are three loops that we can see, but only two of them are independent. We have found *two* holes.
+
+What have we done here? We have forgotten where a loop begins and in which order we walk. We have only counted how often we use every edge, and in which direction. So a loop is now a sum of edges, and we can add loops like vectors.
+
+But not every sum of edges is a loop. The edge $a$ alone is not closed, because it begins at one point and ends at another. How can we see from the *numbers* whether a sum is closed? At every point, the walk must come in as often as it goes out. If $p$ is the left point and $q$ is the right one, then we say that each of the three edges has the *boundary* $q - p.$ The sum $n_1 a + n_2 b + n_3 c$ has the boundary $(n_1 + n_2 + n_3)(q - p),$ and it is closed if and only if $n_1 + n_2 + n_3 = 0.$
+
+This is the whole plan. For holes of higher dimension we need more than edges.
+
+## Triangles In Every Dimension
+
+The simplest figures are those that we get by adding one point at a time.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={simplicesGrowStill.src} />
+  <img
+    src={simplicesGrow.src}
+    alt="A point, a segment, a triangle and a tetrahedron. The last three grow when one new point moves away from the figure before"
+    width="720"
+    height="318"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Simplices of dimension $0,$ $1,$ $2$ and $3.$*
+
+From a point we get a segment, from a segment a triangle, and from a triangle a tetrahedron. In each step we take a new point outside and connect it with everything that we have.
+
+:::definition{title="Simplex"}
+Let $v_0, \ldots, v_n \in \mathbb{R}^m$ be points such that the vectors $v_1 - v_0, \ldots, v_n - v_0$ are linearly independent. The $n$-*simplex* with the *vertices* $v_0, \ldots, v_n$ is written as $[v_0, \ldots, v_n],$ and it is the set
+
+$$
+\Bigl\{ \sum_{i=0}^n t_i v_i : t_i \geq 0, \; \sum_{i=0}^n t_i = 1 \Bigr\}.
+$$
+
+The order of the vertices is part of the simplex. The *standard simplex* $\Delta^n$ is the simplex whose vertices are the unit vectors $e_0, \ldots, e_n$ of $\mathbb{R}^{n+1}.$
+:::
+
+The numbers $t_i$ are determined by the point, and so there is exactly one affine map from $\Delta^n$ to $[v_0, \ldots, v_n]$ that keeps the order of the vertices, namely $e_i \mapsto v_i.$ In this sense, all $n$-simplices are the same.
+
+If we leave out one vertex, then we get a simplex with one dimension less. This is a *face* of the simplex. We write a hat over the vertex that is missing, so the faces of $[v_0, \ldots, v_n]$ are
+
+$$
+[v_0, \ldots, \hat{v}_i, \ldots, v_n] \quad \text{for } i = 0, \ldots, n.
+$$
+
+The vertices of a face keep their order. For an edge $[v_0, v_1],$ we draw the order as an arrow from $v_0$ to $v_1.$ So the order of the vertices gives an arrow to every edge of a simplex, always from the earlier vertex to the later one.
+
+## Building With Triangles
+
+Now we glue simplices together, face to face. In [](post:algebraic-topology-5) we made the torus from a square. We cut the square along a diagonal and get two triangles.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoTrianglesStill.src} />
+  <img
+    src={twoTriangles.src}
+    alt="A square is cut along its diagonal into two triangles, which move apart and come back together. Next to it is a torus with the three edges a, b and c drawn on it"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The torus, made of two triangles.*
+
+Edges with the same letter are glued together, and the arrows must agree. All corners become the same point. So the torus consists of one point, three edges $a, b, c$ and two triangles. We must only be careful that the arrows on each triangle come from an order of its vertices. This is true here: every triangle has a first vertex, from which two arrows go out, and a last vertex, at which two arrows arrive.
+
+:::definition{title="Delta-Complex"}
+A $\Delta$-*complex* is a cell complex $X$ in which every $n$-cell has a characteristic map $\sigma \colon \Delta^n \to X$ with the following property. For every face of $\Delta^n,$ the restriction of $\sigma$ to this face is the characteristic map of an $(n-1)$-cell. Here we identify the face with $\Delta^{n-1}$ by the affine map that keeps the order of the vertices.
+
+The maps $\sigma$ are called the $n$-*simplices* of $X.$
+:::
+
+This makes sense because $\Delta^n$ is homeomorphic to the disc $D^n.$ In a general cell complex, the boundary of a disc can go anywhere. Here it has to follow the pattern exactly. The price is that we need more cells. The reward is that we can read everything from a finite list: which edges belong to which triangle.
+
+A triangle whose arrows go around in a circle is *not* allowed, because no order of the vertices gives such arrows.
+
+:::example{#example-three-surfaces title="Three spaces"}
+1. A circle: one vertex $v$ and one edge $a$ that begins and ends at $v.$
+2. The torus: one vertex, the edges $a, b, c$ and two triangles $U$ and $L.$ In both triangles, $c$ goes from the first to the last vertex. In $L$ we go there over $a$ and then $b,$ and in $U$ over $b$ and then $a.$
+3. The projective plane: a square in which opposite points of the boundary are glued, cut along a diagonal. There are two vertices $p$ and $q,$ two edges $a$ and $b$ from $p$ to $q,$ and the diagonal $c$ from $p$ to $p.$ The two triangles are $U$ with the edges $c,$ $b,$ $a$ and $L$ with the edges $c,$ $a,$ $b.$ In $U,$ the edge $a$ goes from the first to the last vertex, and in $L$ it is $b.$
+:::
+
+## The Boundary
+
+What is the boundary of a triangle? We walk around it once and write down what we meet.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aroundATriangleStill.src} />
+  <img
+    src={aroundATriangle.src}
+    alt="A point walks around a triangle with the corners 0, 1 and 2. Two of the arrows point in its direction and one points against it"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A walk around a triangle.*
+
+From $v_0$ to $v_1$ and from $v_1$ to $v_2$ we walk with the arrows. On the way back from $v_2$ to $v_0$ we walk *against* the arrow, because the arrow goes from the earlier vertex to the later one. So the boundary of the triangle should be
+
+$$
+[v_1, v_2] - [v_0, v_2] + [v_0, v_1].
+$$
+
+Look at the vertices that are missing: $v_0$ with the sign $+,$ then $v_1$ with $-,$ then $v_2$ with $+.$ For an edge we have the same pattern. Its boundary is $[v_1] - [v_0],$ the end minus the beginning. So we have found the general rule.
+
+:::definition{title="Chains And Boundary"}
+Let $X$ be a $\Delta$-complex. The group $C_n(X)$ of $n$-*chains* is the free abelian group whose basis is the set of all $n$-simplices of $X.$ So an $n$-chain is a finite sum $\sum_j m_j \sigma_j$ with $m_j \in \mathbb{Z}.$ For $n < 0$ we put $C_n(X) = 0.$
+
+The *boundary map* $\partial_n \colon C_n(X) \to C_{n-1}(X)$ is the homomorphism with
+
+$$
+\partial_n(\sigma) = \sum_{i=0}^n (-1)^i \, \sigma|_{[v_0, \ldots, \hat{v}_i, \ldots, v_n]}
+$$
+
+for every $n$-simplex $\sigma,$ where $v_0, \ldots, v_n$ are the vertices of $\Delta^n.$ We put $\partial_0 = 0.$
+:::
+
+By the definition of a $\Delta$-complex, each restriction is an $(n-1)$-simplex of $X,$ and so the formula makes sense. A negative number means that we use a simplex in the opposite direction.
+
+:::example{title="Boundaries on the torus"}
+On the torus, all edges begin and end at the same vertex. So $\partial a = \partial b = \partial c = 0.$ For the triangles, the edge from the first to the last vertex gets the minus sign, and this is $c.$ So
+
+$$
+\partial U = a + b - c, \quad \partial L = a + b - c.
+$$
+:::
+
+## A Boundary Has No Boundary
+
+The boundary of a triangle is a closed walk. So it has no boundary itself. What happens one dimension higher? The boundary of a tetrahedron consists of four triangles. Each of them has a boundary, and we walk around all four at the same time, always seen from outside in the same direction.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oppositeDirectionsStill.src} />
+  <img
+    src={oppositeDirections.src}
+    alt="The four triangles of a tetrahedron move apart and come together. A point runs around each of them. Where two triangles meet, their two points run in opposite directions"
+    width="720"
+    height="358"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Four triangles, and a walk around each of them.*
+
+When we put the triangles together, every edge belongs to exactly two of them, and the two walks go in opposite directions. So on each edge they cancel. The sum of all four boundaries is zero.
+
+This is the most important fact of the whole chapter, and the signs in our definition are made for it.
+
+:::theorem{#theorem-a-boundary-has-no-boundary title="A boundary has no boundary"}
+For every $n,$ the composition
+
+$$
+C_n(X) \xrightarrow{\ \partial_n\ } C_{n-1}(X) \xrightarrow{\ \partial_{n-1}\ } C_{n-2}(X)
+$$
+
+is zero.
+:::
+
+:::proof
+It is enough to look at one $n$-simplex $\sigma$ with $n \geq 2.$ In $\partial_{n-1} \partial_n \sigma$ we leave out two vertices, one after the other. Let $i < j.$ We write $\sigma_{ij}$ for the restriction of $\sigma$ to the simplex without $v_i$ and $v_j.$ It occurs exactly twice.
+
+- We first leave out $v_j$ with the sign $(-1)^j$ and then $v_i.$ Since $i < j,$ the vertex $v_i$ still has the position $i.$ The sign is $(-1)^{i + j}.$
+- We first leave out $v_i$ with the sign $(-1)^i$ and then $v_j.$ Now a vertex before $v_j$ is missing, and so $v_j$ has the position $j - 1.$ The sign is $(-1)^{i + j - 1}.$
+
+The two signs are opposite, and everything cancels.
+:::
+
+## Closed, But Not A Boundary
+
+Now we can say what a hole is.
+
+:::definition{title="Cycles And Boundaries"}
+A chain $z \in C_n(X)$ with $\partial_n z = 0$ is an $n$-*cycle*. A chain of the form $\partial_{n+1} w$ with $w \in C_{n+1}(X)$ is an $n$-*boundary*.
+:::
+
+By [](#theorem-a-boundary-has-no-boundary), every boundary is a cycle. A hole is a reason why the converse fails: a cycle that is not a boundary. But we should not count the same hole twice. Look at a ring made of triangles.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={overTheTrianglesStill.src} />
+  <img
+    src={overTheTriangles.src}
+    alt="A ring made of sixteen triangles. A loop begins at the inner edge and moves over one triangle after the other until it is at the outer edge"
+    width="720"
+    height="358"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A loop moves through a ring of triangles.*
+
+In every step, the loop jumps over one triangle, and so it changes by the boundary of this triangle. At the beginning it is the inner polygon, and at the end it is the outer one. The two loops go around the same hole. Their difference is the boundary of the whole ring, that is, of the sum of all its triangles with suitable signs. So two cycles should be the same for us if their difference is a boundary.
+
+:::definition{#definition-simplicial-homology title="Simplicial Homology"}
+Let $X$ be a $\Delta$-complex. The $n$-th *simplicial homology group* of $X$ is the quotient
+
+$$
+H_n(X) = \ker \partial_n \, / \operatorname{im} \partial_{n+1}.
+$$
+
+The class of a cycle $z$ is written as $[z].$ Two cycles with the same class are called *homologous*.
+:::
+
+So $H_n(X)$ is an abelian group. It is zero if and only if every $n$-cycle is a boundary. If $X$ has no simplices of dimension $n,$ then of course $H_n(X) = 0.$
+
+Compare this with the fundamental group. There, two loops are the same if one can be *moved* into the other, and we had to work hard to show that some loop could not be moved. Here, we only have to solve linear equations.
+
+## First Calculations
+
+**The circle.** With one vertex $v$ and one edge $a$ we have $\partial a = v - v = 0.$ So there are no boundaries except for $0,$ and
+
+$$
+H_0(S^1) \cong \mathbb{Z}, \quad H_1(S^1) \cong \mathbb{Z}.
+$$
+
+**The torus.** Here $\partial a = \partial b = \partial c = 0$ and $\partial U = \partial L = a + b - c.$
+
+- Every edge is a cycle, and so $H_1$ is the group $\mathbb{Z} a \oplus \mathbb{Z} b \oplus \mathbb{Z} c$ divided by $a + b - c.$ In the quotient, $c = a + b,$ and so $H_1 \cong \mathbb{Z}^2$ with the basis $[a], [b].$
+- We have $\partial(m U + n L) = (m + n)(a + b - c).$ This is $0$ if and only if $n = -m.$ So the $2$-cycles are the multiples of $U - L,$ and $H_2 \cong \mathbb{Z}.$
+- There is one vertex, and no edge has a boundary. So $H_0 \cong \mathbb{Z}.$
+
+The class of $U - L$ is the torus itself! The whole surface is closed, and it is not the boundary of anything, because $X$ has no simplices of dimension $3.$ It surrounds the hollow space inside of the torus.
+
+**The projective plane.** Here $\partial a = \partial b = q - p$ and $\partial c = 0.$ From [](#example-three-surfaces) we read
+
+$$
+\partial U = b - a + c, \quad \partial L = a - b + c.
+$$
+
+- $H_0 = (\mathbb{Z} p \oplus \mathbb{Z} q) / \langle q - p \rangle \cong \mathbb{Z}.$
+- The $1$-cycles are generated by $c$ and $d = a - b.$ The boundaries are generated by $c - d$ and $c + d.$ So in $H_1$ we have $c = d$ and then $2d = 0.$ Hence $H_1 \cong \mathbb{Z} / 2.$
+- We have $\partial(m U + n L) = (n - m)(a - b) + (m + n) c.$ This is $0$ only for $m = n = 0.$ So $H_2 = 0.$
+
+What does $2d = 0$ mean? It means that $d$ is not a boundary, but $2d$ is one.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twiceAroundStill.src} />
+  <img
+    src={twiceAround.src}
+    alt="A point runs once around the edge of a disc, which consists of two arcs with the name d. At the same time a second point runs twice around a circle with the name d"
+    width="720"
+    height="340"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The edge of the disc is $2d.$*
+
+The projective plane is a disc in which opposite points of the edge are glued. When we go around the edge of the disc once, we go around the loop $d$ *twice*. So the disc is a filling for $2d,$ but not for $d.$ This is the strange loop from [](post:algebraic-topology-6), which becomes trivial when we walk it twice. Homology sees it immediately.
+
+Let us collect the results, together with those for the Klein bottle, which are an exercise.
+
+| Space | $H_0$ | $H_1$ | $H_2$ | $\pi_1$ |
+| --- | --- | --- | --- | --- |
+| Circle | $\mathbb{Z}$ | $\mathbb{Z}$ | $0$ | $\mathbb{Z}$ |
+| Torus | $\mathbb{Z}$ | $\mathbb{Z}^2$ | $\mathbb{Z}$ | $\mathbb{Z}^2$ |
+| Projective plane | $\mathbb{Z}$ | $\mathbb{Z}/2$ | $0$ | $\mathbb{Z}/2$ |
+| Klein bottle | $\mathbb{Z}$ | $\mathbb{Z} \oplus \mathbb{Z}/2$ | $0$ | $\langle a, b \mid abab^{-1} \rangle$ |
+
+In all four cases, $H_1$ is the abelianization of the fundamental group. This is not an accident, as we will prove later in this chapter. The group $H_2$ is new. It tells us whether the surface surrounds something.
+
+## Counting Pieces
+
+In all examples we had $H_0 \cong \mathbb{Z}.$ The reason is that all these spaces are connected. A $0$-chain is a sum of points, and the boundary of an edge is the difference of its two ends. So two points are homologous if we can walk from one to the other along edges.
+
+:::proposition{#proposition-components title="Zero-dimensional homology"}
+Let $X$ be a $\Delta$-complex. Then $H_0(X)$ is a free abelian group. If we choose one vertex in every path component of $X,$ then the classes of these vertices are a basis.
+:::
+
+:::proof
+We call two vertices *linked* if we can go from one to the other along finitely many edges, in any direction. All vertices of a simplex are linked with each other. So every simplex belongs to exactly one class $E$ of linked vertices.
+
+Let $X_E$ be the union of all simplices that belong to $E.$ Every simplex of $X$ lies in $X_E$ or in the union of the other $X_{E'}.$ By the [criterion for closed sets](post:algebraic-topology-5#lemma-maps-from-a-cell-complex), both sets are closed. They are disjoint, because every point lies in exactly one open cell, and this cell and its faces belong to one class only. So $X_E$ is open and closed. It is also path-connected, because every point of a simplex can be connected with a vertex, and the vertices in $E$ are linked. So the sets $X_E$ are the path components of $X.$
+
+Let $B$ be the free abelian group with one basis element $[E]$ for each class. The homomorphism $\varepsilon \colon C_0(X) \to B$ that sends each vertex to its class is surjective, and it sends $\partial_1 \sigma$ to $0$ for every edge $\sigma.$ It remains to show that $\ker \varepsilon \subseteq \operatorname{im} \partial_1.$ If $v$ and $w$ are linked, then $w - v$ is a boundary, because it is the sum of the boundaries of the edges on the way, with a sign for every edge that we walk against its arrow. Now let $x \in \ker \varepsilon,$ and let $v_E$ be the chosen vertex of $E.$ Up to boundaries, we can replace every vertex in $x$ by the chosen vertex of its class. Then $x$ becomes $\sum_E m_E v_E$ with $m_E = 0$ for all $E,$ because $\varepsilon(x) = 0.$ So $x$ is a boundary.
+:::
+
+## Filled And Hollow
+
+Now we come to the sphere. The simplest way to make $S^n$ from simplices is to take the boundary of $\Delta^{n+1}.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={blownUpStill.src} />
+  <img
+    src={blownUp.src}
+    alt="A hollow tetrahedron is blown up until it is a round sphere. Its edges become arcs on the sphere"
+    width="720"
+    height="360"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The boundary of a tetrahedron is a sphere.*
+
+For $n = 2$ we have the hollow tetrahedron. Its four triangles together form a cycle, as we have seen. In the *filled* tetrahedron this cycle is a boundary. In the hollow one, there is nothing that could fill it.
+
+So we need two things. First we show that a filled simplex has no holes at all. The reason is that we can connect everything with one vertex.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aConeOfTrianglesStill.src} />
+  <img
+    src={aConeOfTriangles.src}
+    alt="A path with three edges. A point rises above it and is connected with all points of the path, so that three triangles appear"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. All points of a path are connected with one point.*
+
+Take a path $c$ in a simplex and connect all its points with a vertex $v.$ We get a chain of triangles. What is its boundary? It consists of the path itself and of two more edges, which come from the two ends of the path. If the path is closed, then the two edges are the same and cancel. So every closed path is a boundary. The next proof does the same in all dimensions.
+
+:::theorem{#theorem-a-simplex-has-no-holes title="A filled simplex has no holes"}
+Let $N \geq 0,$ and let $\Delta^N$ be the $\Delta$-complex whose simplices are all the simplices $[v_{i_0}, \ldots, v_{i_k}]$ with $i_0 < \cdots < i_k,$ where $v_0, \ldots, v_N$ are the vertices. Then $H_0(\Delta^N) \cong \mathbb{Z},$ and $H_k(\Delta^N) = 0$ for all $k \geq 1.$
+:::
+
+:::proof
+The space $\Delta^N$ is path-connected, and so $H_0 \cong \mathbb{Z}$ by [](#proposition-components).
+
+Let $k \geq 0.$ We define a homomorphism $s \colon C_k(\Delta^N) \to C_{k+1}(\Delta^N)$ on the basis as follows. If $i_0 \neq 0,$ then
+
+$$
+s([v_{i_0}, \ldots, v_{i_k}]) = [v_0, v_{i_0}, \ldots, v_{i_k}],
+$$
+
+and if $i_0 = 0,$ then $s([v_{i_0}, \ldots, v_{i_k}]) = 0.$
+
+We claim that for $k \geq 1$ and all $c \in C_k(\Delta^N)$
+
+$$
+\partial s(c) + s(\partial c) = c.
+$$
+
+It is enough to take a simplex $c = [v_{i_0}, \ldots, v_{i_k}].$
+
+*First case:* $i_0 \neq 0.$ In $\partial [v_0, v_{i_0}, \ldots, v_{i_k}],$ the first face is $c.$ In the other faces, $v_0$ stays and one of the $v_{i_j}$ is missing, with the sign $(-1)^{j + 1}.$ So the sum of these faces is $-s(\partial c).$ Here we use $k \geq 1,$ so that the faces of $c$ are not empty.
+
+*Second case:* $i_0 = 0.$ Then $s(c) = 0.$ In $\partial c,$ all faces begin with $v_0,$ except for the first one, which is $[v_{i_1}, \ldots, v_{i_k}].$ So $s(\partial c) = [v_0, v_{i_1}, \ldots, v_{i_k}] = c.$
+
+This proves the claim. If $z$ is a cycle of dimension $k \geq 1,$ then $z = \partial s(z) + s(\partial z) = \partial s(z).$ So $z$ is a boundary.
+:::
+
+Now we remove the inside.
+
+:::theorem{#theorem-the-homology-of-spheres title="The homology of spheres"}
+Let $n \geq 1,$ and let $S^n$ be the boundary of $\Delta^{n+1},$ with all proper faces of $\Delta^{n+1}$ as simplices. Then
+
+$$
+H_k(S^n) \cong \begin{cases} \mathbb{Z} & \text{if } k = 0 \text{ or } k = n, \\ 0 & \text{otherwise.} \end{cases}
+$$
+
+The group $H_n(S^n)$ is generated by the class of $\partial [v_0, \ldots, v_{n+1}].$
+:::
+
+:::proof
+The complexes $S^n$ and $\Delta^{n+1}$ have the same simplices up to dimension $n.$ The only difference is the one simplex $[v_0, \ldots, v_{n+1}]$ of dimension $n + 1.$
+
+For $k < n,$ the group $H_k$ depends only on the simplices of dimension at most $k + 1 \leq n.$ So $H_k(S^n) = H_k(\Delta^{n+1}),$ and we know this group from [](#theorem-a-simplex-has-no-holes). For $k > n$ there are no simplices.
+
+Let $k = n.$ Since $S^n$ has no simplices of dimension $n + 1,$ the group $H_n(S^n)$ is the group of all $n$-cycles. These are the same as the $n$-cycles of $\Delta^{n+1}.$ There, every $n$-cycle is a boundary, because $n \geq 1,$ and so it is a multiple of $\partial [v_0, \ldots, v_{n+1}].$ This chain is not $0,$ and $C_n$ has no elements of finite order. So the group of its multiples is isomorphic to $\mathbb{Z}.$
+:::
+
+We have found the hole of the sphere! In [](post:algebraic-topology-2) we saw that $\pi_1(S^n)$ is trivial for all $n \geq 2,$ so the fundamental group cannot distinguish $S^2$ from $S^3$ or from a point. Their homology groups are all different.
+
+## Why We Count With Signs
+
+In [](post:algebraic-topology-5) we met the Euler characteristic $\chi = c_0 - c_1 + c_2 - \cdots$ of a finite complex. It was a surprise that this number is the same for so many different plans. Now we can see where it comes from.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={pairsDisappearStill.src} />
+  <img
+    src={pairsDisappear.src}
+    alt="Dots for four triangles, six edges and four points. Three triangles find partners among the edges, and the other three edges find partners among the points. The pairs disappear, and one triangle and one point are left"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The chains of the hollow tetrahedron disappear in pairs.*
+
+Take the hollow tetrahedron, with $4$ triangles, $6$ edges and $4$ points. A triangle can do two things for homology. Either it is part of a cycle, or it has a boundary, and then it fills a cycle of edges. In the second case, the triangle and the cycle kill each other. The same happens between edges and points. So the chains disappear in *pairs*, and the two partners always live in neighbouring dimensions. In a sum with alternating signs, such a pair counts as $0.$ What is left is the homology.
+
+To make this precise, recall that the *rank* of a finitely generated abelian group $G$ is the largest number of elements that are linearly independent over $\mathbb{Z}.$ For $G \cong \mathbb{Z}^r \oplus T$ with a finite group $T,$ it is $r.$ If $N \subseteq G$ is a subgroup, then $\operatorname{rank} G = \operatorname{rank} N + \operatorname{rank} G / N.$
+
+:::definition{title="Betti Number"}
+Let $X$ be a finite $\Delta$-complex. The $n$-th *Betti number* of $X$ is $b_n(X) = \operatorname{rank} H_n(X).$
+:::
+
+So the Betti number $b_n$ counts the $n$-dimensional holes. For the torus, the Betti numbers are $1, 2, 1.$ For the projective plane they are $1, 0, 0,$ because the rank does not see the group $\mathbb{Z} / 2.$
+
+:::theorem{#theorem-euler-and-betti title="Euler characteristic and Betti numbers"}
+Let $X$ be a finite $\Delta$-complex. Then
+
+$$
+\chi(X) = b_0(X) - b_1(X) + b_2(X) - \cdots
+$$
+:::
+
+:::proof
+Let $c_n$ be the number of $n$-simplices, let $z_n = \operatorname{rank} \ker \partial_n,$ and let $r_n = \operatorname{rank} \operatorname{im} \partial_n.$ The image of $\partial_n$ is isomorphic to $C_n(X) / \ker \partial_n,$ and so $c_n = z_n + r_n.$ By the definition of homology, $b_n = z_n - r_{n+1}.$ Therefore
+
+$$
+c_n - b_n = r_n + r_{n+1}.
+$$
+
+We take the alternating sum over all $n \geq 0.$ On the right side, each $r_n$ with $n \geq 1$ occurs twice, with opposite signs, and $r_0 = 0$ because $\partial_0 = 0.$ So $\chi(X) - \sum_n (-1)^n b_n = 0.$
+:::
+
+For the sphere $S^n$ we get $\chi = 1 + (-1)^n.$ So it is $2$ for even $n$ and $0$ for odd $n.$
+
+## Homology With Matrices
+
+For a finite $\Delta$-complex, each $\partial_n$ is a matrix with integer entries. It has one column for every $n$-simplex and one row for every $(n-1)$-simplex. So homology is a problem for a computer, or for a patient person with a sheet of paper. From the last proof we can already read the Betti numbers:
+
+$$
+b_n = c_n - \operatorname{rank} \partial_n - \operatorname{rank} \partial_{n+1}.
+$$
+
+The finite parts, such as the $\mathbb{Z} / 2$ of the projective plane, need a little more. We may add a multiple of one row or column to another, exchange two of them, or change a sign. This only means that we choose other bases of our groups. But we are not allowed to divide. In this way, every integer matrix can be brought into *Smith normal form*: it is zero outside of the diagonal, and on the diagonal there are positive integers $d_1, \ldots, d_r$ such that each one divides the next, and then only zeros.
+
+:::proposition{#proposition-homology-from-matrices title="Homology from matrices"}
+Let $X$ be a finite $\Delta$-complex, and let $d_1, \ldots, d_r$ be the nonzero numbers in the Smith normal form of $\partial_{n+1}.$ Then
+
+$$
+H_n(X) \cong \mathbb{Z}^{b_n} \oplus \mathbb{Z} / d_1 \oplus \cdots \oplus \mathbb{Z} / d_r.
+$$
+:::
+
+:::proof
+The normal form gives us a basis $e_1, \ldots, e_c$ of $C_n(X)$ such that $d_1 e_1, \ldots, d_r e_r$ is a basis of $\operatorname{im} \partial_{n+1}.$ We have $d_i \, \partial_n(e_i) = \partial_n(d_i e_i) = 0.$ Since $C_{n-1}(X)$ has no elements of finite order, $\partial_n(e_i) = 0.$ So $e_1, \ldots, e_r$ lie in $\ker \partial_n.$
+
+Let $E$ be the subgroup generated by $e_1, \ldots, e_r,$ and let $E'$ be the one generated by $e_{r+1}, \ldots, e_c.$ Then $C_n(X) = E \oplus E',$ and because $E \subseteq \ker \partial_n,$ we get $\ker \partial_n = E \oplus F$ with $F = E' \cap \ker \partial_n.$ The group $F$ is a subgroup of a free abelian group of finite rank, and so it is free. Therefore
+
+$$
+H_n(X) \cong E / \langle d_1 e_1, \ldots, d_r e_r \rangle \oplus F,
+$$
+
+and the rank of $F$ is $b_n.$
+:::
+
+The numbers $d_i = 1$ give nothing, because $\mathbb{Z} / 1 = 0.$
+
+:::example{title="The projective plane again"}
+With the edges $a, b, c$ for the rows and the triangles $U, L$ for the columns, we get
+
+$$
+\partial_2 = \begin{pmatrix} -1 & 1 \\ 1 & -1 \\ 1 & 1 \end{pmatrix}.
+$$
+
+We add the first column to the second one, and then we clear the first column with row operations:
+
+$$
+\begin{pmatrix} -1 & 0 \\ 1 & 0 \\ 1 & 2 \end{pmatrix} \to \begin{pmatrix} 1 & 0 \\ 0 & 0 \\ 0 & 2 \end{pmatrix} \to \begin{pmatrix} 1 & 0 \\ 0 & 2 \\ 0 & 0 \end{pmatrix}.
+$$
+
+So $d_1 = 1$ and $d_2 = 2.$ The rank of $\partial_1$ is $1,$ and $b_1 = 3 - 1 - 2 = 0.$ We find $H_1 \cong \mathbb{Z} / 2$ again.
+:::
+
+## Which Triangles?
+
+There is one question that we have avoided until now. We can cut the same space into triangles in many different ways.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={finerAndFinerStill.src} />
+  <img
+    src={finerAndFiner.src}
+    alt="A triangle is cut into six smaller triangles, and then each of them is cut into six again"
+    width="720"
+    height="346"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A triangle is cut into smaller and smaller triangles.*
+
+Do we always get the same homology groups? For the circle we can check it. If we take $n$ vertices and $n$ edges around the circle, then there are many more chains than with one vertex and one edge. But the cycles are still the multiples of one single loop, and $H_1 \cong \mathbb{Z}.$ For the torus, one could try some more examples, and they all give the same groups.
+
+But we have not proved it. Our definition uses the triangles in an essential way, and there are even spaces that cannot be cut into triangles at all. For the same reason, we do not know yet what a continuous map does with homology, because a map need not send triangles to triangles. For the fundamental group these questions never came up, since a loop is a loop, whatever the plan of the space.
+
+:::takeaway
+Homology is the group of cycles divided by the group of boundaries. We can calculate it with matrices. But until now it belongs to a space *with a plan*, and not to the space alone.
+:::
+
+## Exercises
+
+:::exercise
+Write down $\partial [v_0, v_1, v_2, v_3]$ and then $\partial \partial [v_0, v_1, v_2, v_3],$ and check that all twelve terms cancel.
+:::
+
+:::exercise
+The Klein bottle has a $\Delta$-structure with one vertex, three edges $a, b, c$ and two triangles with $\partial U = a - b + c$ and $\partial L = a + b - c.$ Draw it on a square, and calculate its homology groups.
+:::
+
+:::exercise
+Give the circle a $\Delta$-structure with $n$ vertices and $n$ edges, and calculate its homology.
+:::
+
+:::exercise
+Take two triangles and glue their boundaries together, each edge to the edge with the same name. Which space is this? Calculate its homology.
+:::
+
+:::exercise
+Let $X$ be a triangle in which the three edges $[v_0, v_1],$ $[v_1, v_2]$ and $[v_0, v_2]$ are glued to one edge, with their arrows. Show that $X$ has the same homology groups as a point. (This space is called the *dunce hat*.)
+:::
+
+:::exercise
+Let $n \geq 1.$ Take a regular polygon with $n$ sides, connect its centre with all corners, and glue all $n$ sides to one loop, always in the same direction around the polygon. Find a $\Delta$-structure, and show that $H_1 \cong \mathbb{Z} / n$ and $H_2 = 0.$
+:::
+
+:::exercise
+Let $X$ be a $\Delta$-complex of dimension $n.$ Show that $H_n(X)$ is a subgroup of $C_n(X),$ and that it is free abelian.
+:::
+
+:::exercise
+Let $X$ be the graph that consists of all vertices and all edges of $\Delta^n.$ Calculate its Betti numbers. (*Hint*: use the Euler characteristic.)
+:::
+
+:::exercise
+Let $X$ and $Y$ be $\Delta$-complexes, and let $X \vee Y$ be their wedge sum at a vertex of $X$ and a vertex of $Y.$ Show that $H_n(X \vee Y) \cong H_n(X) \oplus H_n(Y)$ for all $n \geq 1.$
+:::
+
+:::exercise
+Cut the polygon with $4g$ sides into triangles by connecting its centre with all corners, and glue the sides as for the surface $M_g.$ Show that this gives a $\Delta$-structure, that $H_2(M_g) \cong \mathbb{Z},$ and that $b_1(M_g) = 2g.$
+:::
+
+## Outlook
+
+We now have a machine that finds holes of every dimension. It is made of simple parts: numbers, matrices and one rule with signs. With it, we have finally found the hole in the sphere.
+
+But the machine needs triangles, and a space does not come with triangles. In the next post we solve this problem with a brave idea. Instead of choosing some triangles in $X,$ we take *all* of them, that is, all continuous maps $\Delta^n \to X.$ This is *singular homology*. Its chain groups are enormous, and nobody can write down the matrices. But no choice is left, and so the result depends only on the space. Continuous maps give homomorphisms, and homotopic maps give the same homomorphism. Later we will see that, for a $\Delta$-complex, the enormous groups and the small ones have the same homology.
+
+## References
+
+- <span id="hat02">[Hat02]</span> A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002.
+- <span id="mun84">[Mun84]</span> J. R. Munkres, *Elements of Algebraic Topology*, Addison-Wesley, 1984.
