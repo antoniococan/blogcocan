@@ -1,0 +1,611 @@
+---
+title: "Algebraic Topology - 1"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-28T18:00:00+02:00
+description: "Homotopy: how to move one map into another, how to squeeze a space, and why a torus with a hole is the same as two circles."
+tags:
+  - mathematics
+  - algebraic-topology
+featured: false
+draft: false
+---
+
+import straightLines from "./algebraic-topology-1-figures/straight-lines-moving.svg";
+import straightLinesStill from "./algebraic-topology-1-figures/straight-lines.svg";
+import cylinder from "./algebraic-topology-1-figures/cylinder-moving.svg";
+import cylinderStill from "./algebraic-topology-1-figures/cylinder.svg";
+import oneAfterTheOther from "./algebraic-topology-1-figures/one-after-the-other-moving.svg";
+import oneAfterTheOtherStill from "./algebraic-topology-1-figures/one-after-the-other.svg";
+import pushedOut from "./algebraic-topology-1-figures/pushed-out-moving.svg";
+import pushedOutStill from "./algebraic-topology-1-figures/pushed-out.svg";
+import puncturedPlane from "./algebraic-topology-1-figures/punctured-plane-moving.svg";
+import puncturedPlaneStill from "./algebraic-topology-1-figures/punctured-plane.svg";
+import moebius from "./algebraic-topology-1-figures/moebius-moving.svg";
+import moebiusStill from "./algebraic-topology-1-figures/moebius.svg";
+import threeWays from "./algebraic-topology-1-figures/three-ways-moving.svg";
+import threeWaysStill from "./algebraic-topology-1-figures/three-ways.svg";
+import toAPoint from "./algebraic-topology-1-figures/to-a-point-moving.svg";
+import toAPointStill from "./algebraic-topology-1-figures/to-a-point.svg";
+import torusWithAHole from "./algebraic-topology-1-figures/torus-with-a-hole-moving.svg";
+import torusWithAHoleStill from "./algebraic-topology-1-figures/torus-with-a-hole.svg";
+import torusInSpace from "./algebraic-topology-1-figures/torus-in-space-moving.svg";
+import torusInSpaceStill from "./algebraic-topology-1-figures/torus-in-space.svg";
+import mappingCylinder from "./algebraic-topology-1-figures/mapping-cylinder-moving.svg";
+import mappingCylinderStill from "./algebraic-topology-1-figures/mapping-cylinder.svg";
+
+## Introduction
+
+In [Part 0](/blogcocan/posts/mathematics/algebraic-topology/algebraic-topology-0/) we squeezed thick letters until they were thin, and we moved loops around on a torus. We did all of this with pictures. In this post we make it precise.
+
+There are two questions. What does it mean to move one *map* into another? And what does it mean to squeeze one *space* into another? The answers are called *homotopy* and *homotopy equivalence*, and the whole series is built on them. At the end we prove what we promised in Part 0: a torus with a hole is the same as two circles that touch.
+
+Throughout, $I$ is the closed interval $[0, 1],$ and a *map* between topological spaces is always continuous. As usual, $S^n \subseteq \mathbb{R}^{n+1}$ is the unit sphere and $D^n \subseteq \mathbb{R}^n$ is the closed unit ball. The main reference is [[Hat02]](#hat02), Chapter 0.
+
+## Moving One Map Into Another
+
+A closed curve in the plane is a map $f \colon S^1 \to \mathbb{R}^2.$ Here are two of them, $f$ and $g,$ and a way to get from the first to the second.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={straightLinesStill.src} />
+  <img
+    src={straightLines.src}
+    alt="A closed curve f becomes a closed curve g. Brown points on it walk along straight lines"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 1. A homotopy from $f$ to $g.$*
+
+At every moment $t$ between $0$ and $1$ we see a closed curve, that is, a map $f_t \colon S^1 \to \mathbb{R}^2.$ At the beginning it is $f_0 = f,$ and at the end it is $f_1 = g.$ So a movement is a *family* of maps. But not every family is a movement: the curve must not jump. How do we say this?
+
+The trick is to put all moments on top of each other. The circles at all times $t \in I$ together form a cylinder $S^1 \times I,$ and the whole movement is *one* map on this cylinder.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={cylinderStill.src} />
+  <img
+    src={cylinder.src}
+    alt="A circle moves up on a cylinder. At the same time its image, a loop in the plane, changes its shape"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 2. The circle at height $t$ on the left is mapped to the loop $f_t$ on the right.*
+
+Now "no jumps" simply means that this one map is continuous.
+
+:::definition{title="Homotopy"}
+Let $f, g \colon X \to Y$ be maps. A *homotopy* from $f$ to $g$ is a map $F \colon X \times I \to Y$ with
+
+$$
+F(x, 0) = f(x), \quad F(x, 1) = g(x)
+$$
+
+for all $x \in X.$ If there is one, then $f$ and $g$ are *homotopic*, and we write $f \simeq g.$ We also write $f_t(x) = F(x, t).$
+:::
+
+If we fix the point $x$ instead of the time $t,$ then we get the path $t \mapsto F(x, t)$ of this one point, from $f(x)$ to $g(x).$ These are the lines on which the brown points in Figure 1 walk. Let us use this idea to find our first homotopies.
+
+:::proposition{title="Maps into convex sets"}
+Let $Y \subseteq \mathbb{R}^n$ be convex. Then any two maps $f, g \colon X \to Y$ are homotopic.
+:::
+
+:::proof
+Every point walks on the straight line from $f(x)$ to $g(x)$:
+
+$$
+F(x, t) = (1 - t) f(x) + t g(x).
+$$
+
+Since $Y$ is convex, this point is in $Y.$ The map $F$ is continuous, because it is built from continuous maps by sums and products.
+:::
+
+So in $\mathbb{R}^n$ there is nothing to see: all maps are homotopic to each other. It becomes interesting when there is a hole in the way.
+
+## Homotopy Is An Equivalence Relation
+
+If we can move $f$ into $g,$ and then $g$ into $h,$ then we can also move $f$ into $h.$ We only have to do one movement after the other. But we have only one unit of time, and so each of them must run at double speed.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneAfterTheOtherStill.src} />
+  <img
+    src={oneAfterTheOther.src}
+    alt="A line moves upwards through two rectangles, first F and then G. At the same time a curve moves from f to g and then to h"
+    width="720"
+    height="310"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 3. Two homotopies, one after the other.*
+
+To see that the result is continuous, we need a simple fact about maps that are defined in pieces.
+
+:::lemma{title="Gluing maps"}
+Let $X = A \cup B$ with closed sets $A$ and $B,$ and let $f \colon A \to Y$ and $g \colon B \to Y$ be continuous with $f = g$ on $A \cap B.$ Then the map $h \colon X \to Y$ with $h = f$ on $A$ and $h = g$ on $B$ is continuous.
+:::
+
+:::proof
+Let $C \subseteq Y$ be closed. Then $h^{-1}(C) = f^{-1}(C) \cup g^{-1}(C).$ The set $f^{-1}(C)$ is closed in $A,$ and $A$ is closed in $X,$ so it is closed in $X.$ The same is true for $g^{-1}(C).$ So $h^{-1}(C)$ is closed.
+:::
+
+:::proposition{title="An equivalence relation"}
+Homotopy is an equivalence relation on the set of all maps $X \to Y.$
+:::
+
+:::proof
+*Reflexive.* The map $F(x, t) = f(x)$ is a homotopy from $f$ to $f.$
+
+*Symmetric.* If $F$ is a homotopy from $f$ to $g,$ then we let the time run backwards: $(x, t) \mapsto F(x, 1 - t)$ is a homotopy from $g$ to $f.$
+
+*Transitive.* Let $F$ be a homotopy from $f$ to $g,$ and $G$ one from $g$ to $h.$ We define
+
+$$
+H(x, t) =
+\begin{cases}
+F(x, 2t), & t \leq \tfrac{1}{2}, \\
+G(x, 2t - 1), & t \geq \tfrac{1}{2}.
+\end{cases}
+$$
+
+For $t = \frac{1}{2}$ both lines give $g(x).$ The sets $X \times [0, \frac{1}{2}]$ and $X \times [\frac{1}{2}, 1]$ are closed, and so $H$ is continuous by the lemma. It is a homotopy from $f$ to $h.$
+:::
+
+The equivalence classes are called *homotopy classes*, and we write $[f]$ for the class of $f.$ We can also compose them.
+
+:::proposition{title="Homotopy and composition"}
+Let $f \simeq f' \colon X \to Y$ and $g \simeq g' \colon Y \to Z.$ Then $g \circ f \simeq g' \circ f'.$
+:::
+
+:::proof
+Let $F$ be a homotopy from $f$ to $f',$ and $G$ one from $g$ to $g'.$ Then
+
+$$
+H(x, t) = G(F(x, t), t)
+$$
+
+is continuous, with $H(x, 0) = g(f(x))$ and $H(x, 1) = g'(f'(x)).$
+:::
+
+So we can calculate with homotopy classes as with maps. From now on, we do not distinguish between homotopic maps if we do not have to.
+
+## Maps Into A Sphere
+
+In a sphere, there are no straight lines. But we can still take the straight line in the space around it and push each of its points out to the sphere.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={pushedOutStill.src} />
+  <img
+    src={pushedOut.src}
+    alt="Two gold points move along chords of a circle. Two brown points move with them on the circle, on the ray from the center"
+    width="720"
+    height="344"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 4. The gold point moves on a straight line, and the brown point is its shadow on the sphere.*
+
+There is only one way in which this can fail: the line may go through the center, and then we do not know in which direction we should push. This happens exactly if the two points are opposite to each other.
+
+:::proposition{title="Maps that are never opposite"}
+Let $f, g \colon X \to S^n$ be maps with $f(x) \neq -g(x)$ for all $x \in X.$ Then $f \simeq g.$
+:::
+
+:::proof
+We set
+
+$$
+F(x, t) = \frac{(1 - t) f(x) + t g(x)}{\lVert (1 - t) f(x) + t g(x) \rVert}.
+$$
+
+We have to show that the denominator is never $0.$ Suppose that $(1 - t) f(x) = -t g(x).$ Both $f(x)$ and $g(x)$ have length $1,$ and so $1 - t = t,$ that is, $t = \frac{1}{2}.$ But then $f(x) = -g(x),$ which we have excluded. So $F$ is well defined and continuous, and it is a homotopy from $f$ to $g.$
+:::
+
+A map is called *null-homotopic* if it is homotopic to a constant map.
+
+:::corollary{title="Maps that miss a point"}
+If $f \colon X \to S^n$ is not surjective, then $f$ is null-homotopic.
+:::
+
+:::proof
+Let $p$ be a point that is not in the image of $f,$ and let $g$ be the constant map with value $-p.$ Then $f(x) \neq p = -g(x)$ for all $x,$ and so $f \simeq g.$
+:::
+
+What about surjective maps? The identity of $S^1,$ for example, goes around the circle once. It seems impossible to move it into a constant map without tearing it. This is true, but we cannot prove it yet. It will be the main result of Part 3, and it is the first place where we really need algebra.
+
+## Squeezing A Space
+
+Now we come to the second question. Let us take the plane without the origin and move every point along its ray, until it is on the unit circle.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={puncturedPlaneStill.src} />
+  <img
+    src={puncturedPlane.src}
+    alt="Points inside a circle move outwards and points outside move inwards until all of them are on the circle"
+    width="720"
+    height="364"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 5. The points of $\mathbb{R}^2 \setminus \{0\}$ move along rays to the unit circle.*
+
+This is again a homotopy, this time between maps from the space to itself. It begins with the identity, where nothing has moved yet, and it ends with a map whose image is only the circle. And there is one more thing to see: the points on the circle do not move at all.
+
+:::definition{title="Deformation Retraction"}
+Let $A \subseteq X$ be a subspace. A *retraction* of $X$ onto $A$ is a map $r \colon X \to A$ with $r(a) = a$ for all $a \in A.$ A *deformation retraction* of $X$ onto $A$ is a homotopy $F \colon X \times I \to X$ with
+
+$$
+\begin{aligned}
+F(x, 0) &= x && \text{for all } x \in X, \\
+F(x, 1) &\in A && \text{for all } x \in X, \\
+F(a, t) &= a && \text{for all } a \in A, \ t \in I.
+\end{aligned}
+$$
+
+If there is one, then $A$ is a *deformation retract* of $X.$
+:::
+
+The end of a deformation retraction is a retraction $r(x) = F(x, 1).$ The converse is not true: every point $p \in X$ is a retract of $X,$ because the constant map $X \to \{p\}$ is a retraction. But we cannot squeeze every space to a point. (Some authors do not ask that the points of $A$ stay where they are during the whole time, and call our version a *strong* deformation retraction.)
+
+More generally, a homotopy that does not move the points of a subspace $A$ is called a homotopy *relative to* $A.$
+
+:::example{title="The space without a point"}
+The sphere $S^{n-1}$ is a deformation retract of $\mathbb{R}^n \setminus \{0\}.$ The homotopy in the picture is
+
+$$
+F(x, t) = (1 - t) x + t \frac{x}{\lVert x \rVert}.
+$$
+
+The point $F(x, t)$ is a positive multiple of $x,$ and so it is never $0.$ If $\lVert x \rVert = 1,$ then $F(x, t) = x.$
+:::
+
+The next example is a space that we get by gluing. The *Möbius band* $M$ is the rectangle $[0, 1] \times [-1, 1],$ where the point $(0, s)$ is glued to $(1, -s).$ We can make it narrower and narrower.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={moebiusStill.src} />
+  <img
+    src={moebius.src}
+    alt="A Möbius band becomes narrower until only the circle in its middle is left"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 6. The Möbius band and its middle circle.*
+
+In the rectangle this is easy to write down: we move $(u, s)$ to $(u, (1 - t) s).$ This respects the gluing, because $(0, (1 - t) s)$ is glued to $(1, -(1 - t) s).$ But is the map that we get on $M \times I$ really continuous? For a map on $M$ this is the definition of the quotient topology. For $M \times I$ we have to work a little.
+
+:::lemma{title="Homotopies and gluing"}
+Let $q \colon X \to Y$ be a quotient map, and let $F \colon X \times I \to Z$ be continuous, such that $F(x, t) = F(x', t)$ whenever $q(x) = q(x').$ Then there is a unique continuous map $G \colon Y \times I \to Z$ with $G(q(x), t) = F(x, t).$
+:::
+
+:::proof
+There is exactly one such map $G$ of sets. For continuity, let $V \subseteq Z$ be open, and set $W = G^{-1}(V)$ and $W' = F^{-1}(V).$ Then $W' = (q \times \mathrm{id})^{-1}(W)$ is open in $X \times I,$ and we have to show that $W$ is open in $Y \times I.$
+
+Let $(y_0, t_0) \in W,$ and choose $x_0$ with $q(x_0) = y_0.$ Since $W'$ is open and contains $(x_0, t_0),$ there is a closed interval $J \subseteq I,$ which is a neighbourhood of $t_0,$ with $\{x_0\} \times J \subseteq W'.$ Let
+
+$$
+U = \{ x \in X : \{x\} \times J \subseteq W' \}.
+$$
+
+Because $J$ is compact, $U$ is open by the tube lemma. And if $q(x) = q(x'),$ then $x \in U$ if and only if $x' \in U,$ because this is true for $W'.$ So $U = q^{-1}(q(U)),$ and since $q$ is a quotient map, $q(U)$ is open in $Y.$ Now $q(U) \times J$ is a neighbourhood of $(y_0, t_0),$ and it is contained in $W.$
+:::
+
+So in order to define a homotopy on a space that is glued together, we may define it before the gluing. We only have to check that glued points stay together at all times. For the Möbius band we have done this, and so its middle circle is a deformation retract.
+
+## When Are Two Spaces The Same?
+
+Let us now take a disc with two holes. There are several ways to squeeze it.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeWaysStill.src} />
+  <img
+    src={threeWays.src}
+    alt="A disc with two holes becomes thin in three ways: two circles that touch, two circles connected by a line, and an oval divided by a line"
+    width="720"
+    height="262"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 7. The same space, squeezed in three ways.*
+
+On the left we get two circles that touch, in the middle a pair of glasses, and on the right the letter $\theta.$ These three spaces are not homeomorphic. If we take away one point from the first space, namely the point where the circles touch, then it falls into two pieces. The glasses have infinitely many such points, and the letter $\theta$ has none.
+
+But all three come from the same disc with two holes, and so we want to say that they have the same shape. None of them lies inside another one as a deformation retract. So we need a notion that treats both spaces equally. How do we get from the first space to the third one? We put it into the disc, and then we squeeze the disc the other way. This gives a map in one direction, and in the same way we get a map in the other direction. If we do both, we do not come back exactly to where we have started, but we can *move* back.
+
+:::definition{title="Homotopy Equivalence"}
+A map $f \colon X \to Y$ is a *homotopy equivalence* if there is a map $g \colon Y \to X$ with
+
+$$
+g \circ f \simeq \mathrm{id}_X \quad \text{and} \quad f \circ g \simeq \mathrm{id}_Y.
+$$
+
+Then $g$ is a *homotopy inverse* of $f,$ the spaces $X$ and $Y$ are *homotopy equivalent*, and we write $X \simeq Y.$
+:::
+
+For a homeomorphism, both compositions would have to be *equal* to the identity, and not only homotopic to it. So homeomorphic spaces are homotopy equivalent, but not the other way round.
+
+:::proposition{title="Deformation retracts"}
+If $A$ is a deformation retract of $X,$ then the inclusion $i \colon A \to X$ is a homotopy equivalence.
+:::
+
+:::proof
+Let $F$ be a deformation retraction, and let $r(x) = F(x, 1).$ Then $r \circ i = \mathrm{id}_A,$ and $F$ is a homotopy from $\mathrm{id}_X$ to $i \circ r.$
+:::
+
+:::proposition{title="Another equivalence relation"}
+Homotopy equivalence is an equivalence relation between spaces.
+:::
+
+:::proof
+Only transitivity needs a proof. Let $f \colon X \to Y$ and $f' \colon Y \to Z$ be homotopy equivalences with homotopy inverses $g$ and $g'.$ Homotopies can be composed with maps, and so
+
+$$
+\begin{aligned}
+(g \circ g') \circ (f' \circ f) &= g \circ (g' \circ f') \circ f \\
+&\simeq g \circ \mathrm{id}_Y \circ f \\
+&= g \circ f \simeq \mathrm{id}_X.
+\end{aligned}
+$$
+
+In the same way, $(f' \circ f) \circ (g \circ g') \simeq \mathrm{id}_Z.$
+:::
+
+Together, these two propositions show that the three spaces in the picture are homotopy equivalent: each of them is homotopy equivalent to the disc with two holes. We also know now that
+
+$$
+\mathbb{R}^2 \setminus \{0\} \simeq S^1 \quad \text{and} \quad M \simeq S^1,
+$$
+
+and so the Möbius band is homotopy equivalent to the plane without a point. Homotopy equivalence does not see the dimension of a space, and it does not see whether a band is twisted.
+
+## Spaces Without A Shape
+
+The simplest space is a single point. Which spaces can we squeeze that far?
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={toAPointStill.src} />
+  <img
+    src={toAPoint.src}
+    alt="A star with five arms shrinks to a point in its middle"
+    width="720"
+    height="344"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 8. A space that shrinks to a point.*
+
+:::definition{title="Contractible Space"}
+A space $X$ is *contractible* if it is homotopy equivalent to a point.
+:::
+
+:::proposition{title="Contractible spaces"}
+Let $X$ be a nonempty space. Then $X$ is contractible if and only if $\mathrm{id}_X$ is null-homotopic. In this case, $X$ is path-connected, and any two maps $Z \to X$ are homotopic, for every space $Z.$
+:::
+
+:::proof
+Let $P$ be a point. There is only one map $f \colon X \to P,$ and a map $g \colon P \to X$ is the choice of a point $x_0 \in X.$ We always have $f \circ g = \mathrm{id}_P,$ and $g \circ f$ is the constant map with value $x_0.$ So $X$ is contractible if and only if $\mathrm{id}_X$ is homotopic to a constant map.
+
+Now let $F$ be a homotopy from $\mathrm{id}_X$ to the constant map with value $x_0.$ For every $x \in X,$ the path $t \mapsto F(x, t)$ goes from $x$ to $x_0.$ So $X$ is path-connected. If $h \colon Z \to X$ is a map, then $h = \mathrm{id}_X \circ h$ is homotopic to the constant map with value $x_0.$ So all maps $Z \to X$ are homotopic to the same map.
+:::
+
+:::example{title="Star-shaped sets"}
+A set $X \subseteq \mathbb{R}^n$ is *star-shaped* if there is a point $p \in X$ such that for every $x \in X$ the whole line segment from $p$ to $x$ lies in $X.$ Then
+
+$$
+F(x, t) = (1 - t) x + t p
+$$
+
+is a deformation retraction of $X$ onto $\{p\},$ and $X$ is contractible. In particular, $\mathbb{R}^n$ and $D^n$ are contractible.
+:::
+
+## A Torus With A Hole
+
+A torus is a square whose opposite sides are glued together. We take the square $[-1, 1]^2$ and glue $(-1, s)$ to $(1, s)$ and $(s, -1)$ to $(s, 1).$ Now we cut out a disc in the middle, and then we let the hole grow.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={torusWithAHoleStill.src} />
+  <img
+    src={torusWithAHole.src}
+    alt="A square with a hole in the middle. The hole grows until only the sides of the square are left, and these are two circles that touch"
+    width="720"
+    height="328"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 9. A torus with a hole, drawn as a square. Sides with the same color are glued together.*
+
+In the end, only the four sides of the square are left. But two of them are glued together to one circle, and so are the other two. All four corners are the same point, and so the two circles touch there. Such a space has a name.
+
+:::definition{title="Wedge Sum"}
+Let $X$ and $Y$ be spaces with chosen points $x_0 \in X$ and $y_0 \in Y.$ The *wedge sum* $X \vee Y$ is the quotient of the disjoint union $X \sqcup Y$ in which $x_0$ and $y_0$ are glued to one point.
+:::
+
+So $S^1 \vee S^1$ is the figure eight. In space, the same movement looks like this.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={torusInSpaceStill.src} />
+  <img
+    src={torusInSpace.src}
+    alt="A torus with a hole in space. The hole grows until only two circles are left that touch in one point"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 10. The same homotopy in space.*
+
+:::theorem{title="The torus with a hole"}
+Let $T'$ be a torus without an open disc. Then $T'$ is homotopy equivalent to $S^1 \vee S^1.$ More precisely, it contains $S^1 \vee S^1$ as a deformation retract.
+:::
+
+:::proof
+Let $Q$ be the square $[-1, 1]^2$ without the open disc of radius $\frac{1}{2}$ around the origin, and let $q \colon Q \to T'$ be the gluing map. For $p = (x, y)$ let $\lVert p \rVert_\infty = \max(\lvert x \rvert, \lvert y \rvert).$ This is $1$ exactly on the four sides, and it is never $0$ on $Q.$ We push every point outwards along its ray:
+
+$$
+F(p, t) = (1 - t) p + t \frac{p}{\lVert p \rVert_\infty}.
+$$
+
+This is continuous. Since $\lVert p \rVert_\infty \leq 1,$ the point $F(p, t)$ is a multiple of $p$ with a factor of at least $1,$ and so it does not fall into the hole. It also does not leave the square, because it lies on the line segment between $p$ and a point on one of the sides. So $F$ is a map $Q \times I \to Q.$ The points on the four sides do not move, and for $t = 1$ all points are on the sides.
+
+Only points on the sides are glued together. Since they do not move, $q \circ F$ has the same value at glued points at all times. By the lemma about homotopies and gluing, there is a continuous map $G \colon T' \times I \to T'$ with $G(q(p), t) = q(F(p, t)),$ and it is a deformation retraction of $T'$ onto the image of the four sides.
+
+It remains to describe this image. The horizontal sides become one circle $a$ and the vertical sides become one circle $b,$ and the only common point is the image of the corners. So we get a continuous bijection from $S^1 \vee S^1$ to $a \cup b.$ Since $S^1 \vee S^1$ is compact and $T'$ is a Hausdorff space, it is a homeomorphism.
+:::
+
+It does not matter which disc we cut out, but we do not need this here. Together with what we know about the disc with two holes, we see something surprising: *a torus with a hole and a disc with two holes are homotopy equivalent*, although one of them is curved and has only one boundary circle, and the other one is flat and has three.
+
+## Every Map Becomes An Inclusion
+
+Deformation retracts are easier to understand than homotopy equivalences, because one of the spaces lies inside the other one. There is a construction that brings us back to this situation. Let $f \colon X \to Y$ be any map. We take the cylinder $X \times I$ and glue its lower end to $Y,$ each point $x$ to its image $f(x).$
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={mappingCylinderStill.src} />
+  <img
+    src={mappingCylinder.src}
+    alt="A circle X floats above a plane Y and is connected by lines with a curve in the plane. It slides down along these lines"
+    width="720"
+    height="380"
+    loading="lazy"
+  />
+</picture>
+
+*Figure 11. The mapping cylinder of a map from a circle $X$ to a plane $Y.$*
+
+:::definition{title="Mapping Cylinder"}
+The *mapping cylinder* $M_f$ of a map $f \colon X \to Y$ is the quotient of $(X \times I) \sqcup Y$ in which $(x, 1)$ is glued to $f(x)$ for all $x \in X.$
+:::
+
+The space $X$ sits at the upper end, as $X \times \{0\},$ and $Y$ sits at the lower end. The picture shows how everything slides down.
+
+:::proposition{title="The mapping cylinder"}
+The space $Y$ is a deformation retract of $M_f,$ and $f$ is the composition of the inclusion $X \to M_f$ at the upper end with the retraction $M_f \to Y.$
+:::
+
+:::proof
+We define the homotopy before the gluing. On $Y$ nothing moves, and on the cylinder we set
+
+$$
+F((x, s), t) = (x, \; s + t(1 - s)).
+$$
+
+For $s = 1$ this is $(x, 1)$ at all times, and the point $f(x)$ does not move either, so glued points stay together. By the lemma, we get a homotopy on $M_f.$ It begins with the identity and does not move $Y.$ For $t = 1,$ the point $(x, s)$ goes to $(x, 1),$ and this is the point $f(x) \in Y.$ In particular, the point $(x, 0)$ of the upper end goes to $f(x).$
+:::
+
+So up to homotopy equivalence, every map is an inclusion. One can show even more: two spaces $X$ and $Y$ are homotopy equivalent if and only if there is a third space that contains both of them as deformation retracts [[Hat02, Corollary 0.21]](#hat02). For the figure eight, the glasses and the letter $\theta,$ this third space was the disc with two holes.
+
+## A First Invariant
+
+Until now we have only shown that spaces are the same. How can we show that they are *not* homotopy equivalent? As we said in Part 0, we need something that we can calculate and that does not change. Here is the simplest example.
+
+For a space $X$ let $\pi_0(X)$ be the set of its path components. A map $f \colon X \to Y$ sends paths to paths, and so it gives a map
+
+$$
+f_* \colon \pi_0(X) \to \pi_0(Y),
+$$
+
+which sends the component of $x$ to the component of $f(x).$ Clearly, $(g \circ f)_* = g_* \circ f_*$ and $(\mathrm{id}_X)_* = \mathrm{id}.$
+
+:::proposition{title="Path components"}
+Homotopic maps $f, g \colon X \to Y$ give the same map $\pi_0(X) \to \pi_0(Y).$ If $f$ is a homotopy equivalence, then $f_*$ is a bijection.
+:::
+
+:::proof
+Let $F$ be a homotopy from $f$ to $g.$ For every $x \in X,$ the path $t \mapsto F(x, t)$ connects $f(x)$ with $g(x).$ So both points are in the same path component, and $f_* = g_*.$
+
+If $f$ is a homotopy equivalence with homotopy inverse $g,$ then
+
+$$
+g_* \circ f_* = (g \circ f)_* = (\mathrm{id}_X)_* = \mathrm{id},
+$$
+
+and in the same way $f_* \circ g_* = \mathrm{id}.$ So $f_*$ is a bijection.
+:::
+
+This is not deep, but look at the second half of the proof. It uses only that $f \mapsto f_*$ respects compositions and identities and does not see homotopies. The same three lines will come back for the fundamental group, for homology and for cohomology. And even this small invariant can prove something.
+
+:::corollary{title="A line is not a plane"}
+The spaces $\mathbb{R}$ and $\mathbb{R}^n$ with $n \geq 2$ are not homeomorphic.
+:::
+
+:::proof
+Suppose that $h \colon \mathbb{R} \to \mathbb{R}^n$ is a homeomorphism. Then $\mathbb{R} \setminus \{0\}$ is homeomorphic to $\mathbb{R}^n \setminus \{h(0)\},$ which is homeomorphic to $\mathbb{R}^n \setminus \{0\}.$ But $\mathbb{R} \setminus \{0\}$ has two path components, and $\mathbb{R}^n \setminus \{0\} \simeq S^{n-1}$ has only one.
+:::
+
+For $\mathbb{R}^2$ and $\mathbb{R}^3$ the same idea leads us to the question whether $S^1$ and $S^2$ are homotopy equivalent. Both are path-connected, and so $\pi_0$ does not help. We need a better invariant.
+
+## Exercises
+
+:::exercise
+Let $f \colon S^n \to S^n$ be a map without fixed points. Show that $f$ is homotopic to the map $x \mapsto -x.$
+:::
+
+:::exercise
+Sort the capital letters A, B, C, …, Z (written without small lines at the ends) up to homotopy equivalence. How many classes are there?
+:::
+
+:::exercise
+Let $L \subseteq \mathbb{R}^3$ be a line. Show that $\mathbb{R}^3 \setminus L$ is homotopy equivalent to $S^1.$ What do you get if you take a line out of $\mathbb{R}^n$?
+:::
+
+:::exercise
+Show that the cylinder $S^1 \times I$ and the Möbius band are homotopy equivalent. Why are they not homeomorphic? (*Hint*: look at the boundary. You may use that a homeomorphism maps the boundary to the boundary.)
+:::
+
+:::exercise
+Let $f \colon X \to Y$ be a map, and suppose that there are maps $g, h \colon Y \to X$ with $g \circ f \simeq \mathrm{id}_X$ and $f \circ h \simeq \mathrm{id}_Y.$ Show that $f$ is a homotopy equivalence.
+:::
+
+:::exercise
+Show that a map $f \colon S^n \to Y$ is null-homotopic if and only if there is a map $D^{n+1} \to Y$ that is equal to $f$ on $S^n.$
+:::
+
+:::exercise
+Cut two discs out of the torus. Find a graph that is a deformation retract, and draw a picture. How many circles do you get if you squeeze it as much as possible?
+:::
+
+:::exercise
+Let $X \subseteq \mathbb{R}^2$ be the *comb*, which consists of the segment $[0, 1] \times \{0\}$ and the vertical segments $\{r\} \times [0, 1]$ for $r = 0$ and $r = \frac{1}{n}$ with $n = 1, 2, 3, \ldots$ Show that $X$ is contractible, but that the point $(0, 1)$ is not a deformation retract of $X.$ (*Hint*: what do the points near $(0, 1)$ have to do during the movement?)
+:::
+
+## Outlook
+
+We have a language now: homotopic maps, homotopy equivalent spaces, and the idea of an invariant. What we do not have yet is an invariant that can see the hole in a circle.
+
+In the next post we build one. We take the loops in a space, walk along one after the other, and look at them up to homotopy. What we get is a group, the *fundamental group*.
+
+## References
+
+- <span id="hat02">[Hat02]</span> A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002.
