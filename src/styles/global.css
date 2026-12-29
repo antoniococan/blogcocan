@@ -101,16 +101,27 @@ main[data-layout="index"] > section:not(#hero) {
   clip-path: inset(0 -100vmax);
 }
 
-#topics {
+#recent-posts {
   --band: var(--section-1);
+  display: grid;
+  gap: 2rem 2.6rem;
 }
 
-#recent-posts {
+#topics {
   --band: var(--section-2);
 }
 
-#featured {
-  --band: var(--section-3);
+#recent-posts h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--gold-text);
+}
+
+/* The fields in the list of series: Algebra, Programming, ... */
+.field-name {
+  margin: 1.2rem 0 0.4rem;
+  font-style: italic;
+  color: var(--muted-foreground);
 }
 
 @media (min-width: 640px) {
@@ -121,6 +132,11 @@ main[data-layout="index"] > section:not(#hero) {
 
   main[data-layout="index"] > section:not(#hero) {
     padding-inline: 2.2rem;
+  }
+
+  /* Recent posts on the left, featured posts on the right */
+  #recent-posts {
+    grid-template-columns: 1.75fr 1fr;
   }
 
   .app-layout:has(+ main) {
@@ -298,7 +314,6 @@ body :is(.toc-side, .toc-popover) {
 #hero p a,
 #main-content > p a,
 #recent-posts a:hover,
-#featured a:hover,
 #main-content li > a:hover {
   text-decoration: underline 1px solid var(--gold);
   text-underline-offset: 3px;

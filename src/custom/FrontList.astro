@@ -1,0 +1,57 @@
+---
+// A short list of posts on the front page of the blog.
+type Props = {
+  posts: { href: string; title: string; above?: string; date?: string }[];
+};
+
+const { posts } = Astro.props;
+---
+
+<ul class="front-list">
+  {
+    posts.map(({ href, title, above, date }) => (
+      <li>
+        {(above || date) && (
+          <p>
+            <span>{above}</span>
+            {date && <time>{date}</time>}
+          </p>
+        )}
+        <h3>
+          <a href={href}>{title}</a>
+        </h3>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .front-list {
+    margin-top: 0.7rem;
+  }
+
+  li {
+    border-top: 1px solid var(--border);
+    padding: 0.75rem 0;
+  }
+
+  p {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--gold-text);
+    font-size: 0.92rem;
+  }
+
+  time {
+    flex: none;
+    color: var(--muted-foreground);
+  }
+
+  h3 {
+    color: var(--accent);
+    font-size: 1.16rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+</style>

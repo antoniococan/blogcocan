@@ -6,13 +6,26 @@ import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Socials from "@/components/Socials.astro";
-import Card from "@/components/Card.astro";
+import FrontList from "@/custom/FrontList.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { useTranslations } from "@/i18n";
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
+import timezone from "dayjs/plugin/timezone";
+import { postTitle } from "@/utils/postTitle";
+import { getPostUrl } from "@/utils/getPostPaths";
 import katex from "katex";
 import config from "@/config";
-import { getSeries, getTopicTree, seriesSubtitles } from "@/utils/getTopicTree";
+import {
+  getSeries,
+  getSeriesSlug,
+  getTopicTree,
+  seriesSubtitles,
+} from "@/utils/getTopicTree";
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 const { socials, posts: postsConfig } = config;
 
@@ -21,15 +34,100 @@ const t = useTranslations(locale);
 
 const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
-const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
-const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
+const link = (post: (typeof sortedPosts)[number]) => ({
+  href: getPostUrl(post.id, post.filePath, locale),
+  title: postTitle(post),
+});
+
+// How many posts stand on the front page
+const featuredCount = 3;
+const recentCount = postsConfig.perIndex;
+
+// "My PhD Journey (In Progress)" is shown with a small line "In progress"
+const featuredPosts = sortedPosts
+  .filter(({ data }) => data.featured)
+  .slice(0, featuredCount)
+  .map(post => {
+    const { href, title } = link(post);
+    const inProgress = / \(In Progress\)$/i;
+    return {
+      href,
+      title: title.full.replace(inProgress, ""),
+      above: inProgress.test(title.full) ? "In progress" : undefined,
+    };
+  });
+
+// The newest post of each series, so that one busy series does not fill the
+// whole list. A post that belongs to no series counts for itself.
+// Newest means published last. A correction does not bring an old post back.
+const seen = new Set<string>();
+const recentPosts = [...sortedPosts]
+  .sort((a, b) => b.data.pubDatetime.getTime() - a.data.pubDatetime.getTime())
+  .filter(post => {
+    if (post.data.featured) return false;
+    const key = getSeriesSlug(post) || post.id;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  })
+  .slice(0, recentCount)
+  .map(post => {
+    const { href, title } = link(post);
+    return {
+      href,
+      title: title.name,
+      // "Abstract Algebra 4" becomes "Abstract Algebra · Part 4"
+      above: title.above?.replace(/ (\d+(?:\.\d+)?)$/, " · Part $1"),
+      date: dayjs(post.data.pubDatetime)
+        .tz(config.site.timezone)
+        .format("D MMM YYYY"),
+    };
+  });
 
 const series = getSeries(getTopicTree(sortedPosts));
+
+// The fields on the front page, with the folder names of their series in the
+// order in which they are shown. A series that is not listed here is shown
+// at the end, under "More".
+const fields: { name: string; series: string[] }[] = [
+  {
+    name: "Algebra",
+    series: ["abstract-algebra", "linear-algebra", "commutative-algebra"],
+  },
+  {
+    name: "Geometry and topology",
+    series: [
+      "intro-algebraic-geometry",
+      "schemes",
+      "geometers-laboratory",
+      "smooth-manifolds",
+      "algebraic-topology",
+    ],
+  },
+  { name: "Basics", series: ["foundations"] },
+  { name: "Research", series: ["what-waves-reveal"] },
+  { name: "Programming", series: ["cpp-pogramming", "game-programming"] },
+];
+const folder = (slug: string) => slug.split("/").at(-1) ?? "";
+const listed = new Set(fields.flatMap(field => field.series));
+const groups = [
+  ...fields.map(field => ({
+    name: field.name,
+    series: field.series.flatMap(name =>
+      series.filter(({ slug }) => folder(slug) === name)
+    ),
+  })),
+  {
+    name: "More",
+    series: series.filter(({ slug }) => !listed.has(folder(slug))),
+  },
+].filter(group => group.series.length > 0);
 
 // A symbol for each series, by folder name and written in LaTeX (with \\ for \).
 // A series that is not listed here shows its first letter.
 const symbols: Record<string, string> = {
   foundations: "\\varnothing",
+  "abstract-algebra": "G/N",
   "linear-algebra": "\\oplus",
   "commutative-algebra": "\\mathfrak{p}",
   schemes: "\\mathrm{Spec}",
@@ -42,10 +140,10 @@ const symbols: Record<string, string> = {
   "geometers-laboratory": "\\texttt{i1 :}",
 };
 const symbolFor = (slug: string, name: string) =>
-  katex.renderToString(
-    symbols[slug.split("/").at(-1) ?? ""] ?? `\\text{${name[0]}}`,
-    { output: "html", throwOnError: false }
-  );
+  katex.renderToString(symbols[folder(slug)] ?? `\\text{${name[0]}}`, {
+    output: "html",
+    throwOnError: false,
+  });
 
 const homePath = getRelativeLocaleUrl(locale, "");
 ---
@@ -62,12 +160,8 @@ const homePath = getRelativeLocaleUrl(locale, "");
       <h1>Cocan’s Blog</h1>
 
       <p>
-        Writing about mathematics, research, and programming. This blog brings
-        together my mathematical interests and research, reflections on academic
-        and professional development, and experiments in game programming.
-        Currently exploring C++ and Raylib, with an eye towards OpenGL and
-        Vulkan, alongside the many mathematical ideas and problems that keep me
-        curious.
+        Notes on mathematics, research and programming, with many moving
+        pictures.
       </p>
 
       <p class="mt-2">
@@ -89,86 +183,71 @@ const homePath = getRelativeLocaleUrl(locale, "");
       }
     </section>
 
+    <section id="recent-posts">
+      <div>
+        <h2>{t.home.recentPosts}</h2>
+        <FrontList posts={recentPosts} />
+        <LinkButton class="mt-3" href={getRelativeLocaleUrl(locale, "posts")}>
+          All posts
+          <IconArrowRight class="inline-block rtl:-rotate-180" />
+        </LinkButton>
+      </div>
+      {
+        featuredPosts.length > 0 && (
+          <div>
+            <h2>{t.home.featured}</h2>
+            <FrontList posts={featuredPosts} />
+          </div>
+        )
+      }
+    </section>
+
     {
       series.length > 0 && (
         <section id="topics" class="border-border border-b pt-10 pb-10">
           <div class="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 class="text-accent text-2xl font-semibold">Notes by series</h2>
+            <h2 class="text-accent text-2xl font-semibold">Notes by Series</h2>
             <LinkButton href={getRelativeLocaleUrl(locale, "topics")}>
               All topics
               <IconArrowRight class="inline-block rtl:-rotate-180" />
             </LinkButton>
           </div>
-          <ul class="mt-4 grid gap-x-10 sm:grid-cols-2">
-            {series.map(topic => (
-              <li class="border-border border-t">
-                <a
-                  href={getRelativeLocaleUrl(locale, `topics/${topic.slug}`)}
-                  class="group flex items-center gap-4 py-3"
-                >
-                  <span
-                    class="bg-accent text-accent-foreground grid h-11 w-16 flex-none place-content-center rounded-md text-lg"
-                    aria-hidden="true"
-                    set:html={symbolFor(topic.slug, topic.name)}
-                  />
-                  <span class="text-accent flex-1 font-semibold group-hover:underline">
-                    {topic.name}
-                    {seriesSubtitles[topic.name] && (
-                      <span class="text-muted-foreground block text-sm font-normal italic">
-                        {seriesSubtitles[topic.name]}
+          {groups.map(group => (
+            <>
+              <h3 class="field-name">{group.name}</h3>
+              <ul class="grid gap-x-10 sm:grid-cols-2">
+                {group.series.map(topic => (
+                  <li class="border-border border-t">
+                    <a
+                      href={getRelativeLocaleUrl(
+                        locale,
+                        `topics/${topic.slug}`
+                      )}
+                      class="group flex items-center gap-4 py-3"
+                    >
+                      <span
+                        class="bg-accent text-accent-foreground grid h-11 w-16 flex-none place-content-center rounded-md text-lg"
+                        aria-hidden="true"
+                        set:html={symbolFor(topic.slug, topic.name)}
+                      />
+                      <span class="text-accent flex-1 font-semibold group-hover:underline">
+                        {topic.name}
+                        {seriesSubtitles[topic.name] && (
+                          <span class="text-muted-foreground block text-sm font-normal italic">
+                            {seriesSubtitles[topic.name]}
+                          </span>
+                        )}
                       </span>
-                    )}
-                  </span>
-                  <span class="text-muted-foreground flex-none text-sm">
-                    {topic.posts.length}{" "}
-                    {topic.posts.length === 1 ? "post" : "posts"}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    {
-      recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-10 pb-6">
-          <h2
-            class="text-2xl font-semibold tracking-wide"
-            style="color: var(--accent);"
-          >
-            <i class="bi bi-clock-history me-2" aria-hidden="true" />
-            {t.home.recentPosts}
-          </h2>
-          <ul>
-            {recentPosts.slice(0, postsConfig.perIndex).map(data => (
-              <Card variant="h3" {...data} />
-            ))}
-          </ul>
-
-          <div class="mt-4">
-            <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
-              View all posts
-              <IconArrowRight class="inline-block rtl:-rotate-180" />
-            </LinkButton>
-          </div>
-        </section>
-      )
-    }
-
-    {
-      featuredPosts.length > 0 && (
-        <section id="featured" class="border-border border-t pt-10 pb-6">
-          <h2 class="text-2xl" style="color: var(--accent);">
-            <i class="bi bi-star-fill me-2" aria-hidden="true" />
-            {t.home.featured}
-          </h2>
-          <ul>
-            {featuredPosts.map(data => (
-              <Card variant="h3" {...data} />
-            ))}
-          </ul>
+                      <span class="text-muted-foreground flex-none text-sm">
+                        {topic.posts.length}{" "}
+                        {topic.posts.length === 1 ? "post" : "posts"}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ))}
         </section>
       )
     }
