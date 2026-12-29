@@ -1,0 +1,408 @@
+---
+title: "Abstract Algebra - 6"
+subtitle: "Normal Subgroups and Quotient Groups"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-29T17:00:00+02:00
+description: "When we can multiply cosets, how to make a small group out of a large one, and why the line becomes a circle."
+tags:
+  - mathematics
+  - algebra
+featured: false
+draft: false
+---
+
+import anyCornerWillDo from "./abstract-algebra-6-figures/any-corner-will-do-moving.svg";
+import anyCornerWillDoStill from "./abstract-algebra-6-figures/any-corner-will-do.svg";
+import cleanAndMixedBlocks from "./abstract-algebra-6-figures/clean-and-mixed-blocks-moving.svg";
+import cleanAndMixedBlocksStill from "./abstract-algebra-6-figures/clean-and-mixed-blocks.svg";
+import theMirrorDoesNotStay from "./abstract-algebra-6-figures/the-mirror-does-not-stay-moving.svg";
+import theMirrorDoesNotStayStill from "./abstract-algebra-6-figures/the-mirror-does-not-stay.svg";
+import threeWaysToPair from "./abstract-algebra-6-figures/three-ways-to-pair-moving.svg";
+import threeWaysToPairStill from "./abstract-algebra-6-figures/three-ways-to-pair.svg";
+import eightBecomeFour from "./abstract-algebra-6-figures/eight-become-four-moving.svg";
+import eightBecomeFourStill from "./abstract-algebra-6-figures/eight-become-four.svg";
+import theLineIsRolledUp from "./abstract-algebra-6-figures/the-line-is-rolled-up-moving.svg";
+import theLineIsRolledUpStill from "./abstract-algebra-6-figures/the-line-is-rolled-up.svg";
+import linesBecomePoints from "./abstract-algebra-6-figures/lines-become-points-moving.svg";
+import linesBecomePointsStill from "./abstract-algebra-6-figures/lines-become-points.svg";
+
+## Introduction
+
+In [](post:abstract-algebra-5) we divided a group into cosets, and we counted them. The cosets of $3\mathbb{Z}$ in $\mathbb{Z}$ can do more: we can add them, and we get the group $\mathbb{Z}/3$ with three elements. So we have made a small group out of a large one. We did this by treating all numbers in the same coset as *one* thing.
+
+This is one of the most important ideas in algebra. If a group is too complicated, then we forget some details and look at a simpler group. But it does not work with every subgroup. In this post we find out for which subgroups it works. They are called *normal*, and the new group is called the *quotient group*.
+
+In this post we do the following:
+
+- We see when a product of two cosets makes sense.
+- We define normal subgroups and find many examples.
+- We construct the quotient group.
+- We show that normal subgroups and kernels are the same thing.
+- We look at quotients of the square, the line and the plane.
+- We meet the groups that cannot be made smaller.
+
+We follow Sections 3.1 and 3.4 of [[DF04]](#df04) and Sections 2.8 and 2.12 of [[Art11]](#art11).
+
+## Calculating With Cosets
+
+On a clock with $12$ hours we take the subgroup $N = \{0, 4, 8\}$ and the two cosets $1 + N = \{1, 5, 9\}$ and $2 + N = \{2, 6, 10\}.$ We choose one element of the first coset and one element of the second one, and we add them.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={anyCornerWillDoStill.src} />
+  <img
+    src={anyCornerWillDo.src}
+    alt="Three clocks with twelve hours. The first one contains the triangle 1, 5, 9, the second one the triangle 2, 6, 10 and the third one the triangle 3, 7, 11. Rings mark one corner of each triangle, and the third corner is always the sum of the other two"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The sum of the cosets $\{1, 5, 9\}$ and $\{2, 6, 10\}.$*
+
+We can choose whatever we want, and the sum always lies in $3 + N = \{3, 7, 11\}.$ So it makes sense to write $(1 + N) + (2 + N) = 3 + N.$
+
+Does this always work? We test it with the group $D_3$ and two of its subgroups. We write down the table of $D_3,$ and we put the elements of the same coset next to each other. Each coset gets a colour.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={cleanAndMixedBlocksStill.src} />
+  <img
+    src={cleanAndMixedBlocks.src}
+    alt="Two tables of the group of the triangle in which the cosets have colours. On the left there are four blocks, and each has one colour. On the right there are nine blocks, and six of them have two colours. A frame moves from block to block"
+    width="720"
+    height="328"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The table of $D_3,$ sorted by the cosets of $\{e, r, r^2\}$ and of $\{e, s\}.$*
+
+On the left we use the subgroup $\{e, r, r^2\}$ of the turns. Every block has only one colour. So if we know the cosets of two elements, then we know the coset of their product, and the blocks form a table with two rows and two columns.
+
+On the right we use $\{e, s\}.$ Now there are blocks with two colours. For example, $r$ and $rs$ lie in the same coset. But $r \cdot r = r^2,$ and $rs \cdot r = r r^{-1} s = s,$ and these lie in different cosets. So the product of the cosets makes no sense.
+
+What is the difference between the two subgroups? In [](post:abstract-algebra-5#definition-coset) we had left cosets and right cosets. For the turns they are the same, and for $\{e, s\}$ they are different.
+
+## Normal Subgroups
+
+:::definition{#definition-normal-subgroup title="Normal Subgroup"}
+A subgroup $N$ of a group $G$ is called *normal* if $gN = Ng$ for all $g \in G.$ We write $N \trianglelefteq G.$
+:::
+
+This does not mean that $gn = ng$ for all $n \in N.$ It only means that $gn = n'g$ for some element $n' \in N,$ which may be different from $n.$
+
+There is another way to say this. The element $gng^{-1}$ is the element $n,$ seen from another side, as in [](post:abstract-algebra-4#proposition-conjugation-automorphism). A subgroup is normal if it looks the same from every side.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theMirrorDoesNotStayStill.src} />
+  <img
+    src={theMirrorDoesNotStay.src}
+    alt="On the left a triangle with a mirror line turns by a third again and again, and the line comes to the place of the next mirror. On the right a triangle with a round arrow is flipped, and the arrow then goes in the other direction"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The subgroups $\{e, s\}$ and $\{e, r, r^2\},$ seen from different sides.*
+
+On the left we see the group $\{e, s\}.$ It belongs to one mirror. If we turn the triangle, then the mirror becomes another mirror, and so we get another subgroup. On the right we see the turns. If we flip the triangle, then the turn $r$ becomes the turn $r^{-1}.$ This is another element, but it lies in the same subgroup.
+
+:::proposition{#proposition-normal-subgroups title="How to recognize a normal subgroup"}
+Let $N \leq G.$ The following are equivalent.
+
+1. $N$ is normal in $G.$
+2. $gNg^{-1} = N$ for all $g \in G,$ where $gNg^{-1} = \{gng^{-1} : n \in N\}.$
+3. $gng^{-1} \in N$ for all $g \in G$ and $n \in N.$
+:::
+
+:::proof
+(1) $\Rightarrow$ (2). By [](#definition-normal-subgroup) we have $gN = Ng.$ We multiply all elements by $g^{-1}$ from the right and get $gNg^{-1} = N.$
+
+(2) $\Rightarrow$ (3). This is clear.
+
+(3) $\Rightarrow$ (1). Let $n \in N.$ Then $gn = (gng^{-1})g \in Ng,$ and so $gN \subseteq Ng.$ We also use (3) with $g^{-1}$ instead of $g.$ Then $ng = g(g^{-1}ng) \in gN,$ and so $Ng \subseteq gN.$
+:::
+
+:::example{#example-normal-subgroups title="Normal subgroups"}
+1. In an abelian group, every subgroup is normal.
+2. In every group $G,$ the subgroups $\{e\}$ and $G$ are normal.
+3. The turns $\langle r \rangle$ are normal in $D_n.$
+4. The centre $Z(G)$ is normal, because $gzg^{-1} = z$ for all $z \in Z(G).$
+5. The kernel of a homomorphism is normal, by [](post:abstract-algebra-4#proposition-kernel-and-image). So $A_n$ is normal in $S_n,$ and $\operatorname{SL}_n(\mathbb{R})$ is normal in $\operatorname{GL}_n(\mathbb{R}).$
+6. The subgroup $\langle (1 \; 2) \rangle$ of $S_3$ is *not* normal, because $(1 \; 3)(1 \; 2)(1 \; 3)^{-1} = (2 \; 3).$
+:::
+
+The third example is a special case of the following fact.
+
+:::proposition{#proposition-index-two title="Subgroups of index two"}
+Every subgroup of index $2$ is normal.
+:::
+
+:::proof
+Let $[G : H] = 2,$ and let $g \in G.$ If $g \in H,$ then $gH = H = Hg.$ Otherwise $gH \neq H.$ By [](post:abstract-algebra-5#theorem-partition), every element lies in exactly one of the two left cosets, and so $gH$ consists of all elements that do not lie in $H.$ There are also two right cosets, and in the same way $Hg$ consists of all elements that do not lie in $H.$ So $gH = Hg,$ and $H$ is normal by [](#definition-normal-subgroup).
+:::
+
+:::remark{title="Normal in what?"}
+A subgroup is always normal *in* a certain group. In $D_4$ we have the subgroups $\{e, s\} \leq \{e, r^2, s, r^2 s\} \leq D_4.$ Each of them has index $2$ in the next one, and so it is normal in the next one. But $\{e, s\}$ is not normal in $D_4,$ because $rsr^{-1} = r^2 s.$
+:::
+
+## Three Ways To Make Pairs
+
+The group $S_4$ contains a special normal subgroup. There are three ways to divide four points into two pairs. If we permute the points, then we also permute these three ways.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeWaysToPairStill.src} />
+  <img
+    src={threeWaysToPair.src}
+    alt="On the left four numbered points and all six lines between them in three colours. The points change places. On the right are the three ways to connect four points in pairs, and they are permuted at the same time. For the permutation 1 2 and 3 4 they stay"
+    width="720"
+    height="282"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A permutation of four points permutes the three ways to make pairs.*
+
+The transposition $(1 \; 2)$ exchanges two of the three ways. The cycle $(1 \; 2 \; 3)$ moves all three in a circle. But $(1 \; 2)(3 \; 4)$ moves all four points, and yet the three ways stay where they are!
+
+:::example{#example-klein-four-group title="The Klein four-group in S₄"}
+Every permutation of the four points gives a permutation of the three ways to make pairs. So we have a homomorphism $\varphi : S_4 \to S_3.$ We find its kernel $V.$
+
+The three products of two disjoint transpositions lie in $V.$ For example, $(1 \; 2)(3 \; 4)$ sends the pairs $\{1, 3\}, \{2, 4\}$ to $\{2, 4\}, \{1, 3\},$ and these are the same pairs. Conversely, let $\sigma \in V$ with $\sigma \neq e.$ Then there is a number $a$ with $\sigma(a) = b \neq a.$ The pairs $\{a, b\}, \{c, d\}$ must stay, and so $\sigma(b) = a.$ The pairs $\{a, c\}, \{b, d\}$ must also stay. Since $\sigma(a) = b,$ the partner $c$ of $a$ goes to the partner of $b,$ and so $\sigma(c) = d$ and $\sigma(d) = c.$ Hence $\sigma = (a \; b)(c \; d),$ and
+
+$$
+\begin{aligned}
+V = \{&e, \; (1 \; 2)(3 \; 4), \\
+&(1 \; 3)(2 \; 4), \; (1 \; 4)(2 \; 3)\}.
+\end{aligned}
+$$
+
+This is a normal subgroup of $S_4,$ because it is a kernel. It is called the *Klein four-group*.
+:::
+
+This is a very lucky accident of the number $4.$ At the end of this series we will see that it is the reason why there is a formula for equations of degree $4.$
+
+## The Quotient Group
+
+Now we show that normal subgroups are exactly what we need.
+
+:::proposition{#proposition-product-of-cosets title="When the product makes sense"}
+Let $N \leq G.$ The rule
+
+$$
+(aN)(bN) = abN
+$$
+
+does not depend on the choice of the representatives $a$ and $b$ if and only if $N$ is normal in $G.$
+:::
+
+:::proof
+Let $N$ be normal, let $a' \in aN$ and $b' \in bN.$ Then $a' = an$ and $b' = bm$ with $n, m \in N,$ and
+
+$$
+a'b' = anbm = ab(b^{-1}nb)m.
+$$
+
+By [](#proposition-normal-subgroups) we have $b^{-1}nb \in N,$ and so $a'b' \in abN.$ Hence $a'b'N = abN$ by [](post:abstract-algebra-5#proposition-equal-cosets).
+
+Conversely, let the rule not depend on the choice. Let $n \in N$ and $g \in G.$ Then $nN = eN,$ and so $ng^{-1}N = (nN)(g^{-1}N) = (eN)(g^{-1}N) = g^{-1}N.$ By [](post:abstract-algebra-5#proposition-equal-cosets) this means that $gng^{-1} \in N.$ So $N$ is normal by [](#proposition-normal-subgroups).
+:::
+
+:::theorem{#theorem-quotient-group title="Quotient group"}
+Let $N$ be a normal subgroup of $G,$ and let $G/N$ be the set of all cosets of $N$ in $G.$
+
+1. With the multiplication $(aN)(bN) = abN,$ the set $G/N$ is a group. It is called the *quotient group* of $G$ by $N.$
+2. The map $\pi : G \to G/N,$ $\pi(a) = aN$ is a surjective homomorphism with the kernel $N.$
+3. If $G$ is finite, then $\lvert G/N \rvert = \lvert G \rvert / \lvert N \rvert.$
+:::
+
+:::proof
+(1) By [](#proposition-product-of-cosets) the multiplication is well defined. We check the rules in [](post:abstract-algebra-1#definition-group). It is associative, because $(aN \cdot bN) \cdot cN = (ab)cN = a(bc)N = aN \cdot (bN \cdot cN).$ The identity is $eN = N,$ because $eN \cdot aN = aN = aN \cdot eN.$ The inverse of $aN$ is $a^{-1}N,$ because $aN \cdot a^{-1}N = eN = a^{-1}N \cdot aN.$
+
+(2) We have $\pi(ab) = abN = \pi(a)\pi(b),$ and so $\pi$ is a homomorphism by [](post:abstract-algebra-4#definition-homomorphism). It is clearly surjective. An element $a$ lies in the kernel if and only if $aN = eN,$ and by [](post:abstract-algebra-5#proposition-equal-cosets) this means that $a \in N.$
+
+(3) The number of elements of $G/N$ is the index $[G : N]$ by [](post:abstract-algebra-5#definition-index). So the formula is [](post:abstract-algebra-5#theorem-lagrange).
+:::
+
+We have seen that every kernel is a normal subgroup. Now we know that there are no others.
+
+:::corollary{#corollary-kernels-are-normal title="Normal subgroups are kernels"}
+A subgroup of $G$ is normal if and only if it is the kernel of a homomorphism from $G$ to some group.
+:::
+
+:::proof
+A kernel is normal by [](post:abstract-algebra-4#proposition-kernel-and-image) and [](#proposition-normal-subgroups). Conversely, a normal subgroup $N$ is the kernel of $\pi : G \to G/N$ by [](#theorem-quotient-group).
+:::
+
+In a homomorphism, the kernel is what we forget. So a normal subgroup is a part of the group that we *can* forget, and $G/N$ is what remains.
+
+## Examples Of Quotients
+
+The first example is an old friend. The group $\mathbb{Z}/n,$ which we have used since [](post:abstract-algebra-1), is the quotient of $\mathbb{Z}$ by the normal subgroup $n\mathbb{Z}.$ This explains its name: $\mathbb{Z}/n$ is short for $\mathbb{Z}/n\mathbb{Z}.$
+
+Next we take the group $D_4$ of the square and the subgroup $N = \{e, r^2\}.$ The half turn $r^2$ commutes with all motions, and so $N$ is normal. In the picture, we put $x$ and $x r^2$ together.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={eightBecomeFourStill.src} />
+  <img
+    src={eightBecomeFour.src}
+    alt="The eight elements of the group of the square stand in an outer and an inner square with arrows. Then they move into four boxes with two elements each. Double arrows and golden lines connect the boxes"
+    width="720"
+    height="346"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The quotient of $D_4$ by $\{e, r^2\}.$*
+
+The eight elements become four. The green arrows, which mean the multiplication by $r,$ formed two circles of length $4.$ Now they only go to the other side and back again.
+
+:::example{#example-quotients-of-the-square title="Quotients of the square"}
+1. The group $D_4/\{e, r^2\}$ has the four elements $N, rN, sN, rsN.$ We have $(rN)^2 = r^2 N = N,$ $(sN)^2 = N$ and $(rsN)^2 = N.$ So there is no element of order $4,$ and the quotient is isomorphic to $\mathbb{Z}/2 \times \mathbb{Z}/2$ by [](post:abstract-algebra-1#proposition-small-groups).
+2. The group $D_4/\langle r \rangle$ has the two elements "turns" and "flips". It is isomorphic to $\mathbb{Z}/2.$ We saw its table in [](post:abstract-algebra-4).
+:::
+
+The first example shows that a quotient can be abelian even if the group is not.
+
+There are also quotients of infinite groups. In $\mathbb{R}$ we take the subgroup $\mathbb{Z}.$ Two numbers lie in the same coset if their difference is an integer. For example, $0.25,$ $1.25$ and $-0.75$ are the same element of $\mathbb{R}/\mathbb{Z}.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theLineIsRolledUpStill.src} />
+  <img
+    src={theLineIsRolledUp.src}
+    alt="A line with green points at the integers and golden and brown points between them. The line bends more and more until it is a circle, and then all green points lie at the same place, and also all golden and all brown ones"
+    width="720"
+    height="290"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The quotient $\mathbb{R}/\mathbb{Z}.$*
+
+If we put all points of a coset together, then the line is rolled up, and we get a circle. We calculate like with the time of the day: a quarter plus three quarters is a full round, and so it is $0.$
+
+In the plane $\mathbb{R}^2$ we take a line $H$ through the origin. The cosets are the parallel lines, and in the quotient $\mathbb{R}^2/H$ each line becomes a single point.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={linesBecomePointsStill.src} />
+  <img
+    src={linesBecomePoints.src}
+    alt="Seven parallel lines in different colours. Each of them shrinks to the point where it meets a vertical line"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The quotient $\mathbb{R}^2/H.$*
+
+The points form a line again. So $\mathbb{R}^2/H$ looks like $\mathbb{R}.$ In the next post we find a tool that proves such statements in one line.
+
+:::remark{title="Two warnings"}
+1. The quotient $G/N$ is not a subgroup of $G.$ Its elements are cosets, not elements of $G.$ For example, $\mathbb{Z}$ has no element of order $2,$ but $\mathbb{Z}/2$ has one.
+2. The groups $N$ and $G/N$ do not determine $G.$ Both $\mathbb{Z}/4$ and $\mathbb{Z}/2 \times \mathbb{Z}/2$ have a normal subgroup $N \cong \mathbb{Z}/2$ with the quotient $\mathbb{Z}/2,$ but they are not isomorphic.
+:::
+
+## What A Quotient Can Tell Us
+
+Quotients are useful because a smaller group is easier to understand, and sometimes it already gives the answer. Here is an example. The centre $Z(G)$ is normal, and so we can look at $G/Z(G).$
+
+:::proposition{#proposition-cyclic-modulo-centre title="Cyclic modulo the centre"}
+If $G/Z(G)$ is cyclic, then $G$ is abelian.
+:::
+
+:::proof
+Let $Z = Z(G),$ and let $gZ$ be a generator of $G/Z.$ Let $a, b \in G.$ By [](post:abstract-algebra-2#definition-cyclic-group) there are $k, l \in \mathbb{Z}$ with $aZ = (gZ)^k = g^k Z$ and $bZ = g^l Z.$ So $a = g^k y$ and $b = g^l z$ with $y, z \in Z.$ Since $y$ and $z$ commute with everything,
+
+$$
+ab = g^k y g^l z = g^{k+l} yz = g^l z g^k y = ba.
+$$
+:::
+
+:::corollary{#corollary-centre-index title="The centre is never almost everything"}
+Let $G$ be a finite group. Then $[G : Z(G)]$ is not a prime number.
+:::
+
+:::proof
+Suppose that $G/Z(G)$ has $p$ elements with $p$ prime. Then it is cyclic by [](post:abstract-algebra-5#corollary-prime-order). So $G$ is abelian by [](#proposition-cyclic-modulo-centre), and then $Z(G) = G$ has the index $1.$ This is a contradiction.
+:::
+
+## Groups That Cannot Be Made Smaller
+
+If a group has a normal subgroup, then we can split it into two smaller groups, $N$ and $G/N.$ Perhaps we can split them again. At the end we arrive at groups that cannot be split any further. They are like the prime numbers.
+
+:::definition{#definition-simple-group title="Simple Group"}
+A group $G \neq \{e\}$ is called *simple* if $\{e\}$ and $G$ are its only normal subgroups.
+:::
+
+:::proposition{#proposition-abelian-simple-groups title="Simple abelian groups"}
+An abelian group is simple if and only if it is finite and its order is a prime number.
+:::
+
+:::proof
+If the order of $G$ is prime, then by [](post:abstract-algebra-5#theorem-lagrange) the only subgroups are $\{e\}$ and $G.$ So $G$ is simple.
+
+Conversely, let $G$ be abelian and simple. Every subgroup is normal, and so $\{e\}$ and $G$ are the only subgroups by [](#definition-simple-group). Let $a \in G$ with $a \neq e.$ Then $\langle a \rangle = G,$ and so $G$ is cyclic. If $G$ were infinite, then $\langle a^2 \rangle$ would be another subgroup. So $G$ has a finite order $n > 1.$ By [](post:abstract-algebra-2#theorem-subgroups-of-cyclic-groups) there is a subgroup for every divisor of $n.$ So $n$ has only the divisors $1$ and $n,$ and it is prime.
+:::
+
+There are also simple groups that are not abelian. The smallest one is $A_5$ with its $60$ elements. We will prove this at the end of this chapter, and at the end of the series it will be the reason why there is no formula for equations of degree $5.$
+
+:::takeaway
+We can multiply cosets exactly when the left cosets and the right cosets are the same. Such subgroups are called normal, and they are the kernels of homomorphisms. The quotient group $G/N$ is what remains of $G$ if we forget everything in $N.$
+:::
+
+## Exercises
+
+:::exercise
+Find all normal subgroups of $D_4$ among its ten subgroups.
+:::
+
+:::exercise
+Show that $\langle r^k \rangle$ is normal in $D_n$ for every $k.$
+:::
+
+:::exercise
+Let $N$ and $M$ be normal subgroups of $G.$ Show that $N \cap M$ is normal, and that $NM = \{nm : n \in N, m \in M\}$ is a normal subgroup.
+:::
+
+:::exercise
+Let $N$ be normal in $G,$ and let $a \in G$ have finite order. Show that the order of $aN$ in $G/N$ divides the order of $a.$ Find an example in which it is smaller.
+:::
+
+:::exercise
+Let $N$ be a normal subgroup of the finite group $G$ with $m = [G : N].$ Show that $a^m \in N$ for all $a \in G.$ Show with an example that this is false if $N$ is not normal.
+:::
+
+:::exercise
+Show that every subgroup of the quaternion group $Q_8$ is normal, although $Q_8$ is not abelian. Which group is $Q_8/\{1, -1\}?$
+:::
+
+:::exercise
+Show that every element of $\mathbb{Q}/\mathbb{Z}$ has finite order, and that for every $n \geq 1$ there is an element of order $n.$
+:::
+
+:::exercise
+Let $H \leq G$ be the only subgroup of $G$ with $n$ elements. Show that $H$ is normal.
+:::
+
+:::exercise
+Let $N \trianglelefteq G$ with $\lvert N \rvert = 2.$ Show that $N \subseteq Z(G).$
+:::
+
+:::exercise{title="Making a group abelian"}
+Let $[G, G]$ be the subgroup of $G$ that is generated by all elements $aba^{-1}b^{-1}.$ Show that it is normal and that $G/[G, G]$ is abelian. Show that $G/N$ is abelian if and only if $[G, G] \subseteq N.$
+:::
+
+:::exercise
+Find $[G, G]$ for $G = S_3$ and for $G = D_4.$
+:::
+
+## Outlook
+
+We rolled up the line and got a circle, and we squeezed parallel lines and got points. We *saw* that $\mathbb{R}/\mathbb{Z}$ is a circle, but we did not prove it. In the next post we prove the most important theorem of this chapter, the *first isomorphism theorem*: if we forget the kernel of a homomorphism, then what remains is the image. Then all our pictures become theorems.
+
+## References
+
+- <span id="art11">[Art11]</span> M. Artin, *Algebra*, 2nd edition, Pearson, 2011.
+- <span id="df04">[DF04]</span> D. S. Dummit and R. M. Foote, *Abstract Algebra*, 3rd edition, Wiley, 2004.
