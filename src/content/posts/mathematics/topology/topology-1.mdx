@@ -1,0 +1,560 @@
+---
+title: "Topology - 1"
+subtitle: "Distances"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-29T23:20:00+02:00
+description: "Three rules for a distance, and what satisfies them: cars and kings, words, railways, numbers in boxes, and functions."
+tags:
+  - mathematics
+  - topology
+featured: false
+draft: false
+---
+
+import aDetourIsNeverShorter from "./topology-1-figures/a-detour-is-never-shorter-moving.svg";
+import aDetourIsNeverShorterStill from "./topology-1-figures/a-detour-is-never-shorter.svg";
+import theShadowIsNeverLonger from "./topology-1-figures/the-shadow-is-never-longer-moving.svg";
+import theShadowIsNeverLongerStill from "./topology-1-figures/the-shadow-is-never-longer.svg";
+import allStaircases from "./topology-1-figures/all-staircases-moving.svg";
+import allStaircasesStill from "./topology-1-figures/all-staircases.svg";
+import wordsOnACube from "./topology-1-figures/words-on-a-cube-moving.svg";
+import wordsOnACubeStill from "./topology-1-figures/words-on-a-cube.svg";
+import allRailwaysMeet from "./topology-1-figures/all-railways-meet-moving.svg";
+import allRailwaysMeetStill from "./topology-1-figures/all-railways-meet.svg";
+import numbersInBoxes from "./topology-1-figures/numbers-in-boxes-moving.svg";
+import numbersInBoxesStill from "./topology-1-figures/numbers-in-boxes.svg";
+import nearOrFar from "./topology-1-figures/near-or-far-moving.svg";
+import nearOrFarStill from "./topology-1-figures/near-or-far.svg";
+import aBallGrows from "./topology-1-figures/a-ball-grows-moving.svg";
+import aBallGrowsStill from "./topology-1-figures/a-ball-grows.svg";
+import antAndMole from "./topology-1-figures/ant-and-mole-moving.svg";
+import antAndMoleStill from "./topology-1-figures/ant-and-mole.svg";
+
+## Introduction
+
+In [](post:topology-0) we saw that numbers, points and curves can all come closer to something, and that for this we only need a distance. In this post we say what a distance is. We only ask for three rules, and all of them are obvious. The surprise is how many things satisfy them.
+
+In this post we do the following:
+
+- We define metric spaces and draw the first conclusions.
+- We prove the triangle inequality in $\mathbb{R}^n,$ and we meet two other distances there.
+- We collect strange examples: words, railways, and numbers in boxes.
+- We measure the distance between two functions in two ways.
+- We define balls and bounded sets, and we see that balls are not always round.
+- We say when two metric spaces are the same.
+
+We follow Chapter 5 of [[Sut09]](#sut09), Section 9 of [[Sim63]](#sim63) and Section 20 of [[Mun00]](#mun00).
+
+## Three Rules
+
+What do we expect from a distance? Two different points should not have the distance zero. The way back should be as long as the way there. And the third rule is the important one. If we go from $x$ to $y$ and visit $z$ on the way, then we cannot save anything.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aDetourIsNeverShorterStill.src} />
+  <img
+    src={aDetourIsNeverShorter.src}
+    alt="Two fixed points x and y and a third point z that moves. One bar shows the direct way from x to y, and a second bar shows the way over z, which is never shorter"
+    width="720"
+    height="318"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The triangle inequality.*
+
+The two lower bars together are never shorter than the upper one. They have the same length only when $z$ lies on the straight line between $x$ and $y.$
+
+:::definition{#definition-metric-space title="Metric Space"}
+Let $X$ be a set. A *metric* on $X$ is a map $d : X \times X \to \mathbb{R}$ such that for all $x, y, z \in X$ we have the following.
+
+1. $d(x, y) = 0$ if and only if $x = y.$
+2. $d(x, y) = d(y, x).$
+3. $d(x, y) \leq d(x, z) + d(z, y).$
+
+The third rule is called the *triangle inequality*. A *metric space* is a set $X$ together with a metric $d.$ The number $d(x, y)$ is called the *distance* between $x$ and $y.$
+:::
+
+The elements of $X$ are called *points*, even if they are words or functions.
+
+Should we not also ask that a distance is never negative? We do not have to, because it follows from the three rules.
+
+:::proposition{#proposition-first-properties title="First properties"}
+Let $(X, d)$ be a metric space.
+
+1. $d(x, y) \geq 0$ for all $x, y \in X.$
+2. $d(x_1, x_n) \leq d(x_1, x_2) + \cdots + d(x_{n-1}, x_n)$ for all $x_1, \ldots, x_n \in X.$
+3. $\lvert d(x, z) - d(y, z) \rvert \leq d(x, y)$ for all $x, y, z \in X.$
+:::
+
+:::proof
+We use the rules in [](#definition-metric-space).
+
+(1) We have $0 = d(x, x) \leq d(x, y) + d(y, x) = 2 \, d(x, y).$
+
+(2) For $n = 2$ there is nothing to show. For $n > 2$ we have $d(x_1, x_n) \leq d(x_1, x_{n-1}) + d(x_{n-1}, x_n),$ and we use induction for the first summand.
+
+(3) We have $d(x, z) \leq d(x, y) + d(y, z),$ and so $d(x, z) - d(y, z) \leq d(x, y).$ If we exchange $x$ and $y,$ we get $d(y, z) - d(x, z) \leq d(x, y).$ Together this is the claim.
+:::
+
+The third property says: if two friends live near each other, then their distances to the station are almost the same.
+
+:::example{#example-the-line title="The line"}
+On $\mathbb{R}$ we take $d(x, y) = \lvert x - y \rvert.$ The first two rules are clear, and the third one is $\lvert (x - z) + (z - y) \rvert \leq \lvert x - z \rvert + \lvert z - y \rvert.$
+:::
+
+## The Distance In Space
+
+In $\mathbb{R}^n$ we know the distance from the theorem of Pythagoras. For $v \in \mathbb{R}^n$ let
+
+$$
+\lVert v \rVert = \sqrt{v_1^2 + \cdots + v_n^2}
+$$
+
+be its length, and let $d(x, y) = \lVert x - y \rVert.$ Everybody believes that a detour is not shorter here. But how do we *prove* it for $n = 7,$ where we cannot see anything? We need one fact about shadows.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theShadowIsNeverLongerStill.src} />
+  <img
+    src={theShadowIsNeverLonger.src}
+    alt="A stick turns around its lower end, and its shadow on the ground becomes longer and shorter, but never longer than the stick"
+    width="720"
+    height="300"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A stick and its shadow.*
+
+If the sun stands directly above a stick, then its shadow on the ground is not longer than the stick. For unit vectors $v$ and $w,$ the scalar product $\langle v, w \rangle = v_1 w_1 + \cdots + v_n w_n$ is the length of the shadow of $v$ on the line through $w,$ with a sign.
+
+:::lemma{#lemma-cauchy-schwarz title="Cauchy–Schwarz inequality"}
+For all $v, w \in \mathbb{R}^n$ we have $\lvert \langle v, w \rangle \rvert \leq \lVert v \rVert \cdot \lVert w \rVert.$
+:::
+
+:::proof
+If $v = 0$ or $w = 0,$ then both sides are $0.$ Otherwise we can divide $v$ and $w$ by their lengths, and so we may assume that $\lVert v \rVert = \lVert w \rVert = 1.$ Then
+
+$$
+0 \leq \lVert v \pm w \rVert^2 = 1 \pm 2 \langle v, w \rangle + 1.
+$$
+
+So $\mp \langle v, w \rangle \leq 1$ for both signs, and this means $\lvert \langle v, w \rangle \rvert \leq 1.$
+:::
+
+:::theorem{#theorem-euclidean-metric title="Euclidean metric"}
+With $d(x, y) = \lVert x - y \rVert,$ the set $\mathbb{R}^n$ is a metric space.
+:::
+
+:::proof
+The first two rules in [](#definition-metric-space) are clear. For the third one let $v = x - z$ and $w = z - y.$ Then $x - y = v + w,$ and by [](#lemma-cauchy-schwarz)
+
+$$
+\begin{aligned}
+\lVert v + w \rVert^2 &= \lVert v \rVert^2 + 2 \langle v, w \rangle + \lVert w \rVert^2 \\
+&\leq \lVert v \rVert^2 + 2 \lVert v \rVert \lVert w \rVert + \lVert w \rVert^2 \\
+&= (\lVert v \rVert + \lVert w \rVert)^2.
+\end{aligned}
+$$
+
+So $d(x, y) \leq d(x, z) + d(z, y).$
+:::
+
+This is the metric that we use on $\mathbb{R}^n$ if we do not say anything else.
+
+## Cars And Kings
+
+In [](post:topology-0) we also measured like a car in a city and like a king on a chessboard. In $\mathbb{R}^n$ these distances are
+
+$$
+\begin{aligned}
+d_1(x, y) &= \lvert x_1 - y_1 \rvert + \cdots + \lvert x_n - y_n \rvert, \\
+d_\infty(x, y) &= \max_i \, \lvert x_i - y_i \rvert.
+\end{aligned}
+$$
+
+We write $d_2$ for the Euclidean metric. The distance $d_1$ has a funny property.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={allStaircasesStill.src} />
+  <img
+    src={allStaircases.src}
+    alt="A staircase between two opposite corners of a square with 1, 2, 4, 8 and 16 steps. It comes closer and closer to the diagonal, but its length is always 2"
+    width="720"
+    height="318"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The length of a staircase does not depend on the number of steps.*
+
+If we go from one corner of a square to the opposite one, then every staircase has the length $2.$ With $16$ steps it already looks almost like the straight line, but its length is still $2$ and not $\sqrt{2}.$ So a car in a city cannot save anything by turning more often. It also shows that we have to be careful: curves can come closer to a curve, and their lengths do not have to come closer to its length!
+
+:::proposition{#proposition-three-metrics title="Three metrics on the same set"}
+The maps $d_1$ and $d_\infty$ are metrics on $\mathbb{R}^n,$ and
+
+$$
+\begin{gathered}
+d_\infty(x, y) \leq d_2(x, y) \leq d_1(x, y), \\
+d_1(x, y) \leq n \cdot d_\infty(x, y)
+\end{gathered}
+$$
+
+for all $x, y \in \mathbb{R}^n.$
+:::
+
+:::proof
+For the first two rules in [](#definition-metric-space) there is nothing to do. For every $i$ we have
+
+$$
+\lvert x_i - y_i \rvert \leq \lvert x_i - z_i \rvert + \lvert z_i - y_i \rvert.
+$$
+
+If we take the sum over all $i,$ we get the triangle inequality for $d_1.$ Moreover, the right side is at most $d_\infty(x, z) + d_\infty(z, y).$ If we take the maximum over all $i,$ we get the triangle inequality for $d_\infty.$
+
+Now let $a_i = \lvert x_i - y_i \rvert.$ The largest $a_i$ satisfies $a_i^2 \leq a_1^2 + \cdots + a_n^2,$ and this is the first inequality. The second one is $a_1^2 + \cdots + a_n^2 \leq (a_1 + \cdots + a_n)^2,$ which holds because all products $a_i a_j$ are at least $0.$ The third one holds because each of the $n$ summands is at most the maximum.
+:::
+
+So the three distances are different, but none of them can be very large while another one is very small. This is the reason for the picture with the circles and squares in [](post:topology-0).
+
+All three have the form $d(x, y) = \lVert x - y \rVert$ with some way to measure the length of a vector.
+
+:::definition{#definition-norm title="Norm"}
+Let $V$ be a real vector space. A *norm* on $V$ is a map $V \to \mathbb{R},$ $v \mapsto \lVert v \rVert$ such that for all $v, w \in V$ and $\lambda \in \mathbb{R}$ we have the following.
+
+1. $\lVert v \rVert = 0$ if and only if $v = 0.$
+2. $\lVert \lambda v \rVert = \lvert \lambda \rvert \cdot \lVert v \rVert.$
+3. $\lVert v + w \rVert \leq \lVert v \rVert + \lVert w \rVert.$
+:::
+
+:::proposition{#proposition-norms-give-metrics title="Every norm gives a metric"}
+If $\lVert \cdot \rVert$ is a norm on $V,$ then $d(x, y) = \lVert x - y \rVert$ is a metric on $V.$
+:::
+
+:::proof
+We check [](#definition-metric-space) with the rules in [](#definition-norm). The first rule is clear. We have $\lVert y - x \rVert = \lvert -1 \rvert \cdot \lVert x - y \rVert,$ and this is the second one. The third one is $\lVert (x - z) + (z - y) \rVert \leq \lVert x - z \rVert + \lVert z - y \rVert.$
+:::
+
+## Strange Distances
+
+Now we leave the world of vectors. A metric can live on any set.
+
+:::example{#example-discrete-metric title="The discrete metric"}
+Let $X$ be any set, and let
+
+$$
+d(x, y) = \begin{cases} 0 & \text{if } x = y, \\ 1 & \text{if } x \neq y. \end{cases}
+$$
+
+This is a metric. The triangle inequality could only fail if $d(x, y) = 1$ and $d(x, z) = d(z, y) = 0.$ But then $x = z = y,$ and so $d(x, y) = 0.$
+:::
+
+In this space all points are equally far from each other. It looks useless, but it is one of the best examples for testing whether a statement is true.
+
+The next example is about words. We take all words with three letters, but our alphabet has only the two letters $0$ and $1.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={wordsOnACubeStill.src} />
+  <img
+    src={wordsOnACube.src}
+    alt="A cube with the eight words of three letters 0 and 1 at its corners. A path goes from 000 over 100 and 110 to 111"
+    width="720"
+    height="324"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The distance between two words is the number of different letters.*
+
+There are eight words, and we can put them at the corners of a cube, such that every edge changes one letter. To get from $000$ to $111,$ we have to walk along three edges.
+
+:::example{#example-hamming-distance title="Words"}
+Let $A$ be a set, the *alphabet*, and let $X = A^n$ be the set of all words with $n$ letters. Let $d(x, y)$ be the number of places $i$ with $x_i \neq y_i.$ This is a metric. For the triangle inequality we note: if $x_i \neq y_i,$ then $x_i \neq z_i$ or $z_i \neq y_i.$ So every place that counts on the left also counts on the right.
+:::
+
+It is called the *Hamming distance*, and it is used in every telephone. If we only send words that are far away from each other, then the receiver can correct small mistakes: he takes the nearest word that is allowed.
+
+In the next example we live in a country in which all railway lines end in the capital.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={allRailwaysMeetStill.src} />
+  <img
+    src={allRailwaysMeet.src}
+    alt="Railway lines that start in the capital in all directions. A train goes from a village to the capital and then to a village on another line. Then it goes directly between two villages on the same line"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The railway metric.*
+
+:::example{#example-railway-metric title="The railway metric"}
+On $\mathbb{R}^2$ let $d(x, y) = \lVert x - y \rVert$ if $x$ and $y$ lie on the same line through $0,$ and otherwise let
+
+$$
+d(x, y) = \lVert x \rVert + \lVert y \rVert.
+$$
+
+This is a metric. In both cases we have $\lVert x - y \rVert \leq d(x, y) \leq \lVert x \rVert + \lVert y \rVert.$ For the triangle inequality let $x,$ $y$ and $z$ be given. If $z = 0,$ then $d(x, z) + d(z, y) = \lVert x \rVert + \lVert y \rVert \geq d(x, y).$ If all three lie on the same line through $0,$ then it is the usual triangle inequality. Otherwise $z \neq 0$ does not lie on a common line with both of them. If it does not lie on a common line with $x,$ then
+
+$$
+\begin{aligned}
+d(x, z) &+ d(z, y) \\
+&\geq \lVert x \rVert + \lVert z \rVert + \lVert z - y \rVert \\
+&\geq \lVert x \rVert + \lVert y \rVert \geq d(x, y),
+\end{aligned}
+$$
+
+and with $y$ it is the same.
+:::
+
+Two villages can be next to each other on the map, and still the journey is long.
+
+The last example is a new distance between integers. We put the numbers into boxes, and the boxes into larger boxes. In the large box there are all integers. In it, there is one box for the even and one for the odd numbers. Each of these is divided again, by the remainder modulo $4,$ and so on.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={numbersInBoxesStill.src} />
+  <img
+    src={numbersInBoxes.src}
+    alt="The numbers 0 to 7 in boxes. 0 and 4 lie in one box, 2 and 6 in the next one, and together they lie in a larger box. The odd numbers lie in the same way in the second large box. Two numbers and their smallest common box are marked"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The $2$-adic distance between the numbers $0$ to $7.$*
+
+:::example{#example-two-adic-metric title="Numbers in boxes"}
+For integers $m \neq n$ let $2^k$ be the largest power of $2$ that divides $m - n,$ and let $d(m, n) = 2^{-k}.$ Let $d(n, n) = 0.$ This is a metric on $\mathbb{Z}.$ The first two rules are clear. If $2^k$ divides $m - l$ and $l - n,$ then it also divides their sum $m - n.$ Hence even more is true than the triangle inequality:
+
+$$
+d(m, n) \leq \max\{d(m, l), \, d(l, n)\}.
+$$
+:::
+
+This is called the *$2$-adic metric*. Here $1024$ is very near to $0,$ and $1$ is far away from it. The powers $2, 4, 8, 16, \ldots$ come closer and closer to $0!$ In number theory such distances are as important as the usual one.
+
+## The Distance Between Two Functions
+
+Let $C([0, 1])$ be the set of all continuous functions $f : [0, 1] \to \mathbb{R}.$ How far apart are two such functions? In [](post:topology-0) we looked for the largest gap between them. But we could also take the area between them.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={nearOrFarStill.src} />
+  <img
+    src={nearOrFar.src}
+    alt="The graph of a function with one peak that becomes thinner and thinner. A bar for the largest gap keeps its height, and a square for the area shrinks"
+    width="720"
+    height="308"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The largest gap and the area.*
+
+Here we compare a function with the zero function. The peak becomes thinner and thinner. For the largest gap, nothing changes at all. For the area, the function comes as near to zero as we like.
+
+:::proposition{#proposition-metrics-on-functions title="Two metrics for functions"}
+The maps
+
+$$
+\begin{aligned}
+d_\infty(f, g) &= \max_{t \in [0, 1]} \, \lvert f(t) - g(t) \rvert, \\
+d_1(f, g) &= \int_0^1 \lvert f(t) - g(t) \rvert \, dt
+\end{aligned}
+$$
+
+are metrics on $C([0, 1]),$ and $d_1(f, g) \leq d_\infty(f, g).$
+:::
+
+:::proof
+The maximum exists, because a continuous function on $[0, 1]$ has a maximum. For every $t$ we have
+
+$$
+\begin{aligned}
+&\lvert f(t) - g(t) \rvert \\
+&\quad \leq \lvert f(t) - h(t) \rvert + \lvert h(t) - g(t) \rvert.
+\end{aligned}
+$$
+
+If we take the integral, we get the triangle inequality for $d_1.$ The right side is at most $d_\infty(f, h) + d_\infty(h, g),$ and so we also get it for $d_\infty.$ The symmetry is clear.
+
+It is clear that $d_\infty(f, g) = 0$ only if $f = g.$ For $d_1$ we need that the functions are continuous. Let $f \neq g.$ Then there is a $t_0$ with $c = \lvert f(t_0) - g(t_0) \rvert > 0.$ Since $\lvert f - g \rvert$ is continuous, it is larger than $\frac{c}{2}$ on some interval of length $\delta > 0$ in $[0, 1]$ that contains $t_0.$ So $d_1(f, g) \geq \frac{c}{2} \cdot \delta > 0.$
+
+The last inequality holds because we integrate a function that is at most $d_\infty(f, g)$ over an interval of length $1.$
+:::
+
+There is no number $M$ with $d_\infty \leq M \cdot d_1.$ This is what the thin peaks show. So these two metrics are *really* different, unlike the metrics in [](#proposition-three-metrics). We will come back to this difference when we talk about limits.
+
+## Balls
+
+With a distance we can look at all points that are near a given point.
+
+:::definition{#definition-ball title="Ball"}
+Let $(X, d)$ be a metric space, let $x \in X$ and $r > 0.$ The set
+
+$$
+B(x, r) = \{y \in X : d(x, y) < r\}
+$$
+
+is called the *open ball* with the centre $x$ and the radius $r.$ The set $\overline{B}(x, r) = \{y \in X : d(x, y) \leq r\}$ is called the *closed ball*.
+:::
+
+On the line, balls are intervals: $B(x, r) = (x - r, x + r).$ In the plane they are round discs without their edge. For the car and the king they are squares, as we saw in [](post:topology-0). What does a ball look like in the country with the railways?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aBallGrowsStill.src} />
+  <img
+    src={aBallGrows.src}
+    alt="Lines in all directions from the capital and a village x on one of them. A line segment around x grows along the line. When it reaches the capital, a disc begins to grow there"
+    width="720"
+    height="330"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A ball in the railway metric.*
+
+As long as the radius is smaller than the distance to the capital, we can only reach villages on our own line. As soon as we reach the capital, we can change the train, and then a disc begins to grow around the capital.
+
+:::example{#example-balls title="Some balls"}
+1. In the discrete metric we have $B(x, r) = \{x\}$ for $r \leq 1$ and $B(x, r) = X$ for $r > 1.$
+2. In the space of words, $\overline{B}(x, 1)$ consists of $x$ and of all words that differ from $x$ in one letter.
+3. In the $2$-adic metric, $B(0, 1)$ is the set of all even numbers.
+4. In $C([0, 1])$ with $d_\infty,$ the ball $B(f, r)$ consists of all functions whose graph stays in the strip of height $r$ above and below the graph of $f.$
+:::
+
+:::remark{title="A warning"}
+In the discrete metric we have $B(x, 1) = \{x\}$ and $\overline{B}(x, 1) = X.$ So the closed ball can be much larger than the open ball with the same radius. Also, a ball can have more than one centre: in the $2$-adic metric, *every* even number is a centre of the ball $B(0, 1).$
+:::
+
+A set is called bounded if its points cannot be arbitrarily far from each other.
+
+:::definition{#definition-bounded-set title="Bounded Set"}
+Let $(X, d)$ be a metric space, and let $A \subseteq X$ be not empty. The *diameter* of $A$ is
+
+$$
+\operatorname{diam} A = \sup \{d(x, y) : x, y \in A\}.
+$$
+
+It is a number or $\infty.$ The set $A$ is called *bounded* if its diameter is finite.
+:::
+
+:::proposition{#proposition-bounded-sets title="Bounded sets lie in balls"}
+Let $A \subseteq X$ be not empty. The following are equivalent.
+
+1. $A$ is bounded.
+2. For every $x \in X$ there is an $r > 0$ with $A \subseteq B(x, r).$
+3. There are $x \in X$ and $r > 0$ with $A \subseteq B(x, r).$
+:::
+
+:::proof
+(1) $\Rightarrow$ (2). Let $x \in X,$ and choose some $a \in A.$ For every $y \in A$ we have $d(x, y) \leq d(x, a) + d(a, y) \leq d(x, a) + \operatorname{diam} A.$ So we can take $r = d(x, a) + \operatorname{diam} A + 1.$
+
+(2) $\Rightarrow$ (3). This is clear.
+
+(3) $\Rightarrow$ (1). For $y, z \in A$ we have $d(y, z) \leq d(y, x) + d(x, z) < 2r$ by [](#definition-ball). So $\operatorname{diam} A \leq 2r.$
+:::
+
+## A Space Inside Of A Space
+
+Let $(X, d)$ be a metric space and let $A \subseteq X.$ Then we can measure the distances between the points of $A$ with the same ruler, and $A$ is a metric space, too. The three rules hold for all points of $X,$ and so they hold for the points of $A.$ We say that $A$ has the *induced metric*.
+
+But this is not always the distance that we want.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={antAndMoleStill.src} />
+  <img
+    src={antAndMole.src}
+    alt="Two points on a circle, one of them moves. The arc between them and the straight line between them are drawn, and two bars compare their lengths"
+    width="720"
+    height="316"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two metrics on a circle.*
+
+The mole measures with the metric of the plane. The ant has to walk along the circle, and so its distance is the length of the shorter arc. Both are metrics on the circle. On the surface of the earth, we usually measure like the ant.
+
+## When Are Two Metric Spaces The Same?
+
+If we move a triangle to another place, then its distances do not change.
+
+:::definition{#definition-isometry title="Isometry"}
+Let $(X, d_X)$ and $(Y, d_Y)$ be metric spaces. A map $f : X \to Y$ is called *distance-preserving* if
+
+$$
+d_Y(f(x), f(y)) = d_X(x, y)
+$$
+
+for all $x, y \in X.$ A bijective distance-preserving map is called an *isometry*. If there is an isometry $X \to Y,$ then $X$ and $Y$ are called *isometric*.
+:::
+
+A distance-preserving map is always injective, because $f(x) = f(y)$ gives $d_X(x, y) = 0,$ and so $x = y.$ The inverse of an isometry is also an isometry. Two isometric spaces are the same for everything that we can say with distances.
+
+Isometries are very strict. They do not allow us to stretch anything, not even a little. A small circle and a large circle are not isometric, although they have the same shape. So this is not yet the notion that we are looking for. We will find it when we talk about continuous maps.
+
+:::takeaway
+A metric is a map $d$ with three rules, and the triangle inequality is the important one. The same set can have many metrics. Some of them are similar, like $d_1,$ $d_2$ and $d_\infty$ on $\mathbb{R}^n,$ and some of them see completely different things, like the gap and the area for functions.
+:::
+
+## Exercises
+
+:::exercise
+Which of the following are metrics on $\mathbb{R}?$ $(x - y)^2,$ $\sqrt{\lvert x - y \rvert},$ $\lvert x^2 - y^2 \rvert,$ $\lvert x^3 - y^3 \rvert.$
+:::
+
+:::exercise
+Let $(X, d)$ be a metric space. Show that $d'(x, y) = \min\{d(x, y), 1\}$ is also a metric. Which sets are bounded for $d'?$
+:::
+
+:::exercise
+Find all metrics on a set with three points. When can we draw such a space in the plane with the usual distances?
+:::
+
+:::exercise
+Find a metric space with four points that we cannot draw in $\mathbb{R}^n$ for any $n.$ (*Hint*: let one point have the distance $1$ from the three other ones, and let these have the distance $2$ from each other.)
+:::
+
+:::exercise
+Draw the ball $B(0, 1)$ in $\mathbb{R}^3$ for $d_1,$ $d_2$ and $d_\infty.$
+:::
+
+:::exercise
+Let $B(x, r)$ be a ball, and let $y \in B(x, r).$ Show that there is an $s > 0$ with $B(y, s) \subseteq B(x, r).$
+:::
+
+:::exercise
+Let $x \neq y$ be points in a metric space. Show that there is an $r > 0$ such that $B(x, r)$ and $B(y, r)$ have no point in common.
+:::
+
+:::exercise
+Find a metric space with two balls $B(x, 3) \subsetneq B(y, 2).$ So a ball with a larger radius can be smaller!
+:::
+
+:::exercise{title="Every triangle has two equal sides"}
+Let $(X, d)$ be a metric space with $d(x, y) \leq \max\{d(x, z), d(z, y)\}$ for all $x, y, z \in X.$ Show the following.
+
+1. In every triangle, at least two sides have the same length.
+2. Every point of a ball is a centre of this ball.
+3. If two balls have a point in common, then one of them lies inside of the other one.
+:::
+
+:::exercise
+Show that a metric $d$ on a real vector space $V$ comes from a norm if and only if $d(x + v, y + v) = d(x, y)$ and $d(\lambda x, \lambda y) = \lvert \lambda \rvert \cdot d(x, y)$ for all $x, y, v \in V$ and $\lambda \in \mathbb{R}.$
+:::
+
+:::exercise{title="Every metric space consists of functions"}
+Let $(X, d)$ be a metric space that is bounded, and let $F$ be the set of all bounded functions $X \to \mathbb{R}$ with the metric $\sup_t \lvert f(t) - g(t) \rvert.$ For $x \in X$ let $f_x(t) = d(x, t).$ Show that the map $X \to F,$ $x \mapsto f_x$ is distance-preserving.
+:::
+
+## Outlook
+
+Now we have a large collection of metric spaces and a tool for looking around in them, the balls. In the next post we ask which points of a set have some room around them, so that a whole ball fits into the set. These points are called *interior points*, and they lead us to the most important notion of topology, the *open sets*.
+
+## References
+
+- <span id="mun00">[Mun00]</span> J. R. Munkres, *Topology*, 2nd edition, Prentice Hall, 2000.
+- <span id="sim63">[Sim63]</span> G. F. Simmons, *Introduction to Topology and Modern Analysis*, McGraw-Hill, 1963.
+- <span id="sut09">[Sut09]</span> W. A. Sutherland, *Introduction to Metric and Topological Spaces*, 2nd edition, Oxford University Press, 2009.
