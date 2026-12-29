@@ -7,6 +7,7 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Socials from "@/components/Socials.astro";
 import FrontList from "@/custom/FrontList.astro";
+import SeriesIcon from "@/custom/SeriesIcon.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { useTranslations } from "@/i18n";
@@ -15,7 +16,6 @@ import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
 import { postTitle } from "@/utils/postTitle";
 import { getPostUrl } from "@/utils/getPostPaths";
-import katex from "katex";
 import config from "@/config";
 import {
   getSeries,
@@ -87,66 +87,25 @@ const recentPosts = sortedPosts
     };
   });
 
-const series = getSeries(getTopicTree(sortedPosts));
-
-// The fields on the front page, with the folder names of their series in the
-// order in which they are shown. A series that is not listed here is shown
-// at the end, under "More".
-const fields: { name: string; series: string[] }[] = [
-  {
-    name: "Algebra",
-    series: ["abstract-algebra", "linear-algebra", "commutative-algebra"],
-  },
-  {
-    name: "Geometry and topology",
-    series: [
-      "intro-algebraic-geometry",
-      "schemes",
-      "geometers-laboratory",
-      "smooth-manifolds",
-      "algebraic-topology",
-    ],
-  },
-  { name: "Basics", series: ["foundations"] },
-  { name: "Research", series: ["what-waves-reveal"] },
-  { name: "Programming", series: ["cpp-pogramming", "game-programming"] },
-];
-const folder = (slug: string) => slug.split("/").at(-1) ?? "";
-const listed = new Set(fields.flatMap(field => field.series));
-const groups = [
-  ...fields.map(field => ({
-    name: field.name,
-    series: field.series.flatMap(name =>
-      series.filter(({ slug }) => folder(slug) === name)
-    ),
-  })),
-  {
-    name: "More",
-    series: series.filter(({ slug }) => !listed.has(folder(slug))),
-  },
-].filter(group => group.series.length > 0);
-
-// A symbol for each series, by folder name and written in LaTeX (with \\ for \).
-// A series that is not listed here shows its first letter.
-const symbols: Record<string, string> = {
-  foundations: "\\varnothing",
-  "abstract-algebra": "G/N",
-  "linear-algebra": "\\oplus",
-  "commutative-algebra": "\\mathfrak{p}",
-  schemes: "\\mathrm{Spec}",
-  "intro-algebraic-geometry": "\\mathbb{V}(I)",
-  "cpp-pogramming": "\\{\\,\\}",
-  "game-programming": "\\triangleright",
-  "what-waves-reveal": "\\sim",
-  "smooth-manifolds": "T_pM",
-  "algebraic-topology": "\\pi_1",
-  "geometers-laboratory": "\\texttt{i1 :}",
+// The series in groups, one for each folder in posts/. The groups stand in this
+// order, and a new folder comes after them. In a group, the series are sorted
+// by the alphabet, and "The" at the beginning of a name does not count.
+const groupOrder = ["mathematics", "research", "programming"];
+const place = (slug: string) => {
+  const index = groupOrder.indexOf(slug);
+  return index < 0 ? groupOrder.length : index;
 };
-const symbolFor = (slug: string, name: string) =>
-  katex.renderToString(symbols[folder(slug)] ?? `\\text{${name[0]}}`, {
-    output: "html",
-    throwOnError: false,
-  });
+const sortName = (name: string) => name.replace(/^The /, "");
+const groups = getTopicTree(sortedPosts)
+  .map(topic => ({
+    slug: topic.slug,
+    name: topic.name,
+    series: getSeries([topic]).sort((a, b) =>
+      sortName(a.name).localeCompare(sortName(b.name), "en")
+    ),
+  }))
+  .filter(group => group.series.length > 0)
+  .sort((a, b) => place(a.slug) - place(b.slug));
 
 const homePath = getRelativeLocaleUrl(locale, "");
 ---
@@ -206,7 +165,7 @@ const homePath = getRelativeLocaleUrl(locale, "");
     </section>
 
     {
-      series.length > 0 && (
+      groups.length > 0 && (
         <section id="topics" class="border-border border-b pt-10 pb-10">
           <div class="flex flex-wrap items-baseline justify-between gap-3">
             <h2 class="text-2xl font-semibold text-(--gold-text)">
@@ -230,11 +189,7 @@ const homePath = getRelativeLocaleUrl(locale, "");
                       )}
                       class="group flex items-center gap-4 py-3"
                     >
-                      <span
-                        class="bg-accent text-accent-foreground grid h-11 w-16 flex-none place-content-center rounded-md text-lg"
-                        aria-hidden="true"
-                        set:html={symbolFor(topic.slug, topic.name)}
-                      />
+                      <SeriesIcon slug={topic.slug} name={topic.name} />
                       <span class="text-accent flex-1 font-semibold group-hover:underline">
                         {topic.name}
                         {seriesSubtitles[topic.name] && (

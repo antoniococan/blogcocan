@@ -1,0 +1,51 @@
+---
+// The small drawing of a series on the front page of the blog.
+import { seriesDrawings } from "./seriesDrawings";
+
+type Props = { slug: string; name: string };
+
+const { slug, name } = Astro.props;
+const drawing = seriesDrawings[slug.split("/").at(-1) ?? ""];
+---
+
+<span class="series-icon" aria-hidden="true">
+  {drawing ? <svg viewBox="0 0 64 48" set:html={drawing} /> : name[0]}
+</span>
+
+<style>
+  .series-icon {
+    --g: #154734;
+    --a: #b8995a;
+    --l: #b0aa88;
+    --s: #efe7d1;
+    --as: #ead9ad;
+
+    display: grid;
+    flex: none;
+    place-content: center;
+    width: 4.2rem;
+    height: 3.15rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background: #fdfaf3;
+    color: var(--accent);
+    font-size: 1.4rem;
+  }
+
+  /* The same colours as the pictures in the posts (scripts/darkPictures.ts) */
+  html[data-theme="dark"] .series-icon {
+    --g: #8cc4a4;
+    --a: #d8ba6e;
+    --l: #75795b;
+    --s: #2c4437;
+    --as: #574b2b;
+
+    background: #17291f;
+  }
+
+  svg {
+    display: block;
+    width: 4.1rem;
+    height: 3.05rem;
+  }
+</style>
