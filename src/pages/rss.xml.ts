@@ -17,7 +17,7 @@ export async function GET() {
       link: getPostUrl(id, filePath, config.site.lang),
       title: postTitle({ id, data }).full,
       description: data.description,
-      pubDate: new Date(data.modDatetime ?? data.pubDatetime),
+      pubDate: new Date(data.pubDatetime),
     })),
   });
 }

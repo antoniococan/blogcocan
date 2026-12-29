@@ -43,9 +43,14 @@ const link = (post: (typeof sortedPosts)[number]) => ({
 const featuredCount = 3;
 const recentCount = postsConfig.perIndex;
 
+const lastChange = ({ data }: (typeof sortedPosts)[number]) =>
+  (data.modDatetime ?? data.pubDatetime).getTime();
+
 // "My PhD Journey (In Progress)" is shown with a small line "In progress"
 const featuredPosts = sortedPosts
   .filter(({ data }) => data.featured)
+  // Featured posts are often old ones, so here the last change counts
+  .sort((a, b) => lastChange(b) - lastChange(a))
   .slice(0, featuredCount)
   .map(post => {
     const { href, title } = link(post);
@@ -59,10 +64,8 @@ const featuredPosts = sortedPosts
 
 // The newest post of each series, so that one busy series does not fill the
 // whole list. A post that belongs to no series counts for itself.
-// Newest means published last. A correction does not bring an old post back.
 const seen = new Set<string>();
-const recentPosts = [...sortedPosts]
-  .sort((a, b) => b.data.pubDatetime.getTime() - a.data.pubDatetime.getTime())
+const recentPosts = sortedPosts
   .filter(post => {
     if (post.data.featured) return false;
     const key = getSeriesSlug(post) || post.id;
@@ -206,7 +209,9 @@ const homePath = getRelativeLocaleUrl(locale, "");
       series.length > 0 && (
         <section id="topics" class="border-border border-b pt-10 pb-10">
           <div class="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 class="text-accent text-2xl font-semibold">Notes by Series</h2>
+            <h2 class="text-2xl font-semibold text-(--gold-text)">
+              Notes by Series
+            </h2>
             <LinkButton href={getRelativeLocaleUrl(locale, "topics")}>
               All topics
               <IconArrowRight class="inline-block rtl:-rotate-180" />

@@ -28,13 +28,18 @@ const {
 
 const t = useTranslations(Astro.currentLocale);
 
-const isModified = modDatetime && modDatetime > pubDatetime;
+const inZone = (value: string | Date) =>
+  dayjs(value).tz(resolveTimezone(postTimezone ?? config.site.timezone));
+const FORMAT = "D MMM YYYY";
 
-const datetime = dayjs(isModified ? modDatetime : pubDatetime).tz(
-  resolveTimezone(postTimezone ?? config.site.timezone)
-);
+const published = inZone(pubDatetime);
+const date = published.format(FORMAT);
 
-const date = datetime.format("D MMM YYYY");
+// The day of the last update, unless it is the day of the publication
+const updated =
+  modDatetime && modDatetime > pubDatetime ? inZone(modDatetime) : undefined;
+const updateDate = updated?.format(FORMAT);
+const showUpdate = updated && updateDate !== date;
 ---
 
 <div
@@ -46,17 +51,18 @@ const date = datetime.format("D MMM YYYY");
       { "scale-90": size === "sm" },
     ]}
   />
-  {
-    isModified && (
-      <span class:list={["text-sm", { "sm:text-base": size === "lg" }]}>
-        {t.post.updatedAt}:
-      </span>
-    )
-  }
-  <time
-    class:list={["text-sm", { "sm:text-base": size === "lg" }]}
-    datetime={datetime.toISOString()}
-  >
-    {date}
-  </time>
+  <span class:list={["text-sm", { "sm:text-base": size === "lg" }]}>
+    <time datetime={published.toISOString()}>{date}</time>
+    {
+      showUpdate && (
+        <>
+          {" "}
+          <span aria-hidden="true">
+            ·
+          </span> {t.post.updatedAt.toLowerCase()}{" "}
+          <time datetime={updated.toISOString()}>{updateDate}</time>
+        </>
+      )
+    }
+  </span>
 </div>
