@@ -41,4 +41,7 @@ export const seriesDrawings: Record<string, string> = {
   // A controller
   "game-programming":
     '<rect x="9" y="12" width="46" height="25" rx="11" fill="var(--s)" stroke="var(--g)" stroke-width="2"/><path d="M17.0 24.5L27.0 24.5" fill="none" stroke="var(--g)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.0 19.5L22.0 29.5" fill="none" stroke="var(--g)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40.0" cy="28.0" r="2.8" fill="var(--a)"/><circle cx="47.0" cy="21.0" r="2.8" fill="var(--a)"/>',
+  // An open set, and a point with room around it
+  topology:
+    '<path d="M12 13C20 4 33 9 43 8C56 7 61 17 58 28C55 40 42 38 33 42C22 46 9 43 7 32C5 25 7 18 12 13Z" fill="var(--s)" stroke="var(--g)" stroke-width="1.9" stroke-dasharray="4 3" stroke-linecap="round"/><circle cx="39" cy="22" r="9.5" fill="var(--as)" stroke="var(--a)" stroke-width="2"/><circle cx="39" cy="22" r="2.6" fill="var(--g)"/>',
 };

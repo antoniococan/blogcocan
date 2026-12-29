@@ -53,6 +53,17 @@ export const chapters: Record<string, Chapter[]> = {
     },
   ],
 
+  "mathematics/topology": [
+    {
+      title: "Metric Spaces",
+      description: "What we can do as soon as we have a distance.",
+    },
+    {
+      title: "Topological Spaces",
+      description: "What remains when we forget the distance.",
+    },
+  ],
+
   "mathematics/schemes": [
     {
       title: "Motivating Schemes",
