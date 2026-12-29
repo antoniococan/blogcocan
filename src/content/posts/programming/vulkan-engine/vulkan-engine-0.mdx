@@ -31,9 +31,9 @@ import theWholeMap from "./vulkan-engine-0-figures/the-whole-map.svg";
 
 What has to happen before a single triangle appears on the screen?
 
-It sounds like a small question. We take three points, we choose a colour, and we are done. But if we use *Vulkan*, then a program that draws one triangle can easily have a thousand lines. When I first tried this, I wrote about 500 of them. By then I had no idea any more what all the pieces were for, and I gave up.
+It sounds like a small question. We take three points, we choose a colour, and we are done. But if we use *Vulkan*, then a program that draws one triangle can easily have a thousand lines. It is easy to get lost in them, because each piece needs another piece, and the triangle comes only at the very end.
 
-So this time we begin differently. In this post there is no code. We start with an empty screen and always ask the same question: what stops us now? Each answer gives us one new piece, and each piece leaves us with a new problem. In the end we have a triangle, and we know why every piece is there.
+So we begin without any code. We start with an empty screen and always ask the same question: what stops us now? Each answer gives us one new piece, and each piece leaves us with a new problem. In the end we have a triangle, and we know why every piece is there.
 
 This is the first post of a series in which we learn Vulkan and build a small game engine in C++ from the beginning. We do not assume any knowledge about graphics. If you can read a simple C++ program, then you are ready.
 
@@ -74,7 +74,7 @@ This step is called *rendering*. We put in a scene, and we get out a picture.
 
 In a game something always moves, so one picture is not enough. We need a new one again and again, like in a flipbook. Each of these pictures is called a *frame*. Many games show $60$ frames per second, and then we have less than $17$ milliseconds for each of them.
 
-Why do we begin with a triangle? Because almost everything else is made of triangles. A wall consists of two of them, and a face of thousands. Three points always lie in one plane, so there is never a doubt what is between them. In [](post:algebraic-topology-9) we build spaces out of triangles for a completely different reason, and there a triangle is called a *2-simplex*. The idea is the same: if we understand one triangle, then we only have to glue.
+Why do we begin with a triangle? Because almost everything else is made of triangles. A wall consists of two of them, and a face of thousands. Three points always lie in one plane, so there is never a doubt what is between them. If we can draw one triangle, then we can draw many, and from many triangles we can build a whole world.
 
 ## Who Owns The Screen?
 
@@ -295,26 +295,26 @@ If we look at all pieces together, then they answer only four questions.
 
 *Figure. The whole map.*
 
-This is the picture that I was missing in my first attempt. When you are lost in the middle of some long piece of code, ask yourself which of the four rows you are in.
+This picture is worth remembering. When you are lost in the middle of some long piece of code, ask yourself which of the four rows you are in.
 
 ## The Words We Have Met
 
-| Our question | The word for it | Where we build it |
-|:--|:--|:--|
-| Where may we draw on the screen? | window | Part 1 |
-| How do we begin to talk to Vulkan? | instance | Part 2 |
-| Who tells us about our mistakes? | validation layers | Part 2 |
-| How does Vulkan find our window? | surface | Part 3 |
-| Which GPUs are there? | physical device | Part 3 |
-| How do we use the one we chose? | logical device | Part 3 |
-| Where do we hand in our work? | queue | Part 3 |
-| Which image do we draw into? | swapchain | Part 4 |
-| How do we look at an image? | image view | Part 4 |
-| Where do we write our list? | command buffer | Part 5 |
-| How does the CPU wait for the GPU? | fence | Part 5 |
-| How does the GPU keep its own order? | semaphore | Part 5 |
-| What happens to points and pixels? | shaders | Part 6 |
-| Where do we collect all settings? | graphics pipeline | Part 6 |
+| Our question | The word for it |
+|:--|:--|
+| Where may we draw on the screen? | window |
+| How do we begin to talk to Vulkan? | instance |
+| Who tells us about our mistakes? | validation layers |
+| How does Vulkan find our window? | surface |
+| Which GPUs are there? | physical device |
+| How do we use the one we chose? | logical device |
+| Where do we hand in our work? | queue |
+| Which image do we draw into? | swapchain |
+| How do we look at an image? | image view |
+| Where do we write our list? | command buffer |
+| How does the CPU wait for the GPU? | fence |
+| How does the GPU keep its own order? | semaphore |
+| What happens to points and pixels? | shaders |
+| Where do we collect all settings? | graphics pipeline |
 
 :::takeaway
 The GPU is a second machine that works at its own pace. We cannot call it, we can only leave it a list. Almost every piece of Vulkan says who gets the list, where the picture goes, what is on the list, or when the work may begin.
@@ -360,7 +360,7 @@ The series has three chapters, and each of them builds on the one before.
 
 We use C++23, SDL3 and Vulkan 1.4. Vulkan gets new versions from time to time, but what we learned in this post hardly changes. There will still be two machines, and one of them will still have to wait for the other.
 
-In the next post we open a window. It will be empty, but it will be ours.
+Our first step will be to open a window. It will be empty, but it will be ours.
 
 ## References
 
