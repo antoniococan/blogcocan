@@ -7,6 +7,8 @@
  * one, and its clock can be stopped and started. An animation that is not on
  * the screen waits until the reader comes back.
  */
+import { isDarkTheme, paintDrawing, staysOnPaper } from "./darkPictures";
+
 type Animation = {
   picture: HTMLElement;
   /** The reader wants to see it move */
@@ -87,6 +89,7 @@ function load(animation: Animation) {
     if (!root) return showWithoutClock(animation, image);
     root.setAttribute("width", "100%");
     root.setAttribute("height", "100%");
+    paintFrame(animation);
     animation.isLoaded = true;
     setClock(animation, false, 0);
     picture.classList.add("is-shown");
@@ -96,6 +99,14 @@ function load(animation: Animation) {
 
   animation.frame = frame;
   image.after(frame);
+}
+
+/** The moving picture gets the same colours as the still one. */
+function paintFrame({ frame }: Animation) {
+  const root = frame?.contentDocument?.documentElement;
+  if (!frame || !root) return;
+  if (staysOnPaper(frame.data)) frame.dataset.onPaper = "";
+  else paintDrawing(root, isDarkTheme());
 }
 
 /** If a browser cannot do this, the picture still moves, without a pause. */
@@ -224,3 +235,8 @@ export function addPostButton(button: HTMLButtonElement) {
 }
 
 document.addEventListener("astro:page-load", setUp);
+
+new MutationObserver(() => {
+  for (const animation of animations)
+    if (animation.isLoaded) paintFrame(animation);
+}).observe(document.documentElement, { attributeFilter: ["data-theme"] });
