@@ -1,0 +1,445 @@
+---
+title: "Abstract Algebra - 8"
+subtitle: "Group Actions"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-29T18:00:00+02:00
+description: "Groups that move things, orbits and stabilizers, a proof with turning wheels, and how many ways there are to colour a cube."
+tags:
+  - mathematics
+  - algebra
+featured: false
+draft: false
+---
+
+import fourOrbits from "./abstract-algebra-8-figures/four-orbits-moving.svg";
+import fourOrbitsStill from "./abstract-algebra-8-figures/four-orbits.svg";
+import threeKindsOfAxes from "./abstract-algebra-8-figures/three-kinds-of-axes-moving.svg";
+import threeKindsOfAxesStill from "./abstract-algebra-8-figures/three-kinds-of-axes.svg";
+import noElementLeavesItsBox from "./abstract-algebra-8-figures/no-element-leaves-its-box-moving.svg";
+import noElementLeavesItsBoxStill from "./abstract-algebra-8-figures/no-element-leaves-its-box.svg";
+import triplesInACircle from "./abstract-algebra-8-figures/triples-in-a-circle-moving.svg";
+import triplesInACircleStill from "./abstract-algebra-8-figures/triples-in-a-circle.svg";
+import whoStaysWhereItIs from "./abstract-algebra-8-figures/who-stays-where-it-is-moving.svg";
+import whoStaysWhereItIsStill from "./abstract-algebra-8-figures/who-stays-where-it-is.svg";
+import tenCubes from "./abstract-algebra-8-figures/ten-cubes-moving.svg";
+import tenCubesStill from "./abstract-algebra-8-figures/ten-cubes.svg";
+
+## Introduction
+
+In [](post:abstract-algebra-7) we looked at groups from the inside. But groups were invented to *move* things. The motions of a square move its corners, its edges and all points inside. A permutation moves numbers, and a rotation moves a cube.
+
+In this post we look at the things that are moved. This has two advantages. If we know the group, then we can count the things. And if we know the things, then we can find out something about the group.
+
+In this post we do the following:
+
+- We define group actions, orbits and stabilizers.
+- We prove the orbit-stabilizer theorem, and we count the rotations of the Platonic solids.
+- We let a group act on itself, and we show that groups with $p^2$ elements are abelian.
+- We prove Cauchy's theorem: if a prime $p$ divides the order of a group, then there is an element of order $p.$
+- We count in how many ways we can colour a cube.
+
+We follow Sections 4.1 to 4.3 of [[DF04]](#df04) and Sections 6.7 to 6.9 and 7.2 of [[Art11]](#art11).
+
+## Groups That Move Things
+
+We take a point in a square and move it with all eight motions of the square. Where can it go?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fourOrbitsStill.src} />
+  <img
+    src={fourOrbits.src}
+    alt="Four squares with their mirror lines. In each of them a point is turned and flipped by all motions, and the places that it visits are marked. In the four squares there are eight, four, four and one places"
+    width="720"
+    height="294"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Orbits of the group $D_4$ in a square.*
+
+In general it goes to eight different places. But a point on a mirror line has only four places, and the point in the middle never moves at all.
+
+:::definition{#definition-group-action title="Group Action"}
+Let $G$ be a group and let $X$ be a set. An *action* of $G$ on $X$ is a map $G \times X \to X,$ $(g, x) \mapsto g \cdot x$ with the following properties.
+
+1. $e \cdot x = x$ for all $x \in X.$
+2. $g \cdot (h \cdot x) = (gh) \cdot x$ for all $g, h \in G$ and $x \in X.$
+
+We also say that $G$ *acts* on $X.$
+:::
+
+So if we do nothing, then nothing moves. And if we first move with $h$ and then with $g,$ then this is the same as moving with $gh.$
+
+:::example{#example-actions title="Examples of actions"}
+1. $S_n$ acts on $\{1, \ldots, n\}$ by $\sigma \cdot k = \sigma(k).$
+2. $D_n$ acts on the corners of the polygon with $n$ corners. It also acts on its edges and on its points.
+3. $\operatorname{GL}_n(\mathbb{R})$ acts on $\mathbb{R}^n$ by $A \cdot v = Av.$
+4. Every group $G$ acts on itself by $g \cdot x = gx.$ This is the action in Cayley's theorem.
+5. Every group $G$ acts on itself by *conjugation*, $g \cdot x = gxg^{-1}.$
+6. Let $H \leq G.$ Then $G$ acts on the set of left cosets of $H$ by $g \cdot aH = gaH.$
+:::
+
+An action gives every element of the group a permutation of $X.$ This is only another way to say the same thing.
+
+:::proposition{#proposition-actions-are-homomorphisms title="Actions are homomorphisms"}
+Let $G$ act on $X.$ For $g \in G$ let $\lambda_g : X \to X,$ $\lambda_g(x) = g \cdot x.$ Then $\lambda_g \in S_X,$ and the map
+
+$$
+G \to S_X, \quad g \mapsto \lambda_g
+$$
+
+is a homomorphism. Conversely, every homomorphism $\varphi : G \to S_X$ gives an action $g \cdot x = \varphi(g)(x).$
+:::
+
+:::proof
+By [](#definition-group-action) we have $\lambda_g \circ \lambda_h = \lambda_{gh},$ and $\lambda_e$ is the identity. So $\lambda_g \circ \lambda_{g^{-1}}$ and $\lambda_{g^{-1}} \circ \lambda_g$ are the identity. Hence $\lambda_g$ is bijective, and it lies in $S_X$ by [](post:abstract-algebra-1#definition-symmetric-group). The map is a homomorphism by [](post:abstract-algebra-4#definition-homomorphism).
+
+Conversely, let $\varphi$ be a homomorphism. Then $\varphi(e)$ is the identity, and so $e \cdot x = x.$ We also have $g \cdot (h \cdot x) = \varphi(g)(\varphi(h)(x)) = \varphi(gh)(x) = (gh) \cdot x.$
+:::
+
+## Orbits And Stabilizers
+
+:::definition{#definition-orbit-and-stabilizer title="Orbit And Stabilizer"}
+Let $G$ act on $X,$ and let $x \in X.$
+
+1. The *orbit* of $x$ is the set $G \cdot x = \{g \cdot x : g \in G\}$ of all places to which $x$ can go.
+2. The *stabilizer* of $x$ is the set $G_x = \{g \in G : g \cdot x = x\}$ of all elements that do not move $x.$
+
+The action is called *transitive* if there is only one orbit.
+:::
+
+In the picture there were orbits with $8,$ $4,$ $4$ and $1$ points. The stabilizer of a point on a mirror line consists of $e$ and the flip in this line. The stabilizer of the centre is all of $D_4.$ So if there are few places, then there are many motions that do not move the point.
+
+:::proposition{#proposition-orbits title="Orbits form a partition"}
+Let $G$ act on $X.$
+
+1. Every element of $X$ lies in exactly one orbit.
+2. Every stabilizer is a subgroup of $G.$
+:::
+
+:::proof
+(1) We have $x = e \cdot x \in G \cdot x.$ Let $z$ lie in the orbits of $x$ and of $y.$ Then $z = g \cdot x = h \cdot y$ with $g, h \in G,$ and so $x = g^{-1} \cdot z = (g^{-1}h) \cdot y.$ Hence $k \cdot x = (kg^{-1}h) \cdot y$ lies in $G \cdot y$ for all $k \in G,$ and $G \cdot x \subseteq G \cdot y.$ In the same way $G \cdot y \subseteq G \cdot x.$ So the two orbits are equal.
+
+(2) We have $e \in G_x.$ If $g \in G_x,$ then $g^{-1} \cdot x = g^{-1} \cdot (g \cdot x) = x.$ If also $h \in G_x,$ then $(gh) \cdot x = g \cdot x = x.$ So $G_x$ is a subgroup by [](post:abstract-algebra-2#definition-subgroup).
+:::
+
+Now we look at the rotations of a cube. They act on the faces, on the corners and on the edges.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeKindsOfAxesStill.src} />
+  <img
+    src={threeKindsOfAxes.src}
+    alt="Three cubes that turn around an axis. The axis goes through the middle of a face, through a corner or through the middle of an edge"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The rotations that do not move a face, a corner or an edge.*
+
+There are $6$ faces, and $4$ rotations do not move a given face. There are $8$ corners, and $3$ rotations do not move a given corner. There are $12$ edges, and $2$ rotations do not move a given edge. And we have
+
+$$
+6 \cdot 4 = 8 \cdot 3 = 12 \cdot 2 = 24.
+$$
+
+This is the number of all rotations.
+
+:::theorem{#theorem-orbit-stabilizer title="Orbit-stabilizer theorem"}
+Let $G$ act on $X,$ and let $x \in X.$ Then the map
+
+$$
+\begin{gathered}
+\{\text{left cosets of } G_x\} \to G \cdot x, \\
+gG_x \mapsto g \cdot x
+\end{gathered}
+$$
+
+is a bijection. In particular, if $G$ is finite, then
+
+$$
+\lvert G \rvert = \lvert G \cdot x \rvert \cdot \lvert G_x \rvert.
+$$
+:::
+
+:::proof
+Let $g, h \in G.$ We have $g \cdot x = h \cdot x$ if and only if $(g^{-1}h) \cdot x = x,$ and by [](#definition-orbit-and-stabilizer) this means that $g^{-1}h \in G_x.$ By [](post:abstract-algebra-5#proposition-equal-cosets) this means that $gG_x = hG_x.$ So the map is well defined and injective. It is surjective by the definition of the orbit. The formula follows from [](post:abstract-algebra-5#theorem-lagrange).
+:::
+
+The proof is almost the same as the proof of the first isomorphism theorem. There we put all elements with the same image together, and here we put all elements together that move $x$ to the same place.
+
+:::corollary{#corollary-orbits-divide title="The size of an orbit"}
+If $G$ is finite, then the number of elements of every orbit divides $\lvert G \rvert.$
+:::
+
+:::example{#example-platonic-solids title="The Platonic solids"}
+The rotations of a Platonic solid act transitively on its faces. If a face has $k$ corners, then exactly $k$ rotations do not move this face. So we can count the rotations.
+
+| Solid | Faces | Turns | Rotations |
+|:--|:-:|:-:|:-:|
+| Tetrahedron | $4$ | $3$ | $12$ |
+| Cube | $6$ | $4$ | $24$ |
+| Octahedron | $8$ | $3$ | $24$ |
+| Dodecahedron | $12$ | $5$ | $60$ |
+| Icosahedron | $20$ | $3$ | $60$ |
+
+:::
+
+## A Group Acts On Itself
+
+Now we let $G$ act on itself by conjugation, $g \cdot x = gxg^{-1}.$ The orbit of $x$ consists of all elements that are conjugate to $x,$ as in [](post:abstract-algebra-3#definition-conjugate-elements).
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={noElementLeavesItsBoxStill.src} />
+  <img
+    src={noElementLeavesItsBox.src}
+    alt="The eight elements of the group of the square in five boxes. Conjugation with r exchanges s and r²s and also rs and r³s. Conjugation with s exchanges r and r³ and also rs and r³s"
+    width="720"
+    height="254"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The conjugacy classes of $D_4.$*
+
+In $D_4$ there are five orbits. The elements $e$ and $r^2$ form orbits with only one element. They commute with everything.
+
+:::definition{#definition-conjugacy-class title="Conjugacy Class And Centralizer"}
+Let $x \in G.$ The *conjugacy class* of $x$ is the set $\{gxg^{-1} : g \in G\}.$ The *centralizer* of $x$ is the subgroup $C_G(x) = \{g \in G : gx = xg\}.$
+:::
+
+The conjugacy class is the orbit of $x,$ and the centralizer is its stabilizer, because $gxg^{-1} = x$ means $gx = xg.$ So we get the following equation.
+
+:::theorem{#theorem-class-equation title="Class equation"}
+Let $G$ be a finite group, and let $x_1, \ldots, x_r$ be representatives of the conjugacy classes with more than one element. Then
+
+$$
+\lvert G \rvert = \lvert Z(G) \rvert + \sum_{i=1}^{r} [G : C_G(x_i)].
+$$
+
+Every number in the sum is a divisor of $\lvert G \rvert$ and is larger than $1.$
+:::
+
+:::proof
+By [](#proposition-orbits) every element lies in exactly one conjugacy class. The class of $x$ has only one element if and only if $gxg^{-1} = x$ for all $g \in G,$ and this means that $x \in Z(G).$ So these classes together have $\lvert Z(G) \rvert$ elements. The class of $x_i$ has $[G : C_G(x_i)]$ elements by [](#theorem-orbit-stabilizer), and this number divides $\lvert G \rvert$ by [](post:abstract-algebra-5#theorem-lagrange).
+:::
+
+For $D_4$ the equation is $8 = 2 + 2 + 2 + 2.$ For $S_3$ it is $6 = 1 + 2 + 3.$ This looks very simple, but it tells us a lot if there are only few divisors.
+
+:::theorem{#theorem-centre-of-p-group title="The centre of a p-group"}
+Let $p$ be a prime number, and let $G$ be a group with $p^n$ elements, $n \geq 1.$ Then $Z(G) \neq \{e\}.$
+:::
+
+:::proof
+In [](#theorem-class-equation), every number $[G : C_G(x_i)]$ is a divisor of $p^n$ and larger than $1.$ So it is divisible by $p.$ Also $\lvert G \rvert$ is divisible by $p.$ So $\lvert Z(G) \rvert$ is divisible by $p,$ and it cannot be $1.$
+:::
+
+:::corollary{#corollary-order-p-squared title="Groups with p² elements"}
+Every group with $p^2$ elements is abelian if $p$ is prime.
+:::
+
+:::proof
+By [](#theorem-centre-of-p-group) and [](post:abstract-algebra-5#theorem-lagrange) the centre has $p$ or $p^2$ elements. If it had $p$ elements, then $[G : Z(G)] = p$ would be a prime number, and this is impossible by [](post:abstract-algebra-6#corollary-centre-index). So $Z(G) = G.$
+:::
+
+For $p^3$ this is false, because $D_4$ has $2^3$ elements and is not abelian.
+
+## Cauchy's Theorem
+
+By Lagrange's theorem, the order of an element divides the order of the group. The converse is false: $S_3$ has no element of order $6.$ But for prime numbers it is true. The following proof by James McKay [[McK59]](#mck59) is one of the most beautiful proofs in algebra.
+
+We look at triples $(a, b, c)$ of elements of $S_3$ with $abc = e.$ We can choose $a$ and $b,$ and then $c$ is determined. So there are $6 \cdot 6 = 36$ such triples. We write each triple on a wheel and turn it.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={triplesInACircleStill.src} />
+  <img
+    src={triplesInACircle.src}
+    alt="Fourteen wheels with three elements of the group of the triangle on each. The wheels turn by a third. Three of them have the same element three times and look the same after each turn"
+    width="720"
+    height="328"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. All triples in $D_3 \cong S_3$ with the product $e.$*
+
+If we turn a wheel, then we get again a triple with the product $e.$ Most wheels show three different triples. But if all three elements are the same, then nothing changes when we turn the wheel. The number $36$ is divisible by $3,$ and so the number of such special wheels is also divisible by $3.$ One of them is $(e, e, e),$ and so there must be others! In a special wheel $(a, a, a)$ we have $a^3 = e.$
+
+:::theorem{#theorem-cauchy title="Cauchy's theorem"}
+Let $G$ be a finite group, and let $p$ be a prime number that divides $\lvert G \rvert.$ Then $G$ has an element of order $p.$
+:::
+
+:::proof
+Let $X$ be the set of all $(a_1, \ldots, a_p) \in G^p$ with
+
+$$
+a_1 a_2 \cdots a_p = e.
+$$
+
+We can choose $a_1, \ldots, a_{p-1}$ freely, and then $a_p = (a_1 \cdots a_{p-1})^{-1}.$ So $X$ has $\lvert G \rvert^{p-1}$ elements, and this number is divisible by $p.$
+
+If $a_1 a_2 \cdots a_p = e,$ then we multiply by $a_1^{-1}$ from the left and by $a_1$ from the right, and we get $a_2 \cdots a_p a_1 = e.$ So with $(a_1, a_2, \ldots, a_p)$ also $(a_2, \ldots, a_p, a_1)$ lies in $X.$ If we do this $p$ times, then every element is back at its place. So the group $\mathbb{Z}/p$ acts on $X,$ and $1 \in \mathbb{Z}/p$ moves every element one place further.
+
+By [](#corollary-orbits-divide) every orbit has $1$ or $p$ elements. Let $m$ be the number of orbits with one element. By [](#proposition-orbits) the set $X$ is the disjoint union of the orbits, and so $\lvert X \rvert = m + p \cdot l$ for some $l \geq 0.$ Hence $p$ divides $m.$
+
+An orbit has one element if and only if it consists of $(a, a, \ldots, a)$ with $a^p = e.$ One of them is $(e, \ldots, e),$ and so $m \geq 1.$ Since $p$ divides $m,$ there is another one. So there is $a \neq e$ with $a^p = e.$ By [](post:abstract-algebra-2#proposition-order) the order of $a$ divides $p,$ and it is not $1.$ So it is $p.$
+:::
+
+## Counting Colourings
+
+At the end we count colourings. In [](post:abstract-algebra-0) we coloured the four corners of a square with two colours. There are $16$ colourings, but only $6$ of them are really different if we can turn the square. Now we can say what this means: the group of the four turns acts on the $16$ colourings, and there are $6$ orbits.
+
+How can we count orbits without finding them? The trick is to count something else in two ways. For every turn and every colouring we ask: does the colouring look the same after the turn?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whoStaysWhereItIsStill.src} />
+  <img
+    src={whoStaysWhereItIs.src}
+    alt="A table with the sixteen colourings of the corners of a square as columns and the four turns as rows. A large point means that the colouring does not change. A frame goes through the rows and then through the six groups of columns"
+    width="720"
+    height="292"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Sixteen colourings and four turns.*
+
+If we count the large points in the rows, then we get $16 + 2 + 4 + 2 = 24.$ If we count them in the boxes, then we get $4$ points in each box, because every orbit has $4$ points. So the number of orbits is $24/4 = 6.$
+
+:::theorem{#theorem-burnside title="Burnside's lemma"}
+Let a finite group $G$ act on a finite set $X.$ For $g \in G$ let $X^g = \{x \in X : g \cdot x = x\}.$ Then the number of orbits is
+
+$$
+\frac{1}{\lvert G \rvert} \sum_{g \in G} \lvert X^g \rvert.
+$$
+:::
+
+:::proof
+We count the pairs $(g, x) \in G \times X$ with $g \cdot x = x$ in two ways. For each $g$ there are $\lvert X^g \rvert$ of them. For each $x$ there are $\lvert G_x \rvert$ of them by [](#definition-orbit-and-stabilizer). So
+
+$$
+\sum_{g \in G} \lvert X^g \rvert = \sum_{x \in X} \lvert G_x \rvert = \sum_{x \in X} \frac{\lvert G \rvert}{\lvert G \cdot x \rvert},
+$$
+
+where we used [](#theorem-orbit-stabilizer). In the last sum, the elements of an orbit $O$ together give $\lvert O \rvert \cdot \frac{\lvert G \rvert}{\lvert O \rvert} = \lvert G \rvert.$ By [](#proposition-orbits) every $x$ lies in exactly one orbit. So the sum is $\lvert G \rvert$ times the number of orbits.
+:::
+
+So the number of orbits is the average number of elements that do not move. Now we can colour the cube.
+
+:::example{#example-colourings-of-the-cube title="Colourings of a cube"}
+We colour each face of a cube with one of $k$ colours. The $24$ rotations act on the $k^6$ colourings. A colouring stays the same under a rotation if and only if all faces that go to each other have the same colour. So we have to count the cycles of each rotation on the six faces.
+
+| Rotations | Number | Cycles |
+|:--|:-:|:-:|
+| no rotation | $1$ | $6$ |
+| face, quarter turn | $6$ | $3$ |
+| face, half turn | $3$ | $4$ |
+| corner, third of a turn | $8$ | $2$ |
+| edge, half turn | $6$ | $3$ |
+
+By [](#theorem-burnside) the number of colourings is
+
+$$
+\frac{k^6 + 3k^4 + 12k^3 + 8k^2}{24}.
+$$
+
+For $k = 2$ this is $\frac{64 + 48 + 96 + 32}{24} = 10,$ and for $k = 3$ it is $57.$
+:::
+
+Here are the ten cubes with two colours.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={tenCubesStill.src} />
+  <img
+    src={tenCubes.src}
+    alt="Ten turning cubes whose faces are green or golden"
+    width="720"
+    height="318"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. All colourings of a cube with two colours.*
+
+## Smaller Groups From Actions
+
+An action can also show us normal subgroups. We only have to look at the kernel of the homomorphism $G \to S_X.$
+
+:::proposition{#proposition-action-on-cosets title="A normal subgroup inside of a subgroup"}
+Let $H$ be a subgroup of $G$ with the finite index $n.$ Then there is a normal subgroup $N$ of $G$ with $N \subseteq H$ such that $G/N$ is isomorphic to a subgroup of $S_n.$ In particular, $[G : N]$ divides $n!.$
+:::
+
+:::proof
+The group $G$ acts on the $n$ left cosets of $H$ by $g \cdot aH = gaH.$ By [](#proposition-actions-are-homomorphisms) this gives a homomorphism $\varphi : G \to S_n.$ Let $N = \ker \varphi.$ This is a normal subgroup by [](post:abstract-algebra-6#corollary-kernels-are-normal). If $g \in N,$ then $gH = H,$ and so $g \in H.$ Hence $N \subseteq H.$ By [](post:abstract-algebra-7#theorem-first-isomorphism) the group $G/N$ is isomorphic to a subgroup of $S_n,$ and so its order divides $n!$ by [](post:abstract-algebra-5#theorem-lagrange).
+:::
+
+:::corollary{#corollary-simple-groups-and-index title="Subgroups of simple groups"}
+Let $G$ be a finite simple group, and let $H \neq G$ be a subgroup of index $n.$ Then $\lvert G \rvert$ divides $n!.$
+:::
+
+:::proof
+We take $N$ as in [](#proposition-action-on-cosets). Then $N \subseteq H \neq G.$ Since $G$ is simple, we have $N = \{e\}$ by [](post:abstract-algebra-6#definition-simple-group). So $\lvert G \rvert = [G : N]$ divides $n!.$
+:::
+
+For example, a simple group with $60$ elements has no subgroup of index $2,$ $3$ or $4,$ because $60$ does not divide $2,$ $6$ or $24.$
+
+:::takeaway
+If a group acts on a set, then the set is divided into orbits, and $\lvert G \rvert = \lvert G \cdot x \rvert \cdot \lvert G_x \rvert.$ With this one formula we can count rotations and colourings, and we can also find elements and subgroups in the group itself.
+:::
+
+## Exercises
+
+:::exercise
+Let $G$ act on $X,$ and let $y = g \cdot x.$ Show that $G_y = g G_x g^{-1}.$
+:::
+
+:::exercise
+Find the orbits and the stabilizers of the action of $\operatorname{GL}_2(\mathbb{R})$ on $\mathbb{R}^2.$
+:::
+
+:::exercise
+Let $S^1$ act on $\mathbb{C}$ by multiplication. What are the orbits? Which points have a nontrivial stabilizer?
+:::
+
+:::exercise
+Find the conjugacy classes and the class equation of $Q_8,$ of $A_4$ and of $S_4.$
+:::
+
+:::exercise
+Show that in $S_n$ there are $\frac{n!}{k \, (n-k)!}$ cycles of length $k,$ where $2 \leq k \leq n.$ What is the centralizer of $(1 \; 2 \; \ldots \; n)?$
+:::
+
+:::exercise
+Let $G$ be a group with $p^n$ elements that acts on a finite set $X.$ Show that $\lvert X \rvert$ and the number of $x \in X$ with $G \cdot x = \{x\}$ have the same remainder modulo $p.$
+:::
+
+:::exercise
+We make a necklace with $5$ beads in $k$ colours. Two necklaces are the same if we can turn one into the other. Show that there are $\frac{k^5 + 4k}{5}$ of them. How does this prove that $5$ divides $k^5 - k?$
+:::
+
+:::exercise
+In how many ways can we colour the corners of a square with $k$ colours if we may turn *and* flip the square?
+:::
+
+:::exercise
+Count the colourings of the faces of a tetrahedron with $k$ colours up to rotation.
+:::
+
+:::exercise
+Let $G$ be a finite group, and let $p$ be the smallest prime number that divides $\lvert G \rvert.$ Show that every subgroup of index $p$ is normal. (*Hint*: use [](#proposition-action-on-cosets).)
+:::
+
+:::exercise{title="Someone always moves"}
+Let a finite group $G$ act transitively on a finite set $X$ with at least two elements. Show that there is a $g \in G$ with $g \cdot x \neq x$ for all $x \in X.$ (*Hint*: use [](#theorem-burnside).)
+:::
+
+## Outlook
+
+Cauchy's theorem says that for every prime number $p$ that divides $\lvert G \rvert,$ there is a subgroup with $p$ elements. But what about $p^2$ and $p^3?$ In $A_4$ there is no subgroup with $6$ elements, but there is one with $4.$ In the next post we show that powers of primes are always possible. These are the *Sylow theorems*, and we prove them with nothing more than group actions.
+
+## References
+
+- <span id="art11">[Art11]</span> M. Artin, *Algebra*, 2nd edition, Pearson, 2011.
+- <span id="df04">[DF04]</span> D. S. Dummit and R. M. Foote, *Abstract Algebra*, 3rd edition, Wiley, 2004.
+- <span id="mck59">[McK59]</span> J. H. McKay, *Another proof of Cauchy's group theorem*, American Mathematical Monthly 66 (1959), 119.
