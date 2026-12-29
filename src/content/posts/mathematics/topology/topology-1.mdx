@@ -13,6 +13,8 @@ draft: false
 
 import aDetourIsNeverShorter from "./topology-1-figures/a-detour-is-never-shorter-moving.svg";
 import aDetourIsNeverShorterStill from "./topology-1-figures/a-detour-is-never-shorter.svg";
+import manySmallSteps from "./topology-1-figures/many-small-steps-moving.svg";
+import manySmallStepsStill from "./topology-1-figures/many-small-steps.svg";
 import theShadowIsNeverLonger from "./topology-1-figures/the-shadow-is-never-longer-moving.svg";
 import theShadowIsNeverLongerStill from "./topology-1-figures/the-shadow-is-never-longer.svg";
 import allStaircases from "./topology-1-figures/all-staircases-moving.svg";
@@ -37,6 +39,7 @@ In [](post:topology-0) we saw that numbers, points and curves can all come close
 In this post we do the following:
 
 - We define metric spaces and draw the first conclusions.
+- We ask where the three rules come from, and why there are no others.
 - We prove the triangle inequality in $\mathbb{R}^n,$ and we meet two other distances there.
 - We collect strange examples: words, railways, and numbers in boxes.
 - We measure the distance between two functions in two ways.
@@ -101,6 +104,49 @@ The third property says: if two friends live near each other, then their distanc
 :::example{#example-the-line title="The line"}
 On $\mathbb{R}$ we take $d(x, y) = \lvert x - y \rvert.$ The first two rules are clear, and the third one is $\lvert (x - z) + (z - y) \rvert \leq \lvert x - z \rvert + \lvert z - y \rvert.$
 :::
+
+## Why These Three Rules?
+
+Why do we ask for these three rules, and not for others? The rules did not fall from the sky. People had worked with limits of numbers, of points and of functions for a long time. In 1906, Maurice Fréchet looked at the proofs in his doctoral thesis [[Fré06]](#fre06) and asked what they really use. The name *metric space* comes from Felix Hausdorff [[Hau14]](#hau14).
+
+Let us do the same with one of the first facts about limits: *a sequence cannot have two limits.* Suppose that the points $x_1, x_2, x_3, \ldots$ come closer and closer to $a$ and also to $b.$ Then
+
+$$
+d(a, b) \leq d(a, x_n) + d(x_n, b).
+$$
+
+This is the third rule. We know that $d(x_n, a)$ becomes as small as we like. By the second rule, $d(a, x_n)$ is the same number. So the right side becomes as small as we like. Since a distance is never negative, we get $d(a, b) = 0.$ By the first rule, $a = b.$
+
+We have used each of the three rules, and we have used nothing else! This is a good sign that these are the right rules.
+
+What happens if we leave one of them out?
+
+- *Without the first rule,* two different points can have the distance $0.$ Then no ruler can tell them apart. For example, we could measure the distance between two people by the difference of their heights.
+- *Without the second rule,* the way back can be longer than the way there. This happens in a city with one-way streets, or if we measure the time for a walk in the mountains.
+- *Without the third rule,* the distance says nothing about journeys. This is the worst case, and it needs a picture.
+
+Let us measure the distance on the line by $(x - y)^2.$ The first two rules are true. We go from $0$ to $1,$ and for each step we draw a square. Its area is the distance.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={manySmallStepsStill.src} />
+  <img
+    src={manySmallSteps.src}
+    alt="A segment from 0 to 1 is divided into 1, 2, 4, 8 and 16 equal steps, and on each step stands a square. The area of all squares together is halved each time"
+    width="720"
+    height="322"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The squares of the steps become smaller and smaller.*
+
+In one step, the distance is $1.$ With $n$ steps, each of them has the distance $\frac{1}{n^2},$ and all together they have only $\frac{1}{n}.$ So with enough small steps we can go anywhere, and it costs almost nothing. "Near" loses its meaning: a friend of a friend of a friend can be at the other end of the world. The triangle inequality is the rule that forbids this. If $x$ is near $z$ and $z$ is near $y,$ then $x$ cannot be far from $y.$
+
+And why do we not ask for more? We know many other things about distances in the plane. Between two points there is always a point in the middle. We can make every distance twice as large. A triangle has angles. But the word *cold* and the word *cord* have no word in the middle, and there are no angles between them. Every new rule would throw away some of our examples.
+
+> With fewer rules there would be hardly any theorems, and with more rules there would be hardly any examples.
+
+These three rules are a good balance. There are interesting theories in which one of the rules is missing, and they have their own names. For example, a *pseudometric* satisfies all rules, except that different points may have the distance $0.$
 
 ## The Distance In Space
 
@@ -172,7 +218,15 @@ d_\infty(x, y) &= \max_i \, \lvert x_i - y_i \rvert.
 \end{aligned}
 $$
 
-We write $d_2$ for the Euclidean metric. The distance $d_1$ has a funny property.
+We write $d_2$ for the Euclidean metric. These three are the standard metrics on $\mathbb{R}^n,$ and they have many names.
+
+- $d_1$ is the *taxicab metric*. It is also called the *Manhattan metric* or the $\ell^1$-metric.
+- $d_2$ is the *Euclidean metric* or the $\ell^2$-metric.
+- $d_\infty$ is the *maximum metric*. It is also called the *Chebyshev metric* or the $\ell^\infty$-metric.
+
+For example, let $x = (0, 0)$ and $y = (3, 4).$ Then $d_1(x, y) = 7,$ $d_2(x, y) = 5$ and $d_\infty(x, y) = 4.$
+
+The taxicab metric has a funny property.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={allStaircasesStill.src} />
@@ -233,6 +287,8 @@ If $\lVert \cdot \rVert$ is a norm on $V,$ then $d(x, y) = \lVert x - y \rVert$ 
 :::proof
 We check [](#definition-metric-space) with the rules in [](#definition-norm). The first rule is clear. We have $\lVert y - x \rVert = \lvert -1 \rvert \cdot \lVert x - y \rVert,$ and this is the second one. The third one is $\lVert (x - z) + (z - y) \rVert \leq \lVert x - z \rVert + \lVert z - y \rVert.$
 :::
+
+The norms that belong to the three metrics are $\lVert v \rVert_1 = \lvert v_1 \rvert + \cdots + \lvert v_n \rvert,$ the length $\lVert v \rVert_2 = \lVert v \rVert,$ and $\lVert v \rVert_\infty = \max_i \lvert v_i \rvert.$
 
 ## Strange Distances
 
@@ -364,7 +420,7 @@ d_1(f, g) &= \int_0^1 \lvert f(t) - g(t) \rvert \, dt
 \end{aligned}
 $$
 
-are metrics on $C([0, 1]),$ and $d_1(f, g) \leq d_\infty(f, g).$
+are metrics on $C([0, 1]),$ and $d_1(f, g) \leq d_\infty(f, g).$ The first one is called the *supremum metric*, and the second one is called the $L^1$-metric.
 :::
 
 :::proof
@@ -502,7 +558,7 @@ A metric is a map $d$ with three rules, and the triangle inequality is the impor
 ## Exercises
 
 :::exercise
-Which of the following are metrics on $\mathbb{R}?$ $(x - y)^2,$ $\sqrt{\lvert x - y \rvert},$ $\lvert x^2 - y^2 \rvert,$ $\lvert x^3 - y^3 \rvert.$
+Which of the following are metrics on $\mathbb{R}?$ $\lvert x - 2y \rvert,$ $\sqrt{\lvert x - y \rvert},$ $\lvert x^2 - y^2 \rvert,$ $\lvert x^3 - y^3 \rvert.$
 :::
 
 :::exercise
@@ -555,6 +611,8 @@ Now we have a large collection of metric spaces and a tool for looking around in
 
 ## References
 
+- <span id="fre06">[Fré06]</span> M. Fréchet, *Sur quelques points du calcul fonctionnel*, Rendiconti del Circolo Matematico di Palermo 22 (1906), 1–74.
+- <span id="hau14">[Hau14]</span> F. Hausdorff, *Grundzüge der Mengenlehre*, Veit, Leipzig, 1914.
 - <span id="mun00">[Mun00]</span> J. R. Munkres, *Topology*, 2nd edition, Prentice Hall, 2000.
 - <span id="sim63">[Sim63]</span> G. F. Simmons, *Introduction to Topology and Modern Analysis*, McGraw-Hill, 1963.
 - <span id="sut09">[Sut09]</span> W. A. Sutherland, *Introduction to Metric and Topological Spaces*, 2nd edition, Oxford University Press, 2009.
