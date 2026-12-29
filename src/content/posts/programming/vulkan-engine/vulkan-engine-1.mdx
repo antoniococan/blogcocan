@@ -1,0 +1,667 @@
+---
+title: "Vulkan Engine - 1"
+subtitle: "Opening A Window"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-30T00:45:00+02:00
+description: "We set up a project, open a window with SDL3, and make sure that it also closes again."
+tags:
+  - programming
+  - vulkan
+  - game-engine
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import manyFilesOneProgram from "./vulkan-engine-1-figures/many-files-one-program-moving.svg";
+import manyFilesOneProgramStill from "./vulkan-engine-1-figures/many-files-one-program.svg";
+import firstInFirstOut from "./vulkan-engine-1-figures/first-in-first-out-moving.svg";
+import firstInFirstOutStill from "./vulkan-engine-1-figures/first-in-first-out.svg";
+
+## Introduction
+
+Before we can draw anything, we need a place to draw. In this post we open a window. It will be empty, but it will be ours, and it will close when we click on the button in its corner.
+
+This sounds like very little. But on the way we have to answer some questions that stay with us for the whole engine. How do many files become one program? How do we use code that somebody else wrote? How does a program notice a click? And what do we do when something goes wrong?
+
+We assume that you can read a simple C++ program with functions and classes. Everything else is explained when we need it.
+
+## What Do We Need?
+
+We need three tools.
+
+- *A C++ compiler.* It translates our code into a program.
+- *CMake.* It tells the compiler what to do with all our files. We will see in a moment why we want this.
+- *Git.* CMake uses it to download the libraries.
+
+On **macOS**, the first line installs Apple's compiler and Git, and the second one installs CMake with the package manager [Homebrew](https://brew.sh).
+
+```bash
+xcode-select --install
+brew install cmake
+```
+
+On **Ubuntu** and similar systems, we also need the files that SDL3 uses to talk to the window system.
+
+```bash
+sudo apt install build-essential git cmake libx11-dev libxext-dev \
+  libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev libxss-dev \
+  libxtst-dev libxkbcommon-dev libwayland-dev
+```
+
+On **Windows**, install Visual Studio with the part for C++ development, and also CMake and Git.
+
+And we use two libraries. We do not have to install them, because CMake will download them for us.
+
+| Library | Version | What it does for us |
+|:--|:--|:--|
+| SDL3 | 3.4.22 | opens windows, on every system in the same way |
+| spdlog | 1.17.0 | prints messages in the terminal |
+
+Both of them are free and open source. We write down the exact versions, so that the code in this post still works when there are newer ones.
+
+## The Folder
+
+Our project is a folder with four files that matter.
+
+```text
+vulkan-engine/
+├── CMakeLists.txt
+├── .gitignore
+└── src/
+    ├── main.cpp
+    ├── window.hpp
+    └── window.cpp
+```
+
+- `CMakeLists.txt` is the recipe: which files belong to the program, and which libraries it uses.
+- `main.cpp` is where the program begins.
+- `window.hpp` says *what* our window can do, and `window.cpp` says *how* it does it.
+
+The small file `.gitignore` only tells Git which files it should not save.
+
+## How Do Many Files Become One Program?
+
+The compiler takes one `.cpp` file at a time and translates it. The result is an *object file*. It contains instructions for the processor, but it is not a program yet, because it may use functions that are in another file. The *linker* joins all object files and libraries, and then we have a program.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={manyFilesOneProgramStill.src} />
+  <img
+    src={manyFilesOneProgram.src}
+    alt="Two boxes main.cpp and window.cpp, each with an arrow marked compiler to the boxes main.o and window.o. These two and a third box with SDL3 and spdlog are joined by lines, and an arrow marked linker leads to the box engine"
+    width="720"
+    height="320"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The compiler translates, and the linker joins.*
+
+We could type all of this by hand. But SDL3 alone has hundreds of files, and the commands are different on each system. So we write a recipe instead, and *CMake* turns it into the right commands for the computer that we are on. Let us go through it.
+
+```cmake file="CMakeLists.txt"
+cmake_minimum_required(VERSION 3.25)
+project(engine LANGUAGES CXX C)
+```
+
+Every recipe begins like this. We say which version of CMake we need at least, and what our project is called. `CXX` is the name for C++, and we also need `C`, because SDL3 is written in it.
+
+```cmake file="CMakeLists.txt"
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+```
+
+With `set` we give a value to a name. Here we ask for C++23, we insist on it, and we do not want the extras that only one compiler understands.
+
+> How do we get the libraries?
+
+```cmake file="CMakeLists.txt"
+include(FetchContent)
+
+FetchContent_Declare(SDL3
+  GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
+  GIT_TAG release-3.4.22
+  GIT_SHALLOW TRUE
+  SYSTEM)
+```
+
+`FetchContent` is a part of CMake that downloads things. For each library we say where it is and which version we want. `GIT_SHALLOW` means that we only want this version and not the whole history, and `SYSTEM` means that the compiler should not bother us with warnings about code that is not ours. For spdlog we write the same with another address. Then we get both.
+
+```cmake file="CMakeLists.txt"
+set(SDL_SHARED OFF)
+set(SDL_STATIC ON)
+
+FetchContent_MakeAvailable(SDL3 spdlog)
+```
+
+A library can be *shared* or *static*. A shared library is a file of its own that has to be found every time the program starts. A static one becomes a part of our program. We choose this for SDL3, because then there is nothing that can get lost.
+
+At last, our own program.
+
+```cmake file="CMakeLists.txt"
+add_executable(engine
+  src/main.cpp
+  src/window.cpp)
+
+target_link_libraries(engine PRIVATE SDL3::SDL3 spdlog::spdlog)
+```
+
+The first command says that `engine` is made of these two files, and the second one that it uses these two libraries. When we write a new `.cpp` file later, we have to add it to this list. This is easy to forget!
+
+## Waking Up SDL3
+
+Every system has its own way to open a window. SDL3 knows all of them and gives us one way that works everywhere. But before we can ask it for anything, it has to prepare itself. For this there is the function `SDL_Init`. It is declared like this.
+
+```cpp
+bool SDL_Init(SDL_InitFlags flags);
+```
+
+| Part | What it means |
+|:--|:--|
+| `bool` | what we get back: `true` if it worked, and `false` if not |
+| `SDL_InitFlags flags` | which parts of SDL3 we want to use |
+
+SDL3 can do many things: sound, controllers, cameras, and more. We only wake up what we need. For windows this is `SDL_INIT_VIDEO`, and it includes the keyboard and the mouse.
+
+```cpp
+SDL_Init(SDL_INIT_VIDEO);
+```
+
+At the end of the program we do the opposite, with `SDL_Quit`.
+
+```cpp
+void SDL_Quit(void);
+```
+
+It takes nothing and gives nothing back. It only tidies up.
+
+(If you look into the files of SDL3, then you will see some more words in these declarations, such as `SDLCALL`. They are for the compiler and do not change how we use the functions, so we leave them out.)
+
+## Asking For A Window
+
+Now we can open the window. The function is called `SDL_CreateWindow`.
+
+```cpp
+SDL_Window* SDL_CreateWindow(const char* title, int w, int h,
+                             SDL_WindowFlags flags);
+```
+
+| Part | What it means |
+|:--|:--|
+| `SDL_Window*` | what we get back: a pointer to the new window, or a null pointer if it failed |
+| `const char* title` | the text in the title bar |
+| `int w`, `int h` | the width and the height |
+| `SDL_WindowFlags flags` | extra wishes, for example that the window should fill the whole screen |
+
+So we hand over four things, and we keep what comes back. We have no extra wishes yet, and so the last one is $0.$
+
+```cpp
+SDL_Window* window = SDL_CreateWindow("Engine", 1280, 720, 0);
+```
+
+> Why do we get a pointer, and not the window itself?
+
+Because the window belongs to SDL3. We never look inside it. We only keep its address, and we show this address to SDL3 whenever we want something to be done with the window. It is like the ticket that we get when we hand in a coat. For example, when we do not need the window any more, we give back our ticket.
+
+```cpp
+void SDL_DestroyWindow(SDL_Window* window);
+```
+
+This function closes the window that we show to it. Afterwards the address is worthless, and we must not use it again.
+
+## How Long Does It Stay Open?
+
+Let us try it. We wake up SDL3, open the window, close it, and quit. What do we see? A short flash, or nothing at all. The program does what we said, one line after the other, and after a moment it is finished.
+
+So the program has to stay. But how long? Until somebody closes the window. And how does it find out about this?
+
+When something happens, the operating system writes a small report about it: the mouse was moved, a key was pressed, somebody clicked on the close button. Such a report is called an *event*. SDL3 collects the events in a *queue*, and we take them out one by one, in the order in which they came.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={firstInFirstOutStill.src} />
+  <img
+    src={firstInFirstOut.src}
+    alt="On the left a box for the system, on the right a box for the program, and between them a queue with the cards mouse, key and close. The cards enter on the left, move up, and the program takes them out on the right, one after the other"
+    width="720"
+    height="290"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The queue of events.*
+
+We take out the next event with `SDL_WaitEvent`.
+
+```cpp
+bool SDL_WaitEvent(SDL_Event* event);
+```
+
+| Part | What it means |
+|:--|:--|
+| `bool` | what we get back: `false` if something went wrong while we waited |
+| `SDL_Event* event` | the address of an empty form, and SDL3 fills it in |
+
+This one is a little different. The event does not come back as the result, because the result already says whether it worked. Instead *we* bring an empty `SDL_Event`, and we tell SDL3 with `&` where it is.
+
+```cpp
+SDL_Event event;
+SDL_WaitEvent(&event);
+```
+
+If the queue is empty, then our program sleeps here until something happens. This is polite, because a sleeping program does not need the processor.
+
+What kind of event is it? This is written in `event.type`. We only care about one kind, `SDL_EVENT_QUIT`. SDL3 sends it when the last window is asked to close, and we have only one.
+
+Now we can write the whole program.
+
+```cpp file="src/main.cpp"
+#include <SDL3/SDL.h>
+#include <SDL3/SDL_main.h>
+
+int main(int, char*[]) {
+    SDL_Init(SDL_INIT_VIDEO);
+    SDL_Window* window = SDL_CreateWindow("Engine", 1280, 720, 0);
+
+    bool shouldClose = false;
+    while (!shouldClose) {
+        SDL_Event event;
+        SDL_WaitEvent(&event);
+
+        if (event.type == SDL_EVENT_QUIT) {
+            shouldClose = true;
+        }
+    }
+
+    SDL_DestroyWindow(window);
+    SDL_Quit();
+}
+```
+
+Two things here are new. We include `SDL_main.h`, because on some systems a program with windows has to start in a special way, and this file takes care of it. For this reason `main` also has to have its long form, with two parameters. We do not use them, and so we do not give them names.
+
+This program works! We could stop here. But two things are not good yet.
+
+## Who Tidies Up?
+
+First, *we* have to remember the last two lines. In a program with thirty lines this is easy. But soon we will have many things that must be tidied up, and always in the right order. Sooner or later we will forget one.
+
+C++ has a wonderful answer to this. A class can have a *constructor*, which runs when an object is made, and a *destructor*, which runs when the object goes away. The second one happens automatically. So we put the opening into the constructor and the closing into the destructor, and then nobody can forget it.
+
+```cpp file="src/window.hpp"
+class Window {
+public:
+    Window(const std::string& title, int width, int height);
+    ~Window();
+```
+
+The first line is the constructor, and the one with the `~` is the destructor. The destructor contains exactly the two lines that we do not want to forget.
+
+```cpp file="src/window.cpp"
+Window::~Window() {
+    SDL_DestroyWindow(window_);
+    SDL_Quit();
+}
+```
+
+But there is a trap. What happens if somebody makes a copy of our `Window`? The copy gets the same pointer. Then there are two objects, but only one real window. When the first object goes away, it closes the window, and when the second one goes away, it closes it again. That is a mistake, and the program may crash. So we forbid it.
+
+```cpp file="src/window.hpp"
+    Window(const Window&) = delete;
+    Window& operator=(const Window&) = delete;
+```
+
+These two lines are the two ways to copy an object, and `= delete` means that they do not exist. If somebody tries it, then the compiler complains, and this is much better than a crash.
+
+The rest of the class is what we already know. It keeps the pointer and remembers whether the window should close.
+
+```cpp file="src/window.hpp"
+    void waitForEvent();
+
+    bool shouldClose() const { return shouldClose_; }
+
+private:
+    SDL_Window* window_ = nullptr;
+    bool shouldClose_ = false;
+};
+```
+
+The underscore at the end of `window_` has no meaning for C++. It only reminds us that this name belongs to the class.
+
+## What If Something Goes Wrong?
+
+The second problem is that we never looked at the results. What if there is no screen? Then `SDL_CreateWindow` gives us a null pointer, and we go on as if nothing had happened.
+
+SDL3 can tell us the reason. The function for this is `SDL_GetError`.
+
+```cpp
+const char* SDL_GetError(void);
+```
+
+It takes nothing, and it gives back a text that describes the last mistake. But what do we do with it?
+
+The constructor notices that there is no window. But it cannot decide what the whole program should do now, and a constructor cannot give back `false` either. So it raises an alarm. In C++ this is written with `throw`.
+
+```cpp
+if (!SDL_Init(SDL_INIT_VIDEO)) {
+    throw std::runtime_error(std::string("Could not start SDL3: ") +
+                             SDL_GetError());
+}
+```
+
+`std::runtime_error` is a kind of alarm that carries a message. After a `throw`, the program leaves the function in which it is, then the function that called this one, and so on, until somebody takes care of the alarm. This is written with `catch`. On the way out, all objects that were finished are tidied up by their destructors.
+
+Did you notice the word *finished*? If the alarm is raised in the middle of a constructor, then the object was never finished, and its destructor does not run. So if SDL3 is awake but the window fails, we have to call `SDL_Quit` ourselves.
+
+```cpp file="src/window.cpp"
+    if (!window_) {
+        // The destructor does not run if the constructor fails,
+        // so we have to tidy up here.
+        const std::string reason = SDL_GetError();
+        SDL_Quit();
+        throw std::runtime_error("Could not open a window: " + reason);
+    }
+```
+
+We save the reason first, because we do not want to rely on SDL3 after we have sent it to sleep.
+
+## Who Tells Us What Happened?
+
+Somebody has to take care of the alarm and write the message on the screen. For the writing we use the library *spdlog*. It has one function for each level of importance, and we need two of them.
+
+| Function | When we use it |
+|:--|:--|
+| `spdlog::info` | everything is fine, and we want to tell something |
+| `spdlog::critical` | the program cannot go on |
+
+Both of them work in the same way. First comes a text. If it contains `{}`, then the next value is put in this place. They give nothing back.
+
+```cpp
+spdlog::info("The window is open.");
+spdlog::critical("{}", error.what());
+```
+
+spdlog adds the time and the level to each message. Notice that it only *writes*. It does not stop the program, and it does not repair anything. For this we have `throw` and `catch`, and they meet in `main`.
+
+```cpp file="src/main.cpp"
+int main(int, char*[]) {
+    try {
+        run();
+    } catch (const std::exception& error) {
+        spdlog::critical("{}", error.what());
+        return 1;
+    }
+
+    return 0;
+}
+```
+
+In words: *try* to run the engine. If somebody raises an alarm, then *catch* it, write down what it says, and stop. The function `what` gives us the message inside the alarm. And the number that `main` gives back tells the system how it went. $0$ means that everything was fine, and everything else means trouble.
+
+The engine itself is now in the function `run`, and it has become very short.
+
+```cpp file="src/main.cpp"
+void run() {
+    engine::Window window("Engine", 1280, 720);
+    spdlog::info("The window is open.");
+
+    while (!window.shouldClose()) {
+        window.waitForEvent();
+    }
+
+    spdlog::info("The window is closed. Goodbye!");
+}
+```
+
+We do not see SDL3 here any more. We open a window, and we wait until it should close. When `run` is finished, the object `window` goes away, and the destructor does the rest.
+
+Why do we write `engine::Window`? All our own code lives in the *namespace* `engine`. A namespace is like a family name. If some library also has a class called `Window`, then nobody will mix them up.
+
+## The Complete Files
+
+Here is everything in one place, ready to be copied.
+
+```cmake file="CMakeLists.txt"
+cmake_minimum_required(VERSION 3.25)
+project(engine LANGUAGES CXX C)
+
+# We write modern C++, without the extras of one particular compiler.
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Libraries. CMake downloads exactly these versions the first time.
+include(FetchContent)
+
+FetchContent_Declare(SDL3
+  GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
+  GIT_TAG release-3.4.22
+  GIT_SHALLOW TRUE
+  SYSTEM)
+
+FetchContent_Declare(spdlog
+  GIT_REPOSITORY https://github.com/gabime/spdlog.git
+  GIT_TAG v1.17.0
+  GIT_SHALLOW TRUE
+  SYSTEM)
+
+# SDL3 becomes a part of our program, so there is no extra file to carry around.
+set(SDL_SHARED OFF)
+set(SDL_STATIC ON)
+
+FetchContent_MakeAvailable(SDL3 spdlog)
+
+# Our program.
+add_executable(engine
+  src/main.cpp
+  src/window.cpp)
+
+target_link_libraries(engine PRIVATE SDL3::SDL3 spdlog::spdlog)
+
+# Let the compiler complain as much as it can.
+if(MSVC)
+  target_compile_options(engine PRIVATE /W4)
+else()
+  target_compile_options(engine PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+```
+
+The last lines only ask the compiler to complain as much as possible. The compiler of Visual Studio, `MSVC`, has another word for this than all the others.
+
+```cpp file="src/window.hpp"
+#pragma once
+
+#include <SDL3/SDL.h>
+
+#include <string>
+
+namespace engine {
+
+// A window on the screen. It opens when we create a Window, and it closes
+// when the Window goes away.
+class Window {
+public:
+    Window(const std::string& title, int width, int height);
+    ~Window();
+
+    // There is only one real window, so there must be only one owner of it.
+    Window(const Window&) = delete;
+    Window& operator=(const Window&) = delete;
+
+    // Sleeps until something happens, for example a click on the close button.
+    void waitForEvent();
+
+    bool shouldClose() const { return shouldClose_; }
+
+private:
+    SDL_Window* window_ = nullptr;
+    bool shouldClose_ = false;
+};
+
+} // namespace engine
+```
+
+The first line, `#pragma once`, takes care that this file is read only once, even if several other files include it.
+
+```cpp file="src/window.cpp"
+#include "window.hpp"
+
+#include <stdexcept>
+
+namespace engine {
+
+Window::Window(const std::string& title, int width, int height) {
+    if (!SDL_Init(SDL_INIT_VIDEO)) {
+        throw std::runtime_error(std::string("Could not start SDL3: ") +
+                                 SDL_GetError());
+    }
+
+    window_ = SDL_CreateWindow(title.c_str(), width, height, 0);
+
+    if (!window_) {
+        // The destructor does not run if the constructor fails,
+        // so we have to tidy up here.
+        const std::string reason = SDL_GetError();
+        SDL_Quit();
+        throw std::runtime_error("Could not open a window: " + reason);
+    }
+}
+
+Window::~Window() {
+    SDL_DestroyWindow(window_);
+    SDL_Quit();
+}
+
+void Window::waitForEvent() {
+    SDL_Event event;
+
+    if (!SDL_WaitEvent(&event)) {
+        throw std::runtime_error(std::string("Could not wait for an event: ") +
+                                 SDL_GetError());
+    }
+
+    if (event.type == SDL_EVENT_QUIT) {
+        shouldClose_ = true;
+    }
+}
+
+} // namespace engine
+```
+
+```cpp file="src/main.cpp"
+#include "window.hpp"
+
+#include <SDL3/SDL_main.h>
+#include <spdlog/spdlog.h>
+
+#include <exception>
+
+void run() {
+    engine::Window window("Engine", 1280, 720);
+    spdlog::info("The window is open.");
+
+    while (!window.shouldClose()) {
+        window.waitForEvent();
+    }
+
+    spdlog::info("The window is closed. Goodbye!");
+}
+
+int main(int, char*[]) {
+    try {
+        run();
+    } catch (const std::exception& error) {
+        spdlog::critical("{}", error.what());
+        return 1;
+    }
+
+    return 0;
+}
+```
+
+```text file=".gitignore"
+build/
+.DS_Store
+```
+
+## Does It Work?
+
+We open a terminal in the folder of the project. The first command reads the recipe and downloads the libraries, and the second one builds the program.
+
+```bash
+cmake -S . -B build
+cmake --build build
+```
+
+Here `-S .` says that the source is in this folder, and `-B build` says that everything that is made should go into a new folder called `build`. If something is hopelessly confused, then we can delete this folder and begin again. The first time takes a while, because SDL3 is built too. After that it is fast.
+
+Now we start it.
+
+```bash
+./build/engine
+```
+
+With Visual Studio on Windows, the program is usually in `build\Debug\engine.exe`.
+
+There should be an empty window with the title "Engine". When we close it, we see these two messages in the terminal, each with the time in front of it.
+
+```text
+[info] The window is open.
+[info] The window is closed. Goodbye!
+```
+
+If it does not work, then perhaps it is one of these.
+
+- *`Couldn't find dependency package`* while CMake runs on Linux. One of the packages from the beginning is missing, and the message says which one.
+- *`Could not start SDL3`*. The program did not find a screen, for example because you are connected to another computer.
+- *No window on Linux, but the program runs.* On systems with *Wayland*, a window can stay invisible until something is drawn in it. Until then you can start the program with `SDL_VIDEODRIVER=x11 ./build/engine`.
+
+## The Functions We Met
+
+| Function | What it does | More about it |
+|:--|:--|:--|
+| `SDL_Init` | wakes up SDL3 | [SDL3 Wiki](https://wiki.libsdl.org/SDL3/SDL_Init) |
+| `SDL_CreateWindow` | opens a window | [SDL3 Wiki](https://wiki.libsdl.org/SDL3/SDL_CreateWindow) |
+| `SDL_WaitEvent` | takes the next event, or sleeps until there is one | [SDL3 Wiki](https://wiki.libsdl.org/SDL3/SDL_WaitEvent) |
+| `SDL_GetError` | says what went wrong | [SDL3 Wiki](https://wiki.libsdl.org/SDL3/SDL_GetError) |
+| `SDL_DestroyWindow` | closes the window | [SDL3 Wiki](https://wiki.libsdl.org/SDL3/SDL_DestroyWindow) |
+| `SDL_Quit` | sends SDL3 to sleep | [SDL3 Wiki](https://wiki.libsdl.org/SDL3/SDL_Quit) |
+| `spdlog::info`, `spdlog::critical` | write a message | [spdlog on GitHub](https://github.com/gabime/spdlog) |
+
+If a link does not work any more, then you do not need it. After the first build, the files of SDL3 are on your own computer, in `build/_deps/sdl3-src/include/SDL3`, and there is a long comment above each function.
+
+:::takeaway
+The window belongs to the system, and we only hold a ticket for it. Our class gets the ticket in its constructor and gives it back in its destructor. If something goes wrong, then `throw` stops us, `catch` takes care of it, and spdlog tells us what happened.
+:::
+
+## Questions To Think About
+
+:::exercise
+Change the title and the size of the window. What happens if the window is larger than your screen?
+:::
+
+:::exercise
+In `main`, write `run();` twice, one line below the other. What happens? Try to say it before you run it.
+:::
+
+:::exercise
+Write `engine::Window second = window;` in the function `run`. What does the compiler say, and which line of our class is responsible for this?
+:::
+
+:::exercise
+Let the program write a message for every event with `spdlog::info("An event of type {}", event.type)`. You need one more `#include`. Now move the mouse over the window. Are you surprised?
+:::
+
+:::exercise
+Let the window also close when somebody presses the escape key. (*Hint*: there is an event `SDL_EVENT_KEY_DOWN`, and then `event.key.key` tells you which key it was. The one we want is called `SDLK_ESCAPE`.)
+:::
+
+:::exercise
+In the destructor we first close the window and then call `SDL_Quit`. Why not the other way around?
+:::
+
+## Outlook
+
+We have a project that builds, a window that opens and closes, and a way to deal with mistakes. All of this will stay, and we will only add to it.
+
+But the window is still empty, and nobody has talked to the graphics card yet. This is what comes next. We will introduce ourselves to Vulkan, and we will ask it to tell us about every mistake that we make.

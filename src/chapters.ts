@@ -86,6 +86,7 @@ export const chapters: Record<string, Chapter[]> = {
     {
       title: "The First Triangle",
       description: "How do we talk to the GPU?",
+      from: "vulkan-engine-1",
     },
     {
       title: "The Renderer",
