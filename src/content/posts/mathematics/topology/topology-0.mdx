@@ -1,0 +1,365 @@
+---
+title: "Topology - 0"
+subtitle: "What Does Near Mean?"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-29T22:45:00+02:00
+description: "A tour in pictures: how to come closer, what remains when we forget the distance, and a line with two zeros."
+tags:
+  - mathematics
+  - topology
+featured: false
+draft: false
+---
+
+import comingCloser from "./topology-0-figures/coming-closer-moving.svg";
+import comingCloserStill from "./topology-0-figures/coming-closer.svg";
+import threeWaysToMeasure from "./topology-0-figures/what-is-a-circle-moving.svg";
+import threeWaysToMeasureStill from "./topology-0-figures/what-is-a-circle.svg";
+import theLargestGap from "./topology-0-figures/the-largest-gap-moving.svg";
+import theLargestGapStill from "./topology-0-figures/the-largest-gap.svg";
+import roomAroundAPoint from "./topology-0-figures/room-around-a-point-moving.svg";
+import roomAroundAPointStill from "./topology-0-figures/room-around-a-point.svg";
+import twoRulers from "./topology-0-figures/two-rulers-moving.svg";
+import twoRulersStill from "./topology-0-figures/two-rulers.svg";
+import stretchedAndTorn from "./topology-0-figures/stretched-and-torn-moving.svg";
+import stretchedAndTornStill from "./topology-0-figures/stretched-and-torn.svg";
+import weGlueTheEnds from "./topology-0-figures/we-glue-the-ends-moving.svg";
+import weGlueTheEndsStill from "./topology-0-figures/we-glue-the-ends.svg";
+import everyLineIsAPoint from "./topology-0-figures/every-line-is-a-point-moving.svg";
+import everyLineIsAPointStill from "./topology-0-figures/every-line-is-a-point.svg";
+import twoZeros from "./topology-0-figures/two-zeros-moving.svg";
+import twoZerosStill from "./topology-0-figures/two-zeros.svg";
+import takeAwayOnePoint from "./topology-0-figures/take-away-one-point-moving.svg";
+import takeAwayOnePointStill from "./topology-0-figures/take-away-one-point.svg";
+import outOfReach from "./topology-0-figures/out-of-reach-moving.svg";
+import outOfReachStill from "./topology-0-figures/out-of-reach.svg";
+import isThereAWayOut from "./topology-0-figures/is-there-a-way-out-moving.svg";
+import isThereAWayOutStill from "./topology-0-figures/is-there-a-way-out.svg";
+
+## Introduction
+
+What does it mean that two things are *near* each other? For two houses in a street this is easy: we measure the distance. But we also say that two colours are near each other, or two melodies, or two opinions. Everybody understands this, and nobody has a ruler for it.
+
+Topology is the part of mathematics that takes the word "near" seriously. In this post there are no definitions and no proofs. We only look at pictures and ask questions. In the rest of the series we will answer them.
+
+- In the first half we have a distance, and we see how much we can do with it.
+- In the second half we lose the distance, and we see how much remains.
+
+## Coming Closer
+
+In a first course in analysis we learn what it means that numbers come closer and closer to a number. Later we learn the same thing for points in the plane, and then for functions.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={comingCloserStill.src} />
+  <img
+    src={comingCloser.src}
+    alt="On the left a point jumps along a line towards a ring, in the middle a point jumps in a spiral towards a ring, and on the right a curve bends until it almost lies on a dashed curve"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Three things that come closer.*
+
+On the left, numbers approach a number. In the middle, points approach a point. On the right, whole *curves* approach a curve. These are three very different things, but they behave in the same way. If we wait long enough, then the distance is as small as we like, and it stays so small.
+
+> Why should we define limits three times, if there is only one idea?
+
+In the sentence above, only one word is important: *distance*. We never used what a number, a point or a curve is. So let us define limits once and for all, for everything that has a distance.
+
+## What Is A Distance?
+
+But what is a distance? In the plane, we could measure along a straight line. But a car in a city has to follow the streets. And a king on a chessboard may also move diagonally, and such a step costs as much as every other step.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeWaysToMeasureStill.src} />
+  <img
+    src={threeWaysToMeasure.src}
+    alt="A square that stands on a corner becomes a disc and then a square that lies on a side. Next to it stand the words by car in a city, as the crow flies and king on a chessboard"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. All points with distance at most $1,$ measured in three ways.*
+
+The picture shows all points whose distance from the middle is at most $1.$ If we measure along a straight line, then this is a disc. For the car it is a square that stands on a corner, and for the king it is a square that lies on a side.
+
+There are also distances that have nothing to do with roads.
+
+- *Words.* We count how many letters we have to change. From *cold* we can go to *cord,* to *card,* to *ward* and to *warm.* So the distance from *cold* to *warm* is $4,$ and it is quite a long way.
+- *Curves.* We look for the place where the gap between them is as large as possible.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theLargestGapStill.src} />
+  <img
+    src={theLargestGap.src}
+    alt="Two curves. A vertical line runs from left to right and measures the gap between them, and the largest gap is marked with a thick golden bar"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The distance between two curves is their largest gap.*
+
+What do all these distances have in common? Surprisingly little. The distance from $A$ to $B$ is the same as the distance back. It is zero only if $A$ and $B$ are the same. And a detour is never shorter than the direct way. We will see that these three rules are enough for a whole theory. A set with such a distance is called a *metric space*.
+
+## Room Around A Point
+
+As soon as we have a distance, we can ask whether a point has some room around it.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={roomAroundAPointStill.src} />
+  <img
+    src={roomAroundAPoint.src}
+    alt="Two discs, the left one with a dashed edge and the right one with a solid edge. In each of them a point with a small disc around it walks to the edge. On the left the small disc shrinks and always fits, on the right it goes over the edge"
+    width="720"
+    height="320"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. An open disc and a closed disc.*
+
+On the left, the disc does not contain its edge. We can go as near to the edge as we like, but around every point of the disc there is still a small disc that fits. We only have to make it small enough. Such a set is called *open*.
+
+On the right, the edge belongs to the disc. A point on the edge has no room: every disc around it, no matter how small, also contains points outside. But this set has another good property. Nothing can approach it from the inside and then end outside. Such a set is called *closed*.
+
+In spite of these names, a set can be both or neither. It is not a door.
+
+## Two Rulers, The Same Limits
+
+Now comes the most important picture of this post. We take two of our distances: the usual one, whose discs are round, and the one of the king, whose discs are squares.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoRulersStill.src} />
+  <img
+    src={twoRulers.src}
+    alt="Circles and squares that lie inside of each other in turn. They grow, and new ones appear in the middle again and again"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Circles in squares in circles.*
+
+In every circle there is a square, and in every square there is a circle. So if some points come closer to the middle for one ruler, then they also do this for the other one! The two rulers give different numbers, but they completely agree on what it means to come closer.
+
+> Which part of the distance did we really need?
+
+Not the numbers. We only needed to know which sets have room around each of their points, and these are the *open sets*. The two rulers have the same open sets, and so they have the same limits.
+
+This suggests something bold. We can throw the ruler away and keep only the open sets. A set in which we have chosen the open sets, in a reasonable way, is called a *topological space*.
+
+## The Same Shape
+
+What can we do without a ruler? For example, we can say when two things have the same shape. Imagine that everything is made of rubber.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={stretchedAndTornStill.src} />
+  <img
+    src={stretchedAndTorn.src}
+    alt="Two nets with a golden disc and two points in the middle. The left net is stretched, and the disc is bent but stays in one piece. The right net is torn, and the disc and the two points are separated"
+    width="720"
+    height="316"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Stretching is allowed, and tearing is not.*
+
+If we stretch and bend the net, then all distances change. But points that are near each other stay near each other. Such a map is called *continuous*. If we tear the net, then there are points on both sides of the tear that were as near as we like, and now they are far apart.
+
+Two spaces have the same shape if we can go from one to the other *and back* without tearing. Then we say that they are *homeomorphic*. We need both directions, because gluing is forbidden too. It is tearing, seen backwards. This is the reason for the old joke that a topologist cannot tell a cup from a doughnut.
+
+## Gluing
+
+But gluing is also a wonderful way to make *new* spaces. We take a line segment and glue its two ends together.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={weGlueTheEndsStill.src} />
+  <img
+    src={weGlueTheEnds.src}
+    alt="A line segment with a brown point near each end is bent until its ends meet and it is a circle. Then the two brown points are next to each other"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A segment becomes a circle.*
+
+The result is a circle. Before, the two brown points were almost as far apart as possible. Now they are near each other. So the old ruler is useless, and we would have to invent a new one. But there is no doubt which points are near each other after the gluing. We know the open sets, although we do not know the distances.
+
+In the same way we can glue the edges of a square, and we get tubes, rings, and even surfaces that do not fit into our space. For this topological spaces are made.
+
+## The Space Of All Lines
+
+The points of a space do not have to be points. Let us look at all straight lines in the plane that go through one fixed point.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={everyLineIsAPointStill.src} />
+  <img
+    src={everyLineIsAPoint.src}
+    alt="On the left a line turns around a fixed point by half a turn. On the right a point walks once around a circle at the same time"
+    width="720"
+    height="324"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. All lines through a point form a circle.*
+
+If we turn a line a little, then we get a line that is near the first one. Everybody will agree on this. But what is *the* distance between two lines? We could take the angle between them, or its sine, or something else. We can choose, and no choice is better than the others. "Near" was there first, and the distance is our invention.
+
+If we turn the line by half a turn, then it is the same line again. So when we collect all lines in one space, this space closes up. It is a circle!
+
+## When No Ruler Fits
+
+In the last two examples we lost the distance, but we could find a new one. Is this always possible? No! We take two lines and glue each point of the first line to the same point of the second line. Only the two zeros are not glued.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoZerosStill.src} />
+  <img
+    src={twoZeros.src}
+    alt="Two lines, each with a brown point in the middle, move together and become one line, but the two brown points stay separate. Then golden points on the line come closer to both of them"
+    width="720"
+    height="294"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A line with two zeros.*
+
+So we get one line, but with two zeros. Now let some points on the line come closer to zero. To which one? To both of them! Every open set around the upper zero contains almost all of our points, and every open set around the lower zero does so too.
+
+With a distance, this can never happen. Suppose that the two zeros had the distance $1.$ A point that is nearer than $\frac{1}{2}$ to the upper zero cannot also be nearer than $\frac{1}{2}$ to the lower one, because otherwise the detour over this point would be shorter than the direct way. So there is no ruler for this space, not even a strange one.
+
+> Which topological spaces have a ruler?
+
+This is a deep question, and the answer will be at the end of the series.
+
+## In One Piece?
+
+Now we can ask questions about a space that do not need any distance. The first one is: is it in one piece? This question helps us to see that two spaces are different.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={takeAwayOnePointStill.src} />
+  <img
+    src={takeAwayOnePoint.src}
+    alt="On the left a point is taken away from a circle, and the rest opens and becomes one arc. On the right a point is taken away from a segment, and the rest falls into two pieces"
+    width="720"
+    height="300"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A circle and a segment without a point.*
+
+A circle and a line segment are both in one piece. But we can take away a point in the middle of the segment, and then it falls into two pieces. This is impossible for the circle. Whatever point we take away, it stays in one piece. So a circle and a segment cannot have the same shape.
+
+It is a nice trick, because it is so easy to see that something is possible, and usually so hard to see that something is *impossible*. We would have to try all ways to stretch and bend. Here we do not have to try anything.
+
+But what does "in one piece" mean? Perhaps that we can walk from every point to every other point? Look at this space.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={outOfReachStill.src} />
+  <img
+    src={outOfReach.src}
+    alt="A wave that becomes faster and faster towards a vertical brown line. A golden point follows the wave, moves up and down and does not reach the line"
+    width="720"
+    height="310"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A space in one piece, in which we cannot walk everywhere.*
+
+It consists of a wave that moves faster and faster, and of the brown line on the left. The wave comes as near to the line as we like, and so we cannot separate the two. In this sense the space is in one piece. But if we walk along the wave, then we never arrive. We go up and down infinitely often. So there are two answers to our question, and we will have to distinguish them: *connected* and *path connected*.
+
+## Is There A Way Out?
+
+The last question is about running away. Can we walk in a space for ever, so that we never come close to any place of it?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={isThereAWayOutStill.src} />
+  <img
+    src={isThereAWayOut.src}
+    alt="Two intervals, the upper one with its ends and the lower one without them. In both a golden point runs in smaller and smaller steps to the right end"
+    width="720"
+    height="300"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The closed and the open interval.*
+
+In the closed interval this is impossible. The point runs to the right, but it only gets closer and closer to the end, and the end belongs to the interval. In the open interval the end is missing. The point still runs to the right, but there is nothing in the interval that it comes closer to. It has found a way out.
+
+A space without a way out is called *compact*. This is perhaps the most useful word in topology. On a compact space, every continuous function has a largest value, because the values have no way out either.
+
+## Where We Are Going
+
+The series has two chapters, and they are the two halves of this post.
+
+**Chapter I: Metric Spaces.** We begin with the three rules for a distance and look at many examples. Then we learn the basic words: interior points and closure points, open and closed sets, limits, continuous maps, complete and compact spaces. Everything has a picture with discs.
+
+**Chapter II: Topological Spaces.** Then we forget the distance and do it all again, only with open sets. Some things become easier, some things become strange, and we get new ways to build spaces. In the end we come back to the beginning and ask which of these spaces have a ruler after all.
+
+| Our question | The word for it |
+|:--|:--|
+| How far apart? | metric |
+| Is there room around the point? | interior point, open set |
+| Can we approach it from the set? | closure point, closed set |
+| Do near points stay near? | continuous map |
+| Is it the same shape? | homeomorphism |
+| What do we get if we glue? | quotient space |
+| Can we separate two points? | Hausdorff space |
+| Is it in one piece? | connected space |
+| Is there a way out? | compact space |
+
+:::takeaway
+A distance tells us what it means to come closer. But different distances can agree on this, and some spaces have no distance at all. What all of them have are open sets, and this is where topology begins.
+:::
+
+## Questions To Think About
+
+You do not need any theory for these questions.
+
+:::exercise
+How far is it from *head* to *tail,* if we change one letter at a time and every step must be an English word?
+:::
+
+:::exercise
+A car drives in a city with a perfect grid of streets. How many shortest ways are there from one corner to another corner that is $3$ streets further east and $2$ streets further north?
+:::
+
+:::exercise
+Take the numbers between $0$ and $1,$ with $0$ but without $1.$ Is this set open? Is it closed?
+:::
+
+:::exercise
+Which of these have the same shape: a circle, a square without its inside, a line segment, a cross, a figure eight? (*Hint*: take away a point.)
+:::
+
+:::exercise
+We take the space of all straight lines in the plane through one point, and in addition we give every line one of its two directions. Which space do we get now?
+:::
+
+:::exercise
+Let a point walk on a circle for ever. Does it have a way out?
+:::
+
+## Outlook
+
+In the next post we begin with Chapter I. We write down the three rules for a distance, and then we collect examples: on the line, in the plane, between words, between sequences and between functions. We will see that very strange things satisfy these rules, and that balls are not always round.
+
+## References
+
+- <span id="mun00">[Mun00]</span> J. R. Munkres, *Topology*, 2nd edition, Prentice Hall, 2000.
+- <span id="sim63">[Sim63]</span> G. F. Simmons, *Introduction to Topology and Modern Analysis*, McGraw-Hill, 1963.
+- <span id="sut09">[Sut09]</span> W. A. Sutherland, *Introduction to Metric and Topological Spaces*, 2nd edition, Oxford University Press, 2009.
