@@ -1,0 +1,477 @@
+---
+title: "Abstract Algebra - 5"
+subtitle: "Cosets and Lagrange’s Theorem"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-29T16:30:00+02:00
+description: "Shifted copies of a subgroup, why orders always divide, the theorems of Fermat and Euler, and a secret message."
+tags:
+  - mathematics
+  - algebra
+featured: false
+draft: false
+---
+
+import shiftedCopies from "./abstract-algebra-5-figures/shifted-copies-moving.svg";
+import shiftedCopiesStill from "./abstract-algebra-5-figures/shifted-copies.svg";
+import turnedTriangles from "./abstract-algebra-5-figures/turned-triangles-moving.svg";
+import turnedTrianglesStill from "./abstract-algebra-5-figures/turned-triangles.svg";
+import parallelLines from "./abstract-algebra-5-figures/parallel-lines-moving.svg";
+import parallelLinesStill from "./abstract-algebra-5-figures/parallel-lines.svg";
+import leftAndRight from "./abstract-algebra-5-figures/left-and-right-moving.svg";
+import leftAndRightStill from "./abstract-algebra-5-figures/left-and-right.svg";
+import rowsOfEqualLength from "./abstract-algebra-5-figures/rows-of-equal-length-moving.svg";
+import rowsOfEqualLengthStill from "./abstract-algebra-5-figures/rows-of-equal-length.svg";
+import twoGroupsWithSix from "./abstract-algebra-5-figures/two-groups-with-six-moving.svg";
+import twoGroupsWithSixStill from "./abstract-algebra-5-figures/two-groups-with-six.svg";
+import eightIntoSix from "./abstract-algebra-5-figures/eight-into-six-moving.svg";
+import eightIntoSixStill from "./abstract-algebra-5-figures/eight-into-six.svg";
+import multiplyingInCircles from "./abstract-algebra-5-figures/multiplying-in-circles-moving.svg";
+import multiplyingInCirclesStill from "./abstract-algebra-5-figures/multiplying-in-circles.svg";
+import aSecretMessage from "./abstract-algebra-5-figures/a-secret-message-moving.svg";
+import aSecretMessageStill from "./abstract-algebra-5-figures/a-secret-message.svg";
+
+## Introduction
+
+In [](post:abstract-algebra-2) we found all subgroups of $D_4.$ They have $1,$ $2,$ $4$ or $8$ elements. There is no subgroup with three, five, six or seven elements, and we asked whether this is an accident. In [](post:abstract-algebra-4) we saw something similar: a homomorphism divides a group into parts of equal size, and each part is a shifted copy of the kernel.
+
+In this post we shift *any* subgroup. The shifted copies are called *cosets*. They have equal size and they never overlap, and so we can count. The result is *Lagrange's theorem*, one of the most useful facts about finite groups. It is a statement about numbers, but its proof is a picture.
+
+In this post we do the following:
+
+- We define cosets and show that they divide the group into equal parts.
+- We prove Lagrange's theorem and answer the question about $D_4.$
+- We find all groups with at most seven elements.
+- We see that the converse of Lagrange's theorem is false.
+- We prove the theorems of Fermat and Euler about powers and remainders.
+- We use them to hide a message.
+
+We follow Sections 3.1 and 3.2 of [[DF04]](#df04) and Section 2.8 of [[Art11]](#art11).
+
+## Shifted Copies
+
+We begin with the integers and the subgroup $H = 3\mathbb{Z}.$ We shift it by $1,$ and then by $2.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={shiftedCopiesStill.src} />
+  <img
+    src={shiftedCopies.src}
+    alt="A number line from 0 to 13. The multiples of 3 fall onto it as green points. Then a copy that is shifted by 1 falls onto it in gold, and a copy that is shifted by 2 in brown. In the end every number has exactly one colour"
+    width="720"
+    height="322"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The cosets of $3\mathbb{Z}$ in $\mathbb{Z}.$*
+
+The three copies do not overlap, and together they are all of $\mathbb{Z}.$ If we shift by $3,$ then we get $H$ again. So there are exactly three different copies, one for each remainder modulo $3.$
+
+On a clock with $12$ hours we take the subgroup $H = \{0, 4, 8\}.$ It is a triangle, and shifting means turning.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={turnedTrianglesStill.src} />
+  <img
+    src={turnedTriangles.src}
+    alt="A clock with twelve hours and a triangle with the corners 0, 4 and 8. The triangle turns by one hour again and again, and its corners are 1, 5, 9, then 2, 6, 10, and then 3, 7, 11"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The cosets of $\{0, 4, 8\}$ in $\mathbb{Z}/12.$*
+
+After three steps we have met every hour exactly once. With the fourth step, the triangle lies on itself again.
+
+This also works in the plane $\mathbb{R}^2$ with the addition of vectors. A line $H$ through the origin is a subgroup, and the shifted copies are the parallel lines.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={parallelLinesStill.src} />
+  <img
+    src={parallelLines.src}
+    alt="A plane with a green line H through the origin and many parallel lines. A golden arrow leads from the origin to a brown point a, and the brown line through this point is parallel to H. It moves with the point"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The cosets of a line in the plane.*
+
+Now we write this down for all groups. In a group that is not abelian, we have to say from which side we multiply.
+
+:::definition{#definition-coset title="Coset"}
+Let $H$ be a subgroup of a group $G,$ and let $g \in G.$ The set
+
+$$
+gH = \{gh : h \in H\}
+$$
+
+is called a *left coset* of $H.$ The set $Hg = \{hg : h \in H\}$ is called a *right coset* of $H.$ Every element of a coset is called a *representative* of it.
+:::
+
+If the operation is an addition, then we write $g + H.$ For example, $1 + 3\mathbb{Z} = \{\ldots, -2, 1, 4, 7, \ldots\}$ is the class of all integers with the remainder $1$ modulo $3.$ So the elements of $\mathbb{Z}/3$ are cosets!
+
+A coset is usually not a subgroup. The only coset that contains $e$ is $H$ itself, as we will see now.
+
+:::proposition{#proposition-equal-cosets title="When two cosets are equal"}
+Let $H \leq G$ and $a, b \in G.$ The following are equivalent.
+
+1. $aH = bH.$
+2. $b \in aH.$
+3. $a^{-1} b \in H.$
+:::
+
+:::proof
+(1) $\Rightarrow$ (2). By [](#definition-coset), $b = be \in bH = aH.$
+
+(2) $\Rightarrow$ (3). If $b = ah$ with $h \in H,$ then $a^{-1}b = h \in H.$
+
+(3) $\Rightarrow$ (1). Let $h = a^{-1}b \in H.$ Then $b = ah.$ For every $k \in H$ we have $bk = a(hk) \in aH,$ and so $bH \subseteq aH.$ Since $a = bh^{-1},$ we also have $ak = b(h^{-1}k) \in bH,$ and so $aH \subseteq bH.$
+:::
+
+:::theorem{#theorem-partition title="Cosets divide the group into equal parts"}
+Let $H \leq G.$
+
+1. Every element of $G$ lies in exactly one left coset of $H.$
+2. For every $g \in G,$ the map $H \to gH,$ $h \mapsto gh$ is a bijection.
+:::
+
+:::proof
+(1) The element $g$ lies in $gH,$ because $g = ge.$ If $g$ also lies in $aH,$ then $aH = gH$ by [](#proposition-equal-cosets). So there is only one coset that contains $g.$
+
+(2) By [](#definition-coset) the map is surjective. It is injective, because $gh = gk$ gives $h = k$ by [](post:abstract-algebra-1#proposition-cancellation).
+:::
+
+## Left And Right
+
+The left cosets and the right cosets of a subgroup can be different. We look at the group $D_3$ and the subgroup $H = \{e, s\}.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={leftAndRightStill.src} />
+  <img
+    src={leftAndRight.src}
+    alt="The six elements of the group of the triangle, twice. On the left they are connected in the pairs e and s, r and rs, r squared and r squared s. On the right the pairs are e and s, r and r squared s, r squared and rs"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The left and the right cosets of $\{e, s\}$ in $D_3.$*
+
+The left coset of $r$ is $\{r, rs\}.$ The right coset is $\{r, sr\},$ and $sr = r^2 s.$ So we have two different ways to divide the six elements into pairs.
+
+The *number* of cosets is the same on both sides. The map $x \mapsto x^{-1}$ sends $gH$ to $Hg^{-1},$ because $(gh)^{-1} = h^{-1} g^{-1}.$ So it gives a bijection between the left cosets and the right cosets.
+
+:::definition{#definition-index title="Index"}
+Let $H \leq G.$ The number of left cosets of $H$ in $G$ is called the *index* of $H$ in $G.$ It is written as $[G : H].$
+:::
+
+So $[\mathbb{Z} : 3\mathbb{Z}] = 3,$ and in the clock above the index is $4.$ An infinite group can have subgroups of finite index, like $3\mathbb{Z},$ and also subgroups of infinite index, like a line in the plane.
+
+If the left cosets and the right cosets are the same, then something wonderful happens: we can *multiply* cosets. This is the subject of the next post. Here we only count.
+
+## Lagrange's Theorem
+
+We arrange the elements of $D_4$ in rows, such that every row is a coset. We do this for two different subgroups.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={rowsOfEqualLengthStill.src} />
+  <img
+    src={rowsOfEqualLength.src}
+    alt="Eight tiles with the elements of the group of the square. They move into four rows of two and then into two rows of four. Next to them stands 8 equals 4 times 2 and 8 equals 2 times 4"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two ways to divide $D_4$ into cosets.*
+
+All rows have the same length. So the number of elements is the number of rows times the length of a row.
+
+:::theorem{#theorem-lagrange title="Lagrange's theorem"}
+Let $G$ be a finite group and $H \leq G.$ Then
+
+$$
+\lvert G \rvert = [G : H] \cdot \lvert H \rvert.
+$$
+
+In particular, the order of $H$ divides the order of $G.$
+:::
+
+:::proof
+By [](#theorem-partition), every element of $G$ lies in exactly one left coset, and every left coset has $\lvert H \rvert$ elements. By [](#definition-index) there are $[G : H]$ left cosets.
+:::
+
+This answers the question about the square. The numbers $3, 5, 6, 7$ do not divide $8,$ and so there cannot be a subgroup of $D_4$ with so many elements.
+
+The theorem has many consequences. We begin with single elements.
+
+:::corollary{#corollary-order-divides title="The order of an element"}
+Let $G$ be a finite group with $n$ elements, and let $a \in G.$ Then the order of $a$ divides $n,$ and $a^n = e.$
+:::
+
+:::proof
+By [](post:abstract-algebra-2#proposition-order), the order of $a$ is the number of elements of the subgroup $\langle a \rangle.$ By [](#theorem-lagrange) it divides $n.$ So $n = \operatorname{ord}(a) \cdot k$ for some $k,$ and $a^n = (a^{\operatorname{ord}(a)})^k = e.$
+:::
+
+:::corollary{#corollary-prime-order title="Groups of prime order"}
+Let $G$ be a group with $p$ elements, where $p$ is a prime number. Then $G$ is cyclic, and every element except for $e$ is a generator.
+:::
+
+:::proof
+Let $a \in G$ with $a \neq e.$ The order of $a$ divides $p$ and is not $1.$ So it is $p.$ Then $\langle a \rangle$ has $p$ elements, and so $\langle a \rangle = G.$ By [](post:abstract-algebra-2#definition-cyclic-group), $G$ is cyclic with the generator $a.$
+:::
+
+So there is only one group with five elements, up to isomorphism, only one with seven elements, and only one with $101$ elements. We did not have to look at a single table.
+
+## Homomorphisms Again
+
+In [](post:abstract-algebra-4#theorem-fibres) we saw that $\varphi(a) = \varphi(b)$ if and only if $b \in aK,$ where $K$ is the kernel. So the elements with the same image form a left coset of the kernel. Now we can say this in a better way.
+
+:::corollary{#corollary-homomorphisms-and-lagrange title="Kernel, image and index"}
+Let $\varphi : G \to H$ be a homomorphism with the kernel $K.$ Then
+
+$$
+[G : K] = \lvert \operatorname{im} \varphi \rvert.
+$$
+
+If $G$ and $H$ are finite, then the order of the image divides the order of $G$ and also the order of $H.$
+:::
+
+:::proof
+By [](post:abstract-algebra-4#theorem-fibres), the map $aK \mapsto \varphi(a)$ from the left cosets of $K$ to $\operatorname{im} \varphi$ is well defined and injective. It is surjective by [](post:abstract-algebra-4#definition-kernel-and-image). This gives the formula. If $G$ is finite, then $[G : K]$ divides $\lvert G \rvert$ by [](#theorem-lagrange). The image is a subgroup of $H,$ and so its order divides $\lvert H \rvert.$
+:::
+
+For example, there is only the trivial homomorphism $\mathbb{Z}/5 \to S_4.$ The order of its image divides $5$ and $24,$ and so it is $1.$
+
+## The Groups With Six Elements
+
+We know two groups with six elements, the clock $\mathbb{Z}/6$ and the group $D_3$ of the triangle. We draw both with two generators.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoGroupsWithSixStill.src} />
+  <img
+    src={twoGroupsWithSix.src}
+    alt="Two pictures with an outer and an inner triangle of three elements each, connected by golden lines. On the left the arrows of both triangles go in the same direction. On the right they go in opposite directions"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The Cayley graphs of $\mathbb{Z}/6$ and $D_3.$*
+
+In both pictures there are two circles of three elements, and they are connected by golden lines. The only difference is the direction of the inner circle. With Lagrange's theorem we can show that there is no third possibility.
+
+:::theorem{#theorem-order-six title="Groups with six elements"}
+Every group with six elements is isomorphic to $\mathbb{Z}/6$ or to $D_3 \cong S_3.$
+:::
+
+:::proof
+Let $G$ have six elements. By [](#corollary-order-divides) the orders of its elements are $1, 2, 3$ or $6.$ If there is an element of order $6,$ then $G$ is cyclic, and $G \cong \mathbb{Z}/6$ by [](post:abstract-algebra-4#theorem-cyclic-groups-again). So let there be no such element.
+
+*There is an element of order $3.$* Otherwise $x^2 = e$ for all $x \in G.$ Then $x = x^{-1}$ for all $x,$ and so $xy = (xy)^{-1} = y^{-1}x^{-1} = yx.$ So $G$ is abelian. Let $x, y$ be two different elements with $x, y \neq e.$ Then $\{e, x, y, xy\}$ is a subgroup with four elements. This is impossible by [](#theorem-lagrange), because $4$ does not divide $6.$
+
+*The other elements have order $2.$* Let $a$ have the order $3,$ let $H = \{e, a, a^2\},$ and let $b \notin H.$ The right cosets $H$ and $Hb$ have three elements each, and so $G = H \cup Hb.$ If $b$ had the order $3,$ then $b^2 = b^{-1} \notin H.$ So $b^2 = hb$ for some $h \in H,$ and $b = h \in H,$ which is false. So every element outside of $H$ has the order $2.$
+
+*The multiplication.* Also $ab \notin H,$ and so $(ab)^2 = e.$ Hence $ab = (ab)^{-1} = b^{-1}a^{-1} = ba^{-1}.$ We multiply by $b$ from both sides and get $ba = a^{-1}b.$ So the elements of $G$ are $a^i b^j$ with $i \in \{0, 1, 2\}$ and $j \in \{0, 1\},$ and all products follow from the rules $a^3 = e,$ $b^2 = e$ and $ba = a^{-1}b.$ The elements $r$ and $s$ of $D_3$ satisfy the same rules. So $a^i b^j \mapsto r^i s^j$ is an isomorphism $G \to D_3$ by [](post:abstract-algebra-4#definition-isomorphism). And $D_3 \cong S_3$ by [](post:abstract-algebra-4#example-isomorphisms).
+:::
+
+So we now know all groups with at most seven elements.
+
+| Elements | Groups |
+| :-: | :-: |
+| $1$ | $\{e\}$ |
+| $2$ | $\mathbb{Z}/2$ |
+| $3$ | $\mathbb{Z}/3$ |
+| $4$ | $\mathbb{Z}/4, \;\; \mathbb{Z}/2 \times \mathbb{Z}/2$ |
+| $5$ | $\mathbb{Z}/5$ |
+| $6$ | $\mathbb{Z}/6, \;\; S_3$ |
+| $7$ | $\mathbb{Z}/7$ |
+
+## Not Every Divisor Is Possible
+
+Lagrange's theorem says which numbers are *allowed* as orders of subgroups. It does not say that all of them appear. For cyclic groups they do, by [](post:abstract-algebra-2#theorem-subgroups-of-cyclic-groups). But the group $A_4$ has twelve elements, and we now show that it has no subgroup with six.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={eightIntoSixStill.src} />
+  <img
+    src={eightIntoSix.src}
+    alt="Eight tiles with the cycles of length 3 move one after the other into a box with six places. The last two find no place and stay outside"
+    width="720"
+    height="314"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The $3$-cycles in $A_4.$*
+
+:::proposition{#proposition-no-subgroup-of-order-six title="The converse is false"}
+The alternating group $A_4$ has no subgroup with six elements.
+:::
+
+:::proof
+Suppose that $H \leq A_4$ has six elements. By [](#theorem-lagrange) its index is $2.$
+
+First we show that $a^2 \in H$ for every $a \in A_4.$ This is clear if $a \in H.$ If $a \notin H,$ then $H$ and $aH$ are the only left cosets. If $a^2 \in aH,$ then $a^2 = ah$ for some $h \in H,$ and so $a = h \in H,$ which is false. So $a^2 \in H.$
+
+Now let $c$ be a $3$-cycle. Then $c^3 = e,$ and so $c = c^4 = (c^2)^2 \in H.$ But by [](post:abstract-algebra-3#example-small-alternating-groups) there are eight $3$-cycles in $A_4,$ and $H$ has only six elements.
+:::
+
+There is a partial converse. If $p^k$ divides the order of $G$ and $p$ is a prime number, then there is a subgroup with $p^k$ elements. This is one of the theorems of Sylow, and we will prove it later in this chapter.
+
+## Powers And Remainders
+
+Now we apply Lagrange's theorem to numbers. We take the group $(\mathbb{Z}/7)^\times = \{1, 2, 3, 4, 5, 6\}$ and multiply again and again by the same number.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={multiplyingInCirclesStill.src} />
+  <img
+    src={multiplyingInCircles.src}
+    alt="The numbers from 1 to 6 with arrows, three times. Multiplying by 2 gives two circles of three numbers, multiplying by 3 gives one circle of six, and multiplying by 6 gives three circles of two"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Multiplying by $2,$ $3$ and $6$ modulo $7.$*
+
+The six numbers fall apart into circles, and in each picture all circles have the *same* length. We now know why: the circles are the cosets of the subgroup that is generated by $2,$ by $3$ or by $6.$ So the length of the circles is always a divisor of $6,$ and after six steps we are always back.
+
+:::theorem{#theorem-euler title="Euler's theorem"}
+Let $n \geq 1,$ and let $a$ be an integer with $\gcd(a, n) = 1.$ Then
+
+$$
+a^{\varphi(n)} \equiv 1 \pmod n.
+$$
+:::
+
+:::proof
+By [](post:abstract-algebra-1#proposition-units-modulo-n), $\bar{a}$ is an element of the group $(\mathbb{Z}/n)^\times,$ and this group has $\varphi(n)$ elements. So $\bar{a}^{\varphi(n)} = \bar{1}$ by [](#corollary-order-divides).
+:::
+
+:::corollary{#corollary-fermat title="Fermat's little theorem"}
+Let $p$ be a prime number and $a$ an integer. Then $a^p \equiv a \pmod p.$ If $p$ does not divide $a,$ then $a^{p-1} \equiv 1 \pmod p.$
+:::
+
+:::proof
+If $p$ does not divide $a,$ then $\gcd(a, p) = 1.$ We have $\varphi(p) = p - 1,$ and so the second statement is [](#theorem-euler). We multiply by $a$ and get the first statement. If $p$ divides $a,$ then both $a^p$ and $a$ have the remainder $0.$
+:::
+
+Fermat wrote this in a letter in 1640, without a proof. Groups were only invented about two hundred years later. With them, the proof is three lines long.
+
+:::example{#example-powers title="Large powers"}
+1. What is the last digit of $7^{222}?$ We calculate modulo $10.$ Since $\varphi(10) = 4,$ we have $7^4 \equiv 1.$ And $222 = 4 \cdot 55 + 2,$ so $7^{222} \equiv 7^2 = 49.$ The last digit is $9.$
+2. Is $15$ a prime number? If it were, then $2^{14} \equiv 1 \pmod{15}.$ But $2^4 = 16 \equiv 1,$ and so $2^{14} \equiv 2^2 = 4.$ So $15$ is not prime, and we have seen this *without finding a divisor*. For very large numbers, this is a great advantage.
+3. The test can fail. We have $2^{340} \equiv 1 \pmod{341},$ although $341 = 11 \cdot 31$ is not prime.
+:::
+
+## A Secret Message
+
+Euler's theorem protects messages on the internet. The idea is to find an operation that everybody can do, but that only one person can undo. We calculate modulo $33 = 3 \cdot 11.$ To hide a number $m,$ we take the third power.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aSecretMessageStill.src} />
+  <img
+    src={aSecretMessage.src}
+    alt="Three rows with the numbers from 0 to 32. Lines lead from every number to its third power in the middle row and from there to the seventh power in the last row. Four coloured points follow the lines and end below the place where they began"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The third power and the seventh power modulo $33.$*
+
+For example, $4$ becomes $4^3 = 64 \equiv 31.$ To find it again, we take the seventh power: $31^7 \equiv 4.$ This works for every number, and the reason is that $3 \cdot 7 = 21 = 1 + 20,$ where $20 = (3 - 1)(11 - 1).$
+
+:::theorem{#theorem-rsa title="The method of Rivest, Shamir and Adleman"}
+Let $p$ and $q$ be two different prime numbers, and let $n = pq.$ Let $c, d \geq 1$ be integers with $cd \equiv 1$ modulo $(p-1)(q-1).$ Then for every integer $m$
+
+$$
+(m^c)^d \equiv m \pmod n.
+$$
+:::
+
+:::proof
+We write $cd = 1 + k(p-1)(q-1)$ with $k \geq 0.$ First we show that $m^{cd} \equiv m \pmod p.$ If $p$ divides $m,$ then both sides have the remainder $0.$ Otherwise $m^{p-1} \equiv 1 \pmod p$ by [](#corollary-fermat), and so
+
+$$
+\begin{aligned}
+m^{cd} &= m \cdot (m^{p-1})^{k(q-1)} \\
+&\equiv m \pmod p.
+\end{aligned}
+$$
+
+In the same way, $m^{cd} \equiv m \pmod q.$ So $m^{cd} - m$ is divisible by $p$ and by $q,$ and so it is divisible by $pq = n.$
+:::
+
+The numbers $n$ and $c$ are public, and so everybody can hide a message. To find $d,$ one needs the number $(p-1)(q-1),$ and for this one has to know $p$ and $q.$ With $n = 33$ this is easy. But if $p$ and $q$ have three hundred digits, then nobody knows a way to find them from $n$ in a reasonable time. The method was published in 1978 in [[RSA78]](#rsa78).
+
+:::takeaway
+The shifted copies of a subgroup divide the group into equal parts. So the order of a subgroup, and the order of an element, always divides the order of the group. For remainders, this gives the theorems of Fermat and Euler.
+:::
+
+## Exercises
+
+:::exercise
+Find all left cosets of $\{0, 3, 6, 9\}$ in $\mathbb{Z}/12,$ and all left cosets and right cosets of $\langle (1 \; 2) \rangle$ in $S_3.$
+:::
+
+:::exercise
+Let $H = \{z \in \mathbb{C} : \lvert z \rvert = 1\}.$ Describe the cosets of $H$ in $\mathbb{C}^\times$ with a picture. Do the same for the subgroup $\mathbb{R}_{> 0}.$
+:::
+
+:::exercise
+Let $H$ and $K$ be finite subgroups of $G$ with $\gcd(\lvert H \rvert, \lvert K \rvert) = 1.$ Show that $H \cap K = \{e\}.$
+:::
+
+:::exercise
+Let $K \leq H \leq G$ with finite indices. Show that $[G : K] = [G : H] \cdot [H : K],$ also when $G$ is infinite.
+:::
+
+:::exercise
+Let $H \leq G$ with $[G : H] = 2.$ Show that $gH = Hg$ for all $g \in G.$
+:::
+
+:::exercise
+Let $H$ and $K$ be finite subgroups of $G,$ and let $HK = \{hk : h \in H, k \in K\}.$ Show that $\lvert HK \rvert = \frac{\lvert H \rvert \cdot \lvert K \rvert}{\lvert H \cap K \rvert}.$ (*Hint*: $HK$ is a union of left cosets of $K.$)
+:::
+
+:::exercise
+Let $G$ be a finite group with an even number of elements. Show that $G$ has an element of order $2.$ (*Hint*: put every element into a pair with its inverse.)
+:::
+
+:::exercise
+Find the remainder of $3^{100}$ modulo $7$ and the last two digits of $3^{402}.$
+:::
+
+:::exercise
+Show that $n^{13} - n$ is divisible by $2730 = 2 \cdot 3 \cdot 5 \cdot 7 \cdot 13$ for every integer $n.$
+:::
+
+:::exercise{title="Wilson's theorem"}
+Let $p$ be a prime number. Show that $(p-1)! \equiv -1 \pmod p.$ (*Hint*: which elements of $(\mathbb{Z}/p)^\times$ are their own inverse?)
+:::
+
+:::exercise
+Take $p = 5,$ $q = 11$ and $c = 3.$ Find a number $d$ as in [](#theorem-rsa), hide the number $m = 7$ and find it again.
+:::
+
+:::exercise
+Let $p$ be an odd prime number, and let $G$ be a group with $2p$ elements. Show that $G$ is isomorphic to $\mathbb{Z}/2p$ or to $D_p.$ (*Hint*: follow the proof of [](#theorem-order-six).)
+:::
+
+## Outlook
+
+The cosets of $3\mathbb{Z}$ in $\mathbb{Z}$ are more than a set. We can add them, and they form the group $\mathbb{Z}/3.$ Can we do this with every subgroup? For $H = \{e, s\}$ in $D_3$ it fails, and the picture with the left and the right cosets shows the reason. In the next post we meet the subgroups for which it works. They are called *normal*, and they allow us to build a new and smaller group, the *quotient group*.
+
+## References
+
+- <span id="art11">[Art11]</span> M. Artin, *Algebra*, 2nd edition, Pearson, 2011.
+- <span id="df04">[DF04]</span> D. S. Dummit and R. M. Foote, *Abstract Algebra*, 3rd edition, Wiley, 2004.
+- <span id="rsa78">[RSA78]</span> R. L. Rivest, A. Shamir and L. Adleman, *A method for obtaining digital signatures and public-key cryptosystems*, Communications of the ACM 21 (1978), 120–126.
