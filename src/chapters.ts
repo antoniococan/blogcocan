@@ -81,4 +81,19 @@ export const chapters: Record<string, Chapter[]> = {
       from: "schemes-short-version",
     },
   ],
+
+  "programming/vulkan-engine": [
+    {
+      title: "The First Triangle",
+      description: "How do we talk to the GPU?",
+    },
+    {
+      title: "The Renderer",
+      description: "How do we draw a world?",
+    },
+    {
+      title: "The Engine",
+      description: "How does the world come alive?",
+    },
+  ],
 };

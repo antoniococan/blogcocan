@@ -1,0 +1,371 @@
+---
+title: "Vulkan Engine - 0"
+subtitle: "From An Empty Screen To A Triangle"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-29T23:30:00+02:00
+description: "A tour without code: who owns the screen, who speaks to the GPU, and what has to happen before we see three points and a colour."
+tags:
+  - programming
+  - vulkan
+  - game-engine
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import sceneAndPicture from "./vulkan-engine-0-figures/scene-and-picture-moving.svg";
+import sceneAndPictureStill from "./vulkan-engine-0-figures/scene-and-picture.svg";
+import fewAndMany from "./vulkan-engine-0-figures/few-and-many-moving.svg";
+import fewAndManyStill from "./vulkan-engine-0-figures/few-and-many.svg";
+import whoSpeaksToTheGpu from "./vulkan-engine-0-figures/who-speaks-to-the-gpu-moving.svg";
+import whoSpeaksToTheGpuStill from "./vulkan-engine-0-figures/who-speaks-to-the-gpu.svg";
+import halfFinished from "./vulkan-engine-0-figures/half-finished-moving.svg";
+import halfFinishedStill from "./vulkan-engine-0-figures/half-finished.svg";
+import whoWaits from "./vulkan-engine-0-figures/who-waits-moving.svg";
+import whoWaitsStill from "./vulkan-engine-0-figures/who-waits.svg";
+import threePointsToManyPixels from "./vulkan-engine-0-figures/three-points-to-many-pixels-moving.svg";
+import threePointsToManyPixelsStill from "./vulkan-engine-0-figures/three-points-to-many-pixels.svg";
+import theWholeMap from "./vulkan-engine-0-figures/the-whole-map.svg";
+
+## Introduction
+
+What has to happen before a single triangle appears on the screen?
+
+It sounds like a small question. We take three points, we choose a colour, and we are done. But if we use *Vulkan*, then a program that draws one triangle can easily have a thousand lines. When I first tried this, I wrote about 500 of them. By then I had no idea any more what all the pieces were for, and I gave up.
+
+So this time we begin differently. In this post there is no code. We start with an empty screen and always ask the same question: what stops us now? Each answer gives us one new piece, and each piece leaves us with a new problem. In the end we have a triangle, and we know why every piece is there.
+
+This is the first post of a series in which we learn Vulkan and build a small game engine in C++ from the beginning. We do not assume any knowledge about graphics. If you can read a simple C++ program, then you are ready.
+
+## What Is A Game Engine?
+
+Let us think of any two games. In one of them we drive a car, and in the other one we explore an old house. They look completely different, but both of them have to
+
+- draw a world, many times per second,
+- notice when we press a key,
+- play sounds,
+- find out when two things touch each other,
+- and keep track of time.
+
+It would be a waste to write all of this again for every game. A *game engine* is the part that many games can share. The game says *what* is in the world, and the engine takes care of the rest.
+
+The largest piece is usually the one that draws, and this is where we begin. The part of an engine that draws is called the *renderer*.
+
+## What Does It Mean To Draw?
+
+A computer does not store a room as a picture. It stores a description: the corners of the wall are here, the wall is grey, the lamp is there, and we look in this direction. All of these are numbers. Such a description is called a *scene*.
+
+But a screen cannot show a description. It is only a grid of small dots, the *pixels*, and each dot has one colour. So somebody has to answer the same question for every dot: what do we see here, and which colour does it have?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={sceneAndPictureStill.src} />
+  <img
+    src={sceneAndPicture.src}
+    alt="On the left a triangle with three marked corners. On the right a grid, in which a line runs from top to bottom and the squares inside of the triangle are filled row by row"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. From a description to a picture.*
+
+This step is called *rendering*. We put in a scene, and we get out a picture.
+
+In a game something always moves, so one picture is not enough. We need a new one again and again, like in a flipbook. Each of these pictures is called a *frame*. Many games show $60$ frames per second, and then we have less than $17$ milliseconds for each of them.
+
+Why do we begin with a triangle? Because almost everything else is made of triangles. A wall consists of two of them, and a face of thousands. Three points always lie in one plane, so there is never a doubt what is between them. In [](post:algebraic-topology-9) we build spaces out of triangles for a completely different reason, and there a triangle is called a *2-simplex*. The idea is the same: if we understand one triangle, then we only have to glue.
+
+## Who Owns The Screen?
+
+So we want to colour some pixels. Can our program simply do this?
+
+No. The screen does not belong to us. At the same moment there may be a browser, a clock and a chat on it, and all of them want to be seen. If every program could write wherever it likes, then they would constantly paint over each other. So the *operating system* is in charge of the screen, and it gives each program its own area. This area is a *window*.
+
+> How do we ask for a window?
+
+This depends on the system. Windows, macOS and Linux have different functions for it, with different names and different rules. If we want our engine to run on all three, then we would have to write this part three times. And we would learn a lot about operating systems, but nothing about graphics.
+
+Therefore we use a library called *SDL3* [[SDL]](#sdl). We ask SDL3 for a window, and SDL3 asks the system in the right way. It also tells us when somebody presses a key, moves the mouse or picks up a controller. It does not draw anything for us, and this is good, because we want to do that ourselves.
+
+Now we have a window, but there is nothing in it.
+
+## Why Not Just Use The CPU?
+
+Our C++ program runs on the *CPU*, the main processor of the computer. Could we not go through all pixels in a loop and calculate their colours?
+
+We could, and for one simple picture this is fine. But let us count. A window with $1920 \times 1080$ pixels has about two million of them. With $60$ frames per second, we need more than $124$ million colours every second. And in a real game a colour is not just a number that we look up. It depends on lamps, shadows, fog, and on what the wall is made of.
+
+A CPU has a few very capable workers, its *cores*. They are good at long and complicated tasks in which each step depends on the one before. But our task is of another kind. It is a small calculation, and we need it millions of times, and the pixels do not have to wait for each other.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fewAndManyStill.src} />
+  <img
+    src={fewAndMany.src}
+    alt="Two equal grids. The left one is filled four squares at a time, and the right one is filled all at once"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The same work for a few workers and for many workers.*
+
+This is what the *GPU* was made for, the graphics processor. It has a very large number of simple workers that do the same thing at the same time, each of them for another pixel. The picture exaggerates a little, because a real GPU also needs several rounds. But the idea is right.
+
+So the GPU should do the work. How do we tell it?
+
+## Who Speaks To The GPU?
+
+When we call a function in C++, the CPU jumps to the instructions of this function and follows them. With the GPU this is impossible. It is a different processor, and it has its own instructions. It cannot run our compiled program.
+
+It gets worse. GPUs from different companies have different instructions, and often even two generations from the same company do. We cannot learn all of these languages, and some of our players will have a GPU that does not exist yet.
+
+So we need a translator. This is the *driver*. It is a piece of software that belongs to one kind of GPU. It takes our wishes and turns them into something that this GPU understands. You may have installed one yourself, when a game asked you to update your graphics driver.
+
+> But do we now need different code for every driver?
+
+We would, if every driver wanted to be asked in its own way. So many companies agreed on a common list of functions, and on what exactly each of them has to do. This agreement is called *Vulkan* [[Vul]](#vul). It is important to understand that Vulkan is not a program that draws. It is a description of how we may ask, and the drivers do the rest. There are other such agreements, for example *Direct3D* from Microsoft and *Metal* from Apple, but Vulkan is the one that works on many different systems.
+
+One question is left. There can be several drivers on one computer, so who finds them? A small library called the *loader* does this. Our program talks to the loader, and the loader passes our words on to the right driver [[Loa]](#loa).
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whoSpeaksToTheGpuStill.src} />
+  <img
+    src={whoSpeaksToTheGpu.src}
+    alt="Four boxes in a row with arrows between them: program, loader, driver and GPU. Below them stand the words asks, finds, translates and works. A point travels from the first box to the last one"
+    width="720"
+    height="250"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The way of a wish.*
+
+Everything begins with an introduction. We tell the loader which program we are, which version of Vulkan we want to use, and which extras we need. In return we get an *instance*. It is our connection to Vulkan, and everything else grows out of it.
+
+**On a Mac** there is one more translator. Apple's own driver understands Metal, but not Vulkan. So another piece of software stands in between and turns Vulkan into Metal. On newer Macs it is called *KosmicKrisp*, and on older ones *MoltenVK* [[App]](#app). For our program this makes almost no difference.
+
+## Who Tells Us When We Are Wrong?
+
+In C++ we are used to a compiler that complains. What does Vulkan do if we ask for something that makes no sense?
+
+Often nothing. Perhaps the screen stays black, perhaps the program crashes, and perhaps it works on our computer and fails on another one. This is not laziness. To check every wish costs time, and a finished game asks for the same things thousands of times per second. So Vulkan trusts us.
+
+While we are learning, this is a terrible idea. Luckily, the loader can put something between us and the driver: the *validation layers*. They read everything that we say, and they explain in plain sentences what is wrong with it. While we write our engine, they are switched on. When we give it to somebody else, they are switched off, and they cost nothing.
+
+If you remember only one practical thing from this post, then it should be this one. Never write Vulkan without validation layers!
+
+## Which GPU?
+
+We have a window, and we have an instance. But they do not know each other. Vulkan also runs on machines without any screen, so it has no idea what a window is. We need a bridge between them, and it is called a *surface*. SDL3 makes it for us, because it knows which system we are on.
+
+Now we want to choose a GPU. Many laptops have two of them, a small one that saves energy and a large one that is fast. So we ask Vulkan for a list, and we go through it in a loop. In the language of Vulkan the entries of this list are the *physical devices*.
+
+> Which one do we take?
+
+Not simply the first one. Perhaps it cannot do what we need. So we write down a rule, in two steps.
+
+1. *What must it be able to do?* It has to know our version of Vulkan. It has to be able to draw. And it has to be able to show pictures on *our* surface. If one of these fails, we cross it out.
+2. *What would be nice?* Of those that are left, we prefer a fast one.
+
+If nobody is left, then we say so in a friendly message and stop. This is much better than a black window.
+
+But to choose a GPU does not mean that we can already use it. Other programs use it too, and Vulkan wants to know what *we* are going to do with it. So we open our own access to it and say which of its abilities we need. This is the *logical device*, or simply the *device*. From now on, nearly everything goes through it.
+
+Together with the device we get one more thing, and it deserves its own section.
+
+## Writing A List Of Work
+
+The CPU and the GPU work at the same time. This is wonderful, but it also means that we cannot talk to the GPU as to a function. If we asked for one small thing, waited, asked for the next one and waited again, then both of them would spend most of their time with waiting.
+
+A restaurant has the same problem, and it has a good solution. The waiter does not run to the kitchen for every single potato. He writes down the whole order, puts it on the counter and goes back to the guests. The cooks take the next order when they are ready.
+
+In Vulkan the written order is a *command buffer*. We *record* commands into it, for example "clear the picture" and "draw three points". While we write, nothing happens yet. The counter is a *queue*. When the list is finished, we *submit* it to the queue, and the GPU will work on it.
+
+It takes a while to get used to this. If we write "draw" in our program, then nothing is drawn at this moment. We only wrote it down.
+
+## Why Do We Need More Than One Picture?
+
+The GPU can now draw. But into what?
+
+The obvious answer is: directly into the picture that is on the screen. Let us see what happens then.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={halfFinishedStill.src} />
+  <img
+    src={halfFinished.src}
+    alt="On the left one image in which a disc changes its place. A line runs down, above it is the new picture and below it the old one, so the disc is cut. On the right two images, one behind the other. The one behind is drawn, and then the two change places"
+    width="720"
+    height="316"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Drawing in front of the audience and behind the curtain.*
+
+On the left, we draw while everybody is watching. In the upper half we already see the new frame, and in the lower half still the old one. The disc is cut into two pieces.
+
+On the right we use two images. One of them is on the screen, and in the meantime we draw into the other one, where nobody can see it. When it is finished, they change places. Now we never see anything that is half finished!
+
+Such a set of images that take turns is called a *swapchain*. Usually there are two or three of them. For every frame we do the same: we ask the swapchain for an image that is free, we draw into it, and we give it back so that it can be shown. The last step is called *to present*.
+
+Two small things belong to it.
+
+- *Image views.* An image is only a piece of memory. An *image view* says how we want to look at it, for example as a flat picture with colours. In Vulkan we almost never use an image directly, but always through a view.
+- *Image layouts.* A GPU may store an image in one way while it draws into it, and in another way when it goes to the screen. So we have to announce the change before each of these steps. We say "now I want to draw into it", and later "now I want to show it".
+
+## Who Waits For Whom?
+
+We have two machines that work at the same time, and images that are passed around. This can go wrong in many ways. What if we change a list while the GPU still reads it? What if we draw into an image that is still on the screen?
+
+Vulkan does not protect us from this. *We* have to say who waits for whom, and there are two tools for it.
+
+- A *fence* is for the CPU. We give it to the GPU together with our list, and the GPU raises it when the work is done. Our program can stop at the fence and wait.
+- A *semaphore* is for the GPU. It puts two pieces of its work in order: do not begin to draw before the image is free, and do not show the image before the drawing is done. Our program does not have to wait for this. It only has to say it once.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whoWaitsStill.src} />
+  <img
+    src={whoWaits.src}
+    alt="Two rows, one for the CPU and one for the GPU. The CPU writes a list for frame 1, an arrow goes down, and the GPU draws while the CPU waits. Then an arrow goes up and the CPU begins with frame 2, and the same again for frame 3"
+    width="720"
+    height="300"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The CPU writes a list, and the GPU works on it.*
+
+Every arrow that goes up in this picture is a fence. The semaphores are not in the picture, because they work inside the lower row.
+
+This is the simplest way that is correct, but is it a good way? Look at the empty places. When the CPU writes, the GPU has nothing to do, and when the GPU draws, the CPU only waits. We will do better in the series, and one of the questions below is about this.
+
+## From Three Points To Many Pixels
+
+We know where to draw, and in which order. The last thing that is missing is the drawing itself. How do three points become a triangle?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threePointsToManyPixelsStill.src} />
+  <img
+    src={threePointsToManyPixels.src}
+    alt="Four pictures in a row with arrows between them. First three points, then the triangle with these corners, then the small squares that it covers, and then the same squares with colours from gold to green"
+    width="720"
+    height="290"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Four steps, always in the same order.*
+
+1. *Where are the points?* For each corner, the GPU runs a small program that calculates its place on the screen. A corner is also called a *vertex*, and so this program is the *vertex shader*.
+2. *What do we join?* The points are put together to triangles. For this we only have to say that we want triangles.
+3. *Which pixels are covered?* This is done by the *rasterizer*. It is built into the GPU and very fast, and we do not have to write it.
+4. *Which colour does each of them get?* For every covered pixel the GPU runs a second small program, the *fragment shader*. A *fragment* is a pixel that wants to get a colour from our triangle.
+
+A *shader* is therefore nothing mysterious. It is a small program that runs on the GPU instead of the CPU. We write it ourselves, in a language that looks a bit like C. For the triangle, the vertex shader runs three times, once for each corner. The fragment shader may run a hundred thousand times.
+
+Before we can draw, we collect all of this in one object: our two shaders, and the settings for the steps in between. It is called the *graphics pipeline*. Why do we have to decide everything in advance? Because then the driver knows exactly what is coming, and it can prepare it well. In the middle of a frame there is no time for surprises.
+
+> Is this *the* pipeline that everybody talks about?
+
+People use the word for two things, and it is easy to mix them up. Sometimes they mean the whole way from our program to the screen, as in this post. But in Vulkan a pipeline is one particular object, namely the one with the shaders in it. In this series we always mean the object.
+
+## One Frame, From Start To End
+
+Now we have all the pieces. Most of them are made only once, when our program starts. After that, the same few steps happen again and again.
+
+1. We wait at the *fence* until the GPU has finished the last frame.
+2. We ask the *swapchain* for a free image.
+3. We record a *command buffer*: prepare the image, clear it, use our *pipeline*, draw three points, and get the image ready for the screen.
+4. We submit the list to the *queue*. The *semaphores* tell the GPU what it has to wait for.
+5. We give the image back, and it is shown.
+
+And then we begin again with the first step, sixty times per second.
+
+If we look at all pieces together, then they answer only four questions.
+
+<img
+  src={theWholeMap.src}
+  alt="Four rows. Who do we talk to: window, instance, surface, GPU, device, queue. Where do pictures go: swapchain, images, image views. What should happen: shaders, pipeline, command buffer. When may it begin: fences, semaphores"
+  width="720"
+  height="372"
+  loading="lazy"
+/>
+
+*Figure. The whole map.*
+
+This is the picture that I was missing in my first attempt. When you are lost in the middle of some long piece of code, ask yourself which of the four rows you are in.
+
+## The Words We Have Met
+
+| Our question | The word for it | Where we build it |
+|:--|:--|:--|
+| Where may we draw on the screen? | window | Part 1 |
+| How do we begin to talk to Vulkan? | instance | Part 2 |
+| Who tells us about our mistakes? | validation layers | Part 2 |
+| How does Vulkan find our window? | surface | Part 3 |
+| Which GPUs are there? | physical device | Part 3 |
+| How do we use the one we chose? | logical device | Part 3 |
+| Where do we hand in our work? | queue | Part 3 |
+| Which image do we draw into? | swapchain | Part 4 |
+| How do we look at an image? | image view | Part 4 |
+| Where do we write our list? | command buffer | Part 5 |
+| How does the CPU wait for the GPU? | fence | Part 5 |
+| How does the GPU keep its own order? | semaphore | Part 5 |
+| What happens to points and pixels? | shaders | Part 6 |
+| Where do we collect all settings? | graphics pipeline | Part 6 |
+
+:::takeaway
+The GPU is a second machine that works at its own pace. We cannot call it, we can only leave it a list. Almost every piece of Vulkan says who gets the list, where the picture goes, what is on the list, or when the work may begin.
+:::
+
+## Questions To Think About
+
+You do not need a computer for these questions, but a piece of paper may help.
+
+:::exercise
+How many pixels does your screen have? How many colours per second does it need with $60$ frames per second?
+:::
+
+:::exercise
+A screen shows $144$ frames per second. How much time do we have for one of them?
+:::
+
+:::exercise
+We draw a rectangle that covers $50\,000$ pixels, as two triangles that share no corner in our list. How often does the vertex shader run, and how often does the fragment shader?
+:::
+
+:::exercise
+A computer has three GPUs. The first is fast, but it cannot show anything on our surface. The second is slow and can do everything we need. The third is fast and can do everything, but it only knows an old version of Vulkan. Which one does our rule choose?
+:::
+
+:::exercise
+We forget the fence and write the next list into the same command buffer straight away. What can go wrong?
+:::
+
+:::exercise
+In the picture with the three frames, the CPU waits most of the time. How could it use this time? (*Hint*: a waiter can have more than one notepad.)
+:::
+
+## Outlook
+
+The series has three chapters, and each of them builds on the one before.
+
+**Chapter I: The First Triangle.** We write everything from this post in C++, piece by piece and without hiding anything. In the end there is a triangle in our window.
+
+**Chapter II: The Renderer.** We tidy up, and then the triangle becomes a world: with a camera, textures, models, light and shadows.
+
+**Chapter III: The Engine.** We add what a game needs besides pictures, such as time, input, sound and collisions. At the end we make a small game with it, because an engine without a game does not know what it is missing.
+
+We use C++23, SDL3 and Vulkan 1.4. Vulkan gets new versions from time to time, but what we learned in this post hardly changes. There will still be two machines, and one of them will still have to wait for the other.
+
+In the next post we open a window. It will be empty, but it will be ours.
+
+## References
+
+- <span id="app">[App]</span> The Khronos Group, [*From Portability to Conformance: A New Chapter for Layered Vulkan on Apple*](https://www.khronos.org/blog/from-portability-to-conformance-a-new-chapter-for-layered-vulkan-on-apple), 2026.
+- <span id="loa">[Loa]</span> The Khronos Group, [*Architecture of the Vulkan Loader Interfaces*](https://github.com/KhronosGroup/Vulkan-Loader/blob/main/docs/LoaderInterfaceArchitecture.md).
+- <span id="sdl">[SDL]</span> [*SDL3 Wiki*](https://wiki.libsdl.org/SDL3/).
+- <span id="tut">[Tut]</span> The Khronos Group, [*Vulkan Tutorial*](https://docs.vulkan.org/tutorial/latest/01_Overview.html). The overview goes through the same steps, and later chapters contain the code.
+- <span id="vul">[Vul]</span> The Khronos Group, [*Vulkan Documentation*](https://docs.vulkan.org/).

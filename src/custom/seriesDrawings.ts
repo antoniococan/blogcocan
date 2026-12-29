@@ -44,4 +44,7 @@ export const seriesDrawings: Record<string, string> = {
   // An open set, and a point with room around it
   topology:
     '<path d="M12 13C20 4 33 9 43 8C56 7 61 17 58 28C55 40 42 38 33 42C22 46 9 43 7 32C5 25 7 18 12 13Z" fill="var(--s)" stroke="var(--g)" stroke-width="1.9" stroke-dasharray="4 3" stroke-linecap="round"/><circle cx="39" cy="22" r="9.5" fill="var(--as)" stroke="var(--a)" stroke-width="2"/><circle cx="39" cy="22" r="2.6" fill="var(--g)"/>',
+  // A triangle and its pixels
+  "vulkan-engine":
+    '<path d="M27 9h5v5h-5zM32 9h5v5h-5zM22 14h5v5h-5zM27 14h5v5h-5zM32 14h5v5h-5zM37 14h5v5h-5zM22 19h5v5h-5zM27 19h5v5h-5zM32 19h5v5h-5zM37 19h5v5h-5zM42 19h5v5h-5zM17 24h5v5h-5zM22 24h5v5h-5zM27 24h5v5h-5zM32 24h5v5h-5zM37 24h5v5h-5zM42 24h5v5h-5zM47 24h5v5h-5zM12 29h5v5h-5zM17 29h5v5h-5zM22 29h5v5h-5zM27 29h5v5h-5zM32 29h5v5h-5zM37 29h5v5h-5zM42 29h5v5h-5zM47 29h5v5h-5zM52 29h5v5h-5zM12 34h5v5h-5zM17 34h5v5h-5zM22 34h5v5h-5zM27 34h5v5h-5zM32 34h5v5h-5z" fill="var(--as)" stroke="var(--l)" stroke-width="0.8"/><path d="M32 5L8 41L56 33Z" fill="none" stroke="var(--g)" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="5" r="3" fill="var(--a)"/><circle cx="8" cy="41" r="3" fill="var(--a)"/><circle cx="56" cy="33" r="3" fill="var(--a)"/>',
 };
