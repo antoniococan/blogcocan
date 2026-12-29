@@ -261,10 +261,22 @@
     }
   }
 
-  /* Diagrams are drawn on paper, so they keep it in the dark theme. The filter
-     turns the bright paper into old parchment. The shadows are the edges of the
-     paper. They take no space, so nothing moves when the theme changes. */
-  html[data-theme="dark"] .app-prose :is(img, object) {
+  /* In the dark theme, drawings get other colours (scripts/darkPictures.ts).
+     Until this is done, they are not shown, so that nothing flashes. */
+  @media screen {
+    html[data-theme="dark"]
+      .app-prose
+      img:is([src*=".svg"], [src^="data:image/svg"]):not([data-on-paper]) {
+      opacity: 0;
+    }
+  }
+
+  /* Photographs and a few drawings keep their paper. The filter turns the
+     bright paper into old parchment. The shadows are the edges of the paper.
+     They take no space, so nothing moves when the theme changes. */
+  html[data-theme="dark"]
+    .app-prose
+    :is([data-on-paper], img:not([src*="svg"], [src^="blob:"])) {
     background: #fbf5e6;
     box-shadow:
       0 -5px 0 #fbf5e6,
