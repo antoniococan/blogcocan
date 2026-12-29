@@ -1,0 +1,424 @@
+---
+title: "Abstract Algebra - 7"
+subtitle: "The Isomorphism Theorems"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-29T17:30:00+02:00
+description: "What a homomorphism really does, why the line modulo the integers is a circle, and what a quotient of a quotient is."
+tags:
+  - mathematics
+  - algebra
+featured: false
+draft: false
+---
+
+import threeSteps from "./abstract-algebra-7-figures/three-steps-moving.svg";
+import threeStepsStill from "./abstract-algebra-7-figures/three-steps.svg";
+import aboveOnePoint from "./abstract-algebra-7-figures/above-one-point-moving.svg";
+import aboveOnePointStill from "./abstract-algebra-7-figures/above-one-point.svg";
+import circlesAndRays from "./abstract-algebra-7-figures/circles-and-rays-moving.svg";
+import circlesAndRaysStill from "./abstract-algebra-7-figures/circles-and-rays.svg";
+import stepsOfSixAndFour from "./abstract-algebra-7-figures/steps-of-six-and-four-moving.svg";
+import stepsOfSixAndFourStill from "./abstract-algebra-7-figures/steps-of-six-and-four.svg";
+import oppositeSides from "./abstract-algebra-7-figures/opposite-sides-moving.svg";
+import oppositeSidesStill from "./abstract-algebra-7-figures/opposite-sides.svg";
+import inTwoStepsOrAtOnce from "./abstract-algebra-7-figures/in-two-steps-or-at-once-moving.svg";
+import inTwoStepsOrAtOnceStill from "./abstract-algebra-7-figures/in-two-steps-or-at-once.svg";
+import whatLiesAboveRemains from "./abstract-algebra-7-figures/what-lies-above-remains-moving.svg";
+import whatLiesAboveRemainsStill from "./abstract-algebra-7-figures/what-lies-above-remains.svg";
+
+## Introduction
+
+At the end of [](post:abstract-algebra-6) we rolled up the line, and we saw a circle. But a picture is not a proof. How can we show that $\mathbb{R}/\mathbb{Z}$ really is a circle? The elements of $\mathbb{R}/\mathbb{Z}$ are cosets, and these are infinite sets of numbers. It is not nice to calculate with them.
+
+There is a much better way. We forget the cosets and look for a homomorphism that forgets exactly the right things. This is the *first isomorphism theorem*. It is one of the most used theorems in algebra, and its proof has only a few lines, because we have already done the work.
+
+In this post we do the following:
+
+- We prove the first isomorphism theorem.
+- We find out what many quotients really are, for example $\mathbb{R}/\mathbb{Z},$ $\mathbb{R}^2/H$ and $S_4/V.$
+- We compare two subgroups of the same group.
+- We look at quotients of quotients.
+- We find all subgroups of a quotient.
+
+We follow Section 3.3 of [[DF04]](#df04) and Sections 2.10 and 2.12 of [[Art11]](#art11).
+
+## Every Homomorphism Has Three Steps
+
+We look at the homomorphism $\varphi : \mathbb{Z}/12 \to \mathbb{Z}/12,$ $\varphi(x) = 3x.$ Its kernel is $K = \{0, 4, 8\}$ and its image is $\{0, 3, 6, 9\}.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeStepsStill.src} />
+  <img
+    src={threeSteps.src}
+    alt="On the left a clock with twelve hours in four colours. The three numbers of each colour come together in one of four points on a small circle. Then the four points go to the numbers 0, 3, 6 and 9 of a second clock"
+    width="720"
+    height="278"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The homomorphism $x \mapsto 3x$ on $\mathbb{Z}/12.$*
+
+First, all numbers with the same image are put together. By [](post:abstract-algebra-4#theorem-fibres), these are exactly the cosets of $K,$ and there are four of them. Then nothing else is lost. Each of the four cosets goes to its own number in the image. So the four cosets and the four numbers of the image are the same group with different names.
+
+This is true for every homomorphism.
+
+:::theorem{#theorem-first-isomorphism title="First isomorphism theorem"}
+Let $\varphi : G \to H$ be a homomorphism with the kernel $K.$ Then $K$ is normal in $G,$ and the map
+
+$$
+G/K \to \operatorname{im} \varphi, \quad aK \mapsto \varphi(a)
+$$
+
+is an isomorphism. So $G/\ker \varphi \cong \operatorname{im} \varphi.$
+:::
+
+:::proof
+The kernel is normal by [](post:abstract-algebra-6#corollary-kernels-are-normal), and so $G/K$ is a group by [](post:abstract-algebra-6#theorem-quotient-group).
+
+Let $a, b \in G.$ By [](post:abstract-algebra-5#proposition-equal-cosets) we have $aK = bK$ if and only if $a^{-1}b \in K.$ By [](post:abstract-algebra-4#definition-kernel-and-image) this means that $\varphi(a)^{-1}\varphi(b) = e,$ and so $\varphi(a) = \varphi(b).$ Hence
+
+$$
+aK = bK \iff \varphi(a) = \varphi(b).
+$$
+
+The direction $\Rightarrow$ says that the map is well defined. The direction $\Leftarrow$ says that it is injective. It is surjective by the definition of the image. It is a homomorphism, because $aK \cdot bK = abK$ goes to $\varphi(ab) = \varphi(a)\varphi(b).$
+:::
+
+So there is a simple recipe. If we want to show that $G/N \cong H,$ then we do not need to work with cosets. We only have to find a surjective homomorphism $G \to H$ with the kernel $N.$
+
+:::example{#example-first-isomorphism title="Old friends"}
+1. The sign $S_n \to \{1, -1\}$ has the kernel $A_n.$ So $S_n/A_n \cong \{1, -1\}$ for $n \geq 2.$
+2. The determinant $\operatorname{GL}_n(\mathbb{R}) \to \mathbb{R}^\times$ is surjective with the kernel $\operatorname{SL}_n(\mathbb{R}).$ So $\operatorname{GL}_n(\mathbb{R})/\operatorname{SL}_n(\mathbb{R}) \cong \mathbb{R}^\times.$
+3. Let $a \in G$ have the order $n.$ Then $\mathbb{Z} \to G,$ $k \mapsto a^k$ has the kernel $n\mathbb{Z}$ and the image $\langle a \rangle.$ So $\mathbb{Z}/n \cong \langle a \rangle.$ This is [](post:abstract-algebra-4#theorem-cyclic-groups-again) again.
+4. The map $G \to \operatorname{Aut}(G),$ $g \mapsto c_g$ in [](post:abstract-algebra-4#proposition-conjugation-automorphism) has the centre as its kernel. So $G/Z(G)$ is isomorphic to the group of inner automorphisms of $G.$
+:::
+
+:::example{#example-klein-quotient title="The quotient by the Klein four-group"}
+In [](post:abstract-algebra-6#example-klein-four-group) we had a homomorphism $\varphi : S_4 \to S_3$ with the kernel $V.$ By [](#theorem-first-isomorphism) the image has $24/4 = 6$ elements. So it is all of $S_3,$ and
+
+$$
+S_4/V \cong S_3.
+$$
+:::
+
+In the last example we did not have to show that $\varphi$ is surjective. We only had to count.
+
+## The Circle
+
+Now we can prove what we saw. We write $S^1 = \{z \in \mathbb{C} : \lvert z \rvert = 1\}$ for the circle. It is a group with the multiplication of complex numbers. We put the line above the circle, like a spiral staircase, such that every floor has the length $1.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aboveOnePointStill.src} />
+  <img
+    src={aboveOnePoint.src}
+    alt="On the left a spiral above a circle. A point moves up and down along the spiral, and a dashed line connects it with the point below it on the circle and with the other points of the spiral in the same column. On the right the point on the circle is seen from above"
+    width="720"
+    height="352"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The map $\mathbb{R} \to S^1,$ $t \mapsto e^{2\pi i t}.$*
+
+If two numbers have a whole difference, then one is exactly above the other. So a coset of $\mathbb{Z}$ is a column of points, and below every column there is exactly one point of the circle.
+
+:::theorem{#theorem-circle title="The line modulo the integers"}
+We have $\mathbb{R}/\mathbb{Z} \cong S^1.$
+:::
+
+:::proof
+Let $\varphi : \mathbb{R} \to S^1,$ $\varphi(t) = e^{2\pi i t}.$ It is a homomorphism by [](post:abstract-algebra-4#definition-homomorphism), because $e^{2\pi i (s+t)} = e^{2\pi i s} e^{2\pi i t}.$ It is surjective, because every complex number with the absolute value $1$ has the form $\cos \alpha + i \sin \alpha = e^{i\alpha},$ and we can take $t = \alpha/2\pi.$ We have $\varphi(t) = 1$ if and only if $2\pi t$ is an integer multiple of $2\pi,$ and so the kernel is $\mathbb{Z}.$ Now we use [](#theorem-first-isomorphism).
+:::
+
+The second picture in the last post was the plane with parallel lines.
+
+:::example{#example-plane-modulo-line title="The plane modulo a line"}
+Let $H = \{(x, y) \in \mathbb{R}^2 : y = mx\}.$ The map $\mathbb{R}^2 \to \mathbb{R},$ $(x, y) \mapsto y - mx$ is a surjective homomorphism with the kernel $H.$ So $\mathbb{R}^2/H \cong \mathbb{R}.$ The number $y - mx$ tells us at which height the parallel line through $(x, y)$ meets the vertical axis.
+:::
+
+The complex numbers without $0$ have two beautiful quotients. A complex number has a size and a direction, and we can forget one of them.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={circlesAndRaysStill.src} />
+  <img
+    src={circlesAndRays.src}
+    alt="On the left the points on three circles around zero slide along their circles until each circle is a single point on a ray. On the right the points on twelve rays slide along the rays until each ray is a single point of a circle"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The quotients $\mathbb{C}^\times/S^1$ and $\mathbb{C}^\times/\mathbb{R}_{>0}.$*
+
+:::example{#example-size-and-direction title="Size and direction"}
+Let $\mathbb{R}_{>0}$ be the group of positive real numbers with the multiplication.
+
+1. The map $\mathbb{C}^\times \to \mathbb{R}_{>0},$ $z \mapsto \lvert z \rvert$ is a surjective homomorphism with the kernel $S^1.$ So $\mathbb{C}^\times/S^1 \cong \mathbb{R}_{>0}.$ The cosets are the circles around $0.$
+2. The map $\mathbb{C}^\times \to S^1,$ $z \mapsto z/\lvert z \rvert$ is a surjective homomorphism with the kernel $\mathbb{R}_{>0}.$ So $\mathbb{C}^\times/\mathbb{R}_{>0} \cong S^1.$ The cosets are the rays that begin at $0.$
+:::
+
+## Which Images Are Possible?
+
+The first isomorphism theorem also tells us something about *all* homomorphisms from a group. The image is always a quotient, and so we only have to know the normal subgroups.
+
+:::example{#example-images-of-the-triangle title="All images of S₃"}
+Let $\varphi : S_3 \to H$ be a homomorphism to any group $H.$ By [](post:abstract-algebra-5#theorem-lagrange) a subgroup of $S_3$ has $1,$ $2,$ $3$ or $6$ elements. A subgroup with two elements is generated by a transposition, and it is not normal, because all transpositions are conjugate. The only subgroup with three elements is $A_3,$ and it is normal. So the kernel is $\{e\},$ $A_3$ or $S_3,$ and the image is isomorphic to
+
+$$
+S_3, \quad \mathbb{Z}/2 \quad \text{or} \quad \{e\}.
+$$
+
+In particular, there is no surjective homomorphism $S_3 \to \mathbb{Z}/3,$ although $3$ divides $6.$
+:::
+
+Sometimes we have a homomorphism from $G,$ and we want a homomorphism from a quotient $G/N.$ This works if the homomorphism already forgets everything in $N.$
+
+:::proposition{#proposition-factor-through-quotient title="Homomorphisms from a quotient"}
+Let $N$ be a normal subgroup of $G,$ and let $\varphi : G \to H$ be a homomorphism with $N \subseteq \ker \varphi.$ Then there is exactly one homomorphism $\bar{\varphi} : G/N \to H$ with
+
+$$
+\bar{\varphi}(aN) = \varphi(a) \quad \text{for all } a \in G.
+$$
+
+Its kernel is $\ker(\varphi)/N,$ and it has the same image as $\varphi.$
+:::
+
+:::proof
+Let $aN = bN.$ Then $a^{-1}b \in N$ by [](post:abstract-algebra-5#proposition-equal-cosets). So $a^{-1}b \in \ker \varphi,$ and $\varphi(a) = \varphi(b).$ Hence $\bar{\varphi}$ is well defined, and there is only one such map. It is a homomorphism, because $\bar{\varphi}(aN \cdot bN) = \varphi(ab) = \bar{\varphi}(aN)\bar{\varphi}(bN).$ We have $\bar{\varphi}(aN) = e$ if and only if $a \in \ker \varphi,$ and so the kernel consists of all cosets $aN$ with $a \in \ker \varphi.$ The statement on the image is clear.
+:::
+
+For example, a homomorphism $\mathbb{Z}/n \to H$ is the same as an element $h \in H$ with $h^n = e.$
+
+## Two Subgroups
+
+What happens if we have two subgroups? In $\mathbb{Z}$ we take the multiples of $4$ and the multiples of $6.$ We begin at $0$ and make steps of these two lengths.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={stepsOfSixAndFourStill.src} />
+  <img
+    src={stepsOfSixAndFour.src}
+    alt="A number line from 0 to 24. A point jumps 6 to the right or 4 to the left, and every number that it reaches is marked. At the end all even numbers are marked"
+    width="720"
+    height="296"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Sums of multiples of $4$ and $6.$*
+
+We reach exactly the multiples of $2.$ So $4\mathbb{Z} + 6\mathbb{Z} = 2\mathbb{Z}.$ The numbers that lie in both subgroups are the multiples of $12.$ So we have four subgroups, and we draw them as a diamond.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oppositeSidesStill.src} />
+  <img
+    src={oppositeSides.src}
+    alt="Two diamonds. The left one has HN at the top, H and N at the sides and the intersection at the bottom. The right one has the multiples of 2, 4, 6 and 12. A bar slides from one side of each diamond to the opposite side"
+    width="720"
+    height="320"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Opposite sides of the diamond belong together.*
+
+On the right, $6\mathbb{Z}$ has the index $3$ in $2\mathbb{Z},$ and $12\mathbb{Z}$ has the index $3$ in $4\mathbb{Z}.$ These are two opposite sides of the diamond. The other two sides both have the index $2.$ This is not an accident.
+
+For subgroups $H$ and $N$ of $G$ we write $HN = \{hn : h \in H, n \in N\}.$
+
+:::theorem{#theorem-second-isomorphism title="Second isomorphism theorem"}
+Let $H$ be a subgroup of $G,$ and let $N$ be a normal subgroup of $G.$ Then $HN$ is a subgroup of $G,$ $N$ is normal in $HN,$ and $H \cap N$ is normal in $H.$ Moreover,
+
+$$
+H/(H \cap N) \cong HN/N.
+$$
+:::
+
+:::proof
+*$HN$ is a subgroup.* It contains $e.$ Let $h, h' \in H$ and $n, n' \in N.$ Then
+
+$$
+\begin{aligned}
+(hn)(h'n')^{-1} &= h n n'^{-1} h'^{-1} \\
+&= h h'^{-1} \cdot h' (n n'^{-1}) h'^{-1}.
+\end{aligned}
+$$
+
+The first factor lies in $H.$ The second one lies in $N$ by [](post:abstract-algebra-6#proposition-normal-subgroups). So the product lies in $HN,$ and $HN$ is a subgroup by [](post:abstract-algebra-2#proposition-subgroup-criterion). Since $N$ is normal in $G,$ it is also normal in $HN.$
+
+*The isomorphism.* Let $\varphi : H \to G/N,$ $\varphi(h) = hN.$ This is a homomorphism, because it is the map $\pi$ in [](post:abstract-algebra-6#theorem-quotient-group), only on a smaller group. Its kernel consists of all $h \in H$ with $h \in N,$ and so it is $H \cap N.$ In particular, $H \cap N$ is normal in $H.$ The image consists of all cosets $hN$ with $h \in H.$ Since $hnN = hN$ for all $n \in N,$ these are all cosets of $N$ in $HN.$ So the image is $HN/N,$ and we use [](#theorem-first-isomorphism).
+:::
+
+:::example{#example-second-isomorphism title="Two diamonds"}
+1. For $H = 4\mathbb{Z}$ and $N = 6\mathbb{Z}$ we get $4\mathbb{Z}/12\mathbb{Z} \cong 2\mathbb{Z}/6\mathbb{Z}.$ Both groups are cyclic with three elements.
+2. In $S_4$ let $H$ be the subgroup of all permutations with $\sigma(4) = 4,$ and let $N = V$ be the Klein four-group. Then $H \cong S_3$ and $H \cap V = \{e\}.$ So $HV/V \cong S_3$ has six elements, and $HV$ has $6 \cdot 4 = 24$ elements. Hence $HV = S_4,$ and we see again that $S_4/V \cong S_3.$
+:::
+
+:::corollary{#corollary-gcd-lcm title="Greatest common divisor and least common multiple"}
+Let $m, n \geq 1.$ Then $\gcd(m, n) \cdot \operatorname{lcm}(m, n) = mn.$
+:::
+
+:::proof
+Let $d = \gcd(m, n)$ and $l = \operatorname{lcm}(m, n).$ Then $m\mathbb{Z} \cap n\mathbb{Z} = l\mathbb{Z}.$ The subgroup $m\mathbb{Z} + n\mathbb{Z}$ has the form $c\mathbb{Z}$ with $c \geq 1$ by [](post:abstract-algebra-2#theorem-subgroups-of-cyclic-groups). Since $m, n \in c\mathbb{Z},$ the number $c$ divides $m$ and $n,$ and so $c \leq d.$ Since $c = mx + ny$ for some $x, y \in \mathbb{Z},$ the number $d$ divides $c.$ So $c = d.$ By [](#theorem-second-isomorphism) we have
+
+$$
+m\mathbb{Z}/l\mathbb{Z} \cong d\mathbb{Z}/n\mathbb{Z}.
+$$
+
+The group on the left has $l/m$ elements, and the group on the right has $n/d$ elements. So $l/m = n/d,$ and $dl = mn.$
+:::
+
+## A Quotient Of A Quotient
+
+We can take a quotient, and then a quotient of this quotient. We begin with a clock with $12$ hours. First we forget the difference between $x$ and $x + 6.$ Then we have a clock with $6$ hours. Now we forget the difference between $x$ and $x + 3.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={inTwoStepsOrAtOnceStill.src} />
+  <img
+    src={inTwoStepsOrAtOnce.src}
+    alt="In the upper row, twelve coloured points on a circle move to a circle with six points and then to a circle with three points. In the lower row they go directly to the circle with three points"
+    width="720"
+    height="368"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A quotient of a quotient.*
+
+In the lower row we do everything at once, and the result is the same.
+
+:::theorem{#theorem-third-isomorphism title="Third isomorphism theorem"}
+Let $N$ and $M$ be normal subgroups of $G$ with $N \subseteq M.$ Then $M/N$ is a normal subgroup of $G/N,$ and
+
+$$
+(G/N)/(M/N) \cong G/M.
+$$
+:::
+
+:::proof
+The map $\pi : G \to G/M,$ $\pi(a) = aM$ is a surjective homomorphism with the kernel $M$ by [](post:abstract-algebra-6#theorem-quotient-group). Since $N \subseteq M,$ by [](#proposition-factor-through-quotient) we get a homomorphism $\bar{\pi} : G/N \to G/M$ with the kernel $M/N,$ and it is also surjective. Now we use [](#theorem-first-isomorphism).
+:::
+
+It looks as if we cancel $N$ in a fraction. In the picture we have $G = \mathbb{Z}/12,$ $N = \{0, 6\}$ and $M = \{0, 3, 6, 9\}.$
+
+## The Subgroups Of A Quotient
+
+At last we want to know the subgroups of $G/N.$ We take $G = D_4$ and $N = \{e, r^2\}.$ In [](post:abstract-algebra-2#example-subgroups-of-the-square) we found the ten subgroups of $D_4.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whatLiesAboveRemainsStill.src} />
+  <img
+    src={whatLiesAboveRemains.src}
+    alt="The ten subgroups of the group of the square. The five subgroups that do not contain the half turn become pale. The other five get new names, and they are the subgroups of the quotient"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The subgroups of $D_4$ and of $D_4/N.$*
+
+Only the subgroups that contain $N$ remain. There are five of them, and they become the five subgroups of $D_4/N.$ Also the lines between them are the same.
+
+:::theorem{#theorem-correspondence title="Correspondence theorem"}
+Let $N$ be a normal subgroup of $G.$ Then
+
+$$
+H \mapsto H/N = \{hN : h \in H\}
+$$
+
+is a bijection between the subgroups of $G$ that contain $N$ and the subgroups of $G/N.$ Let $H$ and $H'$ be subgroups of $G$ that contain $N.$
+
+1. We have $H \subseteq H'$ if and only if $H/N \subseteq H'/N.$
+2. $H$ is normal in $G$ if and only if $H/N$ is normal in $G/N.$
+:::
+
+:::proof
+Let $\pi : G \to G/N$ be the homomorphism $\pi(a) = aN.$ If $N \subseteq H \leq G,$ then $H/N$ is the image of $H$ under $\pi,$ and so it is a subgroup by [](post:abstract-algebra-4#proposition-kernel-and-image).
+
+*A fact.* For $a \in G$ we have
+
+$$
+aN \in H/N \iff a \in H.
+$$
+
+Indeed, if $aN = hN$ with $h \in H,$ then $h^{-1}a \in N \subseteq H$ by [](post:abstract-algebra-5#proposition-equal-cosets), and so $a \in H.$ The other direction is clear.
+
+*Injective.* By this fact, $H = \{a \in G : aN \in H/N\}.$ So $H/N$ determines $H.$ This also shows (1).
+
+*Surjective.* Let $S$ be a subgroup of $G/N,$ and let $H = \{a \in G : aN \in S\}.$ If $a, b \in H,$ then $ab^{-1}N = (aN)(bN)^{-1} \in S,$ and so $ab^{-1} \in H.$ By [](post:abstract-algebra-2#proposition-subgroup-criterion) $H$ is a subgroup. It contains $N,$ because $nN = N \in S$ for all $n \in N.$ Every element of $S$ has the form $aN$ with $a \in H,$ and so $H/N = S.$
+
+(2) Let $g \in G$ and $h \in H.$ Then $(gN)(hN)(gN)^{-1} = ghg^{-1}N,$ and by the fact this lies in $H/N$ if and only if $ghg^{-1} \in H.$ So the statement follows from [](post:abstract-algebra-6#proposition-normal-subgroups).
+:::
+
+:::example{#example-subgroups-of-a-clock title="The subgroups of a clock"}
+The subgroups of $\mathbb{Z}/12$ correspond to the subgroups $d\mathbb{Z}$ of $\mathbb{Z}$ that contain $12\mathbb{Z}.$ These are the $d\mathbb{Z}$ with $d = 1, 2, 3, 4, 6, 12.$ So there is one subgroup for every divisor of $12,$ as we saw in [](post:abstract-algebra-2#theorem-subgroups-of-cyclic-groups).
+:::
+
+:::corollary{#corollary-simple-quotients title="Simple quotients"}
+Let $N \neq G$ be a normal subgroup of $G.$ Then $G/N$ is simple if and only if there is no normal subgroup $M$ of $G$ with $N \subsetneq M \subsetneq G.$
+:::
+
+:::proof
+By [](#theorem-correspondence) the normal subgroups of $G/N$ are the groups $M/N,$ where $M$ is normal in $G$ and contains $N.$ By [](post:abstract-algebra-6#definition-simple-group) the group $G/N$ is simple if and only if $M = N$ and $M = G$ are the only possibilities.
+:::
+
+:::takeaway
+Every homomorphism puts the cosets of its kernel together and then changes only the names. So $G/\ker \varphi \cong \operatorname{im} \varphi.$ If we want to understand a quotient, then we look for a homomorphism that forgets the right things.
+:::
+
+## Exercises
+
+:::exercise
+Find the kernel and the image of $\mathbb{Z}/20 \to \mathbb{Z}/20,$ $x \mapsto 8x,$ and write down the isomorphism in [](#theorem-first-isomorphism).
+:::
+
+:::exercise
+Show that $\mathbb{C}/\mathbb{Z} \cong \mathbb{C}^\times.$
+:::
+
+:::exercise
+Let $n \geq 1.$ Show that $S^1/\mu_n \cong S^1,$ where $\mu_n = \{z \in \mathbb{C} : z^n = 1\}.$ So a group can be isomorphic to a proper quotient of itself.
+:::
+
+:::exercise
+Show that $\mathbb{R}^2/\mathbb{Z}^2 \cong S^1 \times S^1.$ Which surface is this?
+:::
+
+:::exercise
+Let $N$ be normal in $G$ and $M$ normal in $H.$ Show that $(G \times H)/(N \times M) \cong G/N \times H/M.$
+:::
+
+:::exercise
+Find all images of $D_4$ up to isomorphism.
+:::
+
+:::exercise
+Let $m, n \geq 1.$ Show that there are exactly $\gcd(m, n)$ homomorphisms $\mathbb{Z}/m \to \mathbb{Z}/n.$
+:::
+
+:::exercise
+Let $H = \{e, s\}$ and $K = \{e, rs\}$ in $D_3.$ Show that $HK$ is not a subgroup. Why is this not a contradiction to [](#theorem-second-isomorphism)?
+:::
+
+:::exercise
+Let $N$ and $M$ be normal subgroups of $G$ with $NM = G.$ Show that $G/(N \cap M) \cong G/N \times G/M.$ What does this say for $G = \mathbb{Z}?$
+:::
+
+:::exercise
+Let $N$ be a normal subgroup of a finite group $G,$ and let $H \leq G$ such that $\lvert H \rvert$ and $[G : N]$ have no common divisor except $1.$ Show that $H \subseteq N.$
+:::
+
+:::exercise{title="Straight lines as a group"}
+Let $G$ be the group of all maps $\mathbb{R} \to \mathbb{R},$ $x \mapsto ax + b$ with $a \neq 0,$ and let $T$ be the subgroup of all maps $x \mapsto x + b.$ Show that $T$ is normal and that $G/T \cong \mathbb{R}^\times.$
+:::
+
+## Outlook
+
+Until now we mostly looked at groups from the inside: at their subgroups, cosets and quotients. But groups were invented to *move* things. The group $D_4$ moves the corners of a square, and $S_n$ moves $n$ points. In the next post we study what happens to the things that are moved. This is called a *group action*. With it we can count, for example, in how many ways we can colour a cube.
+
+## References
+
+- <span id="art11">[Art11]</span> M. Artin, *Algebra*, 2nd edition, Pearson, 2011.
+- <span id="df04">[DF04]</span> D. S. Dummit and R. M. Foote, *Abstract Algebra*, 3rd edition, Wiley, 2004.
