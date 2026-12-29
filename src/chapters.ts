@@ -57,6 +57,7 @@ export const chapters: Record<string, Chapter[]> = {
     {
       title: "Metric Spaces",
       description: "What we can do as soon as we have a distance.",
+      from: "topology-1",
     },
     {
       title: "Topological Spaces",
