@@ -27,6 +27,10 @@ import numbersInBoxes from "./topology-1-figures/numbers-in-boxes-moving.svg";
 import numbersInBoxesStill from "./topology-1-figures/numbers-in-boxes.svg";
 import nearOrFar from "./topology-1-figures/near-or-far-moving.svg";
 import nearOrFarStill from "./topology-1-figures/near-or-far.svg";
+import ballAndSphere from "./topology-1-figures/ball-and-sphere-moving.svg";
+import ballAndSphereStill from "./topology-1-figures/ball-and-sphere.svg";
+import ballsInThreeDimensions from "./topology-1-figures/balls-in-three-dimensions-moving.svg";
+import ballsInThreeDimensionsStill from "./topology-1-figures/balls-in-three-dimensions.svg";
 import aBallGrows from "./topology-1-figures/a-ball-grows-moving.svg";
 import aBallGrowsStill from "./topology-1-figures/a-ball-grows.svg";
 import antAndMole from "./topology-1-figures/ant-and-mole-moving.svg";
@@ -444,7 +448,22 @@ There is no number $M$ with $d_\infty \leq M \cdot d_1.$ This is what the thin p
 
 ## Balls
 
-With a distance we can look at all points that are near a given point.
+With a distance we can look at all points that are near a given point. We begin with the distance that we know best, the Euclidean one. We choose a centre and a radius $r.$ Then another point can be nearer than $r,$ exactly as far as $r,$ or further away.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={ballAndSphereStill.src} />
+  <img
+    src={ballAndSphere.src}
+    alt="An open ball with a dashed edge, a closed ball with a solid edge and a sphere, which is only the edge. In each of them a point moves from the inside to the edge and then outside, and the words below say whether it belongs to the set"
+    width="720"
+    height="322"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Open ball, closed ball and sphere in the plane.*
+
+The three sets differ only in the points whose distance is *exactly* $r.$ The open ball does not contain them, the closed ball does, and the sphere consists of nothing else.
 
 :::definition{#definition-ball title="Ball"}
 Let $(X, d)$ be a metric space, let $x \in X$ and $r > 0.$ The set
@@ -453,10 +472,34 @@ $$
 B(x, r) = \{y \in X : d(x, y) < r\}
 $$
 
-is called the *open ball* with the centre $x$ and the radius $r.$ The set $\overline{B}(x, r) = \{y \in X : d(x, y) \leq r\}$ is called the *closed ball*.
+is called the *open ball* with the centre $x$ and the radius $r.$ The sets
+
+$$
+\begin{aligned}
+\overline{B}(x, r) &= \{y \in X : d(x, y) \leq r\}, \\
+S(x, r) &= \{y \in X : d(x, y) = r\}
+\end{aligned}
+$$
+
+are called the *closed ball* and the *sphere*.
 :::
 
-On the line, balls are intervals: $B(x, r) = (x - r, x + r).$ In the plane they are round discs without their edge. For the car and the king they are squares, as we saw in [](post:topology-0). What does a ball look like in the country with the railways?
+So the closed ball consists of the open ball and the sphere. The words are the same for every metric space, but only in $\mathbb{R}^3$ with the Euclidean metric does a ball look like a ball.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={ballsInThreeDimensionsStill.src} />
+  <img
+    src={ballsInThreeDimensions.src}
+    alt="An open interval on a line, a disc with a dashed edge and a ball with a dashed surface. All three grow at the same time"
+    width="720"
+    height="300"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Open balls in $\mathbb{R},$ $\mathbb{R}^2$ and $\mathbb{R}^3.$*
+
+On the line, open balls are intervals: $B(x, r) = (x - r, x + r).$ The sphere has only the two points $x - r$ and $x + r.$ In the plane, open balls are round discs without their edge, and the spheres are circles. For the car and the king they are squares, as we saw in [](post:topology-0). What does a ball look like in the country with the railways?
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={aBallGrowsStill.src} />
@@ -481,7 +524,7 @@ As long as the radius is smaller than the distance to the capital, we can only r
 :::
 
 :::remark{title="A warning"}
-In the discrete metric we have $B(x, 1) = \{x\}$ and $\overline{B}(x, 1) = X.$ So the closed ball can be much larger than the open ball with the same radius. Also, a ball can have more than one centre: in the $2$-adic metric, *every* even number is a centre of the ball $B(0, 1).$
+In the discrete metric we have $B(x, 1) = \{x\}$ and $\overline{B}(x, 1) = X,$ and the sphere $S(x, 1)$ consists of all points except $x.$ So the closed ball can be much larger than the open ball with the same radius. Also, a ball can have more than one centre: in the $2$-adic metric, *every* even number is a centre of the ball $B(0, 1).$
 :::
 
 A set is called bounded if its points cannot be arbitrarily far from each other.
