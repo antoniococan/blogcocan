@@ -25,6 +25,8 @@ import whoWaits from "./vulkan-engine-0-figures/who-waits-moving.svg";
 import whoWaitsStill from "./vulkan-engine-0-figures/who-waits.svg";
 import threePointsToManyPixels from "./vulkan-engine-0-figures/three-points-to-many-pixels-moving.svg";
 import threePointsToManyPixelsStill from "./vulkan-engine-0-figures/three-points-to-many-pixels.svg";
+import oneFrame from "./vulkan-engine-0-figures/one-frame-moving.svg";
+import oneFrameStill from "./vulkan-engine-0-figures/one-frame.svg";
 import theWholeMap from "./vulkan-engine-0-figures/the-whole-map.svg";
 
 ## Introduction
@@ -142,9 +144,9 @@ One question is left. There can be several drivers on one computer, so who finds
 
 *Figure. The way of a wish.*
 
-Everything begins with an introduction. We tell the loader which program we are, which version of Vulkan we want to use, and which extras we need. In return we get an *instance*. It is our connection to Vulkan, and everything else grows out of it.
+Everything begins with an introduction. We tell the loader which program we are, which version of Vulkan we want to use, and which extras we need. In Vulkan these extras are called *extensions*. For example, to show something in a window is already an extra. In return we get an *instance*. It is our connection to Vulkan, and everything else grows out of it.
 
-**On a Mac** there is one more translator. Apple's own driver understands Metal, but not Vulkan. So another piece of software stands in between and turns Vulkan into Metal. On newer Macs it is called *KosmicKrisp*, and on older ones *MoltenVK* [[App]](#app). For our program this makes almost no difference.
+**On a Mac** there is one more translator. Apple's own driver understands Metal, but not Vulkan. So another piece of software stands in between and turns Vulkan into Metal. On Macs with an Apple chip and macOS 26 or later this can be *KosmicKrisp*, and on older ones it is *MoltenVK* [[App]](#app). For our program this makes almost no difference.
 
 ## Who Tells Us When We Are Wrong?
 
@@ -183,6 +185,8 @@ A restaurant has the same problem, and it has a good solution. The waiter does n
 
 In Vulkan the written order is a *command buffer*. We *record* commands into it, for example "clear the picture" and "draw three points". While we write, nothing happens yet. The counter is a *queue*. When the list is finished, we *submit* it to the queue, and the GPU will work on it.
 
+A large kitchen has more than one counter, for example one for the meals and one for the drinks. A GPU can also have different kinds of queues, called *queue families*. Some can draw, some can only calculate or copy. So when we choose a GPU, we also look for a family that can draw, and for one that can show pictures on our surface. Often this is the same one.
+
 It takes a while to get used to this. If we write "draw" in our program, then nothing is drawn at this moment. We only wrote it down.
 
 ## Why Do We Need More Than One Picture?
@@ -212,7 +216,7 @@ Such a set of images that take turns is called a *swapchain*. Usually there are 
 
 Two small things belong to it.
 
-- *Image views.* An image is only a piece of memory. An *image view* says how we want to look at it, for example as a flat picture with colours. In Vulkan we almost never use an image directly, but always through a view.
+- *Image views.* An image is only a piece of memory. An *image view* says how we want to look at it, for example as a flat picture with colours. When we draw into an image, we always do it through a view.
 - *Image layouts.* A GPU may store an image in one way while it draws into it, and in another way when it goes to the screen. So we have to announce the change before each of these steps. We say "now I want to draw into it", and later "now I want to show it".
 
 ## Who Waits For Whom?
@@ -237,7 +241,7 @@ Vulkan does not protect us from this. *We* have to say who waits for whom, and t
 
 *Figure. The CPU writes a list, and the GPU works on it.*
 
-Every arrow that goes up in this picture is a fence. The semaphores are not in the picture, because they work inside the lower row.
+Every arrow that goes up in this picture is a fence. The semaphores are missing here, because the CPU does not see them. We will meet them again in a moment, when we look at one frame from start to end.
 
 This is the simplest way that is correct, but is it a good way? Look at the empty places. When the CPU writes, the GPU has nothing to do, and when the GPU draws, the CPU only waits. We will do better in the series, and one of the questions below is about this.
 
@@ -265,6 +269,8 @@ We know where to draw, and in which order. The last thing that is missing is the
 
 A *shader* is therefore nothing mysterious. It is a small program that runs on the GPU instead of the CPU. We write it ourselves, in a language that looks a bit like C. For the triangle, the vertex shader runs three times, once for each corner. The fragment shader may run a hundred thousand times.
 
+But did we not say that every GPU has its own instructions? Then who translates our shaders? This happens in two steps. First, *we* translate them into a common format, which is called *SPIR-V*. It is the same for all GPUs, and we can do this long before the game starts. Then the driver translates SPIR-V into the instructions of the GPU that is really there [[Sha]](#sha).
+
 Before we can draw, we collect all of this in one object: our two shaders, and the settings for the steps in between. It is called the *graphics pipeline*. Why do we have to decide everything in advance? Because then the driver knows exactly what is coming, and it can prepare it well. In the middle of a frame there is no time for surprises.
 
 > Is this *the* pipeline that everybody talks about?
@@ -281,6 +287,21 @@ Now we have all the pieces. Most of them are made only once, when our program st
 4. We submit the list to the *queue*. The *semaphores* tell the GPU what it has to wait for.
 5. We give the image back, and it is shown.
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneFrameStill.src} />
+  <img
+    src={oneFrame.src}
+    alt="Three rows for the CPU, the GPU and the screen. The CPU asks for an image, writes a list and submits it. The GPU waits until the screen says that the image is free, and then it draws. When it is done, one arrow goes up to the CPU, which begins with the next frame, and one goes down to the screen, which shows the new picture"
+    width="720"
+    height="372"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The same frame, seen by the CPU, the GPU and the screen.*
+
+Here we can see both tools at work. The arrow from the GPU up to the CPU is the fence. The two arrows between the GPU and the screen are the semaphores: "this image is free", and later "this image is drawn". The official tutorial builds a frame from the same steps [[Tut]](#tut).
+
 And then we begin again with the first step, sixty times per second.
 
 If we look at all pieces together, then they answer only four questions.
@@ -296,6 +317,17 @@ If we look at all pieces together, then they answer only four questions.
 *Figure. The whole map.*
 
 This picture is worth remembering. When you are lost in the middle of some long piece of code, ask yourself which of the four rows you are in.
+
+## What Is Still Missing?
+
+For one triangle, this is everything. We can even write its three points directly into the vertex shader. But a world has more than three points, and then new problems appear.
+
+- *Where do we keep thousands of points?* In the memory that the GPU works with. A piece of this memory that holds our own data is a *buffer*.
+- *How does a shader find our data?* We have to tell it which buffers and images belong to it. The connection is called a *descriptor*.
+- *What do we see if one thing stands in front of another?* For each pixel we remember how far away the nearest thing is, and we draw only what is nearer. This memory is the *depth buffer*.
+- *How does a wall get its bricks?* We put a picture on the triangles. Such a picture is a *texture*.
+
+None of these changes what we have learned. They only give the GPU more to work with.
 
 ## The Words We Have Met
 
@@ -314,6 +346,7 @@ This picture is worth remembering. When you are lost in the middle of some long 
 | How does the CPU wait for the GPU? | fence |
 | How does the GPU keep its own order? | semaphore |
 | What happens to points and pixels? | shaders |
+| Which form of a shader does every driver understand? | SPIR-V |
 | Where do we collect all settings? | graphics pipeline |
 
 :::takeaway
@@ -367,5 +400,6 @@ Our first step will be to open a window. It will be empty, but it will be ours.
 - <span id="app">[App]</span> The Khronos Group, [*From Portability to Conformance: A New Chapter for Layered Vulkan on Apple*](https://www.khronos.org/blog/from-portability-to-conformance-a-new-chapter-for-layered-vulkan-on-apple), 2026.
 - <span id="loa">[Loa]</span> The Khronos Group, [*Architecture of the Vulkan Loader Interfaces*](https://github.com/KhronosGroup/Vulkan-Loader/blob/main/docs/LoaderInterfaceArchitecture.md).
 - <span id="sdl">[SDL]</span> [*SDL3 Wiki*](https://wiki.libsdl.org/SDL3/).
+- <span id="sha">[Sha]</span> The Khronos Group, [*Shader Modules*](https://docs.vulkan.org/tutorial/latest/03_Drawing_a_triangle/02_Graphics_pipeline_basics/01_Shader_modules.html), Vulkan Tutorial.
 - <span id="tut">[Tut]</span> The Khronos Group, [*Vulkan Tutorial*](https://docs.vulkan.org/tutorial/latest/01_Overview.html). The overview goes through the same steps, and later chapters contain the code.
 - <span id="vul">[Vul]</span> The Khronos Group, [*Vulkan Documentation*](https://docs.vulkan.org/).
