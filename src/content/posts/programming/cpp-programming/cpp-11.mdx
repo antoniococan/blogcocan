@@ -40,7 +40,7 @@ A *reference* is a second name for a variable that already exists. We create it 
 int main()
 {
     int health {30};
-    int& patient {health}; // another name for health
+    int &patient {health}; // another name for health
 
     patient += 5;
     std::println("{} {}", health, patient);
@@ -75,14 +75,14 @@ There is only one `int` in this program. It has one room in memory, but there ar
 
 Whatever we do with `patient`, we do with `health`, and the other way round. This isn't a copy that is updated from time to time. It *is* the same variable.
 
-We read `int&` as "reference to an `int`". Some people write `int &patient` instead. For the compiler it's the same.
+We read `int &` as "reference to an `int`". You will also see `int& patient`, with the sign next to the type. For the compiler it's the same.
 
 ### Two Rules
 
 **A reference needs a variable from the beginning.** A name without a thing makes no sense, so this doesn't compile:
 
 ```cpp
-int& patient; // error: declared as reference but not initialized
+int &patient; // error: declared as reference but not initialized
 ```
 
 **A reference stays with its variable for ever.** What happens here?
@@ -91,7 +91,7 @@ int& patient; // error: declared as reference but not initialized
 int hero {30};
 int troll {12};
 
-int& patient {hero};
+int &patient {hero};
 patient = troll;
 ```
 
@@ -104,7 +104,7 @@ Now we can repair the potion. The parameter becomes a reference:
 ```cpp
 #include <print>
 
-void heal(int& health)
+void heal(int &health)
 {
     health += 5;
 }
@@ -158,7 +158,7 @@ Some functions are only possible with references. Two heroes want to exchange wh
 #include <print>
 #include <string>
 
-void swap_things(std::string& a, std::string& b)
+void swap_things(std::string &a, std::string &b)
 {
     std::string old_a {a};
     a = b;
@@ -209,7 +209,7 @@ int highest(std::vector<int> scores)
 
 It gets its vector by value, so with every call *all* the elements are copied. For ten scores this doesn't matter. But for a million scores, the computer copies four million bytes, only to look at them once and throw them away.
 
-We could write `std::vector<int>& scores`. Then nothing is copied. But now the function could change our scores, and nobody who reads the call `highest(scores)` could be sure that it doesn't.
+We could write `std::vector<int> &scores`. Then nothing is copied. But now the function could change our scores, and nobody who reads the call `highest(scores)` could be sure that it doesn't.
 
 The solution is a promise with the word `const`:
 
@@ -217,7 +217,7 @@ The solution is a promise with the word `const`:
 #include <print>
 #include <vector>
 
-int highest(const std::vector<int>& scores)
+int highest(const std::vector<int> &scores)
 {
     int best {scores[0]};
 
@@ -246,7 +246,7 @@ Output:
 25
 ```
 
-We read `const std::vector<int>&` as "a reference for reading only". It is a second name for our vector, but under this name nobody can change it.
+We read `const std::vector<int> &` as "a reference for reading only". It is a second name for our vector, but under this name nobody can change it.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={onlyLookingStill.src} />
@@ -262,25 +262,25 @@ We read `const std::vector<int>&` as "a reference for reading only". It is a sec
 
 How much does it save? We passed a vector with a million numbers to a function that only looks at the first one. With a copy, a call took about 0.3 milliseconds. With the reference, it took about 2 *nano*seconds. That is more than a hundred thousand times faster.
 
-The compiler watches over our promise. If the function tries to change something, we get an error. For example, for `const int& x` the line `x += 5;` gives
+The compiler watches over our promise. If the function tries to change something, we get an error. For example, for `const int &x` the line `x += 5;` gives
 
 ```text
 error: assignment of read-only reference 'x'
 ```
 
-And because nothing can be changed, a `const` reference also accepts values without a room of their own. A function with the parameter `const std::string& name` can be called with `"Claire"`.
+And because nothing can be changed, a `const` reference also accepts values without a room of their own. A function with the parameter `const std::string &name` can be called with `"Claire"`.
 
 ## Which One Should We Use?
 
 | We want to ... | Parameter | Example |
 |:--|:--|:--|
 | read something small | by value | `int health` |
-| read something large | by `const` reference | `const std::string& name` |
-| change the variable of the caller | by reference | `int& health` |
+| read something large | by `const` reference | `const std::string &name` |
+| change the variable of the caller | by reference | `int &health` |
 
 Small are all types such as `int`, `double`, `bool` and `char`. For them a copy is as fast as a reference, so we simply take the value. Large are strings, vectors, and most of the types that we will write ourselves.
 
-In [](post:cpp-9) we wrote `void print_bar(std::string name, int health, int maximum);`. Now we know that `const std::string& name` would be better.
+In [](post:cpp-9) we wrote `void print_bar(std::string name, int health, int maximum);`. Now we know that `const std::string &name` would be better.
 
 What about functions that calculate something new? They should still use `return`. The line `health = healed(health);` shows clearly that `health` changes. In `heal(health);` we only see it if we know the function. So use a reference for changes when it makes the program simpler, and give the function a name that tells what it does.
 
@@ -296,7 +296,7 @@ int main()
 {
     std::vector<int> trolls {30, 12, 25, 8};
 
-    for (int& troll : trolls) {
+    for (int &troll : trolls) {
         troll -= 10;
         if (troll < 0) {
             troll = 0;
@@ -322,7 +322,7 @@ Output:
   <source media="(prefers-reduced-motion: reduce)" srcset={aFireballForEverybodyStill.src} />
   <img
     src={aFireballForEverybody.src}
-    alt="Two rows with four trolls that have 30, 12, 25 and 8 health. A flame falls on one after the other. In the row with int troll nothing changes. In the row with int& troll they have 20, 2, 15 and 0 afterwards"
+    alt="Two rows with four trolls that have 30, 12, 25 and 8 health. A flame falls on one after the other. In the row with int troll nothing changes. In the row with int &troll they have 20, 2, 15 and 0 afterwards"
     width={aFireballForEverybody.width}
     height={aFireballForEverybody.height}
   />
@@ -332,7 +332,7 @@ Output:
 
 Without the `&` in the first loop, the fireball would only hit copies, and the trolls would laugh at us.
 
-If the elements are large and we only want to read them, we use a `const` reference here as well, for example `for (const std::string& name : names)`.
+If the elements are large and we only want to read them, we use a `const` reference here as well, for example `for (const std::string &name : names)`.
 
 ## Giving Back A Reference
 
@@ -342,7 +342,7 @@ A function can also *return* a reference. Then we don't get a value but a variab
 #include <print>
 #include <vector>
 
-int& weakest(std::vector<int>& trolls)
+int &weakest(std::vector<int> &trolls)
 {
     std::size_t best {0};
 
@@ -383,7 +383,7 @@ A function call on the *left* side of `=` looks strange at first. But `weakest(t
 One thing is dangerous. Never return a reference to a local variable:
 
 ```cpp
-const int& purse()
+const int &purse()
 {
     int gold {5};
     return gold; // wrong!
@@ -407,7 +407,7 @@ Let's fight against several trolls at once. The hero has a potion that can be dr
 #include <string>
 #include <vector>
 
-void hit(int& health, int damage)
+void hit(int &health, int damage)
 {
     health -= damage;
     if (health < 0) {
@@ -415,7 +415,7 @@ void hit(int& health, int damage)
     }
 }
 
-void drink(int& health, bool& has_potion)
+void drink(int &health, bool &has_potion)
 {
     if (!has_potion) {
         return;
@@ -426,7 +426,7 @@ void drink(int& health, bool& has_potion)
     std::println("The hero drinks the potion.");
 }
 
-int count_alive(const std::vector<int>& monsters)
+int count_alive(const std::vector<int> &monsters)
 {
     int alive {0};
     for (int monster : monsters) {
@@ -438,7 +438,7 @@ int count_alive(const std::vector<int>& monsters)
     return alive;
 }
 
-void print_state(const std::string& name, int health, const std::vector<int>& monsters)
+void print_state(const std::string &name, int health, const std::vector<int> &monsters)
 {
     std::println("{}: {} health, trolls alive: {}", name, health, count_alive(monsters));
 }
@@ -454,7 +454,7 @@ int main()
         print_state(name, health, trolls);
 
         // the hero swings the sword and hits everybody
-        for (int& troll : trolls) {
+        for (int &troll : trolls) {
             hit(troll, 6);
         }
 
@@ -490,14 +490,14 @@ Look at the first lines of the functions. We can see at once who may change some
 - A reference is a second name, not a copy.
 - It needs a variable from the beginning and stays with it for ever.
 - Small things by value, large things by `const` reference, and `&` without `const` only if the function should change something.
-- To change the elements in a range-based loop, write `for (int& x : v)`.
+- To change the elements in a range-based loop, write `for (int &x : v)`.
 - Never return a reference to a local variable.
 
 ## Summary
 
 In this article, we learned how to give a variable a second name:
 
-- `int& b {a};` makes `b` another name for `a`.
+- `int &b {a};` makes `b` another name for `a`.
 - With a reference as a parameter, a function can change the variable of the caller.
 - With a `const` reference, a function can read something large without copying it.
 - Functions can return references, as long as the variable is still alive afterwards.
@@ -516,7 +516,7 @@ What does this program print?
 ```cpp
 int a {1};
 int b {2};
-int& r {a};
+int &r {a};
 r = b;
 ++r;
 std::println("{} {} {}", a, b, r);
@@ -528,18 +528,18 @@ Which kind of parameter would you use? (a) A function that says whether a number
 :::
 
 :::exercise
-Write a function `void sort_two(int& a, int& b)`. After it, `a` should not be larger than `b`. Then write `sort_three` with three parameters, and use `sort_two` for it.
+Write a function `void sort_two(int &a, int &b)`. After it, `a` should not be larger than `b`. Then write `sort_three` with three parameters, and use `sort_two` for it.
 :::
 
 :::exercise
-Write a function `bool buy(int& gold, std::vector<std::string>& backpack, const std::string& thing, int price)`. If there is enough gold, the thing goes into the backpack, the price is paid, and the function returns `true`. Otherwise nothing changes.
+Write a function `bool buy(int &gold, std::vector<std::string> &backpack, const std::string &thing, int price)`. If there is enough gold, the thing goes into the backpack, the price is paid, and the function returns `true`. Otherwise nothing changes.
 :::
 
 :::exercise
 Why does this function not work, and which single character is missing?
 
 ```cpp
-void double_all(std::vector<int>& numbers)
+void double_all(std::vector<int> &numbers)
 {
     for (int n : numbers) {
         n *= 2;
