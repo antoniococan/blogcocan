@@ -1,10 +1,10 @@
 ---
 title: "Linear Algebra - 10"
-subtitle: "Isomorphisms and Change of Basis"
+subtitle: "Products and Quotients"
 author: "Antonio Cocan"
-pubDatetime: 2026-12-20T23:55:00+02:00
-modDatetime: 2026-12-20T23:55:00+02:00
-description: "Invertible linear maps, isomorphisms, the classification of finite-dimensional vector spaces by dimension, change of basis, and similar matrices."
+pubDatetime: 2026-12-20T23:56:00+02:00
+modDatetime: 2026-12-20T23:57:00+02:00
+description: "Products of vector spaces, translates of subspaces, quotient spaces, and the first isomorphism theorem."
 tags:
   - mathematics
   - linear-algebra
@@ -14,287 +14,251 @@ draft: false
 
 ## Introduction
 
-When are two vector spaces "the same"? When they are related by a linear map that has a linear inverse, called an **isomorphism**. In this post we show that finite-dimensional vector spaces are classified by a single number: two such spaces are isomorphic exactly when they have the same dimension. In particular, every $n$-dimensional space looks like $\mathbb{F}^n$, but only after choosing a basis. We then work out how the matrix of a linear map changes when the bases change, which leads to the notion of **similar** matrices.
+In this post we build new vector spaces out of old ones in two ways. The **product** $V \times W$ puts two spaces side by side. The **quotient** $V/U$ collapses a subspace $U$ to a point, identifying vectors that differ by an element of $U$. Quotients are less intuitive at first, but they are one of the most useful constructions in algebra. The main result is the **first isomorphism theorem**: every linear map $T$ induces an isomorphism $V / \ker T \cong \operatorname{im} T$.
 
-Throughout, $V$ and $W$ are vector spaces over a field $\mathbb{F}$.
+Throughout, all vector spaces are over a field $\mathbb{F}$.
 
-## Invertible Linear Maps
+## Products of Vector Spaces
 
-:::definition{title="Invertible linear map"}
-A linear map $T \in \mathcal{L}(V, W)$ is **invertible** if there is a linear map $S \in \mathcal{L}(W, V)$ with
-
-$$
-ST = I_V \qquad \text{and} \qquad TS = I_W.
-$$
-
-Such an $S$ is called an **inverse** of $T$.
-:::
-
-:::lemma{title="Inverses are unique"}
-An invertible linear map has exactly one inverse.
-:::
-
-:::proof
-If $S_1$ and $S_2$ are inverses of $T$, then
+:::definition{title="Product of vector spaces"}
+The **product** of vector spaces $V_1, \dots, V_m$ is the set
 
 $$
-S_1 = S_1 I_W = S_1 (T S_2) = (S_1 T) S_2 = I_V S_2 = S_2.
+V_1 \times \dots \times V_m = \{ (v_1, \dots, v_m) : v_1 \in V_1, \dots, v_m \in V_m \},
+$$
+
+with componentwise operations
+
+$$
+(u_1, \dots, u_m) + (v_1, \dots, v_m) = (u_1 + v_1, \dots, u_m + v_m), \qquad a(v_1, \dots, v_m) = (av_1, \dots, av_m).
 $$
 :::
 
-So we can write $T^{-1}$ for the inverse of $T$.
+Each axiom holds in the product because it holds in each $V_j$, exactly as for $\mathbb{F}^n$ in [](post:linear-algebra-1). The zero vector is $(0, \dots, 0)$. In fact, $\mathbb{F}^n$ is the product $\mathbb{F} \times \dots \times \mathbb{F}$ of $n$ copies of $\mathbb{F}$.
 
-:::proposition{title="Invertible means bijective"}
-A linear map is invertible if and only if it is injective and surjective.
+:::example
+An element of $\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3$ is a pair such as $(5 - 6x + 4x^2,\ (3, 8, 7))$. The vectors $(1, 0), (x, 0), (x^2, 0), (0, e_1), (0, e_2), (0, e_3)$ form a basis, so this product has dimension $6 = 3 + 3$.
 :::
 
-:::proof
-If $T$ is invertible, then $Tu = Tv$ implies $u = T^{-1}Tu = T^{-1}Tv = v$, so $T$ is injective. Every $w \in W$ equals $T(T^{-1}w)$, so $T$ is surjective.
-
-Conversely, suppose $T$ is bijective. Then $T$ has an inverse *function* $S : W \to V$, which sends each $w$ to the unique $v$ with $Tv = w$. We need to show that $S$ is linear. For $w_1, w_2 \in W$ and $a \in \mathbb{F}$,
+:::proposition{title="Dimension of a product"}
+If $V_1, \dots, V_m$ are finite-dimensional, then so is their product, and
 
 $$
-T\big(a\,Sw_1 + Sw_2\big) = a\,TSw_1 + TSw_2 = aw_1 + w_2,
+\dim(V_1 \times \dots \times V_m) = \dim V_1 + \dots + \dim V_m.
 $$
-
-so $a\,Sw_1 + Sw_2$ is the vector that $T$ sends to $aw_1 + w_2$. That is, $S(aw_1 + w_2) = a\,Sw_1 + Sw_2$.
-:::
-
-So the inverse of a bijective linear map is automatically linear. (If you know some algebra, compare this with groups and rings, where a bijective homomorphism also has a homomorphism as inverse. It is not true for every structure: a continuous bijection need not have a continuous inverse.)
-
-:::proposition{title="Inverses of products"}
-If $T \in \mathcal{L}(U, V)$ and $S \in \mathcal{L}(V, W)$ are invertible, then $ST$ is invertible and $(ST)^{-1} = T^{-1} S^{-1}$.
 :::
 
 :::proof
-$(T^{-1} S^{-1})(ST) = T^{-1}(S^{-1}S)T = T^{-1}T = I$, and similarly $(ST)(T^{-1}S^{-1}) = I$.
+Choose a basis of each $V_j$. For each basis vector $v$ of $V_j$, consider the element of the product with $v$ in position $j$ and $0$ elsewhere. The resulting list has length $\dim V_1 + \dots + \dim V_m$. It spans the product, since $(v_1, \dots, v_m) = (v_1, 0, \dots, 0) + \dots + (0, \dots, 0, v_m)$ and each term is a combination of the list. It is linearly independent, since a combination equal to $0$ is $0$ in each coordinate, and each coordinate only involves the basis of the corresponding $V_j$.
 :::
 
-## Isomorphisms
+## Products and Direct Sums
 
-:::definition{title="Isomorphism"}
-An invertible linear map is called an **isomorphism**. If there is an isomorphism $V \to W$, then $V$ and $W$ are **isomorphic**, and we write $V \cong W$.
-:::
+Products are closely related to the direct sums of [](post:linear-algebra-2). The difference is that a direct sum is built from subspaces of a single space $V$, while a product can be formed from any spaces at all.
 
-An isomorphism is a perfect dictionary between two spaces. It matches their vectors one to one, and it translates sums to sums and scalar multiples to scalar multiples. So anything that can be stated using only the vector space structure (being a subspace, being independent, being a basis, dimension, and so on) is preserved by isomorphisms.
+:::proposition{title="Products and sums"}
+Let $U_1, \dots, U_m$ be subspaces of $V$, and define
 
-:::theorem{title="Classification by dimension"}
-Two finite-dimensional vector spaces over $\mathbb{F}$ are isomorphic if and only if they have the same dimension.
+$$
+\Gamma : U_1 \times \dots \times U_m \to U_1 + \dots + U_m, \qquad \Gamma(u_1, \dots, u_m) = u_1 + \dots + u_m.
+$$
+
+Then $\Gamma$ is linear and surjective, and $\Gamma$ is injective if and only if the sum $U_1 + \dots + U_m$ is direct.
 :::
 
 :::proof
-Suppose $T : V \to W$ is an isomorphism. Then $\ker T = \{0\}$ and $\operatorname{im} T = W$, so by rank–nullity,
-
-$$
-\dim V = \dim \ker T + \dim \operatorname{im} T = 0 + \dim W.
-$$
-
-Conversely, suppose $\dim V = \dim W = n$. Choose bases $v_1, \dots, v_n$ of $V$ and $w_1, \dots, w_n$ of $W$. By [](post:linear-algebra-7) there is a linear map $T : V \to W$ with $Tv_k = w_k$, namely
-
-$$
-T(c_1 v_1 + \dots + c_n v_n) = c_1 w_1 + \dots + c_n w_n.
-$$
-
-It is surjective, since its image contains the basis $w_1, \dots, w_n$. Since $\dim V = \dim W$, it is also injective ([](post:linear-algebra-8)). So it is an isomorphism.
+Linearity and surjectivity are clear from the definitions. The kernel of $\Gamma$ is the set of $(u_1, \dots, u_m)$ with $u_1 + \dots + u_m = 0$. So $\Gamma$ is injective if and only if $0$ has only the trivial decomposition, which is the criterion for a direct sum from [](post:linear-algebra-2).
 :::
 
-:::corollary{title="Coordinates"}
-If $\dim V = n$, then $V \cong \mathbb{F}^n$. Explicitly, for any basis $v_1, \dots, v_n$ of $V$, the coordinate map
+So a direct sum $U_1 \oplus \dots \oplus U_m$ is isomorphic to the product $U_1 \times \dots \times U_m$. For this reason the product $V \times W$ is often written $V \oplus W$ and called the **external direct sum**, as opposed to the **internal** direct sum of subspaces.
+
+:::corollary
+Let $U_1, \dots, U_m$ be finite-dimensional subspaces of $V$. Then $U_1 + \dots + U_m$ is direct if and only if
 
 $$
-V \to \mathbb{F}^n, \qquad v \mapsto \mathcal{M}(v),
+\dim(U_1 + \dots + U_m) = \dim U_1 + \dots + \dim U_m.
+$$
+:::
+
+:::proof
+$\Gamma$ is surjective, so by rank–nullity, $\dim(U_1 + \dots + U_m) = \dim(U_1 \times \dots \times U_m) - \dim \ker \Gamma$. The product has dimension $\sum \dim U_j$, so equality holds if and only if $\ker \Gamma = \{0\}$, that is, if and only if the sum is direct.
+:::
+
+This is a second proof of the [proposition on dimensions of direct sums](post:linear-algebra-5#proposition-dimension-of-a-direct-sum) in [](post:linear-algebra-5).
+
+## Translates of Subspaces
+
+In [](post:linear-algebra-7) we saw that the solutions of $Tv = w$, if there are any, form a set $v_0 + \ker T$: a subspace shifted by a vector. Such sets are the building blocks of quotient spaces.
+
+:::definition{title="Translate"}
+For $v \in V$ and a subspace $U$ of $V$, the **translate** of $U$ by $v$ is
+
+$$
+v + U = \{ v + u : u \in U \}.
 $$
 
-is an isomorphism.
+Sets of this form are also called **affine subsets** of $V$ (parallel to $U$), or **cosets** of $U$.
 :::
 
 :::examples
-- $\mathcal{P}_m(\mathbb{F}) \cong \mathbb{F}^{m + 1}$, via $a_0 + a_1 x + \dots + a_m x^m \mapsto (a_0, \dots, a_m)$.
-- $M_{m \times n}(\mathbb{F}) \cong \mathbb{F}^{mn}$, by listing the entries.
-- $\mathbb{C} \cong \mathbb{R}^2$ as real vector spaces, via $a + bi \mapsto (a, b)$.
-- $\mathcal{L}(V, W) \cong M_{m \times n}(\mathbb{F})$ when $\dim V = n$ and $\dim W = m$, via $T \mapsto \mathcal{M}(T)$ ([](post:linear-algebra-9)).
+- In $\mathbb{R}^2$, if $U$ is a line through the origin, the translates of $U$ are the lines parallel to $U$.
+- In $\mathbb{R}^3$, if $U$ is a plane through the origin, the translates of $U$ are the planes parallel to $U$. For example, $\{x - y + 2z = 1\}$ from [](post:linear-algebra-0) is a translate of $\{x - y + 2z = 0\}$.
+- $0 + U = U$, and $u + U = U$ for every $u \in U$.
 :::
 
-:::remark{title="Isomorphic is not the same as identical"}
-Every $n$-dimensional space is isomorphic to $\mathbb{F}^n$, but the isomorphism depends on a choice of basis, and in most spaces there is no preferred basis. For example, the plane $\{x + y + z = 0\}$ in $\mathbb{R}^3$ is isomorphic to $\mathbb{R}^2$, but there is no natural way to say which vector in the plane corresponds to $(1, 0)$. This is why we work with abstract vector spaces rather than only with $\mathbb{F}^n$: many constructions are cleaner without coordinates, and choosing coordinates can hide what is going on. Isomorphisms that don't depend on choices are called **natural** or **canonical**. We will meet one in [](post:linear-algebra-12), between a finite-dimensional space and its double dual.
-:::
+:::lemma{title="When two translates are equal"}
+Let $U$ be a subspace of $V$ and $v, w \in V$. The following are equivalent:
 
-## Operators on Finite-Dimensional Spaces
-
-For an operator on a finite-dimensional space, the three conditions injective, surjective and invertible coincide. This is [](post:linear-algebra-8#corollary-injective-is-equivalent-to-surjective-in-equal-dimensions), restated.
-
-:::theorem{#theorem-invertibility-of-operators title="Invertibility of operators"}
-Suppose $V$ is finite-dimensional and $T \in \mathcal{L}(V)$. The following are equivalent:
-
-1. $T$ is invertible;
-2. $T$ is injective;
-3. $T$ is surjective.
-:::
-
-It follows that, for operators on a finite-dimensional space, a one-sided inverse is automatically a two-sided inverse.
-
-:::corollary{title="One-sided inverses"}
-Suppose $V$ is finite-dimensional and $S, T \in \mathcal{L}(V)$ satisfy $ST = I$. Then $TS = I$, so $S$ and $T$ are inverses of each other.
+1. $v - w \in U$;
+2. $v + U = w + U$;
+3. $(v + U) \cap (w + U) \neq \emptyset$.
 :::
 
 :::proof
-If $Tv = 0$, then $v = STv = S0 = 0$, so $T$ is injective. So $T$ is invertible, and $S = S(TT^{-1}) = (ST)T^{-1} = T^{-1}$.
+(1 ⇒ 2) If $v - w \in U$, then for every $u \in U$, $v + u = w + \big((v - w) + u\big) \in w + U$. So $v + U \subseteq w + U$, and by symmetry ($w - v \in U$ too) the two sets are equal.
+
+(2 ⇒ 3) $v + U$ is nonempty, since it contains $v$.
+
+(3 ⇒ 1) If $v + u_1 = w + u_2$ with $u_1, u_2 \in U$, then $v - w = u_2 - u_1 \in U$.
 :::
 
-This fails in infinite dimensions. On $\mathbb{F}^\infty$, let $B$ be the backward shift and $F$ the forward shift. Then $BF = I$, but $FB(x_1, x_2, \dots) = (0, x_2, x_3, \dots)$, so $FB \neq I$.
+So two translates of $U$ are either equal or disjoint. The translates of $U$ partition $V$ into pieces, each a parallel copy of $U$. In other words, they are the equivalence classes of the relation $v \sim w \iff v - w \in U$.
 
-## Invertible Matrices
+## Quotient Spaces
 
-:::definition{title="Invertible matrix"}
-A square matrix $A \in M_n(\mathbb{F})$ is **invertible** if there is $C \in M_n(\mathbb{F})$ with $AC = CA = I_n$. Then $C$ is unique, and we write $C = A^{-1}$.
+The idea is to treat each translate of $U$ as a single point, and make the set of all translates into a vector space.
+
+:::definition{title="Quotient space"}
+Let $U$ be a subspace of $V$. The **quotient space** $V/U$ is the set of all translates of $U$:
+
+$$
+V/U = \{ v + U : v \in V \},
+$$
+
+with the operations
+
+$$
+(v + U) + (w + U) = (v + w) + U, \qquad a(v + U) = av + U.
+$$
 :::
 
-Via the correspondence between operators and matrices from [](post:linear-algebra-9), everything above translates to matrices:
+There is something to check here. The same translate can be written as $v + U$ for many different $v$, and the operations must not depend on that choice.
 
-- If $T \in \mathcal{L}(V)$ and a basis is fixed, $T$ is invertible if and only if $\mathcal{M}(T)$ is, and $\mathcal{M}(T^{-1}) = \mathcal{M}(T)^{-1}$.
-- $(AC)^{-1} = C^{-1} A^{-1}$ for invertible $A, C$.
-- For square matrices, $AC = I$ implies $CA = I$.
-- $A$ is invertible if and only if its columns form a basis of $\mathbb{F}^n$, if and only if $Ax = 0$ has only the solution $x = 0$.
-
-If you know groups: the invertible $n \times n$ matrices form a group under multiplication, the **general linear group** $\mathrm{GL}_n(\mathbb{F})$.
-
-:::example{title="The inverse of a 2 × 2 matrix"}
-If $ad - bc \neq 0$, then
-
-$$
-\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix},
-$$
-
-as you can check by multiplying. If $ad - bc = 0$, then $(d, -c)$ and $(-b, a)$ are solutions of $Ax = 0$, and at least one of them is nonzero unless $A = 0$. So $A$ is not invertible. The number $ad - bc$ is the **determinant** of $A$. Determinants of larger matrices come much later in the series.
+:::proposition{title="The quotient is a vector space"}
+The operations on $V/U$ are well defined, and they make $V/U$ a vector space with zero vector $0 + U = U$.
 :::
 
-## Change of Basis
-
-We now ask how the matrix of a linear map changes when we change the basis. Let $V$ have two bases
-
-$$
-\beta = (v_1, \dots, v_n), \qquad \beta' = (v_1', \dots, v_n').
-$$
-
-We write $\mathcal{M}_\beta(v)$ for the coordinate vector of $v$ with respect to $\beta$, and $\mathcal{M}_\beta(T)$ for the matrix of an operator $T$ with respect to $\beta$ (used for both domain and target).
-
-:::definition{title="Change-of-basis matrix"}
-The **change-of-basis matrix** from $\beta'$ to $\beta$ is the matrix of the identity operator, using $\beta'$ for the domain and $\beta$ for the target:
+:::proof
+Suppose $v + U = v' + U$ and $w + U = w' + U$, so $v - v' \in U$ and $w - w' \in U$. Then
 
 $$
-Q = \mathcal{M}(I, \beta', \beta).
+(v + w) - (v' + w') = (v - v') + (w - w') \in U, \qquad av - av' = a(v - v') \in U,
 $$
 
-Its $k$-th column is the coordinate vector $\mathcal{M}_\beta(v_k')$ of the $k$-th new basis vector in terms of the old basis.
+so $(v + w) + U = (v' + w') + U$ and $av + U = av' + U$. So the operations are well defined.
+
+The axioms now follow from those of $V$. For example, $\big((u + U) + (v + U)\big) + (w + U) = ((u + v) + w) + U = (u + (v + w)) + U = (u + U) + \big((v + U) + (w + U)\big)$. The additive identity is $0 + U$, and the additive inverse of $v + U$ is $(-v) + U$.
 :::
 
-:::proposition{title="Changing coordinates"}
-$Q$ is invertible, with $Q^{-1} = \mathcal{M}(I, \beta, \beta')$, and for every $v \in V$,
+:::definition{title="Quotient map"}
+The **quotient map** $\pi : V \to V/U$ is $\pi(v) = v + U$.
+:::
+
+:::proposition{title="Properties of the quotient map"}
+$\pi$ is linear and surjective, and $\ker \pi = U$. If $V$ is finite-dimensional, then
 
 $$
-\mathcal{M}_\beta(v) = Q\,\mathcal{M}_{\beta'}(v), \qquad \mathcal{M}_{\beta'}(v) = Q^{-1}\,\mathcal{M}_\beta(v).
+\dim V/U = \dim V - \dim U.
 $$
 :::
 
 :::proof
-By the [theorem on compositions](post:linear-algebra-9#theorem-the-matrix-of-a-composition) in [](post:linear-algebra-9), $\mathcal{M}(I, \beta, \beta')\,\mathcal{M}(I, \beta', \beta) = \mathcal{M}(I \circ I, \beta', \beta') = I_n$, and similarly in the other order. The formula for coordinates is the [theorem](post:linear-algebra-9#theorem-matrices-act-on-coordinates) $\mathcal{M}(Tv) = \mathcal{M}(T)\mathcal{M}(v)$ of [](post:linear-algebra-9), applied to $T = I$.
+Linearity is the definition of the operations on $V/U$. Surjectivity is clear. $\pi(v) = 0 + U$ if and only if $v - 0 \in U$, so $\ker \pi = U$. The dimension formula is rank–nullity applied to $\pi$.
 :::
+
+![On the left, a line U through the origin in the plane and lines parallel to it, one of which is v + U, containing v and v′; on the right, the quotient V/U drawn as a line whose points correspond to the parallel lines](./linear-algebra-10-figures/quotient-lines.svg)
+
+*Figure. For a line $U$ in $\mathbb{R}^2$, the quotient $\mathbb{R}^2/U$ is the set of lines parallel to $U$. Two vectors $v, v'$ on the same line differ by an element of $U$, so $v + U = v' + U$. Each line becomes a single point of $V/U$, and $V/U$ is $1$-dimensional.*
+
+:::examples
+- If $U$ is a line through the origin in $\mathbb{R}^2$, then $\mathbb{R}^2/U$ is the set of lines parallel to $U$, and it has dimension $2 - 1 = 1$.
+- If $U$ is a plane through the origin in $\mathbb{R}^3$, then $\mathbb{R}^3/U$ is the set of planes parallel to $U$, and it has dimension $1$.
+- $V/V$ has a single element, so $V/V = \{0\}$. And $\pi : V \to V/\{0\}$ is an isomorphism.
+- Let $U \subseteq \mathcal{P}(\mathbb{R})$ be the subspace of multiples of $x^2 + 1$. Every polynomial can be divided by $x^2 + 1$ with remainder, $p = q(x^2 + 1) + (a + bx)$, so $p + U = (a + bx) + U$. It follows that $1 + U, x + U$ is a basis of $\mathcal{P}(\mathbb{R})/U$, which is $2$-dimensional even though $\mathcal{P}(\mathbb{R})$ is infinite-dimensional. (If you know some ring theory, $\mathbb{R}[x]/(x^2 + 1) \cong \mathbb{C}$, and this example is the underlying vector space.)
+:::
+
+## The First Isomorphism Theorem
+
+The main use of quotients is to turn a map that isn't injective into one that is, by collapsing its kernel.
+
+:::theorem{#theorem-maps-out-of-a-quotient title="Maps out of a quotient"}
+Let $U$ be a subspace of $V$, and let $T \in \mathcal{L}(V, W)$ with $U \subseteq \ker T$. Then there is a unique linear map $\tilde T : V/U \to W$ with $\tilde T \circ \pi = T$, namely
+
+$$
+\tilde T(v + U) = Tv.
+$$
+:::
+
+:::proof
+*Well defined.* If $v + U = v' + U$, then $v - v' \in U \subseteq \ker T$, so $Tv = Tv'$.
+
+*Linear.* $\tilde T\big(a(v + U) + (w + U)\big) = \tilde T\big((av + w) + U\big) = T(av + w) = a\,Tv + Tw$.
+
+*Unique.* Any $S$ with $S \circ \pi = T$ must satisfy $S(v + U) = S(\pi(v)) = Tv$, since every element of $V/U$ has the form $\pi(v)$.
+:::
+
+In words, a linear map out of $V/U$ is the same thing as a linear map out of $V$ that kills $U$. This is called the **universal property** of the quotient.
+
+:::theorem{#theorem-first-isomorphism-theorem title="First isomorphism theorem"}
+Let $T \in \mathcal{L}(V, W)$. Then $\tilde T : V / \ker T \to \operatorname{im} T$, $v + \ker T \mapsto Tv$, is an isomorphism. So
+
+$$
+V / \ker T \cong \operatorname{im} T.
+$$
+:::
+
+:::proof
+By [](#theorem-maps-out-of-a-quotient) with $U = \ker T$, $\tilde T$ is a well-defined linear map. Its image is $\{Tv : v \in V\} = \operatorname{im} T$, so it is surjective onto $\operatorname{im} T$. If $\tilde T(v + \ker T) = 0$, then $Tv = 0$, so $v \in \ker T$ and $v + \ker T = 0 + \ker T$. So $\tilde T$ is injective.
+:::
+
+If $V$ is finite-dimensional, taking dimensions gives $\dim V - \dim \ker T = \dim \operatorname{im} T$, which is rank–nullity again. But the isomorphism theorem says more, and it holds in infinite dimensions too. If you know groups, rings or modules, this is the same theorem you have seen there, and the proofs are identical.
 
 :::example
-In [](post:linear-algebra-5) we found that $v = (3, 1)$ has coordinates $(2, 1)$ with respect to $b_1 = (1, 1)$, $b_2 = (1, -1)$. Here
+Let $D : \mathcal{P}(\mathbb{R}) \to \mathcal{P}(\mathbb{R})$ be differentiation. Its kernel is the constants and it is surjective, so
 
 $$
-Q = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}, \qquad Q^{-1} = \frac12 \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix},
+\mathcal{P}(\mathbb{R}) / \{\text{constants}\} \cong \mathcal{P}(\mathbb{R}).
 $$
 
-and indeed $Q^{-1} \begin{pmatrix} 3 \\ 1 \end{pmatrix} = \frac12 \begin{pmatrix} 4 \\ 2 \end{pmatrix} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}$.
+The isomorphism sends $p + \{\text{constants}\}$ to $p'$. This is the precise sense in which "a polynomial up to an additive constant" is determined by its derivative.
 :::
 
-Note the direction: $Q$ has the *new* basis vectors as its columns, but it converts *new* coordinates into *old* ones. To go from old coordinates to new ones, we need $Q^{-1}$.
+## Quotients and Complements
 
-:::theorem{#theorem-change-of-basis-for-operators title="Change of basis for operators"}
-Let $T \in \mathcal{L}(V)$, and let $Q$ be the change-of-basis matrix from $\beta'$ to $\beta$. Then
+If $V = U \oplus W$, then $W$ and $V/U$ should be "the same", since both describe what is left of $V$ after removing $U$.
 
-$$
-\mathcal{M}_{\beta'}(T) = Q^{-1}\,\mathcal{M}_\beta(T)\,Q.
-$$
-:::
-
-:::proof
-Write $T = I \circ T \circ I$ and apply the [theorem on compositions](post:linear-algebra-9#theorem-the-matrix-of-a-composition), with the bases $\beta', \beta, \beta, \beta'$:
-
-$$
-\mathcal{M}(T, \beta', \beta') = \mathcal{M}(I, \beta, \beta')\,\mathcal{M}(T, \beta, \beta)\,\mathcal{M}(I, \beta', \beta) = Q^{-1}\,\mathcal{M}_\beta(T)\,Q.
-$$
-:::
-
-Reading the right-hand side from right to left: convert new coordinates to old ones ($Q$), apply $T$ in old coordinates, then convert back ($Q^{-1}$).
-
-![A reflection across the line y = x drawn twice: in the standard grid it swaps e1 and e2, and in the grid of b1 = (1, 1), b2 = (1, -1) it fixes b1 and flips b2](./linear-algebra-10-figures/change-of-basis-reflection.svg)
-
-*Figure. The reflection $T$ across the line $y = x$. In the standard basis it swaps $e_1$ and $e_2$, so its matrix is $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. In the basis $b_1, b_2$ it fixes $b_1$ and sends $b_2$ to $-b_2$, so its matrix is $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$.*
-
-:::example
-For the reflection in [](#figure-change-of-basis-reflection) (the operator from [](post:linear-algebra-9)), with $A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and $Q$ as above,
-
-$$
-Q^{-1} A Q = \frac12 \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix} = \frac12 \begin{pmatrix} 2 & 0 \\ 0 & -2 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix},
-$$
-
-which is the matrix we found directly in [](post:linear-algebra-9). (Over $\mathbb{F}_2$ this computation fails, since $Q$ is not invertible there.)
-:::
-
-The same argument handles maps between two different spaces.
-
-:::theorem{title="Change of basis for linear maps"}
-Let $T \in \mathcal{L}(V, W)$. Let $\beta, \beta'$ be bases of $V$ with change-of-basis matrix $Q$ (from $\beta'$ to $\beta$), and $\gamma, \gamma'$ bases of $W$ with change-of-basis matrix $R$ (from $\gamma'$ to $\gamma$). Then
-
-$$
-\mathcal{M}(T, \beta', \gamma') = R^{-1}\,\mathcal{M}(T, \beta, \gamma)\,Q.
-$$
-:::
-
-## Similar Matrices
-
-:::definition{title="Similar matrices"}
-Two matrices $A, B \in M_n(\mathbb{F})$ are **similar** if there is an invertible $Q \in M_n(\mathbb{F})$ with $B = Q^{-1} A Q$.
-:::
-
-Similarity is an equivalence relation (Exercise 5). The [change-of-basis theorem](#theorem-change-of-basis-for-operators) says that the matrices of one operator with respect to different bases are similar. The converse holds too.
-
-:::proposition{title="Similar matrices represent the same operator"}
-$A, B \in M_n(\mathbb{F})$ are similar if and only if there is an operator $T$ on an $n$-dimensional space and two bases $\beta, \beta'$ with $\mathcal{M}_\beta(T) = A$ and $\mathcal{M}_{\beta'}(T) = B$.
+:::proposition{title="Complements are isomorphic to the quotient"}
+If $V = U \oplus W$, then $W \to V/U$, $w \mapsto w + U$, is an isomorphism.
 :::
 
 :::proof
-One direction is the [change-of-basis theorem](#theorem-change-of-basis-for-operators). Conversely, suppose $B = Q^{-1}AQ$. Let $T$ be the operator $x \mapsto Ax$ on $\mathbb{F}^n$, let $\beta$ be the standard basis, and let $\beta'$ be the columns of $Q$. These form a basis since $Q$ is invertible. Then $Q$ is the change-of-basis matrix from $\beta'$ to $\beta$, so $\mathcal{M}_{\beta'}(T) = Q^{-1}AQ = B$.
+This is the restriction of $\pi$ to $W$, so it is linear. Its kernel is $W \cap \ker \pi = W \cap U = \{0\}$. It is surjective: any $v \in V$ can be written as $v = u + w$ with $u \in U$, $w \in W$, and then $v + U = w + U$.
 :::
 
-So a similarity class of matrices is the same thing as an operator, viewed through all possible bases. A property of matrices that is the same for similar matrices is called a **similarity invariant**. Such properties are really properties of the operator. Two examples:
-
-- **Rank.** $\operatorname{rank}(Q^{-1}AQ) = \operatorname{rank} A$, since both are the rank of the same operator.
-- **Trace.** The trace $\operatorname{tr} A = A_{11} + \dots + A_{nn}$ satisfies $\operatorname{tr}(AC) = \operatorname{tr}(CA)$, since both equal $\sum_{j, k} A_{jk} C_{kj}$. Hence
-
-  $$
-  \operatorname{tr}(Q^{-1}AQ) = \operatorname{tr}(AQQ^{-1}) = \operatorname{tr} A.
-  $$
-
-  So the **trace of an operator**, defined as the trace of its matrix in any basis, makes sense.
-
-One of the main goals of the rest of the series is to find, for each operator, a basis in which its matrix is as simple as possible. In the language of matrices: to find a simple representative of each similarity class. Diagonal matrices are the simplest, but not every matrix is similar to one (Exercise 6). The full answer is the Jordan normal form, in Part 24.
+So all complements of $U$ are isomorphic to each other. But there is an important difference between the two notions. A complement requires a choice, and there are many of them ([](post:linear-algebra-2)). The quotient $V/U$ requires no choices: it is determined by $U$ alone. This is why quotients, rather than complements, are the right notion in more general settings. For modules over a ring, for example, a submodule often has no complement at all, but the quotient always exists.
 
 ## What's Next
 
-In [](post:linear-algebra-11) we build new vector spaces out of old ones: **products** $V \times W$ and **quotients** $V/U$. We will prove the [first isomorphism theorem](post:linear-algebra-11#theorem-first-isomorphism-theorem), $V / \ker T \cong \operatorname{im} T$.
+In [](post:linear-algebra-11) we study the **dual space** $V^* = \mathcal{L}(V, \mathbb{F})$ of linear functionals on $V$. We will define dual bases and the transpose of a linear map, and prove that the row rank of a matrix equals its column rank.
 
 ## Exercises
 
-1. Show that $T(x, y, z) = (x + y,\ y + z,\ z)$ is an invertible operator on $\mathbb{F}^3$, and find $T^{-1}$.
-2. Suppose $V$ is finite-dimensional and $S, T \in \mathcal{L}(V)$. Show that $ST$ is invertible if and only if both $S$ and $T$ are invertible. Show that this fails on $\mathbb{F}^\infty$.
-3. Show that $T : \mathcal{P}_m(\mathbb{R}) \to \mathcal{P}_m(\mathbb{R})$, $(Tp)(x) = p(x + 1)$, is invertible, and find its inverse.
-4. Find the change-of-basis matrix from $1, x - 1, (x - 1)^2$ to $1, x, x^2$ in $\mathcal{P}_2(\mathbb{R})$, and use it to write $3 + 2x + x^2$ in terms of $1, x - 1, (x - 1)^2$.
-5. Show that similarity is an equivalence relation on $M_n(\mathbb{F})$.
-6. Show that $I_2$ and $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ have the same rank and trace but are not similar. Show that $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ is not similar to any diagonal matrix. *Hint:* first show that the only matrix similar to $I_2$ is $I_2$.
-7. Show that $\mathcal{L}(\mathbb{F}, V) \cong V$ for every vector space $V$, using a map that doesn't depend on any choices.
-8. Show that $\mathbb{C}^n \cong \mathbb{R}^{2n}$ as real vector spaces.
-9. Show that there is no $A, B \in M_n(\mathbb{R})$ with $AB - BA = I_n$. Compare with $DM - MD = I$ on $\mathcal{P}(\mathbb{R})$ from [](post:linear-algebra-7).
+1. Show that $\mathcal{L}(V_1 \times V_2, W) \cong \mathcal{L}(V_1, W) \times \mathcal{L}(V_2, W)$.
+2. Show that $\mathcal{L}(V, W_1 \times W_2) \cong \mathcal{L}(V, W_1) \times \mathcal{L}(V, W_2)$.
+3. Show that $\mathbb{F}^\infty \times \mathbb{F}^\infty \cong \mathbb{F}^\infty$. So, in infinite dimensions, a space can be isomorphic to a proper part of itself.
+4. Show that $v + U$ is a subspace of $V$ if and only if $v \in U$.
+5. Let $V = \mathbb{F}^4$ and $U = \{x : x_1 = x_2,\ x_3 = x_4\}$. Find a basis of $V/U$.
+6. Suppose $\varphi \in \mathcal{L}(V, \mathbb{F})$ is nonzero. Show that $\dim V / \ker \varphi = 1$, even if $V$ is infinite-dimensional.
+7. Let $A \subseteq \mathbb{R}^n$ be nonempty. Show that $A$ is a translate of a subspace if and only if $\lambda v + (1 - \lambda) w \in A$ for all $v, w \in A$ and $\lambda \in \mathbb{R}$.
+8. **(Second isomorphism theorem.)** Let $U, W$ be subspaces of $V$. Show that $(U + W)/W \cong U/(U \cap W)$. Deduce the formula for $\dim(U + W)$ from [](post:linear-algebra-5).
+9. **(Third isomorphism theorem.)** Let $U \subseteq W$ be subspaces of $V$. Show that $W/U$ is a subspace of $V/U$, and that $(V/U)/(W/U) \cong V/W$.

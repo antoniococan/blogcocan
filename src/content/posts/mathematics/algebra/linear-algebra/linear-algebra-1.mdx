@@ -1,10 +1,10 @@
 ---
 title: "Linear Algebra - 1"
-subtitle: "Vectors as Arrows"
+subtitle: "Vector Spaces"
 author: "Antonio Cocan"
-pubDatetime: 2026-12-20T22:00:00+02:00
-modDatetime: 2026-12-20T22:00:00+02:00
-description: "Geometric vectors: arrows in the plane and in space, and the rules that lead to the definition of a vector space."
+pubDatetime: 2026-12-20T22:30:00+02:00
+modDatetime: 2026-12-20T22:30:00+02:00
+description: "The definition of a vector space over a field, the basic examples, and the first consequences of the axioms."
 tags:
   - mathematics
   - linear-algebra
@@ -14,150 +14,244 @@ draft: false
 
 ## Introduction
 
-This is the first post in a series on linear algebra, at roughly the level of Axler's *Linear Algebra Done Right*, Friedberg, Insel and Spence's *Linear Algebra*, and Treil's *Linear Algebra Done Wrong*. We will mostly follow Axler's order of topics, working over an arbitrary field wherever possible.
+In [](post:linear-algebra-0) we saw that arrows in the plane can be added and scaled, and that these operations satisfy eight rules. We also saw that polynomials, functions and solutions of homogeneous equations satisfy the same rules. In this post we turn those rules into a definition.
 
-Before giving any abstract definitions, this post looks at the objects that motivate them: vectors as arrows in the plane and in space. Everything here is informal. The goal is to see where the axioms of a vector space come from, so that when we state them in [](post:linear-algebra-2) they look like a list of facts we already know rather than an arbitrary list of rules.
+The scalars don't need to be real numbers. All we use about $\mathbb{R}$ is that we can add, subtract, multiply and divide by nonzero elements, so we start by recalling what a field is.
 
-## Arrows
+## Fields
 
-A **geometric vector** in the plane (or in space) is a directed line segment, an arrow, determined by two pieces of data: a *length* and a *direction*. Displacements, velocities and forces are the standard physical examples: "move 3 metres north-east" or "push with 10 newtons straight down".
+:::definition{title="Field"}
+A **field** is a set $\mathbb{F}$ with two operations, addition $+$ and multiplication $\cdot$, and two distinct elements $0 \neq 1$, such that for all $a, b, c \in \mathbb{F}$:
 
-The important convention is that an arrow does not remember where it starts. Two arrows with the same length and the same direction represent the *same* vector, wherever they are drawn.
-
-![Three parallel arrows of equal length labelled v, and a fourth arrow w pointing in a different direction](./linear-algebra-1-figures/geometric-vectors-arrows.svg)
-
-*Figure. The three orange arrows are all the same vector $v$. The blue arrow $w$ is a different vector.*
-
-Because of this, we can always slide a vector so that it starts at a fixed point $O$, the origin. Its tip is then a point, and conversely every point $P$ determines the vector $\overrightarrow{OP}$. If we also choose coordinate axes, each vector in the plane gets coordinates $(a, b)$, and each vector in space gets coordinates $(a, b, c)$.
-
-Note that the coordinates depend on the choice of axes, but the arrow does not. This distinction between a vector and its coordinates comes back later in the series, when we discuss bases and change of basis.
-
-## Adding Vectors
-
-To add $u$ and $v$, put the tail of $v$ at the tip of $u$. The sum $u + v$ is the arrow from the tail of $u$ to the tip of $v$. Equivalently, draw $u$ and $v$ from the same point and complete the parallelogram: $u + v$ is its diagonal. This is the **parallelogram law**, and it is exactly how forces acting on an object combine.
-
-![Parallelogram with sides u and v starting at O, and the diagonal u + v](./linear-algebra-1-figures/geometric-vectors-parallelogram.svg)
-
-*Figure. The parallelogram law. Going along $u$ then $v$, or along $v$ then $u$, ends at the same point.*
-
-In coordinates, addition is done componentwise:
-
-$$
-(a_1, a_2) + (b_1, b_2) = (a_1 + b_1,\, a_2 + b_2).
-$$
-
-## Scaling Vectors
-
-Given a real number $t$ and a vector $v$, the **scalar multiple** $tv$ is the vector whose length is $|t|$ times the length of $v$. It points in the same direction as $v$ if $t > 0$ and in the opposite direction if $t < 0$, and $0v$ is the zero vector.
-
-![Arrows v, 2v, one half v and minus v, all parallel](./linear-algebra-1-figures/geometric-vectors-scaling.svg)
-
-*Figure. Scalar multiples of $v$. Multiplying by $2$ doubles the length, by $\tfrac12$ halves it, and by $-1$ reverses the direction.*
-
-In coordinates, $t(a_1, a_2) = (ta_1, ta_2)$.
-
-## The Rules
-
-The two operations satisfy the following rules, for all vectors $u, v, w$ and all real numbers $a, b$:
-
-1. $u + v = v + u$.
-2. $(u + v) + w = u + (v + w)$.
-3. There is a vector $0$ with $v + 0 = v$ for every $v$.
-4. For every $v$ there is a vector $-v$ with $v + (-v) = 0$.
-5. $1v = v$.
-6. $(ab)v = a(bv)$.
-7. $a(u + v) = au + av$.
-8. $(a + b)v = av + bv$.
-
-Each rule has a geometric reason:
-
-- **Rule 1** is the parallelogram law ([](#figure-geometric-vectors-parallelogram)). The two routes around the parallelogram end at the same corner.
-- **Rule 2** says that when we place three arrows tip to tail, the arrow from start to finish doesn't depend on how we group them. That is why we can write $u + v + w$ without brackets ([](#figure-geometric-vectors-associativity)).
-- **Rule 3**: the zero vector is the arrow of length zero, a single point.
-- **Rule 4**: $-v$ is $v$ with its direction reversed. Going along $v$ and then back along $-v$ returns to the start.
-- **Rules 5 and 6** say that stretching by $b$ and then by $a$ is the same as stretching by $ab$, and that stretching by $1$ does nothing.
-- **Rule 7** says that scaling a whole parallelogram by $a$ gives the parallelogram on $au$ and $av$. This is similar triangles.
-- **Rule 8** says that placing $av$ and $bv$ tip to tail along the same line gives $(a + b)v$.
-
-![Three arrows u, v, w placed tip to tail, with the partial sums u + v and v + w dashed and the total u + v + w](./linear-algebra-1-figures/geometric-vectors-associativity.svg)
-
-*Figure. Associativity. Whether we first form $u + v$ and then add $w$, or first form $v + w$ and then add it to $u$, the result is the same arrow $u + v + w$.*
-
-In coordinates, each rule reduces to a property of real numbers. For example, Rule 7 in the plane is
-
-$$
-a\big((u_1, u_2) + (v_1, v_2)\big) = (a(u_1 + v_1),\, a(u_2 + v_2)) = (au_1 + av_1,\, au_2 + av_2) = a(u_1, u_2) + a(v_1, v_2),
-$$
-
-which is just the distributive law in $\mathbb{R}$, used once in each coordinate.
-
-These eight rules will become the axioms of a vector space in [](post:linear-algebra-2).
-
-## Lines and Planes Through the Origin
-
-Addition and scaling are already enough to describe the most basic geometric objects.
-
-**Lines.** If $v \neq 0$, the set of all multiples of $v$,
-
-$$
-\{\, tv : t \in \mathbb{R} \,\},
-$$
-
-is the line through the origin in the direction of $v$. Translating it by a vector $p$ gives the line $\{\, p + tv : t \in \mathbb{R} \,\}$ through the tip of $p$, parallel to the first.
-
-![A line through the origin made of multiples of v, and a parallel dashed line through the point p](./linear-algebra-1-figures/geometric-vectors-lines.svg)
-
-*Figure. The line through $O$ in the direction of $v$, and the parallel line through $p$.*
-
-**Planes.** If $u$ and $v$ are vectors in space that are not parallel, then
-
-$$
-\{\, su + tv : s, t \in \mathbb{R} \,\}
-$$
-
-is the plane through the origin containing $u$ and $v$. Each point of the plane is reached by going $s$ units along $u$ and then $t$ units along $v$.
-
-![A plane through the origin in three-dimensional space, containing the vectors u and v and the point su + tv](./linear-algebra-1-figures/geometric-vectors-plane.svg)
-
-*Figure. The plane spanned by $u$ and $v$. Every point of it has the form $su + tv$.*
-
-:::example
-Consider the plane $x - y + 2z = 0$ in $\mathbb{R}^3$. The vectors $u = (1, 1, 0)$ and $v = (-2, 0, 1)$ both lie in it, and they are not parallel. Every point of the plane can be written as
-
-$$
-s(1, 1, 0) + t(-2, 0, 1) = (s - 2t,\, s,\, t).
-$$
-
-To see this, note that a point $(x, y, z)$ on the plane satisfies $x = y - 2z$, so it equals $(y - 2z, y, z)$, which is the expression above with $s = y$ and $t = z$.
+1. $a + b = b + a$ and $ab = ba$;
+2. $(a + b) + c = a + (b + c)$ and $(ab)c = a(bc)$;
+3. $a + 0 = a$ and $1a = a$;
+4. there is $-a \in \mathbb{F}$ with $a + (-a) = 0$;
+5. if $a \neq 0$, there is $a^{-1} \in \mathbb{F}$ with $a a^{-1} = 1$;
+6. $a(b + c) = ab + ac$.
 :::
 
-A few ideas from later posts are already visible here:
+The main examples are $\mathbb{Q}$, $\mathbb{R}$ and $\mathbb{C}$, and the finite fields $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$ for $p$ prime. The smallest field is $\mathbb{F}_2 = \{0, 1\}$, where $1 + 1 = 0$. The integers $\mathbb{Z}$ are not a field, since $2$ has no multiplicative inverse in $\mathbb{Z}$.
 
-- **Span.** The line and the plane are the sets of all combinations of a few given vectors. This is the *span* of those vectors, covered in [](post:linear-algebra-4).
-- **Independence.** The condition "not parallel" is what makes $u$ and $v$ give a plane instead of collapsing to a line. In general this is *linear independence*.
-- **Dimension.** A line needs one parameter and a plane needs two. Making this count precise is the theory of *dimension*.
-- **Subspaces.** A line or plane *through the origin* is closed under addition and scaling: sums and multiples of vectors in it stay in it. The parallel line $\{\, p + tv \,\}$ is not, since it doesn't even contain $0$. Sets closed under the operations will be called *subspaces*.
+From now on, $\mathbb{F}$ denotes an arbitrary field, and its elements are called **scalars**. Readers who prefer to think concretely can take $\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$ throughout. Nothing in this post depends on that choice.
 
-## Beyond Arrows
+## Vector Spaces
 
-Arrows aren't the only objects that can be added and scaled in a way that satisfies the eight rules:
+:::definition{title="Vector space"}
+A **vector space** over $\mathbb{F}$ is a set $V$ together with
 
-- **Lists of numbers.** $\mathbb{R}^n$, the set of $n$-tuples $(a_1, \dots, a_n)$, with componentwise operations. For $n \geq 4$ there is no picture, but the rules hold exactly as in the plane.
-- **Polynomials.** We can add $x^2 + 1$ and $2x - 3$ to get $x^2 + 2x - 2$, and we can multiply a polynomial by a number.
-- **Functions.** For $f, g : \mathbb{R} \to \mathbb{R}$, define $(f + g)(x) = f(x) + g(x)$ and $(tf)(x) = t f(x)$.
-- **Solutions of homogeneous linear equations.** If $(x, y, z)$ and $(x', y', z')$ both satisfy $x - y + 2z = 0$, so do their sum and every multiple of them. This fails for $x - y + 2z = 1$.
-- **Solutions of linear differential equations.** If $f'' + f = 0$ and $g'' + g = 0$, then $(af + bg)'' + (af + bg) = 0$. So every function $a \sin x + b \cos x$ is a solution.
+- an **addition** $V \times V \to V$, $(u, v) \mapsto u + v$, and
+- a **scalar multiplication** $\mathbb{F} \times V \to V$, $(a, v) \mapsto av$,
 
-None of these objects have an obvious length or direction, but almost everything we will prove depends only on the eight rules. That is the reason to abstract. In [](post:linear-algebra-2) we will define a **vector space** as any set with an addition and a scalar multiplication satisfying the eight rules, and then everything we prove applies to all of these examples at once.
+such that the following hold for all $u, v, w \in V$ and all $a, b \in \mathbb{F}$:
 
-Two things are deliberately left out of the definition:
+1. **(Commutativity)** $u + v = v + u$.
+2. **(Associativity)** $(u + v) + w = u + (v + w)$.
+3. **(Additive identity)** There is an element $0 \in V$ such that $v + 0 = v$ for all $v \in V$.
+4. **(Additive inverses)** For every $v \in V$ there is $w \in V$ such that $v + w = 0$.
+5. **(Multiplicative identity)** $1v = v$.
+6. **(Compatibility)** $(ab)v = a(bv)$.
+7. **(Distributivity over vector addition)** $a(u + v) = au + av$.
+8. **(Distributivity over scalar addition)** $(a + b)v = av + bv$.
 
-- **Lengths and angles.** Arrows have them, and the dot product measures them, but most of linear algebra doesn't need them. They return as *inner products* in the later part of the series.
-- **The real numbers.** Nothing in the eight rules needs the scalars to be real. They make sense for scalars in $\mathbb{Q}$, $\mathbb{C}$, or a finite field $\mathbb{F}_p$, so in [](post:linear-algebra-2) the scalars will come from an arbitrary field $\mathbb{F}$.
+The elements of $V$ are called **vectors** or **points**. A vector space over $\mathbb{R}$ is called a **real vector space**, and one over $\mathbb{C}$ a **complex vector space**.
+:::
+
+These are exactly the eight rules from [](post:linear-algebra-0). A vector no longer has to be an arrow. It is anything that can be added and scaled in a way that satisfies the axioms.
+
+:::remark{title="Vector spaces as modules"}
+Axioms 1 to 4 say that $(V, +)$ is an abelian group, and axioms 5 to 8 say how $\mathbb{F}$ acts on it. If you know about modules over a ring, a vector space over $\mathbb{F}$ is exactly an $\mathbb{F}$-module. Much of linear algebra is the study of modules over a ring that happens to be a field, and we will see at the end of this post one reason fields behave so much better than general rings.
+:::
+
+## Examples
+
+:::example{title="The space $\mathbb{F}^n$"}
+For $n \geq 1$, let
+
+$$
+\mathbb{F}^n = \{ (x_1, \dots, x_n) : x_1, \dots, x_n \in \mathbb{F} \}
+$$
+
+be the set of lists of length $n$, with componentwise operations
+
+$$
+(x_1, \dots, x_n) + (y_1, \dots, y_n) = (x_1 + y_1, \dots, x_n + y_n), \qquad a(x_1, \dots, x_n) = (ax_1, \dots, ax_n).
+$$
+
+Each axiom reduces to the corresponding property of $\mathbb{F}$, applied in each coordinate. For example, for axiom 8,
+
+$$
+(a + b)(x_1, \dots, x_n) = ((a + b)x_1, \dots, (a + b)x_n) = (ax_1 + bx_1, \dots, ax_n + bx_n) = a(x_1, \dots, x_n) + b(x_1, \dots, x_n).
+$$
+
+The zero vector is $(0, \dots, 0)$, and the additive inverse of $(x_1, \dots, x_n)$ is $(-x_1, \dots, -x_n)$. The case $\mathbb{R}^2$ is the plane from [](post:linear-algebra-0), and $\mathbb{R}^3$ is space.
+:::
+
+:::example{title="Functions on a set"}
+Let $S$ be any set, and let $\mathbb{F}^S$ be the set of all functions $f : S \to \mathbb{F}$. Define the operations pointwise:
+
+$$
+(f + g)(s) = f(s) + g(s), \qquad (af)(s) = a f(s).
+$$
+
+Again every axiom follows from the corresponding property of $\mathbb{F}$, now applied at each point $s \in S$. The zero vector is the function that is identically $0$.
+
+This one example contains several others:
+
+- If $S = \{1, \dots, n\}$, a function $S \to \mathbb{F}$ is the same thing as the list of its values $(f(1), \dots, f(n))$, so $\mathbb{F}^S$ is $\mathbb{F}^n$.
+- If $S = \{1, 2, 3, \dots\}$, then $\mathbb{F}^S$ is the space $\mathbb{F}^\infty$ of infinite sequences $(x_1, x_2, \dots)$.
+- If $S = \mathbb{R}$ and $\mathbb{F} = \mathbb{R}$, we get the space of all functions $\mathbb{R} \to \mathbb{R}$.
+:::
+
+:::example{title="Matrices"}
+The set $M_{m \times n}(\mathbb{F})$ of $m \times n$ matrices with entries in $\mathbb{F}$ is a vector space under entrywise addition and scalar multiplication. In fact, it is $\mathbb{F}^S$ for $S = \{1, \dots, m\} \times \{1, \dots, n\}$, since a matrix is just the function $(i, j) \mapsto A_{ij}$.
+:::
+
+:::example{title="Polynomials"}
+A **polynomial** with coefficients in $\mathbb{F}$ is a formal expression
+
+$$
+p = a_0 + a_1 x + a_2 x^2 + \dots + a_m x^m, \qquad a_0, \dots, a_m \in \mathbb{F}.
+$$
+
+Two polynomials are equal if all their coefficients are equal. Let $\mathcal{P}(\mathbb{F})$ be the set of all polynomials, with coefficientwise addition and scalar multiplication. This is a vector space. More precisely, a polynomial is the same thing as its sequence of coefficients $(a_0, a_1, a_2, \dots)$, which has only finitely many nonzero terms.
+
+For $m \geq 0$, let $\mathcal{P}_m(\mathbb{F})$ be the set of polynomials of degree at most $m$, together with the zero polynomial. It is again a vector space, since adding two such polynomials or scaling one doesn't raise the degree.
+:::
+
+:::remark{title="Formal polynomials versus polynomial functions"}
+Some books define polynomials as *functions* $\mathbb{F} \to \mathbb{F}$ of the form $x \mapsto a_0 + a_1 x + \dots + a_m x^m$. Over $\mathbb{R}$ or $\mathbb{C}$, the two definitions agree, because a nonzero polynomial has only finitely many roots. Over a finite field they don't agree. In $\mathbb{F}_2$, the polynomial $x^2 + x$ is nonzero, but $0^2 + 0 = 0$ and $1^2 + 1 = 0$, so it gives the zero function. That is why we use formal polynomials here.
+:::
+
+:::example{title="Field extensions"}
+If $\mathbb{F} \subseteq \mathbb{K}$ are fields, then $\mathbb{K}$ is a vector space over $\mathbb{F}$, using the addition of $\mathbb{K}$ and multiplication by elements of $\mathbb{F}$. For example, $\mathbb{C}$ is a real vector space, and $\mathbb{R}$ is a vector space over $\mathbb{Q}$. The same set can be a vector space over different fields, and the choice of field matters. We will see in the post on dimension that $\mathbb{C}$ has dimension $1$ over $\mathbb{C}$ but dimension $2$ over $\mathbb{R}$.
+:::
+
+:::example{#example-the-positive-reals title="The positive reals"}
+Let $V = \mathbb{R}_{>0}$ be the set of positive real numbers, and define
+
+$$
+x \oplus y = xy, \qquad a \odot x = x^a \qquad (x, y \in V,\ a \in \mathbb{R}).
+$$
+
+Then $V$ is a real vector space. Its "zero vector" is the number $1$, and the "additive inverse" of $x$ is $1/x$. For example, axiom 8 holds because $(a + b) \odot x = x^{a + b} = x^a x^b = (a \odot x) \oplus (b \odot x)$. So the symbols $+$ and $0$ in the axioms are just names for an operation and an element: they don't have to be ordinary addition and the number zero.
+:::
+
+:::example{title="The zero space"}
+The set $\{0\}$ with $0 + 0 = 0$ and $a0 = 0$ is a vector space, the **zero space**. It is the smallest possible vector space, since axiom 3 says a vector space contains at least one element.
+:::
+
+:::examples{title="Non-examples"}
+- $\mathbb{Z}^2$ with the operations of $\mathbb{R}^2$ is not a real vector space, because scalar multiplication leaves it: $\tfrac12 (1, 0) = (\tfrac12, 0) \notin \mathbb{Z}^2$.
+- $\mathbb{R}^2$ with the usual addition and the scalar multiplication $a(x, y) = (ax, 0)$ satisfies every axiom except axiom 5: $1(0, 1) = (0, 0) \neq (0, 1)$. So axiom 5 is not redundant.
+- The solutions of $x - y + 2z = 1$ do not form a vector space with the operations of $\mathbb{R}^3$, since the sum of two solutions is a solution of $x - y + 2z = 2$.
+:::
+
+## First Consequences of the Axioms
+
+We now prove some basic facts that hold in every vector space. All of them are "obvious" in $\mathbb{R}^n$. The point is that they follow from the axioms alone, so they hold in every example above, including the positive reals. Throughout, $V$ is a vector space over $\mathbb{F}$.
+
+:::lemma{title="Uniqueness of the additive identity"}
+The additive identity of $V$ is unique.
+:::
+
+:::proof
+Suppose $0$ and $0'$ are both additive identities. Then
+
+$$
+0 = 0 + 0' = 0' + 0 = 0',
+$$
+
+where the first equality uses that $0'$ is an additive identity, the second uses commutativity, and the third uses that $0$ is an additive identity.
+:::
+
+:::lemma{title="Uniqueness of additive inverses"}
+Every $v \in V$ has a unique additive inverse.
+:::
+
+:::proof
+Suppose $w$ and $w'$ are both additive inverses of $v$. Then
+
+$$
+w = w + 0 = w + (v + w') = (w + v) + w' = 0 + w' = w'.
+$$
+:::
+
+Since additive inverses are unique, we can write $-v$ for the additive inverse of $v$ without ambiguity, and we define $w - v = w + (-v)$.
+
+:::lemma{title="Cancellation"}
+If $u + w = v + w$, then $u = v$.
+:::
+
+:::proof
+Add $-w$ to both sides and use associativity: $u = u + (w + (-w)) = (u + w) + (-w) = (v + w) + (-w) = v$.
+:::
+
+The next two lemmas use two different zeros: the scalar $0 \in \mathbb{F}$ and the vector $0 \in V$. Context always makes clear which one is meant.
+
+:::lemma
+For every $v \in V$, we have $0v = 0$.
+:::
+
+:::proof
+By axiom 8,
+
+$$
+0v = (0 + 0)v = 0v + 0v.
+$$
+
+So $0 + 0v = 0v + 0v$, and cancellation gives $0 = 0v$.
+:::
+
+:::lemma
+For every $a \in \mathbb{F}$, we have $a0 = 0$.
+:::
+
+:::proof
+By axiom 7, $0 + a0 = a0 = a(0 + 0) = a0 + a0$, and cancellation gives $a0 = 0$.
+:::
+
+:::lemma
+For every $v \in V$, we have $(-1)v = -v$.
+:::
+
+:::proof
+Using axioms 5 and 8 and the fact that $0v = 0$,
+
+$$
+v + (-1)v = 1v + (-1)v = (1 + (-1))v = 0v = 0.
+$$
+
+So $(-1)v$ is an additive inverse of $v$, and by uniqueness of additive inverses it is *the* additive inverse $-v$.
+:::
+
+:::lemma{#lemma-no-torsion title="No torsion"}
+Let $a \in \mathbb{F}$ and $v \in V$. If $av = 0$, then $a = 0$ or $v = 0$.
+:::
+
+:::proof
+Suppose $av = 0$ and $a \neq 0$. Since $\mathbb{F}$ is a field, $a$ has an inverse $a^{-1}$, and
+
+$$
+v = 1v = (a^{-1}a)v = a^{-1}(av) = a^{-1}0 = 0,
+$$
+
+using axioms 5 and 6 and the fact that $a0 = 0$.
+:::
+
+:::remark
+[](#lemma-no-torsion) is the first place where we used that the scalars form a field rather than just a ring. It fails for modules over general rings. For example, $\mathbb{Z}/6\mathbb{Z}$ is a $\mathbb{Z}$-module, and $2 \cdot \bar{3} = \bar{0}$ although $2 \neq 0$ and $\bar{3} \neq \bar{0}$. Elements like $\bar{3}$ are called *torsion* elements. It says that vector spaces have no torsion, and this is a large part of why their theory is so much simpler than that of modules.
+:::
+
+## What's Next
+
+In [](post:linear-algebra-2) we look at **subspaces**: subsets of a vector space that are vector spaces in their own right, such as the lines and planes through the origin from [](post:linear-algebra-0). We will also see how to combine subspaces using sums and direct sums.
 
 ## Exercises
 
-1. Using coordinates, check Rules 2 and 8 for vectors in $\mathbb{R}^2$.
-2. Draw a picture explaining Rule 7 using similar triangles.
-3. Write the plane $2x + y - z = 0$ in the form $\{\, su + tv : s, t \in \mathbb{R} \,\}$.
-4. Show that the set of solutions of $x - y + 2z = 1$ is not closed under addition, but that the difference of two solutions always lies in the plane $x - y + 2z = 0$.
+1. Prove that $-(-v) = v$ and $(-a)v = -(av) = a(-v)$ for all $a \in \mathbb{F}$ and $v \in V$.
+2. Show that in a vector space over $\mathbb{F}_2$, every vector satisfies $v + v = 0$.
+3. Check the remaining axioms for the [positive reals example](#example-the-positive-reals).
+4. Show that axiom 1 (commutativity) follows from the other seven. *Hint:* expand $(1 + 1)(u + v)$ in two ways.
+5. Let $V = \mathbb{R}^2$ with the usual scalar multiplication and the addition $(x_1, y_1) + (x_2, y_2) = (x_1 + x_2, 0)$. Which axioms fail?
+6. Let $S$ be a set. Is the set of functions $f : S \to \mathbb{R}$ with $f(s) \geq 0$ for all $s$ a real vector space under the pointwise operations? Why or why not?
