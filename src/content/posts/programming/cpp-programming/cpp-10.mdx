@@ -214,9 +214,9 @@ What happens if we use the same name again in an inner block?
 int main()
 {
     int health {30};
-    bool has_potion {true};
+    bool hasPotion {true};
 
-    if (has_potion)
+    if (hasPotion)
     {
         int health {40}; // oops!
         std::println("You drink the potion: {}", health);
@@ -266,13 +266,13 @@ What is in a room when a new variable moves in? Let's look at a program with a m
 ```cpp
 #include <print>
 
-void roll_the_die()
+void rollTheDie()
 {
     int roll {17};
     std::println("You roll {}.", roll);
 }
 
-void open_purse()
+void openPurse()
 {
     int gold; // no value!
     std::println("You have {} gold coins.", gold);
@@ -280,8 +280,8 @@ void open_purse()
 
 int main()
 {
-    roll_the_die();
-    open_purse();
+    rollTheDie();
+    openPurse();
 
     return 0;
 }
@@ -327,7 +327,7 @@ In [](post:cpp-9) we wrote `static` in front of our random engine. Now we can un
 ```cpp
 #include <print>
 
-int count_badly()
+int countBadly()
 {
     int attacks {0};
     ++attacks;
@@ -345,7 +345,7 @@ int main()
 {
     for (int i {0}; i < 3; ++i)
     {
-        std::println("{} {}", count_badly(), count());
+        std::println("{} {}", countBadly(), count());
     }
 
     return 0;
@@ -387,7 +387,7 @@ We can also declare a variable outside of all functions. Then every function bel
 
 int gold {100};
 
-void visit_shop()
+void visitShop()
 {
     std::println("Welcome to my shop!");
     gold -= 30;
@@ -395,7 +395,7 @@ void visit_shop()
 
 int main()
 {
-    visit_shop();
+    visitShop();
     std::println("{}", gold);
 
     return 0;
@@ -409,7 +409,7 @@ Welcome to my shop!
 70
 ```
 
-This looks comfortable. But look at `main()`: there is nothing in the line `visit_shop();` that says that our gold will change. In a large program with many functions, *anybody* could have taken it. So we avoid global variables. We give a function what it needs as a parameter, and it gives us its result with `return`.
+This looks comfortable. But look at `main()`: there is nothing in the line `visitShop();` that says that our gold will change. In a large program with many functions, *anybody* could have taken it. So we avoid global variables. We give a function what it needs as a parameter, and it gives us its result with `return`.
 
 Global *constants* are fine, because nobody can change them. The rules of our game, such as `const int sword {8};`, are an example.
 
@@ -429,7 +429,7 @@ In [](post:cpp-9) we said that small helper functions belong in the source file.
 namespace
 {
 
-bool is_critical(int roll)
+bool isCritical(int roll)
 {
     return roll == 20;
 }
@@ -439,9 +439,9 @@ bool is_critical(int roll)
 namespace battle
 {
 
-int damage_of(int roll, int armour, int strength)
+int damageOf(int roll, int armour, int strength)
 {
-    if (is_critical(roll))
+    if (isCritical(roll))
     {
         return 2 * strength;
     }
@@ -452,9 +452,9 @@ int damage_of(int roll, int armour, int strength)
 }
 ```
 
-Now `is_critical` can only be seen in `battle.cpp`.
+Now `isCritical` can only be seen in `battle.cpp`.
 
-In older programs you will often see `static bool is_critical(int roll)` instead. It has the same effect. This has nothing to do with the `static` of a local variable! The word simply has several meanings in C++, and we will meet one more when we come to classes.
+In older programs you will often see `static bool isCritical(int roll)` instead. It has the same effect. This has nothing to do with the `static` of a local variable! The word simply has several meanings in C++, and we will meet one more when we come to classes.
 
 ## A Few Things To Remember
 
@@ -501,11 +501,11 @@ Which of these variables are alive, and which of them can be seen, while the fun
 :::
 
 :::exercise
-Write a function `int next_id()` that returns 1 at the first call, 2 at the second one, and so on. Use it to give each of five monsters a number.
+Write a function `int nextId()` that returns 1 at the first call, 2 at the second one, and so on. Use it to give each of five monsters a number.
 :::
 
 :::exercise
-Write a function `void first_visit()` that prints "Welcome, stranger!" at the first call, and "You again?" at all later ones.
+Write a function `void firstVisit()` that prints "Welcome, stranger!" at the first call, and "You again?" at all later ones.
 :::
 
 :::exercise

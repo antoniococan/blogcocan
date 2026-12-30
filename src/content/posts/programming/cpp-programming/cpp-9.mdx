@@ -118,6 +118,8 @@ For our own files we write quotation marks, as in `#include "dice.hpp"`. Then th
 
 You will see both endings. For the compiler there is no difference. The ending `.h` comes from the language C, and many C++ projects use it too. We write `.hpp`, because it shows at first sight that this is a header for C++.
 
+If the name of a file has several words, we separate them by hyphens, as in `main-menu.hpp`. This is easy to type in the terminal. We avoid spaces and capital letters, because some systems distinguish between `Dice.hpp` and `dice.hpp` and others don't.
+
 ## Compiling Several Files
 
 We give all source files to the compiler. The headers are not in the list, because `#include` has already copied them:
@@ -169,7 +171,7 @@ Let's put the rules of our game into a header, so that we can change them easily
 
 ```cpp file="rules.hpp"
 const int sword {8};
-const int dragon_armour {14};
+const int dragonArmour {14};
 ```
 
 The functions for the battle need the rules, so `battle.hpp` includes `rules.hpp`. And `main.cpp` needs both:
@@ -193,7 +195,7 @@ The solution is one line at the top of the header:
 #pragma once
 
 const int sword {8};
-const int dragon_armour {14};
+const int dragonArmour {14};
 ```
 
 <picture>
@@ -219,7 +221,7 @@ In many projects you will see this instead:
 #define RULES_HPP
 
 const int sword {8};
-const int dragon_armour {14};
+const int dragonArmour {14};
 
 #endif
 ```
@@ -252,7 +254,7 @@ So the rule is: declarations go into the header, and definitions go into the sou
 There are exceptions. If a function is very short, we can write `inline` in front of it. Then it may stand in the header, and the linker keeps only one of the copies:
 
 ```cpp file="battle.hpp"
-inline bool is_critical(int roll)
+inline bool isCritical(int roll)
 {
     return roll == 20;
 }
@@ -375,11 +377,11 @@ namespace rules
 const int sword {8};
 const int fire {6};
 
-const int hero_health {30};
-const int hero_armour {12};
+const int heroHealth {30};
+const int heroArmour {12};
 
-const int dragon_health {40};
-const int dragon_armour {14};
+const int dragonHealth {40};
+const int dragonArmour {14};
 
 }
 ```
@@ -403,9 +405,9 @@ int roll(int sides);
 namespace battle
 {
 
-int damage_of(int roll, int armour, int strength);
-int health_after(int health, int damage);
-void print_bar(std::string name, int health, int maximum);
+int damageOf(int roll, int armour, int strength);
+int healthAfter(int health, int damage);
+void printBar(std::string name, int health, int maximum);
 
 }
 ```
@@ -418,7 +420,7 @@ void print_bar(std::string name, int health, int maximum);
 namespace battle
 {
 
-int damage_of(int roll, int armour, int strength)
+int damageOf(int roll, int armour, int strength)
 {
     if (roll == 20)
     {
@@ -432,7 +434,7 @@ int damage_of(int roll, int armour, int strength)
     return 0;
 }
 
-int health_after(int health, int damage)
+int healthAfter(int health, int damage)
 {
     if (damage >= health)
     {
@@ -442,7 +444,7 @@ int health_after(int health, int damage)
     return health - damage;
 }
 
-void print_bar(std::string name, int health, int maximum)
+void printBar(std::string name, int health, int maximum)
 {
     std::print("{:<8}", name);
     for (int i {0}; i < maximum; ++i)
@@ -464,18 +466,18 @@ void print_bar(std::string name, int health, int maximum)
 
 int main()
 {
-    int hero {rules::hero_health};
-    int dragon {rules::dragon_health};
+    int hero {rules::heroHealth};
+    int dragon {rules::dragonHealth};
 
     while (hero > 0 && dragon > 0)
     {
-        battle::print_bar("Hero", hero, rules::hero_health);
-        battle::print_bar("Dragon", dragon, rules::dragon_health);
+        battle::printBar("Hero", hero, rules::heroHealth);
+        battle::printBar("Dragon", dragon, rules::dragonHealth);
 
         int roll {dice::roll(20)};
-        int damage {battle::damage_of(roll, rules::dragon_armour, rules::sword)};
+        int damage {battle::damageOf(roll, rules::dragonArmour, rules::sword)};
         std::println("You roll {} and deal {} damage.", roll, damage);
-        dragon = battle::health_after(dragon, damage);
+        dragon = battle::healthAfter(dragon, damage);
 
         if (dragon == 0)
         {
@@ -483,9 +485,9 @@ int main()
         }
 
         roll = dice::roll(20);
-        damage = battle::damage_of(roll, rules::hero_armour, rules::fire);
+        damage = battle::damageOf(roll, rules::heroArmour, rules::fire);
         std::println("The dragon rolls {} and deals {} damage.\n", roll, damage);
-        hero = battle::health_after(hero, damage);
+        hero = battle::healthAfter(hero, damage);
     }
 
     std::println("{}", hero > 0 ? "The dragon is defeated!" : "The dragon wins.");
@@ -564,11 +566,11 @@ Who finds the mistake, the compiler or the linker? (a) `dice.hpp` says `int roll
 :::
 
 :::exercise
-Add a function `int roll_many(int count, int sides)` to `dice`, which rolls `count` dice and returns the sum. Roll two dice with 6 sides ten thousand times. Which sum appears most often, and why?
+Add a function `int rollMany(int count, int sides)` to `dice`, which rolls `count` dice and returns the sum. Roll two dice with 6 sides ten thousand times. Which sum appears most often, and why?
 :::
 
 :::exercise
-In many games you roll twice and keep the better number. Write a function `dice::roll_with_luck(int sides)` for this. How often do you get at least 14 with it, and how often without it?
+In many games you roll twice and keep the better number. Write a function `dice::rollWithLuck(int sides)` for this. How often do you get at least 14 with it, and how often without it?
 :::
 
 :::exercise

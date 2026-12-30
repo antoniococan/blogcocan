@@ -64,9 +64,9 @@ We can store the result in a `bool`, like any other value:
 int main()
 {
     int health {35};
-    bool is_alive {health > 0};
+    bool isAlive {health > 0};
 
-    std::println("Alive: {}", is_alive);
+    std::println("Alive: {}", isAlive);
 
     return 0;
 }
@@ -273,21 +273,21 @@ On the left, the current has to go through both switches. On the right, it can c
 int main()
 {
     int health {80};
-    bool has_key {true};
-    bool has_torch {true};
-    bool is_poisoned {false};
+    bool hasKey {true};
+    bool hasTorch {true};
+    bool isPoisoned {false};
 
-    if (has_key && has_torch)
+    if (hasKey && hasTorch)
     {
         std::println("You open the gate and go down into the dark.");
     }
 
-    if (health < 20 || is_poisoned)
+    if (health < 20 || isPoisoned)
     {
         std::println("You should drink a potion.");
     }
 
-    if (!is_poisoned)
+    if (!isPoisoned)
     {
         std::println("You feel strong.");
     }
@@ -405,8 +405,8 @@ Let's attack the dragon! We add two rules that many games have. The highest numb
 int main()
 {
     const int sword {8};
-    const int dragon_armour {14};
-    int dragon_health {15};
+    const int dragonArmour {14};
+    int dragonHealth {15};
     int damage {0};
     int roll {};
 
@@ -426,7 +426,7 @@ int main()
     {
         std::println("You drop your sword on your foot.");
     }
-    else if (roll >= dragon_armour)
+    else if (roll >= dragonArmour)
     {
         std::println("You hit the dragon.");
         damage = sword;
@@ -436,15 +436,15 @@ int main()
         std::println("You miss.");
     }
 
-    dragon_health -= damage;
+    dragonHealth -= damage;
 
-    if (dragon_health <= 0)
+    if (dragonHealth <= 0)
     {
         std::println("The dragon is defeated!");
     }
     else
     {
-        std::println("The dragon has {} health left.", dragon_health);
+        std::println("The dragon has {} health left.", dragonHealth);
     }
 
     return 0;
@@ -459,7 +459,7 @@ You hit the dragon.
 The dragon has 7 health left.
 ```
 
-Look at the order of the conditions again. The case `roll == 20` has to come before `roll >= dragon_armour`. Otherwise the 20 would be an ordinary hit, because $20 \geq 14.$
+Look at the order of the conditions again. The case `roll == 20` has to come before `roll >= dragonArmour`. Otherwise the 20 would be an ordinary hit, because $20 \geq 14.$
 
 Do you have such a die at home? Then use it. In [](post:cpp-9) the computer will roll for us.
 

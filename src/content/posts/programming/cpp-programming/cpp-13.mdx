@@ -388,14 +388,14 @@ Our hero walks through the dungeon! He starts at row 1, column 1, and the keys `
 #include <print>
 #include <string>
 
-void draw(const std::array<std::string, 5> &map, std::size_t hero_row, std::size_t hero_column)
+void draw(const std::array<std::string, 5> &map, std::size_t heroRow, std::size_t heroColumn)
 {
     for (std::size_t row {0}; row < map.size(); ++row)
     {
         for (std::size_t column {0}; column < map[row].size(); ++column)
         {
-            bool is_hero {row == hero_row && column == hero_column};
-            std::print("{}", is_hero ? '@' : map[row][column]);
+            bool isHero {row == heroRow && column == heroColumn};
+            std::print("{}", isHero ? '@' : map[row][column]);
         }
         std::println("");
     }
@@ -419,33 +419,33 @@ int main()
 
     for (char key : keys)
     {
-        std::size_t new_row {row};
-        std::size_t new_column {column};
+        std::size_t newRow {row};
+        std::size_t newColumn {column};
 
         switch (key)
         {
         case 'w':
-            --new_row;
+            --newRow;
             break;
         case 's':
-            ++new_row;
+            ++newRow;
             break;
         case 'a':
-            --new_column;
+            --newColumn;
             break;
         case 'd':
-            ++new_column;
+            ++newColumn;
             break;
         }
 
-        if (map[new_row][new_column] == '#')
+        if (map[newRow][newColumn] == '#')
         {
             std::println("{}: Ouch, a wall!", key);
             continue;
         }
 
-        row = new_row;
-        column = new_column;
+        row = newRow;
+        column = newColumn;
         std::println("{}: row {}, column {}", key, row, column);
 
         if (map[row][column] == '$')

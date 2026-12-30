@@ -127,14 +127,14 @@ A function can have more than one parameter. We separate them by commas, and eac
 ```cpp
 #include <print>
 
-double travel_time(double distance, double speed)
+double travelTime(double distance, double speed)
 {
     return distance / speed;
 }
 
 int main()
 {
-    std::println("The castle is {} hours away.", travel_time(13.5, 3.0));
+    std::println("The castle is {} hours away.", travelTime(13.5, 3.0));
 
     return 0;
 }
@@ -146,7 +146,7 @@ Output:
 The castle is 4.5 hours away.
 ```
 
-The arguments are matched with the parameters by their order. So `travel_time(3.0, 13.5)` also compiles, but it gives a wrong answer. If we give too few or too many, the program doesn't compile.
+The arguments are matched with the parameters by their order. So `travelTime(3.0, 13.5)` also compiles, but it gives a wrong answer. If we give too few or too many, the program doesn't compile.
 
 ### Functions Without A Result
 
@@ -186,7 +186,7 @@ A function can have several `return` statements. The first one that is reached e
 ```cpp
 #include <print>
 
-int damage_of(int roll, int armour)
+int damageOf(int roll, int armour)
 {
     const int sword {8};
 
@@ -204,9 +204,9 @@ int damage_of(int roll, int armour)
 
 int main()
 {
-    std::println("{}", damage_of(20, 14));
-    std::println("{}", damage_of(17, 14));
-    std::println("{}", damage_of(8, 14));
+    std::println("{}", damageOf(20, 14));
+    std::println("{}", damageOf(17, 14));
+    std::println("{}", damageOf(8, 14));
 
     return 0;
 }
@@ -220,7 +220,7 @@ Output:
 0
 ```
 
-If the roll is 20, the first `return` ends the function, and the rest is not executed. When we call `damage_of`, we don't have to think about *how* the damage is calculated. And if we want to change the rules of our game, there is only one place where we have to do it.
+If the roll is 20, the first `return` ends the function, and the rest is not executed. When we call `damageOf`, we don't have to think about *how* the damage is calculated. And if we want to change the rules of our game, there is only one place where we have to do it.
 
 Every way through a function that isn't `void` must end with a `return`. If we forget one, the behaviour is undefined, and the compiler warns us:
 
@@ -403,7 +403,7 @@ A parameter can also have a *default value*, which is used if we leave out the a
 ```cpp
 #include <print>
 
-void print_bar(int health, int maximum = 10)
+void printBar(int health, int maximum = 10)
 {
     for (int i {0}; i < maximum; ++i)
     {
@@ -414,8 +414,8 @@ void print_bar(int health, int maximum = 10)
 
 int main()
 {
-    print_bar(7);
-    print_bar(7, 20);
+    printBar(7);
+    printBar(7, 20);
 
     return 0;
 }
@@ -486,7 +486,7 @@ Whatever we do with recursion, we could also do with a loop. For factorials the 
 ## How To Write Good Functions
 
 - **One function, one task.** If you need the word "and" to describe what it does, then it should probably be two functions.
-- **A good name.** Functions *do* something, so a verb is often a good choice, such as `print_bar`. For questions, names such as `is_alive` read well.
+- **A good name.** Functions *do* something, so a verb is often a good choice, such as `printBar`. For questions, names such as `isAlive` read well.
 - **Short.** If a function doesn't fit on your screen, look for a part that deserves its own name.
 - **Don't repeat yourself.** If you copy a piece of code for the second time, make a function out of it. Then you only have to correct a mistake once.
 
@@ -510,7 +510,7 @@ Let's fight the dragon once more, but now with functions. Each of them is short 
 #include <iostream>
 #include <print>
 
-int ask_for_roll()
+int askForRoll()
 {
     int roll {};
 
@@ -523,7 +523,7 @@ int ask_for_roll()
     return roll;
 }
 
-int damage_of(int roll, int armour)
+int damageOf(int roll, int armour)
 {
     const int sword {8};
 
@@ -539,7 +539,7 @@ int damage_of(int roll, int armour)
     return 0;
 }
 
-int health_after(int health, int damage)
+int healthAfter(int health, int damage)
 {
     if (damage >= health)
     {
@@ -549,7 +549,7 @@ int health_after(int health, int damage)
     return health - damage;
 }
 
-void print_bar(int health, int maximum)
+void printBar(int health, int maximum)
 {
     std::print("Dragon ");
     for (int i {0}; i < maximum; ++i)
@@ -561,18 +561,18 @@ void print_bar(int health, int maximum)
 
 int main()
 {
-    const int dragon_armour {14};
-    const int dragon_maximum {20};
-    int dragon {dragon_maximum};
+    const int dragonArmour {14};
+    const int dragonMaximum {20};
+    int dragon {dragonMaximum};
 
     while (dragon > 0)
     {
-        print_bar(dragon, dragon_maximum);
+        printBar(dragon, dragonMaximum);
 
-        int damage {damage_of(ask_for_roll(), dragon_armour)};
+        int damage {damageOf(askForRoll(), dragonArmour)};
         std::println("You deal {} damage.", damage);
 
-        dragon = health_after(dragon, damage);
+        dragon = healthAfter(dragon, damage);
     }
 
     std::println("The dragon is defeated!");
@@ -617,7 +617,7 @@ Now we have variables, decisions, loops and functions, and with them we can alre
 ## Exercises
 
 :::exercise
-Write a function `bool is_even(int n)` and use it to count the even numbers from 1 to 99.
+Write a function `bool isEven(int n)` and use it to count the even numbers from 1 to 99.
 :::
 
 :::exercise
@@ -625,11 +625,11 @@ The dragon in our last program never fights back. Change this! Which of the func
 :::
 
 :::exercise
-Write a function `int max_of_three(int a, int b, int c)`. Can you use a simpler function with two parameters for it?
+Write a function `int maxOfThree(int a, int b, int c)`. Can you use a simpler function with two parameters for it?
 :::
 
 :::exercise
-Write a function `bool is_prime(int n)`. Then write a function `int next_prime(int n)` that uses it. What comes after 90?
+Write a function `bool isPrime(int n)`. Then write a function `int nextPrime(int n)` that uses it. What comes after 90?
 :::
 
 :::exercise

@@ -63,7 +63,7 @@ We rent a room with `new`, and we give it back with `delete`:
 ```cpp
 #include <print>
 
-int *create_dragon()
+int *createDragon()
 {
     int *dragon {new int {50}};
     return dragon;
@@ -71,7 +71,7 @@ int *create_dragon()
 
 int main()
 {
-    int *enemy {create_dragon()};
+    int *enemy {createDragon()};
 
     *enemy -= 8;
     std::println("The dragon has {} health.", *enemy);
@@ -92,7 +92,7 @@ The dragon has 42 health.
   <source media="(prefers-reduced-motion: reduce)" srcset={theStackAndTheHeapStill.src} />
   <img
     src={theStackAndTheHeap.src}
-    alt="On the left the stack as a tower with main, and create_dragon on top of it. On the right the heap as a dungeon with the rooms 200 to 203. The dragon gets room 203. The function create_dragon disappears from the tower, but the dragon stays, and a pointer in main leads to it"
+    alt="On the left the stack as a tower with main, and createDragon on top of it. On the right the heap as a dungeon with the rooms 200 to 203. The dragon gets room 203. The function createDragon disappears from the tower, but the dragon stays, and a pointer in main leads to it"
     width={theStackAndTheHeap.width}
     height={theStackAndTheHeap.height}
   />
@@ -103,7 +103,7 @@ The dragon has 42 health.
 For now, our dragon is only a number, its health. In the next chapter it will become a real monster.
 
 - `new int {50}` rents a room on the heap, puts the 50 into it, and gives us its address. The room has *no name*. The pointer is the only way to find it.
-- When `create_dragon` ends, its variable `dragon` dies. But this was only the paper! The number on it has been copied to `enemy`, and the room on the heap still exists.
+- When `createDragon` ends, its variable `dragon` dies. But this was only the paper! The number on it has been copied to `enemy`, and the room on the heap still exists.
 - `delete enemy;` gives back the room to which `enemy` leads.
 
 Note that `delete` doesn't delete the pointer. It gives back the *room*. The paper is still in our hands.
@@ -261,16 +261,16 @@ And when we call `push_back`, but the row is full? The rooms next to it may belo
 int main()
 {
     std::vector<int> backpack {};
-    std::size_t old_capacity {0};
+    std::size_t oldCapacity {0};
 
     for (int i {1}; i <= 100; ++i)
     {
         backpack.push_back(i);
 
-        if (backpack.capacity() != old_capacity)
+        if (backpack.capacity() != oldCapacity)
         {
-            old_capacity = backpack.capacity();
-            std::println("size {}, capacity {}", backpack.size(), old_capacity);
+            oldCapacity = backpack.capacity();
+            std::println("size {}, capacity {}", backpack.size(), oldCapacity);
         }
     }
 
@@ -357,17 +357,17 @@ void push(int *&data, std::size_t &size, std::size_t &capacity, int value)
 {
     if (size == capacity)
     {
-        std::size_t new_capacity {capacity == 0 ? 1 : 2 * capacity};
-        int *new_data {new int[new_capacity] {}};
+        std::size_t newCapacity {capacity == 0 ? 1 : 2 * capacity};
+        int *newData {new int[newCapacity] {}};
 
         for (std::size_t i {0}; i < size; ++i)
         {
-            new_data[i] = data[i];
+            newData[i] = data[i];
         }
 
         delete[] data; // give the old row back
-        data = new_data;
-        capacity = new_capacity;
+        data = newData;
+        capacity = newCapacity;
         std::println("Moved, the capacity is now {}.", capacity);
     }
 
@@ -481,7 +481,7 @@ Add a function `void pop(...)` to our own small vector, which removes the last e
 Is this function correct? If not, why not? How can you repair it without `new`?
 
 ```cpp
-int *create_party()
+int *createParty()
 {
     int party[4] {30, 25, 40, 18};
     return party;

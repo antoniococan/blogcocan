@@ -158,11 +158,11 @@ Some functions are only possible with references. Two heroes want to exchange wh
 #include <print>
 #include <string>
 
-void swap_things(std::string &a, std::string &b)
+void swapThings(std::string &a, std::string &b)
 {
-    std::string old_a {a};
+    std::string oldA {a};
     a = b;
-    b = old_a;
+    b = oldA;
 }
 
 int main()
@@ -170,7 +170,7 @@ int main()
     std::string knight {"sword"};
     std::string wizard {"potion"};
 
-    swap_things(knight, wizard);
+    swapThings(knight, wizard);
     std::println("The knight has a {}, and the wizard has a {}.", knight, wizard);
 
     return 0;
@@ -187,7 +187,7 @@ The knight has a potion, and the wizard has a sword.
   <source media="(prefers-reduced-motion: reduce)" srcset={swappingTwoThingsStill.src} />
   <img
     src={swappingTwoThings.src}
-    alt="Three places with the names a, old_a and b. The sword goes from a to old_a, the potion goes from b to a, and then the sword goes from old_a to b"
+    alt="Three places with the names a, oldA and b. The sword goes from a to oldA, the potion goes from b to a, and then the sword goes from oldA to b"
     width={swappingTwoThings.width}
     height={swappingTwoThings.height}
   />
@@ -197,7 +197,7 @@ The knight has a potion, and the wizard has a sword.
 
 A `return` could only give back one value. With references, the function changes both variables.
 
-Why do we need `old_a`? After `a = b;`, the old value of `a` is lost. So we have to put it somewhere else first. This is such a common task that the standard library has a function for it, `std::swap(a, b)`, in the header `<utility>`.
+Why do we need `oldA`? After `a = b;`, the old value of `a` is lost. So we have to put it somewhere else first. This is such a common task that the standard library has a function for it, `std::swap(a, b)`, in the header `<utility>`.
 
 ## Looking Without Carrying
 
@@ -282,7 +282,7 @@ And because nothing can be changed, a `const` reference also accepts values with
 
 Small are all types such as `int`, `double`, `bool` and `char`. For them a copy is as fast as a reference, so we simply take the value. Large are strings, vectors, and most of the types that we will write ourselves.
 
-In [](post:cpp-9) we wrote `void print_bar(std::string name, int health, int maximum);`. Now we know that `const std::string &name` would be better.
+In [](post:cpp-9) we wrote `void printBar(std::string name, int health, int maximum);`. Now we know that `const std::string &name` would be better.
 
 What about functions that calculate something new? They should still use `return`. The line `health = healed(health);` shows clearly that `health` changes. In `heal(health);` we only see it if we know the function. So use a reference for changes when it makes the program simpler, and give the function a name that tells what it does.
 
@@ -424,19 +424,19 @@ void hit(int &health, int damage)
     }
 }
 
-void drink(int &health, bool &has_potion)
+void drink(int &health, bool &hasPotion)
 {
-    if (!has_potion)
+    if (!hasPotion)
     {
         return;
     }
 
     health += 20;
-    has_potion = false;
+    hasPotion = false;
     std::println("The hero drinks the potion.");
 }
 
-int count_alive(const std::vector<int> &monsters)
+int countAlive(const std::vector<int> &monsters)
 {
     int alive {0};
     for (int monster : monsters)
@@ -450,21 +450,21 @@ int count_alive(const std::vector<int> &monsters)
     return alive;
 }
 
-void print_state(const std::string &name, int health, const std::vector<int> &monsters)
+void printState(const std::string &name, int health, const std::vector<int> &monsters)
 {
-    std::println("{}: {} health, trolls alive: {}", name, health, count_alive(monsters));
+    std::println("{}: {} health, trolls alive: {}", name, health, countAlive(monsters));
 }
 
 int main()
 {
     const std::string name {"Claire"};
     int health {30};
-    bool has_potion {true};
+    bool hasPotion {true};
     std::vector<int> trolls {12, 20, 8};
 
-    while (health > 0 && count_alive(trolls) > 0)
+    while (health > 0 && countAlive(trolls) > 0)
     {
-        print_state(name, health, trolls);
+        printState(name, health, trolls);
 
         // the hero swings the sword and hits everybody
         for (int &troll : trolls)
@@ -473,15 +473,15 @@ int main()
         }
 
         // each troll that is still alive hits back
-        hit(health, 5 * count_alive(trolls));
+        hit(health, 5 * countAlive(trolls));
 
         if (health < 15)
         {
-            drink(health, has_potion);
+            drink(health, hasPotion);
         }
     }
 
-    print_state(name, health, trolls);
+    printState(name, health, trolls);
 
     return 0;
 }
@@ -543,7 +543,7 @@ Which kind of parameter would you use? (a) A function that says whether a number
 :::
 
 :::exercise
-Write a function `void sort_two(int &a, int &b)`. After it, `a` should not be larger than `b`. Then write `sort_three` with three parameters, and use `sort_two` for it.
+Write a function `void sortTwo(int &a, int &b)`. After it, `a` should not be larger than `b`. Then write `sortThree` with three parameters, and use `sortTwo` for it.
 :::
 
 :::exercise
@@ -554,7 +554,7 @@ Write a function `bool buy(int &gold, std::vector<std::string> &backpack, const 
 Why does this function not work, and which single character is missing?
 
 ```cpp
-void double_all(std::vector<int> &numbers)
+void doubleAll(std::vector<int> &numbers)
 {
     for (int n : numbers)
     {
@@ -565,7 +565,7 @@ void double_all(std::vector<int> &numbers)
 :::
 
 :::exercise
-What happens if we call `swap_things(knight, knight)`? Go through the three lines one by one.
+What happens if we call `swapThings(knight, knight)`? Go through the three lines one by one.
 :::
 
 :::exercise
