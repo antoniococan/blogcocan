@@ -1,0 +1,557 @@
+---
+title: "C++ Programming - 11"
+subtitle: "References"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-30T16:45:00+02:00
+description: "References in C++: a second name for a variable, and how functions can use them."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import aFireballForEverybody from "./cpp-11-figures/a-fireball-for-everybody-moving.svg";
+import aFireballForEverybodyStill from "./cpp-11-figures/a-fireball-for-everybody.svg";
+import onlyLooking from "./cpp-11-figures/only-looking-moving.svg";
+import onlyLookingStill from "./cpp-11-figures/only-looking.svg";
+import swappingTwoThings from "./cpp-11-figures/swapping-two-things-moving.svg";
+import swappingTwoThingsStill from "./cpp-11-figures/swapping-two-things.svg";
+import theCopyOrTheHero from "./cpp-11-figures/the-copy-or-the-hero-moving.svg";
+import theCopyOrTheHeroStill from "./cpp-11-figures/the-copy-or-the-hero.svg";
+import twoNamesOneRoom from "./cpp-11-figures/two-names-one-room-moving.svg";
+import twoNamesOneRoomStill from "./cpp-11-figures/two-names-one-room.svg";
+
+## Introduction
+
+Our hero has bought two bad potions so far. The one in [](post:cpp-7) healed only a copy, and the one in [](post:cpp-10) healed a different variable with the same name.
+
+In [](post:cpp-10) we also saw the reason. A function gets rooms of its own in the dungeon of memory. It puts a copy of our value there, and when it ends, it gives the rooms back.
+
+But sometimes we want a function to change *our* variable. In this article, we will learn how to do this with *references*. We will also use them to save a lot of time, because copying can be expensive.
+
+## A Second Name
+
+A *reference* is a second name for a variable that already exists. We create it with the sign `&` after the type:
+
+```cpp
+#include <print>
+
+int main()
+{
+    int health {30};
+    int& patient {health}; // another name for health
+
+    patient += 5;
+    std::println("{} {}", health, patient);
+
+    health -= 15;
+    std::println("{} {}", health, patient);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+35 35
+20 20
+```
+
+There is only one `int` in this program. It has one room in memory, but there are two signs at the door:
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoNamesOneRoomStill.src} />
+  <img
+    src={twoNamesOneRoom.src}
+    alt="A room of the dungeon with the number 30 and two signs, health and patient. After patient += 5 the number is 35. After health -= 15 it is 20"
+    width={twoNamesOneRoom.width}
+    height={twoNamesOneRoom.height}
+  />
+</picture>
+
+*Figure. One variable with two names.*
+
+Whatever we do with `patient`, we do with `health`, and the other way round. This isn't a copy that is updated from time to time. It *is* the same variable.
+
+We read `int&` as "reference to an `int`". Some people write `int &patient` instead. For the compiler it's the same.
+
+### Two Rules
+
+**A reference needs a variable from the beginning.** A name without a thing makes no sense, so this doesn't compile:
+
+```cpp
+int& patient; // error: declared as reference but not initialized
+```
+
+**A reference stays with its variable for ever.** What happens here?
+
+```cpp
+int hero {30};
+int troll {12};
+
+int& patient {hero};
+patient = troll;
+```
+
+It looks as if `patient` now belongs to the troll. But it doesn't! Since `patient` is another name for `hero`, the last line means `hero = troll;`. So the hero has only 12 health left, and `patient` is still the hero.
+
+## The Potion Works
+
+Now we can repair the potion. The parameter becomes a reference:
+
+```cpp
+#include <print>
+
+void heal(int& health)
+{
+    health += 5;
+}
+
+int main()
+{
+    int hero {10};
+
+    heal(hero);
+    std::println("{}", hero);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+15
+```
+
+Finally! With the call `heal(hero)`, the parameter `health` becomes a second name for `hero`. The function doesn't get a copy any more. It works directly in our room. This is called *pass by reference*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theCopyOrTheHeroStill.src} />
+  <img
+    src={theCopyOrTheHero.src}
+    alt="On the left a potion heals a pale copy of a knight, and the health bar of the real one stays low. On the right, with a reference, the potion heals the knight himself"
+    width={theCopyOrTheHero.width}
+    height={theCopyOrTheHero.height}
+  />
+</picture>
+
+*Figure. The same potion without and with a reference.*
+
+The two versions differ in a single character. Without `&`, the function gets the *value*. With `&`, it gets the *variable*.
+
+This also means that we need a real variable for the call. With `heal(30)` we get an error, because the number 30 has no room that could be changed:
+
+```text
+error: cannot bind non-const lvalue reference of type 'int&' to an rvalue of type 'int'
+```
+
+This message looks frightening, and you will see it often. An *rvalue* is a value without a permanent place, such as `30` or `hero + 5`. So the compiler wants to say: *you want to change this, but nobody could ever see the change.*
+
+### Swapping Two Things
+
+Some functions are only possible with references. Two heroes want to exchange what they carry:
+
+```cpp
+#include <print>
+#include <string>
+
+void swap_things(std::string& a, std::string& b)
+{
+    std::string old_a {a};
+    a = b;
+    b = old_a;
+}
+
+int main()
+{
+    std::string knight {"sword"};
+    std::string wizard {"potion"};
+
+    swap_things(knight, wizard);
+    std::println("The knight has a {}, and the wizard has a {}.", knight, wizard);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+The knight has a potion, and the wizard has a sword.
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={swappingTwoThingsStill.src} />
+  <img
+    src={swappingTwoThings.src}
+    alt="Three places with the names a, old_a and b. The sword goes from a to old_a, the potion goes from b to a, and then the sword goes from old_a to b"
+    width={swappingTwoThings.width}
+    height={swappingTwoThings.height}
+  />
+</picture>
+
+*Figure. Three steps, and nothing gets lost.*
+
+A `return` could only give back one value. With references, the function changes both variables.
+
+Why do we need `old_a`? After `a = b;`, the old value of `a` is lost. So we have to put it somewhere else first. This is such a common task that the standard library has a function for it, `std::swap(a, b)`, in the header `<utility>`.
+
+## Looking Without Carrying
+
+There is a second reason for references. Look at this function:
+
+```cpp
+int highest(std::vector<int> scores)
+```
+
+It gets its vector by value, so with every call *all* the elements are copied. For ten scores this doesn't matter. But for a million scores, the computer copies four million bytes, only to look at them once and throw them away.
+
+We could write `std::vector<int>& scores`. Then nothing is copied. But now the function could change our scores, and nobody who reads the call `highest(scores)` could be sure that it doesn't.
+
+The solution is a promise with the word `const`:
+
+```cpp
+#include <print>
+#include <vector>
+
+int highest(const std::vector<int>& scores)
+{
+    int best {scores[0]};
+
+    for (int score : scores) {
+        if (score > best) {
+            best = score;
+        }
+    }
+
+    return best;
+}
+
+int main()
+{
+    std::vector<int> scores {12, 7, 25, 18};
+
+    std::println("{}", highest(scores));
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+25
+```
+
+We read `const std::vector<int>&` as "a reference for reading only". It is a second name for our vector, but under this name nobody can change it.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onlyLookingStill.src} />
+  <img
+    src={onlyLooking.src}
+    alt="At the top, a long row of numbers is copied one by one into a second row. At the bottom, a single arrow leads to the row of numbers, with the words I am only looking"
+    width={onlyLooking.width}
+    height={onlyLooking.height}
+  />
+</picture>
+
+*Figure. A copy and a const reference.*
+
+How much does it save? We passed a vector with a million numbers to a function that only looks at the first one. With a copy, a call took about 0.3 milliseconds. With the reference, it took about 2 *nano*seconds. That is more than a hundred thousand times faster.
+
+The compiler watches over our promise. If the function tries to change something, we get an error. For example, for `const int& x` the line `x += 5;` gives
+
+```text
+error: assignment of read-only reference 'x'
+```
+
+And because nothing can be changed, a `const` reference also accepts values without a room of their own. A function with the parameter `const std::string& name` can be called with `"Claire"`.
+
+## Which One Should We Use?
+
+| We want to ... | Parameter | Example |
+|:--|:--|:--|
+| read something small | by value | `int health` |
+| read something large | by `const` reference | `const std::string& name` |
+| change the variable of the caller | by reference | `int& health` |
+
+Small are all types such as `int`, `double`, `bool` and `char`. For them a copy is as fast as a reference, so we simply take the value. Large are strings, vectors, and most of the types that we will write ourselves.
+
+In [](post:cpp-9) we wrote `void print_bar(std::string name, int health, int maximum);`. Now we know that `const std::string& name` would be better.
+
+What about functions that calculate something new? They should still use `return`. The line `health = healed(health);` shows clearly that `health` changes. In `heal(health);` we only see it if we know the function. So use a reference for changes when it makes the program simpler, and give the function a name that tells what it does.
+
+## References In Loops
+
+In [](post:cpp-8) we saw that the variable in a range-based `for` loop is a copy. Now we can change this too. A wizard throws a fireball at four trolls, and each of them loses 10 health:
+
+```cpp
+#include <print>
+#include <vector>
+
+int main()
+{
+    std::vector<int> trolls {30, 12, 25, 8};
+
+    for (int& troll : trolls) {
+        troll -= 10;
+        if (troll < 0) {
+            troll = 0;
+        }
+    }
+
+    for (int troll : trolls) {
+        std::print("{} ", troll);
+    }
+    std::println("");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+20 2 15 0 
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aFireballForEverybodyStill.src} />
+  <img
+    src={aFireballForEverybody.src}
+    alt="Two rows with four trolls that have 30, 12, 25 and 8 health. A flame falls on one after the other. In the row with int troll nothing changes. In the row with int& troll they have 20, 2, 15 and 0 afterwards"
+    width={aFireballForEverybody.width}
+    height={aFireballForEverybody.height}
+  />
+</picture>
+
+*Figure. The loop without and with a reference.*
+
+Without the `&` in the first loop, the fireball would only hit copies, and the trolls would laugh at us.
+
+If the elements are large and we only want to read them, we use a `const` reference here as well, for example `for (const std::string& name : names)`.
+
+## Giving Back A Reference
+
+A function can also *return* a reference. Then we don't get a value but a variable, and we can change it:
+
+```cpp
+#include <print>
+#include <vector>
+
+int& weakest(std::vector<int>& trolls)
+{
+    std::size_t best {0};
+
+    for (std::size_t i {1}; i < trolls.size(); ++i) {
+        if (trolls[i] < trolls[best]) {
+            best = i;
+        }
+    }
+
+    return trolls[best];
+}
+
+int main()
+{
+    std::vector<int> trolls {30, 12, 25};
+
+    weakest(trolls) = 0;
+
+    for (int troll : trolls) {
+        std::print("{} ", troll);
+    }
+    std::println("");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+30 0 25 
+```
+
+A function call on the *left* side of `=` looks strange at first. But `weakest(trolls)` is just another name for the element with the 12, so we can give it a new value. We have already used this many times: `trolls[1] = 0;` works in the same way.
+
+### A Name For Something That Is Gone
+
+One thing is dangerous. Never return a reference to a local variable:
+
+```cpp
+const int& purse()
+{
+    int gold {5};
+    return gold; // wrong!
+}
+```
+
+The variable `gold` dies at the closing brace. What we get is a name for a room that doesn't belong to us any more. Who knows what will be in it the next time we look? The compiler warns us:
+
+```text
+warning: reference to local variable 'gold' returned [-Wreturn-local-addr]
+```
+
+This is called a *dangling reference*. The rule is: a reference must not live longer than its variable. In `weakest` everything is fine, because the vector belongs to `main()` and is still there after the call.
+
+## Putting Everything Together
+
+Let's fight against several trolls at once. The hero has a potion that can be drunk only once, so the function needs to change *two* variables, the health and the potion:
+
+```cpp
+#include <print>
+#include <string>
+#include <vector>
+
+void hit(int& health, int damage)
+{
+    health -= damage;
+    if (health < 0) {
+        health = 0;
+    }
+}
+
+void drink(int& health, bool& has_potion)
+{
+    if (!has_potion) {
+        return;
+    }
+
+    health += 20;
+    has_potion = false;
+    std::println("The hero drinks the potion.");
+}
+
+int count_alive(const std::vector<int>& monsters)
+{
+    int alive {0};
+    for (int monster : monsters) {
+        if (monster > 0) {
+            ++alive;
+        }
+    }
+
+    return alive;
+}
+
+void print_state(const std::string& name, int health, const std::vector<int>& monsters)
+{
+    std::println("{}: {} health, trolls alive: {}", name, health, count_alive(monsters));
+}
+
+int main()
+{
+    const std::string name {"Claire"};
+    int health {30};
+    bool has_potion {true};
+    std::vector<int> trolls {12, 20, 8};
+
+    while (health > 0 && count_alive(trolls) > 0) {
+        print_state(name, health, trolls);
+
+        // the hero swings the sword and hits everybody
+        for (int& troll : trolls) {
+            hit(troll, 6);
+        }
+
+        // each troll that is still alive hits back
+        hit(health, 5 * count_alive(trolls));
+
+        if (health < 15) {
+            drink(health, has_potion);
+        }
+    }
+
+    print_state(name, health, trolls);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Claire: 30 health, trolls alive: 3
+Claire: 15 health, trolls alive: 3
+The hero drinks the potion.
+Claire: 30 health, trolls alive: 1
+Claire: 25 health, trolls alive: 1
+Claire: 25 health, trolls alive: 0
+```
+
+Look at the first lines of the functions. We can see at once who may change something: `hit` changes the health, `drink` changes the health and the potion, and the other two functions only look.
+
+## A Few Things To Remember
+
+- A reference is a second name, not a copy.
+- It needs a variable from the beginning and stays with it for ever.
+- Small things by value, large things by `const` reference, and `&` without `const` only if the function should change something.
+- To change the elements in a range-based loop, write `for (int& x : v)`.
+- Never return a reference to a local variable.
+
+## Summary
+
+In this article, we learned how to give a variable a second name:
+
+- `int& b {a};` makes `b` another name for `a`.
+- With a reference as a parameter, a function can change the variable of the caller.
+- With a `const` reference, a function can read something large without copying it.
+- Functions can return references, as long as the variable is still alive afterwards.
+
+## Outlook
+
+A reference is comfortable, but it is also a little stubborn. It always needs a variable, and it can never change to another one. What if our hero wants to aim at one monster, and then at a different one? Or at nobody at all?
+
+For this we need something that we can point where we like: the number of a room, written on a piece of paper. In the next part we will meet the famous, and feared, *pointers*.
+
+## Exercises
+
+:::exercise
+What does this program print?
+
+```cpp
+int a {1};
+int b {2};
+int& r {a};
+r = b;
+++r;
+std::println("{} {} {}", a, b, r);
+```
+:::
+
+:::exercise
+Which kind of parameter would you use? (a) A function that says whether a number is even. (b) A function that counts the letters of a text. (c) A function that doubles all numbers in a vector. (d) A function that calculates the average of a vector.
+:::
+
+:::exercise
+Write a function `void sort_two(int& a, int& b)`. After it, `a` should not be larger than `b`. Then write `sort_three` with three parameters, and use `sort_two` for it.
+:::
+
+:::exercise
+Write a function `bool buy(int& gold, std::vector<std::string>& backpack, const std::string& thing, int price)`. If there is enough gold, the thing goes into the backpack, the price is paid, and the function returns `true`. Otherwise nothing changes.
+:::
+
+:::exercise
+Why does this function not work, and which single character is missing?
+
+```cpp
+void double_all(std::vector<int>& numbers)
+{
+    for (int n : numbers) {
+        n *= 2;
+    }
+}
+```
+:::
+
+:::exercise
+What happens if we call `swap_things(knight, knight)`? Go through the three lines one by one.
+:::
+
+:::exercise
+In our battle, the hero hits every troll. Change the program so that only the weakest troll that is still alive is hit, but with 12 damage. Can you use a function that returns a reference?
+:::
