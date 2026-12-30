@@ -1,10 +1,10 @@
 ---
 title: "Linear Algebra - 0"
-subtitle: "Vectors as Arrows"
+subtitle: "What Is Linear?"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-20T22:00:00+02:00
-modDatetime: 2026-12-20T22:00:00+02:00
-description: "Geometric vectors: arrows in the plane and in space, and the rules that lead to the definition of a vector space."
+modDatetime: 2026-12-30T20:20:00+02:00
+description: "A tour in pictures: arrows and waves, eight rules, directions that do not turn, and the Fibonacci numbers."
 tags:
   - mathematics
   - linear-algebra
@@ -12,152 +12,490 @@ featured: false
 draft: false
 ---
 
+import twoWaves from "./linear-algebra-0-figures/two-waves-moving.svg";
+import twoWavesStill from "./linear-algebra-0-figures/two-waves.svg";
+import oneVector from "./linear-algebra-0-figures/one-vector-moving.svg";
+import oneVectorStill from "./linear-algebra-0-figures/one-vector.svg";
+import twoWaysOneGoal from "./linear-algebra-0-figures/two-ways-one-goal-moving.svg";
+import twoWaysOneGoalStill from "./linear-algebra-0-figures/two-ways-one-goal.svg";
+import longerShorterBackwards from "./linear-algebra-0-figures/longer-shorter-backwards-moving.svg";
+import longerShorterBackwardsStill from "./linear-algebra-0-figures/longer-shorter-backwards.svg";
+import threeArrows from "./linear-algebra-0-figures/three-arrows-moving.svg";
+import threeArrowsStill from "./linear-algebra-0-figures/three-arrows.svg";
+import theParallelogramGrows from "./linear-algebra-0-figures/the-parallelogram-grows-moving.svg";
+import theParallelogramGrowsStill from "./linear-algebra-0-figures/the-parallelogram-grows.svg";
+import twoLines from "./linear-algebra-0-figures/two-lines-moving.svg";
+import twoLinesStill from "./linear-algebra-0-figures/two-lines.svg";
+import aPlaneFromTwoArrows from "./linear-algebra-0-figures/a-plane-from-two-arrows-moving.svg";
+import aPlaneFromTwoArrowsStill from "./linear-algebra-0-figures/a-plane-from-two-arrows.svg";
+import anArrowAndAWave from "./linear-algebra-0-figures/an-arrow-and-a-wave-moving.svg";
+import anArrowAndAWaveStill from "./linear-algebra-0-figures/an-arrow-and-a-wave.svg";
+import aLinearMap from "./linear-algebra-0-figures/a-linear-map-moving.svg";
+import aLinearMapStill from "./linear-algebra-0-figures/a-linear-map.svg";
+import twoSpecialDirections from "./linear-algebra-0-figures/two-special-directions-moving.svg";
+import twoSpecialDirectionsStill from "./linear-algebra-0-figures/two-special-directions.svg";
+import fibonacciNumbers from "./linear-algebra-0-figures/fibonacci-numbers-moving.svg";
+import fibonacciNumbersStill from "./linear-algebra-0-figures/fibonacci-numbers.svg";
+import whichLineFitsBest from "./linear-algebra-0-figures/which-line-fits-best-moving.svg";
+import whichLineFitsBestStill from "./linear-algebra-0-figures/which-line-fits-best.svg";
+import twiceTheArea from "./linear-algebra-0-figures/twice-the-area-moving.svg";
+import twiceTheAreaStill from "./linear-algebra-0-figures/twice-the-area.svg";
+
 ## Introduction
 
-This is the first post in a series on linear algebra, at roughly the level of Axler's *Linear Algebra Done Right*, Friedberg, Insel and Spence's *Linear Algebra*, and Treil's *Linear Algebra Done Wrong*. We will mostly follow Axler's order of topics, working over an arbitrary field wherever possible.
+This post opens a series on linear algebra. The main reference is Axler's *Linear Algebra Done Right* [[Axl24]](#axl24), and we will mostly follow its order. Two other good books are *Linear Algebra* by Friedberg, Insel and Spence [[FIS19]](#fis19) and Treil's *Linear Algebra Done Wrong* [[Tre24]](#tre24). The books of Axler and Treil are freely available on the homepages of the authors.
 
-Before giving any abstract definitions, this post looks at the objects that motivate them: vectors as arrows in the plane and in space. Everything here is informal. The goal is to see where the axioms of a vector space come from, so that when we state them in [](post:linear-algebra-1) they look like a list of facts we already know rather than an arbitrary list of rules.
+In this post there are no definitions and no proofs. We look at pictures, we collect a few rules, and we visit the places to which the series will lead us. The serious work starts in [](post:linear-algebra-1).
+
+But first, what does the word *linear* mean? Let us throw two stones into the water.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoWavesStill.src} />
+  <img
+    src={twoWaves.src}
+    alt="Three ropes. On the first one a wave runs to the right, on the second one a wave runs to the left, and on the third one both waves run through each other. In the middle a point shows on each rope the height at this place"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two waves run through each other.*
+
+The first stone makes a wave, and the second stone makes a wave. What happens where they meet? The surprising answer is: nothing complicated. At every place and at every time, the two heights are simply added. The waves run through each other, and afterwards each of them continues as if the other one had never been there. (For real water this is only true if the waves are small.)
+
+This is the idea of the whole series. A situation is *linear* if
+
+- two causes together have the sum of the two effects, and
+- a cause that is three times as strong has an effect that is three times as strong.
+
+> If we understand the simple pieces, then we understand everything that we can build from them.
+
+This is why linear problems are the ones that we can really solve. And this is why mathematicians and physicists are so happy when a difficult problem turns out to be linear, at least approximately.
+
+To speak about sums and multiples, we need things that we can *add* and *scale*. We begin with the oldest ones.
 
 ## Arrows
 
-A **geometric vector** in the plane (or in space) is a directed line segment, an arrow, determined by two pieces of data: a *length* and a *direction*. Displacements, velocities and forces are the standard physical examples: "move 3 metres north-east" or "push with 10 newtons straight down".
+A *vector* in the plane or in space is an arrow. It has a length and a direction, and nothing else. For example, "go three metres to the north-east" is a vector, and so is the speed of a ship together with its direction, or the force with which we push a table.
 
-The important convention is that an arrow does not remember where it starts. Two arrows with the same length and the same direction represent the *same* vector, wherever they are drawn.
+The important point is that an arrow does not remember where it starts.
 
-![Three parallel arrows of equal length labelled v, and a fourth arrow w pointing in a different direction](./linear-algebra-0-figures/geometric-vectors-arrows.svg)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneVectorStill.src} />
+  <img
+    src={oneVector.src}
+    alt="An arrow slides over a grid without turning and stops at four places. Dashed lines show three steps to the right and two steps up at each place"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
 
-*Figure. The three orange arrows are all the same vector $v$. The blue arrow $w$ is a different vector.*
+*Figure. An arrow at four places.*
 
-Because of this, we can always slide a vector so that it starts at a fixed point $O$, the origin. Its tip is then a point, and conversely every point $P$ determines the vector $\overrightarrow{OP}$. If we also choose coordinate axes, each vector in the plane gets coordinates $(a, b)$, and each vector in space gets coordinates $(a, b, c)$.
+Two arrows with the same length and the same direction are the *same* vector, wherever we draw them. So the picture shows only one vector.
 
-Note that the coordinates depend on the choice of axes, but the arrow does not. This distinction between a vector and its coordinates comes back later in the series, when we discuss bases and change of basis.
+Because of this, we can always move an arrow such that it starts at a fixed point, the origin. Then its tip is a point, and every point is the tip of exactly one arrow. If we also choose two axes, then we can describe the arrow by two numbers. In the picture these are $(3, 2),$ because we go three steps to the right and two steps up. In space we need three numbers.
 
-## Adding Vectors
+But we should be careful. If somebody else chooses other axes, then he gets other numbers for the same arrow. The arrow is there before the numbers. This will be important when we speak about bases in [](post:linear-algebra-4).
 
-To add $u$ and $v$, put the tail of $v$ at the tip of $u$. The sum $u + v$ is the arrow from the tail of $u$ to the tip of $v$. Equivalently, draw $u$ and $v$ from the same point and complete the parallelogram: $u + v$ is its diagonal. This is the **parallelogram law**, and it is exactly how forces acting on an object combine.
+## Adding Arrows
 
-![Parallelogram with sides u and v starting at O, and the diagonal u + v](./linear-algebra-0-figures/geometric-vectors-parallelogram.svg)
+How do we add two arrows $u$ and $v?$ We first go along $u$ and then along $v.$ The arrow from the start to the end is $u + v.$
 
-*Figure. The parallelogram law. Going along $u$ then $v$, or along $v$ then $u$, ends at the same point.*
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoWaysOneGoalStill.src} />
+  <img
+    src={twoWaysOneGoal.src}
+    alt="A parallelogram with the sides u and v. One point walks along u and then along v, another one along v and then along u. They meet at the opposite corner, and then the diagonal u plus v appears"
+    width="720"
+    height="324"
+    loading="lazy"
+  />
+</picture>
 
-In coordinates, addition is done componentwise:
+*Figure. The sum of two arrows.*
 
-$$
-(a_1, a_2) + (b_1, b_2) = (a_1 + b_1,\, a_2 + b_2).
-$$
+We can also go along $v$ first and then along $u.$ We take another way, but we arrive at the same place. The two ways form a parallelogram, and $u + v$ is its diagonal.
 
-## Scaling Vectors
+This is not only a nice definition. It is what nature does. Suppose that a boat steers straight across a river, and at the same time the river carries it along. Then the boat moves along the diagonal. Two people who pull a sledge with two ropes know this rule as well.
 
-Given a real number $t$ and a vector $v$, the **scalar multiple** $tv$ is the vector whose length is $|t|$ times the length of $v$. It points in the same direction as $v$ if $t > 0$ and in the opposite direction if $t < 0$, and $0v$ is the zero vector.
-
-![Arrows v, 2v, one half v and minus v, all parallel](./linear-algebra-0-figures/geometric-vectors-scaling.svg)
-
-*Figure. Scalar multiples of $v$. Multiplying by $2$ doubles the length, by $\tfrac12$ halves it, and by $-1$ reverses the direction.*
-
-In coordinates, $t(a_1, a_2) = (ta_1, ta_2)$.
-
-## The Rules
-
-The two operations satisfy the following rules, for all vectors $u, v, w$ and all real numbers $a, b$:
-
-1. $u + v = v + u$.
-2. $(u + v) + w = u + (v + w)$.
-3. There is a vector $0$ with $v + 0 = v$ for every $v$.
-4. For every $v$ there is a vector $-v$ with $v + (-v) = 0$.
-5. $1v = v$.
-6. $(ab)v = a(bv)$.
-7. $a(u + v) = au + av$.
-8. $(a + b)v = av + bv$.
-
-Each rule has a geometric reason:
-
-- **Rule 1** is the parallelogram law ([](#figure-geometric-vectors-parallelogram)). The two routes around the parallelogram end at the same corner.
-- **Rule 2** says that when we place three arrows tip to tail, the arrow from start to finish doesn't depend on how we group them. That is why we can write $u + v + w$ without brackets ([](#figure-geometric-vectors-associativity)).
-- **Rule 3**: the zero vector is the arrow of length zero, a single point.
-- **Rule 4**: $-v$ is $v$ with its direction reversed. Going along $v$ and then back along $-v$ returns to the start.
-- **Rules 5 and 6** say that stretching by $b$ and then by $a$ is the same as stretching by $ab$, and that stretching by $1$ does nothing.
-- **Rule 7** says that scaling a whole parallelogram by $a$ gives the parallelogram on $au$ and $av$. This is similar triangles.
-- **Rule 8** says that placing $av$ and $bv$ tip to tail along the same line gives $(a + b)v$.
-
-![Three arrows u, v, w placed tip to tail, with the partial sums u + v and v + w dashed and the total u + v + w](./linear-algebra-0-figures/geometric-vectors-associativity.svg)
-
-*Figure. Associativity. Whether we first form $u + v$ and then add $w$, or first form $v + w$ and then add it to $u$, the result is the same arrow $u + v + w$.*
-
-In coordinates, each rule reduces to a property of real numbers. For example, Rule 7 in the plane is
+With numbers, the addition is very easy. We add the steps to the right, and we add the steps up:
 
 $$
-a\big((u_1, u_2) + (v_1, v_2)\big) = (a(u_1 + v_1),\, a(u_2 + v_2)) = (au_1 + av_1,\, au_2 + av_2) = a(u_1, u_2) + a(v_1, v_2),
+(a_1, a_2) + (b_1, b_2) = (a_1 + b_1, a_2 + b_2).
 $$
 
-which is just the distributive law in $\mathbb{R}$, used once in each coordinate.
+## Scaling Arrows
 
-These eight rules will become the axioms of a vector space in [](post:linear-algebra-1).
+We can also make an arrow longer or shorter. For a real number $t$ and a vector $v,$ the vector $tv$ is $\lvert t \rvert$ times as long as $v.$ It has the same direction if $t$ is positive, and the opposite direction if $t$ is negative.
 
-## Lines and Planes Through the Origin
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={longerShorterBackwardsStill.src} />
+  <img
+    src={longerShorterBackwards.src}
+    alt="An arrow on a line becomes twice as long, then half as long, then it points in the opposite direction, and then it becomes twice as long in the opposite direction"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
 
-Addition and scaling are already enough to describe the most basic geometric objects.
+*Figure. Multiples of one arrow.*
 
-**Lines.** If $v \neq 0$, the set of all multiples of $v$,
-
-$$
-\{\, tv : t \in \mathbb{R} \,\},
-$$
-
-is the line through the origin in the direction of $v$. Translating it by a vector $p$ gives the line $\{\, p + tv : t \in \mathbb{R} \,\}$ through the tip of $p$, parallel to the first.
-
-![A line through the origin made of multiples of v, and a parallel dashed line through the point p](./linear-algebra-0-figures/geometric-vectors-lines.svg)
-
-*Figure. The line through $O$ in the direction of $v$, and the parallel line through $p$.*
-
-**Planes.** If $u$ and $v$ are vectors in space that are not parallel, then
+For $t = 0$ we get an arrow of length zero. This is the *zero vector* $0,$ which consists of a single point. In coordinates we have
 
 $$
-\{\, su + tv : s, t \in \mathbb{R} \,\}
+t(a_1, a_2) = (ta_1, ta_2).
 $$
 
-is the plane through the origin containing $u$ and $v$. Each point of the plane is reached by going $s$ units along $u$ and then $t$ units along $v$.
+The numbers $t$ are called *scalars*, because they change the scale.
 
-![A plane through the origin in three-dimensional space, containing the vectors u and v and the point su + tv](./linear-algebra-0-figures/geometric-vectors-plane.svg)
+## The Eight Rules
 
-*Figure. The plane spanned by $u$ and $v$. Every point of it has the form $su + tv$.*
+That is all. We can add, and we can scale. Which rules do these two operations satisfy? If we play with arrows for a while, then we find the following ones. They hold for all vectors $u, v, w$ and all real numbers $a, b.$
+
+1. $u + v = v + u.$
+2. $(u + v) + w = u + (v + w).$
+3. There is a vector $0$ with $v + 0 = v$ for every $v.$
+4. For every $v$ there is a vector $-v$ with $v + (-v) = 0.$
+5. $1v = v.$
+6. $(ab)v = a(bv).$
+7. $a(u + v) = au + av.$
+8. $(a + b)v = av + bv.$
+
+For most of them we can see the reason immediately. Rule 1 is the parallelogram with its two ways. In Rule 3, an arrow of length zero does not move us. In Rule 4, we go along $v$ and then the same way back. Rules 5, 6 and 8 only speak about multiples of one arrow, so everything happens on one line. Two rules deserve a picture. Here is Rule 2.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeArrowsStill.src} />
+  <img
+    src={threeArrows.src}
+    alt="Two copies of three arrows u, v and w that are placed one after the other. On the left a dashed arrow replaces u and v, on the right a dashed arrow replaces v and w. Then the same golden arrow from the start to the end appears in both"
+    width="720"
+    height="324"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Rule 2: the brackets do not matter.*
+
+On the left we first replace $u$ and $v$ by one arrow, and on the right we first replace $v$ and $w$ by one arrow. In both cases we go from the same start to the same end. So we can forget the brackets and write $u + v + w.$
+
+And here is Rule 7.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theParallelogramGrowsStill.src} />
+  <img
+    src={theParallelogramGrows.src}
+    alt="A parallelogram with its diagonal grows until all of its sides and the diagonal are twice as long, and then it shrinks again"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Rule 7: the diagonal grows with the sides.*
+
+If we make both sides of the parallelogram $a$ times as long, then we get a larger parallelogram with the same shape. So its diagonal is also $a$ times as long, and it has the same direction.
+
+We can also check the rules with numbers. Then each of them becomes a rule for real numbers that we know from school. For Rule 7 we get
+
+$$
+\begin{aligned}
+&a\big((u_1, u_2) + (v_1, v_2)\big) \\
+&\quad = (au_1 + av_1, au_2 + av_2) \\
+&\quad = a(u_1, u_2) + a(v_1, v_2).
+\end{aligned}
+$$
+
+These eight rules do not look exciting. But nearly everything in this series follows from them.
+
+## Lines And Planes
+
+What can we build with adding and scaling? We take one vector $v \neq 0$ and all of its multiples. They form the line through the origin in the direction of $v.$ If we add a fixed vector $p$ to all of them, then we get a parallel line.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoLinesStill.src} />
+  <img
+    src={twoLines.src}
+    alt="A green line through the origin and a parallel golden line through the tip of an arrow p. On both lines an arrow becomes longer, shorter and negative at the same time"
+    width="720"
+    height="320"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The multiples of $v,$ and the same line moved by $p.$*
+
+There is a difference between these two lines. If we add two vectors on the green line, or if we scale one of them, then we stay on the line. For the golden line this is wrong, and it does not even contain $0.$ A set that we cannot leave by adding and scaling is called a *subspace*. We study such sets in [](post:linear-algebra-2).
+
+Now we take two vectors $u$ and $v$ in space that do not lie on one line. We go $s$ steps along $u$ and then $t$ steps along $v,$ where $s$ and $t$ are arbitrary real numbers.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aPlaneFromTwoArrowsStill.src} />
+  <img
+    src={aPlaneFromTwoArrows.src}
+    alt="A plane in space with a grid and two arrows. A golden point moves over the plane, and dashed lines show how many steps along the first arrow and along the second arrow lead to it"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two arrows reach every point of a plane.*
+
+In this way we reach every point of a plane, and no other point. We say that the plane is the *span* of $u$ and $v.$
 
 :::example
-Consider the plane $x - y + 2z = 0$ in $\mathbb{R}^3$. The vectors $u = (1, 1, 0)$ and $v = (-2, 0, 1)$ both lie in it, and they are not parallel. Every point of the plane can be written as
+Consider the plane $x - y + 2z = 0$ in $\mathbb{R}^3.$ The vectors $u = (1, 1, 0)$ and $v = (-2, 0, 1)$ lie in it. If $(x, y, z)$ is a point of the plane, then $x = y - 2z,$ and so
 
 $$
-s(1, 1, 0) + t(-2, 0, 1) = (s - 2t,\, s,\, t).
+\begin{aligned}
+(x, y, z) &= (y - 2z, y, z) \\
+&= y(1, 1, 0) + z(-2, 0, 1) \\
+&= yu + zv.
+\end{aligned}
 $$
 
-To see this, note that a point $(x, y, z)$ on the plane satisfies $x = y - 2z$, so it equals $(y - 2z, y, z)$, which is the expression above with $s = y$ and $t = z$.
+So every point of the plane has the form $su + tv,$ with $s = y$ and $t = z.$
 :::
 
-A few ideas from later posts are already visible here:
+Here we can already ask some good questions. If $u$ and $v$ lie on one line, then we only get this line, and the second vector was useless. When is a vector useless? A line needs one number, a plane needs two, and space needs three. Is this number always the same, no matter which vectors we choose? The answer is yes, and it is called the *dimension*. The rest of the first chapter is about these questions.
 
-- **Span.** The line and the plane are the sets of all combinations of a few given vectors. This is the *span* of those vectors, covered in [](post:linear-algebra-3).
-- **Independence.** The condition "not parallel" is what makes $u$ and $v$ give a plane instead of collapsing to a line. In general this is *linear independence*.
-- **Dimension.** A line needs one parameter and a plane needs two. Making this count precise is the theory of *dimension*.
-- **Subspaces.** A line or plane *through the origin* is closed under addition and scaling: sums and multiples of vectors in it stay in it. The parallel line $\{\, p + tv \,\}$ is not, since it doesn't even contain $0$. Sets closed under the operations will be called *subspaces*.
+## Not Only Arrows
 
-## Beyond Arrows
+Now comes the step that makes linear algebra so powerful. What else can we add and scale?
 
-Arrows aren't the only objects that can be added and scaled in a way that satisfies the eight rules:
+- *Lists of numbers.* We can add two lists with a hundred numbers place by place. Nobody can draw arrows in a space with a hundred dimensions, but the eight rules are still true.
+- *Polynomials.* The sum of $x^2 + 1$ and $2x - 3$ is $x^2 + 2x - 2.$
+- *Functions.* We add them as we added the waves at the beginning, namely at every place.
+- *Solutions of equations.* If $(x, y, z)$ and $(x', y', z')$ both satisfy $x - y + 2z = 0,$ then their sum satisfies it as well, and so does every multiple. For $x - y + 2z = 1$ this is wrong.
 
-- **Lists of numbers.** $\mathbb{R}^n$, the set of $n$-tuples $(a_1, \dots, a_n)$, with componentwise operations. For $n \geq 4$ there is no picture, but the rules hold exactly as in the plane.
-- **Polynomials.** We can add $x^2 + 1$ and $2x - 3$ to get $x^2 + 2x - 2$, and we can multiply a polynomial by a number.
-- **Functions.** For $f, g : \mathbb{R} \to \mathbb{R}$, define $(f + g)(x) = f(x) + g(x)$ and $(tf)(x) = t f(x)$.
-- **Solutions of homogeneous linear equations.** If $(x, y, z)$ and $(x', y', z')$ both satisfy $x - y + 2z = 0$, so do their sum and every multiple of them. This fails for $x - y + 2z = 1$.
-- **Solutions of linear differential equations.** If $f'' + f = 0$ and $g'' + g = 0$, then $(af + bg)'' + (af + bg) = 0$. So every function $a \sin x + b \cos x$ is a solution.
+The last example has a cousin in analysis. A pendulum that swings only a little is described by the equation $f'' = -f.$ If $f$ and $g$ are solutions, then $f + g$ and $tf$ are solutions, too. One solution is $\sin x,$ and another one is $\cos x.$ So all functions
 
-None of these objects have an obvious length or direction, but almost everything we will prove depends only on the eight rules. That is the reason to abstract. In [](post:linear-algebra-1) we will define a **vector space** as any set with an addition and a scalar multiplication satisfying the eight rules, and then everything we prove applies to all of these examples at once.
+$$
+a \sin x + b \cos x
+$$
 
-Two things are deliberately left out of the definition:
+are solutions, and one can show that there are no other ones. Each of them is given by two numbers $a$ and $b,$ just like an arrow in the plane!
 
-- **Lengths and angles.** Arrows have them, and the dot product measures them, but most of linear algebra doesn't need them. They return as *inner products* in the later part of the series.
-- **The real numbers.** Nothing in the eight rules needs the scalars to be real. They make sense for scalars in $\mathbb{Q}$, $\mathbb{C}$, or a finite field $\mathbb{F}_p$, so in [](post:linear-algebra-1) the scalars will come from an arbitrary field $\mathbb{F}$.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={anArrowAndAWaveStill.src} />
+  <img
+    src={anArrowAndAWave.src}
+    alt="On the left an arrow with the coordinates a and b turns around once. On the right the wave a sin x plus b cos x moves at the same time"
+    width="720"
+    height="326"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Each arrow is a wave, and each wave is an arrow.*
+
+When the arrow turns, the wave moves. The solutions of the equation form a plane, and in this plane $\sin x$ and $\cos x$ play the role of our two axes. It is a plane, although we see no arrows and no points.
+
+> Whatever we prove from the eight rules is true for arrows, for lists, for polynomials and for waves at the same time.
+
+So in the next post we turn the tables. We do not ask what a vector *is.* We call every set in which we can add and scale, and in which the eight rules hold, a *vector space*, and its elements are vectors.
+
+We leave two things aside for now. The first one is *lengths and angles*. The eight rules do not mention them, and we will come surprisingly far without them. They come back in Chapter IV. The second one is the *real numbers*. We could also take scalars from the complex numbers, or from any other set in which we can add, subtract, multiply and divide. Such a set is called a *field*.
+
+## Maps That Respect The Rules
+
+As soon as we have spaces, we want to go from one to the other. We are interested in maps $T$ that respect adding and scaling:
+
+$$
+\begin{aligned}
+T(u + v) &= T(u) + T(v), \\
+T(tv) &= tT(v).
+\end{aligned}
+$$
+
+These are the *linear maps*. The two equations are exactly our two sentences about causes and effects. Rotations are linear maps, and so are reflections and projections. But the derivative is also one, because $(f + g)' = f' + g'$ and $(tf)' = tf'.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aLinearMapStill.src} />
+  <img
+    src={aLinearMap.src}
+    alt="A square grid with a green and a brown arrow is pushed and stretched into a grid of parallelograms, and back. A golden point stays two green steps and one brown step away from the origin"
+    width="720"
+    height="388"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A linear map moves the plane.*
+
+The whole grid moves, but its lines remain straight and parallel. Look at the golden point. At the beginning we reach it with two green steps and one brown step. At the end we still reach it with two green steps and one brown step, only the steps have changed. So we do not have to know where every point goes. It is enough to know where the *two arrows* go!
+
+In the picture these are two arrows with two coordinates each. So the map is given by four numbers, and if we write them in a square, then we have a *matrix*. This is what matrices are: linear maps, written down with numbers. We will see that the strange rule for multiplying two matrices is not strange at all. It only says that we do one map after the other one.
+
+Linear maps are the subject of the second chapter.
+
+## Directions That Do Not Turn
+
+A linear map can move the vectors in a confusing way. How can we understand it? Here is the most beautiful idea of the series. We let the map act on many arrows, and then we look for arrows that *keep their direction*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoSpecialDirectionsStill.src} />
+  <img
+    src={twoSpecialDirections.src}
+    alt="Sixteen arrows of the same length point in all directions. Their circle is stretched into an ellipse. The green arrows turn, and the four golden ones stay on two dashed lines"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A linear map acts on sixteen arrows.*
+
+Nearly all arrows turn. But there are two golden lines on which the arrows only become longer or shorter. On one of them the map multiplies by $2,$ and on the other one by $\frac{1}{2}.$ If we use these two lines as axes, then the confusing map becomes very simple:
+
+$$
+(x, y) \mapsto \big(2x, \tfrac{1}{2}y\big).
+$$
+
+The arrows on such lines are called *eigenvectors*, and the factors are called *eigenvalues*. The German word *eigen* means "own". They are the directions that belong to the map itself, and not to our choice of axes.
+
+What is this good for? Here is an old problem. The Fibonacci numbers are
+
+$$
+0, 1, 1, 2, 3, 5, 8, 13, 21, 34, \ldots,
+$$
+
+and each of them is the sum of the two numbers before it. What is the number at place $1000?$ Must we really add a thousand times?
+
+Let us write two neighbours as a point $(x, y).$ Then the next point is $(y, x + y).$ This is a linear map, and it is always the same one.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fibonacciNumbersStill.src} />
+  <img
+    src={fibonacciNumbers.src}
+    alt="An arrow jumps from the point (0, 1) to (1, 1), (1, 2), (2, 3), (3, 5) and (5, 8). The points come closer to a golden line, and a frame shows the current pair in a table"
+    width="720"
+    height="352"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. From each pair of neighbours to the next one.*
+
+The points come closer and closer to a golden line, and this line is a direction that does not turn. On it, the map multiplies by the *golden ratio*
+
+$$
+\varphi = \frac{1 + \sqrt{5}}{2} = 1.618\ldots
+$$
+
+There is a second line like this, and on it the map multiplies by $\psi = \frac{1 - \sqrt{5}}{2} = -0.618\ldots$ To do the map $n$ times, we only have to take the $n$-th powers of these two numbers. In this way one finds for the number $F_n$ at place $n$ (where $F_0 = 0$) that
+
+$$
+F_n = \frac{\varphi^n - \psi^n}{\sqrt{5}}.
+$$
+
+The formula is full of square roots, but the result is always an integer. We found it because we looked for the right axes. The third chapter asks when a map has enough such directions.
+
+Sometimes it does not. The map $(x, y) \mapsto (x + y, y)$ pushes everything sideways, and only the horizontal arrows keep their direction. And if we rotate the plane by a quarter turn, then no direction survives. We will see that the complex numbers help with the rotation, but not with the sideways push. What we can do in such a case is the subject of Chapter V.
+
+## The Nearest Point
+
+In the fourth chapter we measure lengths and angles again. One reason is the following problem. We have measured something seven times, and we expect that the points lie on a line. But of course they do not. Which line fits best?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whichLineFitsBestStill.src} />
+  <img
+    src={whichLineFitsBest.src}
+    alt="Seven points and a line that tilts up and down. Each point has a square that reaches up or down to the line. A bar on the right shows the area of all squares together, and it is smallest for one position of the line"
+    width="720"
+    height="328"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A line looks for its best position.*
+
+We measure for each point how far the line passes above or below it, and we draw a square with this side. The best line is the one for which all squares together are as small as possible.
+
+This looks like a problem about minimal values, and we could solve it with derivatives. But there is a better picture. The seven measured heights form a list, so they are *one* vector in a space with seven dimensions. The lines that we may choose form a plane in this space. So we look for the point of a plane that is nearest to a given point. And everybody knows how to find it: we go *straight down*, at a right angle to the plane.
+
+This is typical for linear algebra. We draw a picture in three dimensions, we prove it with the rules, and then it is true in seven dimensions or in a million.
+
+## How Much Larger?
+
+At the end of the series we ask how a linear map changes areas and volumes.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twiceTheAreaStill.src} />
+  <img
+    src={twiceTheArea.src}
+    alt="A square is stretched into a parallelogram, and a disc is stretched into an ellipse. The old square and the old disc are still visible inside"
+    width="720"
+    height="328"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The same linear map acts on a square and on a disc.*
+
+The square becomes a parallelogram, and the disc becomes an ellipse. Both areas become twice as large. In fact, this happens for *every* shape: the factor depends only on the map, and not on the shape. This number is called the *determinant* of the map, up to a sign.
+
+In many books, determinants come at the beginning, with a long formula that falls from the sky. We do it like Axler and wait until the last chapter. Then we can say what they are, before we calculate them. And until then we do not need them.
+
+## Summary
+
+- Linear means that two causes together have the sum of their effects, and that a multiple of a cause has the same multiple of the effect.
+- Arrows can be added and scaled, and they satisfy eight rules.
+- Lists, polynomials, functions and solutions of some equations satisfy the same rules. So we can treat them all at once.
+- A linear map respects adding and scaling. We know it completely if we know what it does with a few vectors.
+- To understand a linear map, we look for directions that it does not turn.
+
+The six chapters answer six questions.
+
+| Chapter | Question |
+| --- | --- |
+| I. Vector Spaces | What can we add and scale? |
+| II. Linear Maps | Which maps respect the structure? |
+| III. Eigenvalues and Diagonalisation | When does an operator have a basis of eigenvectors? |
+| IV. Inner Product Spaces | What changes when we can measure lengths and angles? |
+| V. The Jordan Form | What if there are not enough eigenvectors? |
+| VI. Determinants | How does a linear map change volumes? |
+
+## Outlook
+
+In the next post we begin with the first chapter. We say precisely what a field and a vector space are, we go through the examples again, and we see what already follows from the eight rules. For example, why is $0v = 0?$ For arrows this is clear. But from now on we may only use the rules.
 
 ## Exercises
 
-1. Using coordinates, check Rules 2 and 8 for vectors in $\mathbb{R}^2$.
-2. Draw a picture explaining Rule 7 using similar triangles.
-3. Write the plane $2x + y - z = 0$ in the form $\{\, su + tv : s, t \in \mathbb{R} \,\}$.
-4. Show that the set of solutions of $x - y + 2z = 1$ is not closed under addition, but that the difference of two solutions always lies in the plane $x - y + 2z = 0$.
+:::exercise
+Check Rule 2 and Rule 8 for vectors in $\mathbb{R}^2$ with coordinates.
+:::
+
+:::exercise
+Draw a picture for Rule 8 in which $a$ is positive and $b$ is negative.
+:::
+
+:::exercise
+Write the plane $2x + y - z = 0$ in the form $\{su + tv : s, t \in \mathbb{R}\}.$
+:::
+
+:::exercise
+Show that the sum of two solutions of $x - y + 2z = 1$ is never a solution. Show that the *difference* of two solutions always lies in the plane $x - y + 2z = 0.$
+:::
+
+:::exercise
+In school, $f(x) = 2x + 1$ is called a linear function. Is it a linear map in our sense? Which functions $f(x) = ax + b$ are linear maps?
+:::
+
+:::exercise
+Consider the map $T(x, y) = \big(\tfrac{5}{4}x + \tfrac{3}{4}y, \tfrac{3}{4}x + \tfrac{5}{4}y\big).$ Show that $T(1, 1) = 2 \cdot (1, 1)$ and $T(1, -1) = \tfrac{1}{2} \cdot (1, -1).$ (This is the map with the two golden lines.)
+:::
+
+:::exercise
+Let $T(x, y) = (y, x + y)$ be the Fibonacci map. For which numbers $\lambda$ is $T(1, \lambda) = \lambda \cdot (1, \lambda)?$ Then check the formula for $F_n$ for $n = 0, 1, 2.$
+:::
+
+## References
+
+- <span id="axl24">[Axl24]</span> S. Axler, *Linear Algebra Done Right*, 4th edition, Springer, 2024.
+- <span id="fis19">[FIS19]</span> S. H. Friedberg, A. J. Insel and L. E. Spence, *Linear Algebra*, 5th edition, Pearson, 2019.
+- <span id="tre24">[Tre24]</span> S. Treil, *Linear Algebra Done Wrong*, Brown University, 2024.
