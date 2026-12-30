@@ -1,0 +1,517 @@
+---
+title: "C++ Programming - 12"
+subtitle: "Pointers"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-30T17:00:00+02:00
+description: "Pointers in C++: addresses, nullptr, const, and when to use a pointer or a reference."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import askFirst from "./cpp-12-figures/ask-first-moving.svg";
+import askFirstStill from "./cpp-12-figures/ask-first.svg";
+import thePaperOrTheRoom from "./cpp-12-figures/the-paper-or-the-room-moving.svg";
+import thePaperOrTheRoomStill from "./cpp-12-figures/the-paper-or-the-room.svg";
+import aiming from "./cpp-12-figures/aiming-moving.svg";
+import aimingStill from "./cpp-12-figures/aiming.svg";
+import aPieceOfPaper from "./cpp-12-figures/a-piece-of-paper-moving.svg";
+import aPieceOfPaperStill from "./cpp-12-figures/a-piece-of-paper.svg";
+
+## Introduction
+
+Three trolls stand in front of our hero. She aims at the first one, then changes her mind and aims at the third one. When all of them are defeated, she aims at nobody.
+
+How can we write this in C++? A *reference* from [](post:cpp-11) doesn't help. It is a second name for one variable, it stays with it for ever, and there is no reference to nobody.
+
+We need something that can lead us to a variable, and that we can change. This is a *pointer*. Pointers have a bad reputation, but the idea behind them is simple. In this article, we will see what they are, how to use them, and how to avoid the most common mistakes.
+
+## The Number Of A Room
+
+In [](post:cpp-10) we saw that each variable lives in a room of the dungeon of memory, and that each room has a number, its *address*. A pointer is a variable that contains such a number. It's like a piece of paper on which we write: *room 101*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aPieceOfPaperStill.src} />
+  <img
+    src={aPieceOfPaper.src}
+    alt="A map of a dungeon with the rooms 100 to 103. In room 101 there is a troll with 12 health. A piece of paper with the name target gets the number 101, and an arrow leads to the room. A sword follows it, and the troll has 4 health left"
+    width={aPieceOfPaper.width}
+    height={aPieceOfPaper.height}
+  />
+</picture>
+
+*Figure. The pointer leads to the troll.*
+
+```cpp
+#include <print>
+
+int main()
+{
+    int troll {12};
+    int* target {&troll};
+
+    std::println("{}", *target);
+
+    *target -= 8;
+    std::println("{}", troll);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+12
+4
+```
+
+There are three new things in this program:
+
+- `int*` is the type "pointer to an `int`". So `target` is a variable that can hold the address of an `int`.
+- `&troll` is the *address of* `troll`. We ask: in which room do you live?
+- `*target` is *what we find at this address*. We follow the paper, open the door, and are standing in front of `troll`. This is called *dereferencing*.
+
+So `*target` is the variable `troll` itself. We can read it and change it.
+
+### Two Signs With Two Meanings Each
+
+Unfortunately, C++ uses the same signs for different things. It depends on whether they stand in a *declaration*, next to a type, or in front of a variable:
+
+| | in a declaration | in front of a variable |
+|:-:|:--|:--|
+| `*` | `int* p` is a pointer | `*p` means "go there" |
+| `&` | `int& r` is a reference | `&x` means "address of `x`" |
+
+This is the most confusing thing about pointers, and it has nothing to do with the idea itself. After a few days you will read it without thinking.
+
+### What Does An Address Look Like?
+
+If you are curious, you can print one:
+
+```cpp
+std::println("{}", static_cast<void*>(target));
+```
+
+On our computer we got `0x7fff220c7234`. This is a number in the hexadecimal system, which has the digits 0 to 9 and a to f. It is different on every computer, and usually at every start of the program. We never need to know the number itself. It is enough that the pointer knows it.
+
+(We need the `static_cast` because `std::println` doesn't want to print ordinary pointers. Usually it's a mistake: we forgot the `*`.)
+
+## Changing The Target
+
+A pointer is an ordinary variable, so we can give it a new value. Then it leads somewhere else:
+
+```cpp
+#include <print>
+
+int main()
+{
+    int a {12};
+    int b {25};
+    int c {8};
+
+    int* target {&a};
+    *target -= 5;
+
+    target = &c;
+    *target -= 5;
+
+    std::println("{} {} {}", a, b, c);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+7 25 3
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aimingStill.src} />
+  <img
+    src={aiming.src}
+    alt="Three trolls in the rooms 101, 102 and 103. The paper target contains 101, then 103, then 102, and a crosshair jumps to the matching troll. At the end it contains nullptr, and the crosshair disappears"
+    width={aiming.width}
+    height={aiming.height}
+  />
+</picture>
+
+*Figure. One pointer, three targets, and then nobody.*
+
+The line `*target -= 5;` appears twice, but it hits two different trolls.
+
+### The Paper Or The Room?
+
+With a pointer there are always two things that we can change: the *paper* and the *room*. Suppose that `p` and `q` are two pointers.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={thePaperOrTheRoomStill.src} />
+  <img
+    src={thePaperOrTheRoom.src}
+    alt="Two papers p and q lead to the rooms 100 and 101 with the values 30 and 12. On the left, p = q writes the number 101 on the paper p, and both lead to the same room. On the right, *p = *q copies the 12 into room 100"
+    width={thePaperOrTheRoom.width}
+    height={thePaperOrTheRoom.height}
+  />
+</picture>
+
+*Figure. The same letters, but two very different assignments.*
+
+- `p = q;` copies the number on the paper. Now both lead to the same room.
+- `*p = *q;` copies what is *in* the room. Both pointers still lead to where they led before.
+
+Whenever a program with pointers confuses you, ask this question: is it about the paper or the room?
+
+## Pointing At Nobody
+
+What if there is no target? For this there is a special value, `nullptr`, the *null pointer*. It means: this pointer leads nowhere.
+
+```cpp
+int* target {nullptr};
+```
+
+We can't follow such a pointer, of course. This program tries it:
+
+```cpp
+#include <print>
+
+int main()
+{
+    int* target {nullptr};
+
+    *target -= 8; // there is no room!
+    std::println("Hit!");
+
+    return 0;
+}
+```
+
+It compiles, but when we start it, we get something like
+
+```text
+Segmentation fault
+```
+
+The operating system has stopped our program, because it tried to enter a place that doesn't belong to it. This is probably the most famous crash of all. Strictly speaking it is undefined behaviour again, but in practice this program is almost always stopped. This is good luck, because then we notice the mistake at once.
+
+So if a pointer could be `nullptr`, we ask first:
+
+```cpp
+if (target != nullptr) {
+    *target -= 8;
+}
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={askFirstStill.src} />
+  <img
+    src={askFirst.src}
+    alt="A knight stands between two papers and the rooms. The paper with 101 leads to a troll, and a sword may pass. The paper with nullptr leads nowhere, and the sword is sent back"
+    width={askFirst.width}
+    height={askFirst.height}
+  />
+</picture>
+
+*Figure. The question protects us from the crash.*
+
+We may also write `if (target)`, because `nullptr` counts as `false` and every other address as `true`.
+
+And what if we write only `int* target;`, without a value? Then the pointer contains whatever was lying in its room before, as we saw in [](post:cpp-10). It leads to a random place, and no `if` can tell us. So **always give a pointer a value**, and if you don't have one yet, take `nullptr`.
+
+## Pointers And Functions
+
+A function can take a pointer. Then it can change our variable, as with a reference:
+
+```cpp
+#include <print>
+
+void heal(int* health)
+{
+    if (health == nullptr) {
+        return;
+    }
+
+    *health += 5;
+}
+
+int main()
+{
+    int hero {10};
+
+    heal(&hero);
+    std::println("{}", hero);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+15
+```
+
+The function gets a copy again. But it is a copy of the *paper*, and the copy leads to the same room!
+
+In C, which has no references, this is the only way. In C++ a reference is usually nicer here. We don't need the `&` in the call and the `*` in the function, and we don't have to ask for `nullptr`.
+
+### An Answer That May Be "Nobody"
+
+A pointer is really useful when the answer could be "there is none". Which troll is the weakest one that is still alive? If all of them are defeated, there is no such troll:
+
+```cpp
+#include <print>
+#include <vector>
+
+int* weakest_alive(std::vector<int>& trolls)
+{
+    int* weakest {nullptr};
+
+    for (int& troll : trolls) {
+        if (troll <= 0) {
+            continue;
+        }
+        if (weakest == nullptr || troll < *weakest) {
+            weakest = &troll;
+        }
+    }
+
+    return weakest;
+}
+
+int main()
+{
+    std::vector<int> trolls {12, 0, 25, 8};
+
+    int* target {weakest_alive(trolls)};
+
+    if (target != nullptr) {
+        std::println("The weakest one has {} health.", *target);
+    } else {
+        std::println("Nobody is left.");
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+The weakest one has 8 health.
+```
+
+Look at the condition `weakest == nullptr || troll < *weakest`. If `weakest` is `nullptr`, the second part is not evaluated at all, as we learned in [](post:cpp-5). Otherwise the program would crash at the first troll.
+
+Two details matter here. The loop needs the `&` in `int& troll`. Without it, `troll` would be a copy, and we would return the address of something that is gone after the round. And after the call, we shouldn't add new trolls while we still use `target`, because a growing vector may move to another place. Then the number on our paper would be wrong.
+
+## Pointers To Larger Things
+
+If a pointer leads to a string or a vector, we often want to call one of its functions. This needs parentheses, because the dot is stronger than the star. As this is ugly, there is a short form with an arrow:
+
+```cpp
+#include <print>
+#include <string>
+
+int main()
+{
+    std::string name {"Claire"};
+    std::string* p {&name};
+
+    std::println("{}", (*p).size());
+    std::println("{}", p->size()); // the same
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+6
+6
+```
+
+We read `p->size()` as "go where `p` points, and call `size()` there". When we write our own types in the next chapter, we will see this arrow very often.
+
+## Pointers And const
+
+With a pointer, the word `const` can protect two different things. Again it is the question of the paper and the room:
+
+| Declaration | Can we change the room? | Can we change the paper? |
+|:--|:-:|:-:|
+| `int* p` | yes | yes |
+| `const int* p` | no | yes |
+| `int* const p` | yes | no |
+| `const int* const p` | no | no |
+
+There is a trick to remember it: read it from right to left. `const int* p` means "`p` is a pointer to an `int` that is constant". And `int* const p` means "`p` is a constant pointer to an `int`".
+
+By far the most common one is `const int* p`, a pointer for looking only. If a function doesn't change anything, it should take this one. For it, `*p = 5;` gives an error:
+
+```text
+error: assignment of read-only location '* p'
+```
+
+## Pointer Or Reference?
+
+| | Reference | Pointer |
+|:--|:--|:--|
+| What is it? | a second name | a paper with an address |
+| Can it lead to nobody? | no | yes, `nullptr` |
+| Can it change to another variable? | no | yes |
+| How do we use it? | like the variable itself | with `*` and `->` |
+
+The rule is simple. **Take a reference if you can, and a pointer if you must.** We need a pointer if the target may change, or if there may be no target.
+
+A pointer in this article never *owns* anything. It only knows where something is, and somebody else takes care of it. This is a good way to think about it.
+
+## Putting Everything Together
+
+Our hero now always aims at the weakest troll that is still alive, and she stops when there is nobody left:
+
+```cpp
+#include <print>
+#include <vector>
+
+int* weakest_alive(std::vector<int>& trolls)
+{
+    int* weakest {nullptr};
+
+    for (int& troll : trolls) {
+        if (troll > 0 && (weakest == nullptr || troll < *weakest)) {
+            weakest = &troll;
+        }
+    }
+
+    return weakest;
+}
+
+int count_alive(const std::vector<int>& trolls)
+{
+    int alive {0};
+    for (int troll : trolls) {
+        if (troll > 0) {
+            ++alive;
+        }
+    }
+
+    return alive;
+}
+
+int main()
+{
+    std::vector<int> trolls {12, 20, 7};
+    int health {40};
+    int round {1};
+
+    int* target {weakest_alive(trolls)};
+
+    while (target != nullptr && health > 0) {
+        *target -= 9;
+        health -= 3 * count_alive(trolls);
+
+        std::print("Round {}: {} health, trolls:", round, health);
+        for (int troll : trolls) {
+            std::print(" {}", troll > 0 ? troll : 0);
+        }
+        std::println("");
+
+        target = weakest_alive(trolls); // aim again
+        ++round;
+    }
+
+    std::println("{}", health > 0 ? "All trolls are defeated!" : "The trolls win.");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Round 1: 34 health, trolls: 12 20 0
+Round 2: 28 health, trolls: 3 20 0
+Round 3: 25 health, trolls: 0 20 0
+Round 4: 22 health, trolls: 0 11 0
+Round 5: 19 health, trolls: 0 2 0
+Round 6: 19 health, trolls: 0 0 0
+All trolls are defeated!
+```
+
+The loop reads like a sentence: while there is a target and the hero is alive, hit the target and aim again. The `nullptr` at the end is not a mistake. It is the good news that nobody is left.
+
+## A Few Things To Remember
+
+- `&x` is the address of `x`, and `*p` is the thing at the address `p`.
+- Always give a pointer a value, `nullptr` if necessary.
+- Before `*p`, make sure that `p` is not `nullptr`.
+- `p = q;` changes the paper, and `*p = *q;` changes the room.
+- Take a reference if you can, and a pointer if you must.
+
+## Summary
+
+In this article, we learned how to store and use addresses:
+
+- A pointer is a variable that contains the address of another variable.
+- It can be changed, so it can lead to one variable after the other.
+- `nullptr` means that a pointer leads nowhere, and following it usually ends in a crash.
+- `p->size()` is short for `(*p).size()`.
+- `const` can protect the room, the paper, or both.
+
+## Outlook
+
+The numbers of the rooms have a secret that we haven't used yet: the elements of a vector live in rooms *next to each other*. So if we know where the first one is, we can find all the others by counting. In the next part we will look at *arrays*, at rows of rooms, and we will lay the floor of our dungeon with tiles.
+
+And there is a dark question that we have only touched. What if the paper still says *room 101*, but the troll doesn't live there any more?
+
+## Exercises
+
+:::exercise
+What does this program print?
+
+```cpp
+int a {1};
+int b {2};
+int* p {&a};
+int* q {&b};
+*p = *q + 5;
+p = q;
+*p = 10;
+std::println("{} {}", a, b);
+```
+:::
+
+:::exercise
+Which of these lines compile, if we have `int x {3};` and `double y {1.5};`? (a) `int* p {&x};` (b) `int* p {x};` (c) `int* p {&y};` (d) `const int* p {&x};` (e) `int& r {&x};`
+:::
+
+:::exercise
+Write a function `void swap_values(int* a, int* b)` that swaps two values with pointers. Compare it with the version with references. Which one do you like better, and why?
+:::
+
+:::exercise
+Write a function `int* find(std::vector<int>& numbers, int wanted)` that returns a pointer to the first element with the wanted value, or `nullptr` if there is none.
+:::
+
+:::exercise
+A hero can have a companion, but doesn't have to. Write a function `void rest(int& hero, int* companion)` that gives 10 health to the hero, and also to the companion if there is one. Why is the first parameter a reference, and the second one a pointer?
+:::
+
+:::exercise
+Find the two mistakes.
+
+```cpp
+int* target;
+if (target != nullptr) {
+    target -= 8;
+}
+```
+:::
+
+:::exercise
+Let `p` be a pointer to `x`. What are `*&x` and `&*p`? Think first, and then try it.
+:::
