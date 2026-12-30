@@ -1,0 +1,575 @@
+---
+title: "C++ Programming - 22"
+subtitle: "Polymorphism"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-30T23:30:00+02:00
+description: "One line of code, many talents: virtual functions in C++, override, abstract classes, and why a destructor sometimes has to be virtual."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import howDoesTheGhostKnow from "./cpp-22-figures/how-does-the-ghost-know-moving.svg";
+import howDoesTheGhostKnowStill from "./cpp-22-figures/how-does-the-ghost-know.svg";
+import onlyHalfDestroyed from "./cpp-22-figures/only-half-destroyed-moving.svg";
+import onlyHalfDestroyedStill from "./cpp-22-figures/only-half-destroyed.svg";
+import oneLineThreeTalents from "./cpp-22-figures/one-line-three-talents-moving.svg";
+import oneLineThreeTalentsStill from "./cpp-22-figures/one-line-three-talents.svg";
+import anEmptyLineOnThePage from "./cpp-22-figures/an-empty-line-on-the-page-moving.svg";
+import anEmptyLineOnThePageStill from "./cpp-22-figures/an-empty-line-on-the-page.svg";
+import whatAreYou from "./cpp-22-figures/what-are-you-moving.svg";
+import whatAreYouStill from "./cpp-22-figures/what-are-you.svg";
+
+## Introduction
+
+At the end of [](post:cpp-21), a ghost was treated unfairly. A sword goes right through a ghost, so it should lose only half of the damage. But when somebody hit it through a reference to an `Enemy`, it lost everything. The program had forgotten that it was a ghost.
+
+In this article, we repair this with a single word. And then something wonderful happens. We can put all our monsters into one list and say *attack!* to all of them. The troll swings its club, the ghost whispers something terrible, and the chest in the corner turns out to be no chest at all.
+
+This is called *polymorphism*, which is Greek for "many shapes". It is the last big idea of this chapter.
+
+## Ask The Object
+
+The word is `virtual`. We write it in front of the function in the base class. In the derived class, we write `override` after the parentheses:
+
+```cpp
+#include <algorithm>
+#include <print>
+#include <string>
+
+class Enemy
+{
+public:
+    Enemy(const std::string &name, int health)
+        : mName {name}, mHealth {health}
+    {
+    }
+
+    virtual ~Enemy() = default;
+
+    virtual void hit(int damage)
+    {
+        mHealth = std::max(mHealth - damage, 0);
+    }
+
+    int health() const
+    {
+        return mHealth;
+    }
+
+private:
+    std::string mName {};
+    int mHealth {0};
+};
+
+class Ghost : public Enemy
+{
+public:
+    Ghost()
+        : Enemy {"Ghost", 20}
+    {
+    }
+
+    void hit(int damage) override
+    {
+        Enemy::hit(damage / 2);
+    }
+};
+
+void attack(Enemy &enemy)
+{
+    enemy.hit(10);
+}
+
+int main()
+{
+    Ghost first {};
+    Ghost second {};
+
+    first.hit(10);
+    attack(second);
+
+    std::println("{} {}", first.health(), second.health());
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+15 15
+```
+
+Justice at last! Both ghosts have lost only 5 health. The function `attack` hasn't changed at all. It still says `enemy.hit(10);`, and it still knows nothing about ghosts.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whatAreYouStill.src} />
+  <img
+    src={whatAreYou.src}
+    alt="A ghost behind a sign that says Enemy. On the left the compiler reads the sign, calls Enemy::hit, and the ghost has 10 health left. On the right the program asks the ghost what it is, calls Ghost::hit, and it has 15 health left"
+    width={whatAreYou.width}
+    height={whatAreYou.height}
+  />
+</picture>
+
+*Figure. Who decides, the sign or the object?*
+
+What is the difference? Without `virtual`, the *compiler* decides which function is called. It can only read the sign, and on the sign it says `Enemy`. With `virtual`, the decision is made while the *program is running*. It asks the object: *what are you?* And the object answers: *I am a ghost.*
+
+This only happens if we use a reference or a pointer. A copy is always just an enemy, because the ghost has been cut off, as we saw in the last part.
+
+(You have surely noticed the line `virtual ~Enemy() = default;`. We will come to it in a moment.)
+
+### Why override?
+
+The program would also work without the word `override`. But look at this small mistake:
+
+```cpp
+class Ghost : public Enemy
+{
+public:
+    // ...
+    void Hit(int damage) // oops, a capital H
+    {
+        Enemy::hit(damage / 2);
+    }
+};
+```
+
+This is a perfectly correct class. It has a new function `Hit`, and nobody ever calls it. The ghost quietly loses the full damage, and we search for hours. With `override`, we tell the compiler what we *want*: this function replaces one from the base class. If there is no such function, it complains at once:
+
+```text
+error: 'void Ghost::Hit(int)' marked 'override', but does not override
+```
+
+It also finds a wrong parameter or a forgotten `const`. So always write `override`. It costs nothing, and it is a guard who never sleeps.
+
+## An Empty Line On The Page
+
+How does an *enemy* attack? This is a strange question. A troll attacks with a club, and a mimic bites. But an enemy that is nothing else? There is no good answer, and so we shouldn't invent one.
+
+C++ allows us to leave this line empty. We write `= 0` instead of a body:
+
+```cpp
+class Enemy
+{
+public:
+    // ...
+    virtual int attack() = 0;
+};
+```
+
+This means: *every enemy can attack, but I don't know how. Each monster has to say it itself.* Such a function is called *pure virtual*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={anEmptyLineOnThePageStill.src} />
+  <img
+    src={anEmptyLineOnThePage.src}
+    alt="The page Enemy has the functions name and hit, and for attack only an empty line with = 0. The pages of the troll and the mimic fill in the line, with a club and a bite"
+    width={anEmptyLineOnThePage.width}
+    height={anEmptyLineOnThePage.height}
+  />
+</picture>
+
+*Figure. What an abstract class leaves open.*
+
+A class with an empty line is called an *abstract class*. We can't create an object of it, because it isn't complete:
+
+```text
+error: cannot declare variable 'enemy' to be of abstract type 'Enemy'
+```
+
+This is a good thing. Nobody ever meets "an enemy" in the dungeon. One always meets a troll, a ghost or a mimic. And if we write a new monster and forget to say how it attacks, we can't create it, either. The compiler reminds us of the empty line.
+
+We can still use `Enemy &` and `Enemy *` everywhere. They only say: *there is somebody who can do all of this.*
+
+## One List For Everybody
+
+Now we can finally put everybody into one list. A `std::vector<Enemy>` doesn't work, because there the monsters would be cut off. We need pointers. Somebody has to own the monsters, too, and we know from [](post:cpp-20) who does this best:
+
+```cpp
+std::vector<std::unique_ptr<Enemy>> enemies {};
+enemies.push_back(std::make_unique<Troll>());
+enemies.push_back(std::make_unique<Ghost>());
+enemies.push_back(std::make_unique<Mimic>());
+
+for (const std::unique_ptr<Enemy> &enemy : enemies)
+{
+    hero -= enemy->attack();
+}
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneLineThreeTalentsStill.src} />
+  <img
+    src={oneLineThreeTalents.src}
+    alt="Three pointers in a row lead to a troll, a ghost and a chest with teeth. A frame goes from one to the next. The troll swings its club, the ghost whispers, and the chest bites"
+    width={oneLineThreeTalents.width}
+    height={oneLineThreeTalents.height}
+  />
+</picture>
+
+*Figure. The same call, and three different answers.*
+
+This is the third good reason for a `std::unique_ptr` that we promised in [](post:cpp-20): we don't know the exact type. In the list, there are three pointers of the same type and the same size. Behind them there are three very different monsters.
+
+Look at the loop. There is no `if (troll)` and no `switch`. If we add a dragon tomorrow, we write the class `Dragon`, and *this loop doesn't change*. The old code works together with new monsters that didn't exist when it was written. This is the real power of polymorphism.
+
+## The Destructor Must Be Virtual
+
+There is a trap that has caught many people. The list owns our monsters, and it deletes them through a pointer to an `Enemy`. Which destructor is called?
+
+```cpp
+#include <memory>
+#include <print>
+
+class Enemy
+{
+public:
+    ~Enemy()
+    {
+        std::println("The enemy is gone.");
+    }
+};
+
+class Dragon : public Enemy
+{
+public:
+    ~Dragon()
+    {
+        std::println("The fire goes out.");
+    }
+};
+
+int main()
+{
+    std::unique_ptr<Enemy> enemy {std::make_unique<Dragon>()};
+
+    return 0;
+}
+```
+
+On our computer it printed:
+
+```text
+The enemy is gone.
+```
+
+And the fire? It is still burning! The destructor isn't virtual, so the compiler reads the sign again, and there it says `Enemy`. Only the inner part of the dragon is destroyed. If the dragon owned something on the heap, it would be lost. Strictly speaking, this is even undefined behaviour, and the compiler didn't warn us.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onlyHalfDestroyedStill.src} />
+  <img
+    src={onlyHalfDestroyed.src}
+    alt="A dragon that is built around an enemy. On the left only the inner enemy disappears, and the dragon and its fire remain. On the right first the dragon and then the enemy disappears"
+    width={onlyHalfDestroyed.width}
+    height={onlyHalfDestroyed.height}
+  />
+</picture>
+
+*Figure. Two destructors.*
+
+With `virtual ~Enemy()`, the object is asked, as always, and we get what we expect:
+
+```text
+The fire goes out.
+The enemy is gone.
+```
+
+So the rule is: **a class with virtual functions needs a virtual destructor.** If there is nothing to do in it, we write `virtual ~Enemy() = default;`. The destructors of the derived classes are then virtual by themselves.
+
+## How Does The Ghost Know?
+
+How does the program know at run time what is hiding behind a pointer? There is no magic in it. As soon as a class has a virtual function, the compiler builds a small table for it. In this table there is one line for each virtual function, and it says which version belongs to this class. And every object gets one more member, a *hidden pointer* to the table of its class.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={howDoesTheGhostKnowStill.src} />
+  <img
+    src={howDoesTheGhostKnow.src}
+    alt="A ghost with a hidden pointer that leads to a table. In the table, hit leads to Ghost::hit, attack leads to Ghost::attack, and the destructor leads to the one of the ghost"
+    width={howDoesTheGhostKnow.width}
+    height={howDoesTheGhostKnow.height}
+  />
+</picture>
+
+*Figure. The table of all ghosts.*
+
+If we call `enemy.hit(10)`, the program follows the hidden pointer, looks up `hit` in the table, and calls what it finds there. A ghost has the table of the ghosts, and a troll has the table of the trolls.
+
+We can even see the hidden pointer. On our computer, a struct with a `std::string` and an `int` has 40 bytes. With one virtual function it has 48, and with three virtual functions it still has 48. There is one table for the whole class, and only one pointer in each object.
+
+So a virtual call costs one short detour through the table. For monsters this doesn't matter at all. But it is the reason why functions in C++ aren't virtual by themselves. *We only pay for what we use.* This is an old rule of this language.
+
+## Which Monster Are You, Really?
+
+Sometimes we have an `Enemy *` and want to know whether it is a mimic, perhaps because the hero has a lamp that shows hidden mimics. For this there is `dynamic_cast`:
+
+```cpp
+if (Mimic *mimic {dynamic_cast<Mimic *>(enemy.get())})
+{
+    std::println("Careful, this is not a chest!");
+}
+```
+
+If it is a mimic, we get a pointer to it, and otherwise `nullptr`.
+
+Use this rarely. If your program is full of such questions, then the monsters no longer decide themselves, and we are back at the long chains of `if`. Usually a virtual function is the better answer: don't ask what somebody *is*, tell him what to *do*.
+
+### Virtual Function Or switch?
+
+In [](post:cpp-15) we had an `enum class EnemyKind` and a `switch`. This was also a way to treat monsters differently. Which one is better?
+
+| | `enum class` and `switch` | virtual functions |
+|:--|:--|:--|
+| A new monster | every `switch` must change | one new class, and nothing else |
+| A new ability | one new function with a `switch` | every class must change |
+| Good for | a few fixed cases, such as the states of a game | many kinds, and more to come |
+
+Neither of them is wrong. Ask what will grow: the number of *kinds* or the number of *abilities*?
+
+## Putting Everything Together
+
+A troll, a ghost and a chest are waiting in the dungeon. The hero always fights the first one, and after that everybody attacks him:
+
+```cpp
+#include <algorithm>
+#include <memory>
+#include <print>
+#include <string>
+#include <vector>
+
+class Enemy
+{
+public:
+    Enemy(const std::string &name, int health)
+        : mName {name}, mHealth {health}
+    {
+    }
+
+    virtual ~Enemy() = default;
+
+    virtual int attack() = 0; // each monster does it in its own way
+
+    virtual void hit(int damage)
+    {
+        mHealth = std::max(mHealth - damage, 0);
+    }
+
+    const std::string &name() const
+    {
+        return mName;
+    }
+
+    int health() const
+    {
+        return mHealth;
+    }
+
+private:
+    std::string mName {};
+    int mHealth {0};
+};
+
+class Troll : public Enemy
+{
+public:
+    Troll()
+        : Enemy {"Troll", 20}
+    {
+    }
+
+    int attack() override
+    {
+        std::println("  The troll swings its club.");
+        return 4;
+    }
+};
+
+class Ghost : public Enemy
+{
+public:
+    Ghost()
+        : Enemy {"Ghost", 10}
+    {
+    }
+
+    int attack() override
+    {
+        std::println("  The ghost whispers something terrible.");
+        return 2;
+    }
+
+    void hit(int damage) override
+    {
+        Enemy::hit(damage / 2);
+    }
+};
+
+class Mimic : public Enemy
+{
+public:
+    Mimic()
+        : Enemy {"Mimic", 12}
+    {
+    }
+
+    int attack() override
+    {
+        if (mIsHidden)
+        {
+            std::println("  A chest stands in the corner.");
+            return 0;
+        }
+        std::println("  The chest bites!");
+        return 7;
+    }
+
+    void hit(int damage) override
+    {
+        mIsHidden = false;
+        Enemy::hit(damage);
+    }
+
+private:
+    bool mIsHidden {true};
+};
+
+int main()
+{
+    std::vector<std::unique_ptr<Enemy>> enemies {};
+    enemies.push_back(std::make_unique<Troll>());
+    enemies.push_back(std::make_unique<Ghost>());
+    enemies.push_back(std::make_unique<Mimic>());
+
+    int hero {40};
+    int round {1};
+
+    while (!enemies.empty() && hero > 0)
+    {
+        std::println("Round {}, the hero has {} health.", round, hero);
+
+        Enemy &target {*enemies.front()};
+        target.hit(10);
+        std::println("  {} is hit: {} health left.", target.name(), target.health());
+
+        if (target.health() == 0)
+        {
+            enemies.erase(enemies.begin());
+        }
+
+        for (const std::unique_ptr<Enemy> &enemy : enemies)
+        {
+            hero -= enemy->attack();
+        }
+        ++round;
+    }
+
+    std::println("{}", hero > 0 ? "Victory!" : "The monsters win.");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Round 1, the hero has 40 health.
+  Troll is hit: 10 health left.
+  The troll swings its club.
+  The ghost whispers something terrible.
+  A chest stands in the corner.
+Round 2, the hero has 34 health.
+  Troll is hit: 0 health left.
+  The ghost whispers something terrible.
+  A chest stands in the corner.
+Round 3, the hero has 32 health.
+  Ghost is hit: 5 health left.
+  The ghost whispers something terrible.
+  A chest stands in the corner.
+Round 4, the hero has 30 health.
+  Ghost is hit: 0 health left.
+  A chest stands in the corner.
+Round 5, the hero has 30 health.
+  Mimic is hit: 2 health left.
+  The chest bites!
+Round 6, the hero has 23 health.
+  Mimic is hit: 0 health left.
+Victory!
+```
+
+The chest looks harmless for four rounds. Only when somebody hits it, it shows its teeth. The loop in `main()` doesn't know anything about this secret. It just says `attack()`, and the mimic decides what this means.
+
+Also look at how the monsters disappear. We take a defeated one out of the list with `erase`, the smart pointer dies, and the monster dies with it. Because the destructor is virtual, everything is cleaned up.
+
+Try it yourself: write a class `Dragon` with a stronger attack in every third round, and add one line to the list. You won't have to touch anything else.
+
+## A Few Things To Remember
+
+- Write `virtual` in the base class and `override` in the derived ones.
+- Virtual functions need a reference or a pointer. A copy is cut off.
+- If the base class has no good answer, write `= 0`.
+- A class with virtual functions needs a virtual destructor.
+- Keep different monsters in a `std::vector<std::unique_ptr<Enemy>>`.
+- Don't ask what somebody is. Tell him what to do.
+
+## Summary
+
+In this article, we learned how different objects can answer the same call in different ways:
+
+- With `virtual`, the object decides which function is called, and not the type of the reference.
+- `override` protects us from typing errors.
+- An abstract class has at least one empty line and can't have any objects of its own.
+- Old code can work with new classes without any change.
+- Behind it there is a table for each class and a hidden pointer in each object.
+
+## Outlook
+
+This is the end of the third chapter. When it began, our dragon was a number. Now it is a real monster: it looks after its own health, it knows who owns it, and it attacks in its own way. We have built our own types from the first struct to a whole family of classes.
+
+In the next chapter, *The Standard Library*, we look at what others have already built for us, and it is a real treasure chamber. We begin with a question that we have put off for a long time. We write `std::vector<int>` and `std::vector<std::string>`, and even `std::unique_ptr<Enemy>`. How can *one* class work with *every* type? The answer is called *templates*.
+
+## Exercises
+
+:::exercise
+Which function is called in each line? `hit` is virtual, and `name` is not. The class `Ghost` has its own version of both.
+
+```cpp
+Ghost ghost {};
+Enemy &a {ghost};
+Enemy b {ghost};
+
+ghost.hit(5);
+a.hit(5);
+b.hit(5);
+a.name();
+```
+
+(For this exercise, `Enemy` has no pure virtual functions.)
+:::
+
+:::exercise
+Add the dragon to our game. It breathes fire in every third round for 12 damage, and in the other rounds it only bites for 5. Which member does it need?
+:::
+
+:::exercise
+Give the class `Enemy` a virtual function `int gold() const`, which says how many gold coins we find. Normally there are 5, but a mimic has 100. Add up the gold during the battle.
+:::
+
+:::exercise
+Write an abstract class `Item` with the functions `std::string name() const` and `void use(int &health)`. Derive a healing potion, a poisoned potion and a lamp from it. Then put them all into a backpack, and let the hero use one after the other.
+:::
+
+:::exercise
+Remove the word `virtual` in front of `~Enemy()` in our last program. Does the compiler say anything? Give the class `Mimic` a destructor with a message. Do you see it?
+:::
+
+:::exercise
+In our game, the hero always fights the first monster. Write a function that finds the monster with the least health. What should it give back, a `std::unique_ptr<Enemy>`, an `Enemy *` or an `Enemy`? Why?
+:::
+
+:::exercise
+Print the size of an object of each of our classes. Why is a `Mimic` larger than a `Troll`, or isn't it? (*Hint*: the parts of an object sometimes have small gaps between them.)
+:::
