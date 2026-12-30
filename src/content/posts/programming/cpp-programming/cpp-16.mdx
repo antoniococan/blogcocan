@@ -11,6 +11,8 @@ featured: false
 draft: false
 ---
 
+import aSetterThatThinks from "./cpp-16-figures/a-setter-that-thinks-moving.svg";
+import aSetterThatThinksStill from "./cpp-16-figures/a-setter-that-thinks.svg";
 import promiseAndWork from "./cpp-16-figures/promise-and-work-moving.svg";
 import promiseAndWorkStill from "./cpp-16-figures/promise-and-work.svg";
 import oneCounterForAll from "./cpp-16-figures/one-counter-for-all-moving.svg";
@@ -204,11 +206,104 @@ error: passing 'const Enemy' as 'this' argument discards qualifiers
 
 It means: *you have forgotten a `const` after a member function.* So the rule is simple. **Every member function that doesn't change the object gets a `const`.**
 
-### Do We Need A Function For Every Member?
+## Getters And Setters
 
-Some people write two functions for each private member, `health()` to read it and `setHealth()` to change it. But with `setHealth(-1000)` we are back where we started, only with more typing.
+A function such as `health()`, which only reads a private member, is called a *getter*. The counterpart is a *setter*, which gives a member a new value. Let's look at the options menu of our game:
 
-It's better to ask: what should one be able to *do* with an enemy? We can hit it, heal it, and ask whether it is alive. These are the functions we need.
+```cpp
+#include <algorithm>
+#include <print>
+#include <string>
+
+class Settings
+{
+public:
+    int volume() const
+    {
+        return mVolume;
+    }
+
+    void setVolume(int volume)
+    {
+        mVolume = std::clamp(volume, 0, 100);
+    }
+
+    const std::string &playerName() const
+    {
+        return mPlayerName;
+    }
+
+    void setPlayerName(const std::string &playerName)
+    {
+        if (!playerName.empty())
+        {
+            mPlayerName = playerName;
+        }
+    }
+
+private:
+    int mVolume {50};
+    std::string mPlayerName {"Hero"};
+};
+
+int main()
+{
+    Settings settings {};
+
+    settings.setVolume(1000);
+    settings.setPlayerName("Claire");
+    settings.setPlayerName("");
+
+    std::println("{}, volume {}", settings.playerName(), settings.volume());
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Claire, volume 100
+```
+
+Somebody wanted the volume 1000, and he gets 100. The function `std::clamp` from the header `<algorithm>` keeps a value between two limits. And somebody has deleted the name of the player, but the setter doesn't accept an empty name. If the two members were public, nobody would stop such nonsense.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aSetterThatThinksStill.src} />
+  <img
+    src={aSetterThatThinks.src}
+    alt="A slider for the volume between 0 and 100. For setVolume 70 it moves to 70, for 1000 it only moves to 100, and for minus 20 it stops at 0"
+    width={aSetterThatThinks.width}
+    height={aSetterThatThinks.height}
+  />
+</picture>
+
+*Figure. The setter protects its member.*
+
+### What A Getter Looks Like
+
+A getter only reads. So it gets a `const` after the parentheses, as we have just seen. C++ doesn't force us to write it. But without it, nobody could ask for the volume of a `const Settings &`.
+
+What does it give back? This is the same question as for parameters in [](post:cpp-11):
+
+- Small things, such as an `int`, are given back as a copy.
+- For large things, such as a text, we give back a `const` reference. Nothing is copied, and nobody can change the text.
+
+Never leave out the `const` in front of `std::string &`. A plain reference would be the key to our private room, and anybody could write `settings.playerName() = "";`. Fortunately, in a function with a `const` at the end, the compiler doesn't allow it. It says `discards qualifiers` again.
+
+There is one thing to be careful about. The reference leads to a member of the object. When the object dies, the reference is worthless.
+
+### What A Setter Looks Like
+
+A setter changes the object, so it can't be `const`. It usually gives back nothing. It takes small things as a copy and large things as a `const` reference. Later we will see that there is an even better way for texts.
+
+What about the names? In this series, the getter has the name of the thing, `volume()`, and the setter begins with `set`. Many people write `getVolume()` instead. Both are fine, but choose one of them for the whole program.
+
+### Do We Need Them For Every Member?
+
+No! Some people write a getter and a setter for each private member, without thinking about it. But with a `setHealth()` that accepts everything, even `-1000`, we are back where we started, only with more typing.
+
+For the volume, a setter is right. The player really wants to choose this number, and we check it. But nobody chooses the health of a dragon. So it's better to ask: what should one be able to *do* with an enemy? We can hit it, heal it, and ask whether it is alive. The functions `hit()` and `heal()` say what happens in the game, and `setHealth()` doesn't.
 
 ## Beginning With The Right Values
 
@@ -488,7 +583,8 @@ And there is only *one* class for both fighters. The hero drinks a potion, and t
 - After `public:` comes what everybody may use, and after `private:` what belongs to the class alone.
 - Make the data private if there is a rule to protect.
 - Every member function that doesn't change the object gets a `const`.
-- Don't write a `set` function for every member. Ask what the object should be able to do.
+- A getter is `const` and gives back large things as a `const` reference. A setter checks the new value.
+- Don't write a setter for every member. Ask what the object should be able to do.
 - In the source file, write `Enemy::` in front of the name of the function.
 - After the closing brace of a class comes a semicolon.
 
@@ -498,6 +594,7 @@ In this article, we learned how an object can look after itself:
 
 - Member functions belong to an object and are called with the dot.
 - A class hides its data and lets us use them only through its functions.
+- Getters read a private member, and setters change it.
 - The invariant is the rule that a class protects.
 - `static` members belong to the whole class and not to a single object.
 - `struct` and `class` are almost the same, but we use them for different things.
@@ -549,6 +646,10 @@ int main()
 
 :::exercise
 Write a class `Purse`. One can put gold into it, look how much there is, and pay. The function `bool pay(int price)` only works if there is enough gold. Which rule does the class protect?
+:::
+
+:::exercise
+Add the brightness of the screen to the class `Settings`, with a getter and a setter. It lies between 10 and 100. Why wouldn't we allow 0?
 :::
 
 :::exercise
