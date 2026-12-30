@@ -3,8 +3,8 @@ title: "Linear Algebra - 1"
 subtitle: "Vector Spaces"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-20T22:30:00+02:00
-modDatetime: 2026-12-20T22:30:00+02:00
-description: "The definition of a vector space over a field, the basic examples, and the first consequences of the axioms."
+modDatetime: 2026-12-30T20:50:00+02:00
+description: "Fields and vector spaces, many examples from light switches to slide rules, and the first consequences of the axioms."
 tags:
   - mathematics
   - linear-algebra
@@ -12,246 +12,562 @@ featured: false
 draft: false
 ---
 
+import twoClocks from "./linear-algebra-1-figures/two-clocks-moving.svg";
+import twoClocksStill from "./linear-algebra-1-figures/two-clocks.svg";
+import twoOperations from "./linear-algebra-1-figures/two-operations-moving.svg";
+import twoOperationsStill from "./linear-algebra-1-figures/two-operations.svg";
+import fromAListToAFunction from "./linear-algebra-1-figures/from-a-list-to-a-function-moving.svg";
+import fromAListToAFunctionStill from "./linear-algebra-1-figures/from-a-list-to-a-function.svg";
+import aPictureIsAMatrix from "./linear-algebra-1-figures/a-picture-is-a-matrix-moving.svg";
+import aPictureIsAMatrixStill from "./linear-algebra-1-figures/a-picture-is-a-matrix.svg";
+import nineLamps from "./linear-algebra-1-figures/nine-lamps-moving.svg";
+import nineLampsStill from "./linear-algebra-1-figures/nine-lamps.svg";
+import twoPolynomials from "./linear-algebra-1-figures/two-polynomials-moving.svg";
+import twoPolynomialsStill from "./linear-algebra-1-figures/two-polynomials.svg";
+import magicSquares from "./linear-algebra-1-figures/magic-squares-moving.svg";
+import magicSquaresStill from "./linear-algebra-1-figures/magic-squares.svg";
+import realAndComplexMultiples from "./linear-algebra-1-figures/real-and-complex-multiples-moving.svg";
+import realAndComplexMultiplesStill from "./linear-algebra-1-figures/real-and-complex-multiples.svg";
+import aSlideRule from "./linear-algebra-1-figures/a-slide-rule-moving.svg";
+import aSlideRuleStill from "./linear-algebra-1-figures/a-slide-rule.svg";
+import betweenThePoints from "./linear-algebra-1-figures/between-the-points-moving.svg";
+import betweenThePointsStill from "./linear-algebra-1-figures/between-the-points.svg";
+
 ## Introduction
 
-In [](post:linear-algebra-0) we saw that arrows in the plane can be added and scaled, and that these operations satisfy eight rules. We also saw that polynomials, functions and solutions of homogeneous equations satisfy the same rules. In this post we turn those rules into a definition.
+In [](post:linear-algebra-0) we saw that arrows, lists, polynomials and waves have something in common. We can add them and scale them, and the same eight rules hold for all of them. In this post we turn these rules into a definition.
 
-The scalars don't need to be real numbers. All we use about $\mathbb{R}$ is that we can add, subtract, multiply and divide by nonzero elements, so we start by recalling what a field is.
+In this post we do the following:
 
-## Fields
+- We ask which numbers we may use for scaling, and find the definition of a field.
+- We define vector spaces.
+- We collect many examples, some of them rather surprising, and a few things that are not vector spaces.
+- We see what follows from the eight rules alone.
 
-:::definition{title="Field"}
-A **field** is a set $\mathbb{F}$ with two operations, addition $+$ and multiplication $\cdot$, and two distinct elements $0 \neq 1$, such that for all $a, b, c \in \mathbb{F}$:
+This is Section 1B of [[Axl24]](#axl24) and Sections 1.1 and 1.2 of [[FIS19]](#fis19). We use only sets and maps.
 
-1. $a + b = b + a$ and $ab = ba$;
-2. $(a + b) + c = a + (b + c)$ and $(ab)c = a(bc)$;
-3. $a + 0 = a$ and $1a = a$;
-4. there is $-a \in \mathbb{F}$ with $a + (-a) = 0$;
-5. if $a \neq 0$, there is $a^{-1} \in \mathbb{F}$ with $a a^{-1} = 1$;
-6. $a(b + c) = ab + ac$.
+## Which Numbers Do We Need?
+
+For arrows we used real numbers as scalars. But what did we really need? We added and multiplied scalars, for example in $(a + b)v = av + bv$ and $(ab)v = a(bv).$ And sooner or later we want to go back. If we know $3v,$ then we want to find $v,$ and for this we multiply by $\frac{1}{3}.$ So we should be able to add, subtract, multiply and divide. A set in which we can do this is called a field.
+
+:::definition{#definition-field title="Field"}
+A *field* is a set $\mathbb{F}$ with an addition $\mathbb{F} \times \mathbb{F} \to \mathbb{F},$ $(a, b) \mapsto a + b,$ and a multiplication $\mathbb{F} \times \mathbb{F} \to \mathbb{F},$ $(a, b) \mapsto ab,$ and with two different elements $0$ and $1,$ such that for all $a, b, c \in \mathbb{F}$ the following holds.
+
+1. $a + b = b + a$ and $ab = ba.$
+2. $(a + b) + c = a + (b + c)$ and $(ab)c = a(bc).$
+3. $a + 0 = a$ and $1a = a.$
+4. There is an element $-a \in \mathbb{F}$ with $a + (-a) = 0.$
+5. If $a \neq 0,$ then there is an element $a^{-1} \in \mathbb{F}$ with $a a^{-1} = 1.$
+6. $a(b + c) = ab + ac.$
 :::
 
-The main examples are $\mathbb{Q}$, $\mathbb{R}$ and $\mathbb{C}$, and the finite fields $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$ for $p$ prime. The smallest field is $\mathbb{F}_2 = \{0, 1\}$, where $1 + 1 = 0$. The integers $\mathbb{Z}$ are not a field, since $2$ has no multiplicative inverse in $\mathbb{Z}$.
+The rational numbers $\mathbb{Q},$ the real numbers $\mathbb{R}$ and the complex numbers $\mathbb{C}$ are fields. The integers $\mathbb{Z}$ are not a field, because no integer $b$ satisfies $2b = 1.$
 
-From now on, $\mathbb{F}$ denotes an arbitrary field, and its elements are called **scalars**. Readers who prefer to think concretely can take $\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$ throughout. Nothing in this post depends on that choice.
+There are also fields with only finitely many elements. For $n \geq 2,$ let $\mathbb{Z}/n\mathbb{Z} = \{0, 1, \ldots, n - 1\}.$ We calculate as with integers, but in the end we only keep the remainder after division by $n,$ as on a clock with $n$ hours. All rules in the definition are inherited from the integers, except possibly the fifth one. When can we divide on a clock?
 
-## Vector Spaces
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoClocksStill.src} />
+  <img
+    src={twoClocks.src}
+    alt="Two clocks, one with five hours and one with six hours. A hand moves on by two hours again and again. On the first clock it reaches every hour, on the second clock it reaches only 0, 2 and 4"
+    width="720"
+    height="328"
+    loading="lazy"
+  />
+</picture>
 
-:::definition{title="Vector space"}
-A **vector space** over $\mathbb{F}$ is a set $V$ together with
+*Figure. The multiples of $2$ on two clocks.*
 
-- an **addition** $V \times V \to V$, $(u, v) \mapsto u + v$, and
-- a **scalar multiplication** $\mathbb{F} \times V \to V$, $(a, v) \mapsto av$,
+We want to divide by $2,$ so we need a $b$ with $2b = 1.$ On the clock with five hours we find $2 \cdot 3 = 6 = 1,$ so $2^{-1} = 3.$ On the clock with six hours we only meet $0, 2$ and $4,$ and we never arrive at $1.$ The reason is that $2$ is a divisor of $6.$
 
-such that the following hold for all $u, v, w \in V$ and all $a, b \in \mathbb{F}$:
-
-1. **(Commutativity)** $u + v = v + u$.
-2. **(Associativity)** $(u + v) + w = u + (v + w)$.
-3. **(Additive identity)** There is an element $0 \in V$ such that $v + 0 = v$ for all $v \in V$.
-4. **(Additive inverses)** For every $v \in V$ there is $w \in V$ such that $v + w = 0$.
-5. **(Multiplicative identity)** $1v = v$.
-6. **(Compatibility)** $(ab)v = a(bv)$.
-7. **(Distributivity over vector addition)** $a(u + v) = au + av$.
-8. **(Distributivity over scalar addition)** $(a + b)v = av + bv$.
-
-The elements of $V$ are called **vectors** or **points**. A vector space over $\mathbb{R}$ is called a **real vector space**, and one over $\mathbb{C}$ a **complex vector space**.
-:::
-
-These are exactly the eight rules from [](post:linear-algebra-0). A vector no longer has to be an arrow. It is anything that can be added and scaled in a way that satisfies the axioms.
-
-:::remark{title="Vector spaces as modules"}
-Axioms 1 to 4 say that $(V, +)$ is an abelian group, and axioms 5 to 8 say how $\mathbb{F}$ acts on it. If you know about modules over a ring, a vector space over $\mathbb{F}$ is exactly an $\mathbb{F}$-module. Much of linear algebra is the study of modules over a ring that happens to be a field, and we will see at the end of this post one reason fields behave so much better than general rings.
-:::
-
-## Examples
-
-:::example{title="The space $\mathbb{F}^n$"}
-For $n \geq 1$, let
-
-$$
-\mathbb{F}^n = \{ (x_1, \dots, x_n) : x_1, \dots, x_n \in \mathbb{F} \}
-$$
-
-be the set of lists of length $n$, with componentwise operations
-
-$$
-(x_1, \dots, x_n) + (y_1, \dots, y_n) = (x_1 + y_1, \dots, x_n + y_n), \qquad a(x_1, \dots, x_n) = (ax_1, \dots, ax_n).
-$$
-
-Each axiom reduces to the corresponding property of $\mathbb{F}$, applied in each coordinate. For example, for axiom 8,
-
-$$
-(a + b)(x_1, \dots, x_n) = ((a + b)x_1, \dots, (a + b)x_n) = (ax_1 + bx_1, \dots, ax_n + bx_n) = a(x_1, \dots, x_n) + b(x_1, \dots, x_n).
-$$
-
-The zero vector is $(0, \dots, 0)$, and the additive inverse of $(x_1, \dots, x_n)$ is $(-x_1, \dots, -x_n)$. The case $\mathbb{R}^2$ is the plane from [](post:linear-algebra-0), and $\mathbb{R}^3$ is space.
-:::
-
-:::example{title="Functions on a set"}
-Let $S$ be any set, and let $\mathbb{F}^S$ be the set of all functions $f : S \to \mathbb{F}$. Define the operations pointwise:
-
-$$
-(f + g)(s) = f(s) + g(s), \qquad (af)(s) = a f(s).
-$$
-
-Again every axiom follows from the corresponding property of $\mathbb{F}$, now applied at each point $s \in S$. The zero vector is the function that is identically $0$.
-
-This one example contains several others:
-
-- If $S = \{1, \dots, n\}$, a function $S \to \mathbb{F}$ is the same thing as the list of its values $(f(1), \dots, f(n))$, so $\mathbb{F}^S$ is $\mathbb{F}^n$.
-- If $S = \{1, 2, 3, \dots\}$, then $\mathbb{F}^S$ is the space $\mathbb{F}^\infty$ of infinite sequences $(x_1, x_2, \dots)$.
-- If $S = \mathbb{R}$ and $\mathbb{F} = \mathbb{R}$, we get the space of all functions $\mathbb{R} \to \mathbb{R}$.
-:::
-
-:::example{title="Matrices"}
-The set $M_{m \times n}(\mathbb{F})$ of $m \times n$ matrices with entries in $\mathbb{F}$ is a vector space under entrywise addition and scalar multiplication. In fact, it is $\mathbb{F}^S$ for $S = \{1, \dots, m\} \times \{1, \dots, n\}$, since a matrix is just the function $(i, j) \mapsto A_{ij}$.
-:::
-
-:::example{title="Polynomials"}
-A **polynomial** with coefficients in $\mathbb{F}$ is a formal expression
-
-$$
-p = a_0 + a_1 x + a_2 x^2 + \dots + a_m x^m, \qquad a_0, \dots, a_m \in \mathbb{F}.
-$$
-
-Two polynomials are equal if all their coefficients are equal. Let $\mathcal{P}(\mathbb{F})$ be the set of all polynomials, with coefficientwise addition and scalar multiplication. This is a vector space. More precisely, a polynomial is the same thing as its sequence of coefficients $(a_0, a_1, a_2, \dots)$, which has only finitely many nonzero terms.
-
-For $m \geq 0$, let $\mathcal{P}_m(\mathbb{F})$ be the set of polynomials of degree at most $m$, together with the zero polynomial. It is again a vector space, since adding two such polynomials or scaling one doesn't raise the degree.
-:::
-
-:::remark{title="Formal polynomials versus polynomial functions"}
-Some books define polynomials as *functions* $\mathbb{F} \to \mathbb{F}$ of the form $x \mapsto a_0 + a_1 x + \dots + a_m x^m$. Over $\mathbb{R}$ or $\mathbb{C}$, the two definitions agree, because a nonzero polynomial has only finitely many roots. Over a finite field they don't agree. In $\mathbb{F}_2$, the polynomial $x^2 + x$ is nonzero, but $0^2 + 0 = 0$ and $1^2 + 1 = 0$, so it gives the zero function. That is why we use formal polynomials here.
-:::
-
-:::example{title="Field extensions"}
-If $\mathbb{F} \subseteq \mathbb{K}$ are fields, then $\mathbb{K}$ is a vector space over $\mathbb{F}$, using the addition of $\mathbb{K}$ and multiplication by elements of $\mathbb{F}$. For example, $\mathbb{C}$ is a real vector space, and $\mathbb{R}$ is a vector space over $\mathbb{Q}$. The same set can be a vector space over different fields, and the choice of field matters. We will see in the post on dimension that $\mathbb{C}$ has dimension $1$ over $\mathbb{C}$ but dimension $2$ over $\mathbb{R}$.
-:::
-
-:::example{#example-the-positive-reals title="The positive reals"}
-Let $V = \mathbb{R}_{>0}$ be the set of positive real numbers, and define
-
-$$
-x \oplus y = xy, \qquad a \odot x = x^a \qquad (x, y \in V,\ a \in \mathbb{R}).
-$$
-
-Then $V$ is a real vector space. Its "zero vector" is the number $1$, and the "additive inverse" of $x$ is $1/x$. For example, axiom 8 holds because $(a + b) \odot x = x^{a + b} = x^a x^b = (a \odot x) \oplus (b \odot x)$. So the symbols $+$ and $0$ in the axioms are just names for an operation and an element: they don't have to be ordinary addition and the number zero.
-:::
-
-:::example{title="The zero space"}
-The set $\{0\}$ with $0 + 0 = 0$ and $a0 = 0$ is a vector space, the **zero space**. It is the smallest possible vector space, since axiom 3 says a vector space contains at least one element.
-:::
-
-:::examples{title="Non-examples"}
-- $\mathbb{Z}^2$ with the operations of $\mathbb{R}^2$ is not a real vector space, because scalar multiplication leaves it: $\tfrac12 (1, 0) = (\tfrac12, 0) \notin \mathbb{Z}^2$.
-- $\mathbb{R}^2$ with the usual addition and the scalar multiplication $a(x, y) = (ax, 0)$ satisfies every axiom except axiom 5: $1(0, 1) = (0, 0) \neq (0, 1)$. So axiom 5 is not redundant.
-- The solutions of $x - y + 2z = 1$ do not form a vector space with the operations of $\mathbb{R}^3$, since the sum of two solutions is a solution of $x - y + 2z = 2$.
-:::
-
-## First Consequences of the Axioms
-
-We now prove some basic facts that hold in every vector space. All of them are "obvious" in $\mathbb{R}^n$. The point is that they follow from the axioms alone, so they hold in every example above, including the positive reals. Throughout, $V$ is a vector space over $\mathbb{F}$.
-
-:::lemma{title="Uniqueness of the additive identity"}
-The additive identity of $V$ is unique.
+:::proposition{#proposition-prime-fields title="Finite clocks"}
+Let $n \geq 2.$ Then $\mathbb{Z}/n\mathbb{Z}$ is a field if and only if $n$ is a prime number.
 :::
 
 :::proof
-Suppose $0$ and $0'$ are both additive identities. Then
+We only have to consider the fifth condition in [](#definition-field).
 
-$$
-0 = 0 + 0' = 0' + 0 = 0',
-$$
+Let $n = p$ be a prime number, and let $a \in \{1, \ldots, p - 1\}.$ We look at the map $b \mapsto ab$ from $\mathbb{Z}/p\mathbb{Z}$ to itself. If $ab = ac,$ then $p$ divides the integer $a(b - c).$ Since $p$ is prime and does not divide $a,$ it divides $b - c,$ and so $b = c$ in $\mathbb{Z}/p\mathbb{Z}.$ So the map is injective. An injective map from a finite set to itself is also surjective. In particular, there is a $b$ with $ab = 1.$
 
-where the first equality uses that $0'$ is an additive identity, the second uses commutativity, and the third uses that $0$ is an additive identity.
+Now assume that $n$ is not prime. Then $n = kl$ with $1 < k, l < n.$ If $k$ had an inverse $k^{-1},$ then we would get $l = k^{-1} k l = k^{-1} n = 0$ in $\mathbb{Z}/n\mathbb{Z}.$ But $l$ is not divisible by $n.$
 :::
 
-:::lemma{title="Uniqueness of additive inverses"}
-Every $v \in V$ has a unique additive inverse.
+For a prime number $p$ we write $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}.$ The smallest field is $\mathbb{F}_2 = \{0, 1\}$ with $1 + 1 = 0.$ It is the field of computers and of light switches, and we will meet it again below.
+
+From now on, $\mathbb{F}$ is an arbitrary field, and its elements are called *scalars*. If you want, you can always think of $\mathbb{R}.$
+
+## The Definition
+
+A vector space consists of a set and two operations.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoOperationsStill.src} />
+  <img
+    src={twoOperations.src}
+    alt="On the left two points u and v in a set V move together and become the point u plus v. On the right a point a from a set F moves to a point v in V, and they become the point av in V"
+    width="720"
+    height="316"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. What the two operations do.*
+
+The addition takes two vectors and gives us a vector. The scaling takes a scalar and a vector, and it also gives us a vector. Of these two operations we demand exactly the eight rules that we found for arrows.
+
+:::definition{#definition-vector-space title="Vector space"}
+A *vector space* over $\mathbb{F}$ is a set $V$ together with an *addition*
+
+$$
+V \times V \to V, \quad (u, v) \mapsto u + v,
+$$
+
+and a *scalar multiplication*
+
+$$
+\mathbb{F} \times V \to V, \quad (a, v) \mapsto av,
+$$
+
+such that for all $u, v, w \in V$ and all $a, b \in \mathbb{F}$ the following holds.
+
+1. *Commutativity:* $u + v = v + u.$
+2. *Associativity:* $(u + v) + w = u + (v + w).$
+3. *Zero vector:* there is an element $0 \in V$ such that $v + 0 = v$ for all $v \in V.$
+4. *Additive inverses:* for every $v \in V$ there is an element $w \in V$ such that $v + w = 0.$
+5. *Scaling by one:* $1v = v.$
+6. *Scaling twice:* $(ab)v = a(bv).$
+7. *First distributive law:* $a(u + v) = au + av.$
+8. *Second distributive law:* $(a + b)v = av + bv.$
+
+The elements of $V$ are called *vectors*. For $\mathbb{F} = \mathbb{R}$ we speak of a *real* vector space, and for $\mathbb{F} = \mathbb{C}$ of a *complex* vector space.
+:::
+
+These rules are called the *axioms* of a vector space. The definition does not say what a vector is. A vector is an element of a vector space, and this is all that we may use.
+
+To check that something is a vector space, we need more than the eight axioms. There is a condition that is easy to overlook, because it is hidden in the arrow of $V \times V \to V \colon$ the sum of two vectors must lie in $V$ again, and so must every multiple. In most cases where something goes wrong, it goes wrong here.
+
+## Lists And Functions
+
+We begin with the most important example.
+
+:::example{#example-lists title="Lists"}
+For $n \geq 1,$ let $\mathbb{F}^n$ be the set of all lists $(x_1, \ldots, x_n)$ of $n$ scalars. We add and scale them place by place:
+
+$$
+\begin{aligned}
+&(x_1, \ldots, x_n) + (y_1, \ldots, y_n) \\
+&\quad = (x_1 + y_1, \ldots, x_n + y_n), \\
+&a(x_1, \ldots, x_n) = (ax_1, \ldots, ax_n).
+\end{aligned}
+$$
+
+This is a vector space over $\mathbb{F}.$ The zero vector is $(0, \ldots, 0),$ and the additive inverse of $(x_1, \ldots, x_n)$ is $(-x_1, \ldots, -x_n).$ For $n = 1$ we see that the field $\mathbb{F}$ is a vector space over itself. The space $\mathbb{R}^2$ is the plane, and $\mathbb{R}^3$ is the space around us, once we have chosen axes.
+:::
+
+We could now check the eight axioms. But let us wait for a moment, because we can check them for a much larger family of examples in one go. We only have to look at a list in a different way.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fromAListToAFunctionStill.src} />
+  <img
+    src={fromAListToAFunction.src}
+    alt="Five vertical bars, then twelve bars, then thirty-six bars, and in the end a curve"
+    width="720"
+    height="316"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. More and more places.*
+
+A list $(x_1, \ldots, x_5)$ gives us a number for each of the places $1, 2, 3, 4, 5.$ So it is a *function* on the set $\{1, 2, 3, 4, 5\}.$ If we take more and more places, then we end up with a function on an interval. And we can add functions in the same way as lists, namely at every place.
+
+:::proposition{#proposition-functions title="Functions form a vector space"}
+Let $S$ be a set, and let $\mathbb{F}^S$ be the set of all functions $f \colon S \to \mathbb{F}.$ With the operations
+
+$$
+\begin{aligned}
+(f + g)(s) &= f(s) + g(s), \\
+(af)(s) &= a f(s)
+\end{aligned}
+$$
+
+for all $s \in S,$ the set $\mathbb{F}^S$ is a vector space over $\mathbb{F}.$
 :::
 
 :::proof
-Suppose $w$ and $w'$ are both additive inverses of $v$. Then
+The functions $f + g$ and $af$ are again functions $S \to \mathbb{F},$ so the operations are well defined. We check the axioms in [](#definition-vector-space). Two functions are equal if they have the same value at every $s \in S.$ So let $f, g, h \in \mathbb{F}^S,$ $a, b \in \mathbb{F}$ and $s \in S.$ We use the rules in [](#definition-field) for the scalars $f(s), g(s)$ and $h(s).$
 
-$$
-w = w + 0 = w + (v + w') = (w + v) + w' = 0 + w' = w'.
-$$
+1. $(f + g)(s) = f(s) + g(s) = g(s) + f(s) = (g + f)(s).$
+2. $((f + g) + h)(s) = (f(s) + g(s)) + h(s) = f(s) + (g(s) + h(s)) = (f + (g + h))(s).$
+3. Let $0$ be the function with the value $0$ everywhere. Then $(f + 0)(s) = f(s) + 0 = f(s).$
+4. Let $-f$ be the function with $(-f)(s) = -f(s).$ Then $(f + (-f))(s) = f(s) - f(s) = 0.$
+5. $(1f)(s) = 1 f(s) = f(s).$
+6. $((ab)f)(s) = (ab) f(s) = a(b f(s)) = (a(bf))(s).$
+7. $(a(f + g))(s) = a(f(s) + g(s)) = a f(s) + a g(s) = (af + ag)(s).$
+8. $((a + b)f)(s) = (a + b) f(s) = a f(s) + b f(s) = (af + bf)(s).$
 :::
 
-Since additive inverses are unique, we can write $-v$ for the additive inverse of $v$ without ambiguity, and we define $w - v = w + (-v)$.
+Every axiom for functions comes from a rule for scalars, used at each place. This one proposition gives us many examples.
 
-:::lemma{title="Cancellation"}
-If $u + w = v + w$, then $u = v$.
+:::example{#example-many-functions title="Spaces of functions"}
+- For $S = \{1, \ldots, n\}$ we get the space $\mathbb{F}^n$ of lists, and so we have now checked [](#example-lists).
+- For $S = \{1, 2, 3, \ldots\}$ we get the space $\mathbb{F}^\infty$ of all sequences $(x_1, x_2, x_3, \ldots).$
+- For $S = \mathbb{F} = \mathbb{R}$ we get the space of all functions $\mathbb{R} \to \mathbb{R}.$
+- A *matrix* with $m$ rows and $n$ columns has an entry $A_{ij}$ for each pair $(i, j).$ So it is a function on the set $S$ of these pairs. The space of all these matrices is denoted by $M_{m \times n}(\mathbb{F}).$ We add and scale matrices entry by entry.
+:::
+
+Everybody uses vectors of the last kind every day. A black and white photo is a matrix that says how dark each pixel is.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aPictureIsAMatrixStill.src} />
+  <img
+    src={aPictureIsAMatrix.src}
+    alt="Three pictures made of grey squares. On the left a moon, on the right two mountains. The picture in the middle fades from the moon to the mountains and back, while a point moves on a slider"
+    width="720"
+    height="306"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two pictures are mixed.*
+
+When one picture fades into another one, then the computer calculates $(1 - t)A + tB,$ where $t$ goes from $0$ to $1.$ It adds and scales two vectors. (In a real photo the numbers must lie between $0$ and $1.$ In the vector space all real numbers are allowed, even if the screen cannot show them.)
+
+:::example{#example-lamps title="Light switches"}
+Here is an example over the field $\mathbb{F}_2.$ Nine lamps stand in a square. We describe a state of the lamps by a vector in $\mathbb{F}_2^9,$ with $1$ for a lamp that is on and $0$ for a lamp that is off. Each lamp is also a button. If we press it, then it changes itself and its neighbours above, below, to the left and to the right. In $\mathbb{F}_2$ we have $0 + 1 = 1$ and $1 + 1 = 0,$ so to change a lamp means to add $1.$ So to press a button means to add a fixed vector, a cross.
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={nineLampsStill.src} />
+  <img
+    src={nineLamps.src}
+    alt="Two copies of nine lamps in a square. On the left button a and then button b is pressed, on the right button b and then button a. In the end the same lamps are on"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two buttons in different orders.*
+
+Because of commutativity, it does not matter in which order we press the buttons. And because $v + v = (1 + 1)v = 0,$ nobody has to press a button twice. This is a well-known electronic game. The question whether we can switch all lamps on is a question about vectors, and later we will have a method that answers it.
+
+## Polynomials
+
+:::example{#example-polynomials title="Polynomials"}
+A *polynomial* with coefficients in $\mathbb{F}$ is an expression
+
+$$
+p = a_0 + a_1 x + a_2 x^2 + \ldots + a_m x^m
+$$
+
+with $a_0, \ldots, a_m \in \mathbb{F}.$ Two polynomials are equal if they have the same coefficients, where missing coefficients count as $0.$ So a polynomial is the same as a sequence $(a_0, a_1, a_2, \ldots)$ in which only finitely many entries are not $0.$ We add and scale polynomials coefficient by coefficient. The set $\mathcal{P}(\mathbb{F})$ of all polynomials is a vector space.
+
+For $m \geq 0,$ let $\mathcal{P}_m(\mathbb{F})$ be the set of all polynomials $a_0 + a_1 x + \ldots + a_m x^m,$ in which $x^m$ is the highest power that is allowed. It is a vector space, too, because sums and multiples do not contain higher powers.
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoPolynomialsStill.src} />
+  <img
+    src={twoPolynomials.src}
+    alt="A table with the coefficients of two polynomials p and q. A frame moves from column to column, and the sum of the two coefficients appears below"
+    width="720"
+    height="324"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The sum of $p = 1 + x^2 - x^3$ and $q = -3 + 2x + 4x^2.$*
+
+We check the axioms as in [](#proposition-functions), with the places $0, 1, 2, \ldots$ The only new point is that sums and multiples again have only finitely many coefficients that are not $0.$
+
+:::remark{title="Polynomials are not functions"}
+We can put a number into a polynomial, and so every polynomial $p$ gives a function $\mathbb{F} \to \mathbb{F}.$ Over $\mathbb{R}$ and $\mathbb{C},$ different polynomials give different functions, because a polynomial that is not $0$ has only finitely many zeros. But over a finite field this is wrong. Over $\mathbb{F}_2,$ the polynomial $x^2 + x$ is not $0,$ but its values are $0^2 + 0 = 0$ and $1^2 + 1 = 0.$ This is why we define polynomials by their coefficients.
+:::
+
+## Stranger Examples
+
+The following examples show how much freedom the definition leaves.
+
+:::example{#example-magic-squares title="Magic squares"}
+A *magic square* is a matrix with three rows and three columns and with real entries, such that the sum is the same for each row, each column and the two diagonals. If we add two magic squares with the sums $s$ and $t,$ then we get a magic square with the sum $s + t.$ If we multiply a magic square by $a,$ then we get a magic square with the sum $as.$ So these squares form a real vector space. (The axioms hold because they hold for all matrices. The zero vector is the square with nine zeros, and it is magic.)
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={magicSquaresStill.src} />
+  <img
+    src={magicSquares.src}
+    alt="Three squares with nine numbers each, and the third one is the sum of the first two. A golden bar moves over the rows, the columns and the diagonals. The sums are always 15, 12 and 27"
+    width="720"
+    height="254"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The sum of two magic squares.*
+
+The next example shows that the same vectors can belong to different fields.
+
+:::example{#example-field-extensions title="A field in a larger field"}
+Let $\mathbb{K}$ be a field, and let $\mathbb{F} \subseteq \mathbb{K}$ be a smaller field with the same operations. Then we can add elements of $\mathbb{K}$ and multiply them by elements of $\mathbb{F}.$ So $\mathbb{K}$ is a vector space over $\mathbb{F}.$ For example, $\mathbb{C}$ is a real vector space, and $\mathbb{R}$ is a vector space over $\mathbb{Q}.$
+:::
+
+The set $\mathbb{C}$ is a vector space over $\mathbb{R}$ and also over $\mathbb{C}.$ This makes a big difference.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={realAndComplexMultiplesStill.src} />
+  <img
+    src={realAndComplexMultiples.src}
+    alt="On the left the multiples of an arrow move along a line. On the right they move along a spiral through the plane"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The multiples of one vector in $\mathbb{C}.$*
+
+If we only scale by real numbers, then the multiples of a complex number $v \neq 0$ form a line. But if we scale by complex numbers, then we can also turn, and we reach every point of the plane. So over $\mathbb{C}$ the space is as small as a line, and over $\mathbb{R}$ it is as large as a plane. We make this precise when we define dimensions in [](post:linear-algebra-5).
+
+:::example{#example-the-positive-reals title="The positive real numbers"}
+Let $V$ be the set of all positive real numbers. We define a new addition and a new scaling by
+
+$$
+x \oplus y = xy, \quad a \odot x = x^a
+$$
+
+for $x, y \in V$ and $a \in \mathbb{R}.$ This is a real vector space! The "zero vector" is the number $1,$ because $x \oplus 1 = x \cdot 1 = x.$ The additive inverse of $x$ is $\frac{1}{x}.$ The second distributive law holds because
+
+$$
+\begin{aligned}
+(a + b) \odot x &= x^{a + b} = x^a x^b \\
+&= (a \odot x) \oplus (b \odot x).
+\end{aligned}
+$$
+
+So the signs $+$ and $0$ in the axioms are only names. They do not have to be the usual addition and the usual number zero.
+:::
+
+This looks like a trick, but for more than three hundred years engineers used it every day. They calculated with a *slide rule*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aSlideRuleStill.src} />
+  <img
+    src={aSlideRule.src}
+    alt="Two rulers with the numbers from 1 to 8, which stand closer and closer. The upper ruler moves until its 1 stands above the 2 of the lower one. Then its 3 stands above the 6"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. How to multiply with two rulers.*
+
+On a slide rule, the number $x$ stands at the distance $\log x$ from the beginning. To multiply two numbers, we put two lengths one after the other, because $\log(xy) = \log x + \log y.$ So if we look at the logarithms, then the strange addition is the usual one again. In [](post:linear-algebra-9) we will say that $V$ and $\mathbb{R}$ are *isomorphic*.
+
+:::example{#example-zero-space title="The zero space"}
+The set $\{0\}$ with $0 + 0 = 0$ and $a0 = 0$ is a vector space. It is called the *zero space*. There is no smaller one, because by the third axiom every vector space contains at least one element. The empty set is not a vector space.
+:::
+
+## What Is Not A Vector Space
+
+To understand a definition, we also need examples that do not satisfy it.
+
+:::example{#example-integer-points title="Integer points"}
+Let $\mathbb{Z}^2$ be the set of all points in the plane with integer coordinates. The sum of two such points is again such a point. But if we scale by $\frac{1}{2},$ then we can leave the set. So $\mathbb{Z}^2$ is not a real vector space with the usual operations.
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={betweenThePointsStill.src} />
+  <img
+    src={betweenThePoints.src}
+    alt="A grid of points and an arrow v that ends at one of them. The arrow shrinks to half of its length, and then its tip lies between the points"
+    width="720"
+    height="318"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A multiple that leaves the set.*
+
+:::example{#example-axiom-five title="An axiom that looks useless"}
+Do we really need the axiom $1v = v?$ We take $\mathbb{R}^2$ with the usual addition, but we scale by the rule $a(x, y) = (ax, 0).$ One can check that all axioms hold except the fifth one: $1(0, 1) = (0, 0),$ and this is not $(0, 1).$ So the fifth axiom does not follow from the other seven. Without it, scaling could destroy information.
+:::
+
+:::example{#example-inhomogeneous title="A plane in the wrong place"}
+The solutions of $x - y + 2z = 1$ form a plane in $\mathbb{R}^3$ that does not go through the origin. With the usual operations it is not a vector space, because the sum of two solutions satisfies $x - y + 2z = 2.$
+:::
+
+## What Follows From The Axioms
+
+Now we prove some facts that hold in *every* vector space. For lists they are obvious. But we want to use them for lamps, magic squares and slide rules, too, and so we may only use the axioms. In this section, $V$ is a vector space over $\mathbb{F}.$
+
+The axioms say that there is *a* zero vector and that every vector has *an* additive inverse. Could there be two of them?
+
+:::lemma{#lemma-uniqueness title="Uniqueness"}
+1. There is only one zero vector in $V.$
+2. Every $v \in V$ has only one additive inverse.
 :::
 
 :::proof
-Add $-w$ to both sides and use associativity: $u = u + (w + (-w)) = (u + w) + (-w) = (v + w) + (-w) = v$.
+We use the axioms in [](#definition-vector-space).
+
+(1) Let $0$ and $0'$ be zero vectors. Since $0'$ is a zero vector, $0 = 0 + 0'.$ By commutativity, this is $0' + 0.$ Since $0$ is a zero vector, this is $0'.$ So $0 = 0'.$
+
+(2) Let $w$ and $w'$ be additive inverses of $v.$ Then
+
+$$
+\begin{aligned}
+w &= w + 0 = w + (v + w') \\
+&= (w + v) + w' = 0 + w' = w'.
+\end{aligned}
+$$
 :::
 
-The next two lemmas use two different zeros: the scalar $0 \in \mathbb{F}$ and the vector $0 \in V$. Context always makes clear which one is meant.
+So we may speak about *the* additive inverse of $v,$ and we denote it by $-v.$ We also write $w - v$ for $w + (-v).$ Now we can subtract, and this gives us the next rule.
 
-:::lemma
-For every $v \in V$, we have $0v = 0$.
+:::lemma{#lemma-cancellation title="Cancellation"}
+Let $u, v, w \in V.$ If $u + w = v + w,$ then $u = v.$
 :::
 
 :::proof
-By axiom 8,
+We add $-w$ on both sides and use associativity:
 
 $$
-0v = (0 + 0)v = 0v + 0v.
+\begin{aligned}
+u &= u + (w + (-w)) \\
+&= (u + w) + (-w) \\
+&= (v + w) + (-w) \\
+&= v + (w + (-w)) = v.
+\end{aligned}
 $$
-
-So $0 + 0v = 0v + 0v$, and cancellation gives $0 = 0v$.
 :::
 
-:::lemma
-For every $a \in \mathbb{F}$, we have $a0 = 0$.
+The axioms only speak about sums of two or three vectors. But soon we will write $v_1 + v_2 + \ldots + v_n$ without brackets.
+
+:::lemma{#lemma-long-sums title="Long sums"}
+A sum of the vectors $v_1, \ldots, v_n$ does not depend on the brackets and not on the order.
 :::
 
 :::proof
-By axiom 7, $0 + a0 = a0 = a(0 + 0) = a0 + a0$, and cancellation gives $a0 = 0$.
+*Brackets.* Let $s_1 = v_1$ and $s_k = s_{k-1} + v_k$ for $k \geq 2,$ so that all brackets are on the left. We show by induction on $n$ that every choice of brackets for $v_1, \ldots, v_n$ in this order gives $s_n.$ For $n = 1$ there is nothing to show. Let $n \geq 2.$ The last addition has the form $x + y,$ where $x$ is a sum of $v_1, \ldots, v_k$ and $y$ is a sum of $v_{k+1}, \ldots, v_n,$ with $1 \leq k < n.$ By induction, $x = s_k.$ If $k = n - 1,$ then $x + y = s_{n-1} + v_n = s_n.$ If $k < n - 1,$ then by induction we may choose the brackets in $y$ such that $y = y' + v_n.$ Then $x + y = x + (y' + v_n) = (x + y') + v_n.$ By induction, $x + y' = s_{n-1},$ and so $x + y = s_n.$
+
+*Order.* We can reach every order of the vectors by exchanging neighbours several times. Since the brackets do not matter, we may put brackets around the two neighbours, and then we can exchange them by commutativity.
 :::
 
-:::lemma
-For every $v \in V$, we have $(-1)v = -v$.
+Next we look at the scalar $0,$ the vector $0$ and the scalar $-1.$ Note that there are two different zeros in the following lemma. On the left of the first equation we have a scalar, and on the right we have a vector.
+
+:::lemma{#lemma-calculating-with-zero title="Calculating with zero and minus one"}
+For all $v \in V$ and $a \in \mathbb{F}$ we have
+
+1. $0v = 0,$
+2. $a0 = 0,$
+3. $(-1)v = -v.$
 :::
 
 :::proof
-Using axioms 5 and 8 and the fact that $0v = 0$,
+(1) By the second distributive law,
 
 $$
-v + (-1)v = 1v + (-1)v = (1 + (-1))v = 0v = 0.
+0 + 0v = 0v = (0 + 0)v = 0v + 0v.
 $$
 
-So $(-1)v$ is an additive inverse of $v$, and by uniqueness of additive inverses it is *the* additive inverse $-v$.
+By [](#lemma-cancellation) we may cancel $0v$ on both sides, and we get $0 = 0v.$
+
+(2) By the first distributive law, $0 + a0 = a0 = a(0 + 0) = a0 + a0,$ and we cancel $a0.$
+
+(3) By the axioms and by (1) we have
+
+$$
+\begin{aligned}
+v + (-1)v &= 1v + (-1)v \\
+&= (1 + (-1))v = 0v = 0.
+\end{aligned}
+$$
+
+So $(-1)v$ is an additive inverse of $v.$ By [](#lemma-uniqueness) there is only one, and so $(-1)v = -v.$
 :::
+
+It is remarkable that we need the distributive laws for this. The equation $0v = 0$ connects the zero of the field with the zero of the vector space, and only the distributive laws speak about both additions.
+
+Until now we never divided. In the last lemma we need it for the first time.
 
 :::lemma{#lemma-no-torsion title="No torsion"}
-Let $a \in \mathbb{F}$ and $v \in V$. If $av = 0$, then $a = 0$ or $v = 0$.
+Let $a \in \mathbb{F}$ and $v \in V.$ If $av = 0,$ then $a = 0$ or $v = 0.$
 :::
 
 :::proof
-Suppose $av = 0$ and $a \neq 0$. Since $\mathbb{F}$ is a field, $a$ has an inverse $a^{-1}$, and
+Assume that $av = 0$ and $a \neq 0.$ By [](#definition-field) there is an inverse $a^{-1}.$ By [](#lemma-calculating-with-zero) we get
 
 $$
-v = 1v = (a^{-1}a)v = a^{-1}(av) = a^{-1}0 = 0,
+\begin{aligned}
+v &= 1v = (a^{-1} a)v \\
+&= a^{-1}(av) = a^{-1} 0 = 0.
+\end{aligned}
 $$
-
-using axioms 5 and 6 and the fact that $a0 = 0$.
 :::
 
-:::remark
-[](#lemma-no-torsion) is the first place where we used that the scalars form a field rather than just a ring. It fails for modules over general rings. For example, $\mathbb{Z}/6\mathbb{Z}$ is a $\mathbb{Z}$-module, and $2 \cdot \bar{3} = \bar{0}$ although $2 \neq 0$ and $\bar{3} \neq \bar{0}$. Elements like $\bar{3}$ are called *torsion* elements. It says that vector spaces have no torsion, and this is a large part of why their theory is so much simpler than that of modules.
+On the clock with six hours this is wrong. There we have $2 \cdot 3 = 0,$ but neither $2$ nor $3$ is zero. This is one more reason why we want the scalars to form a field.
+
+:::remark{title="Vector spaces and modules"}
+Readers who know some algebra see that Axioms 1 to 4 say that $V$ is an abelian group with the addition. Axioms 5 to 8 say how the scalars act on it. If we allow the scalars to come from a ring instead of a field, then we get the definition of a *module*. Modules are much more complicated than vector spaces, and [](#lemma-no-torsion) is the first statement that fails for them.
 :::
 
-## What's Next
+## Summary
 
-In [](post:linear-algebra-2) we look at **subspaces**: subsets of a vector space that are vector spaces in their own right, such as the lines and planes through the origin from [](post:linear-algebra-0). We will also see how to combine subspaces using sums and direct sums.
+- In a field we can add, subtract, multiply and divide. Examples are $\mathbb{Q},$ $\mathbb{R},$ $\mathbb{C}$ and $\mathbb{F}_p$ for a prime number $p.$
+- A vector space is a set in which we can add and scale, such that eight axioms hold. The sum and the multiples must lie in the set again.
+- The functions $S \to \mathbb{F}$ form a vector space. Lists, sequences and matrices are special cases.
+- Polynomials are given by their coefficients. They also form a vector space.
+- The axioms imply that $0v = 0,$ $a0 = 0$ and $(-1)v = -v.$ And $av = 0$ is only possible if $a = 0$ or $v = 0.$
+
+## Outlook
+
+Magic squares are special matrices, and the polynomials in $\mathcal{P}_2(\mathbb{F})$ are special polynomials. We found small vector spaces inside large ones, and we hardly had to check any axioms. In [](post:linear-algebra-2) we make this precise. We define *subspaces*, we find a short test for them, and we see how to combine two of them.
 
 ## Exercises
 
-1. Prove that $-(-v) = v$ and $(-a)v = -(av) = a(-v)$ for all $a \in \mathbb{F}$ and $v \in V$.
-2. Show that in a vector space over $\mathbb{F}_2$, every vector satisfies $v + v = 0$.
-3. Check the remaining axioms for the [positive reals example](#example-the-positive-reals).
-4. Show that axiom 1 (commutativity) follows from the other seven. *Hint:* expand $(1 + 1)(u + v)$ in two ways.
-5. Let $V = \mathbb{R}^2$ with the usual scalar multiplication and the addition $(x_1, y_1) + (x_2, y_2) = (x_1 + x_2, 0)$. Which axioms fail?
-6. Let $S$ be a set. Is the set of functions $f : S \to \mathbb{R}$ with $f(s) \geq 0$ for all $s$ a real vector space under the pointwise operations? Why or why not?
+:::exercise
+Find the inverses of $1, 2, 3, 4, 5$ and $6$ in the field $\mathbb{F}_7.$ Then solve the equation $3x + 5 = 1$ in $\mathbb{F}_7.$
+:::
+
+:::exercise
+Let $v \in V$ and $a \in \mathbb{F}.$ Show that $-(-v) = v$ and $(-a)v = -(av) = a(-v).$
+:::
+
+:::exercise
+Check the remaining axioms in [](#example-the-positive-reals).
+:::
+
+:::exercise
+Find buttons in [](#example-lamps) that switch all nine lamps on if all of them are off at the beginning. (*Hint:* five buttons are enough.)
+:::
+
+:::exercise
+Show that the number in the middle of a magic square is one third of the sum. (*Hint:* add the four lines through the middle.)
+:::
+
+:::exercise
+Let $S$ be a set that is not empty. Is the set of all functions $f \colon S \to \mathbb{R}$ with $f(s) \geq 0$ for all $s \in S$ a real vector space with the usual operations?
+:::
+
+:::exercise
+We take $\mathbb{R}^2$ with the usual scaling and with the addition $(x_1, y_1) + (x_2, y_2) = (x_1 + x_2, 0).$ Which axioms fail?
+:::
+
+:::exercise
+We take $\mathbb{C}$ with the usual addition. For $a, z \in \mathbb{C}$ we define a new scaling, first by $a \odot z = \overline{a} z$ and then by $a \odot z = \operatorname{Re}(a) z.$ In which case do we get a complex vector space?
+:::
+
+:::exercise
+Let $\mathbb{F}$ be a field with infinitely many elements. Show that a vector space over $\mathbb{F}$ has either one element or infinitely many elements. How many elements does $\mathbb{F}_p^n$ have?
+:::
+
+:::exercise
+Show that the first axiom follows from the other seven. (*Hint:* first show without commutativity that $(-v) + v = 0$ and $0 + v = v.$ Then calculate $(1 + 1)(u + v)$ in two ways.)
+:::
+
+## References
+
+- <span id="axl24">[Axl24]</span> S. Axler, *Linear Algebra Done Right*, 4th edition, Springer, 2024.
+- <span id="fis19">[FIS19]</span> S. H. Friedberg, A. J. Insel and L. E. Spence, *Linear Algebra*, 5th edition, Pearson, 2019.
