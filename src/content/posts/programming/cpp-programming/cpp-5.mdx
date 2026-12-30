@@ -91,7 +91,8 @@ int main()
 {
     int health {12};
 
-    if (health < 20) {
+    if (health < 20)
+    {
         std::println("You are badly wounded!");
     }
 
@@ -110,6 +111,8 @@ You have 12 health left.
 
 The condition stands in parentheses, and the block in braces. If the condition is `false`, the whole block is skipped. The last line doesn't belong to the block, so it is always executed.
 
+We give each brace a line of its own, so that the two braces of a block stand exactly below each other. In other programs you will often see the opening brace at the end of the line with the `if`. For the compiler there is no difference.
+
 If the block has only one statement, C++ allows us to leave out the braces. We always write them anyway. Sooner or later we add a second line, and without braces it would not belong to the `if`, no matter how it is indented.
 
 ### Two Traps
@@ -119,7 +122,8 @@ If the block has only one statement, C++ allows us to leave out the braces. We a
 ```cpp
 int level {1};
 
-if (level = 10) { // should be ==
+if (level = 10) // should be ==
+{
     std::println("You may enter the castle.");
 }
 ```
@@ -161,9 +165,12 @@ int main()
     std::print("Roll the die: ");
     std::cin >> roll;
 
-    if (roll >= 14) {
+    if (roll >= 14)
+    {
         std::println("You hit the dragon!");
-    } else {
+    }
+    else
+    {
         std::println("You miss, and the dragon breathes fire.");
     }
 
@@ -203,13 +210,20 @@ int main()
 {
     int score {640};
 
-    if (score >= 900) {
+    if (score >= 900)
+    {
         std::println("You find a chest full of gold.");
-    } else if (score >= 500) {
+    }
+    else if (score >= 500)
+    {
         std::println("You find a chest full of silver.");
-    } else if (score >= 100) {
+    }
+    else if (score >= 100)
+    {
         std::println("You find a chest full of bronze.");
-    } else {
+    }
+    else
+    {
         std::println("The chest is empty.");
     }
 
@@ -263,15 +277,18 @@ int main()
     bool has_torch {true};
     bool is_poisoned {false};
 
-    if (has_key && has_torch) {
+    if (has_key && has_torch)
+    {
         std::println("You open the gate and go down into the dark.");
     }
 
-    if (health < 20 || is_poisoned) {
+    if (health < 20 || is_poisoned)
+    {
         std::println("You should drink a potion.");
     }
 
-    if (!is_poisoned) {
+    if (!is_poisoned)
+    {
         std::println("You feel strong.");
     }
 
@@ -293,13 +310,15 @@ Note that `||` is also true if *both* sides are true. In everyday language, "tea
 In mathematics we write $18 \leq x \leq 30.$ In C++ this does not work:
 
 ```cpp
-if (18 <= x <= 30) { // wrong!
+if (18 <= x <= 30) // wrong!
+{
 ```
 
 C++ first calculates `18 <= x`, and the result is `true` or `false`. Then it compares this with `30`. Since `true` counts as `1` and `false` as `0`, the condition is always true! We have to write both comparisons:
 
 ```cpp
-if (18 <= x && x <= 30) {
+if (18 <= x && x <= 30)
+{
 ```
 
 ### The Second Side Can Be Skipped
@@ -307,7 +326,8 @@ if (18 <= x && x <= 30) {
 In `a && b`, if `a` is already false, then the result is false, whatever `b` is. So C++ doesn't even look at `b`. In the same way, `a || b` stops if `a` is true. This is called *short-circuit evaluation*, and it is very useful:
 
 ```cpp
-if (heroes != 0 && gold / heroes >= 10) {
+if (heroes != 0 && gold / heroes >= 10)
+{
     std::println("Everybody gets at least ten gold coins.");
 }
 ```
@@ -325,7 +345,8 @@ int main()
 {
     char key {'i'};
 
-    switch (key) {
+    switch (key)
+    {
     case 'w':
         std::println("You go forward.");
         break;
@@ -392,25 +413,37 @@ int main()
     std::print("Roll a die with 20 sides: ");
     std::cin >> roll;
 
-    if (roll < 1 || roll > 20) {
+    if (roll < 1 || roll > 20)
+    {
         std::println("There is no such number on this die.");
-    } else if (roll == 20) {
+    }
+    else if (roll == 20)
+    {
         std::println("A critical hit!");
         damage = 2 * sword;
-    } else if (roll == 1) {
+    }
+    else if (roll == 1)
+    {
         std::println("You drop your sword on your foot.");
-    } else if (roll >= dragon_armour) {
+    }
+    else if (roll >= dragon_armour)
+    {
         std::println("You hit the dragon.");
         damage = sword;
-    } else {
+    }
+    else
+    {
         std::println("You miss.");
     }
 
     dragon_health -= damage;
 
-    if (dragon_health <= 0) {
+    if (dragon_health <= 0)
+    {
         std::println("The dragon is defeated!");
-    } else {
+    }
+    else
+    {
         std::println("The dragon has {} health left.", dragon_health);
     }
 
@@ -485,9 +518,12 @@ What does this program print, and what did the author probably want?
 ```cpp
 int lives {3};
 
-if (lives = 0) {
+if (lives = 0)
+{
     std::println("Game over");
-} else {
+}
+else
+{
     std::println("Keep playing");
 }
 ```

@@ -1,0 +1,547 @@
+---
+title: "C++ Programming - 13"
+subtitle: "Arrays"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-30T18:40:00+02:00
+description: "Arrays in C++: std::array, the old arrays, pointers that count, and maps made of tiles."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import aWalkThroughTheArray from "./cpp-13-figures/a-walk-through-the-array-moving.svg";
+import aWalkThroughTheArrayStill from "./cpp-13-figures/a-walk-through-the-array.svg";
+import oneLongRow from "./cpp-13-figures/one-long-row-moving.svg";
+import oneLongRowStill from "./cpp-13-figures/one-long-row.svg";
+import whatArrives from "./cpp-13-figures/what-arrives-moving.svg";
+import whatArrivesStill from "./cpp-13-figures/what-arrives.svg";
+import oneRoomTooFar from "./cpp-13-figures/one-room-too-far-moving.svg";
+import oneRoomTooFarStill from "./cpp-13-figures/one-room-too-far.svg";
+import aRowOfRooms from "./cpp-13-figures/a-row-of-rooms-moving.svg";
+import aRowOfRoomsStill from "./cpp-13-figures/a-row-of-rooms.svg";
+
+## Introduction
+
+In [](post:cpp-8) we met `std::vector`, a list that can grow. A backpack is a good example: we never know how many things the hero will find.
+
+But some things never grow. A chessboard always has 64 squares, a week has 7 days, and the map of our dungeon has a fixed number of tiles. For these there is something simpler, the *array*.
+
+In this article, we will learn how to use arrays. Since we know now what pointers are, we can also look under the floor and answer an old question: why does the first element have the index 0? Then we build a map and let our hero walk through it.
+
+## A Fixed Number Of Elements
+
+An array from the standard library has the type `std::array`. Between the angle brackets we write the type of the elements *and* their number:
+
+```cpp
+#include <array>
+#include <print>
+
+int main()
+{
+    std::array<int, 4> party {30, 25, 40, 18};
+
+    party[1] = 20;
+
+    std::println("There are {} heroes.", party.size());
+
+    for (int health : party)
+    {
+        std::print("{} ", health);
+    }
+    std::println("");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+There are 4 heroes.
+30 20 40 18 
+```
+
+This looks very much like a vector. We have `[]`, `at`, `size`, `front`, `back`, and the range-based `for` loop. But there is no `push_back`, because the size can't change.
+
+If we give fewer values than there are places, the rest becomes zero. So `std::array<int, 4> party {};` contains four zeros. If we give too many, the program doesn't compile.
+
+The number must be known when the program is *compiled*. So a constant is fine, but an ordinary variable is not:
+
+```cpp
+const std::size_t size {4};
+std::array<int, size> a {}; // fine
+
+int n {4};
+std::array<int, n> b {}; // error
+```
+
+## A Row Of Rooms
+
+Where do the elements live in the dungeon of memory? In rooms *next to each other*, without any gap. Let's ask for their addresses:
+
+```cpp
+for (const int &health : party)
+{
+    std::println("{}", static_cast<const void *>(&health));
+}
+```
+
+On our computer we got:
+
+```text
+0x7ffc5713df80
+0x7ffc5713df84
+0x7ffc5713df88
+0x7ffc5713df8c
+```
+
+Each address is 4 larger than the one before, because an `int` needs 4 bytes. (After 8 comes c, since this is the hexadecimal system: 8, 9, a, b, c.) A vector keeps its elements in one row as well.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aRowOfRoomsStill.src} />
+  <img
+    src={aRowOfRooms.src}
+    alt="Five rooms next to each other with the numbers 100 to 104 and the indexes 0 to 4. An arrow jumps to the index 0, 2, 4 and 1, and below it stands the calculation, such as 100 + 2 = 102"
+    width={aRowOfRooms.width}
+    height={aRowOfRooms.height}
+  />
+</picture>
+
+*Figure. The computer calculates where the element lives.*
+
+This is why arrays are so fast. To find `party[2]`, the computer doesn't have to search. It takes the address of the first element, goes two places further, and is there. The calculation for the index 2 000 000 is just as short as the one for the index 2.
+
+It also explains why we count from 0. The index is not the *number* of an element, but its *distance* from the beginning. The first element is at the beginning, so its distance is 0.
+
+### Pointers Can Count
+
+We can do the same with a pointer. If `p` leads to an element, then `p + 1` leads to the next one:
+
+```cpp
+#include <array>
+#include <print>
+
+int main()
+{
+    std::array<int, 4> party {30, 25, 40, 18};
+
+    int *p {&party[0]};
+
+    std::println("{} {} {}", *p, *(p + 2), p[2]);
+
+    ++p;
+    std::println("{}", *p);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+30 40 40
+25
+```
+
+The compiler knows that `p` leads to an `int`, so `p + 1` goes on by 4 bytes, one whole element. And `p[2]` is just another way to write `*(p + 2)`. This is called *pointer arithmetic*. We rarely need it in modern C++, but it's the idea behind many other things, such as the *iterators* of the standard library.
+
+## One Room Too Far
+
+What happens if we write into `party[4]`? The array has four elements, with the indexes 0 to 3. But the dungeon doesn't end there. The next room belongs to somebody else!
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneRoomTooFarStill.src} />
+  <img
+    src={oneRoomTooFar.src}
+    alt="Four rooms belong to the array party, and the fifth one belongs to the variable gold with the value 100. An arrow goes one room too far, and gold becomes 0"
+    width={oneRoomTooFar.width}
+    height={oneRoomTooFar.height}
+  />
+</picture>
+
+*Figure. party[4] doesn't exist, but the room does.*
+
+C++ doesn't check this for us. The result is undefined behaviour. Maybe we change another variable, and our gold is gone. Maybe the program crashes, or nothing happens at all, until the day of the big presentation.
+
+This mistake is called a *buffer overflow*, and it is one of the most dangerous mistakes of all. For decades, attackers have used it to break into computers: they send more data than fits into an array, and the rest lands in rooms where it can do harm.
+
+How can we protect ourselves?
+
+- Use a range-based `for` loop whenever you can. It can't go too far.
+- Use `party.at(i)` if the index comes from outside. It checks the index and stops the program with a clear message.
+- Turn on the *address sanitizer* while you are testing. With the option `-fsanitize=address`, the compiler builds a guard into our program that watches every step.
+
+With this guard, the program stops at once and tells us the exact line:
+
+```text
+ERROR: AddressSanitizer: stack-buffer-overflow
+WRITE of size 4 at 0x7fd10a700090
+    #0 in main game.cpp:7
+```
+
+(Not every compiler has it on every computer. If yours doesn't know the option, try `clang++`.)
+
+## The Old Arrays
+
+Long before `std::array`, the language C already had arrays, and they are written like this:
+
+```cpp
+int party[4] {30, 25, 40, 18};
+```
+
+You will see them in many programs and libraries. The square brackets stand after the *name*, and `party[2]` works as usual. But these arrays have some strange habits:
+
+- They have no `size()` and no `at()`.
+- We can't copy them with `=`.
+- We can't return them from a function.
+- And they forget their size when we give them to a function.
+
+The last one surprises everybody:
+
+```cpp
+#include <print>
+
+void show(int numbers[])
+{
+    std::println("{}", sizeof(numbers));
+}
+
+int main()
+{
+    int party[5] {30, 25, 40, 18, 22};
+
+    std::println("{}", sizeof(party));
+    show(party);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+20
+8
+```
+
+In `main()` the array has 20 bytes, five times 4. In the function there are only 8! This is not the size of an array at all. It is the size of a *pointer*. When we pass an old array to a function, it turns into a pointer to its first element. We say that the array *decays*. The parameter `int numbers[]` is only another way to write `int *numbers`, and the compiler even warns us about the `sizeof`.
+
+So the function knows where the row of rooms begins, but not where it ends. This is why old functions always want the size as a second parameter, and why so many programs walked one room too far.
+
+**In new programs, take `std::array`.** It is just as fast, needs just as much memory, and has none of these problems.
+
+## One Function For All Of Them
+
+Suppose that we want to add up some numbers. Do we need one function for `std::array<int, 3>`, one for `std::array<int, 4>`, and one for vectors? No. For this there is `std::span`:
+
+```cpp
+#include <array>
+#include <print>
+#include <span>
+#include <vector>
+
+int sum(std::span<const int> numbers)
+{
+    int total {0};
+    for (int number : numbers)
+    {
+        total += number;
+    }
+
+    return total;
+}
+
+int main()
+{
+    std::array<int, 3> a {1, 2, 3};
+    std::vector<int> v {10, 20};
+    int old[4] {1, 1, 1, 1};
+
+    std::println("{} {} {}", sum(a), sum(v), sum(old));
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+6 30 4
+```
+
+A *span* is a piece of paper with two notes on it: the address of the first element, and how many there are.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whatArrivesStill.src} />
+  <img
+    src={whatArrives.src}
+    alt="At the top, an old array is given to a function, and only the number 100 of its first room arrives. At the bottom, a span is given to a function, and the number 100 and the size 5 arrive"
+    width={whatArrives.width}
+    height={whatArrives.height}
+  />
+</picture>
+
+*Figure. A pointer knows the beginning, and a span also knows how many there are.*
+
+It doesn't copy the elements, it only looks at them. So we pass a span by value, like a pointer. The `const` promises that we only read. With `std::span<int>`, the function could also change the elements.
+
+## Maps Made Of Tiles
+
+Now let's build our dungeon. Many games, old and new, are made of small square *tiles*. We need rows and columns, so we need an array in which every element is a row. For a map of characters, each row can simply be a string:
+
+```cpp
+#include <array>
+#include <print>
+#include <string>
+
+int main()
+{
+    const std::array<std::string, 5> map {
+        "#########",
+        "#...#..$#",
+        "#.#.#.#.#",
+        "#.......#",
+        "#########",
+    };
+
+    for (const std::string &row : map)
+    {
+        std::println("{}", row);
+    }
+
+    std::println("{}", map[1][7]);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+#########
+#...#..$#
+#.#.#.#.#
+#.......#
+#########
+$
+```
+
+First we choose the row, then the column: `map[1]` is the string `"#...#..$#"`, and `map[1][7]` is the character at place 7 in it. Be careful, because in mathematics we often write $(x, y),$ where $x$ goes to the right. In a map like this, the *row* comes first.
+
+### Memory Has Only One Row
+
+There is another way, which you will find in many games. The dungeon of memory has no rows and columns. It is one long row of rooms. So we can take one long array and calculate the place ourselves:
+
+```cpp
+const std::size_t width {5};
+const std::size_t height {3};
+std::array<char, width * height> tiles {};
+
+tiles[row * width + column] = '#';
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneLongRowStill.src} />
+  <img
+    src={oneLongRow.src}
+    alt="A map with three rows and five columns is rolled out into one long row with the places 0 to 14. The hero in row 1, column 3 arrives at the place 8"
+    width={oneLongRow.width}
+    height={oneLongRow.height}
+  />
+</picture>
+
+*Figure. Three short rows become one long row.*
+
+To reach row 1, column 3, we skip one whole row of 5 tiles and then go 3 further: $1 \cdot 5 + 3 = 8.$ And how do we get back from the index to the row and the column? With the division and the remainder from [](post:cpp-4): `8 / 5` is 1, and `8 % 5` is 3. That's a nice pair!
+
+## Array Or Vector?
+
+| | `std::array` | `std::vector` |
+|:--|:--|:--|
+| Size | fixed when we compile | can change at any time |
+| Elements | in one row | in one row |
+| Adding elements | no | `push_back` |
+| Good for | a board, the days of a week, a direction | almost everything else |
+
+If you aren't sure, take a vector. If the number of elements never changes and you know it in advance, take an array.
+
+## Putting Everything Together
+
+Our hero walks through the dungeon! He starts at row 1, column 1, and the keys `w`, `a`, `s`, `d` move him up, left, down and right. Before each step we ask the map whether there is a wall:
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aWalkThroughTheArrayStill.src} />
+  <img
+    src={aWalkThroughTheArray.src}
+    alt="A dungeon made of tiles. The helmet of the hero bumps into a wall on the left, then goes right, down, right, up and right to a chest full of gold"
+    width={aWalkThroughTheArray.width}
+    height={aWalkThroughTheArray.height}
+  />
+</picture>
+
+*Figure. The keys and the way of the hero.*
+
+```cpp
+#include <array>
+#include <print>
+#include <string>
+
+void draw(const std::array<std::string, 5> &map, std::size_t hero_row, std::size_t hero_column)
+{
+    for (std::size_t row {0}; row < map.size(); ++row)
+    {
+        for (std::size_t column {0}; column < map[row].size(); ++column)
+        {
+            bool is_hero {row == hero_row && column == hero_column};
+            std::print("{}", is_hero ? '@' : map[row][column]);
+        }
+        std::println("");
+    }
+}
+
+int main()
+{
+    const std::array<std::string, 5> map {
+        "#########",
+        "#...#..$#",
+        "#.#.#.#.#",
+        "#.......#",
+        "#########",
+    };
+    const std::string keys {"addssddwwdd"};
+
+    std::size_t row {1};
+    std::size_t column {1};
+
+    draw(map, row, column);
+
+    for (char key : keys)
+    {
+        std::size_t new_row {row};
+        std::size_t new_column {column};
+
+        switch (key)
+        {
+        case 'w':
+            --new_row;
+            break;
+        case 's':
+            ++new_row;
+            break;
+        case 'a':
+            --new_column;
+            break;
+        case 'd':
+            ++new_column;
+            break;
+        }
+
+        if (map[new_row][new_column] == '#')
+        {
+            std::println("{}: Ouch, a wall!", key);
+            continue;
+        }
+
+        row = new_row;
+        column = new_column;
+        std::println("{}: row {}, column {}", key, row, column);
+
+        if (map[row][column] == '$')
+        {
+            std::println("You have found the gold!");
+            break;
+        }
+    }
+
+    draw(map, row, column);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+#########
+#@..#..$#
+#.#.#.#.#
+#.......#
+#########
+a: Ouch, a wall!
+d: row 1, column 2
+d: row 1, column 3
+s: row 2, column 3
+s: row 3, column 3
+d: row 3, column 4
+d: row 3, column 5
+w: row 2, column 5
+w: row 1, column 5
+d: row 1, column 6
+d: row 1, column 7
+You have found the gold!
+#########
+#...#..@#
+#.#.#.#.#
+#.......#
+#########
+```
+
+The first key is an `a`, and he bumps his head. Then he finds his way around the walls. The keys are in a string here, so that you can see the whole journey at once. In the exercises you may take the keyboard.
+
+Notice the trick in `main()`: we first calculate where the hero *wants* to go, then we look at the map, and only then we really move him. Almost every game does it in this way.
+
+## A Few Things To Remember
+
+- The size of an array belongs to its type and never changes.
+- The index is the distance from the first element. So the last one is `size() - 1`.
+- C++ doesn't check the index in `[]`. Use `at()`, a range-based loop, or the address sanitizer.
+- An old array turns into a pointer when we give it to a function, and it forgets its size.
+- For functions that read many elements, `std::span` works with arrays and vectors.
+
+## Summary
+
+In this article, we learned how to store a fixed number of elements:
+
+- `std::array<int, 4>` is a row of four numbers.
+- The elements live next to each other, so every element is found equally fast.
+- `p + 1` leads to the next element, and `p[2]` means `*(p + 2)`.
+- Old arrays such as `int a[4]` are still common, but `std::array` is better.
+- A map has rows and columns, or one long row with the index `row * width + column`.
+
+## Outlook
+
+All our variables so far were born in a block and died at its end. The compiler took care of everything. But where does a vector get its new rooms from, when it grows in the middle of the program? And what if a dragon should live on after the function that created it?
+
+For this there is a second part of the dungeon, much larger and much wilder, where we have to rent the rooms ourselves, and give them back ourselves. In the next part we will finally see what happens to a map when the monster is gone.
+
+## Exercises
+
+:::exercise
+Store the number of days of all twelve months in an array, and print the number of days of a month that the user enters. What do you do if he types 13?
+:::
+
+:::exercise
+Let `std::array<int, 5> a {1, 2, 3, 4, 5};` and `int *p {&a[1]};`. What are `*p`, `*(p + 2)`, `p[1]` and `*p + 2`?
+:::
+
+:::exercise
+Write a function `int highest(std::span<const int> numbers)` and test it with an array and a vector.
+:::
+
+:::exercise
+Let the player walk through the dungeon himself. Read one character after the other with `std::cin`, draw the map after each step, and stop when he has found the gold or typed `q`.
+:::
+
+:::exercise
+Put a dragon `D` on the map. The hero can't enter its tile, but he hits it whenever he tries. The dragon has 3 lives.
+:::
+
+:::exercise
+A map has 8 rows and 12 columns, and all the tiles are in one long array. What is the index of row 5, column 7? Which row and column belong to the index 40? How do you move one tile down?
+:::
+
+:::exercise
+The *Game of Life*: a board of 10 times 10 cells, each of them alive or dead. In the next round, a living cell stays alive if it has two or three living neighbours, and a dead cell comes to life if it has exactly three. Why do we need two arrays for this?
+:::

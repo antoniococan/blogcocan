@@ -73,7 +73,8 @@ int main()
 {
     int n {3};
 
-    while (n > 0) {
+    while (n > 0)
+    {
         std::println("{}", n);
         --n;
     }
@@ -114,7 +115,8 @@ Very often we want to count. Then we need three things: a variable with a start 
 
 int main()
 {
-    for (int i {1}; i <= 3; ++i) {
+    for (int i {1}; i <= 3; ++i)
+    {
         std::println("Round {}", i);
     }
 
@@ -156,12 +158,14 @@ We are free to choose the start, the condition and the step:
 
 int main()
 {
-    for (int i {10}; i > 0; i -= 3) {
+    for (int i {10}; i > 0; i -= 3)
+    {
         std::print("{} ", i);
     }
     std::println("");
 
-    for (int i {1}; i <= 100; i *= 2) {
+    for (int i {1}; i <= 100; i *= 2)
+    {
         std::print("{} ", i);
     }
     std::println("");
@@ -202,7 +206,8 @@ int main()
 {
     int sum {0};
 
-    for (int i {1}; i <= 100; ++i) {
+    for (int i {1}; i <= 100; ++i)
+    {
         sum += i;
     }
 
@@ -234,7 +239,8 @@ int main()
 {
     int door {};
 
-    do {
+    do
+    {
         std::print("Which door do you open, 1, 2 or 3? ");
         std::cin >> door;
     } while (door < 1 || door > 3);
@@ -272,11 +278,14 @@ We walk through a dungeon with ten rooms. Every third room is locked, and in roo
 
 int main()
 {
-    for (int room {1}; room <= 10; ++room) {
-        if (room % 3 == 0) {
+    for (int room {1}; room <= 10; ++room)
+    {
+        if (room % 3 == 0)
+        {
             continue; // locked, go on to the next room
         }
-        if (room == 8) {
+        if (room == 8)
+        {
             std::println("A dragon! Run!");
             break;
         }
@@ -338,15 +347,24 @@ Many games are built on such a grid. Let's draw the map of a small room. `#` is 
 
 int main()
 {
-    for (int row {1}; row <= 4; ++row) {
-        for (int column {1}; column <= 8; ++column) {
-            if (row == 1 || row == 4 || column == 1 || column == 8) {
+    for (int row {1}; row <= 4; ++row)
+    {
+        for (int column {1}; column <= 8; ++column)
+        {
+            if (row == 1 || row == 4 || column == 1 || column == 8)
+            {
                 std::print("#");
-            } else if (row == 2 && column == 3) {
+            }
+            else if (row == 2 && column == 3)
+            {
                 std::print("@");
-            } else if (row == 3 && column == 6) {
+            }
+            else if (row == 3 && column == 6)
+            {
                 std::print("D");
-            } else {
+            }
+            else
+            {
                 std::print(".");
             }
         }
@@ -401,16 +419,19 @@ int main()
     int dragon {50};
     int round {1};
 
-    while (hero > 0 && dragon > 0) {
+    while (hero > 0 && dragon > 0)
+    {
         std::println("Round {}: hero {}, dragon {}", round, hero, dragon);
 
         dragon -= 12;
-        if (dragon <= 0) {
+        if (dragon <= 0)
+        {
             break; // a defeated dragon doesn't fight back
         }
 
         hero -= 8;
-        if (round % 3 == 0) {
+        if (round % 3 == 0)
+        {
             std::println("The dragon breathes fire!");
             hero -= 5;
         }
@@ -418,9 +439,12 @@ int main()
         ++round;
     }
 
-    if (hero > 0) {
+    if (hero > 0)
+    {
         std::println("Victory, with {} health left!", hero);
-    } else {
+    }
+    else
+    {
         std::println("The dragon wins.");
     }
 

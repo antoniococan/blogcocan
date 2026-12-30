@@ -210,7 +210,8 @@ The operating system has stopped our program, because it tried to enter a place 
 So if a pointer could be `nullptr`, we ask first:
 
 ```cpp
-if (target != nullptr) {
+if (target != nullptr)
+{
     *target -= 8;
 }
 ```
@@ -240,7 +241,8 @@ A function can take a pointer. Then it can change our variable, as with a refere
 
 void heal(int *health)
 {
-    if (health == nullptr) {
+    if (health == nullptr)
+    {
         return;
     }
 
@@ -280,11 +282,14 @@ int *weakest_alive(std::vector<int> &trolls)
 {
     int *weakest {nullptr};
 
-    for (int &troll : trolls) {
-        if (troll <= 0) {
+    for (int &troll : trolls)
+    {
+        if (troll <= 0)
+        {
             continue;
         }
-        if (weakest == nullptr || troll < *weakest) {
+        if (weakest == nullptr || troll < *weakest)
+        {
             weakest = &troll;
         }
     }
@@ -298,9 +303,12 @@ int main()
 
     int *target {weakest_alive(trolls)};
 
-    if (target != nullptr) {
+    if (target != nullptr)
+    {
         std::println("The weakest one has {} health.", *target);
-    } else {
+    }
+    else
+    {
         std::println("Nobody is left.");
     }
 
@@ -391,8 +399,10 @@ int *weakest_alive(std::vector<int> &trolls)
 {
     int *weakest {nullptr};
 
-    for (int &troll : trolls) {
-        if (troll > 0 && (weakest == nullptr || troll < *weakest)) {
+    for (int &troll : trolls)
+    {
+        if (troll > 0 && (weakest == nullptr || troll < *weakest))
+        {
             weakest = &troll;
         }
     }
@@ -403,8 +413,10 @@ int *weakest_alive(std::vector<int> &trolls)
 int count_alive(const std::vector<int> &trolls)
 {
     int alive {0};
-    for (int troll : trolls) {
-        if (troll > 0) {
+    for (int troll : trolls)
+    {
+        if (troll > 0)
+        {
             ++alive;
         }
     }
@@ -420,12 +432,14 @@ int main()
 
     int *target {weakest_alive(trolls)};
 
-    while (target != nullptr && health > 0) {
+    while (target != nullptr && health > 0)
+    {
         *target -= 9;
         health -= 3 * count_alive(trolls);
 
         std::print("Round {}: {} health, trolls:", round, health);
-        for (int troll : trolls) {
+        for (int troll : trolls)
+        {
             std::print(" {}", troll > 0 ? troll : 0);
         }
         std::println("");
@@ -474,7 +488,7 @@ In this article, we learned how to store and use addresses:
 
 ## Outlook
 
-The numbers of the rooms have a secret that we haven't used yet: the elements of a vector live in rooms *next to each other*. So if we know where the first one is, we can find all the others by counting. In the next part we will look at *arrays*, at rows of rooms, and we will lay the floor of our dungeon with tiles.
+The numbers of the rooms have a secret that we haven't used yet: the elements of a vector live in rooms *next to each other*. So if we know where the first one is, we can find all the others by counting. In [](post:cpp-13) we will look at *arrays*, at rows of rooms, and we will lay the floor of our dungeon with tiles.
 
 And there is a dark question that we have only touched. What if the paper still says *room 101*, but the troll doesn't live there any more?
 
@@ -516,7 +530,8 @@ Find the two mistakes.
 
 ```cpp
 int *target;
-if (target != nullptr) {
+if (target != nullptr)
+{
     target -= 8;
 }
 ```

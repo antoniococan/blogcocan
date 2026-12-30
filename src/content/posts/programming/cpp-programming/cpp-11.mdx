@@ -221,8 +221,10 @@ int highest(const std::vector<int> &scores)
 {
     int best {scores[0]};
 
-    for (int score : scores) {
-        if (score > best) {
+    for (int score : scores)
+    {
+        if (score > best)
+        {
             best = score;
         }
     }
@@ -296,14 +298,17 @@ int main()
 {
     std::vector<int> trolls {30, 12, 25, 8};
 
-    for (int &troll : trolls) {
+    for (int &troll : trolls)
+    {
         troll -= 10;
-        if (troll < 0) {
+        if (troll < 0)
+        {
             troll = 0;
         }
     }
 
-    for (int troll : trolls) {
+    for (int troll : trolls)
+    {
         std::print("{} ", troll);
     }
     std::println("");
@@ -346,8 +351,10 @@ int &weakest(std::vector<int> &trolls)
 {
     std::size_t best {0};
 
-    for (std::size_t i {1}; i < trolls.size(); ++i) {
-        if (trolls[i] < trolls[best]) {
+    for (std::size_t i {1}; i < trolls.size(); ++i)
+    {
+        if (trolls[i] < trolls[best])
+        {
             best = i;
         }
     }
@@ -361,7 +368,8 @@ int main()
 
     weakest(trolls) = 0;
 
-    for (int troll : trolls) {
+    for (int troll : trolls)
+    {
         std::print("{} ", troll);
     }
     std::println("");
@@ -410,14 +418,16 @@ Let's fight against several trolls at once. The hero has a potion that can be dr
 void hit(int &health, int damage)
 {
     health -= damage;
-    if (health < 0) {
+    if (health < 0)
+    {
         health = 0;
     }
 }
 
 void drink(int &health, bool &has_potion)
 {
-    if (!has_potion) {
+    if (!has_potion)
+    {
         return;
     }
 
@@ -429,8 +439,10 @@ void drink(int &health, bool &has_potion)
 int count_alive(const std::vector<int> &monsters)
 {
     int alive {0};
-    for (int monster : monsters) {
-        if (monster > 0) {
+    for (int monster : monsters)
+    {
+        if (monster > 0)
+        {
             ++alive;
         }
     }
@@ -450,18 +462,21 @@ int main()
     bool has_potion {true};
     std::vector<int> trolls {12, 20, 8};
 
-    while (health > 0 && count_alive(trolls) > 0) {
+    while (health > 0 && count_alive(trolls) > 0)
+    {
         print_state(name, health, trolls);
 
         // the hero swings the sword and hits everybody
-        for (int &troll : trolls) {
+        for (int &troll : trolls)
+        {
             hit(troll, 6);
         }
 
         // each troll that is still alive hits back
         hit(health, 5 * count_alive(trolls));
 
-        if (health < 15) {
+        if (health < 15)
+        {
             drink(health, has_potion);
         }
     }
@@ -541,7 +556,8 @@ Why does this function not work, and which single character is missing?
 ```cpp
 void double_all(std::vector<int> &numbers)
 {
-    for (int n : numbers) {
+    for (int n : numbers)
+    {
         n *= 2;
     }
 }

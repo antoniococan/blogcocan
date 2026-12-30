@@ -290,7 +290,8 @@ We put our function into a namespace, in the header and in the source file:
 ```cpp file="dice.hpp"
 #pragma once
 
-namespace dice {
+namespace dice
+{
 
 int roll(int sides);
 
@@ -320,7 +321,8 @@ Now `dice.cpp` gets its real content. The standard library has a header for rand
 
 #include <random>
 
-namespace dice {
+namespace dice
+{
 
 int roll(int sides)
 {
@@ -367,7 +369,8 @@ Here is our game with all its files. The dragon now fights back, and nobody has 
 ```cpp file="rules.hpp"
 #pragma once
 
-namespace rules {
+namespace rules
+{
 
 const int sword {8};
 const int fire {6};
@@ -384,7 +387,8 @@ const int dragon_armour {14};
 ```cpp file="dice.hpp"
 #pragma once
 
-namespace dice {
+namespace dice
+{
 
 int roll(int sides);
 
@@ -396,7 +400,8 @@ int roll(int sides);
 
 #include <string>
 
-namespace battle {
+namespace battle
+{
 
 int damage_of(int roll, int armour, int strength);
 int health_after(int health, int damage);
@@ -410,14 +415,17 @@ void print_bar(std::string name, int health, int maximum);
 
 #include <print>
 
-namespace battle {
+namespace battle
+{
 
 int damage_of(int roll, int armour, int strength)
 {
-    if (roll == 20) {
+    if (roll == 20)
+    {
         return 2 * strength;
     }
-    if (roll >= armour) {
+    if (roll >= armour)
+    {
         return strength;
     }
 
@@ -426,7 +434,8 @@ int damage_of(int roll, int armour, int strength)
 
 int health_after(int health, int damage)
 {
-    if (damage >= health) {
+    if (damage >= health)
+    {
         return 0;
     }
 
@@ -436,7 +445,8 @@ int health_after(int health, int damage)
 void print_bar(std::string name, int health, int maximum)
 {
     std::print("{:<8}", name);
-    for (int i {0}; i < maximum; ++i) {
+    for (int i {0}; i < maximum; ++i)
+    {
         std::print("{}", i < health ? '#' : '.');
     }
     std::println(" {}", health);
@@ -457,7 +467,8 @@ int main()
     int hero {rules::hero_health};
     int dragon {rules::dragon_health};
 
-    while (hero > 0 && dragon > 0) {
+    while (hero > 0 && dragon > 0)
+    {
         battle::print_bar("Hero", hero, rules::hero_health);
         battle::print_bar("Dragon", dragon, rules::dragon_health);
 
@@ -466,7 +477,8 @@ int main()
         std::println("You roll {} and deal {} damage.", roll, damage);
         dragon = battle::health_after(dragon, damage);
 
-        if (dragon == 0) {
+        if (dragon == 0)
+        {
             break;
         }
 
