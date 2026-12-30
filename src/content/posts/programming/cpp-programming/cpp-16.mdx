@@ -1,0 +1,572 @@
+---
+title: "C++ Programming - 16"
+subtitle: "Classes"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-30T19:46:00+02:00
+description: "Classes in C++: member functions, public and private, const, and a class in two files."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import promiseAndWork from "./cpp-16-figures/promise-and-work-moving.svg";
+import promiseAndWorkStill from "./cpp-16-figures/promise-and-work.svg";
+import oneCounterForAll from "./cpp-16-figures/one-counter-for-all-moving.svg";
+import oneCounterForAllStill from "./cpp-16-figures/one-counter-for-all.svg";
+import onlyThroughTheDoor from "./cpp-16-figures/only-through-the-door-moving.svg";
+import onlyThroughTheDoorStill from "./cpp-16-figures/only-through-the-door.svg";
+import inFrontOfTheDot from "./cpp-16-figures/in-front-of-the-dot-moving.svg";
+import inFrontOfTheDotStill from "./cpp-16-figures/in-front-of-the-dot.svg";
+
+## Introduction
+
+In [](post:cpp-15) the dragon got its page in the book of monsters. All its values are together now, and everybody can read them. Unfortunately, everybody can also *change* them:
+
+```cpp
+dragon.health = 1000000;
+dragon.health = -1000;
+```
+
+Both lines compile, and both make no sense. The health should be between 0 and some maximum. In a program with twenty functions, all of them have to respect this rule. If one of them forgets it, we have a dragon with -1000 health walking around, and we have to search all twenty for the mistake.
+
+It would be better if the dragon looked after its health *itself*. Nobody can touch it directly. If you want to hit the dragon, you have to ask it: *please take 8 damage*. And the dragon makes sure that everything is done properly.
+
+This is the idea of a *class*. In this article, we first let the functions move in with the data, and then we lock the door.
+
+## Functions That Belong To An Object
+
+So far, a function such as `hit` stood somewhere outside and got the enemy as a parameter. But a struct can have functions too:
+
+```cpp
+#include <print>
+
+struct Enemy
+{
+    int health {50};
+
+    void hit(int damage)
+    {
+        health -= damage;
+        if (health < 0)
+        {
+            health = 0;
+        }
+    }
+};
+
+int main()
+{
+    Enemy dragon {};
+    Enemy troll {30};
+
+    dragon.hit(8);
+    troll.hit(100);
+
+    std::println("{} {}", dragon.health, troll.health);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+42 0
+```
+
+Such a function is called a *member function*. We call it with the dot, `dragon.hit(8)`, in the same way as we have always called `backpack.push_back("sword")` or `name.size()`. Now we know what these were!
+
+Inside of `hit`, we simply write `health`, without saying whose health it is. It's always the health of the object *in front of the dot*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={inFrontOfTheDotStill.src} />
+  <img
+    src={inFrontOfTheDot.src}
+    alt="A function hit in the middle, with a dragon on the left and a troll on the right. With dragon.hit(8), the arrow this leads to the dragon, and its health falls from 50 to 42. With troll.hit(5), the arrow leads to the troll, and its health falls from 30 to 25"
+    width={inFrontOfTheDot.width}
+    height={inFrontOfTheDot.height}
+  />
+</picture>
+
+*Figure. The same function works on two different objects.*
+
+How does the function know this object? It secretly gets a pointer to it, with the name `this`. So `health` is short for `this->health`. We rarely have to write it, but it's good to know that it exists.
+
+## Locking The Door
+
+The function `hit` respects the rule. But `dragon.health = -1000;` is still allowed. So we now take a `class` and divide it into two parts:
+
+```cpp
+#include <print>
+
+class Enemy
+{
+public:
+    void hit(int damage)
+    {
+        mHealth -= damage;
+        if (mHealth < 0)
+        {
+            mHealth = 0;
+        }
+    }
+
+    int health() const
+    {
+        return mHealth;
+    }
+
+private:
+    int mHealth {50};
+};
+
+int main()
+{
+    Enemy dragon {};
+
+    dragon.hit(8);
+    std::println("{}", dragon.health());
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+42
+```
+
+- What stands after `public:` can be used by everybody.
+- What stands after `private:` can only be used by the member functions of the class itself.
+
+If we now write `dragon.mHealth = 1000000;` in `main()`, the compiler doesn't let us in:
+
+```text
+error: 'int Enemy::mHealth' is private within this context
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onlyThroughTheDoorStill.src} />
+  <img
+    src={onlyThroughTheDoor.src}
+    alt="A page of the dragon with the private value mHealth. The line dragon.mHealth = 1000000 runs into a locked door and is sent back. The call dragon.hit(8) goes through the door hit, and the health falls from 50 to 42"
+    width={onlyThroughTheDoor.width}
+    height={onlyThroughTheDoor.height}
+  />
+</picture>
+
+*Figure. The private door is locked, and the public one is open.*
+
+There is only one way to the health now, and it leads through the functions of the class. If the health is ever wrong, the mistake must be in one of these few functions. We don't have to search anywhere else!
+
+This is called *encapsulation*. The rule that the class protects, here "the health is never negative", is called its *invariant*.
+
+### The Letter m
+
+We write the private members with an `m` in front, for *member*: `mHealth`. In the line `mHealth -= damage;` we see at once that `mHealth` belongs to the object and stays, while `damage` is only a parameter. It also leaves the name `health` free for the function.
+
+In a simple struct, where everything is public, we don't need the `m`.
+
+## Looking Is Allowed
+
+The function `health()` only gives us a *copy* of the value, so we can look at it but not change it. There is a small word after the parentheses, `const`:
+
+```cpp
+int health() const
+{
+    return mHealth;
+}
+```
+
+It is a promise: this function doesn't change the object. If we try it anyway, the compiler complains:
+
+```text
+error: assignment of member 'Enemy::mHealth' in read-only object
+```
+
+Do we need this? Yes, because of our `const` references:
+
+```cpp
+void show(const Enemy &enemy)
+{
+    std::println("{}", enemy.health());
+}
+```
+
+`show` has promised not to change the enemy. So it may only call functions that promise the same. Without the `const` after `health()`, we would get a message that everybody has seen at some time:
+
+```text
+error: passing 'const Enemy' as 'this' argument discards qualifiers
+```
+
+It means: *you have forgotten a `const` after a member function.* So the rule is simple. **Every member function that doesn't change the object gets a `const`.**
+
+### Do We Need A Function For Every Member?
+
+Some people write two functions for each private member, `health()` to read it and `setHealth()` to change it. But with `setHealth(-1000)` we are back where we started, only with more typing.
+
+It's better to ask: what should one be able to *do* with an enemy? We can hit it, heal it, and ask whether it is alive. These are the functions we need.
+
+## Beginning With The Right Values
+
+There is one problem left. `Enemy troll {30};` doesn't work any more, because `mHealth` is private. How do we create a troll with 30 health?
+
+For this, a class can have a special function that runs when an object is born, a *constructor*. It has the same name as the class and no return type:
+
+```cpp
+class Enemy
+{
+public:
+    Enemy(const std::string &name, int health)
+        : mName {name}, mHealth {health}
+    {
+    }
+
+private:
+    std::string mName {};
+    int mHealth {0};
+};
+
+Enemy troll {"Troll", 30};
+```
+
+After the colon stands which member begins with which value. Then comes the body, which is empty here, because there is nothing else to do. Constructors can do much more, and the whole next part is about them. For now this is enough.
+
+## Struct Or Class?
+
+What is the difference between `struct` and `class`? Only a very small one: in a struct, everything is public until we say something else, and in a class everything is private. That's all.
+
+But we use the two words to say something to the reader:
+
+| | `struct` | `class` |
+|:--|:--|:--|
+| What is it? | a bundle of values | something that looks after itself |
+| Is there a rule to protect? | no | yes |
+| Members | public, `health` | private, `mHealth` |
+| Example | a `Position` with row and column | an `Enemy`, a `Backpack` |
+
+Every row fits together with every column, so a `Position` has nothing to protect. A struct is perfect for it.
+
+## One Member For All
+
+Each enemy has its own health. But sometimes we want something that belongs to the *whole class*, for example the number of enemies that have been created. This is what `static` is for, and it is the third meaning of this word that we promised in [](post:cpp-10):
+
+```cpp
+#include <print>
+
+class Enemy
+{
+public:
+    Enemy()
+    {
+        ++sCount;
+    }
+
+    static int count()
+    {
+        return sCount;
+    }
+
+private:
+    int mHealth {50};
+    inline static int sCount {0};
+};
+
+int main()
+{
+    Enemy dragon {};
+    Enemy troll {};
+    Enemy ghost {};
+
+    std::println("{}", Enemy::count());
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+3
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneCounterForAllStill.src} />
+  <img
+    src={oneCounterForAll.src}
+    alt="A dragon, a troll and a ghost appear one after the other, each with its own mHealth. All of them are connected with one board above them, on which sCount goes from 0 to 3"
+    width={oneCounterForAll.width}
+    height={oneCounterForAll.height}
+  />
+</picture>
+
+*Figure. Three healths, but only one counter.*
+
+There is only one `sCount`, no matter how many enemies there are. We write it with an `s` for *static*. A `static` function belongs to the class as well, so we don't need an object to call it. We write `Enemy::count()`, with the same `::` that we know from namespaces.
+
+(The word `inline` is there for the same reason as in [](post:cpp-9): the class may stand in a header that is included many times.)
+
+## A Class In Two Files
+
+In a larger program, each class gets two files of its own, as we learned in [](post:cpp-9). The header contains the class with the *declarations* of the functions, and the source file contains the *definitions*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={promiseAndWorkStill.src} />
+  <img
+    src={promiseAndWork.src}
+    alt="On the left the file enemy.hpp with the class Enemy and the declarations of hit and health. On the right the file enemy.cpp, in which the definitions Enemy::hit and Enemy::health appear one after the other"
+    width={promiseAndWork.width}
+    height={promiseAndWork.height}
+  />
+</picture>
+
+*Figure. The header says what an enemy can do, and the source file does it.*
+
+In the source file, we have to say to which class a function belongs. So we write `Enemy::hit` and not only `hit`. If we forget it, the compiler thinks that this is an ordinary function, and it doesn't know `mHealth`.
+
+Whoever wants to use the class only has to read the header, and there he finds everything it can do at one glance. How it works inside is none of his business. This is also a great freedom for us. We can change the inside completely, and as long as the public functions stay the same, no other file has to change.
+
+Very short functions, such as `health()`, may also stay in the header.
+
+## Putting Everything Together
+
+Our battle once more, now with a class. Both the hero and the dragon are objects of the class `Character`:
+
+```cpp file="character.hpp"
+#pragma once
+
+#include <string>
+
+class Character
+{
+public:
+    Character(const std::string &name, int health, int attack);
+
+    void hit(int damage);
+    bool drinkPotion();
+    void print() const;
+
+    const std::string &name() const;
+    int attack() const;
+    bool isAlive() const;
+
+private:
+    std::string mName {};
+    int mHealth {0};
+    int mMaximum {0};
+    int mAttack {1};
+    int mPotions {1};
+};
+```
+
+```cpp file="character.cpp"
+#include "character.hpp"
+
+#include <algorithm>
+#include <print>
+
+Character::Character(const std::string &name, int health, int attack)
+    : mName {name}, mHealth {health}, mMaximum {health}, mAttack {attack}
+{
+}
+
+void Character::hit(int damage)
+{
+    mHealth = std::max(mHealth - damage, 0);
+}
+
+bool Character::drinkPotion()
+{
+    if (mPotions == 0)
+    {
+        return false;
+    }
+
+    --mPotions;
+    mHealth = std::min(mHealth + 15, mMaximum);
+    std::println("{} drinks a potion.", mName);
+
+    return true;
+}
+
+void Character::print() const
+{
+    std::println("{:<8} {:>2} / {}", mName, mHealth, mMaximum);
+}
+
+const std::string &Character::name() const
+{
+    return mName;
+}
+
+int Character::attack() const
+{
+    return mAttack;
+}
+
+bool Character::isAlive() const
+{
+    return mHealth > 0;
+}
+```
+
+```cpp file="main.cpp"
+#include "character.hpp"
+
+#include <print>
+
+int main()
+{
+    Character hero {"Hero", 20, 9};
+    Character dragon {"Dragon", 40, 7};
+    int round {1};
+
+    while (hero.isAlive() && dragon.isAlive())
+    {
+        dragon.hit(hero.attack());
+        if (dragon.isAlive())
+        {
+            hero.hit(dragon.attack());
+        }
+
+        std::println("Round {}", round);
+        hero.print();
+        dragon.print();
+
+        if (round == 2)
+        {
+            hero.drinkPotion();
+        }
+        ++round;
+    }
+
+    const Character &winner {hero.isAlive() ? hero : dragon};
+    std::println("{} wins!", winner.name());
+
+    return 0;
+}
+```
+
+We compile it with
+
+```bash
+g++ -std=c++23 -Wall -Wextra -Wpedantic -o game main.cpp character.cpp
+./game
+```
+
+Output:
+
+```text
+Round 1
+Hero     13 / 20
+Dragon   31 / 40
+Round 2
+Hero      6 / 20
+Dragon   22 / 40
+Hero drinks a potion.
+Round 3
+Hero     13 / 20
+Dragon   13 / 40
+Round 4
+Hero      6 / 20
+Dragon    4 / 40
+Round 5
+Hero      6 / 20
+Dragon    0 / 40
+Hero wins!
+```
+
+Compare `main()` with our first battle in [](post:cpp-6). There is no `if (health < 0)` any more, and nobody has to remember the maximum. The class takes care of it, with `std::max` and `std::min` from the header `<algorithm>`. They give us the larger and the smaller one of two values.
+
+And there is only *one* class for both fighters. The hero drinks a potion, and the dragon could do it as well, if we let it.
+
+## A Few Things To Remember
+
+- After `public:` comes what everybody may use, and after `private:` what belongs to the class alone.
+- Make the data private if there is a rule to protect.
+- Every member function that doesn't change the object gets a `const`.
+- Don't write a `set` function for every member. Ask what the object should be able to do.
+- In the source file, write `Enemy::` in front of the name of the function.
+- After the closing brace of a class comes a semicolon.
+
+## Summary
+
+In this article, we learned how an object can look after itself:
+
+- Member functions belong to an object and are called with the dot.
+- A class hides its data and lets us use them only through its functions.
+- The invariant is the rule that a class protects.
+- `static` members belong to the whole class and not to a single object.
+- `struct` and `class` are almost the same, but we use them for different things.
+- A class is usually divided into a header and a source file.
+
+## Outlook
+
+Our objects are born with the right values, thanks to the constructor. We only had a quick look at it. What if there are several ways to create an enemy? What if a value is wrong right from the beginning?
+
+And what happens at the *end* of an object's life? In [](post:cpp-14) we saw that a vector gives back its rooms when it dies. In the next part we will learn its secret, and then we can teach it to our own classes.
+
+## Exercises
+
+:::exercise
+Which lines in `main()` don't compile, and why?
+
+```cpp
+class Chest
+{
+public:
+    void open()
+    {
+        mOpen = true;
+    }
+
+    int gold() const
+    {
+        return mOpen ? mGold : 0;
+    }
+
+private:
+    bool mOpen {false};
+    int mGold {100};
+};
+
+int main()
+{
+    const Chest a {};
+    Chest b {};
+    a.open();
+    b.open();
+    std::println("{}", a.gold());
+    std::println("{}", b.mGold);
+
+    return 0;
+}
+```
+:::
+
+:::exercise
+Write a class `Purse`. One can put gold into it, look how much there is, and pay. The function `bool pay(int price)` only works if there is enough gold. Which rule does the class protect?
+:::
+
+:::exercise
+Write a class `Backpack` with a `std::vector<std::string>` inside. It has space for five things at most. Which functions does it need, and which of them are `const`?
+:::
+
+:::exercise
+A door is open, closed or locked. Write a class `Door` with an `enum class` inside and the functions `open`, `close`, `lock` and `unlock`. A locked door can't be opened, and an open one can't be locked.
+:::
+
+:::exercise
+Write a class `Die` with the number of sides, and a function `int roll()`. Take the random engine from [](post:cpp-9). Should the engine be a member of each die, or `static`?
+:::
+
+:::exercise
+Change the class `Character` so that it stores the *damage* it has taken, and not its health. Which files do you have to change? Does `main.cpp` notice anything?
+:::
+
+:::exercise
+Add a function `void rest()` to `Character`, which gives back 5 health but never more than the maximum. In which two files do you have to write something?
+:::
