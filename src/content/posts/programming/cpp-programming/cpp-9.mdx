@@ -1,0 +1,568 @@
+---
+title: "C++ Programming - 9"
+subtitle: "Several Files and Headers"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-30T04:36:00+02:00
+description: "Splitting a C++ program into several files, with headers, namespaces and random numbers."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import aFairDie from "./cpp-9-figures/a-fair-die-moving.svg";
+import aFairDieStill from "./cpp-9-figures/a-fair-die.svg";
+import twoKindsOfRoll from "./cpp-9-figures/two-kinds-of-roll-moving.svg";
+import twoKindsOfRollStill from "./cpp-9-figures/two-kinds-of-roll.svg";
+import alreadyInside from "./cpp-9-figures/already-inside-moving.svg";
+import alreadyInsideStill from "./cpp-9-figures/already-inside.svg";
+import compileAndLink from "./cpp-9-figures/compile-and-link-moving.svg";
+import compileAndLinkStill from "./cpp-9-figures/compile-and-link.svg";
+import onePromiseForBoth from "./cpp-9-figures/one-promise-for-both-moving.svg";
+import onePromiseForBothStill from "./cpp-9-figures/one-promise-for-both.svg";
+
+## Introduction
+
+In [](post:cpp-7) we divided our battle against the dragon into functions. In [](post:cpp-8) we added vectors. Our programs become longer and longer, and all of it is still in one file.
+
+This works for a hundred lines. But a real game has a hundred thousand! Nobody finds anything in such a file, two people can't work on it at the same time, and after each small change the compiler has to translate everything again.
+
+In this article, we will learn how to split a program into several files. As an example we take something that our game still needs: a die that the computer rolls for us.
+
+## Taking Out A Function
+
+Let's begin with a program in one file. The function `roll` is only a joke for now, because it always returns the same number:
+
+```cpp file="main.cpp"
+#include <print>
+
+int roll(int sides)
+{
+    return sides; // a very lucky die
+}
+
+int main()
+{
+    std::println("You roll {}.", roll(20));
+
+    return 0;
+}
+```
+
+We want to move `roll` into a file of its own with the name `dice.cpp`. But then `main.cpp` doesn't know the function any more, and the compiler complains:
+
+```text
+error: 'roll' was not declared in this scope
+```
+
+We already know the solution from [](post:cpp-7). The compiler doesn't need the whole function to check a call. A *declaration* is enough, the promise that such a function exists. So we could write `int roll(int sides);` at the top of `main.cpp`.
+
+But if ten files need the die, then we would have to write the promise ten times. And if we change the function one day, we would have to change it at ten places, and we would surely forget one.
+
+## Headers
+
+So we write the promise only once, in a file that everybody can use. Such a file is called a *header*. Now we have three files:
+
+```cpp file="dice.hpp"
+int roll(int sides);
+```
+
+```cpp file="dice.cpp"
+#include "dice.hpp"
+
+int roll(int sides)
+{
+    return sides; // a very lucky die
+}
+```
+
+```cpp file="main.cpp"
+#include "dice.hpp"
+
+#include <print>
+
+int main()
+{
+    std::println("You roll {}.", roll(20));
+
+    return 0;
+}
+```
+
+What does `#include` do? We have seen it in [](post:cpp-0): the preprocessor copies the text of the file to this place. There is no more magic in it than that.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onePromiseForBothStill.src} />
+  <img
+    src={onePromiseForBoth.src}
+    alt="The header dice.hpp with the line int roll(int sides) above the files main.cpp and dice.cpp. A copy of the line moves into each of them. The file main.cpp calls the function, and dice.cpp defines it"
+    width={onePromiseForBoth.width}
+    height={onePromiseForBoth.height}
+  />
+</picture>
+
+*Figure. The preprocessor copies the header into both files.*
+
+- The **header** `dice.hpp` contains the declaration. It says *what* there is.
+- The **source file** `dice.cpp` contains the definition. It says *how* it works.
+- Everybody who wants to roll a die includes the header.
+
+Why does `dice.cpp` include its own header as well? So that the compiler can compare the promise with the function. If the return types don't match, for example, we get an error at once.
+
+### Quotation Marks Or Angle Brackets
+
+For our own files we write quotation marks, as in `#include "dice.hpp"`. Then the compiler looks in our folder first. For the standard library and other libraries we write angle brackets, as in `#include <print>`.
+
+### .hpp Or .h
+
+You will see both endings. For the compiler there is no difference. The ending `.h` comes from the language C, and many C++ projects use it too. We write `.hpp`, because it shows at first sight that this is a header for C++.
+
+## Compiling Several Files
+
+We give all source files to the compiler. The headers are not in the list, because `#include` has already copied them:
+
+```bash
+g++ -std=c++23 -Wall -Wextra -Wpedantic -o main main.cpp dice.cpp
+./main
+# You roll 20.
+```
+
+What happens behind the scenes? The compiler translates each source file on its own and knows nothing about the others. The result is an *object file* for each of them. Then the linker joins them together. This is the moment when every promise must be kept: the call in `main.cpp` is connected with the function in `dice.cpp`.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={compileAndLinkStill.src} />
+  <img
+    src={compileAndLink.src}
+    alt="The files main.cpp, dice.cpp and battle.cpp are translated one after the other into main.o, dice.o and battle.o. Then lines lead from them to the linker, and the program game appears"
+    width={compileAndLink.width}
+    height={compileAndLink.height}
+  />
+</picture>
+
+*Figure. First each file on its own, and then all together.*
+
+What if we forget `dice.cpp`? Then the compiler is happy, because it believes our promise. But the linker is not:
+
+```text
+main.cpp:(.text+0x25): undefined reference to `roll(int)'
+collect2: error: ld returned 1 exit status
+```
+
+On macOS the message looks different and says `Undefined symbols`. Both mean the same: *you promised me this function, but I can't find it.* Usually we have forgotten a file, or the name in the `.cpp` file has a typing error.
+
+### Only What Has Changed
+
+With the option `-c`, the compiler stops before linking and only makes the object files:
+
+```bash
+g++ -std=c++23 -Wall -Wextra -Wpedantic -c main.cpp
+g++ -std=c++23 -Wall -Wextra -Wpedantic -c dice.cpp
+g++ -o main main.o dice.o
+```
+
+If we now change `dice.cpp`, we only repeat the second and the third line. For our small game this makes no difference. But for a large program, it's the difference between seconds and an hour. Of course nobody types all this by hand. Later we will meet *CMake*, a tool that does it for us.
+
+## Included Twice
+
+Let's put the rules of our game into a header, so that we can change them easily:
+
+```cpp file="rules.hpp"
+const int sword {8};
+const int dragon_armour {14};
+```
+
+The functions for the battle need the rules, so `battle.hpp` includes `rules.hpp`. And `main.cpp` needs both:
+
+```cpp file="main.cpp"
+#include "battle.hpp" // this includes rules.hpp
+#include "rules.hpp"
+```
+
+This looks harmless, but we get an error:
+
+```text
+rules.hpp:1:11: error: redefinition of 'const int sword'
+```
+
+Remember that `#include` only copies text. The text of `rules.hpp` arrives in `main.cpp` twice, once through `battle.hpp` and once directly. So `sword` is defined twice, and this is forbidden.
+
+The solution is one line at the top of the header:
+
+```cpp file="rules.hpp"
+#pragma once
+
+const int sword {8};
+const int dragon_armour {14};
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={alreadyInsideStill.src} />
+  <img
+    src={alreadyInside.src}
+    alt="Two ways lead from rules.hpp to main.cpp, one of them through battle.hpp. A scroll comes along the first way and is let in. Later it comes along the second way, but a knight stops it and sends it back"
+    width={alreadyInside.width}
+    height={alreadyInside.height}
+  />
+</picture>
+
+*Figure. A header with pragma once is let in only once.*
+
+`#pragma once` means: if this file has already been included here, don't include it again. We write it at the top of *every* header, without thinking about it.
+
+### The Older Way: Include Guards
+
+In many projects you will see this instead:
+
+```cpp file="rules.hpp"
+#ifndef RULES_HPP
+#define RULES_HPP
+
+const int sword {8};
+const int dragon_armour {14};
+
+#endif
+```
+
+It means: if the name `RULES_HPP` is not defined yet, define it, and take everything up to `#endif`. The second time the name is already defined, and everything is skipped.
+
+This is called an *include guard*, and it does the same. It belongs to the C++ standard, and `#pragma once` strictly speaking does not. But all large compilers understand `#pragma once`, it is shorter, and we can't choose the same name for two files by accident.
+
+## What Belongs In A Header?
+
+A function must be defined only *once* in the whole program. So what happens if we write the whole function into the header?
+
+```cpp file="dice.hpp"
+#pragma once
+
+int roll(int sides)
+{
+    return sides;
+}
+```
+
+Now `main.cpp` and `dice.cpp` both get a copy of the function. `#pragma once` doesn't help here, because it only works inside *one* source file, and these are two. The compiler translates each of them without a problem, but the linker finds two functions with the same name:
+
+```text
+multiple definition of `roll(int)'
+```
+
+So the rule is: declarations go into the header, and definitions go into the source file.
+
+There are exceptions. If a function is very short, we can write `inline` in front of it. Then it may stand in the header, and the linker keeps only one of the copies:
+
+```cpp file="battle.hpp"
+inline bool is_critical(int roll)
+{
+    return roll == 20;
+}
+```
+
+Constants such as `const int sword {8};` may be in a header as well. Each source file then has its own copy, and nobody notices.
+
+| In the header `.hpp` | In the source file `.cpp` |
+|:--|:--|
+| `#pragma once` | `#include` of its own header |
+| declarations of functions | definitions of functions |
+| constants | helper functions nobody else needs |
+| only the includes it really needs | all other includes |
+
+## Namespaces
+
+In a large game, the same name often fits two different things. We roll a die. But in many games the hero can also *roll* over the floor to escape from an attack. What should the two functions be called?
+
+A *namespace* is like a family name. It tells the two of them apart.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoKindsOfRollStill.src} />
+  <img
+    src={twoKindsOfRoll.src}
+    alt="Two shields. On the first one a die with 20 sides rolls, and below it stands dice::roll. On the second one the helmet of a knight rolls over, and below it stands hero::roll"
+    width={twoKindsOfRoll.width}
+    height={twoKindsOfRoll.height}
+  />
+</picture>
+
+*Figure. The same name in two families.*
+
+We put our function into a namespace, in the header and in the source file:
+
+```cpp file="dice.hpp"
+#pragma once
+
+namespace dice {
+
+int roll(int sides);
+
+}
+```
+
+Outside of the namespace, we use the full name `dice::roll(20)`. Now you also know what `std::` means: everything in the standard library belongs to the namespace `std`.
+
+### Why Not using namespace std?
+
+In many books and videos, programs begin with this line:
+
+```cpp
+using namespace std;
+```
+
+After it we can write `println` instead of `std::println`. This saves five characters, but it takes away all the family names of the standard library at once. The library has thousands of names, among them very ordinary ones such as `count`, `distance` and `move`. If we have a function with the same name, then the compiler may not know which one we mean, or it may even choose the wrong one.
+
+In a header it is worse, because everybody who includes the header gets this line as well, without knowing it. So: **never in a header**, and in this series we don't use it at all.
+
+## Let The Computer Roll
+
+Now `dice.cpp` gets its real content. The standard library has a header for random numbers, `<random>`:
+
+```cpp file="dice.cpp"
+#include "dice.hpp"
+
+#include <random>
+
+namespace dice {
+
+int roll(int sides)
+{
+    static std::random_device seed {};
+    static std::mt19937 engine {seed()};
+    std::uniform_int_distribution<int> distribution {1, sides};
+
+    return distribution(engine);
+}
+
+}
+```
+
+There are three things in it:
+
+- `std::random_device` gives us a number that nobody can predict. We use it as the *seed*, the number from which everything starts.
+- `std::mt19937` is the engine. It calculates one large number after the other, and they look completely random. The name comes from the prime number $2^{19937} - 1.$ So many steps go by before the numbers repeat!
+- `std::uniform_int_distribution` turns these large numbers into numbers from `1` to `sides`, and each of them is equally likely.
+
+And the word `static`? A normal local variable is made anew with every call. A `static` one is made only at the first call and then stays. This is what we want, because we need only one engine for the whole game. We will come back to it in the next chapter.
+
+Is our die fair? Let's roll it very often and count.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aFairDieStill.src} />
+  <img
+    src={aFairDie.src}
+    alt="Twenty bars show how often each number was rolled. After 20 rolls they are very different, and after 20000 rolls they are almost equally high"
+    width={aFairDie.width}
+    height={aFairDie.height}
+  />
+</picture>
+
+*Figure. The share of each number after more and more rolls.*
+
+After 20 rolls it looks quite unfair, and some numbers haven't appeared at all. This is normal. But the more often we roll, the closer each number comes to its share of $\frac{1}{20}.$ Mathematicians call this the *law of large numbers*.
+
+> ⚠️ If you use the same number as the seed every time, for example `std::mt19937 engine {42};`, then you get the same rolls in every game. This is useful when we look for a mistake. But for passwords and other secrets, `std::mt19937` is not suited, because its numbers can be calculated after watching it for a while.
+
+## Putting Everything Together
+
+Here is our game with all its files. The dragon now fights back, and nobody has to type in numbers any more.
+
+```cpp file="rules.hpp"
+#pragma once
+
+namespace rules {
+
+const int sword {8};
+const int fire {6};
+
+const int hero_health {30};
+const int hero_armour {12};
+
+const int dragon_health {40};
+const int dragon_armour {14};
+
+}
+```
+
+```cpp file="dice.hpp"
+#pragma once
+
+namespace dice {
+
+int roll(int sides);
+
+}
+```
+
+```cpp file="battle.hpp"
+#pragma once
+
+#include <string>
+
+namespace battle {
+
+int damage_of(int roll, int armour, int strength);
+int health_after(int health, int damage);
+void print_bar(std::string name, int health, int maximum);
+
+}
+```
+
+```cpp file="battle.cpp"
+#include "battle.hpp"
+
+#include <print>
+
+namespace battle {
+
+int damage_of(int roll, int armour, int strength)
+{
+    if (roll == 20) {
+        return 2 * strength;
+    }
+    if (roll >= armour) {
+        return strength;
+    }
+
+    return 0;
+}
+
+int health_after(int health, int damage)
+{
+    if (damage >= health) {
+        return 0;
+    }
+
+    return health - damage;
+}
+
+void print_bar(std::string name, int health, int maximum)
+{
+    std::print("{:<8}", name);
+    for (int i {0}; i < maximum; ++i) {
+        std::print("{}", i < health ? '#' : '.');
+    }
+    std::println(" {}", health);
+}
+
+}
+```
+
+```cpp file="main.cpp"
+#include "battle.hpp"
+#include "dice.hpp"
+#include "rules.hpp"
+
+#include <print>
+
+int main()
+{
+    int hero {rules::hero_health};
+    int dragon {rules::dragon_health};
+
+    while (hero > 0 && dragon > 0) {
+        battle::print_bar("Hero", hero, rules::hero_health);
+        battle::print_bar("Dragon", dragon, rules::dragon_health);
+
+        int roll {dice::roll(20)};
+        int damage {battle::damage_of(roll, rules::dragon_armour, rules::sword)};
+        std::println("You roll {} and deal {} damage.", roll, damage);
+        dragon = battle::health_after(dragon, damage);
+
+        if (dragon == 0) {
+            break;
+        }
+
+        roll = dice::roll(20);
+        damage = battle::damage_of(roll, rules::hero_armour, rules::fire);
+        std::println("The dragon rolls {} and deals {} damage.\n", roll, damage);
+        hero = battle::health_after(hero, damage);
+    }
+
+    std::println("{}", hero > 0 ? "The dragon is defeated!" : "The dragon wins.");
+
+    return 0;
+}
+```
+
+And `dice.cpp` is the file from above.
+
+We compile it with
+
+```bash
+g++ -std=c++23 -Wall -Wextra -Wpedantic -o game main.cpp dice.cpp battle.cpp
+./game
+```
+
+Every battle is different now. One of ours ended like this:
+
+```text
+Hero    ############.................. 12
+Dragon  ########................................ 8
+You roll 2 and deal 0 damage.
+The dragon rolls 17 and deals 6 damage.
+
+Hero    ######........................ 6
+Dragon  ########................................ 8
+You roll 19 and deal 8 damage.
+The dragon is defeated!
+```
+
+Look at `main.cpp` again. It says what happens in the game, and nothing else. If we want a stronger dragon, we change `rules.hpp`. If we want another kind of health bar, we change `battle.cpp`. We always know where to look.
+
+### A Look Ahead: Modules
+
+Copying text is an old idea from the 1970s. Since C++20 there is a newer way, called *modules*. And since C++23 we can write a single `import std;` instead of `#include <print>` and all the others. This is faster, and nothing is ever included twice. But not all compilers and tools support it equally well yet, and almost all existing programs use headers. So we stay with headers in this series.
+
+## A Few Things To Remember
+
+- `#include` copies text, and nothing more.
+- Every header begins with `#pragma once`.
+- Declarations go into the `.hpp` file, and definitions into the `.cpp` file.
+- Give all `.cpp` files to the compiler, but not the headers.
+- `was not declared` means that an `#include` is missing. `undefined reference` means that a `.cpp` file is missing.
+- Never write `using namespace std;` in a header.
+
+## Summary
+
+In this article, we learned how to split a program into several files:
+
+- A header contains the promises, and a source file keeps them.
+- The compiler translates each source file on its own, and the linker joins the object files.
+- `#pragma once` or an include guard makes sure that a header is not included twice.
+- `inline` allows us to define a short function in a header.
+- Namespaces tell things with the same name apart.
+- `<random>` gives us random numbers, and each side of our die is equally likely.
+
+## Outlook
+
+This is the end of the first chapter. We have variables, decisions, loops, functions, vectors and several files, and with them we can already write a small game.
+
+But some questions are still open. Why did our healing potion from [](post:cpp-7) only heal a copy? What exactly does `static` do? And where do all our variables live? In the next chapter we go down into the *memory* of the computer. It is a bit like a dungeon with numbered rooms, and we will draw a map.
+
+## Exercises
+
+:::exercise
+Type in the game with all its files and compile it. Then leave out `battle.cpp` in the command. Which functions does the linker miss?
+:::
+
+:::exercise
+Remove `#pragma once` from `rules.hpp`, and include the file twice in `main.cpp`. What does the compiler say? Then repair it with an include guard.
+:::
+
+:::exercise
+Who finds the mistake, the compiler or the linker? (a) `dice.hpp` says `int roll(int sides);`, but `dice.cpp` defines `int rol(int sides)`. (b) `main.cpp` doesn't include `dice.hpp`. (c) `dice.cpp` is missing in the command.
+:::
+
+:::exercise
+Add a function `int roll_many(int count, int sides)` to `dice`, which rolls `count` dice and returns the sum. Roll two dice with 6 sides ten thousand times. Which sum appears most often, and why?
+:::
+
+:::exercise
+In many games you roll twice and keep the better number. Write a function `dice::roll_with_luck(int sides)` for this. How often do you get at least 14 with it, and how often without it?
+:::
+
+:::exercise
+Is our battle fair? Take out everything that prints, let the computer play 10000 battles, and count how often the hero wins. Then change `rules.hpp` until both win about equally often.
+:::
+
+:::exercise
+Give the hero a potion, which can be drunk once when the health is below 10. In which of the files does each part of this belong?
+:::
