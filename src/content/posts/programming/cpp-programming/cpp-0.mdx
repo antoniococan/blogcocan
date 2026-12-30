@@ -87,6 +87,8 @@ Create a file called `main.cpp`:
 int main()
 {
     std::println("Hello, World!");
+
+    return 0;
 }
 ```
 
@@ -227,13 +229,15 @@ int square(int x, int unused)
 
 int main()
 {
-    std::vector<int> numbers{1, 2, 3};
+    std::vector<int> numbers {1, 2, 3};
     int total;
 
-    for (int i = 0; i < numbers.size(); ++i)
+    for (int i {0}; i < numbers.size(); ++i)
     {
         std::println("{}", square(numbers[i], 0));
     }
+
+    return 0;
 }
 ```
 
@@ -254,8 +258,8 @@ g++ -std=c++23 -Wall -o main main.cpp
 Now the compiler speaks up. You will see messages like these, although the exact wording depends on your GCC version:
 
 ```text
-main.cpp:10:9: warning: unused variable 'total' [-Wunused-variable]
-main.cpp:12:23: warning: comparison of integer expressions of different signedness: 'int' and 'std::vector<int>::size_type' [-Wsign-compare]
+main.cpp:12:9: warning: unused variable 'total' [-Wunused-variable]
+main.cpp:14:23: warning: comparison of integer expressions of different signedness: 'int' and 'std::vector<int>::size_type' [-Wsign-compare]
 ```
 
 - We declared `total` but never used it. Did we forget something?
@@ -297,11 +301,11 @@ Combined with `-std=c++23`, this keeps our code standard and portable.
 Every warning has the same shape:
 
 ```text
-main.cpp:10:9: warning: unused variable 'total' [-Wunused-variable]
+main.cpp:12:9: warning: unused variable 'total' [-Wunused-variable]
 ```
 
 - `main.cpp` is the file.
-- `10:9` is the line and column: line 10, column 9.
+- `12:9` is the line and column: line 12, column 9.
 - Then comes a plain-language description of the problem.
 - `[-Wunused-variable]` is the name of the warning. Searching for it is a quick way to learn more.
 
@@ -317,18 +321,21 @@ Let's forget the semicolon in our first program:
 int main()
 {
     std::println("Hello, World!")
+
+    return 0;
 }
 ```
 
 GCC answers:
 
 ```text
-main.cpp:4:34: error: expected ';' before '}' token
-    4 |     std::println("Hello, World!")
+main.cpp:5:34: error: expected ';' before 'return'
+    5 |     std::println("Hello, World!")
       |                                  ^
       |                                  ;
-    5 | }
-      | ~
+    6 |
+    7 |     return 0;
+      |     ~~~~~~
 ```
 
 It has the same shape as a warning: the file, the line, the column and a description. Here the compiler even shows us what is missing and where.
@@ -344,7 +351,7 @@ collect2: error: ld returned 1 exit status
 
 > **Always start with the first error.** One mistake can confuse the compiler so much that it reports ten more. Fix the first one, compile again, and often the others are gone.
 
-## Putting It All Together
+## Putting Everything Together
 
 This is the command we will use throughout the series:
 
