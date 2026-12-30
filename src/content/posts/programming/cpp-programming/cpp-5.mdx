@@ -2,19 +2,25 @@
 title: "C++ Programming - 5"
 subtitle: "Conditional Statements"
 author: "Antonio Cocan"
-pubDatetime: 2026-12-08T22:25:00+02:00
-modDatetime: 2026-12-08T22:26:00+02:00
+pubDatetime: 2026-12-30T03:50:00+02:00
 description: "Introducing conditional statements and decision-making in modern C++."
 tags:
   - programming
   - cpp-programming
 featured: false
-draft: true
+draft: false
 ---
+
+import twoWays from "./cpp-5-figures/two-ways-moving.svg";
+import twoWaysStill from "./cpp-5-figures/two-ways.svg";
+import theFirstTrueWins from "./cpp-5-figures/the-first-true-wins-moving.svg";
+import theFirstTrueWinsStill from "./cpp-5-figures/the-first-true-wins.svg";
+import twoSwitches from "./cpp-5-figures/two-switches-moving.svg";
+import twoSwitchesStill from "./cpp-5-figures/two-switches.svg";
 
 ## Introduction
 
-In Part 4 we explored arithmetic operators and learned how to perform calculations using variables.
+In [](post:cpp-4) we explored arithmetic operators and learned how to perform calculations using variables.
 
 So far, our programs have executed instructions sequentially, from top to bottom.
 
@@ -22,10 +28,12 @@ But what happens when we want our program to make decisions?
 
 For instance,
 
-- Check whether a person is old enough to vote.
-- Determine whether a number is positive or negative.
-- Check whether a student has passed an exam.
-- Execute different instructions depending on a particular value.
+- Is the hero still alive?
+- Does the sword hit the dragon, or miss it?
+- Is there enough gold to buy a potion?
+- Which key did the player press?
+
+A game without decisions would be a film.
 
 For these situations, C++ provides *conditional statements*.
 
@@ -37,19 +45,450 @@ Before introducing conditional statements, we need to understand *comparison ope
 
 Comparison operators allow us to compare two values. The result of a comparison is always a Boolean value: either `true` or `false`.
 
-C++ provides the following comparison operators
+C++ provides the following comparison operators:
 
+| Operator | Meaning | Example | Result |
+|:-:|:--|:--|:--|
+| `==` | equal | `3 == 4` | `false` |
+| `!=` | not equal | `3 != 4` | `true` |
+| `<` | less than | `3 < 4` | `true` |
+| `<=` | less than or equal | `4 <= 4` | `true` |
+| `>` | greater than | `3 > 4` | `false` |
+| `>=` | greater than or equal | `3 >= 4` | `false` |
 
+We can store the result in a `bool`, like any other value:
+
+```cpp
+#include <print>
+
+int main()
+{
+    int health {35};
+    bool is_alive {health > 0};
+
+    std::println("Alive: {}", is_alive);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Alive: true
+```
+
+We can also compare characters and strings. For strings, `==` checks whether they are exactly the same, so `"Yes"` and `"yes"` are different. And `<` compares them like in a dictionary, but all capital letters come before the small ones.
 
 ## The if Statement
 
+With `if`, a block is only executed when a condition is `true`:
+
+```cpp
+#include <print>
+
+int main()
+{
+    int health {12};
+
+    if (health < 20) {
+        std::println("You are badly wounded!");
+    }
+
+    std::println("You have {} health left.", health);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+You are badly wounded!
+You have 12 health left.
+```
+
+The condition stands in parentheses, and the block in braces. If the condition is `false`, the whole block is skipped. The last line doesn't belong to the block, so it is always executed.
+
+If the block has only one statement, C++ allows us to leave out the braces. We always write them anyway. Sooner or later we add a second line, and without braces it would not belong to the `if`, no matter how it is indented.
+
+### Two Traps
+
+**One equals sign instead of two.** This is one of the most famous mistakes in C++:
+
+```cpp
+int level {1};
+
+if (level = 10) { // should be ==
+    std::println("You may enter the castle.");
+}
+```
+
+A single `=` doesn't compare, it *assigns*. So `level` becomes `10`, and the value `10` counts as `true`, like every number other than `0`. The program compiles, and every beginner walks into the castle. But with the options from [](post:cpp-0), the compiler warns us:
+
+```text
+warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+```
+
+**A semicolon after the condition.** In `if (level > 10); { ... }`, the semicolon ends the `if` statement. The block after it is an ordinary block, and it is always executed.
+
 ## The else Statement
+
+Often we want to do one thing if a condition is true, and another thing if it is not. For this we add `else`.
+
+In many role-playing games, a die with 20 sides decides whether an attack hits. The player rolls it, and the result must be at least as large as a number that says how well the enemy is protected. Let's say it is 14 for our dragon.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoWaysStill.src} />
+  <img
+    src={twoWays.src}
+    alt="A diagram with the condition roll >= 14. The number 17 goes to the left to the box Hit, and the number 8 goes to the right to the box Miss, where the dragon breathes fire. Then both ways meet again"
+    width={twoWays.width}
+    height={twoWays.height}
+  />
+</picture>
+
+*Figure. The two ways of an if statement with else.*
+
+```cpp
+#include <iostream>
+#include <print>
+
+int main()
+{
+    int roll {};
+
+    std::print("Roll the die: ");
+    std::cin >> roll;
+
+    if (roll >= 14) {
+        std::println("You hit the dragon!");
+    } else {
+        std::println("You miss, and the dragon breathes fire.");
+    }
+
+    return 0;
+}
+```
+
+If we type `8`, we get:
+
+```text
+Roll the die: 8
+You miss, and the dragon breathes fire.
+```
+
+Exactly one of the two blocks is executed, never both and never none.
 
 ## The else if Statement
 
+If there are more than two possibilities, we can chain several conditions with `else if`. Suppose that the treasure at the end of a level depends on the score.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theFirstTrueWinsStill.src} />
+  <img
+    src={theFirstTrueWins.src}
+    alt="Three conditions below each other: score >= 900, score >= 500 and score >= 100. The number 640 fails the first one, passes the second one and gets silver. The third condition is not checked"
+    width={theFirstTrueWins.width}
+    height={theFirstTrueWins.height}
+  />
+</picture>
+
+*Figure. The number 640 goes through a chain of conditions.*
+
+```cpp
+#include <print>
+
+int main()
+{
+    int score {640};
+
+    if (score >= 900) {
+        std::println("You find a chest full of gold.");
+    } else if (score >= 500) {
+        std::println("You find a chest full of silver.");
+    } else if (score >= 100) {
+        std::println("You find a chest full of bronze.");
+    } else {
+        std::println("The chest is empty.");
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+You find a chest full of silver.
+```
+
+The conditions are checked from top to bottom. As soon as one of them is true, its block is executed, and all the others are skipped. So `640` gives silver, although `score >= 100` is true as well.
+
+This means that the **order matters**. If we began with `score >= 100`, then even the best players would only get bronze.
+
 ## Logical Operators
+
+Sometimes one comparison isn't enough. With *logical operators* we can combine several of them.
+
+| Operator | Read | Result |
+|:-:|:--|:--|
+| `&&` | and | `true` if both sides are true |
+| `\|\|` | or | `true` if at least one side is true |
+| `!` | not | `true` if the value is `false` |
+
+We can picture `&&` and `||` as a lamp with two switches.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoSwitchesStill.src} />
+  <img
+    src={twoSwitches.src}
+    alt="On the left two switches in a row with a lamp, on the right two switches side by side with a lamp. All four positions are shown. The left lamp is on only if both switches are closed, and the right one if at least one is closed"
+    width={twoSwitches.width}
+    height={twoSwitches.height}
+  />
+</picture>
+
+*Figure. And is two switches in a row, and or is two switches side by side.*
+
+On the left, the current has to go through both switches. On the right, it can choose one of two ways.
+
+```cpp
+#include <print>
+
+int main()
+{
+    int health {80};
+    bool has_key {true};
+    bool has_torch {true};
+    bool is_poisoned {false};
+
+    if (has_key && has_torch) {
+        std::println("You open the gate and go down into the dark.");
+    }
+
+    if (health < 20 || is_poisoned) {
+        std::println("You should drink a potion.");
+    }
+
+    if (!is_poisoned) {
+        std::println("You feel strong.");
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+You open the gate and go down into the dark.
+You feel strong.
+```
+
+Note that `||` is also true if *both* sides are true. In everyday language, "tea or coffee" often means only one of them.
+
+### Between Two Numbers
+
+In mathematics we write $18 \leq x \leq 30.$ In C++ this does not work:
+
+```cpp
+if (18 <= x <= 30) { // wrong!
+```
+
+C++ first calculates `18 <= x`, and the result is `true` or `false`. Then it compares this with `30`. Since `true` counts as `1` and `false` as `0`, the condition is always true! We have to write both comparisons:
+
+```cpp
+if (18 <= x && x <= 30) {
+```
+
+### The Second Side Can Be Skipped
+
+In `a && b`, if `a` is already false, then the result is false, whatever `b` is. So C++ doesn't even look at `b`. In the same way, `a || b` stops if `a` is true. This is called *short-circuit evaluation*, and it is very useful:
+
+```cpp
+if (heroes != 0 && gold / heroes >= 10) {
+    std::println("Everybody gets at least ten gold coins.");
+}
+```
+
+If no hero has survived, the division by zero never happens.
 
 ## The switch Statement
 
+If we compare *one* value with many fixed values, a long chain of `else if` becomes tiring to read. A typical example are the keys of a game. For this there is `switch`:
 
+```cpp
+#include <print>
 
+int main()
+{
+    char key {'i'};
+
+    switch (key) {
+    case 'w':
+        std::println("You go forward.");
+        break;
+    case 's':
+        std::println("You go back.");
+        break;
+    case 'i':
+    case 'b':
+        std::println("You open your backpack.");
+        break;
+    default:
+        std::println("Nothing happens.");
+        break;
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+You open your backpack.
+```
+
+- The program jumps to the `case` with the right value.
+- `break` leaves the `switch`.
+- `default` is used when no other case fits, like `else`.
+- Several cases can share the same statements, as `'i'` and `'b'` do here.
+
+Don't forget `break`! Without it, the program simply continues with the next case. If this happens by accident, the option `-Wextra` warns us with `this statement may fall through`.
+
+A `switch` works with whole numbers and single characters, but not with `double` or `std::string`.
+
+## A Short Form
+
+If we only want to choose between two *values*, there is a short form with a question mark and a colon:
+
+```cpp
+int sword {7};
+int spell {12};
+
+int damage {sword > spell ? sword : spell}; // 12
+```
+
+We can read it as: "Is `sword > spell`? Then `sword`, otherwise `spell`." It's handy for simple cases. For everything else, `if` and `else` are easier to read.
+
+## Putting Everything Together
+
+Let's attack the dragon! We add two rules that many games have. The highest number, 20, is a *critical hit* with double damage. And with a 1, something goes wrong.
+
+```cpp
+#include <iostream>
+#include <print>
+
+int main()
+{
+    const int sword {8};
+    const int dragon_armour {14};
+    int dragon_health {15};
+    int damage {0};
+    int roll {};
+
+    std::print("Roll a die with 20 sides: ");
+    std::cin >> roll;
+
+    if (roll < 1 || roll > 20) {
+        std::println("There is no such number on this die.");
+    } else if (roll == 20) {
+        std::println("A critical hit!");
+        damage = 2 * sword;
+    } else if (roll == 1) {
+        std::println("You drop your sword on your foot.");
+    } else if (roll >= dragon_armour) {
+        std::println("You hit the dragon.");
+        damage = sword;
+    } else {
+        std::println("You miss.");
+    }
+
+    dragon_health -= damage;
+
+    if (dragon_health <= 0) {
+        std::println("The dragon is defeated!");
+    } else {
+        std::println("The dragon has {} health left.", dragon_health);
+    }
+
+    return 0;
+}
+```
+
+If we type `17`, we get:
+
+```text
+Roll a die with 20 sides: 17
+You hit the dragon.
+The dragon has 7 health left.
+```
+
+Look at the order of the conditions again. The case `roll == 20` has to come before `roll >= dragon_armour`. Otherwise the 20 would be an ordinary hit, because $20 \geq 14.$
+
+Do you have such a die at home? Then use it. Later we will let the computer roll for us.
+
+## A Few Things To Remember
+
+- `==` compares, and `=` assigns.
+- There is no semicolon after the condition of an `if`.
+- In a chain of `else if`, the first true condition wins.
+- Write `a < x && x < b`, not `a < x < b`.
+- End each `case` with `break`.
+- Don't compare two `double` values with `==`, because they are not always exact.
+
+## Summary
+
+In this article, we learned how a program can make decisions:
+
+- Comparison operators give us `true` or `false`.
+- `if`, `else if` and `else` choose which block is executed.
+- `&&`, `||` and `!` combine conditions.
+- `switch` compares one value with many fixed values.
+- `condition ? a : b` chooses between two values.
+
+## Outlook
+
+We can attack the dragon once, and then the program ends. This isn't much of a battle! In [](post:cpp-6) we learn how to repeat something until the dragon is defeated, or we are.
+
+## Exercises
+
+:::exercise
+Write a program that asks for a number and says whether it is even or odd.
+:::
+
+:::exercise
+Write a program that asks for two numbers and prints the larger one. What does it say if they are equal?
+:::
+
+:::exercise
+Let `x` be `7`. Which of these are true? `x > 5 && x < 7`, `x > 5 || x < 7`, `!(x == 7)`, `x % 2 == 1`.
+:::
+
+:::exercise
+Write a small calculator. The program asks for a number, one of the characters `+`, `-`, `*`, `/`, and a second number, and prints the result. Use `switch`. What should happen when somebody divides by zero?
+:::
+
+:::exercise
+A small text adventure: you stand in front of three doors. The program asks for the number of a door and tells what is behind it: a treasure, a sleeping troll, or a staircase. If you meet the troll, the program asks a second question: run or fight? What happens for the door with the number 4?
+:::
+
+:::exercise
+Every fourth year is a leap year, for example 2024. But the years that are divisible by 100 are not, such as 1900. And the years that are divisible by 400 are leap years after all, such as 2000. Write a program that asks for a year and says how many days it has. Can you do it with a single condition?
+:::
+
+:::exercise
+What does this program print, and what did the author probably want?
+
+```cpp
+int lives {3};
+
+if (lives = 0) {
+    std::println("Game over");
+} else {
+    std::println("Keep playing");
+}
+```
+:::

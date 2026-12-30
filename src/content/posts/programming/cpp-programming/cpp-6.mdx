@@ -2,13 +2,479 @@
 title: "C++ Programming - 6"
 subtitle: "Loops"
 author: "Antonio Cocan"
-pubDatetime: 2026-12-08T23:05:00+02:00
-modDatetime: 2026-12-08T23:10:00+02:00
+pubDatetime: 2026-12-30T03:52:00+02:00
 description: "Introducing loops and iteration in modern C++."
 tags:
   - programming
   - cpp-programming
 featured: false
-draft: true
+draft: false
 ---
 
+import roundAndRound from "./cpp-6-figures/round-and-round-moving.svg";
+import roundAndRoundStill from "./cpp-6-figures/round-and-round.svg";
+import partsOfAForLoop from "./cpp-6-figures/parts-of-a-for-loop-moving.svg";
+import partsOfAForLoopStill from "./cpp-6-figures/parts-of-a-for-loop.svg";
+import aLoopInALoop from "./cpp-6-figures/a-loop-in-a-loop-moving.svg";
+import aLoopInALoopStill from "./cpp-6-figures/a-loop-in-a-loop.svg";
+import theGameLoop from "./cpp-6-figures/the-game-loop-moving.svg";
+import theGameLoopStill from "./cpp-6-figures/the-game-loop.svg";
+import aBattleIsALoop from "./cpp-6-figures/a-battle-is-a-loop-moving.svg";
+import aBattleIsALoopStill from "./cpp-6-figures/a-battle-is-a-loop.svg";
+
+## Introduction
+
+In [](post:cpp-5) we learned how a program can make decisions.
+
+But there is something that computers do much better than we do: repeating the same thing over and over again, without getting tired and without making mistakes.
+
+Imagine we want to print the numbers from 1 to 5. We could write five statements. But what about the numbers from 1 to 1000?
+
+At the heart of every game there is a loop as well. It reads the keys, moves everything a little, and draws a new picture, often 60 times per second. As long as you play, it goes round and round.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theGameLoopStill.src} />
+  <img
+    src={theGameLoop.src}
+    alt="On the left three boxes in a circle: read the keys, move everything, draw the picture. On the right a screen in which a knight comes closer to a treasure chest with every round"
+    width={theGameLoop.width}
+    height={theGameLoop.height}
+  />
+</picture>
+
+*Figure. Every game goes round in a loop.*
+
+In this article, we will explore the three kinds of loops in C++: `while`, `for`, and `do-while`.
+
+## The while Loop
+
+A `while` loop looks like an `if` statement. The difference is what happens at the end of the block: the program goes back and checks the condition again.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={roundAndRoundStill.src} />
+  <img
+    src={roundAndRound.src}
+    alt="A diagram with the condition n > 0. As long as it is true, the number goes to a box that prints it and makes it smaller by one, and then back to the condition. The output shows 3, 2 and 1"
+    width={roundAndRound.width}
+    height={roundAndRound.height}
+  />
+</picture>
+
+*Figure. A while loop that counts down.*
+
+As a program:
+
+```cpp
+#include <print>
+
+int main()
+{
+    int n {3};
+
+    while (n > 0) {
+        std::println("{}", n);
+        --n;
+    }
+
+    std::println("Fight!");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+3
+2
+1
+Fight!
+```
+
+One run through the block is called an *iteration*. The condition is checked *before* each iteration. If it is false at the beginning, the block is never executed.
+
+### Loops That Never End
+
+What happens if we forget the line `--n;`? Then `n` is always `3`, the condition is always true, and the program prints `3` for ever. This is called an *infinite loop*.
+
+It happens to everybody. You can stop the program in the terminal with **Ctrl + C**.
+
+A game loop is meant to run for a long time. But even there we need a way out, for example a variable `is_running` that becomes `false` when the player closes the window.
+
+So for every `while` loop we should ask: what changes in the block, so that the condition becomes false at some point?
+
+## The for Loop
+
+Very often we want to count. Then we need three things: a variable with a start value, a condition, and a step. In a `while` loop they are in three different places, and it's easy to forget one of them. A `for` loop puts them all in one line:
+
+```cpp
+#include <print>
+
+int main()
+{
+    for (int i {1}; i <= 3; ++i) {
+        std::println("Round {}", i);
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Round 1
+Round 2
+Round 3
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={partsOfAForLoopStill.src} />
+  <img
+    src={partsOfAForLoop.src}
+    alt="Four boxes in a row: int i 1, then i <= 3, the block, and ++i, with an arrow back to the condition. A frame goes from box to box, and below it stands the value of i"
+    width={partsOfAForLoop.width}
+    height={partsOfAForLoop.height}
+  />
+</picture>
+
+*Figure. The way through a for loop.*
+
+1. `int i {1};` is executed once, at the beginning.
+2. `i <= 3` is checked before each round.
+3. The block is executed.
+4. `++i` is executed after each round. Then we go back to number 2.
+
+The variable `i` only exists inside the loop. After the closing brace it is gone, and the next loop can have its own `i`. The name `i` is a tradition, and it stands for *index*.
+
+We are free to choose the start, the condition and the step:
+
+```cpp
+#include <print>
+
+int main()
+{
+    for (int i {10}; i > 0; i -= 3) {
+        std::print("{} ", i);
+    }
+    std::println("");
+
+    for (int i {1}; i <= 100; i *= 2) {
+        std::print("{} ", i);
+    }
+    std::println("");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+10 7 4 1 
+1 2 4 8 16 32 64 
+```
+
+### One Too Many, Or One Too Few
+
+How many rounds do these loops have?
+
+```cpp
+for (int i {0}; i < 5; ++i)  // 0, 1, 2, 3, 4
+for (int i {1}; i <= 5; ++i) // 1, 2, 3, 4, 5
+for (int i {0}; i <= 5; ++i) // 0, 1, 2, 3, 4, 5
+```
+
+The first two have five rounds, and the third one has six! Being wrong by one is so common that it has its own name: an *off-by-one error*. If you aren't sure, go through the first and the last round in your head.
+
+Programmers usually count from 0, as in the first loop. In [](post:cpp-8) we will see why.
+
+## Adding Up
+
+A loop becomes really useful when it remembers something from one round to the next. For this we need a variable *outside* of the loop:
+
+```cpp
+#include <print>
+
+int main()
+{
+    int sum {0};
+
+    for (int i {1}; i <= 100; ++i) {
+        sum += i;
+    }
+
+    std::println("The sum is {}.", sum);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+The sum is 5050.
+```
+
+The story goes that Carl Friedrich Gauss found this number as a schoolboy within seconds, without a computer. He noticed that $1 + 100 = 101,$ $2 + 99 = 101,$ and so on. There are $50$ such pairs, so the sum is $50 \cdot 101 = 5050.$
+
+Why does `sum` have to be declared before the loop? If we declared it inside, we would get a new `sum` with the value `0` in every round.
+
+## The do-while Loop
+
+Sometimes we want to do something at least once, and only then decide whether to repeat it. A good example is asking a question until the answer makes sense:
+
+```cpp
+#include <iostream>
+#include <print>
+
+int main()
+{
+    int door {};
+
+    do {
+        std::print("Which door do you open, 1, 2 or 3? ");
+        std::cin >> door;
+    } while (door < 1 || door > 3);
+
+    std::println("You open door {}. It creaks.", door);
+
+    return 0;
+}
+```
+
+If we type `7`, then `0`, then `2`, we get:
+
+```text
+Which door do you open, 1, 2 or 3? 7
+Which door do you open, 1, 2 or 3? 0
+Which door do you open, 1, 2 or 3? 2
+You open door 2. It creaks.
+```
+
+Here the condition is checked *after* each round. Note the semicolon at the very end.
+
+> ⚠️ This program has a weakness. If somebody types `two`, reading fails, and all further attempts fail too, so the loop never ends. We will learn how to deal with wrong input later in this series.
+
+## Leaving Early: break And continue
+
+Two statements change the course of a loop.
+
+- `break` ends the whole loop immediately.
+- `continue` ends only the current round and goes on with the next one.
+
+We walk through a dungeon with ten rooms. Every third room is locked, and in room 8 there is a dragon:
+
+```cpp
+#include <print>
+
+int main()
+{
+    for (int room {1}; room <= 10; ++room) {
+        if (room % 3 == 0) {
+            continue; // locked, go on to the next room
+        }
+        if (room == 8) {
+            std::println("A dragon! Run!");
+            break;
+        }
+        std::println("You search room {}.", room);
+    }
+
+    std::println("You are outside again.");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+You search room 1.
+You search room 2.
+You search room 4.
+You search room 5.
+You search room 7.
+A dragon! Run!
+You are outside again.
+```
+
+We should use both of them sparingly. If a loop has many exits, it is hard to say when it ends.
+
+## Loops Inside Loops
+
+The block of a loop may contain another loop. For each round of the outer loop, the inner one runs through completely.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aLoopInALoopStill.src} />
+  <img
+    src={aLoopInALoop.src}
+    alt="A map with four rows and eight columns that is drawn box by box, row after row. There are walls at the border, a hero in the second row and a dragon in the third row"
+    width={aLoopInALoop.width}
+    height={aLoopInALoop.height}
+  />
+</picture>
+
+*Figure. Four rounds of the outer loop, with eight rounds of the inner loop each.*
+
+Many games are built on such a grid. Let's draw the map of a small room. `#` is a wall, `.` is the floor, `@` is our hero, and `D` is the dragon:
+
+```cpp
+#include <print>
+
+int main()
+{
+    for (int row {1}; row <= 4; ++row) {
+        for (int column {1}; column <= 8; ++column) {
+            if (row == 1 || row == 4 || column == 1 || column == 8) {
+                std::print("#");
+            } else if (row == 2 && column == 3) {
+                std::print("@");
+            } else if (row == 3 && column == 6) {
+                std::print("D");
+            } else {
+                std::print(".");
+            }
+        }
+        std::println("");
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+########
+#.@....#
+#....D.#
+########
+```
+
+The inner loop prints one row. After it, `std::println("")` begins a new line. Together there are $4 \cdot 8 = 32$ rounds of the inner block. We should keep this in mind: two loops with $1000$ rounds each already make a million.
+
+## Which Loop Should We Use?
+
+| We want to ... | Loop |
+|:--|:--|
+| repeat something a known number of times | `for` |
+| repeat something as long as a condition is true | `while` |
+| do something at least once | `do-while` |
+
+## Putting Everything Together
+
+In [](post:cpp-5) we could attack the dragon only once. Now we have a real battle.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aBattleIsALoopStill.src} />
+  <img
+    src={aBattleIsALoop.src}
+    alt="A knight and a dragon with a health bar each. In every round the knight attacks and the dragon breathes fire, and the bars become shorter, until the dragon is defeated"
+    width={aBattleIsALoop.width}
+    height={aBattleIsALoop.height}
+  />
+</picture>
+
+*Figure. Five rounds against the dragon.*
+
+```cpp
+#include <print>
+
+int main()
+{
+    int hero {40};
+    int dragon {50};
+    int round {1};
+
+    while (hero > 0 && dragon > 0) {
+        std::println("Round {}: hero {}, dragon {}", round, hero, dragon);
+
+        dragon -= 12;
+        if (dragon <= 0) {
+            break; // a defeated dragon doesn't fight back
+        }
+
+        hero -= 8;
+        if (round % 3 == 0) {
+            std::println("The dragon breathes fire!");
+            hero -= 5;
+        }
+
+        ++round;
+    }
+
+    if (hero > 0) {
+        std::println("Victory, with {} health left!", hero);
+    } else {
+        std::println("The dragon wins.");
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Round 1: hero 40, dragon 50
+Round 2: hero 32, dragon 38
+Round 3: hero 24, dragon 26
+The dragon breathes fire!
+Round 4: hero 11, dragon 14
+Round 5: hero 3, dragon 2
+Victory, with 3 health left!
+```
+
+That was close! In every third round the dragon breathes fire, and the remainder operator `%` finds these rounds for us. Change the numbers a little and see who wins. This is what the makers of a game do all the time, and they call it *balancing*.
+
+## A Few Things To Remember
+
+- Something in the block must change the condition, or the loop never ends. Ctrl + C stops the program.
+- Check the first and the last round, to avoid being wrong by one.
+- Variables that should survive a round are declared before the loop.
+- There is no semicolon after `while (...)` or `for (...)`, but there is one at the end of `do { ... } while (...);`.
+
+## Summary
+
+In this article, we learned how to repeat instructions:
+
+- `while` checks its condition before each round.
+- `for` puts the start, the condition and the step in one line.
+- `do-while` checks its condition after each round.
+- `break` leaves a loop, and `continue` goes on with the next round.
+- A loop inside a loop runs through completely for each round of the outer one.
+
+## Outlook
+
+Our battle works. But if a troll comes after the dragon, we would have to copy the whole loop and change the names. In [](post:cpp-7) we give a piece of code a *name*, and then we can use it whenever we like.
+
+## Exercises
+
+:::exercise
+Print all even numbers from 2 to 20, once with a step of 2, and once with an `if` statement.
+:::
+
+:::exercise
+Write a program that asks for a number $n$ and prints $n! = 1 \cdot 2 \cdots n.$ For which $n$ does the result no longer fit into an `int`?
+:::
+
+:::exercise
+Print a staircase of `#`. The first row has one, the second one has two, and so on, up to five. Can you also build a pyramid?
+:::
+
+:::exercise
+We begin with a number $n.$ If it is even, we divide it by $2.$ If it is odd, we take $3n + 1.$ We repeat this until we arrive at $1.$ Write a program that prints all numbers on the way. What happens with $n = 27?$ (Nobody knows whether we always arrive at $1.$ This is the *Collatz problem*.)
+:::
+
+:::exercise
+A guessing game: the program knows a secret number, and the player guesses until it is right. After each guess the program says "too small" or "too large". At the end it says how many guesses were needed.
+:::
+
+:::exercise
+Print all prime numbers up to 100. You need a loop inside a loop. Why is it enough to try the divisors $d$ of $n$ with $d \cdot d \leq n?$
+:::
+
+:::exercise
+Give the hero of our battle a potion. When the health falls below 15, the hero drinks it and gets 20 health back, but it works only once. How strong a dragon can the hero defeat now?
+:::

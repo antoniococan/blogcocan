@@ -2,23 +2,29 @@
 title: "C++ Programming - 7"
 subtitle: "Functions"
 author: "Antonio Cocan"
-pubDatetime: 2026-12-08T23:15:00+02:00
-modDatetime: 2026-12-08T23:20:00+02:00
+pubDatetime: 2026-12-30T03:54:00+02:00
 description: "Introducing functions and reusable code in modern C++."
 tags:
   - programming
   - cpp-programming
 featured: false
-draft: true
+draft: false
 ---
+
+import likeAMachine from "./cpp-7-figures/like-a-machine-moving.svg";
+import likeAMachineStill from "./cpp-7-figures/like-a-machine.svg";
+import theFunctionGetsACopy from "./cpp-7-figures/the-function-gets-a-copy-moving.svg";
+import theFunctionGetsACopyStill from "./cpp-7-figures/the-function-gets-a-copy.svg";
+import waitingForEachOther from "./cpp-7-figures/waiting-for-each-other-moving.svg";
+import waitingForEachOtherStill from "./cpp-7-figures/waiting-for-each-other.svg";
 
 ## Introduction
 
-In Part 6 we learned about loops and how to repeat instructions using `for`, `while`, and `do-while`.
+In [](post:cpp-6) we learned about loops and how to repeat instructions using `for`, `while`, and `do-while`.
 
 As our programs become larger, putting all our instructions inside the `main()` function can make the code difficult to understand and maintain.
 
-Imagine having a program that performs several different operations. We might want to calculate values, display messages, validate information, and perform other tasks.
+Imagine having a program that performs several different operations. In a game, for example, we roll dice, calculate damage, draw health bars, and ask the player what to do next.
 
 Instead of writing everything inside `main()`, C++ allows us to divide our programs into smaller, reusable units called *functions*.
 
@@ -32,6 +38,18 @@ A *function* is a named block of code that performs a particular operation. A fu
 - Receive information through parameters.
 - Return a result to the code that called it.
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={likeAMachineStill.src} />
+  <img
+    src={likeAMachine.src}
+    alt="A box with the name square and the formula x * x. The numbers 3, 5 and 10 go in on the left, and 9, 25 and 100 come out on the right"
+    width={likeAMachine.width}
+    height={likeAMachine.height}
+  />
+</picture>
+
+*Figure. The function square and three calls.*
+
 We have already encountered a function in every C++ program: `main()`.
 
 ```cpp
@@ -43,7 +61,7 @@ int main()
 
 The `main()` function is the entry point of a C++ program. We can also define our own functions to perform other operations.
 
-## Defining a Function
+## Defining A Function
 
 The general syntax for defining a function is
 
@@ -61,8 +79,543 @@ Each component means
 - Parameters: Specify the information the function receives.
 - Function body: Contains the instructions executed when the function is called.
 
+Here is the machine from the picture:
 
+```cpp
+#include <print>
 
+int square(int x)
+{
+    return x * x;
+}
 
+int main()
+{
+    int result {square(3)};
 
+    std::println("{}", result);
+    std::println("{}", square(5) + 1);
 
+    return 0;
+}
+```
+
+Output:
+
+```text
+9
+26
+```
+
+What happens in the first line of `main()`?
+
+1. We *call* the function by writing its name and a value in parentheses: `square(3)`.
+2. The program jumps into the function, and `x` gets the value `3`.
+3. `return` ends the function and brings the value `9` back.
+4. The program continues where it was, and `square(3)` is replaced by `9`.
+
+So we can use a function call wherever we could write a number, also in the middle of a calculation.
+
+The variable `x` in the definition is called a *parameter*. The value `3` in the call is called an *argument*. Many people mix up the two words, and this is no tragedy.
+
+### Several Parameters
+
+A function can have more than one parameter. We separate them by commas, and each of them needs its own type:
+
+```cpp
+#include <print>
+
+double travel_time(double distance, double speed)
+{
+    return distance / speed;
+}
+
+int main()
+{
+    std::println("The castle is {} hours away.", travel_time(13.5, 3.0));
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+The castle is 4.5 hours away.
+```
+
+The arguments are matched with the parameters by their order. So `travel_time(3.0, 13.5)` also compiles, but it gives a wrong answer. If we give too few or too many, the program doesn't compile.
+
+### Functions Without A Result
+
+Some functions just *do* something, for example print a message. Then the return type is `void`, which means "nothing":
+
+```cpp
+#include <print>
+#include <string>
+
+void announce(std::string name)
+{
+    std::println("{} enters the tavern.", name);
+}
+
+int main()
+{
+    announce("Claire the Knight");
+    announce("Ada the Wizard");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Claire the Knight enters the tavern.
+Ada the Wizard enters the tavern.
+```
+
+A `void` function doesn't need a `return`. It ends at the closing brace.
+
+## Returning Early
+
+A function can have several `return` statements. The first one that is reached ends the function. This often makes the code simpler, because we don't need `else`. Here are the rules for our attack from [](post:cpp-5) again, now as a function:
+
+```cpp
+#include <print>
+
+int damage_of(int roll, int armour)
+{
+    const int sword {8};
+
+    if (roll == 20) {
+        return 2 * sword; // a critical hit
+    }
+    if (roll >= armour) {
+        return sword;
+    }
+
+    return 0;
+}
+
+int main()
+{
+    std::println("{}", damage_of(20, 14));
+    std::println("{}", damage_of(17, 14));
+    std::println("{}", damage_of(8, 14));
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+16
+8
+0
+```
+
+If the roll is 20, the first `return` ends the function, and the rest is not executed. When we call `damage_of`, we don't have to think about *how* the damage is calculated. And if we want to change the rules of our game, there is only one place where we have to do it.
+
+Every way through a function that isn't `void` must end with a `return`. If we forget one, the behaviour is undefined, and the compiler warns us:
+
+```text
+warning: control reaches end of non-void function [-Wreturn-type]
+```
+
+## A Function Gets A Copy
+
+What does this program print?
+
+```cpp
+#include <print>
+
+void heal(int x)
+{
+    x += 5;
+}
+
+int main()
+{
+    int health {10};
+
+    heal(health);
+    std::println("{}", health);
+
+    return 0;
+}
+```
+
+Many people expect `15`. But the output is `10`! Did somebody sell us a bad potion?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theFunctionGetsACopyStill.src} />
+  <img
+    src={theFunctionGetsACopy.src}
+    alt="On the left the function main with a knight and the variable health, which is 10. A copy of the number 10 moves to the variable x of the function heal on the right. There a potion makes it 15, but health is still 10"
+    width={theFunctionGetsACopy.width}
+    height={theFunctionGetsACopy.height}
+  />
+</picture>
+
+*Figure. Only the copy is changed.*
+
+When we call `heal(health)`, the function doesn't get the variable `health`. It gets a *copy* of its value, in its own box with the name `x`. The function changes its copy, and then it ends, and the copy is thrown away. This is called *pass by value*.
+
+Usually this is good news. We can call any function without being afraid that it changes our variables. If we want to have a new value, we return it:
+
+```cpp
+#include <print>
+
+int healed(int x)
+{
+    return x + 5;
+}
+
+int main()
+{
+    int health {10};
+
+    health = healed(health);
+    std::println("{}", health);
+
+    return 0;
+}
+```
+
+Now the output is `15`. There is also a way to give a function the variable itself. It uses *references*, and we will meet them in Chapter II.
+
+## Local Variables
+
+A variable that is declared inside a function belongs to this function alone. No other function can see it. We call it a *local variable*.
+
+```cpp
+int twice(int x)
+{
+    int result {2 * x};
+    return result;
+}
+
+int main()
+{
+    std::println("{}", result); // error: 'result' was not declared
+}
+```
+
+This is also useful. Two functions can both have a variable with the name `result`, and they don't disturb each other. When we write a function, we don't have to know all names in the rest of the program.
+
+## The Order Matters
+
+The compiler reads our file from top to bottom. When it sees a function call, it must already know the function. So this doesn't compile:
+
+```cpp
+int main()
+{
+    std::println("{}", cube(3)); // error: 'cube' was not declared
+}
+
+int cube(int x)
+{
+    return x * x * x;
+}
+```
+
+We can simply put `cube` above `main()`. But there is another solution. We can *declare* the function first and *define* it later:
+
+```cpp
+#include <print>
+
+int cube(int x); // declaration, with a semicolon
+
+int main()
+{
+    std::println("{}", cube(3));
+
+    return 0;
+}
+
+int cube(int x) // definition
+{
+    return x * x * x;
+}
+```
+
+Output:
+
+```text
+27
+```
+
+The *declaration* is a promise: there is a function with this name, it takes an `int`, and it returns an `int`. This is all the compiler needs to know to check the call. The *definition* keeps the promise and says what the function does.
+
+This looks like a detail now. But at the end of this chapter it will allow us to split a program into several files.
+
+## Same Name, Different Parameters
+
+In C++, several functions may have the same name, if their parameters are different. This is called *overloading*:
+
+```cpp
+#include <print>
+#include <string>
+
+void describe(int value)
+{
+    std::println("the whole number {}", value);
+}
+
+void describe(double value)
+{
+    std::println("the decimal number {}", value);
+}
+
+void describe(std::string value)
+{
+    std::println("the text {}", value);
+}
+
+int main()
+{
+    describe(42);
+    describe(2.5);
+    describe("hello");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+the whole number 42
+the decimal number 2.5
+the text hello
+```
+
+The compiler looks at the arguments and chooses the function that fits.
+
+A parameter can also have a *default value*, which is used if we leave out the argument. Here is a health bar, and normally it has ten places:
+
+```cpp
+#include <print>
+
+void print_bar(int health, int maximum = 10)
+{
+    for (int i {0}; i < maximum; ++i) {
+        std::print("{}", i < health ? '#' : '.');
+    }
+    std::println("");
+}
+
+int main()
+{
+    print_bar(7);
+    print_bar(7, 20);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+#######...
+#######.............
+```
+
+## A Function That Calls Itself
+
+A function can call other functions. It can even call *itself*! This is called *recursion*. The factorial $n! = 1 \cdot 2 \cdots n$ is a good example, because
+
+$$
+n! = n \cdot (n - 1)! \quad \text{and} \quad 1! = 1.
+$$
+
+We can write this down almost literally:
+
+```cpp
+#include <print>
+
+int factorial(int n)
+{
+    if (n <= 1) {
+        return 1;
+    }
+
+    return n * factorial(n - 1);
+}
+
+int main()
+{
+    std::println("{}", factorial(4));
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+24
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={waitingForEachOtherStill.src} />
+  <img
+    src={waitingForEachOther.src}
+    alt="The calls factorial(4), factorial(3), factorial(2) and factorial(1) are piled up on each other. Then the results 1, 2, 6 and 24 appear from top to bottom"
+    width={waitingForEachOther.width}
+    height={waitingForEachOther.height}
+  />
+</picture>
+
+*Figure. The calls wait for each other.*
+
+To calculate `factorial(4)`, the function needs `factorial(3)`, so it has to wait. This one needs `factorial(2)`, and so on. The calls pile up until we reach `factorial(1)`, which knows its answer at once. Then the answers come back, one after the other.
+
+Every recursion needs such an end. Without the `if` statement, the function would call itself for ever, until there is no memory left for the waiting calls. The program then crashes with a *stack overflow*.
+
+Whatever we do with recursion, we could also do with a loop. For factorials the loop is just as good. But there are problems that are much easier with recursion.
+
+## How To Write Good Functions
+
+- **One function, one task.** If you need the word "and" to describe what it does, then it should probably be two functions.
+- **A good name.** Functions *do* something, so a verb is often a good choice, such as `print_bar`. For questions, names such as `is_alive` read well.
+- **Short.** If a function doesn't fit on your screen, look for a part that deserves its own name.
+- **Don't repeat yourself.** If you copy a piece of code for the second time, make a function out of it. Then you only have to correct a mistake once.
+
+## Putting Everything Together
+
+Let's fight the dragon once more, but now with functions. Each of them is short and easy to understand:
+
+```cpp
+#include <iostream>
+#include <print>
+
+int ask_for_roll()
+{
+    int roll {};
+
+    do {
+        std::print("Roll the die (1 to 20): ");
+        std::cin >> roll;
+    } while (roll < 1 || roll > 20);
+
+    return roll;
+}
+
+int damage_of(int roll, int armour)
+{
+    const int sword {8};
+
+    if (roll == 20) {
+        return 2 * sword;
+    }
+    if (roll >= armour) {
+        return sword;
+    }
+
+    return 0;
+}
+
+int health_after(int health, int damage)
+{
+    if (damage >= health) {
+        return 0;
+    }
+
+    return health - damage;
+}
+
+void print_bar(int health, int maximum)
+{
+    std::print("Dragon ");
+    for (int i {0}; i < maximum; ++i) {
+        std::print("{}", i < health ? '#' : '.');
+    }
+    std::println("");
+}
+
+int main()
+{
+    const int dragon_armour {14};
+    const int dragon_maximum {20};
+    int dragon {dragon_maximum};
+
+    while (dragon > 0) {
+        print_bar(dragon, dragon_maximum);
+
+        int damage {damage_of(ask_for_roll(), dragon_armour)};
+        std::println("You deal {} damage.", damage);
+
+        dragon = health_after(dragon, damage);
+    }
+
+    std::println("The dragon is defeated!");
+
+    return 0;
+}
+```
+
+If we type `9`, `15` and `20`, we get:
+
+```text
+Dragon ####################
+Roll the die (1 to 20): 9
+You deal 0 damage.
+Dragon ####################
+Roll the die (1 to 20): 15
+You deal 8 damage.
+Dragon ############........
+Roll the die (1 to 20): 20
+You deal 16 damage.
+The dragon is defeated!
+```
+
+Read `main()` aloud: as long as the dragon has health, print the bar, roll the die, calculate the damage, and take it away. All the details are hidden in functions with good names. And if a troll comes along, we can use the same functions again.
+
+## Summary
+
+In this article, we learned how to divide a program into functions:
+
+- A function has a return type, a name, parameters and a body.
+- `return` ends the function and brings a value back. A `void` function returns nothing.
+- Functions get copies of their arguments, so they can't change our variables.
+- Local variables can only be seen inside their function.
+- A function must be declared before it is called. It can be defined later.
+- Functions with different parameters can have the same name.
+- A function can call itself, but it needs an end.
+
+## Outlook
+
+Now we have variables, decisions, loops and functions, and with them we can already write small games. Only one thing is missing. Each of our variables holds one single value. But what if a whole horde of trolls attacks, or if the backpack becomes fuller and fuller? In [](post:cpp-8) we meet `std::vector`, a list that can grow.
+
+## Exercises
+
+:::exercise
+Write a function `bool is_even(int n)` and use it to count the even numbers from 1 to 99.
+:::
+
+:::exercise
+The dragon in our last program never fights back. Change this! Which of the functions can you use for the attack of the dragon as well?
+:::
+
+:::exercise
+Write a function `int max_of_three(int a, int b, int c)`. Can you use a simpler function with two parameters for it?
+:::
+
+:::exercise
+Write a function `bool is_prime(int n)`. Then write a function `int next_prime(int n)` that uses it. What comes after 90?
+:::
+
+:::exercise
+Write a function `double power(double x, int n)` that calculates $x^n$ for $n \geq 0,$ once with a loop and once with recursion.
+:::
+
+:::exercise
+The greatest common divisor of $a$ and $b$ is $a$ if $b = 0,$ and otherwise it is the greatest common divisor of $b$ and `a % b`. Write a recursive function `int gcd(int a, int b)`. What is `gcd(1071, 462)`?
+:::
+
+:::exercise
+The *Fibonacci numbers* are $1, 1, 2, 3, 5, 8, \ldots,$ and each of them is the sum of the two before it. Write a recursive function for them and calculate the 45th one. Why does it take so long? How fast is it with a loop?
+:::
