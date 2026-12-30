@@ -1,0 +1,522 @@
+---
+title: "C++ Programming - 10"
+subtitle: "Scope and Lifetime"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-30T16:30:00+02:00
+description: "Where a variable can be seen in C++, how long it lives, and what static does."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import whoRemembers from "./cpp-10-figures/who-remembers-moving.svg";
+import whoRemembersStill from "./cpp-10-figures/who-remembers.svg";
+import whoLivedHereBefore from "./cpp-10-figures/who-lived-here-before-moving.svg";
+import whoLivedHereBeforeStill from "./cpp-10-figures/who-lived-here-before.svg";
+import theNearestNameWins from "./cpp-10-figures/the-nearest-name-wins-moving.svg";
+import theNearestNameWinsStill from "./cpp-10-figures/the-nearest-name-wins.svg";
+import threeLives from "./cpp-10-figures/three-lives-moving.svg";
+import threeLivesStill from "./cpp-10-figures/three-lives.svg";
+import roomsInMemory from "./cpp-10-figures/rooms-in-memory-moving.svg";
+import roomsInMemoryStill from "./cpp-10-figures/rooms-in-memory.svg";
+
+## Introduction
+
+In the first chapter we used variables all the time, and we never asked where they are. We wrote `int health {30};`, and somehow the computer remembered the 30.
+
+In this chapter we go down and look. We will see where our variables live, how a function can change the variable of another function, and what happens when we lose something down there.
+
+In this article, we begin with two simple questions about every variable:
+
+- **Where can we see it?** This is called its *scope*.
+- **How long does it exist?** This is called its *lifetime*.
+
+They sound alike, but they are not the same.
+
+## The Dungeon Of Memory
+
+We can imagine the memory of the computer as a huge dungeon. It has billions of rooms, and all of them are numbered. The number of a room is called its *address*.
+
+When we declare a variable, it gets a room of its own. Its value lives there. When we don't need the variable any more, the room becomes free, and somebody else can move in.
+
+```cpp
+#include <print>
+
+int healed(int x)
+{
+    int result {x + 5};
+    return result;
+}
+
+int main()
+{
+    int health {30};
+    int gold {5};
+
+    health = healed(health);
+
+    std::println("{} health, {} gold", health, gold);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+35 health, 5 gold
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={roomsInMemoryStill.src} />
+  <img
+    src={roomsInMemory.src}
+    alt="A map of a dungeon with seven rooms, numbered from 100 to 106. Health and gold live in the rooms 100 and 101. During the call of healed, x and result get the rooms 102 and 103. Afterwards both rooms are free again"
+    width={roomsInMemory.width}
+    height={roomsInMemory.height}
+  />
+</picture>
+
+*Figure. The function borrows two rooms and gives them back.*
+
+`main()` has two rooms, for `health` and `gold`. The function `healed` needs two more, one for its copy `x` and one for `result`. When the function ends, it gives both of them back. Only the value 35 goes out with the `return`.
+
+In reality, a room of memory is tiny. It holds one *byte*, which is just enough for a `char`. An `int` usually needs four rooms next to each other, and a `double` needs eight. In our pictures we draw one room for each variable, because it's easier to see.
+
+## Scope: Where Can We See It?
+
+Everything between `{` and `}` is called a *block*. A variable can be seen from its declaration to the end of the block in which it was declared:
+
+```cpp
+#include <print>
+
+int main()
+{
+    int health {30};
+
+    {
+        int damage {8};
+        health -= damage;
+    }
+
+    std::println("{}", health);
+    std::println("{}", damage); // error
+
+    return 0;
+}
+```
+
+The compiler says:
+
+```text
+error: 'damage' was not declared in this scope
+```
+
+Inside the inner block we can see `health`, because we can look *out* of a block. But from outside we can't look *in*. So `damage` is unknown after the closing brace.
+
+We have used this already without noticing. The body of a function is a block, and so is the body of an `if` or a loop. In a `for` loop, the variable `i` belongs to the loop, too, and it is gone afterwards.
+
+### Variables For One Decision
+
+Sometimes we need a variable only for one `if` statement. Then we can declare it right there, with a semicolon before the condition:
+
+```cpp
+if (int roll {dice::roll(20)}; roll >= 14) {
+    std::println("You hit with a {}!", roll);
+} else {
+    std::println("You miss with a {}.", roll);
+}
+// here, roll is gone
+```
+
+The name `roll` can be seen in both branches, but not after them.
+
+### As Small As Possible
+
+Why do we want variables to be seen at as *few* places as possible? Imagine that something is wrong with the gold in your game. If `gold` can be seen in five lines, you have to check five lines. If it can be seen everywhere, you have to check the whole program.
+
+So the rule is: declare a variable as late as possible, and in the smallest block that works.
+
+## Lifetime: How Long Does It Exist?
+
+An ordinary local variable begins to live at its declaration, and it dies at the end of its block.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeLivesStill.src} />
+  <img
+    src={threeLives.src}
+    alt="On the left a program with two blocks inside each other. An arrow goes down line by line. On the right three bars grow for the variables health, roll and damage. The bar of damage ends first, then the one of roll"
+    width={threeLives.width}
+    height={threeLives.height}
+  />
+</picture>
+
+*Figure. Three variables and their lifetimes.*
+
+If several variables die at the same brace, they go in the opposite order: the last one to come is the first one to go. It is like a stack of plates again. For numbers this makes no difference, but later we will have objects that depend on each other, and then it does.
+
+A vector also cleans up after itself when it dies:
+
+```cpp
+{
+    std::vector<int> trolls(1'000'000);
+    // a million numbers in memory
+} // and now all of them are gone
+```
+
+We don't have to do anything for this. The closing brace is enough. This simple idea is one of the best things about C++, and we will see it again and again.
+
+### A New Life In Every Round
+
+The body of a loop is a block. So a variable inside it is born and dies in *every* round:
+
+```cpp
+#include <print>
+
+int main()
+{
+    int total {0};
+
+    for (int round {1}; round <= 3; ++round) {
+        int hits {0};
+        ++hits;
+        ++total;
+        std::println("hits: {}, total: {}", hits, total);
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+hits: 1, total: 1
+hits: 1, total: 2
+hits: 1, total: 3
+```
+
+This is why we had to declare `sum` *before* the loop in [](post:cpp-6).
+
+## Hiding A Name
+
+What happens if we use the same name again in an inner block?
+
+```cpp
+#include <print>
+
+int main()
+{
+    int health {30};
+    bool has_potion {true};
+
+    if (has_potion) {
+        int health {40}; // oops!
+        std::println("You drink the potion: {}", health);
+    }
+
+    std::println("A moment later: {}", health);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+You drink the potion: 40
+A moment later: 30
+```
+
+Another bad potion! With the word `int` in front of it, the line inside the block doesn't change `health`. It creates a *second* variable with the same name.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theNearestNameWinsStill.src} />
+  <img
+    src={theNearestNameWins.src}
+    alt="A block inside of main. The question health is asked inside the block, and an arrow leads to the inner variable with 40. When the block disappears, the arrow leads to the outer variable with 30"
+    width={theNearestNameWins.width}
+    height={theNearestNameWins.height}
+  />
+</picture>
+
+*Figure. From the inside to the outside.*
+
+C++ looks for a name from the inside to the outside and takes the first one it finds. As long as we are in the block, the inner `health` hides the outer one. This is called *shadowing*. After the block, the inner variable is dead, and we see the old value again.
+
+The mistake is hard to find, because the program compiles without a word, even with `-Wall -Wextra`. But there is a separate option for it, `-Wshadow`:
+
+```text
+warning: declaration of 'health' shadows a previous local [-Wshadow]
+```
+
+It's a good idea to add it to the other options from now on.
+
+## Who Lived Here Before?
+
+What is in a room when a new variable moves in? Let's look at a program with a mistake:
+
+```cpp
+#include <print>
+
+void roll_the_die()
+{
+    int roll {17};
+    std::println("You roll {}.", roll);
+}
+
+void open_purse()
+{
+    int gold; // no value!
+    std::println("You have {} gold coins.", gold);
+}
+
+int main()
+{
+    roll_the_die();
+    open_purse();
+
+    return 0;
+}
+```
+
+On our computer it printed:
+
+```text
+You roll 17.
+You have 17 gold coins.
+```
+
+Where do the 17 coins come from? They are the 17 of the die! When `roll` died, its room became free, but nobody cleaned it. The number was still lying there. Then `gold` moved into the same room. We didn't give it a value, so it found the old one.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whoLivedHereBeforeStill.src} />
+  <img
+    src={whoLivedHereBefore.src}
+    alt="A room of the dungeon with the number 17 on the floor. First the variable roll lives there, then nobody, and then gold, which finds the 17. With int gold 0 the number becomes 0"
+    width={whoLivedHereBefore.width}
+    height={whoLivedHereBefore.height}
+  />
+</picture>
+
+*Figure. The new variable finds the old value.*
+
+You can't rely on this, of course. Reading a variable without a value is *undefined behaviour*. With the option `-O2`, which makes programs faster, the same program told us that we have 0 coins. On your computer it may be something else.
+
+Fortunately the compiler warns us:
+
+```text
+warning: 'gold' is used uninitialized [-Wuninitialized]
+```
+
+And the solution is easy. **Always give a variable a value when you declare it.** If you have no better idea, write empty braces: `int gold {};` is zero.
+
+This story also shows us something important: *dead* doesn't mean *deleted*. The end of a lifetime only means that the room doesn't belong to us any more. Remember this, because we will need it when we come to pointers.
+
+## Static: A Room For Ever
+
+In [](post:cpp-9) we wrote `static` in front of our random engine. Now we can understand it. Let's count how often the hero attacks:
+
+```cpp
+#include <print>
+
+int count_badly()
+{
+    int attacks {0};
+    ++attacks;
+    return attacks;
+}
+
+int count()
+{
+    static int attacks {0};
+    ++attacks;
+    return attacks;
+}
+
+int main()
+{
+    for (int i {0}; i < 3; ++i) {
+        std::println("{} {}", count_badly(), count());
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+1 1
+1 2
+1 3
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whoRemembersStill.src} />
+  <img
+    src={whoRemembers.src}
+    alt="Three calls of a function. The ordinary variable is 1 every time and then gone. The static variable goes on from call to call and becomes 1, 2 and 3"
+    width={whoRemembers.width}
+    height={whoRemembers.height}
+  />
+</picture>
+
+*Figure. The ordinary variable forgets, and the static one remembers.*
+
+The ordinary variable is born with every call and dies at its end. A `static` variable gets a room that it keeps until the program ends. The line `static int attacks {0};` is only executed the first time. After that it is skipped, and the variable still has its old value.
+
+Its *scope* has not changed. Nobody outside of `count` can see `attacks`. Here we see that scope and lifetime really are two different things: the variable is alive the whole time, but only one function knows its name.
+
+For our die this is exactly right. The random engine must remember where it was, and nobody else should touch it.
+
+## Global Variables
+
+We can also declare a variable outside of all functions. Then every function below it can see it, and it lives as long as the program. This is called a *global variable*:
+
+```cpp
+#include <print>
+
+int gold {100};
+
+void visit_shop()
+{
+    std::println("Welcome to my shop!");
+    gold -= 30;
+}
+
+int main()
+{
+    visit_shop();
+    std::println("{}", gold);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Welcome to my shop!
+70
+```
+
+This looks comfortable. But look at `main()`: there is nothing in the line `visit_shop();` that says that our gold will change. In a large program with many functions, *anybody* could have taken it. So we avoid global variables. We give a function what it needs as a parameter, and it gives us its result with `return`.
+
+Global *constants* are fine, because nobody can change them. The rules of our game, such as `const int sword {8};`, are an example.
+
+| | Where can we see it? | How long does it live? |
+|:--|:--|:--|
+| local variable | in its block | until the end of the block |
+| `static` local variable | in its block | until the program ends |
+| global variable | everywhere below it | until the program ends |
+
+## Names For One File Only
+
+In [](post:cpp-9) we said that small helper functions belong in the source file. But other source files could still have a function with the same name, and then the linker would complain. We can keep a function private to its file, if we put it into a namespace *without a name*:
+
+```cpp file="battle.cpp"
+#include "battle.hpp"
+
+namespace {
+
+bool is_critical(int roll)
+{
+    return roll == 20;
+}
+
+}
+
+namespace battle {
+
+int damage_of(int roll, int armour, int strength)
+{
+    if (is_critical(roll)) {
+        return 2 * strength;
+    }
+
+    return roll >= armour ? strength : 0;
+}
+
+}
+```
+
+Now `is_critical` can only be seen in `battle.cpp`.
+
+In older programs you will often see `static bool is_critical(int roll)` instead. It has the same effect. This has nothing to do with the `static` of a local variable! The word simply has several meanings in C++, and we will meet one more when we come to classes.
+
+## A Few Things To Remember
+
+- Declare a variable as late as possible, and in the smallest possible block.
+- Always give it a value.
+- Don't use the same name again in an inner block, and turn on `-Wshadow`.
+- Avoid global variables, except for constants.
+- The end of a lifetime doesn't clean the room.
+
+## Summary
+
+In this article, we learned where variables live and for how long:
+
+- Each variable has a place in memory, and each place has an address.
+- The scope of a variable is the part of the program in which we can see its name.
+- The lifetime of a variable is the time in which it exists.
+- A local variable dies at the end of its block, and the last one to come is the first one to go.
+- A `static` local variable lives until the program ends, but it can only be seen in its function.
+- A nameless namespace keeps functions private to one file.
+
+## Outlook
+
+Our potions still don't work. The function `heal` from [](post:cpp-7) gets a copy in its own room, heals it, and throws it away. What we need is a way to say: don't take a copy, go into *my* room and change what you find there! This is what *references* are for, and we will meet them in the next part.
+
+## Exercises
+
+:::exercise
+What does this program print? First think, then try it.
+
+```cpp
+int x {1};
+{
+    int x {2};
+    ++x;
+    std::println("{}", x);
+}
+++x;
+std::println("{}", x);
+```
+:::
+
+:::exercise
+Which of these variables are alive, and which of them can be seen, while the function `healed` from the beginning of this article is running: `health`, `gold`, `x`, `result`?
+:::
+
+:::exercise
+Write a function `int next_id()` that returns 1 at the first call, 2 at the second one, and so on. Use it to give each of five monsters a number.
+:::
+
+:::exercise
+Write a function `void first_visit()` that prints "Welcome, stranger!" at the first call, and "You again?" at all later ones.
+:::
+
+:::exercise
+Rewrite the program with the shop without a global variable. How does `main()` now show that the gold changes?
+:::
+
+:::exercise
+Find the mistake. The program should count how many of ten rolls are at least 14.
+
+```cpp
+for (int i {0}; i < 10; ++i) {
+    int hits {0};
+    if (dice::roll(20) >= 14) {
+        ++hits;
+    }
+}
+std::println("{} hits", hits);
+```
+:::
+
+:::exercise
+Print `sizeof(int)`, `sizeof(double)`, `sizeof(char)` and `sizeof(bool)`. The operator `sizeof` tells us how many bytes a type needs. How many bytes do a million numbers of type `int` take?
+:::
