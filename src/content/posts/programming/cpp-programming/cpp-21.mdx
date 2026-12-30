@@ -1,0 +1,646 @@
+---
+title: "C++ Programming - 21"
+subtitle: "Inheritance"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-30T23:15:00+02:00
+description: "How a class can take over everything from another one in C++, what protected means, and why a copy of a dragon can lose its fire."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import whichHit from "./cpp-21-figures/which-hit-moving.svg";
+import whichHitStill from "./cpp-21-figures/which-hit.svg";
+import isOrHas from "./cpp-21-figures/is-or-has-moving.svg";
+import isOrHasStill from "./cpp-21-figures/is-or-has.svg";
+import theFireIsCutOff from "./cpp-21-figures/the-fire-is-cut-off-moving.svg";
+import theFireIsCutOffStill from "./cpp-21-figures/the-fire-is-cut-off.svg";
+import fromTheInsideToTheOutside from "./cpp-21-figures/from-the-inside-to-the-outside-moving.svg";
+import fromTheInsideToTheOutsideStill from "./cpp-21-figures/from-the-inside-to-the-outside.svg";
+import whatAllEnemiesHaveInCommon from "./cpp-21-figures/what-all-enemies-have-in-common-moving.svg";
+import whatAllEnemiesHaveInCommonStill from "./cpp-21-figures/what-all-enemies-have-in-common.svg";
+
+## Introduction
+
+The book of monsters becomes thicker and thicker. There is a dragon that breathes fire. There is a troll whose wounds heal by themselves. And there is a ghost, and a sword goes right through it.
+
+All of them have a name and some health, and all of them can be hit. Do we write a new class for each monster and copy these things every time? Then we have ten classes with the same mistakes, and we have to repair every mistake ten times.
+
+What we would like to say is: *a dragon is an enemy, and it can also breathe fire.* In C++ we can say exactly this. It is called *inheritance*.
+
+## A Dragon Is An Enemy
+
+We begin with the class `Enemy`, which contains everything that all enemies have in common. Then we write a class `Dragon`, and behind its name we say that it is an enemy:
+
+```cpp
+#include <algorithm>
+#include <print>
+#include <string>
+
+class Enemy
+{
+public:
+    Enemy(const std::string &name, int health)
+        : mName {name}, mHealth {health}
+    {
+    }
+
+    void hit(int damage)
+    {
+        mHealth = std::max(mHealth - damage, 0);
+    }
+
+    const std::string &name() const
+    {
+        return mName;
+    }
+
+    int health() const
+    {
+        return mHealth;
+    }
+
+private:
+    std::string mName {};
+    int mHealth {0};
+};
+
+class Dragon : public Enemy
+{
+public:
+    Dragon()
+        : Enemy {"Dragon", 50}
+    {
+    }
+
+    int breatheFire() const
+    {
+        std::println("The {} breathes fire!", name());
+        return mFire;
+    }
+
+private:
+    int mFire {12};
+};
+
+int main()
+{
+    Dragon dragon {};
+    int hero {40};
+
+    dragon.hit(8);
+    hero -= dragon.breatheFire();
+
+    std::println("{}: {} health", dragon.name(), dragon.health());
+    std::println("Hero: {} health", hero);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+The Dragon breathes fire!
+Dragon: 42 health
+Hero: 28 health
+```
+
+The new thing is the line `class Dragon : public Enemy`. It means: a `Dragon` gets everything that an `Enemy` has. So we can call `dragon.hit(8)`, although there is no function `hit` in the class `Dragon`. It has *inherited* this function. And we add what is special about it, the fire.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whatAllEnemiesHaveInCommonStill.src} />
+  <img
+    src={whatAllEnemiesHaveInCommon.src}
+    alt="A page with the title Enemy and the entries name, health and hit. Three pages below it, for a dragon, a troll and a ghost, get these entries one after the other. Then each of them adds something of its own"
+    width={whatAllEnemiesHaveInCommon.width}
+    height={whatAllEnemiesHaveInCommon.height}
+  />
+</picture>
+
+*Figure. One base class and three derived classes.*
+
+`Enemy` is called the *base class*, and `Dragon` is a *derived class*. We can derive as many classes from `Enemy` as we like. And if we improve the function `hit` one day, all monsters have the better version at once.
+
+Don't forget the word `public`. In a `class`, C++ would otherwise make everything private that comes from the base class. Then nobody outside could call `dragon.hit(8)` any more:
+
+```text
+error: 'void Enemy::hit(int)' is inaccessible within this context
+```
+
+## From The Inside To The Outside
+
+A dragon *contains* a complete enemy. When we create a dragon, this inner enemy has to be created, too. So the constructor of `Dragon` first calls the constructor of `Enemy`, at the beginning of its list:
+
+```cpp
+Dragon()
+    : Enemy {"Dragon", 50}
+{
+}
+```
+
+If we leave this out, C++ tries the constructor without arguments. Our class `Enemy` has none, and so we get an error, `no matching function for call to 'Enemy::Enemy()'`.
+
+In which order does all this happen? Let's watch it:
+
+```cpp
+#include <print>
+
+class Enemy
+{
+public:
+    Enemy()
+    {
+        std::println("An enemy is born.");
+    }
+
+    ~Enemy()
+    {
+        std::println("The enemy is gone.");
+    }
+};
+
+class Dragon : public Enemy
+{
+public:
+    Dragon()
+    {
+        std::println("It gets wings and fire.");
+    }
+
+    ~Dragon()
+    {
+        std::println("The fire goes out.");
+    }
+};
+
+int main()
+{
+    Dragon dragon {};
+    std::println("Fight!");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+An enemy is born.
+It gets wings and fire.
+Fight!
+The fire goes out.
+The enemy is gone.
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fromTheInsideToTheOutsideStill.src} />
+  <img
+    src={fromTheInsideToTheOutside.src}
+    alt="First a box with the title Enemy appears, and then a larger box with the title Dragon and a flame around it. At the closing brace, the outer box disappears first, and then the inner one"
+    width={fromTheInsideToTheOutside.width}
+    height={fromTheInsideToTheOutside.height}
+  />
+</picture>
+
+*Figure. A dragon is built around an enemy.*
+
+The base class comes first. This makes sense, because the constructor of the dragon may already use everything that an enemy can do. At the end it goes the other way round. We have known this law since [](post:cpp-10): the last one to come is the first one to go.
+
+## Private Stays Private
+
+Can the dragon look at its own `mHealth`? It has inherited it, after all. Suppose that the fire should be stronger when the dragon is healthy:
+
+```cpp
+return mFire + mHealth;
+```
+
+The compiler says no:
+
+```text
+error: 'int Enemy::mHealth' is private within this context
+```
+
+This looks strict, but it's good for us. The class `Enemy` has promised that the health is never negative. If every derived class could change it directly, nobody could keep this promise. So the dragon uses the public functions like everybody else, here `health()`.
+
+### Only For The Family: protected
+
+But the troll has a problem. Its wounds should heal, and so it needs a function that gives back health. We don't want to make this function public, because then the whole world could heal our enemies.
+
+For this there is something between `public` and `private`. What stands after `protected:` can be used by the class itself and by all classes that are derived from it:
+
+```cpp
+class Enemy
+{
+public:
+    // as before
+
+protected:
+    void heal(int amount)
+    {
+        mHealth += amount;
+    }
+
+private:
+    std::string mName {};
+    int mHealth {0};
+};
+
+class Troll : public Enemy
+{
+public:
+    Troll()
+        : Enemy {"Troll", 30}
+    {
+    }
+
+    void regenerate()
+    {
+        heal(3);
+    }
+};
+```
+
+The troll may call `heal`. But in `main()`, the line `troll.heal(100);` is an error.
+
+| | the class itself | derived classes | everybody else |
+|:--|:-:|:-:|:-:|
+| `public` | yes | yes | yes |
+| `protected` | yes | yes | no |
+| `private` | yes | no | no |
+
+It's a good habit to make only *functions* protected, and to keep the data private. Then the base class still looks after its own rules.
+
+## Every Dragon Will Do
+
+Here comes the most useful thing. A function that works with an `Enemy &` accepts *every* enemy:
+
+```cpp
+void print(const Enemy &enemy)
+{
+    std::println("{}: {} health", enemy.name(), enemy.health());
+}
+
+print(dragon);
+print(troll);
+```
+
+There is only one function `print`, and it works for all monsters, even for those that we haven't invented yet. This is allowed because a dragon *is* an enemy. It can do everything that the function could ask for.
+
+The other direction doesn't work. Not every enemy is a dragon, so a function with a `Dragon &` doesn't accept a troll.
+
+### The Fire Is Cut Off
+
+We have written a reference here, and this is very important. What happens if we make a *copy*?
+
+```cpp
+Dragon dragon {};
+Enemy copy {dragon};
+copy.breatheFire(); // error: 'class Enemy' has no member named 'breatheFire'
+```
+
+A variable of the type `Enemy` only has space for an enemy. So C++ copies the inner enemy and throws the rest away. The fire is gone! This is called *slicing*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theFireIsCutOffStill.src} />
+  <img
+    src={theFireIsCutOff.src}
+    alt="A dragon consists of an enemy part and a flame. On the left it is copied into a box that is only large enough for the enemy part, and the flame falls off. On the right a reference leads to the whole dragon"
+    width={theFireIsCutOff.width}
+    height={theFireIsCutOff.height}
+  />
+</picture>
+
+*Figure. A copy loses the fire, and a reference keeps it.*
+
+It compiles without any warning, and this makes it dangerous. The same happens if a function takes its parameter by value, `void print(Enemy enemy)`, and also with a `std::vector<Enemy>`. If we put a dragon into this vector, only a sad, ordinary enemy arrives there.
+
+So the rule is: *if there are derived classes, use references and pointers.* A reference is only a second name. Behind it, there is still the whole dragon.
+
+## Is Or Has?
+
+Inheritance is so practical that one would like to use it everywhere. A hero has a backpack, so let's write `class Hero : public Backpack`? Then he could do everything that a backpack can do!
+
+This compiles, but it's nonsense. A simple question helps: *is it one, or does it have one?*
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={isOrHasStill.src} />
+  <img
+    src={isOrHas.src}
+    alt="On the left a dragon walks into a group with a troll and a ghost, whose title is enemies. On the right a knight gets a backpack"
+    width={isOrHas.width}
+    height={isOrHas.height}
+  />
+</picture>
+
+*Figure. Two very different relations.*
+
+- A dragon *is* an enemy. This is inheritance.
+- A hero *has* a backpack. This is a member, `Backpack mBackpack {};`.
+
+If we aren't sure, the member is almost always the better choice. It is easier to understand and easier to change. Inheritance ties two classes together very tightly, and whoever changes the base class changes all the others with it.
+
+Also avoid long chains, such as a red dragon that is a dragon that is a flying enemy that is an enemy. After three levels, nobody knows any more where a function comes from.
+
+(C++ even allows several base classes for one class. This is called *multiple inheritance*, and it brings its own problems. You will rarely need it.)
+
+## The Ghost Does It Differently
+
+A sword goes right through a ghost, so a ghost should only lose half of the damage. It inherits the function `hit`, but it can write its own version:
+
+```cpp
+class Ghost : public Enemy
+{
+public:
+    Ghost()
+        : Enemy {"Ghost", 20}
+    {
+    }
+
+    void hit(int damage)
+    {
+        Enemy::hit(damage / 2);
+    }
+};
+```
+
+With `Enemy::hit` we call the version of the base class. This is a nice way to work: the ghost changes the number, and the enemy does the rest. If we forgot the `Enemy::`, the function would call itself for ever.
+
+Does it work? We hit two ghosts, the first one directly, and the second one with a function that accepts all enemies:
+
+```cpp
+void attack(Enemy &enemy)
+{
+    enemy.hit(10);
+}
+
+int main()
+{
+    Ghost first {};
+    Ghost second {};
+
+    first.hit(10);
+    attack(second);
+
+    std::println("{} {}", first.health(), second.health());
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+15 10
+```
+
+What is that? The first ghost has lost 5 health, as it should. But the second one has lost 10!
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whichHitStill.src} />
+  <img
+    src={whichHit.src}
+    alt="Two ghosts with 20 health. The first one is hit as a ghost, with Ghost::hit, and has 15 health left. The second one is hit through a reference to an enemy, with Enemy::hit, and has only 10 left"
+    width={whichHit.width}
+    height={whichHit.height}
+  />
+</picture>
+
+*Figure. The same blow, but two different functions.*
+
+The function `attack` only knows that somebody is an `Enemy`. When the compiler translates the line `enemy.hit(10);`, it looks at the type `Enemy` and takes the function from there. It doesn't know that a ghost is hiding behind the reference.
+
+This is not what we want. A ghost should be a ghost, no matter who hits it. We need a way to say: *ask the object itself what it is.* It takes just one word, and this word is so important that the whole next part is about it.
+
+## Putting Everything Together
+
+Our hero meets all three monsters at once. The class `Enemy` is the one from above with the function `heal`:
+
+```cpp
+#include <algorithm>
+#include <print>
+#include <string>
+
+class Enemy
+{
+public:
+    Enemy(const std::string &name, int health)
+        : mName {name}, mHealth {health}
+    {
+    }
+
+    void hit(int damage)
+    {
+        mHealth = std::max(mHealth - damage, 0);
+    }
+
+    const std::string &name() const
+    {
+        return mName;
+    }
+
+    int health() const
+    {
+        return mHealth;
+    }
+
+protected:
+    void heal(int amount)
+    {
+        mHealth += amount;
+    }
+
+private:
+    std::string mName {};
+    int mHealth {0};
+};
+
+class Dragon : public Enemy
+{
+public:
+    Dragon()
+        : Enemy {"Dragon", 50}
+    {
+    }
+
+    int breatheFire() const
+    {
+        return mFire;
+    }
+
+private:
+    int mFire {12};
+};
+
+class Troll : public Enemy
+{
+public:
+    Troll()
+        : Enemy {"Troll", 30}
+    {
+    }
+
+    void regenerate()
+    {
+        heal(3);
+    }
+};
+
+class Ghost : public Enemy
+{
+public:
+    Ghost()
+        : Enemy {"Ghost", 20}
+    {
+    }
+
+    void hit(int damage)
+    {
+        Enemy::hit(damage / 2);
+    }
+};
+
+void print(const Enemy &enemy)
+{
+    std::print("{:>8} {:>2}", enemy.name(), enemy.health());
+}
+
+int main()
+{
+    Dragon dragon {};
+    Troll troll {};
+    Ghost ghost {};
+    int hero {40};
+
+    for (int round {1}; round <= 4; ++round)
+    {
+        // the hero swings his sword and hits everybody
+        dragon.hit(9);
+        troll.hit(9);
+        ghost.hit(9);
+
+        // everybody has a talent
+        troll.regenerate();
+        if (round % 2 == 0)
+        {
+            hero -= dragon.breatheFire();
+        }
+
+        std::print("Round {}:", round);
+        print(dragon);
+        print(troll);
+        print(ghost);
+        std::println("    Hero {}", hero);
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Round 1:  Dragon 41   Troll 24   Ghost 16    Hero 40
+Round 2:  Dragon 32   Troll 18   Ghost 12    Hero 28
+Round 3:  Dragon 23   Troll 12   Ghost  8    Hero 28
+Round 4:  Dragon 14   Troll  6   Ghost  4    Hero 16
+```
+
+Everybody gets the same blow of 9 in each round, but the dragon loses 9, the troll only 6, and the ghost only 4. (Half of 9 is 4, because the fraction is lost.)
+
+The three classes are very short. Each of them says only what is *different* about this monster. Everything else is written once, in `Enemy`.
+
+But look at `main()`. We need a variable of its own for each monster, and we have to hit them one by one. It would be nicer to have all of them in one list and to say: *hit everybody, and then everybody shows his talent.* With what we know now, this isn't possible. We are one word away from it.
+
+## A Few Things To Remember
+
+- Write `class Dragon : public Enemy`, and don't forget the `public`.
+- The constructor of the derived class calls the one of the base class at the beginning of its list.
+- The base class is built first and destroyed last.
+- Keep data private, and offer protected functions to the derived classes.
+- Use references and pointers for enemies, or the fire is cut off.
+- Ask: *is* it one, or does it *have* one?
+
+## Summary
+
+In this article, we learned how one class can build on another one:
+
+- A derived class gets everything from its base class and adds something of its own.
+- What is `protected` is only for the family.
+- A function with an `Enemy &` accepts every class that is derived from `Enemy`.
+- A copy into a variable of the base class loses everything that is special. This is called slicing.
+- A derived class can write its own version of a function, but through a reference to the base class we still get the old one.
+
+## Outlook
+
+The second ghost is still waiting for justice. In the next part, we give it one small word, `virtual`, and suddenly each object knows what it is. Then we put dragons, trolls and ghosts into one list, and everybody does what he does best. This is called *polymorphism*, and it is the last part of this chapter.
+
+## Exercises
+
+:::exercise
+Which of these sentences describe inheritance, and which describe a member? (a) A sword is a weapon. (b) A dungeon has rooms. (c) A wizard is a hero. (d) A hero has a name. (e) A mimic looks like a chest, but it is an enemy.
+:::
+
+:::exercise
+Write the class `Mimic`. It is an enemy with 25 health, and it pretends to be a chest. The function `bool isHidden() const` says whether it is still pretending. As soon as somebody hits it, the hiding is over.
+:::
+
+:::exercise
+What does this program print?
+
+```cpp
+struct A
+{
+    A()
+    {
+        std::print("A");
+    }
+
+    ~A()
+    {
+        std::print("a");
+    }
+};
+
+struct B : A
+{
+    B()
+    {
+        std::print("B");
+    }
+
+    ~B()
+    {
+        std::print("b");
+    }
+};
+
+int main()
+{
+    B first {};
+    A second {first};
+
+    return 0;
+}
+```
+
+One of the objects is born without any letter. Which one, and why?
+:::
+
+:::exercise
+Our troll can get more health than it had at the beginning. Change the class `Enemy` such that it remembers the maximum. How many classes do you have to change?
+:::
+
+:::exercise
+Write a class `Item` with a name and a price, and derive `Weapon` and `Potion` from it. A weapon has a damage, and a potion gives back health. Write one function that prints the name and the price of every item.
+:::
+
+:::exercise
+Somebody has written `class Stack : public std::vector<int>`, because he wants a list in which one can only work at the end. What can everybody still do with it, although he shouldn't? How would you do it better?
+:::
+
+:::exercise
+Change `attack` so that the second ghost also loses only 5 health, with what you know now. How many versions of the function do you need for ten kinds of monsters?
+:::

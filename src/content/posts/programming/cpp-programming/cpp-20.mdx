@@ -117,7 +117,9 @@ There is no `delete` in `main()`, and still the dragon is gone at the end. With 
 
 Copies are forbidden, because two owners would call `delete` twice.
 
-This is a real smart pointer! But it only works for enemies. For a chest or a map, we would have to write everything again. Fortunately, the standard library has a version that works for all types.
+This is RAII from [](post:cpp-17) again: the enemy is tied to the life of the object `dragon`. The constructor takes it, and the destructor gives it back.
+
+So this is a real smart pointer! But it only works for enemies. For a chest or a map, we would have to write everything again. Fortunately, the standard library has a version that works for all types.
 
 ## One Owner: unique_ptr
 
@@ -532,7 +534,7 @@ Also note what is missing. The struct `Room` has no destructor, and no functions
 
 In this article, we learned how to work with the heap without `new` and `delete`:
 
-- A smart pointer is an object that owns something on the heap and deletes it at the end of its life.
+- A smart pointer is an object that owns something on the heap and deletes it at the end of its life. This is RAII for a single thing.
 - `std::unique_ptr` has exactly one owner and costs nothing extra.
 - `std::shared_ptr` counts its owners, and the last one cleans up.
 - `std::weak_ptr` looks at something shared without owning it.
@@ -542,7 +544,7 @@ In this article, we learned how to work with the heap without `new` and `delete`
 
 All our enemies look alike so far. They have a name and some health, and that's all. But a dragon breathes fire, a ghost walks through walls, and a mimic pretends to be a chest. Do we need a new class for each of them and write everything about names and health again?
 
-In the next part we will learn how a class can take over everything from another one and add something of its own. This is called *inheritance*.
+In [](post:cpp-21) we will learn how a class can take over everything from another one and add something of its own. This is called *inheritance*.
 
 ## Exercises
 
