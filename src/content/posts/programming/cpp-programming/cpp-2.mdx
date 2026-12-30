@@ -3,7 +3,7 @@ title: "C++ Programming - 2"
 subtitle: "Printing to the Console"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-08T21:31:00+02:00
-modDatetime: 2026-12-30T04:15:00+02:00
+modDatetime: 2026-12-30T22:35:00+02:00
 description: "Introducing console output and formatted printing in modern C++."
 tags:
   - programming
@@ -12,6 +12,8 @@ featured: false
 draft: false
 ---
 
+import eightPlacesForTwoDigits from "./cpp-2-figures/eight-places-for-two-digits-moving.svg";
+import eightPlacesForTwoDigitsStill from "./cpp-2-figures/eight-places-for-two-digits.svg";
 import oneLineAfterTheOther from "./cpp-2-figures/one-line-after-the-other-moving.svg";
 import oneLineAfterTheOtherStill from "./cpp-2-figures/one-line-after-the-other.svg";
 import valuesFallIntoPlace from "./cpp-2-figures/values-fall-into-place-moving.svg";
@@ -19,13 +21,11 @@ import valuesFallIntoPlaceStill from "./cpp-2-figures/values-fall-into-place.svg
 
 ## Introduction
 
-In [](post:cpp-1) we explored the simplest possible C++ program and learned about the `main()` function.
+The program from [](post:cpp-1) does its work perfectly, but nobody notices. It says nothing!
 
-However, our program did not produce any visible output.
+Many of the first computer games consisted only of text: "You are standing in a dark forest." They drew their dungeons with the characters of the keyboard, and people played them for nights. So text is all we need for now.
 
-In this article, we will take the next step and learn how to print text to the console using modern C++.
-
-We will also explore some of the formatting capabilities provided by the modern C++ printing functions.
+In this article, we learn how to print text to the console. We also learn how to put values into a text, and how to arrange everything in neat columns.
 
 ## Printing To The Console
 
@@ -138,6 +138,18 @@ Output:
 [   42   ]
 ```
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={eightPlacesForTwoDigitsStill.src} />
+  <img
+    src={eightPlacesForTwoDigits.src}
+    alt="Eight places in a row and the number 42. With the sign for smaller it stands on the left, with the hat in the middle, and with the sign for greater on the right"
+    width={eightPlacesForTwoDigits.width}
+    height={eightPlacesForTwoDigits.height}
+  />
+</picture>
+
+*Figure. The number 42 in eight places.*
+
 - `.2f` prints a decimal number with exactly two digits after the point.
 - `8` makes the output at least 8 characters wide. Numbers go to the right.
 - `<`, `^` and `>` mean left, centred and right.
@@ -221,6 +233,50 @@ int main()
 Although `std::cout` is the traditional approach, it is still part of modern C++ and is neither obsolete nor deprecated.
 
 However, for straightforward formatted console output, `std::print()` and `std::println()` offer a more convenient syntax.
+
+## Putting Everything Together
+
+With all this, we can print the first screen of our game:
+
+```cpp
+#include <print>
+
+int main()
+{
+    std::println("{:^30}", "THE LAST DRAGON");
+    std::println("{:^30}", "a game for one brave hero");
+    std::println("");
+    std::println("{:<20}{:>10}", "Hero", "Claire");
+    std::println("{:<20}{:>10}", "Level", 3);
+    std::println("{:<20}{:>10.1f}", "Hours played", 12.75);
+    std::println("\n\"Never tickle a sleeping dragon.\"");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+       THE LAST DRAGON
+  a game for one brave hero
+
+Hero                    Claire
+Level                        3
+Hours played              12.8
+
+"Never tickle a sleeping dragon."
+```
+
+Each row is 30 characters wide. The title stands in the middle, and in the table the first column has 20 places and the second one has 10. The text goes to the left and the numbers go to the right. And `12.75` hours became `12.8`, because we wanted only one digit after the point.
+
+## A Few Things To Remember
+
+- `std::println` ends the line, and `std::print` doesn't.
+- Each pair of braces needs a value. If one is missing, the program doesn't compile.
+- `{:<10}` is left, `{:^10}` is in the middle, and `{:>10}` is right.
+- `{:.2f}` prints two digits after the point.
+- Write `\"` for a quotation mark and `{{}}` for a pair of braces.
 
 ## Summary
 

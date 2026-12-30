@@ -3,7 +3,7 @@ title: "C++ Programming - 4"
 subtitle: "Operators"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-08T21:51:00+02:00
-modDatetime: 2026-12-30T04:15:00+02:00
+modDatetime: 2026-12-30T22:35:00+02:00
 description: "Introducing operators and arithmetic expressions in modern C++."
 tags:
   - programming
@@ -12,6 +12,8 @@ featured: false
 draft: false
 ---
 
+import beforeOrAfter from "./cpp-4-figures/before-or-after-moving.svg";
+import beforeOrAfterStill from "./cpp-4-figures/before-or-after.svg";
 import firstDivideThenStore from "./cpp-4-figures/first-divide-then-store-moving.svg";
 import firstDivideThenStoreStill from "./cpp-4-figures/first-divide-then-store.svg";
 import whatIsLeftOver from "./cpp-4-figures/what-is-left-over-moving.svg";
@@ -21,19 +23,13 @@ import whichOneComesFirstStill from "./cpp-4-figures/which-one-comes-first.svg";
 
 ## Introduction
 
-In [](post:cpp-3) we learned about variables and basic data types in C++.
+In [](post:cpp-3) our program learned to remember things. Now it learns to calculate.
 
-We now know how to store information in variables. But how do we perform calculations with that information?
-
-C++ provides several operators that allow us to perform arithmetic operations, assign values, and manipulate data.
-
-In this article, we will explore arithmetic operators, assignment operators, and operator precedence.
+Games calculate all the time. How much health is left after the attack? How is the treasure divided among four heroes? How many hours have we been playing? In this article, we learn how to do this in C++. We already know most of it from school, but there is one big surprise.
 
 ## Arithmetic Operators
 
-Arithmetic operators allow us to perform mathematical calculations.
-
-C++ provides the following basic arithmetic operators:
+There are five signs for calculating:
 
 | Operator | Meaning | Example | Result |
 |:-:|:--|:--|:--|
@@ -45,46 +41,19 @@ C++ provides the following basic arithmetic operators:
 
 The fourth line looks like a mistake, but it isn't.
 
-Let's look at each of them.
+### The Easy Ones
 
-### Addition +
-
-The addition operator `+` adds two values together.
+The first three do what we expect. We can use them with numbers and with variables:
 
 ```cpp
-int a {10};
-int b {3};
+int health {40};
+int damage {12};
+int potion {5};
 
-int result {a + b};
+int afterTheAttack {health - damage};    // 28
+int afterThePotion {health + potion};    // 45
+int threeAttacks {3 * damage};           // 36
 ```
-
-The result is `13`.
-
-### Subtraction -
-
-The subtraction operator `-` subtracts one value from another.
-
-```cpp
-int a {10};
-int b {3};
-
-int result {a - b};
-```
-
-The result is `7`.
-
-### Multiplication *
-
-The multiplication `*` operator multiplies two values.
-
-```cpp
-int a {10};
-int b {3};
-
-int result {a * b};
-```
-
-The result is `30`.
 
 ### Division /
 
@@ -304,34 +273,44 @@ int b {++a}; // a is 6, b is 6
 int c {a++}; // a is 7, c is 6
 ```
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={beforeOrAfterStill.src} />
+  <img
+    src={beforeOrAfter.src}
+    alt="Two boxes a and b on each side. On the left, a becomes 6 first, and then the 6 goes to b. On the right, the 5 goes to b first, and then a becomes 6"
+    width={beforeOrAfter.width}
+    height={beforeOrAfter.height}
+  />
+</picture>
+
+*Figure. The same signs in a different order.*
+
 To avoid surprises, we write `++` in front and use it as a statement of its own.
 
 ## Putting Everything Together
 
-Let's write a complete program that uses variables and arithmetic operators to calculate the area and perimeter of a rectangle.
-
-The formulas are:
-
-- Area = width × height
-- Perimeter = 2 × (width + height)
-
-Here is the implementation:
+Let's build a room for our dungeon! It is 9 metres wide and 7 metres high on the map. The floor gets one tile for each square metre, and we hang a torch on every 5 metres of the wall. In the room, 100 gold coins are lying around:
 
 ```cpp
 #include <print>
 
 int main()
 {
-    const double width {4.5};
-    const double height {3.0};
+    const int width {9};
+    const int height {7};
+    const int wallPerTorch {5};
+    const int gold {100};
 
-    double area {width * height};
-    double perimeter {2.0 * (width + height)};
+    const int tiles {width * height};
+    const int walls {2 * (width + height)};
+    const int torches {walls / wallPerTorch};
+    const int rest {walls % wallPerTorch};
+    const double goldPerTile {static_cast<double>(gold) / tiles};
 
-    std::println("Width: {} units", width);
-    std::println("Height: {} units", height);
-    std::println("Area: {} square units", area);
-    std::println("Perimeter: {} units", perimeter);
+    std::println("Tiles: {}", tiles);
+    std::println("Walls: {} metres", walls);
+    std::println("Torches: {}, and {} metres stay dark", torches, rest);
+    std::println("Gold for each tile: {:.2f}", goldPerTile);
 
     return 0;
 }
@@ -340,15 +319,20 @@ int main()
 Output:
 
 ```text
-Width: 4.5 units
-Height: 3 units
-Area: 13.5 square units
-Perimeter: 15 units
+Tiles: 63
+Walls: 32 metres
+Torches: 6, and 2 metres stay dark
+Gold for each tile: 1.59
 ```
 
-Notice that we used `const` for the rectangle's dimensions because they do not change during the execution of our program.
+Everything from this article is in here:
 
-We also used `double` because the dimensions can contain fractional values.
+- The number of tiles is the area of a rectangle, width times height. For the walls we go once around it.
+- In `2 * (width + height)` we need the parentheses.
+- For the torches, `/` tells us how many we need, and `%` tells us what is left over.
+- For the gold we want the fraction as well, so we convert one of the numbers with `static_cast`.
+
+None of these values ever changes, so all of them are `const`. If you want a larger room, you only have to change the first two lines.
 
 ## A Few Things To Remember
 
@@ -397,7 +381,7 @@ Write a program that asks for three whole numbers and prints their average with 
 :::
 
 :::exercise
-In our game, 1 gold coin is worth 20 silver coins, and 1 silver coin is worth 12 copper coins. Write a program that asks for a number of copper coins, such as 1000, and prints how many gold, silver and copper coins this is.
+In our game, 1 gold coin is worth 10 silver coins, and 1 silver coin is worth 12 copper coins. Write a program that asks for a number of copper coins, such as 1000, and prints how many gold, silver and copper coins this is.
 :::
 
 :::exercise

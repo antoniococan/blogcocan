@@ -238,7 +238,63 @@ If we need the two numbers in separate variables, we can unpack them in one line
 auto [row, column] {step(Position {1, 1}, 'd')}; // row is 1, column is 2
 ```
 
-The word `auto` means that the compiler finds out the types itself.
+### Letting The Compiler Find The Type: auto
+
+What does the word `auto` mean in this line? It says: *compiler, find out the type yourself*. The compiler looks at the value on the right side, and it always knows its type:
+
+```cpp
+auto gold {100};            // an int
+auto dragon {enemies[0]};   // an Enemy
+```
+
+The type is still fixed for ever. We just didn't write it down.
+
+This is useful in loops. Here we have to be careful, because `auto` alone gives us a *copy*. If we want the thing itself, we need the `&`, as always:
+
+```cpp
+#include <print>
+#include <string>
+#include <vector>
+
+struct Enemy
+{
+    std::string name {};
+    int health {0};
+};
+
+int main()
+{
+    std::vector<Enemy> enemies {{"Dragon", 50}, {"Troll", 30}, {"Ghost", 12}};
+
+    for (auto enemy : enemies)
+    {
+        enemy.health -= 10; // only copies!
+    }
+
+    for (auto &enemy : enemies)
+    {
+        enemy.health -= 5;
+    }
+
+    for (const auto &enemy : enemies)
+    {
+        std::print("{} {}  ", enemy.name, enemy.health);
+    }
+    std::println("");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Dragon 45  Troll 25  Ghost 7  
+```
+
+The first loop hits only copies, and nobody is hurt. The second one takes 5 health from each enemy. So there are three forms, and we know them from [](post:cpp-11): `auto` for a copy, `auto &` for changing, and `const auto &` for looking.
+
+When should we use it? If the type is long, or if it's obvious from the right side. For an `int` or a `double`, it's usually clearer to write the type.
 
 ### Structs Inside Structs
 
@@ -544,6 +600,7 @@ In this article, we made our first own types:
 
 - A `struct` keeps values together that belong together.
 - With the dot we use a member of an object, and with the arrow a member of the object a pointer leads to.
+- With `auto`, the compiler finds out the type from the value.
 - One type can have as many objects as we like.
 - A function can return a struct, and so several values at once.
 - An `enum class` is a type with a few fixed values that have names.

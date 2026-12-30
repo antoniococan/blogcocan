@@ -269,6 +269,25 @@ Constants such as `const int sword {8};` may be in a header as well. Each source
 | constants | helper functions nobody else needs |
 | only the includes it really needs | all other includes |
 
+### Known Before The Game Starts: constexpr
+
+With `const` we promise that a value doesn't change. But it could still come from anywhere, for example from the keyboard. The rules of our game are different. They are fixed when we *compile*. For such values there is a stronger word, `constexpr`:
+
+```cpp
+constexpr int sword {8};
+constexpr int criticalHit {2 * sword}; // calculated by the compiler
+
+constexpr int luck {dice::roll(20)};   // error: nobody knows this yet
+```
+
+The compiler calculates the value itself, and the finished program only contains the 16. If it can't know the value yet, it tells us:
+
+```text
+error: call to non-'constexpr' function 'int roll(int)'
+```
+
+So the rule is simple. Write `constexpr` if you know the value while you are writing the program, and `const` if you only find out when it runs, but it shouldn't change after that. There are also places where C++ insists on a value that is known in advance. We will see one of them in [](post:cpp-13).
+
 ## Namespaces
 
 In a large game, the same name often fits two different things. We roll a die. But in many games the hero can also *roll* over the floor to escape from an attack. What should the two functions be called?
@@ -374,14 +393,14 @@ Here is our game with all its files. The dragon now fights back, and nobody has 
 namespace rules
 {
 
-const int sword {8};
-const int fire {6};
+constexpr int sword {8};
+constexpr int fire {6};
 
-const int heroHealth {30};
-const int heroArmour {12};
+constexpr int heroHealth {30};
+constexpr int heroArmour {12};
 
-const int dragonHealth {40};
-const int dragonArmour {14};
+constexpr int dragonHealth {40};
+constexpr int dragonArmour {14};
 
 }
 ```
@@ -543,6 +562,7 @@ In this article, we learned how to split a program into several files:
 - `#pragma once` or an include guard makes sure that a header is not included twice.
 - `inline` allows us to define a short function in a header.
 - Namespaces tell things with the same name apart.
+- `constexpr` is for values that are known when we compile.
 - `<random>` gives us random numbers, and each side of our die is equally likely.
 
 ## Outlook

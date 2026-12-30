@@ -3,7 +3,7 @@ title: "C++ Programming - 3"
 subtitle: "Variables and Data Types"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-08T21:50:00+02:00
-modDatetime: 2026-12-30T04:15:00+02:00
+modDatetime: 2026-12-30T22:35:00+02:00
 description: "Basic data types in C++."
 tags:
   - programming
@@ -12,6 +12,10 @@ featured: false
 draft: false
 ---
 
+import stopsAtTheSpace from "./cpp-3-figures/stops-at-the-space-moving.svg";
+import stopsAtTheSpaceStill from "./cpp-3-figures/stops-at-the-space.svg";
+import theBoxIsFull from "./cpp-3-figures/the-box-is-full-moving.svg";
+import theBoxIsFullStill from "./cpp-3-figures/the-box-is-full.svg";
 import boxesInMemory from "./cpp-3-figures/boxes-in-memory-moving.svg";
 import boxesInMemoryStill from "./cpp-3-figures/boxes-in-memory.svg";
 import theFractionIsLost from "./cpp-3-figures/the-fraction-is-lost-moving.svg";
@@ -19,13 +23,11 @@ import theFractionIsLostStill from "./cpp-3-figures/the-fraction-is-lost.svg";
 
 ## Introduction
 
-In [](post:cpp-2) we learned how to print text to the console using `std::println()`.
+In [](post:cpp-2) we printed the first screen of our game. But the hero was always called Claire, and she was always at level 3. We had written it into the text!
 
-So far, our programs have only printed fixed text. But how do we work with actual data?
+In a real game, everything changes. The hero loses health, finds gold, and climbs to the next level. So the program must be able to *remember* something, and to change it later. For this we need *variables*.
 
-In programming, we often need to store information, retrieve it, and perform operations on it. This is where *variables* come into play.
-
-In this article, we will explore variables and some of the most commonly used data types in C++.
+In this article, we learn how to store numbers, texts and yes-or-no answers. At the end, the program will ask the player for the name of the hero.
 
 ## Variables
 
@@ -97,7 +99,7 @@ int age; // no initial value!
 std::println("{}", age);
 ```
 
-Nobody fills the box for us. It contains whatever was in this part of the memory before, and we often call this *junk*. The program may print `0`, or `32764`, or something else each time. Reading such a variable is a mistake for which C++ gives no guarantees at all. This is called **undefined behaviour**.
+Nobody fills the box for us. It contains whatever was in this part of the memory before, and we often call this *junk*. The program may print `0`, or `32764`, or something else each time. Reading such a variable is a mistake for which C++ gives no guarantees at all. This is called *undefined behaviour*.
 
 If we don't have a value yet, we write empty braces. Then the variable begins with zero, or with an empty text:
 
@@ -149,6 +151,20 @@ $$
 
 This is a bit more than two billion. That is enough for the age of a person, but not for the number of people on earth! If a calculation leaves this range, we have undefined behaviour again. For large numbers there are bigger types, such as `long long`.
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theBoxIsFullStill.src} />
+  <img
+    src={theBoxIsFull.src}
+    alt="A box with the name int score. The number grows from 2147483645 to 2147483647. With one more plus one, there are only question marks in the box"
+    width={theBoxIsFull.width}
+    height={theBoxIsFull.height}
+  />
+</picture>
+
+*Figure. Nobody knows what comes after the largest number.*
+
+There is also the type `unsigned int`, which has no negative numbers. It looks like a good choice for things that are never negative, such as gold. But it has a trap: if we take 1 away from 0, the result isn't -1 but 4294967295. Suddenly the poorest hero is the richest one. So we take `int` for ordinary numbers, even if they are never negative.
+
 ### Decimals (double)
 
 The `double` type is used to represent numbers with fractional parts.
@@ -168,6 +184,14 @@ std::println("{}", 0.1 + 0.2);
 ```
 
 The output is `0.30000000000000004`. What went wrong? The computer writes numbers with the digits $0$ and $1.$ In this system $0.1$ has infinitely many digits, just like $\frac{1}{3} = 0.333\ldots$ in our own system. So it has to be rounded. The error is tiny and usually doesn't matter. But we shouldn't use `double` for counting money, and we shouldn't ask whether two of them are *exactly* equal.
+
+In games you will often meet its little brother, `float`. It needs only half the space, but it is exact to about 7 digits only, and a `double` to about 15. For millions of points on the screen this is enough, and it saves a lot of memory. A number of this type ends with an `f`:
+
+```cpp
+float speed {3.5f};
+```
+
+In this series we take `double`, unless there is a reason not to.
 
 ### Boolean (bool)
 
@@ -234,48 +258,6 @@ The output is:
 Ada Lovelace has 12 characters.
 ```
 
-## Using Basic Data Types
-
-Now that we have introduced some basic data types, let's put them together in a complete program.
-
-Many games have a *character sheet* that describes the hero. We will declare several variables and print their values to the console using `std::println()`.
-
-```cpp
-#include <print>
-#include <string>
-
-int main()
-{
-    std::string name {"Claire"};
-    int health {40};
-    double speed {3.5};
-    char rank {'B'};
-    bool hasShield {true};
-
-    std::println("Name: {}", name);
-    std::println("Health: {}", health);
-    std::println("Speed: {} km/h", speed);
-    std::println("Rank: {}", rank);
-    std::println("Has a shield: {}", hasShield);
-
-    return 0;
-}
-```
-
-The output is:
-
-```text
-Name: Claire
-Health: 40
-Speed: 3.5 km/h
-Rank: B
-Has a shield: true
-```
-
-As you can see, we can use `std::println()` to display different types of values.
-
-The `{}` placeholders are replaced with the values of the corresponding variables.
-
 ## Reading Input
 
 Until now, all values were written in the program. It's more fun if the program asks us. For this we use `std::cin` (read: *c in*) from the `<iostream>` header, the counterpart of `std::cout`, which we met in [](post:cpp-2).
@@ -312,13 +294,89 @@ Hello, Claire! Next year you will be 20.
 
 The program waits until we press Enter. Then the operator `>>` takes the value and puts it into the variable. We can think of it as an arrow: from the keyboard into the box.
 
-There is one catch. `>>` stops at the first space, so for `Ada Lovelace` we would only get `Ada`. To read a whole line, we use `std::getline`:
+There is one catch. `>>` stops at the first space, so for `Ada Lovelace` we would only get `Ada`.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={stopsAtTheSpaceStill.src} />
+  <img
+    src={stopsAtTheSpace.src}
+    alt="Somebody types Ada Lovelace. The word Ada moves through the arrow into the box name, and the word Lovelace is still waiting"
+    width={stopsAtTheSpace.width}
+    height={stopsAtTheSpace.height}
+  />
+</picture>
+
+*Figure. Only the first word arrives.*
+
+The rest of the line waits, and the next `>>` takes it. If this was a question about the age, we have a problem.
+
+To read a whole line, we use `std::getline`:
 
 ```cpp
 std::getline(std::cin, name);
 ```
 
+If a `>>` came before it, there is a small trap. The `>>` takes the number but leaves the Enter key behind, and then `std::getline` thinks that the line is already over and gives us an empty text. In this case we write `std::getline(std::cin >> std::ws, name);`. The `std::ws` first throws away all spaces and line ends that are still waiting.
+
 And what if somebody types `nineteen` instead of `19`? Then reading fails, and `age` is `0`. Later in this series we will learn how to notice this and ask again.
+
+## Putting Everything Together
+
+Many games have a *character sheet* that describes the hero. Let's write one, and this time the player may choose the name:
+
+```cpp
+#include <iostream>
+#include <print>
+#include <string>
+
+int main()
+{
+    std::string name {};
+    std::print("What is the name of your hero? ");
+    std::getline(std::cin, name);
+
+    int health {};
+    std::print("How much health? ");
+    std::cin >> health;
+
+    const double speed {3.5};
+    const char rank {'B'};
+    bool hasShield {true};
+
+    std::println("");
+    std::println("{:<14}{}", "Name", name);
+    std::println("{:<14}{}", "Health", health);
+    std::println("{:<14}{} km/h", "Speed", speed);
+    std::println("{:<14}{}", "Rank", rank);
+    std::println("{:<14}{}", "Has a shield", hasShield);
+
+    return 0;
+}
+```
+
+If we type `Claire the Brave` and `40`, we get:
+
+```text
+What is the name of your hero? Claire the Brave
+How much health? 40
+
+Name          Claire the Brave
+Health        40
+Speed         3.5 km/h
+Rank          B
+Has a shield  true
+```
+
+All five types are in this program. We read the name with `std::getline`, because it can have several words. The speed and the rank are `const`, because they don't change here. And `std::println` knows by itself how to print each type.
+
+## A Few Things To Remember
+
+- Give every variable a value when you declare it, even if it's only `{}`.
+- Write braces, as in `int health {40};`. Then the compiler tells you if something gets lost.
+- Take `int` for whole numbers and `double` for decimal numbers.
+- Single quotation marks are for one character, and double ones are for a text.
+- If a value never changes, write `const`.
+- `>>` stops at the first space. Take `std::getline` for a whole line.
 
 ## Summary
 

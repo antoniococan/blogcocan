@@ -237,7 +237,7 @@ false
 true
 ```
 
-This one line gives us all six comparisons: `==`, `!=`, `<`, `<=`, `>` and `>=`. (The word `auto` lets the compiler choose the type of the answer. We need the header `<compare>` for it.)
+This one line gives us all six comparisons: `==`, `!=`, `<`, `<=`, `>` and `>=`. (We know the word `auto` from [](post:cpp-15). The compiler finds out the type of the answer. We need the header `<compare>` for it.)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={theFirstDifferenceDecidesStill.src} />
@@ -355,6 +355,26 @@ Three trolls bring 6 gold and 15 silver.
 ```
 
 The function gives back `out`, so that we can hang the next `<<` onto it. This is the whole secret of the long chains.
+
+### Letting A Friend In
+
+What if the members are private? Then `operator<<` can't look into the purse, because it isn't a member function. The class can make an exception and call it a *friend*:
+
+```cpp
+class Purse
+{
+public:
+    // ...
+    friend std::ostream &operator<<(std::ostream &out, const Purse &purse);
+
+private:
+    int mSilver {0};
+};
+```
+
+A friend may see everything that is private. So choose your friends carefully, and don't have too many of them. Often it's better to use the public functions, such as `gold()` and `silver()`. Then we don't need a friend at all.
+
+### And std::println?
 
 For `std::println` we have to teach the type to a so-called *formatter*. For this we need templates, and they come later in this series. Until then we write a small function that turns the object into text, and we will do this in a moment.
 

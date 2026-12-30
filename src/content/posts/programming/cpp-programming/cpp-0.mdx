@@ -3,7 +3,7 @@ title: C++ Programming - 0
 subtitle: "Compiling a Program"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-19T00:30:00+02:00
-modDatetime: 2026-12-30T04:15:00+02:00
+modDatetime: 2026-12-30T22:35:00+02:00
 featured: false
 draft: false
 tags:
@@ -12,6 +12,10 @@ tags:
 description: Compiling C++ programs with g++.
 ---
 
+import onePieceAfterTheOther from "./cpp-0-figures/one-piece-after-the-other-moving.svg";
+import onePieceAfterTheOtherStill from "./cpp-0-figures/one-piece-after-the-other.svg";
+import howToReadAMessage from "./cpp-0-figures/how-to-read-a-message-moving.svg";
+import howToReadAMessageStill from "./cpp-0-figures/how-to-read-a-message.svg";
 import fromCodeToProgram from "./cpp-0-figures/from-code-to-program-moving.svg";
 import fromCodeToProgramStill from "./cpp-0-figures/from-code-to-program.svg";
 
@@ -19,11 +23,17 @@ import fromCodeToProgramStill from "./cpp-0-figures/from-code-to-program.svg";
 
 Before we write any real C++, we need a way to turn our code into a program the computer can run. That's the compiler's job. Many editors hide it behind a "Run" button, but it pays to understand what's going on underneath.
 
-In this post we will look at which C++ compilers exist, see how code becomes a program, set up `g++`, and then build up a compile command one piece at a time until we have one we can use for the rest of this series. Everything here assumes Linux or macOS.
+In this article we will look at which C++ compilers exist, see how code becomes a program, set up `g++`, and then build up a compile command one piece at a time until we have one we can use for the rest of this series. Everything here assumes Linux or macOS. On Windows, the easiest way is the *Windows Subsystem for Linux* (WSL). It gives you a small Linux inside of Windows, and then everything works as described here.
+
+### Where Do We Write The Code?
+
+A C++ program is an ordinary text file, so any editor for plain text will do. Many people take [Visual Studio Code](https://code.visualstudio.com), which is free and colours the code. A program such as Word doesn't work, because it hides a lot of extra information in its files.
+
+We also need a *terminal*, the window in which we type commands. Every Linux and every Mac has one.
 
 ## C++ Compilers
 
-C++ is defined by a **standard**, a document that describes how the language works. A **compiler** is a program that implements that standard and translates our code into machine code. There are several of them, and the most widely used are:
+C++ is defined by a *standard*, a document that describes how the language works. A *compiler* is a program that implements that standard and translates our code into machine code. There are several of them, and the most widely used are:
 
 - **GCC** (GNU Compiler Collection). Free and open source, and the default compiler on most Linux distributions. Its C++ compiler is called `g++`.
 - **Clang**. Also free and open source, part of the LLVM project. Its C++ compiler is called `clang++`. Apple ships Clang as the default compiler on macOS.
@@ -31,7 +41,7 @@ C++ is defined by a **standard**, a document that describes how the language wor
 
 There are others too, such as Intel's `icpx`, but these three cover almost everything you will see in practice.
 
-Because they all implement the same standard, correct C++ code should compile with any of them. They differ in how quickly they adopt new features, in the wording of their error messages, and in their command-line options. Luckily, `g++` and `clang++` accept nearly the same options, so almost everything in this post works with `clang++` as well.
+Because they all implement the same standard, correct C++ code should compile with any of them. They differ in how quickly they adopt new features, in the wording of their error messages, and in their command-line options. Luckily, `g++` and `clang++` accept nearly the same options, so almost everything in this article works with `clang++` as well.
 
 **In this series we will use `g++`.** It is free, available on both Linux and macOS, and has good support for modern C++.
 
@@ -69,7 +79,7 @@ Homebrew installs it with the version number in its name, for example `g++-15`, 
 ls $(brew --prefix)/bin/g++-*
 ```
 
-On macOS, use that name everywhere this post writes `g++`. (If you don't, the commands will still mostly work, but you'll be using Clang and its messages will look different from the ones shown here.)
+On macOS, use that name everywhere this article writes `g++`. (If you don't, the commands will still mostly work, but you'll be using Clang and its messages will look different from the ones shown here.)
 
 Whichever system you're on, check that everything works:
 
@@ -110,11 +120,11 @@ We usually say "we compile a program", as if it were one step. In fact there are
 
 *Figure. The three steps from the code to the program.*
 
-1. The **preprocessor** prepares the text of our file. It replaces every line that begins with `#include` by the contents of the file with that name. So our short `main.cpp` becomes a very long text.
-2. The **compiler** translates this text into instructions for the processor. The result is called an **object file**. It isn't a complete program yet, because it uses things that are defined somewhere else, such as `std::println`.
-3. The **linker** joins the object file with the library that contains these missing pieces. Now we have an **executable**, a program that we can run.
+1. The *preprocessor* prepares the text of our file. It replaces every line that begins with `#include` by the contents of the file with that name. So our short `main.cpp` becomes a very long text.
+2. The *compiler* translates this text into instructions for the processor. The result is called an *object file*. It isn't a complete program yet, because it uses things that are defined somewhere else, such as `std::println`.
+3. The *linker* joins the object file with the library that contains these missing pieces. Now we have an *executable*, a program that we can run.
 
-The command `g++` does all three steps for us, one after the other, so we don't have to think about them all the time. But it's good to know that they exist, because each of them has its own kind of error message. We will see two of them at the end of this post.
+The command `g++` does all three steps for us, one after the other, so we don't have to think about them all the time. But it's good to know that they exist, because each of them has its own kind of error message. We will see two of them at the end of this article.
 
 ## The Simplest Command
 
@@ -187,7 +197,7 @@ g++ [options] source-files...
 g++ -o app main.cpp math.cpp
 ```
 
-Every flag in the rest of this post fits into this pattern.
+Every flag in the rest of this article fits into this pattern.
 
 This is also why we write `-o main` before the source files. `-o main` is just another option, so it goes with the other options. The source files always come last, which keeps a clear split: everything before them says *how* to compile, and the files say *what* to compile. And when a project grows, adding another file is as easy as adding it to the end of the command.
 
@@ -214,7 +224,7 @@ Sometimes you will see `-std=gnu++23` in other people's commands. The `gnu` vari
 
 ## Turning On Warnings
 
-By default, `g++` only complains when code is actually **wrong**, meaning it cannot be compiled. But a lot of code compiles fine and is still probably a mistake. **Warnings** point that kind of code out.
+By default, `g++` only complains when code is actually *wrong*, meaning it cannot be compiled. But a lot of code compiles fine and is still probably a mistake. *Warnings* point that kind of code out.
 
 Let's try this program:
 
@@ -304,6 +314,18 @@ Every warning has the same shape:
 main.cpp:12:9: warning: unused variable 'total' [-Wunused-variable]
 ```
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={howToReadAMessageStill.src} />
+  <img
+    src={howToReadAMessage.src}
+    alt="The message main.cpp:12:9: warning: unused variable total. A frame moves over it from left to right and explains the file, the line, the column, whether it is a warning or an error, what is wrong, and the name of the warning"
+    width={howToReadAMessage.width}
+    height={howToReadAMessage.height}
+  />
+</picture>
+
+*Figure. A message and its parts.*
+
 - `main.cpp` is the file.
 - `12:9` is the line and column: line 12, column 9.
 - Then comes a plain-language description of the problem.
@@ -311,7 +333,7 @@ main.cpp:12:9: warning: unused variable 'total' [-Wunused-variable]
 
 ## Reading An Error
 
-A warning is advice. An **error** means that the compiler could not produce a program at all. Everybody gets errors, every day, so it's worth learning to read them.
+A warning is advice. An *error* means that the compiler could not produce a program at all. Everybody gets errors, every day, so it's worth learning to read them.
 
 Let's forget the semicolon in our first program:
 
@@ -347,7 +369,7 @@ undefined reference to `main'
 collect2: error: ld returned 1 exit status
 ```
 
-(With Apple's linker it says `Undefined symbols` and `"_main"`, which means the same.) There is no line number, because this message comes from the **linker** (`ld` is its name). Every single file is correct, but when the linker puts the pieces together, it doesn't find `main`. So "undefined reference" always means: something is used, but it isn't defined anywhere.
+(With Apple's linker it says `Undefined symbols` and `"_main"`, which means the same.) There is no line number, because this message comes from the *linker* (`ld` is its name). Every single file is correct, but when the linker puts the pieces together, it doesn't find `main`. So "undefined reference" always means: something is used, but it isn't defined anywhere.
 
 > **Always start with the first error.** One mistake can confuse the compiler so much that it reports ten more. Fix the first one, compile again, and often the others are gone.
 
@@ -359,20 +381,40 @@ This is the command we will use throughout the series:
 g++ -std=c++23 -Wall -Wextra -Wpedantic -o main main.cpp
 ```
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onePieceAfterTheOtherStill.src} />
+  <img
+    src={onePieceAfterTheOther.src}
+    alt="The command is put together piece by piece: g++, then the standard, then the warnings, then the name of the program, and at the end the file main.cpp"
+    width={onePieceAfterTheOther.width}
+    height={onePieceAfterTheOther.height}
+  />
+</picture>
+
+*Figure. The whole command.*
+
 Read from left to right, it says: use standard C++23, warn me about anything suspicious, call the result `main`, and build it from `main.cpp`. If the program grows to several files, we just list them at the end:
 
 ```bash
 g++ -std=c++23 -Wall -Wextra -Wpedantic -o main main.cpp other.cpp
 ```
 
+## A Few Things To Remember
+
+- The name of the program comes directly after `-o`. Never put a source file there.
+- Always compile with `-std=c++23 -Wall -Wextra -Wpedantic`.
+- Take warnings seriously. They are often right.
+- Start with the *first* error, and ignore the others for the moment.
+- "Undefined reference" comes from the linker. Something is used, but it isn't defined anywhere.
+
 ## Summary
 
-In this post we learned how to compile a C++ program with `g++`:
+In this article we learned how to compile a C++ program with `g++`:
 
 - The main C++ compilers are GCC (`g++`), Clang (`clang++`) and MSVC (`cl`). We use `g++`, and on macOS that means installing the real GCC with Homebrew.
 - `g++ main.cpp` compiles a program and names the result `a.out`.
 - Behind this command there are three steps: the preprocessor, the compiler and the linker.
-- `-o` stands for **output** and lets us choose the executable's name.
+- `-o` stands for *output* and lets us choose the executable's name.
 - The general form is `g++ [options] source-files...`.
 - `-std=c++23` selects the C++ standard, which we need for features like `<print>`.
 - `-Wall`, `-Wextra` and `-Wpedantic` turn on warnings that catch likely mistakes and non-standard code.

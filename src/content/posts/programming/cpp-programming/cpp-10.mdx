@@ -160,7 +160,7 @@ An ordinary local variable begins to live at its declaration, and it dies at the
 
 If several variables die at the same brace, they go in the opposite order: the last one to come is the first one to go. It is like a stack of plates again. For numbers this makes no difference, but later we will have objects that depend on each other, and then it does.
 
-A vector also cleans up after itself when it dies:
+A vector also cleans up after itself when it dies. (The parentheses make a million elements, as in [](post:cpp-8).)
 
 ```cpp
 {
@@ -257,7 +257,7 @@ The mistake is hard to find, because the program compiles without a word, even w
 warning: declaration of 'health' shadows a previous local [-Wshadow]
 ```
 
-It's a good idea to add it to the other options from now on.
+It's a good idea to add it to the other options, and from now on we will do so.
 
 ## Who Lived Here Before?
 
@@ -455,6 +455,69 @@ int damageOf(int roll, int armour, int strength)
 Now `isCritical` can only be seen in `battle.cpp`.
 
 In older programs you will often see `static bool isCritical(int roll)` instead. It has the same effect. This has nothing to do with the `static` of a local variable! The word simply has several meanings in C++, and we will meet one more when we come to classes in [](post:cpp-16).
+
+## Putting Everything Together
+
+Three guards stand in the way of our hero. In this small program, every variable lives exactly as long as it is needed:
+
+```cpp
+#include <print>
+#include <string>
+#include <vector>
+
+namespace
+{
+const int swordDamage {8};
+}
+
+int nextNumber()
+{
+    static int number {0};
+    ++number;
+    return number;
+}
+
+int main()
+{
+    const std::vector<int> guards {12, 5, 20};
+    int gold {0};
+
+    for (int guard : guards)
+    {
+        const int number {nextNumber()};
+
+        if (int rest {guard - swordDamage}; rest > 0)
+        {
+            std::println("Guard {} still has {} health.", number, rest);
+        }
+        else
+        {
+            const int treasure {10 * number};
+            gold += treasure;
+            std::println("Guard {} is defeated and drops {} gold.", number, treasure);
+        }
+    }
+
+    std::println("The hero has {} gold.", gold);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Guard 1 still has 4 health.
+Guard 2 is defeated and drops 20 gold.
+Guard 3 still has 12 health.
+The hero has 20 gold.
+```
+
+- `swordDamage` is a constant in a nameless namespace. The whole file can see it, but no other file can.
+- `number` inside `nextNumber` is `static`. It remembers how many guards have already got a number.
+- `gold` is declared before the loop, because it must survive all the rounds.
+- The other `number`, in the loop, is born and dies in every round. The two variables with this name don't know anything about each other.
+- `rest` can only be seen in the two branches of the `if`, and `treasure` only in one of them.
 
 ## A Few Things To Remember
 
