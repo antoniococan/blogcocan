@@ -37,6 +37,8 @@ To use vectors, we include the `<vector>` header. Like `<print>` and `<string>`,
 int main()
 {
     std::vector<int> numbers;
+
+    return 0;
 }
 ```
 
@@ -50,9 +52,11 @@ The vector `numbers` above starts out empty. We can also give it values right aw
 
 int main()
 {
-    std::vector<int> scores{10, 20, 30};
-    std::vector<double> prices{1.99, 4.50, 0.75};
-    std::vector<std::string> names{"Ana", "Ben", "Cleo"};
+    std::vector<int> scores {10, 20, 30};
+    std::vector<double> prices {1.99, 4.50, 0.75};
+    std::vector<std::string> names {"Ana", "Ben", "Cleo"};
+
+    return 0;
 }
 ```
 
@@ -73,10 +77,12 @@ We access an element by writing its index in square brackets:
 
 int main()
 {
-    std::vector<int> scores{10, 20, 30};
+    std::vector<int> scores {10, 20, 30};
 
     std::println("{}", scores[0]); // 10
     std::println("{}", scores[2]); // 30
+
+    return 0;
 }
 ```
 
@@ -123,7 +129,7 @@ If the index is out of range, `at()` stops the program with an error message ins
 We can change an element by assigning a new value to it:
 
 ```cpp
-std::vector<int> scores{10, 20, 30};
+std::vector<int> scores {10, 20, 30};
 
 scores[1] = 25;    // scores is now [10, 25, 30]
 scores.at(0) = 15; // scores is now [15, 25, 30]
@@ -135,7 +141,7 @@ scores[2] += 5;    // scores is now [15, 25, 35]
 To find out how many elements a vector has, we use `size()`. To check whether it has no elements at all, we use `empty()`, which returns a `bool`:
 
 ```cpp
-std::vector<int> scores{10, 20, 30};
+std::vector<int> scores {10, 20, 30};
 std::vector<int> numbers;
 
 std::println("{}", scores.size());   // 3
@@ -161,7 +167,7 @@ The vector grows automatically. We never have to say in advance how big it will 
 ```cpp
 std::vector<int> squares;
 
-for (int i = 1; i <= 10; ++i)
+for (int i {1}; i <= 10; ++i)
 {
     squares.push_back(i * i);
 }
@@ -173,7 +179,7 @@ for (int i = 1; i <= 10; ++i)
 The opposite of `push_back()` is `pop_back()`. It removes the **last** element:
 
 ```cpp
-std::vector<int> numbers{5, 8, 2};
+std::vector<int> numbers {5, 8, 2};
 
 numbers.pop_back();        // [5, 8]
 numbers.pop_back();        // [5]
@@ -182,7 +188,7 @@ numbers.pop_back();        // [5]
 Note that `pop_back()` doesn't give us the removed value. If we need it, we read it with `back()` first:
 
 ```cpp
-int const last{numbers.back()};
+const int last {numbers.back()};
 numbers.pop_back();
 ```
 
@@ -200,7 +206,7 @@ if (!numbers.empty())
 Since both functions work at the end of the vector, we can picture it as a stack of plates: `push_back()` puts a plate on top, and `pop_back()` takes the top plate off. A `while` loop can keep taking plates until none are left:
 
 ```cpp
-std::vector<int> stack{1, 2, 3};
+std::vector<int> stack {1, 2, 3};
 
 while (!stack.empty())
 {
@@ -236,7 +242,7 @@ The last element that went in is the first one to come out. The same happens in 
 To remove every element at once, we use `clear()`:
 
 ```cpp
-std::vector<int> numbers{5, 8, 2};
+std::vector<int> numbers {5, 8, 2};
 
 numbers.clear();           // []
 ```
@@ -250,7 +256,7 @@ Very often we want to do something with every element of a vector. There are two
 The simplest way is a **range-based for loop**:
 
 ```cpp
-std::vector<int> scores{10, 20, 30};
+std::vector<int> scores {10, 20, 30};
 
 for (int score : scores)
 {
@@ -267,9 +273,9 @@ Note that `score` is a **copy** of the element. Changing `score` inside the loop
 When we also need the position of each element, or want to change the elements, we use a regular `for` loop with an index:
 
 ```cpp
-std::vector<int> scores{10, 20, 30};
+std::vector<int> scores {10, 20, 30};
 
-for (std::size_t i = 0; i < scores.size(); ++i)
+for (std::size_t i {0}; i < scores.size(); ++i)
 {
     scores[i] *= 2;
     std::println("Score {}: {}", i, scores[i]);
@@ -293,9 +299,9 @@ With loops and `if` statements, a few patterns come up again and again.
 **Adding up all elements:**
 
 ```cpp
-std::vector<int> scores{12, 7, 25, 18};
+std::vector<int> scores {12, 7, 25, 18};
 
-int total{0};
+int total {0};
 for (int score : scores)
 {
     total += score;
@@ -306,7 +312,7 @@ for (int score : scores)
 **Finding the largest element:**
 
 ```cpp
-int highest{scores.front()};
+int highest {scores.front()};
 for (int score : scores)
 {
     if (score > highest)
@@ -334,7 +340,7 @@ We start with the first element rather than `0`, so this also works when every e
 **Counting elements that match a condition:**
 
 ```cpp
-int passed{0};
+int passed {0};
 for (int score : scores)
 {
     if (score >= 15)
@@ -356,14 +362,14 @@ Let's use what we've learned to manage a small game inventory:
 
 int main()
 {
-    std::vector<std::string> inventory{"sword", "shield"};
+    std::vector<std::string> inventory {"sword", "shield"};
 
     // Pick up some items
     inventory.push_back("potion");
     inventory.push_back("map");
 
     std::println("You are carrying {} items:", inventory.size());
-    for (std::size_t i = 0; i < inventory.size(); ++i)
+    for (std::size_t i {0}; i < inventory.size(); ++i)
     {
         std::println("{}. {}", i + 1, inventory[i]);
     }
@@ -372,7 +378,7 @@ int main()
     inventory.at(0) = "magic sword";
 
     // Count how many times a potion appears
-    int potions{0};
+    int potions {0};
     for (std::string item : inventory)
     {
         if (item == "potion")
@@ -393,6 +399,8 @@ int main()
     {
         std::println("Your inventory is empty.");
     }
+
+    return 0;
 }
 ```
 
@@ -448,7 +456,7 @@ But first we have to tidy up. Our programs have become quite long, and in [](pos
 ## Exercises
 
 :::exercise
-Let `std::vector<int> v{4, 8, 15, 16, 23, 42};`. What are `v[2]`, `v.back()`, `v[v.size() - 2]` and `v.size()`? What could happen with `v[6]`, and what happens with `v.at(6)`?
+Let `std::vector<int> v {4, 8, 15, 16, 23, 42};`. What are `v[2]`, `v.back()`, `v[v.size() - 2]` and `v.size()`? What could happen with `v[6]`, and what happens with `v.at(6)`?
 :::
 
 :::exercise
@@ -472,5 +480,5 @@ Find the position of the *smallest* element of a vector, not only its value.
 :::
 
 :::exercise
-What does `for (std::size_t i{v.size() - 1}; i >= 0; --i)` do? Why does it never end? (A `std::size_t` can't be negative.)
+What does `for (std::size_t i {v.size() - 1}; i >= 0; --i)` do? Why does it never end? (A `std::size_t` can't be negative.)
 :::

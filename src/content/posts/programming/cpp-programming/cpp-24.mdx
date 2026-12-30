@@ -68,9 +68,9 @@ There are three basic things we can do with an iterator:
 
 int main()
 {
-    std::vector<int> scores{10, 20, 30};
+    std::vector<int> scores {10, 20, 30};
 
-    std::vector<int>::iterator it{scores.begin()}; // it points to 10
+    std::vector<int>::iterator it {scores.begin()}; // it points to 10
 
     std::println("{}", *it);   // 10
 
@@ -79,6 +79,8 @@ int main()
 
     *it = 25;                  // change the element it points to
     std::println("{}", scores[1]); // 25
+
+    return 0;
 }
 ```
 
@@ -91,21 +93,21 @@ int main()
 Let's take a closer look at the first line:
 
 ```cpp
-std::vector<int>::iterator it{scores.begin()};
+std::vector<int>::iterator it {scores.begin()};
 ```
 
 The type `std::vector<int>::iterator` reads as "an iterator for a `std::vector<int>`". Every container has its own iterator type, and the `::` means the type `iterator` belongs to `std::vector<int>`. A vector of strings would use `std::vector<std::string>::iterator` instead.
 
-Apart from the longer type name, this is an ordinary variable declaration with brace initialization, just like `int score{10};`.
+Apart from the longer type name, this is an ordinary variable declaration with brace initialization, just like `int score {10};`.
 
 ## Looping With Iterators
 
 With these three operations, we can walk through an entire vector:
 
 ```cpp
-std::vector<int> scores{10, 20, 30};
+std::vector<int> scores {10, 20, 30};
 
-for (std::vector<int>::iterator it{scores.begin()}; it != scores.end(); ++it)
+for (std::vector<int>::iterator it {scores.begin()}; it != scores.end(); ++it)
 {
     std::println("{}", *it);
 }
@@ -161,7 +163,7 @@ Now we're ready for our first algorithm. `std::sort` lives in the `<algorithm>` 
 
 int main()
 {
-    std::vector<int> scores{42, 7, 19, 88, 3};
+    std::vector<int> scores {42, 7, 19, 88, 3};
 
     std::sort(scores.begin(), scores.end());
 
@@ -169,6 +171,8 @@ int main()
     {
         std::println("{}", score);
     }
+
+    return 0;
 }
 ```
 
@@ -201,7 +205,7 @@ Output:
 Because we pass the start and stop positions ourselves, we can also sort just a part of the vector. With a vector, we can move an iterator several steps at once by adding a number to it:
 
 ```cpp
-std::vector<int> numbers{9, 8, 7, 6, 5};
+std::vector<int> numbers {9, 8, 7, 6, 5};
 
 std::sort(numbers.begin(), numbers.begin() + 3);
 // numbers is now [7, 8, 9, 6, 5]
@@ -227,7 +231,7 @@ std::sort(scores.begin(), scores.end(), std::greater{});
 `std::sort` works with any type that can be compared, including `std::string`, which is sorted alphabetically:
 
 ```cpp
-std::vector<std::string> names{"Cleo", "Ana", "Ben"};
+std::vector<std::string> names {"Cleo", "Ana", "Ben"};
 
 std::sort(names.begin(), names.end());
 // names is now ["Ana", "Ben", "Cleo"]
@@ -238,7 +242,7 @@ std::sort(names.begin(), names.end());
 Our second algorithm, `std::find`, also from `<algorithm>`, searches for a value. Like `std::sort`, it takes a start and a stop position, plus the value to look for:
 
 ```cpp
-std::vector<int>::iterator it{std::find(scores.begin(), scores.end(), 19)};
+std::vector<int>::iterator it {std::find(scores.begin(), scores.end(), 19)};
 ```
 
 What does it return? Not `true` or `false`, but an **iterator**:
@@ -267,9 +271,9 @@ This is the second big reason `end()` is so useful: since it never points to a r
 
 int main()
 {
-    std::vector<int> scores{42, 7, 19, 88, 3};
+    std::vector<int> scores {42, 7, 19, 88, 3};
 
-    std::vector<int>::iterator it{std::find(scores.begin(), scores.end(), 19)};
+    std::vector<int>::iterator it {std::find(scores.begin(), scores.end(), 19)};
 
     if (it != scores.end())
     {
@@ -279,6 +283,8 @@ int main()
     {
         std::println("Not found");
     }
+
+    return 0;
 }
 ```
 
@@ -295,11 +301,11 @@ Found 19
 Sometimes we want to know *where* the value was found, not just that it exists. For a vector, we can subtract `begin()` from the result to get the index:
 
 ```cpp
-std::vector<int>::iterator it{std::find(scores.begin(), scores.end(), 19)};
+std::vector<int>::iterator it {std::find(scores.begin(), scores.end(), 19)};
 
 if (it != scores.end())
 {
-    std::ptrdiff_t index{it - scores.begin()};
+    std::ptrdiff_t index {it - scores.begin()};
     std::println("Found at index {}", index); // Found at index 2
 }
 ```
@@ -311,7 +317,7 @@ This works because the difference between two positions is the number of steps b
 Since `it` points into the vector itself, we can change the element through it:
 
 ```cpp
-std::vector<int>::iterator it{std::find(scores.begin(), scores.end(), 7)};
+std::vector<int>::iterator it {std::find(scores.begin(), scores.end(), 7)};
 
 if (it != scores.end())
 {
@@ -324,8 +330,8 @@ if (it != scores.end())
 An iterator points to a position in the vector's memory. When a vector grows, for example with `push_back()`, it sometimes needs to move all of its elements to a new, bigger block of memory. Any iterator we were holding then points to the old memory, which is no longer valid. This is called **iterator invalidation**:
 
 ```cpp
-std::vector<int> numbers{1, 2, 3};
-std::vector<int>::iterator it{numbers.begin()};
+std::vector<int> numbers {1, 2, 3};
+std::vector<int>::iterator it {numbers.begin()};
 
 numbers.push_back(4);    // the elements may move to new memory
 
@@ -359,32 +365,34 @@ Let's build a small leaderboard for a game:
 
 int main()
 {
-    std::vector<int> scores{1200, 850, 2300, 400, 1750};
+    std::vector<int> scores {1200, 850, 2300, 400, 1750};
 
     // Sort from highest to lowest
     std::sort(scores.begin(), scores.end(), std::greater{});
 
     std::println("Leaderboard:");
-    int rank{1};
-    for (std::vector<int>::iterator it{scores.begin()}; it != scores.end(); ++it)
+    int rank {1};
+    for (std::vector<int>::iterator it {scores.begin()}; it != scores.end(); ++it)
     {
         std::println("{}. {}", rank, *it);
         ++rank;
     }
 
     // Find out where a particular score ended up
-    int const myScore{1200};
-    std::vector<int>::iterator it{std::find(scores.begin(), scores.end(), myScore)};
+    const int myScore {1200};
+    std::vector<int>::iterator it {std::find(scores.begin(), scores.end(), myScore)};
 
     if (it != scores.end())
     {
-        std::ptrdiff_t position{it - scores.begin() + 1};
+        std::ptrdiff_t position {it - scores.begin() + 1};
         std::println("Your score of {} is in place {}.", myScore, position);
     }
     else
     {
         std::println("Your score is not on the leaderboard.");
     }
+
+    return 0;
 }
 ```
 
@@ -412,7 +420,7 @@ g++ -std=c++23 -Wall -Wextra -Wpedantic -o main main.cpp
 By now you've probably noticed that `std::vector<int>::iterator` is a lot to type, and it makes lines long and harder to read:
 
 ```cpp
-for (std::vector<int>::iterator it{scores.begin()}; it != scores.end(); ++it)
+for (std::vector<int>::iterator it {scores.begin()}; it != scores.end(); ++it)
 {
 ```
 
@@ -421,8 +429,8 @@ But look at what's on the right: `scores.begin()`. The compiler already knows ex
 C++ lets us leave the type out with the keyword `auto`. It tells the compiler: "work out the type from the value I'm initializing this with." These two lines mean exactly the same:
 
 ```cpp
-std::vector<int>::iterator it{scores.begin()};
-auto it{scores.begin()};
+std::vector<int>::iterator it {scores.begin()};
+auto it {scores.begin()};
 ```
 
 `it` is still a `std::vector<int>::iterator`. `auto` doesn't make a variable flexible, and its type can't change later. The compiler simply writes the type for us.
@@ -430,17 +438,17 @@ auto it{scores.begin()};
 With `auto`, the iterator parts of our leaderboard become much shorter:
 
 ```cpp
-for (auto it{scores.begin()}; it != scores.end(); ++it)
+for (auto it {scores.begin()}; it != scores.end(); ++it)
 {
     std::println("{}. {}", rank, *it);
     ++rank;
 }
 
-auto it{std::find(scores.begin(), scores.end(), myScore)};
+auto it {std::find(scores.begin(), scores.end(), myScore)};
 
 if (it != scores.end())
 {
-    auto position{it - scores.begin() + 1};
+    auto position {it - scores.begin() + 1};
     // ...
 }
 ```
@@ -474,7 +482,7 @@ In this post we learned what iterators are and how algorithms use them:
 ## Exercises
 
 :::exercise
-Let `std::vector<int> v{5, 1, 4, 2, 3};`. What are `*v.begin()`, `*(v.begin() + 2)` and `v.end() - v.begin()`?
+Let `std::vector<int> v {5, 1, 4, 2, 3};`. What are `*v.begin()`, `*(v.begin() + 2)` and `v.end() - v.begin()`?
 :::
 
 :::exercise
