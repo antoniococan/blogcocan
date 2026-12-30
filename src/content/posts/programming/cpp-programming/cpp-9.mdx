@@ -11,6 +11,8 @@ featured: false
 draft: false
 ---
 
+import knownBeforeTheGameStarts from "./cpp-9-figures/known-before-the-game-starts-moving.svg";
+import knownBeforeTheGameStartsStill from "./cpp-9-figures/known-before-the-game-starts.svg";
 import aFairDie from "./cpp-9-figures/a-fair-die-moving.svg";
 import aFairDieStill from "./cpp-9-figures/a-fair-die.svg";
 import twoKindsOfRoll from "./cpp-9-figures/two-kinds-of-roll-moving.svg";
@@ -286,7 +288,32 @@ The compiler calculates the value itself, and the finished program only contains
 error: call to non-'constexpr' function 'int roll(int)'
 ```
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={knownBeforeTheGameStartsStill.src} />
+  <img
+    src={knownBeforeTheGameStarts.src}
+    alt="On the left the compiler turns criticalHit = 2 * 8 into 16. On the right the game is running, and luck is 3, then 17, then 8, depending on the die"
+    width={knownBeforeTheGameStarts.width}
+    height={knownBeforeTheGameStarts.height}
+  />
+</picture>
+
+*Figure. One value is known early, and the other one late.*
+
 So the rule is simple. Write `constexpr` if you know the value while you are writing the program, and `const` if you only find out when it runs, but it shouldn't change after that. There are also places where C++ insists on a value that is known in advance. We will see one of them in [](post:cpp-13).
+
+A function can be `constexpr` too. Then the compiler may use it for its own calculations:
+
+```cpp
+constexpr int doubled(int damage)
+{
+    return 2 * damage;
+}
+
+constexpr int criticalHit {doubled(sword)}; // calculated by the compiler
+```
+
+While the game is running, we can call `doubled` like any other function. And like an `inline` function, it may stand in a header.
 
 ## Namespaces
 
@@ -485,20 +512,20 @@ void printBar(std::string name, int health, int maximum)
 
 int main()
 {
-    int hero {rules::heroHealth};
-    int dragon {rules::dragonHealth};
+    int heroHealth {rules::heroHealth};
+    int dragonHealth {rules::dragonHealth};
 
-    while (hero > 0 && dragon > 0)
+    while (heroHealth > 0 && dragonHealth > 0)
     {
-        battle::printBar("Hero", hero, rules::heroHealth);
-        battle::printBar("Dragon", dragon, rules::dragonHealth);
+        battle::printBar("Hero", heroHealth, rules::heroHealth);
+        battle::printBar("Dragon", dragonHealth, rules::dragonHealth);
 
         int roll {dice::roll(20)};
         int damage {battle::damageOf(roll, rules::dragonArmour, rules::sword)};
         std::println("You roll {} and deal {} damage.", roll, damage);
-        dragon = battle::healthAfter(dragon, damage);
+        dragonHealth = battle::healthAfter(dragonHealth, damage);
 
-        if (dragon == 0)
+        if (dragonHealth == 0)
         {
             break;
         }
@@ -506,10 +533,10 @@ int main()
         roll = dice::roll(20);
         damage = battle::damageOf(roll, rules::heroArmour, rules::fire);
         std::println("The dragon rolls {} and deals {} damage.\n", roll, damage);
-        hero = battle::healthAfter(hero, damage);
+        heroHealth = battle::healthAfter(heroHealth, damage);
     }
 
-    std::println("{}", hero > 0 ? "The dragon is defeated!" : "The dragon wins.");
+    std::println("{}", heroHealth > 0 ? "The dragon is defeated!" : "The dragon wins.");
 
     return 0;
 }

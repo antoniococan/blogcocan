@@ -3,7 +3,7 @@ title: "C++ Programming - 24"
 subtitle: "Iterators"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-19T23:00:00+02:00
-modDatetime: 2026-12-31T00:10:00+02:00
+modDatetime: 2026-12-31T00:45:00+02:00
 description: "Iterators in C++: how one loop walks through a row and through a tree, how to sort, search and erase, and how a defeated monster is overlooked."
 tags:
   - programming
@@ -12,6 +12,8 @@ featured: false
 draft: false
 ---
 
+import jumpOrWalk from "./cpp-24-figures/jump-or-walk-moving.svg";
+import jumpOrWalkStill from "./cpp-24-figures/jump-or-walk.svg";
 import oneWasSkipped from "./cpp-24-figures/one-was-skipped-moving.svg";
 import oneWasSkippedStill from "./cpp-24-figures/one-was-skipped.svg";
 import theIteratorKnowsTheWay from "./cpp-24-figures/the-iterator-knows-the-way-moving.svg";
@@ -97,7 +99,7 @@ From now on, we always write `auto` for iterators.
 
 ## The Beginning And The End
 
-Every container gives us two iterators:
+Every container that we can walk through gives us two iterators:
 
 - `begin()` points to the *first* element.
 - `end()` points to the place *after* the last element.
@@ -204,6 +206,18 @@ In a map, this doesn't work. To find the third element, one has to walk there. T
 ```text
 error: no match for 'operator+'
 ```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={jumpOrWalkStill.src} />
+  <img
+    src={jumpOrWalk.src}
+    alt="On the left an iterator jumps from the first element of a vector to the fourth one in a single step. On the right an iterator walks through a tree from arrow to lamp, to potion and to sword, in three steps"
+    width={jumpOrWalk.width}
+    height={jumpOrWalk.height}
+  />
+</picture>
+
+*Figure. Three places further, in a vector and in a map.*
 
 It could walk three steps for us, of course. But C++ wants us to see that this is slow, and so it offers a `+` only where it is fast.
 

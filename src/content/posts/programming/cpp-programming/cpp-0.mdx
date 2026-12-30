@@ -3,7 +3,7 @@ title: C++ Programming - 0
 subtitle: "Compiling a Program"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-19T00:30:00+02:00
-modDatetime: 2026-12-30T22:35:00+02:00
+modDatetime: 2026-12-31T00:45:00+02:00
 featured: false
 draft: false
 tags:
@@ -300,7 +300,7 @@ g++ -std=c++23 -Wall -Wextra -Wpedantic -o main main.cpp
 `-Wpedantic` warns whenever we use something that isn't standard C++, even if GCC accepts it. A classic example is an array whose size is a variable:
 
 ```cpp
-int n = 5;
+int n {5};
 int arr[n]; // GCC accepts this, but standard C++ does not
 ```
 
@@ -440,4 +440,16 @@ Compile with `-std=c++20` instead of `-std=c++23`. What happens, and why?
 
 :::exercise
 With the option `-E`, the command `g++` stops after the preprocessor and prints the text. Try `g++ -std=c++23 -E main.cpp | wc -l`, which counts the lines. How long has our little program become?
+:::
+
+:::exercise
+Repair the program with the function `square` from above, so that the compiler has no more warnings. It should still print the same numbers.
+:::
+
+:::exercise
+Make three mistakes on purpose, one after the other: forget a quotation mark, forget a closing brace, and write `printn` instead of `println`. What does the *first* message say each time? Is the line number right?
+:::
+
+:::exercise
+With the option `-Werror`, every warning becomes an error. Try it with the program from the section about warnings. Why would a team of programmers want this?
 :::

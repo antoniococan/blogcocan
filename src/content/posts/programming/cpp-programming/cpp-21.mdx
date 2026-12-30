@@ -11,6 +11,8 @@ featured: false
 draft: false
 ---
 
+import whoMayGoThrough from "./cpp-21-figures/who-may-go-through-moving.svg";
+import whoMayGoThroughStill from "./cpp-21-figures/who-may-go-through.svg";
 import whichHit from "./cpp-21-figures/which-hit-moving.svg";
 import whichHitStill from "./cpp-21-figures/which-hit.svg";
 import isOrHas from "./cpp-21-figures/is-or-has-moving.svg";
@@ -88,13 +90,13 @@ private:
 int main()
 {
     Dragon dragon {};
-    int hero {40};
+    int heroHealth {40};
 
     dragon.hit(8);
-    hero -= dragon.breatheFire();
+    heroHealth -= dragon.breatheFire();
 
     std::println("{}: {} health", dragon.name(), dragon.health());
-    std::println("Hero: {} health", hero);
+    std::println("Hero: {} health", heroHealth);
 
     return 0;
 }
@@ -270,6 +272,18 @@ The troll may call `heal`. But in `main()`, the line `troll.heal(100);` is an er
 | `public` | yes | yes | yes |
 | `protected` | yes | yes | no |
 | `private` | yes | no | no |
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whoMayGoThroughStill.src} />
+  <img
+    src={whoMayGoThrough.src}
+    alt="Three doors with the names public, protected and private. Everybody else may only go through the first one, a troll as a derived class through the first two, and the class itself through all three"
+    width={whoMayGoThrough.width}
+    height={whoMayGoThrough.height}
+  />
+</picture>
+
+*Figure. The table as a picture.*
 
 It's a good habit to make only *functions* protected, and to keep the data private. Then the base class still looks after its own rules.
 
@@ -512,7 +526,7 @@ int main()
     Dragon dragon {};
     Troll troll {};
     Ghost ghost {};
-    int hero {40};
+    int heroHealth {40};
 
     for (int round {1}; round <= 4; ++round)
     {
@@ -525,14 +539,14 @@ int main()
         troll.regenerate();
         if (round % 2 == 0)
         {
-            hero -= dragon.breatheFire();
+            heroHealth -= dragon.breatheFire();
         }
 
         std::print("Round {}:", round);
         print(dragon);
         print(troll);
         print(ghost);
-        std::println("    Hero {}", hero);
+        std::println("    Hero {}", heroHealth);
     }
 
     return 0;

@@ -83,7 +83,7 @@ Output:
 
 `main()` has two rooms, for `health` and `gold`. The function `healed` needs two more, one for its copy `x` and one for `result`. When the function ends, it gives both of them back. Only the value 35 goes out with the `return`.
 
-In reality, a room of memory is tiny. It holds one *byte*, which is just enough for a `char`. An `int` usually needs four rooms next to each other, and a `double` needs eight. In our pictures we draw one room for each variable, because it's easier to see.
+In reality, a room of memory is tiny. It holds one *byte*, which is just enough for a `char`. An `int` usually needs four rooms next to each other, and a `double` needs eight. If you want to know it for your computer, ask with `sizeof(int)`. The operator `sizeof` gives us the number of bytes of a type or of a variable. In our pictures we draw one room for each variable, because it's easier to see.
 
 ## Scope: Where Can We See It?
 
@@ -257,7 +257,11 @@ The mistake is hard to find, because the program compiles without a word, even w
 warning: declaration of 'health' shadows a previous local [-Wshadow]
 ```
 
-It's a good idea to add it to the other options, and from now on we will do so.
+It's a good idea to add it to the other options. So from now on, this is our command:
+
+```bash
+g++ -std=c++23 -Wall -Wextra -Wpedantic -Wshadow -o main main.cpp
+```
 
 ## Who Lived Here Before?
 
@@ -592,5 +596,5 @@ std::println("{} hits", hits);
 :::
 
 :::exercise
-Print `sizeof(int)`, `sizeof(double)`, `sizeof(char)` and `sizeof(bool)`. The operator `sizeof` tells us how many bytes a type needs. How many bytes do a million numbers of type `int` take?
+Look at the first program of this article again. How many bytes do all its variables need together while the function `healed` is running, and how many afterwards? Check with `sizeof(int)` how large an `int` is on your computer. And how much memory do a million numbers of the type `int` need?
 :::
