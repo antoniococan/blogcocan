@@ -1,0 +1,343 @@
+---
+title: "What Waves Reveal - 9"
+subtitle: "One Example from Start to Finish"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-30T23:30:00+02:00
+description: "From a clock and a ruler to the six numbers of a material: the whole inverse problem for one example, with every step and every number."
+tags:
+  - mathematics
+  - research
+  - inverse-problems
+  - exposition
+featured: false
+draft: false
+---
+
+import clock from "./what-waves-reveal-9-figures/plates-and-clock-moving.svg";
+import clockStill from "./what-waves-reveal-9-figures/plates-and-clock.svg";
+import point from "./what-waves-reveal-9-figures/piece-and-diagram-moving.svg";
+import pointStill from "./what-waves-reveal-9-figures/piece-and-diagram.svg";
+import more from "./what-waves-reveal-9-figures/more-directions-moving.svg";
+import moreStill from "./what-waves-reveal-9-figures/more-directions.svg";
+import whole from "./what-waves-reveal-9-figures/the-whole-curve-moving.svg";
+import wholeStill from "./what-waves-reveal-9-figures/the-whole-curve.svg";
+import six from "./what-waves-reveal-9-figures/six-numbers-moving.svg";
+import sixStill from "./what-waves-reveal-9-figures/six-numbers.svg";
+import way from "./what-waves-reveal-9-figures/the-way-back-moving.svg";
+import wayStill from "./what-waves-reveal-9-figures/the-way-back.svg";
+
+## Introduction
+
+I have a confession to make. After I had written the first eight parts of this series, I sat down and tried to tell the whole story to myself, from the first measurement to the last number. I got stuck! I had all the pieces in my head, but I did not see how one leads to the next.
+
+What do we actually measure? How does a time become a point on the shape? And how do we get a whole curve from a few points?
+
+So in this part we go all the way, with one material and with real numbers. There is not much new theory. We only put together what we already have. Somebody gives us a piece of material, and all we have is a clock and a ruler. At the end, we want to know its six numbers.
+
+## An unknown piece
+
+Our piece is flat, as in [](post:what-waves-reveal-5). About the material we only assume two things:
+
+- It is *homogeneous*. The density and the stiffness are the same at every point.
+- It is *anisotropic*. The speed of a wave may depend on the direction.
+
+This is not a contradiction! The first one says that the place does not matter, and the second one says that the direction does. We met both words in [](post:what-waves-reveal-4#does-the-direction-matter).
+
+What we are looking for are the six numbers
+
+$$
+a_{1111}, \quad a_{1122}, \quad a_{1112}, \quad a_{2222}, \quad a_{2212}, \quad a_{1212}.
+$$
+
+Each of them is a stiffness divided by the density. If we know them, we know everything about the material that the speeds of its waves can tell us.
+
+## A clock and a ruler
+
+We put a plate on each side of the piece. The first plate gives a short push, and the second one listens. Because the whole plate pushes at once, the wave is flat. It moves through the material like a wall, from one side to the other.
+
+Two waves arrive, first the faster one and then the slower one. In [](post:what-waves-reveal-5#two-waves-in-every-direction) we saw why there are two. In an elastic material they are often called *qP* and *qS*. The letter q stands for *quasi*, because they are almost, but not quite, the longitudinal and the transverse wave from [](post:what-waves-reveal-3#two-ways-to-shake).
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={clockStill.src} />
+  <img
+    src={clock.src}
+    alt="A round piece of material between two plates, and a clock. Two flat waves run from one plate to the other. The faster one arrives after 7.23 microseconds and the slower one after 11.26 microseconds"
+    width="720"
+    height="330"
+    loading="lazy"
+  />
+</picture>
+
+Let us write down what we know:
+
+- The direction is $20^\circ$. We chose it ourselves, by the way we placed the plates.
+- The distance between the plates is $10$ mm. We measured it with the ruler, from the outside.
+- The times are $7.23$ µs and $11.26$ µs. A microsecond (µs) is a millionth of a second, so we need a rather good clock!
+
+This is the whole experiment. We never looked inside.
+
+(The numbers are computed for an invented material, but the speeds are realistic. In the picture, the waves are very much slower than in reality.)
+
+## From a time to a point
+
+Now we divide. The speed is the distance divided by the time. For the faster wave this is
+
+$$
+v = \frac{10 \text{ mm}}{7.23 \text{ µs}} \approx 1.38 \, \frac{\text{mm}}{\text{µs}},
+$$
+
+which is the same as $1.38$ kilometres per second. But in this series we do not mark the speed. We mark one over the speed, the *slowness*, and for this we divide the other way round:
+
+$$
+\frac{1}{v} = \frac{7.23 \text{ µs}}{10 \text{ mm}} = 0.723 \, \frac{\text{µs}}{\text{mm}}.
+$$
+
+The slowness is nothing but the time per millimetre. For the slower wave we get $1.126$ in the same way.
+
+Now take a sheet of paper and mark the origin. Walk away from it in the direction $20^\circ$, by the distance $0.723$, and draw a point. Then continue in the same direction until $1.126$, and draw the second one.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={pointStill.src} />
+  <img
+    src={point.src}
+    alt="On the left the piece with an arrow in the direction 20 degrees. On the right a diagram with a line in the same direction and two points at the distances 0.723 and 1.126"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+I used to mix up these two pictures, so let me say it clearly. On the left is a real object, and its lengths are millimetres. On the right is only a diagram, and its lengths are slownesses. The shape that we are looking for is not somewhere inside the material! The two pictures have only one thing in common, and that is the direction.
+
+In coordinates, the first point is
+
+$$
+(x, y) = 0.723 \cdot (\cos 20^\circ, \sin 20^\circ) \approx (0.679, \, 0.247).
+$$
+
+As in [](post:what-waves-reveal-7#here-it-is), I write $x$ and $y$ instead of $\xi_1$ and $\xi_2$.
+
+## A few more directions
+
+One direction tells us very little. So we turn the plates and do the same again, in one direction after the other:
+
+| Direction    | Faster wave | Slower wave | Two points at the distances |
+| ------------ | ----------- | ----------- | --------------------------- |
+| $20^\circ$   | 7.23 µs     | 11.26 µs    | 0.723 and 1.126             |
+| $40^\circ$   | 6.11 µs     | 13.98 µs    | 0.611 and 1.398             |
+| $65^\circ$   | 5.84 µs     | 20.08 µs    | 0.584 and 2.008             |
+| $90^\circ$   | 6.62 µs     | 21.36 µs    | 0.662 and 2.136             |
+| $110^\circ$  | 8.25 µs     | 17.44 µs    | 0.825 and 1.744             |
+| $130^\circ$  | 9.94 µs     | 18.38 µs    | 0.994 and 1.838             |
+| $150^\circ$  | 9.79 µs     | 21.50 µs    | 0.979 and 2.150             |
+| $170^\circ$  | 9.75 µs     | 12.69 µs    | 0.975 and 1.269             |
+
+The distance is always $10$ mm, but the times are different. Here you can *see* that the material is anisotropic.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={moreStill.src} />
+  <img
+    src={more.src}
+    alt="The plates turn around the piece. In each direction two waves run through it, and two new points appear in the diagram"
+    width="720"
+    height="330"
+    loading="lazy"
+  />
+</picture>
+
+A wave that runs back in the opposite direction is just as fast. This gives us the empty circles for free.
+
+## The first system: find the polynomial
+
+We have some points, but we want the whole shape. We cannot measure in every direction, because there are infinitely many. So how can a few points be enough?
+
+Think of a straight line. If I tell you that a curve is a line, you only need two points to draw all of it. The reason is that you already know what *kind* of curve it is. The same thing happens here. We know from [](post:what-waves-reveal-7#here-it-is) that our shape is given by a polynomial, and which terms can appear in it. It must look like this:
+
+$$
+\begin{aligned}
+P(x, y) = {} & c_1 x^4 + c_2 x^3 y + c_3 x^2 y^2 + c_4 x y^3 + c_5 y^4 \\
+& {} + c_6 x^2 + c_7 xy + c_8 y^2 + 1.
+\end{aligned}
+$$
+
+The only things that we do not know are the eight numbers $c_1, \dots, c_8$. And every point that we measured lies on the shape, so it has to satisfy $P(x, y) = 0$. That is one equation for each point!
+
+Let us try it with the direction $90^\circ$. The two points are $(0, \, 0.662)$ and $(0, \, 2.136)$. Because $x = 0$, almost everything disappears, and only $c_5 y^4 + c_8 y^2 + 1 = 0$ is left. We put in the two values for $y$ and get
+
+$$
+\begin{aligned}
+0.192 \, c_5 + 0.438 \, c_8 + 1 &= 0, \\
+20.82 \, c_5 + 4.562 \, c_8 + 1 &= 0.
+\end{aligned}
+$$
+
+Two equations with two unknowns. The solution is $c_5 = \tfrac{1}{2}$ and $c_8 = -\tfrac{5}{2}$, up to rounding.
+
+Look at these equations again. The polynomial has degree four, and still the equations are *linear*! The reason is that $x$ and $y$ are known numbers here. The unknowns are $c_1, \dots, c_8$, and they are never multiplied with each other. This is always so, whatever the material is.
+
+The other directions give more equations of the same kind. We put them all together and solve the system. The result is
+
+$$
+\begin{aligned}
+c_1 &= 1, & c_2 &= 2, & c_3 &= \tfrac{3}{2}, & c_4 &= 0, \\
+c_5 &= \tfrac{1}{2}, & c_6 &= -2, & c_7 &= -2, & c_8 &= -\tfrac{5}{2}.
+\end{aligned}
+$$
+
+We have measured in many directions, so there are more equations than unknowns. Usually such a system has no solution. But our points all lie on the same curve, so the extra equations agree with the others. In a real experiment they agree only almost, because every measurement has a small error. Then we look for the numbers that fit best.
+
+## The whole shape
+
+With these eight numbers we know the polynomial, and with the polynomial we know the shape in *every* direction, also in those that we never measured:
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={wholeStill.src} />
+  <img
+    src={whole.src}
+    alt="The measured points and their opposite points. A golden and a green curve are drawn through all of them"
+    width="720"
+    height="350"
+    loading="lazy"
+  />
+</picture>
+
+Do you recognize it? It is the strange shape from [](post:what-waves-reveal-1#from-speeds-to-a-shape)! If you multiply our polynomial by $2$, you get exactly the equation that I showed you there. The unknown piece was *our material* all along. But let us pretend that we have not noticed, and find its six numbers.
+
+Up to this point, we have measured, divided, and solved a linear system. My research begins here.
+
+## The second system: find the material
+
+We know the polynomial in two ways. We have just found its coefficients from the measurement. And we know from [](post:what-waves-reveal-7#here-it-is) that it is the determinant
+
+$$
+P(x, y) = \det \left( \Gamma(x, y) - I \right),
+$$
+
+where the Christoffel matrix $\Gamma$ is built from the six numbers of the material. If we multiply this out with *letters* instead of numbers, every coefficient becomes a formula. These formulas have to be equal to the numbers that we found:
+
+$$
+\begin{aligned}
+c_1 &= a_{1111} a_{1212} - a_{1112}^2 = 1 \\
+c_2 &= 2 a_{1111} a_{2212} - 2 a_{1122} a_{1112} = 2 \\
+c_3 &= a_{1111} a_{2222} - a_{1122}^2 \\
+& \quad {} - 2 a_{1122} a_{1212} + 2 a_{1112} a_{2212} = \tfrac{3}{2} \\
+c_4 &= 2 a_{1112} a_{2222} - 2 a_{1122} a_{2212} = 0 \\
+c_5 &= a_{2222} a_{1212} - a_{2212}^2 = \tfrac{1}{2} \\
+c_6 &= - a_{1111} - a_{1212} = -2 \\
+c_7 &= - 2 a_{1112} - 2 a_{2212} = -2 \\
+c_8 &= - a_{2222} - a_{1212} = -\tfrac{5}{2}
+\end{aligned}
+$$
+
+These are eight equations for six unknowns. But this time the unknowns *are* multiplied with each other. The last three equations are linear, and the first five are not.
+
+This changes everything. A linear system has no solution, one solution, or infinitely many. A system like this one can also have exactly two!
+
+## Solving it by hand
+
+For our material we are lucky, and we can do it with pen and paper.
+
+**1. The first and the sixth equation.** They say that
+
+$$
+a_{1111} + a_{1212} = 2, \qquad a_{1111} a_{1212} - a_{1112}^2 = 1.
+$$
+
+Square the first one and subtract four times the second one. What comes out is
+
+$$
+(a_{1111} - a_{1212})^2 + 4 a_{1112}^2 = 0.
+$$
+
+A sum of two squares is zero only if both of them are zero. So $a_{1111} = a_{1212} = 1$ and $a_{1112} = 0$. Three numbers at once!
+
+**2. The seventh equation.** Now it says $a_{2212} = 1$.
+
+**3. The eighth equation.** It says $a_{2222} + 1 = \tfrac{5}{2}$, so $a_{2222} = \tfrac{3}{2}$.
+
+**4. The fourth equation.** Because $a_{1112} = 0$ and $a_{2212} = 1$, it becomes $-2 a_{1122} = 0$. So $a_{1122} = 0$.
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={sixStill.src} />
+  <img
+    src={six.src}
+    alt="Six boxes with question marks. One after the other they are filled with the numbers 1, 0, 0, 3/2, 1 and 1"
+    width="720"
+    height="244"
+    loading="lazy"
+  />
+</picture>
+
+We never had a choice, so there is no other solution. You can check that the remaining three equations hold as well. We started with a few times on a clock, and now we know the material!
+
+The trick with the two squares was not an accident, by the way. It works because our shape crosses itself at $(1, 0)$. For other materials, the calculation is longer, and one is glad to have a computer.
+
+## Was that luck?
+
+For one material we can simply calculate. But what about all the others? Will there always be only one solution? We cannot try them all, because there are infinitely many.
+
+This is the point where we need algebraic geometry. It does not only solve one system. It can tell us something about *all* of them at the same time. The answer is the theorem from [](post:what-waves-reveal-8#when-there-are-no-twins): if the material is oblique, there is always exactly one solution.
+
+And if it is orthotropic? Then we can see what goes wrong. Turn the coordinate axes so that they fit the symmetry of the material. Then $a_{1112} = a_{2212} = 0$, and the fourth equation, which gave us $a_{1122}$ in the end, says only $0 = 0$. The number $a_{1122}$ is now found in only one place, namely in the third equation. We can write it as
+
+$$
+c_3 = a_{1111} a_{2222} + a_{1212}^2 - (a_{1122} + a_{1212})^2.
+$$
+
+There is the square again! It forgets the sign, so there can be two solutions. These are the twins from [](post:what-waves-reveal-8#twins).
+
+## If the clock is not perfect
+
+Our times were rounded to a hundredth of a microsecond. What if we have a worse clock, and can only read off tenths? I tried it. The best fit for the rounded times leads to
+
+$$
+\begin{aligned}
+a_{1111} &\approx 1.01, & a_{1122} &\approx 0.02, & a_{1112} &\approx 0.01, \\
+a_{2222} &\approx 1.51, & a_{2212} &\approx 1.01, & a_{1212} &\approx 1.01.
+\end{aligned}
+$$
+
+This is still almost our material. A small error in the times has led to a small error in the answer. In [](post:what-waves-reveal-2#a-tiny-wiggle) a tiny wiggle ruined everything, and here it does not. This is what *stable* means.
+
+## What is different in real life
+
+Our experiment was a little too nice. Here are three things that I have swept under the rug.
+
+**The wave has to be flat.** If you knock at a single point, the wave spreads out in all directions. In an anisotropic material, the time that it needs to another point then belongs to a different speed, the speed of the energy. One can still get back to our shape, but it takes one more step.
+
+**The material has to be homogeneous.** In the Earth, every point has its own material, and so every point has its own shape. One travel time mixes everything that the wave has met on its way. To find the shape at every point is a hard problem of its own. But once we know the shape at a point, the second half of this post works there as well.
+
+**The world has three dimensions.** Then there are three waves in every direction, the polynomial has degree six, and the material has twenty-one numbers. The idea stays the same, but nobody would want to do it by hand!
+
+## The whole way back
+
+Here is the whole story in one picture:
+
+{/* Moves, except for readers who have switched animations off */}
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={wayStill.src} />
+  <img
+    src={way.src}
+    alt="Four boxes: times, points, polynomial, material. The arrows between them say divide, first system and second system. The first system is linear, the second one is not"
+    width="720"
+    height="212"
+    loading="lazy"
+  />
+</picture>
+
+A clock and a ruler give us points. The points give us a polynomial, and for this we need linear algebra. The polynomial gives us the material, and for this we need algebraic geometry.
+
+If you ever get lost in a long story of your own, I can recommend this. Take one example, and do not let go of it until the end.
+
+And the watermelon? You knock, you listen, and you find out what is inside. Now you know every step in between.
