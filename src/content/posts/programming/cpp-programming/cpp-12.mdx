@@ -278,7 +278,7 @@ A pointer is really useful when the answer could be "there is none". Which troll
 #include <print>
 #include <vector>
 
-int *weakest_alive(std::vector<int> &trolls)
+int *weakestAlive(std::vector<int> &trolls)
 {
     int *weakest {nullptr};
 
@@ -301,7 +301,7 @@ int main()
 {
     std::vector<int> trolls {12, 0, 25, 8};
 
-    int *target {weakest_alive(trolls)};
+    int *target {weakestAlive(trolls)};
 
     if (target != nullptr)
     {
@@ -395,7 +395,7 @@ Our hero now always aims at the weakest troll that is still alive, and he stops 
 #include <print>
 #include <vector>
 
-int *weakest_alive(std::vector<int> &trolls)
+int *weakestAlive(std::vector<int> &trolls)
 {
     int *weakest {nullptr};
 
@@ -410,7 +410,7 @@ int *weakest_alive(std::vector<int> &trolls)
     return weakest;
 }
 
-int count_alive(const std::vector<int> &trolls)
+int countAlive(const std::vector<int> &trolls)
 {
     int alive {0};
     for (int troll : trolls)
@@ -430,12 +430,12 @@ int main()
     int health {40};
     int round {1};
 
-    int *target {weakest_alive(trolls)};
+    int *target {weakestAlive(trolls)};
 
     while (target != nullptr && health > 0)
     {
         *target -= 9;
-        health -= 3 * count_alive(trolls);
+        health -= 3 * countAlive(trolls);
 
         std::print("Round {}: {} health, trolls:", round, health);
         for (int troll : trolls)
@@ -444,7 +444,7 @@ int main()
         }
         std::println("");
 
-        target = weakest_alive(trolls); // aim again
+        target = weakestAlive(trolls); // aim again
         ++round;
     }
 
@@ -514,7 +514,7 @@ Which of these lines compile, if we have `int x {3};` and `double y {1.5};`? (a)
 :::
 
 :::exercise
-Write a function `void swap_values(int *a, int *b)` that swaps two values with pointers. Compare it with the version with references. Which one do you like better, and why?
+Write a function `void swapValues(int *a, int *b)` that swaps two values with pointers. Compare it with the version with references. Which one do you like better, and why?
 :::
 
 :::exercise
