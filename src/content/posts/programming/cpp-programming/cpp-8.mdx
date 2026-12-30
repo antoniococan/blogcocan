@@ -34,7 +34,8 @@ To use vectors, we include the `<vector>` header. Like `<print>` and `<string>`,
 ```cpp
 #include <vector>
 
-int main() {
+int main()
+{
     std::vector<int> numbers;
 }
 ```
@@ -47,7 +48,8 @@ The vector `numbers` above starts out empty. We can also give it values right aw
 #include <string>
 #include <vector>
 
-int main() {
+int main()
+{
     std::vector<int> scores{10, 20, 30};
     std::vector<double> prices{1.99, 4.50, 0.75};
     std::vector<std::string> names{"Ana", "Ben", "Cleo"};
@@ -69,7 +71,8 @@ We access an element by writing its index in square brackets:
 #include <print>
 #include <vector>
 
-int main() {
+int main()
+{
     std::vector<int> scores{10, 20, 30};
 
     std::println("{}", scores[0]); // 10
@@ -158,7 +161,8 @@ The vector grows automatically. We never have to say in advance how big it will 
 ```cpp
 std::vector<int> squares;
 
-for (int i = 1; i <= 10; ++i) {
+for (int i = 1; i <= 10; ++i)
+{
     squares.push_back(i * i);
 }
 // squares is now [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]
@@ -187,7 +191,8 @@ numbers.pop_back();
 So before removing an element, we check that there is one:
 
 ```cpp
-if (!numbers.empty()) {
+if (!numbers.empty())
+{
     numbers.pop_back();
 }
 ```
@@ -197,7 +202,8 @@ Since both functions work at the end of the vector, we can picture it as a stack
 ```cpp
 std::vector<int> stack{1, 2, 3};
 
-while (!stack.empty()) {
+while (!stack.empty())
+{
     std::println("Removing {}", stack.back());
     stack.pop_back();
 }
@@ -246,7 +252,8 @@ The simplest way is a **range-based for loop**:
 ```cpp
 std::vector<int> scores{10, 20, 30};
 
-for (int score : scores) {
+for (int score : scores)
+{
     std::println("{}", score);
 }
 ```
@@ -262,7 +269,8 @@ When we also need the position of each element, or want to change the elements, 
 ```cpp
 std::vector<int> scores{10, 20, 30};
 
-for (std::size_t i = 0; i < scores.size(); ++i) {
+for (std::size_t i = 0; i < scores.size(); ++i)
+{
     scores[i] *= 2;
     std::println("Score {}: {}", i, scores[i]);
 }
@@ -288,7 +296,8 @@ With loops and `if` statements, a few patterns come up again and again.
 std::vector<int> scores{12, 7, 25, 18};
 
 int total{0};
-for (int score : scores) {
+for (int score : scores)
+{
     total += score;
 }
 // total is 62
@@ -298,8 +307,10 @@ for (int score : scores) {
 
 ```cpp
 int highest{scores.front()};
-for (int score : scores) {
-    if (score > highest) {
+for (int score : scores)
+{
+    if (score > highest)
+    {
         highest = score;
     }
 }
@@ -324,8 +335,10 @@ We start with the first element rather than `0`, so this also works when every e
 
 ```cpp
 int passed{0};
-for (int score : scores) {
-    if (score >= 15) {
+for (int score : scores)
+{
+    if (score >= 15)
+    {
         ++passed;
     }
 }
@@ -341,7 +354,8 @@ Let's use what we've learned to manage a small game inventory:
 #include <string>
 #include <vector>
 
-int main() {
+int main()
+{
     std::vector<std::string> inventory{"sword", "shield"};
 
     // Pick up some items
@@ -349,7 +363,8 @@ int main() {
     inventory.push_back("map");
 
     std::println("You are carrying {} items:", inventory.size());
-    for (std::size_t i = 0; i < inventory.size(); ++i) {
+    for (std::size_t i = 0; i < inventory.size(); ++i)
+    {
         std::println("{}. {}", i + 1, inventory[i]);
     }
 
@@ -358,20 +373,24 @@ int main() {
 
     // Count how many times a potion appears
     int potions{0};
-    for (std::string item : inventory) {
-        if (item == "potion") {
+    for (std::string item : inventory)
+    {
+        if (item == "potion")
+        {
             ++potions;
         }
     }
     std::println("Potions: {}", potions);
 
     // Drop everything, last item first
-    while (!inventory.empty()) {
+    while (!inventory.empty())
+    {
         std::println("You drop the {}.", inventory.back());
         inventory.pop_back();
     }
 
-    if (inventory.empty()) {
+    if (inventory.empty())
+    {
         std::println("Your inventory is empty.");
     }
 }

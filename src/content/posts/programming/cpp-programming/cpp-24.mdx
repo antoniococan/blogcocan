@@ -66,7 +66,8 @@ There are three basic things we can do with an iterator:
 #include <print>
 #include <vector>
 
-int main() {
+int main()
+{
     std::vector<int> scores{10, 20, 30};
 
     std::vector<int>::iterator it{scores.begin()}; // it points to 10
@@ -104,7 +105,8 @@ With these three operations, we can walk through an entire vector:
 ```cpp
 std::vector<int> scores{10, 20, 30};
 
-for (std::vector<int>::iterator it{scores.begin()}; it != scores.end(); ++it) {
+for (std::vector<int>::iterator it{scores.begin()}; it != scores.end(); ++it)
+{
     std::println("{}", *it);
 }
 ```
@@ -140,7 +142,8 @@ This also handles empty vectors for free. In an empty vector, `begin()` and `end
 Look at the range-based for loop from the vectors post:
 
 ```cpp
-for (int score : scores) {
+for (int score : scores)
+{
     std::println("{}", score);
 }
 ```
@@ -156,12 +159,14 @@ Now we're ready for our first algorithm. `std::sort` lives in the `<algorithm>` 
 #include <print>
 #include <vector>
 
-int main() {
+int main()
+{
     std::vector<int> scores{42, 7, 19, 88, 3};
 
     std::sort(scores.begin(), scores.end());
 
-    for (int score : scores) {
+    for (int score : scores)
+    {
         std::println("{}", score);
     }
 }
@@ -260,14 +265,18 @@ This is the second big reason `end()` is so useful: since it never points to a r
 #include <print>
 #include <vector>
 
-int main() {
+int main()
+{
     std::vector<int> scores{42, 7, 19, 88, 3};
 
     std::vector<int>::iterator it{std::find(scores.begin(), scores.end(), 19)};
 
-    if (it != scores.end()) {
+    if (it != scores.end())
+    {
         std::println("Found {}", *it);
-    } else {
+    }
+    else
+    {
         std::println("Not found");
     }
 }
@@ -288,7 +297,8 @@ Sometimes we want to know *where* the value was found, not just that it exists. 
 ```cpp
 std::vector<int>::iterator it{std::find(scores.begin(), scores.end(), 19)};
 
-if (it != scores.end()) {
+if (it != scores.end())
+{
     std::ptrdiff_t index{it - scores.begin()};
     std::println("Found at index {}", index); // Found at index 2
 }
@@ -303,7 +313,8 @@ Since `it` points into the vector itself, we can change the element through it:
 ```cpp
 std::vector<int>::iterator it{std::find(scores.begin(), scores.end(), 7)};
 
-if (it != scores.end()) {
+if (it != scores.end())
+{
     *it = 70;  // scores is now [42, 70, 19, 88, 3]
 }
 ```
@@ -346,7 +357,8 @@ Let's build a small leaderboard for a game:
 #include <print>
 #include <vector>
 
-int main() {
+int main()
+{
     std::vector<int> scores{1200, 850, 2300, 400, 1750};
 
     // Sort from highest to lowest
@@ -354,7 +366,8 @@ int main() {
 
     std::println("Leaderboard:");
     int rank{1};
-    for (std::vector<int>::iterator it{scores.begin()}; it != scores.end(); ++it) {
+    for (std::vector<int>::iterator it{scores.begin()}; it != scores.end(); ++it)
+    {
         std::println("{}. {}", rank, *it);
         ++rank;
     }
@@ -363,10 +376,13 @@ int main() {
     int const myScore{1200};
     std::vector<int>::iterator it{std::find(scores.begin(), scores.end(), myScore)};
 
-    if (it != scores.end()) {
+    if (it != scores.end())
+    {
         std::ptrdiff_t position{it - scores.begin() + 1};
         std::println("Your score of {} is in place {}.", myScore, position);
-    } else {
+    }
+    else
+    {
         std::println("Your score is not on the leaderboard.");
     }
 }
@@ -396,7 +412,8 @@ g++ -std=c++23 -Wall -Wextra -Wpedantic -o main main.cpp
 By now you've probably noticed that `std::vector<int>::iterator` is a lot to type, and it makes lines long and harder to read:
 
 ```cpp
-for (std::vector<int>::iterator it{scores.begin()}; it != scores.end(); ++it) {
+for (std::vector<int>::iterator it{scores.begin()}; it != scores.end(); ++it)
+{
 ```
 
 But look at what's on the right: `scores.begin()`. The compiler already knows exactly what type that is, so writing the type out on the left tells it nothing new.
@@ -413,14 +430,16 @@ auto it{scores.begin()};
 With `auto`, the iterator parts of our leaderboard become much shorter:
 
 ```cpp
-for (auto it{scores.begin()}; it != scores.end(); ++it) {
+for (auto it{scores.begin()}; it != scores.end(); ++it)
+{
     std::println("{}. {}", rank, *it);
     ++rank;
 }
 
 auto it{std::find(scores.begin(), scores.end(), myScore)};
 
-if (it != scores.end()) {
+if (it != scores.end())
+{
     auto position{it - scores.begin() + 1};
     // ...
 }

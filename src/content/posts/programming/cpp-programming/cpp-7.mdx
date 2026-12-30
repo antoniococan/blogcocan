@@ -190,10 +190,12 @@ int damage_of(int roll, int armour)
 {
     const int sword {8};
 
-    if (roll == 20) {
+    if (roll == 20)
+    {
         return 2 * sword; // a critical hit
     }
-    if (roll >= armour) {
+    if (roll >= armour)
+    {
         return sword;
     }
 
@@ -403,7 +405,8 @@ A parameter can also have a *default value*, which is used if we leave out the a
 
 void print_bar(int health, int maximum = 10)
 {
-    for (int i {0}; i < maximum; ++i) {
+    for (int i {0}; i < maximum; ++i)
+    {
         std::print("{}", i < health ? '#' : '.');
     }
     std::println("");
@@ -440,7 +443,8 @@ We can write this down almost literally:
 
 int factorial(int n)
 {
-    if (n <= 1) {
+    if (n <= 1)
+    {
         return 1;
     }
 
@@ -510,7 +514,8 @@ int ask_for_roll()
 {
     int roll {};
 
-    do {
+    do
+    {
         std::print("Roll the die (1 to 20): ");
         std::cin >> roll;
     } while (roll < 1 || roll > 20);
@@ -522,10 +527,12 @@ int damage_of(int roll, int armour)
 {
     const int sword {8};
 
-    if (roll == 20) {
+    if (roll == 20)
+    {
         return 2 * sword;
     }
-    if (roll >= armour) {
+    if (roll >= armour)
+    {
         return sword;
     }
 
@@ -534,7 +541,8 @@ int damage_of(int roll, int armour)
 
 int health_after(int health, int damage)
 {
-    if (damage >= health) {
+    if (damage >= health)
+    {
         return 0;
     }
 
@@ -544,7 +552,8 @@ int health_after(int health, int damage)
 void print_bar(int health, int maximum)
 {
     std::print("Dragon ");
-    for (int i {0}; i < maximum; ++i) {
+    for (int i {0}; i < maximum; ++i)
+    {
         std::print("{}", i < health ? '#' : '.');
     }
     std::println("");
@@ -556,7 +565,8 @@ int main()
     const int dragon_maximum {20};
     int dragon {dragon_maximum};
 
-    while (dragon > 0) {
+    while (dragon > 0)
+    {
         print_bar(dragon, dragon_maximum);
 
         int damage {damage_of(ask_for_roll(), dragon_armour)};

@@ -123,9 +123,12 @@ We have used this already without noticing. The body of a function is a block, a
 Sometimes we need a variable only for one `if` statement. Then we can declare it right there, with a semicolon before the condition:
 
 ```cpp
-if (int roll {dice::roll(20)}; roll >= 14) {
+if (int roll {dice::roll(20)}; roll >= 14)
+{
     std::println("You hit with a {}!", roll);
-} else {
+}
+else
+{
     std::println("You miss with a {}.", roll);
 }
 // here, roll is gone
@@ -179,7 +182,8 @@ int main()
 {
     int total {0};
 
-    for (int round {1}; round <= 3; ++round) {
+    for (int round {1}; round <= 3; ++round)
+    {
         int hits {0};
         ++hits;
         ++total;
@@ -212,7 +216,8 @@ int main()
     int health {30};
     bool has_potion {true};
 
-    if (has_potion) {
+    if (has_potion)
+    {
         int health {40}; // oops!
         std::println("You drink the potion: {}", health);
     }
@@ -338,7 +343,8 @@ int count()
 
 int main()
 {
-    for (int i {0}; i < 3; ++i) {
+    for (int i {0}; i < 3; ++i)
+    {
         std::println("{} {}", count_badly(), count());
     }
 
@@ -420,7 +426,8 @@ In [](post:cpp-9) we said that small helper functions belong in the source file.
 ```cpp file="battle.cpp"
 #include "battle.hpp"
 
-namespace {
+namespace
+{
 
 bool is_critical(int roll)
 {
@@ -429,11 +436,13 @@ bool is_critical(int roll)
 
 }
 
-namespace battle {
+namespace battle
+{
 
 int damage_of(int roll, int armour, int strength)
 {
-    if (is_critical(roll)) {
+    if (is_critical(roll))
+    {
         return 2 * strength;
     }
 
@@ -507,9 +516,11 @@ Rewrite the program with the shop without a global variable. How does `main()` n
 Find the mistake. The program should count how many of ten rolls are at least 14.
 
 ```cpp
-for (int i {0}; i < 10; ++i) {
+for (int i {0}; i < 10; ++i)
+{
     int hits {0};
-    if (dice::roll(20) >= 14) {
+    if (dice::roll(20) >= 14)
+    {
         ++hits;
     }
 }
