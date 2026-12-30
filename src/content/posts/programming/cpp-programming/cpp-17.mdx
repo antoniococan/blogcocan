@@ -1,0 +1,545 @@
+---
+title: "C++ Programming - 17"
+subtitle: "Constructors and Destructors"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-30T19:58:00+02:00
+description: "How objects begin and end in C++: constructors, destructors, and objects that clean up after themselves."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import whoCleansUp from "./cpp-17-figures/who-cleans-up-moving.svg";
+import whoCleansUpStill from "./cpp-17-figures/who-cleans-up.svg";
+import theLastTorchGoesFirst from "./cpp-17-figures/the-last-torch-goes-first-moving.svg";
+import theLastTorchGoesFirstStill from "./cpp-17-figures/the-last-torch-goes-first.svg";
+import severalWaysToBeBorn from "./cpp-17-figures/several-ways-to-be-born-moving.svg";
+import severalWaysToBeBornStill from "./cpp-17-figures/several-ways-to-be-born.svg";
+import howAnEnemyIsBorn from "./cpp-17-figures/how-an-enemy-is-born-moving.svg";
+import howAnEnemyIsBornStill from "./cpp-17-figures/how-an-enemy-is-born.svg";
+
+## Introduction
+
+In [](post:cpp-10) we saw that every variable has a life. It is born at its declaration, and it dies at the end of its block. For an `int`, not much happens on these two occasions.
+
+For our own classes, we can decide what happens. When an enemy is born, it should get a name and its health, and it shouldn't be possible to create a nonsense enemy at all. And when an object dies, it could tidy up: put out a torch, close a door, or give back its rooms on the heap.
+
+In this article, we look at the first and the last moment in the life of an object. At the end we will understand how `std::vector` manages never to forget its `delete[]`, and we will build such a class ourselves.
+
+## The First Moment
+
+A *constructor* is a special member function that runs when an object is created. It has the same name as the class, and it has no return type, not even `void`:
+
+```cpp
+#include <print>
+#include <string>
+
+class Enemy
+{
+public:
+    Enemy(const std::string &name, int health)
+        : mName {name}, mHealth {health}
+    {
+        std::println("{} appears with {} health.", mName, mHealth);
+    }
+
+private:
+    std::string mName {};
+    int mHealth {0};
+};
+
+int main()
+{
+    Enemy troll {"Troll", 30};
+    Enemy dragon {"Dragon", 50};
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Troll appears with 30 health.
+Dragon appears with 50 health.
+```
+
+Between the parentheses and the body there is a colon, and after it the *member initializer list*. It says with which values the members begin.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={howAnEnemyIsBornStill.src} />
+  <img
+    src={howAnEnemyIsBorn.src}
+    alt="On the left a constructor, and on the right an empty page. First the page gets the name Troll, then the health 30, and only then the body begins. At the end the troll says Uga uga"
+    width={howAnEnemyIsBorn.width}
+    height={howAnEnemyIsBorn.height}
+  />
+</picture>
+
+*Figure. First the list, and then the body.*
+
+The order is important: first *all* the members get their values, and only then does the body begin. So in the body we can already use them.
+
+### Why Not In The Body?
+
+We could also write `mName = name;` in the body. But then the name would first begin as an empty text and get its real value a moment later. This is a detour, and sometimes it isn't even possible. A `const` member or a reference must have its value from the very beginning. So take the list whenever you can.
+
+There is one small trap. The members always get their values in the order in which they are declared *in the class*, no matter how we write the list. If one member needs another one, this can go wrong. The compiler warns us with `-Wreorder`, so write both in the same order.
+
+## Several Ways To Be Born
+
+A class can have more than one constructor, just like overloaded functions in [](post:cpp-7). The compiler looks at the arguments and takes the one that fits:
+
+```cpp
+#include <print>
+#include <string>
+
+class Enemy
+{
+public:
+    Enemy()
+        : Enemy {"Stranger"}
+    {
+    }
+
+    explicit Enemy(const std::string &name)
+        : Enemy {name, 10}
+    {
+    }
+
+    Enemy(const std::string &name, int health)
+        : mName {name}, mHealth {health}
+    {
+    }
+
+    void print() const
+    {
+        std::println("{}, {} health", mName, mHealth);
+    }
+
+private:
+    std::string mName {};
+    int mHealth {0};
+};
+
+int main()
+{
+    Enemy a {};
+    Enemy b {"Troll"};
+    Enemy c {"Troll", 30};
+
+    a.print();
+    b.print();
+    c.print();
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Stranger, 10 health
+Troll, 10 health
+Troll, 30 health
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={severalWaysToBeBornStill.src} />
+  <img
+    src={severalWaysToBeBorn.src}
+    alt="Three doors for the constructors without arguments, with a name, and with a name and health. Enemy without arguments gives a stranger with 10 health, Enemy Troll gives a troll with 10 health, and Enemy Troll 30 gives a troll with 30 health"
+    width={severalWaysToBeBorn.width}
+    height={severalWaysToBeBorn.height}
+  />
+</picture>
+
+*Figure. The arguments decide which constructor runs.*
+
+The first two constructors don't do the work themselves. They pass it on to the next one, with `: Enemy {name, 10}`. This is called *delegating*. So the real work is done at one place only, and if we change it, we change it once.
+
+Often we can do the same with default values, `Enemy(const std::string &name = "Stranger", int health = 10)`. Then a single constructor is enough.
+
+### When The Free Constructor Disappears
+
+As long as we write no constructor at all, C++ gives us one for free, the *default constructor*, which takes no arguments. But as soon as we write a constructor ourselves, the free one disappears. If a class only has `Enemy(name, health)`, then `Enemy enemy {};` leads to
+
+```text
+error: no matching function for call to 'Enemy::Enemy(...)'
+```
+
+This makes sense. We have said that an enemy needs a name and health, so the compiler doesn't let us create one without them. If we want the free one back, we write `Enemy() = default;`.
+
+### The Word explicit
+
+What does the word `explicit` do in our example? A constructor that can be called with a single argument is also a *conversion*. Suppose that we have a constructor `Enemy(int health)` and a function `void attack(const Enemy &enemy)`. Then this compiles:
+
+```cpp
+attack(50); // C++ turns the 50 into an enemy!
+```
+
+Nobody wanted to attack a number. With `explicit`, C++ doesn't convert anything silently, and we get an error instead. So write `explicit` in front of every constructor that can be called with one argument, unless you really want the conversion.
+
+## No Nonsense From The Beginning
+
+A constructor can also protect the rule of the class. What should happen with `Enemy {"Troll", -30}`? We can correct the value:
+
+```cpp
+Enemy(const std::string &name, int health)
+    : mName {name}, mHealth {std::max(health, 1)}
+{
+}
+```
+
+Now it's impossible to create an enemy that is dead from the beginning. The constructor makes the rule true, and all other functions keep it true. So it's true in *every* moment of the object's life. This is the great strength of classes.
+
+Sometimes there is no sensible correction. Then the constructor should refuse to create the object. We will learn how when we talk about errors, later in this series.
+
+## The Last Moment
+
+The counterpart of the constructor is the *destructor*. It runs when the object dies. Its name is the name of the class with a tilde `~` in front, and it never has parameters:
+
+```cpp
+#include <print>
+#include <string>
+
+class Torch
+{
+public:
+    explicit Torch(const std::string &name)
+        : mName {name}
+    {
+        std::println("{} is lit.", mName);
+    }
+
+    ~Torch()
+    {
+        std::println("{} goes out.", mName);
+    }
+
+private:
+    std::string mName {};
+};
+
+int main()
+{
+    Torch first {"The first torch"};
+    Torch second {"The second torch"};
+
+    {
+        Torch third {"The third torch"};
+        std::println("Three torches are burning.");
+    }
+
+    std::println("The hero leaves the dungeon.");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+The first torch is lit.
+The second torch is lit.
+The third torch is lit.
+Three torches are burning.
+The third torch goes out.
+The hero leaves the dungeon.
+The second torch goes out.
+The first torch goes out.
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theLastTorchGoesFirstStill.src} />
+  <img
+    src={theLastTorchGoesFirst.src}
+    alt="A program that goes on line by line, and three torches. The first, the second and the third torch are lit one after the other. At the end of the inner block the third one goes out, then the second one, and then the first one"
+    width={theLastTorchGoesFirst.width}
+    height={theLastTorchGoesFirst.height}
+  />
+</picture>
+
+*Figure. Each closing brace puts out its own torches.*
+
+We never call a destructor ourselves. The closing brace does it for us. The third torch goes out at the end of the inner block, and the other two at the end of `main()`.
+
+Now we can *see* the law from [](post:cpp-10): the last one to come is the first one to go. The second torch goes out before the first one.
+
+## Objects That Clean Up
+
+So far, this looks like a toy. But remember our troubles with the heap in [](post:cpp-14). For every `new` we needed exactly one `delete`, and we could forget it so easily:
+
+```cpp
+void visit(bool isLocked)
+{
+    int *tiles {new int[100] {}};
+
+    if (isLocked)
+    {
+        return; // oops, the rooms are lost
+    }
+
+    // ...
+
+    delete[] tiles;
+}
+```
+
+What if we put the `new[]` into a constructor and the `delete[]` into the destructor?
+
+```cpp
+class Tiles
+{
+public:
+    explicit Tiles(std::size_t size)
+        : mData {new int[size] {}}
+    {
+    }
+
+    ~Tiles()
+    {
+        delete[] mData;
+    }
+
+private:
+    int *mData {nullptr};
+};
+
+void visit(bool isLocked)
+{
+    Tiles tiles {100};
+
+    if (isLocked)
+    {
+        return; // no problem at all
+    }
+
+    // ...
+}
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whoCleansUpStill.src} />
+  <img
+    src={whoCleansUp.src}
+    alt="On the left a function with a bare pointer to rooms on the heap ends early, and the rooms are lost. On the right a function with an object of the class Tiles ends early, and its destructor gives back the rooms"
+    width={whoCleansUp.width}
+    height={whoCleansUp.height}
+  />
+</picture>
+
+*Figure. The same early return, with two very different endings.*
+
+No matter how we leave the function, at the end, in the middle, or because of an error, the object `tiles` dies, and its destructor gives back the rooms. *We can't forget it any more, because we don't have to think of it.*
+
+This is perhaps the best idea in the whole language. Something that has to be given back is tied to the life of an object: the constructor takes it, and the destructor gives it back. It works for memory, but also for files, windows, network connections, and the music in the main menu.
+
+It has a terrible name, *RAII*, for "resource acquisition is initialization". Don't try to understand the name. Remember the torch: *whoever lights it also puts it out.*
+
+This is the secret of `std::vector` and `std::string`. There is no magic in them, only a destructor.
+
+### Do We Need Our Own Destructors?
+
+Rarely! If a class has only members such as `int`, `std::string` and `std::vector`, then each member cleans up after itself, and our class needs no destructor. The class `Enemy` is an example. We only need one if the class takes something that nobody else gives back. This is known as the *rule of zero*: the best destructor is the one we don't have to write.
+
+### Careful With Copies
+
+There is still a danger in our class `Tiles`. What happens here?
+
+```cpp
+Tiles a {5};
+Tiles b {a}; // a copy
+```
+
+C++ copies all the members, so it copies the *pointer*. Now both objects have the same number on their paper. At the end, both destructors give back the same rooms, and this is mistake number 3 from [](post:cpp-14):
+
+```text
+free(): double free detected
+```
+
+We will learn how to copy such an object properly in the part about copying and moving. Until then we simply forbid it, with these two lines in the class:
+
+```cpp
+Tiles(const Tiles &) = delete;
+Tiles &operator=(const Tiles &) = delete;
+```
+
+The first one forbids `Tiles b {a};`, and the second one forbids `b = a;`. (This `delete` has nothing to do with the one for the heap.) If anybody tries to make a copy now, the compiler says `use of deleted function`. A clear error is much better than a crash.
+
+## Putting Everything Together
+
+At the end of [](post:cpp-14) we built a small vector. It had three loose variables, a function with four parameters, and a `delete[]` that we were not allowed to forget. Now we can do it properly:
+
+```cpp
+#include <print>
+
+class NumberList
+{
+public:
+    NumberList() = default;
+
+    ~NumberList()
+    {
+        delete[] mData;
+    }
+
+    NumberList(const NumberList &) = delete;
+    NumberList &operator=(const NumberList &) = delete;
+
+    void push(int value)
+    {
+        if (mSize == mCapacity)
+        {
+            grow();
+        }
+
+        mData[mSize] = value;
+        ++mSize;
+    }
+
+    int at(std::size_t index) const
+    {
+        return index < mSize ? mData[index] : 0;
+    }
+
+    std::size_t size() const
+    {
+        return mSize;
+    }
+
+private:
+    void grow()
+    {
+        const std::size_t newCapacity {mCapacity == 0 ? 1 : 2 * mCapacity};
+        int *newData {new int[newCapacity] {}};
+
+        for (std::size_t i {0}; i < mSize; ++i)
+        {
+            newData[i] = mData[i];
+        }
+
+        delete[] mData;
+        mData = newData;
+        mCapacity = newCapacity;
+    }
+
+    int *mData {nullptr};
+    std::size_t mSize {0};
+    std::size_t mCapacity {0};
+};
+
+int main()
+{
+    NumberList gold {};
+
+    for (int coins {10}; coins <= 50; coins += 10)
+    {
+        gold.push(coins);
+    }
+
+    for (std::size_t i {0}; i < gold.size(); ++i)
+    {
+        std::print("{} ", gold.at(i));
+    }
+    std::println("");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+10 20 30 40 50 
+```
+
+Look at `main()`! There is no pointer, no capacity and no `delete[]`. It looks exactly as if we used a `std::vector<int>`. All the difficult things are hidden in the class, and nobody can use them in the wrong way:
+
+- The members begin with sensible values, so an empty list is a correct list.
+- Only `grow` rents new rooms. It is private, because it's nobody's business.
+- The destructor gives back the rooms. For an empty list, it calls `delete[]` with `nullptr`, and this is allowed and does nothing.
+
+In your own programs, take `std::vector`, of course. But now you know what is inside.
+
+## A Few Things To Remember
+
+- Give the members their values in the list after the colon, in the order in which they are declared.
+- If you write any constructor, the free default constructor disappears.
+- Write `explicit` in front of constructors that can be called with one argument.
+- Never call a destructor yourself. The end of the block does it.
+- What a constructor takes, the destructor gives back.
+- If all members clean up after themselves, you don't need a destructor.
+
+## Summary
+
+In this article, we learned how objects begin and end:
+
+- A constructor makes sure that an object is correct from its first moment.
+- A class can have several constructors, and they can pass on their work.
+- The destructor runs automatically when an object dies, and the last one born is the first one to go.
+- RAII means that something is tied to the life of an object, so that nobody can forget to give it back.
+- With `= default` we ask for the free version of a function, and with `= delete` we forbid it.
+
+## Outlook
+
+Our classes now have a good beginning and a good end. But in between, they still feel a little foreign. We can write `3 + 4` and `"a" == "b"`, but not `purse + treasure` or `troll == dragon`. And for our list, we have to write `gold.at(2)`, although `gold[2]` would be much nicer.
+
+In the next part we will teach C++ what `+`, `==` and `[]` mean for our own types.
+
+## Exercises
+
+:::exercise
+What does this program print? (The class `Torch` is the one from above.)
+
+```cpp
+void enter()
+{
+    Torch hall {"Hall"};
+    for (int i {0}; i < 2; ++i)
+    {
+        Torch room {"Room"};
+    }
+}
+```
+:::
+
+:::exercise
+Write a class `Character` with a constructor that makes sure that the name isn't empty, and that the health is between 1 and 100.
+:::
+
+:::exercise
+In [](post:cpp-16) we counted how many enemies were *created*. Change the class so that `Enemy::count()` says how many are *alive*. Which function do you have to add?
+:::
+
+:::exercise
+Write a class `Timer`. The constructor remembers the time, and the destructor prints how many milliseconds have gone by. Use `std::chrono::steady_clock::now()` from the header `<chrono>`. Measure how long a loop takes, simply by creating a timer at the beginning of a block.
+:::
+
+:::exercise
+Which of these classes need a destructor? (a) A backpack with a `std::vector<std::string>`. (b) A class with an `int *` that leads to an enemy that belongs to somebody else. (c) A class with an `int *` that comes from `new`.
+:::
+
+:::exercise
+Add a function `void pop()` to `NumberList`, and a constructor that takes the number of elements and fills the list with zeros. Should this constructor be `explicit`?
+:::
+
+:::exercise
+Find the mistake in this class. What does the compiler say?
+
+```cpp
+class Hero
+{
+public:
+    Hero(const std::string &name)
+    {
+        mName = name;
+    }
+
+private:
+    const std::string mName {};
+};
+```
+:::
