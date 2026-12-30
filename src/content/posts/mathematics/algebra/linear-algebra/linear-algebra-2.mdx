@@ -3,8 +3,8 @@ title: "Linear Algebra - 2"
 subtitle: "Subspaces"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-20T22:45:00+02:00
-modDatetime: 2026-12-20T22:45:00+02:00
-description: "Subspaces, intersections and sums of subspaces, and direct sums."
+modDatetime: 2026-12-30T21:10:00+02:00
+description: "Spaces inside spaces: a short test, intersections and unions, sums, direct sums, and how to split a vector into parts."
 tags:
   - mathematics
   - linear-algebra
@@ -12,289 +12,587 @@ featured: false
 draft: false
 ---
 
+import whatCanGoWrong from "./linear-algebra-2-figures/what-can-go-wrong-moving.svg";
+import whatCanGoWrongStill from "./linear-algebra-2-figures/what-can-go-wrong.svg";
+import twoPlanesMeet from "./linear-algebra-2-figures/two-planes-meet-moving.svg";
+import twoPlanesMeetStill from "./linear-algebra-2-figures/two-planes-meet.svg";
+import aPlaneWithFourPoints from "./linear-algebra-2-figures/a-plane-with-four-points-moving.svg";
+import aPlaneWithFourPointsStill from "./linear-algebra-2-figures/a-plane-with-four-points.svg";
+import linePlusLine from "./linear-algebra-2-figures/line-plus-line-moving.svg";
+import linePlusLineStill from "./linear-algebra-2-figures/line-plus-line.svg";
+import onlyOneWay from "./linear-algebra-2-figures/only-one-way-moving.svg";
+import onlyOneWayStill from "./linear-algebra-2-figures/only-one-way.svg";
+import manyWays from "./linear-algebra-2-figures/many-ways-moving.svg";
+import manyWaysStill from "./linear-algebra-2-figures/many-ways.svg";
+import threeLines from "./linear-algebra-2-figures/three-lines-moving.svg";
+import threeLinesStill from "./linear-algebra-2-figures/three-lines.svg";
+import evenAndOdd from "./linear-algebra-2-figures/even-and-odd-moving.svg";
+import evenAndOddStill from "./linear-algebra-2-figures/even-and-odd.svg";
+import partnersInAMatrix from "./linear-algebra-2-figures/partners-in-a-matrix-moving.svg";
+import partnersInAMatrixStill from "./linear-algebra-2-figures/partners-in-a-matrix.svg";
+import aMagicSquareIsSplit from "./linear-algebra-2-figures/a-magic-square-is-split-moving.svg";
+import aMagicSquareIsSplitStill from "./linear-algebra-2-figures/a-magic-square-is-split.svg";
+import manyComplements from "./linear-algebra-2-figures/many-complements-moving.svg";
+import manyComplementsStill from "./linear-algebra-2-figures/many-complements.svg";
+
 ## Introduction
 
-In [](post:linear-algebra-1) we defined vector spaces and saw many examples. Several of those examples sit naturally inside others: $\mathcal{P}_m(\mathbb{F})$ inside $\mathcal{P}(\mathbb{F})$, the lines and planes through the origin from [](post:linear-algebra-0) inside $\mathbb{R}^3$, and the solutions of a homogeneous equation inside $\mathbb{F}^n$. In this post we study such subsets, called subspaces, and two ways of combining them: sums and direct sums.
+In [](post:linear-algebra-1) we met small vector spaces inside large ones: the polynomials of degree at most two inside all polynomials, and the magic squares inside all matrices. We never checked the eight axioms for them. Why was this allowed?
 
-Throughout, $V$ is a vector space over a field $\mathbb{F}$.
+In this post we do the following:
 
-## Subspaces
+- We define subspaces and find a test with only three conditions.
+- We see many examples, in particular the solutions of linear equations.
+- We combine two subspaces: we intersect them, we try to unite them, and we add them.
+- We ask when a vector can be split into parts in only one way. This leads to direct sums.
 
-:::definition{title="Subspace"}
-A subset $U \subseteq V$ is a **subspace** of $V$ if $U$ is a vector space over $\mathbb{F}$ with the addition and scalar multiplication of $V$, restricted to $U$.
+This is Section 1C of [[Axl24]](#axl24) and Section 1.3 of [[FIS19]](#fis19). In this post, $V$ is a vector space over a field $\mathbb{F}.$
+
+## Spaces Inside Spaces
+
+:::definition{#definition-subspace title="Subspace"}
+A subset $U \subseteq V$ is called a *subspace* of $V$ if $U$ is a vector space over $\mathbb{F}$ with the addition and the scaling of $V.$
 :::
 
-To check that a subset is a subspace, we don't need to verify all eight axioms. Most of them, such as commutativity and distributivity, hold in $U$ automatically because they hold in $V$. What can go wrong is that the operations take us outside $U$.
+How do we check this? Most of the axioms are statements about all vectors, for example $u + v = v + u.$ If this holds for all vectors in $V,$ then it certainly holds for those in $U.$ We get these axioms for free. But something else can go wrong.
 
-:::lemma{title="Subspace test"}
-A subset $U \subseteq V$ is a subspace of $V$ if and only if
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whatCanGoWrongStill.src} />
+  <img
+    src={whatCanGoWrong.src}
+    alt="Three sets in the plane. In a quarter of the plane an arrow is turned around and leaves the set. In a cross of two lines the sum of two arrows lies outside. A line that does not go through the origin does not contain the zero vector"
+    width="720"
+    height="294"
+    loading="lazy"
+  />
+</picture>
 
-1. $0 \in U$;
-2. $u + w \in U$ for all $u, w \in U$ (**closed under addition**);
-3. $au \in U$ for all $a \in \mathbb{F}$ and $u \in U$ (**closed under scalar multiplication**).
+*Figure. Three sets that are not subspaces.*
+
+If we add two vectors of $U,$ or if we scale one of them, then the result can lie outside of $U.$ And $U$ could be without a zero vector. If none of this happens, then $U$ is a subspace.
+
+:::proposition{#proposition-subspace-test title="Subspace test"}
+A subset $U \subseteq V$ is a subspace if and only if the following three conditions hold.
+
+1. $0 \in U.$
+2. If $u, w \in U,$ then $u + w \in U.$
+3. If $a \in \mathbb{F}$ and $u \in U,$ then $au \in U.$
 :::
 
 :::proof
-Suppose $U$ is a subspace. Then conditions 2 and 3 hold, since the operations of $U$ are those of $V$ and they take values in $U$. For condition 1, $U$ has an additive identity $0_U$, and $0_U + 0_U = 0_U = 0_U + 0$ in $V$. By cancellation in $V$, $0_U = 0$, so $0 \in U$.
+Assume that $U$ is a subspace. By [](#definition-subspace), the addition and the scaling of $V$ are operations on $U,$ so their results lie in $U.$ These are conditions 2 and 3. Moreover, $U$ has a zero vector $0_U.$ In $V$ we have $0_U + 0_U = 0_U = 0 + 0_U,$ and by [](post:linear-algebra-1#lemma-cancellation) we get $0_U = 0.$ So $0 \in U.$
 
-Conversely, suppose the three conditions hold. Conditions 2 and 3 say that addition and scalar multiplication restrict to operations $U \times U \to U$ and $\mathbb{F} \times U \to U$. Axioms 1, 2 and 5 to 8 hold in $U$ because they hold for all vectors of $V$. Axiom 3 holds because $0 \in U$. For axiom 4, if $u \in U$, then $-u = (-1)u \in U$ by condition 3 and the fact that $(-1)u = -u$ from [](post:linear-algebra-1).
+Now assume that the three conditions hold. By conditions 2 and 3, we have operations $U \times U \to U$ and $\mathbb{F} \times U \to U.$ We check the axioms in [](post:linear-algebra-1#definition-vector-space). Axioms 1, 2, 5, 6, 7 and 8 hold for all vectors in $V,$ and so they hold for all vectors in $U.$ Axiom 3 holds because $0 \in U.$ For Axiom 4, let $u \in U.$ By [](post:linear-algebra-1#lemma-calculating-with-zero) we have $-u = (-1)u,$ and this lies in $U$ by condition 3.
 :::
 
-In practice, we almost always check that a subset is a subspace using this test.
+We say that $U$ is *closed* under addition and scaling. The first condition looks different from the other two, and it is nearly superfluous: if $U$ contains any vector $u,$ then by the third condition it contains $0u = 0.$ So the first condition only excludes the empty set. But it is a very useful first check. If $0 \notin U,$ then we are done, and $U$ is not a subspace.
 
-:::corollary{title="One-step test"}
-A subset $U \subseteq V$ is a subspace if and only if $U$ is nonempty and $au + w \in U$ for all $a \in \mathbb{F}$ and $u, w \in U$.
+We can also put everything into one condition.
+
+:::corollary{#corollary-one-step-test title="One-step test"}
+A subset $U \subseteq V$ is a subspace if and only if it is not empty and $au + w \in U$ for all $a \in \mathbb{F}$ and all $u, w \in U.$
 :::
 
-The proof is Exercise 3.
+:::proof
+If $U$ is a subspace, then $0 \in U,$ and $au + w \in U$ by conditions 3 and 2 in [](#proposition-subspace-test).
+
+Now assume that $U$ is not empty and that $au + w \in U$ for all $a, u, w.$ We choose some $u \in U.$ With $a = -1$ and $w = u$ we get $0 = (-1)u + u \in U.$ With $a = 1$ we get condition 2, and with $w = 0$ we get condition 3.
+:::
 
 ## Examples
 
-:::example{title="The extreme cases"}
-For any vector space $V$, the sets $\{0\}$ and $V$ are subspaces of $V$. A subspace different from $V$ is called a **proper** subspace.
+:::example{#example-lines-and-planes title="Lines and planes"}
+The sets $\{0\}$ and $V$ are always subspaces of $V.$ If $v \in V,$ then the set $\{tv : t \in \mathbb{F}\}$ of all multiples of $v$ is a subspace, because $sv + tv = (s + t)v$ and $a(tv) = (at)v.$ In the same way, $\{su + tv : s, t \in \mathbb{F}\}$ is a subspace for all $u, v \in V.$ So in $\mathbb{R}^3$ all lines and planes through the origin are subspaces. We will see in [](post:linear-algebra-5) that there are no other ones, except $\{0\}$ and $\mathbb{R}^3$ itself.
 :::
 
-:::example{title="Lines and planes through the origin"}
-If $v \in V$, the set $\{tv : t \in \mathbb{F}\}$ is a subspace: it contains $0 = 0v$, and $sv + tv = (s + t)v$ and $a(tv) = (at)v$ are again multiples of $v$. Similarly, $\{su + tv : s, t \in \mathbb{F}\}$ is a subspace for any $u, v \in V$.
-:::
-
-:::example{title="Solutions of homogeneous equations"}
-Fix $a_1, \dots, a_n \in \mathbb{F}$. The set
+:::example{#example-linear-equation title="A linear equation"}
+Let $a_1, \ldots, a_n \in \mathbb{F}.$ The solutions of the equation
 
 $$
-U = \{ (x_1, \dots, x_n) \in \mathbb{F}^n : a_1 x_1 + \dots + a_n x_n = 0 \}
+a_1 x_1 + a_2 x_2 + \ldots + a_n x_n = 0
 $$
 
-is a subspace of $\mathbb{F}^n$. It contains $0$. If $x, y \in U$ and $c \in \mathbb{F}$, then
+form a subspace of $\mathbb{F}^n.$ Clearly $x = 0$ is a solution. If $x$ and $y$ are solutions, then
 
 $$
-\sum_i a_i (x_i + y_i) = \sum_i a_i x_i + \sum_i a_i y_i = 0, \qquad \sum_i a_i (c x_i) = c \sum_i a_i x_i = 0.
+\begin{aligned}
+&a_1(x_1 + y_1) + \ldots + a_n(x_n + y_n) \\
+&\quad = (a_1 x_1 + \ldots + a_n x_n) \\
+&\qquad + (a_1 y_1 + \ldots + a_n y_n) = 0,
+\end{aligned}
 $$
 
-The intersection of several such sets is also a subspace (see the [lemma on intersections](#lemma-intersections-of-subspaces) below), so the solution set of any homogeneous system of linear equations is a subspace of $\mathbb{F}^n$.
-
-On the other hand, for $b \in \mathbb{F}$, the set $\{ x \in \mathbb{F}^n : a_1 x_1 + \dots + a_n x_n = b \}$ is a subspace only if $b = 0$ (assuming some $a_i \neq 0$), since otherwise it doesn't contain $0$.
+so $x + y$ is a solution, and in the same way we see that $cx$ is a solution for every $c \in \mathbb{F}.$
 :::
 
-:::example{title="Polynomials"}
-$\mathcal{P}_m(\mathbb{F})$ is a subspace of $\mathcal{P}(\mathbb{F})$. So is the set of polynomials $p$ with $p(3) = 0$, because $(p + q)(3) = p(3) + q(3)$ and $(ap)(3) = a\,p(3)$.
+:::example{#example-subspaces-of-functions title="Functions"}
+In the space of all functions $\mathbb{R} \to \mathbb{R},$ the following sets are subspaces:
+
+- the continuous functions,
+- the differentiable functions,
+- the functions with $f(3) = 0,$
+- the functions that are differentiable twice and satisfy $f'' = -f.$
+
+For the first two, this is a theorem from analysis: sums and multiples of continuous functions are continuous, and the same holds for differentiable functions. For the last one, we use $(f + g)'' = f'' + g'' = -(f + g)$ and $(af)'' = af'' = -(af).$ These are the waves $a \sin x + b \cos x$ from [](post:linear-algebra-0).
+
+The functions with $f(3) = 1$ do not form a subspace, because the zero function is not among them.
 :::
 
-:::example{title="Spaces of functions"}
-Inside $\mathbb{R}^{\mathbb{R}}$, the space of all functions $\mathbb{R} \to \mathbb{R}$, each of the following is a subspace:
-
-- the continuous functions;
-- the differentiable functions;
-- the differentiable functions with $f'(2) = 0$;
-- the twice-differentiable functions with $f'' + f = 0$.
-
-In each case, the theorems from analysis that sums and multiples of continuous (or differentiable) functions are continuous (or differentiable), together with linearity of the derivative, give closure.
+:::example{#example-subspaces-of-matrices title="Polynomials and matrices"}
+- $\mathcal{P}_m(\mathbb{F})$ is a subspace of $\mathcal{P}(\mathbb{F}).$ But the polynomials of degree *exactly* $m$ are not, because $(x^2 + x) + (-x^2)$ has degree $1.$
+- Let $M_n(\mathbb{F})$ be the space of matrices with $n$ rows and $n$ columns. A matrix $A$ is called *symmetric* if $A_{ij} = A_{ji}$ for all $i$ and $j,$ and *upper triangular* if $A_{ij} = 0$ for $i > j.$ The symmetric matrices form a subspace, and so do the upper triangular ones.
+- The magic squares form a subspace of $M_3(\mathbb{R}).$
 :::
 
-:::example{title="Matrices"}
-In $M_{n \times n}(\mathbb{F})$, the **symmetric** matrices ($A^{T} = A$), the **upper-triangular** matrices, and the matrices of **trace zero** ($A_{11} + \dots + A_{nn} = 0$) are all subspaces.
+## What Is Not A Subspace
+
+Now we come back to the three sets in the picture above.
+
+:::example{#example-no-subspaces title="Three sets that fail"}
+- The quarter $\{(x, y) \in \mathbb{R}^2 : x, y \geq 0\}$ contains $0$ and is closed under addition. But $(-1)(1, 1) = (-1, -1)$ does not lie in it.
+- The cross $\{(x, y) \in \mathbb{R}^2 : xy = 0\}$ consists of the two axes. It contains $0$ and is closed under scaling. But $(1, 0) + (0, 1) = (1, 1)$ does not lie in it.
+- The line $\{(x, y) \in \mathbb{R}^2 : y = 1 + \frac{x}{2}\}$ does not contain $0.$
 :::
 
-:::examples{title="Non-examples"}
-- The first quadrant $\{(x, y) \in \mathbb{R}^2 : x, y \geq 0\}$ contains $0$ and is closed under addition, but not under scalar multiplication: $(-1)(1, 0) = (-1, 0)$ is not in it.
-- The union of the two coordinate axes in $\mathbb{R}^2$ contains $0$ and is closed under scalar multiplication, but not under addition: $(1, 0) + (0, 1) = (1, 1)$ lies on neither axis.
-- $\mathbb{Z}^2 \subseteq \mathbb{R}^2$ is closed under addition but not under scalar multiplication.
-:::
+The first two examples show that we really have to check both addition and scaling. The third one is typical for equations with a right-hand side that is not $0.$ Their solutions do not form a subspace, but they come from one.
 
-These non-examples show that none of the three conditions in the subspace test follows from the other two.
+:::proposition{#proposition-solutions title="All solutions from one solution"}
+Let $a_1, \ldots, a_n, b \in \mathbb{F},$ and let $U \subseteq \mathbb{F}^n$ be the subspace of solutions of $a_1 x_1 + \ldots + a_n x_n = 0.$ If $p \in \mathbb{F}^n$ is a solution of
 
-:::remark
-We will show in the post on dimension that the subspaces of $\mathbb{R}^2$ are exactly $\{0\}$, the lines through the origin and $\mathbb{R}^2$ itself, and that the subspaces of $\mathbb{R}^3$ are $\{0\}$, the lines and planes through the origin, and $\mathbb{R}^3$.
-:::
+$$
+a_1 x_1 + \ldots + a_n x_n = b,
+$$
 
-## Intersections and Unions
-
-:::lemma{#lemma-intersections-of-subspaces title="Intersections of subspaces"}
-Let $(U_i)_{i \in I}$ be any family of subspaces of $V$. Then $\bigcap_{i \in I} U_i$ is a subspace of $V$.
+then the set of all solutions of this equation is $\{p + u : u \in U\}.$
 :::
 
 :::proof
-Each $U_i$ contains $0$, so the intersection does. If $u, w$ lie in every $U_i$ and $a \in \mathbb{F}$, then $u + w$ and $au$ lie in every $U_i$, since each $U_i$ is closed under the operations.
+For $x \in \mathbb{F}^n$ we write $T(x) = a_1 x_1 + \ldots + a_n x_n.$ As in [](#example-linear-equation) we have $T(x + y) = T(x) + T(y)$ and $T(x - y) = T(x) - T(y).$
+
+If $u \in U,$ then $T(p + u) = T(p) + T(u) = b + 0 = b.$ So $p + u$ is a solution. Conversely, let $x$ be a solution. Then $T(x - p) = b - b = 0,$ and so $u = x - p$ lies in $U,$ and $x = p + u.$
 :::
 
-Unions behave much worse.
+So we need *one* solution and the subspace $U,$ and then we know all solutions. The same holds if we have several equations at the same time. We only have to find $U,$ and this is one more reason to study subspaces.
 
-![Two lines U and W through the origin, vectors u in U and w in W, and their sum u + w lying on neither line](./linear-algebra-2-figures/subspaces-union.svg)
+## Intersections
 
-*Figure. The union of two lines through the origin is not a subspace: $u \in U$ and $w \in W$, but $u + w$ lies on neither line.*
+If we have two equations, then we look for the vectors that satisfy both. So we intersect two subspaces.
 
-:::lemma{title="Unions of subspaces"}
-Let $U$ and $W$ be subspaces of $V$. Then $U \cup W$ is a subspace of $V$ if and only if $U \subseteq W$ or $W \subseteq U$.
-:::
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoPlanesMeetStill.src} />
+  <img
+    src={twoPlanesMeet.src}
+    alt="Two planes through the origin in space. They meet in a golden line, and an arrow moves along this line"
+    width="720"
+    height="346"
+    loading="lazy"
+  />
+</picture>
 
-:::proof
-If one contains the other, then $U \cup W$ is the larger of the two, so it is a subspace.
+*Figure. The intersection of two planes.*
 
-Conversely, suppose $U \cup W$ is a subspace, but $U \not\subseteq W$ and $W \not\subseteq U$. Choose $u \in U \setminus W$ and $w \in W \setminus U$. Then $u + w \in U \cup W$, so $u + w \in U$ or $u + w \in W$. If $u + w \in U$, then $w = (u + w) - u \in U$, which is a contradiction. If $u + w \in W$, then $u = (u + w) - w \in W$, which is also a contradiction.
-:::
-
-## Sums of Subspaces
-
-Since the union of two subspaces is usually not a subspace, we need a different way to combine them.
-
-:::definition{title="Sum of subspaces"}
-Let $U_1, \dots, U_m$ be subspaces of $V$. Their **sum** is
-
-$$
-U_1 + \dots + U_m = \{ u_1 + \dots + u_m : u_1 \in U_1, \dots, u_m \in U_m \}.
-$$
-:::
-
-:::example{#example-two-lines}
-In $\mathbb{F}^3$, let $U = \{(x, 0, 0) : x \in \mathbb{F}\}$ and $W = \{(0, y, 0) : y \in \mathbb{F}\}$. Then
-
-$$
-U + W = \{(x, y, 0) : x, y \in \mathbb{F}\}.
-$$
-
-The sum of the two lines is the plane containing them.
-:::
-
-:::example{#example-two-planes}
-In $\mathbb{F}^4$, let
-
-$$
-U = \{(x, x, y, y) : x, y \in \mathbb{F}\}, \qquad W = \{(x, x, x, y) : x, y \in \mathbb{F}\}.
-$$
-
-Then $U + W = \{(x, x, y, z) : x, y, z \in \mathbb{F}\}$. Every element of $U + W$ has equal first two coordinates. Conversely, $(x, x, y, z) = (x, x, y, y) + (0, 0, 0, z - y)$, with the first vector in $U$ and the second in $W$.
-:::
-
-:::proposition{title="The sum is the smallest subspace containing the summands"}
-$U_1 + \dots + U_m$ is a subspace of $V$. It contains each $U_j$, and it is contained in every subspace of $V$ that contains all the $U_j$.
+:::proposition{#proposition-intersections title="Intersections"}
+Let $(U_i)_{i \in I}$ be a family of subspaces of $V.$ Then their intersection $\bigcap_{i \in I} U_i$ is a subspace of $V.$
 :::
 
 :::proof
-The sum contains $0 = 0 + \dots + 0$. It is closed under the operations, since
-
-$$
-(u_1 + \dots + u_m) + (u_1' + \dots + u_m') = (u_1 + u_1') + \dots + (u_m + u_m'), \qquad a(u_1 + \dots + u_m) = au_1 + \dots + au_m,
-$$
-
-and each $u_j + u_j'$ and $au_j$ lies in $U_j$. Each $U_j$ is contained in the sum: take $u_j \in U_j$ and all other terms $0$. Finally, a subspace containing every $U_j$ is closed under addition, so it contains every sum $u_1 + \dots + u_m$.
+We use [](#proposition-subspace-test). Every $U_i$ contains $0,$ and so does the intersection. Let $u$ and $w$ be in the intersection, and let $a \in \mathbb{F}.$ Then $u, w \in U_i$ for every $i \in I.$ Since $U_i$ is a subspace, $u + w \in U_i$ and $au \in U_i.$ This holds for every $i,$ and so $u + w$ and $au$ lie in the intersection.
 :::
 
-So the sum plays the role for subspaces that the union plays for sets: it is the smallest subspace containing them all. If you know about ideals, this is the same construction as the sum of ideals in a ring, where $I + J$ is the smallest ideal containing $I$ and $J$.
-
-## Direct Sums
-
-In [](#example-two-lines), every vector of $U + W$ can be written as $u + w$ in exactly one way. In [](#example-two-planes) it can't: for example, $(1, 1, 1, 1)$ lies in both $U$ and $W$, so
+In particular, the solutions of a system
 
 $$
-(1, 1, 1, 1) = (1, 1, 1, 1) + 0 = 0 + (1, 1, 1, 1).
+\begin{aligned}
+a_{11} x_1 + \ldots + a_{1n} x_n &= 0, \\
+&\;\;\vdots \\
+a_{m1} x_1 + \ldots + a_{mn} x_n &= 0
+\end{aligned}
 $$
 
-Sums where the decomposition is unique are particularly well behaved.
+form a subspace of $\mathbb{F}^n.$ The magic squares are an example. The conditions "the first row has the same sum as the second row" and so on are linear equations for the nine entries.
 
-:::definition{title="Direct sum"}
-The sum $U_1 + \dots + U_m$ is a **direct sum** if every element of it can be written in exactly one way as $u_1 + \dots + u_m$ with $u_j \in U_j$. In that case we write it as
+## Unions
 
-$$
-U_1 \oplus \dots \oplus U_m.
-$$
-:::
+Unions are different. We have already seen that the union of two lines is a cross, and a cross is not a subspace. This is not an accident.
 
-![Two lines U and W through the origin, and a vector v decomposed as u + w with u on U and w on W](./linear-algebra-2-figures/subspaces-direct-sum.svg)
-
-*Figure. $\mathbb{R}^2 = U \oplus W$ for any two distinct lines through the origin. Every $v$ splits uniquely as $u + w$, found by drawing lines through $v$ parallel to $U$ and $W$.*
-
-:::examples
-- $\mathbb{F}^3 = \{(x, y, 0)\} \oplus \{(0, 0, z)\}$, since $(x, y, z) = (x, y, 0) + (0, 0, z)$ is the only possible decomposition.
-- More generally, if $U_j = \{ (0, \dots, 0, x, 0, \dots, 0) : x \in \mathbb{F} \}$ is the $j$-th coordinate axis, then $\mathbb{F}^n = U_1 \oplus \dots \oplus U_n$.
-:::
-
-:::example{#example-a-sum-that-is-not-direct title="A sum that is not direct"}
-In $\mathbb{F}^3$, let
-
-$$
-U_1 = \{(x, y, 0)\}, \qquad U_2 = \{(0, 0, z)\}, \qquad U_3 = \{(0, y, y)\}.
-$$
-
-Then $U_1 + U_2 + U_3 = \mathbb{F}^3$, since already $U_1 + U_2 = \mathbb{F}^3$. But the sum is not direct, since $0$ has two different decompositions:
-
-$$
-(0, 0, 0) = (0, 0, 0) + (0, 0, 0) + (0, 0, 0) = (0, 1, 0) + (0, 0, 1) + (0, -1, -1).
-$$
-:::
-
-[](#example-a-sum-that-is-not-direct) suggests that it's enough to look at decompositions of $0$.
-
-:::proposition{#proposition-condition-for-a-direct-sum title="Condition for a direct sum"}
-$U_1 + \dots + U_m$ is a direct sum if and only if the only way to write $0 = u_1 + \dots + u_m$ with $u_j \in U_j$ is to take every $u_j = 0$.
+:::proposition{#proposition-unions title="Unions of two subspaces"}
+Let $U$ and $W$ be subspaces of $V.$ Then $U \cup W$ is a subspace if and only if $U \subseteq W$ or $W \subseteq U.$
 :::
 
 :::proof
-If the sum is direct, then $0 = 0 + \dots + 0$ is the only decomposition of $0$.
+If $U \subseteq W$ or $W \subseteq U,$ then $U \cup W$ is one of the two subspaces.
 
-Conversely, suppose $0$ has only the trivial decomposition, and let $v = u_1 + \dots + u_m = u_1' + \dots + u_m'$ be two decompositions of some $v$. Subtracting,
-
-$$
-0 = (u_1 - u_1') + \dots + (u_m - u_m'),
-$$
-
-with $u_j - u_j' \in U_j$. So every $u_j - u_j' = 0$, that is, $u_j = u_j'$ for all $j$.
+Now assume that neither of them is contained in the other. We choose $u \in U$ with $u \notin W,$ and $w \in W$ with $w \notin U.$ If $U \cup W$ were a subspace, then $u + w$ would lie in $U$ or in $W.$ If $u + w \in U,$ then $w = (u + w) - u \in U.$ If $u + w \in W,$ then $u = (u + w) - w \in W.$ Both are false. So $U \cup W$ is not a subspace.
 :::
 
-For two subspaces the condition becomes especially simple.
+What about three subspaces? In the real plane, three lines through the origin do not make a subspace, either. But over a small field there is a surprise.
 
-:::proposition{title="Direct sum of two subspaces"}
-Let $U$ and $W$ be subspaces of $V$. Then $U + W$ is a direct sum if and only if $U \cap W = \{0\}$.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aPlaneWithFourPointsStill.src} />
+  <img
+    src={aPlaneWithFourPoints.src}
+    alt="The four points of the plane over the field with two elements. Three lines appear one after the other, each from the origin to one of the other points"
+    width="720"
+    height="254"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The plane $\mathbb{F}_2^2$ is a union of three lines.*
+
+The space $\mathbb{F}_2^2$ has only four vectors. Each of the three vectors that are not $0$ spans a line with two points, and these three lines cover the whole space. So here the union of three subspaces is a subspace, although none of them contains another one. Sometimes the field really matters.
+
+## Sums
+
+The union is too small. If a subspace contains $U$ and $W,$ then it must also contain all vectors $u + w.$ So let us take exactly these.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={linePlusLineStill.src} />
+  <img
+    src={linePlusLine.src}
+    alt="A green line U and a line W through the origin. A copy of W moves along U and fills a plane. A golden point is reached by an arrow in U and an arrow in W"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The sum of two lines is a plane.*
+
+:::definition{#definition-sum title="Sum of subspaces"}
+Let $U_1, \ldots, U_m$ be subspaces of $V.$ Their *sum* is the set
+
+$$
+\begin{aligned}
+&U_1 + \ldots + U_m \\
+&\quad = \{u_1 + \ldots + u_m : \\
+&\qquad \quad u_1 \in U_1, \ldots, u_m \in U_m\}.
+\end{aligned}
+$$
+:::
+
+:::proposition{#proposition-sum-is-smallest title="The smallest subspace that contains all of them"}
+Let $U_1, \ldots, U_m$ be subspaces of $V.$ Then $U_1 + \ldots + U_m$ is a subspace of $V$ that contains $U_1, \ldots, U_m.$ Every subspace of $V$ that contains $U_1, \ldots, U_m$ also contains $U_1 + \ldots + U_m.$
 :::
 
 :::proof
-Suppose $U + W$ is direct and $v \in U \cap W$. Then $0 = v + (-v)$ with $v \in U$ and $-v \in W$. By [](#proposition-condition-for-a-direct-sum), $v = 0$.
-
-Conversely, suppose $U \cap W = \{0\}$ and $0 = u + w$ with $u \in U$, $w \in W$. Then $u = -w \in W$, so $u \in U \cap W = \{0\}$. Hence $u = 0$ and $w = 0$, and the sum is direct by [](#proposition-condition-for-a-direct-sum).
-:::
-
-:::remark
-For three or more subspaces, it is *not* enough for the subspaces to intersect pairwise in $\{0\}$. In [](#example-a-sum-that-is-not-direct), each pairwise intersection is $\{0\}$, but the sum is not direct.
-:::
-
-:::example{title="Even and odd functions"}
-Let $U_e$ and $U_o$ be the subspaces of even and odd functions in $\mathbb{R}^{\mathbb{R}}$, that is, $f(-x) = f(x)$ and $f(-x) = -f(x)$ respectively. Then $\mathbb{R}^{\mathbb{R}} = U_e \oplus U_o$.
-
-Every function splits as
+Let $S = U_1 + \ldots + U_m.$ We use [](#proposition-subspace-test). We have $0 = 0 + \ldots + 0 \in S.$ Let $u = u_1 + \ldots + u_m$ and $w = w_1 + \ldots + w_m$ with $u_j, w_j \in U_j,$ and let $a \in \mathbb{F}.$ Then
 
 $$
-f(x) = \underbrace{\frac{f(x) + f(-x)}{2}}_{\text{even}} + \underbrace{\frac{f(x) - f(-x)}{2}}_{\text{odd}},
+\begin{aligned}
+&u + w \\
+&\quad = (u_1 + w_1) + \ldots + (u_m + w_m), \\
+&au = au_1 + \ldots + au_m,
+\end{aligned}
 $$
 
-so $U_e + U_o = \mathbb{R}^{\mathbb{R}}$. If $f$ is both even and odd, then $f(x) = f(-x) = -f(x)$, so $2f(x) = 0$ and $f = 0$. So $U_e \cap U_o = \{0\}$.
+and $u_j + w_j$ and $au_j$ lie in $U_j.$ So $u + w \in S$ and $au \in S.$
 
-The same argument shows that $M_{n \times n}(\mathbb{F})$ is the direct sum of the symmetric and the skew-symmetric matrices, using $A = \tfrac12 (A + A^{T}) + \tfrac12 (A - A^{T})$. Both arguments divide by $2$, so they need $2 \neq 0$ in $\mathbb{F}$. Over $\mathbb{F}_2$ they fail (Exercise 7).
+If $u_j \in U_j,$ then $u_j = 0 + \ldots + u_j + \ldots + 0 \in S.$ So $S$ contains every $U_j.$ Finally, let $X$ be a subspace that contains all $U_j.$ Since $X$ is closed under addition, it contains all sums $u_1 + \ldots + u_m,$ and so $S \subseteq X.$
 :::
+
+So for subspaces, the sum takes the place of the union.
+
+:::example{#example-two-sums title="Two sums"}
+(1) In $\mathbb{F}^3,$ the sum of the first two axes $\{(x, 0, 0)\}$ and $\{(0, y, 0)\}$ is the plane $\{(x, y, 0)\}.$
+
+(2) In $\mathbb{F}^4,$ let $U = \{(x, x, y, y) : x, y \in \mathbb{F}\}$ and $W = \{(x, x, x, y) : x, y \in \mathbb{F}\}.$ Then
+
+$$
+U + W = \{(x, x, y, z) : x, y, z \in \mathbb{F}\}.
+$$
+
+Indeed, in every vector of $U$ and of $W$ the first two entries are equal, and so this is also true for their sums. Conversely, $(x, x, y, z) = (x, x, y, y) + (0, 0, 0, z - y),$ and the two vectors on the right lie in $U$ and in $W.$
+:::
+
+## Only One Way
+
+There is an important difference between these two sums. We begin with two lines in the plane.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onlyOneWayStill.src} />
+  <img
+    src={onlyOneWay.src}
+    alt="Two lines U and W through the origin. A golden arrow moves through the plane, and dashed lines that are parallel to U and W show its part in U and its part in W"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The two parts of a vector.*
+
+Each vector $v$ can be written as $v = u + w$ with $u \in U$ and $w \in W.$ To find $u$ and $w,$ we draw parallels to the two lines through the tip of $v.$ There is only one possibility. Now we take two planes in space.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={manyWaysStill.src} />
+  <img
+    src={manyWays.src}
+    alt="Two planes in space that meet in a line. A golden arrow stays where it is, while its part in the first plane and its part in the second plane change"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A sum that is not direct.*
+
+Their sum is the whole space, so again each vector is a sum $u + w.$ But now there are many possibilities. The reason is the line in which the planes meet. If $x$ lies on this line, then $u + x$ is still in $U$ and $w - x$ is still in $W,$ and their sum is the same as before.
+
+:::definition{#definition-direct-sum title="Direct sum"}
+Let $U_1, \ldots, U_m$ be subspaces of $V.$ Their sum is called *direct* if every vector in it can be written as $u_1 + \ldots + u_m$ with $u_j \in U_j$ in only one way. Then we write
+
+$$
+U_1 \oplus \ldots \oplus U_m
+$$
+
+instead of $U_1 + \ldots + U_m.$
+:::
+
+For example, $\mathbb{F}^3$ is the direct sum of the plane $\{(x, y, 0)\}$ and the line $\{(0, 0, z)\},$ because $(x, y, z) = (x, y, 0) + (0, 0, z)$ is the only possibility. And $\mathbb{F}^n$ is the direct sum of its $n$ axes.
+
+Must we now check every single vector? No, it is enough to look at the zero vector.
+
+:::proposition{#proposition-condition-for-a-direct-sum title="The zero vector decides"}
+The sum of $U_1, \ldots, U_m$ is direct if and only if $0 = u_1 + \ldots + u_m$ with $u_j \in U_j$ is only possible for $u_1 = \ldots = u_m = 0.$
+:::
+
+:::proof
+If the sum is direct, then by [](#definition-direct-sum) there is only one way to write $0,$ and this is $0 = 0 + \ldots + 0.$
+
+Now assume that there is only this way to write $0.$ Let $v = u_1 + \ldots + u_m = w_1 + \ldots + w_m$ with $u_j, w_j \in U_j.$ We subtract and get
+
+$$
+0 = (u_1 - w_1) + \ldots + (u_m - w_m).
+$$
+
+Here $u_j - w_j$ lies in $U_j.$ By assumption, $u_j - w_j = 0$ for all $j,$ and so the two ways to write $v$ are the same.
+:::
+
+For two subspaces it becomes even easier. We only have to look at their intersection.
+
+:::proposition{#proposition-two-subspaces title="Two subspaces"}
+Let $U$ and $W$ be subspaces of $V.$ Then their sum is direct if and only if $U \cap W = \{0\}.$
+:::
+
+:::proof
+Assume that the sum is direct, and let $v \in U \cap W.$ Then $0 = v + (-v)$ with $v \in U$ and $-v \in W.$ By [](#proposition-condition-for-a-direct-sum), $v = 0.$
+
+Now assume that $U \cap W = \{0\},$ and let $0 = u + w$ with $u \in U$ and $w \in W.$ Then $u = -w$ lies in $U$ and in $W,$ and so $u = 0.$ Hence $w = 0,$ too. By [](#proposition-condition-for-a-direct-sum) the sum is direct.
+:::
+
+## Three Subspaces
+
+One could hope that a sum of three subspaces is direct if any two of them only have $0$ in common. This is wrong!
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeLinesStill.src} />
+  <img
+    src={threeLines.src}
+    alt="On the left three lines through the origin with an arrow on each of them. On the right the same three arrows form a closed triangle"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Three lines in a plane.*
+
+Any two of these three lines only meet in the origin. But three arrows, one on each line, can form a triangle. Then their sum is $0,$ although none of them is $0.$ So the sum is not direct. The problem is that the third line lies in the plane that we get from the first two. This tells us what the correct condition is.
+
+:::proposition{#proposition-many-subspaces title="Many subspaces"}
+The sum of $U_1, \ldots, U_m$ is direct if and only if
+
+$$
+U_j \cap (U_1 + \ldots + U_{j-1}) = \{0\}
+$$
+
+for all $j = 2, \ldots, m.$
+:::
+
+:::proof
+We use [](#proposition-condition-for-a-direct-sum).
+
+Assume that the sum is direct, and let $v \in U_j \cap (U_1 + \ldots + U_{j-1}).$ Then $v = u_1 + \ldots + u_{j-1}$ with $u_i \in U_i.$ So
+
+$$
+\begin{aligned}
+0 = u_1 &+ \ldots + u_{j-1} \\
+&+ (-v) + 0 + \ldots + 0
+\end{aligned}
+$$
+
+with $-v \in U_j.$ Since the sum is direct, $v = 0.$
+
+Now assume that the condition holds for all $j,$ and assume that $0 = u_1 + \ldots + u_m$ with $u_j \in U_j,$ where not all $u_j$ are $0.$ Let $j$ be the largest index with $u_j \neq 0.$ If $j = 1,$ then $0 = u_1,$ which is false. So $j \geq 2,$ and $u_j = -(u_1 + \ldots + u_{j-1})$ lies in $U_j$ and in $U_1 + \ldots + U_{j-1}.$ By the condition, $u_j = 0,$ and this is a contradiction.
+:::
+
+## How To Split Things
+
+Direct sums are useful because they split complicated objects into simpler parts, and there is no choice in it. Here are three examples.
+
+:::example{#example-even-and-odd title="Even and odd functions"}
+A function $f \colon \mathbb{R} \to \mathbb{R}$ is called *even* if $f(-x) = f(x)$ for all $x,$ and *odd* if $f(-x) = -f(x)$ for all $x.$ The even functions form a subspace $E,$ and the odd functions form a subspace $O.$ Every function is the sum of an even and an odd one:
+
+$$
+\begin{aligned}
+f(x) &= \frac{f(x) + f(-x)}{2} \\
+&\quad + \frac{f(x) - f(-x)}{2}.
+\end{aligned}
+$$
+
+If $f$ is even *and* odd, then $f(x) = -f(x)$ for all $x,$ and so $f = 0.$ By [](#proposition-two-subspaces), the space of all functions $\mathbb{R} \to \mathbb{R}$ is $E \oplus O.$
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={evenAndOddStill.src} />
+  <img
+    src={evenAndOdd.src}
+    alt="The graph of a function is the sum of an even function and an odd function. Two points at the same distance to the left and to the right of the middle move on all three graphs"
+    width="720"
+    height="296"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. An even part and an odd part.*
+
+For example, the even part of $e^x$ is $\cosh x,$ and its odd part is $\sinh x.$
+
+:::example{#example-symmetric-and-skew title="Symmetric and skew-symmetric matrices"}
+The *transpose* $A^T$ of a matrix $A$ is its mirror image with the entries $(A^T)_{ij} = A_{ji}.$ So $A$ is symmetric if $A^T = A.$ It is called *skew-symmetric* if $A^T = -A.$ For every $A \in M_n(\mathbb{R})$ we have
+
+$$
+A = \frac{1}{2}(A + A^T) + \frac{1}{2}(A - A^T),
+$$
+
+and as before we see that $M_n(\mathbb{R})$ is the direct sum of the symmetric and the skew-symmetric matrices.
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={partnersInAMatrixStill.src} />
+  <img
+    src={partnersInAMatrix.src}
+    alt="A matrix is the sum of a symmetric matrix and a skew-symmetric matrix. Two frames mark the pairs of entries that are mirror images of each other"
+    width="720"
+    height="276"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A symmetric part and a skew-symmetric part.*
+
+In both examples we divide by $2.$ So they work over every field with $2 \neq 0.$ Over $\mathbb{F}_2$ they fail.
+
+:::example{#example-splitting-magic-squares title="Magic squares"}
+Let $M$ be a magic square with the sum $s.$ Let $C$ be the square in which every entry is $\frac{s}{3}.$ It is also a magic square with the sum $s.$ So $M - C$ is a magic square with the sum $0,$ and $M = C + (M - C).$ If all entries of a square are equal and its sum is $0,$ then all entries are $0.$ Hence the space of magic squares is the direct sum of the constant squares and the magic squares with the sum $0.$
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aMagicSquareIsSplitStill.src} />
+  <img
+    src={aMagicSquareIsSplit.src}
+    alt="A magic square with the sum 15 is the sum of the square with nine fives and a magic square with the sum 0. A golden bar moves over the rows, columns and diagonals"
+    width="720"
+    height="276"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two parts of a magic square.*
 
 ## Complements
 
-:::definition{title="Complement"}
-If $V = U \oplus W$, we say that $W$ is a **complement** of $U$ in $V$.
+In all these examples we split the whole space.
+
+:::definition{#definition-complement title="Complement"}
+Let $U$ be a subspace of $V.$ A subspace $W$ of $V$ with $V = U \oplus W$ is called a *complement* of $U$ in $V.$
 :::
 
-[](#figure-subspaces-direct-sum) shows that complements are far from unique: in $\mathbb{R}^2$, *every* line through the origin other than $U$ itself is a complement of $U$. This is different from the orthogonal complement, which we will meet with inner products, and which *is* unique.
+We say "a" complement and not "the" complement, for a good reason.
 
-We will prove in the post on bases that, in a finite-dimensional vector space, every subspace has a complement.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={manyComplementsStill.src} />
+  <img
+    src={manyComplements.src}
+    alt="A green line U and an arrow v stay fixed. A brown line turns, and the part of v in U becomes longer and shorter"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
 
-## What's Next
+*Figure. The complement is not unique.*
 
-In [](post:linear-algebra-3) we look at **span** and **linear independence**. The span of a list of vectors is the smallest subspace containing them, which is the sum of the lines they span. For nonzero vectors, linear independence is exactly the condition that this sum is direct.
+In the plane, *every* line through the origin except $U$ itself is a complement of $U.$ And the part of $v$ in $U$ depends on which complement we choose. So it makes no sense to speak about *the* part of $v$ in $U$ as long as we have not said what $W$ is. Later, when we can measure angles, there will be a best choice: the line that is perpendicular to $U.$
+
+Does every subspace have a complement? For the spaces that we can describe with finitely many vectors, we will prove this in [](post:linear-algebra-4).
+
+## Summary
+
+- A subspace is a subset that contains $0$ and is closed under addition and scaling.
+- The solutions of linear equations with right-hand side $0$ form a subspace $U.$ If the right-hand side is not $0$ and $p$ is one solution, then all solutions are $p + u$ with $u \in U.$
+- Intersections of subspaces are subspaces. The union of two subspaces is only a subspace if one contains the other. The sum is the smallest subspace that contains both.
+- In a direct sum, each vector can be split into parts in only one way. It is enough to check this for the zero vector.
+- For two subspaces, the sum is direct if they only meet in $0.$ For three or more subspaces this is not enough.
+
+## Outlook
+
+The plane $\{su + tv\}$ is the sum of two lines, and we described it with only two vectors. In [](post:linear-algebra-3) we do this in general. We ask which vectors we can reach from a given list, and whether one of the vectors in the list is superfluous. These are the notions of *span* and *linear independence*.
 
 ## Exercises
 
-1. Which of the following are subspaces of $\mathbb{F}^3$?
-   1. $\{x : x_1 + 2x_2 + 3x_3 = 0\}$
-   2. $\{x : x_1 + 2x_2 + 3x_3 = 4\}$
-   3. $\{x : x_1 x_2 x_3 = 0\}$
-   4. $\{x : x_1 = 5x_3\}$
-2. Show that the set of differentiable $f : \mathbb{R} \to \mathbb{R}$ with $f'(-1) = 3f(2)$ is a subspace of $\mathbb{R}^{\mathbb{R}}$.
-3. Prove the one-step subspace test.
-4. Show that if $U$ is a subspace of $V$, then $U + U = U$.
-5. Is addition of subspaces commutative? Associative? Does it have an identity element? Which subspaces have additive inverses?
-6. Find subspaces $U_1, U_2, W$ of $\mathbb{R}^2$ with $U_1 \oplus W = U_2 \oplus W$ but $U_1 \neq U_2$. So there is no cancellation law for direct sums.
-7. Over $\mathbb{F}_2$, show that every function $f : \mathbb{F}_2 \to \mathbb{F}_2$ is both even and odd. Conclude that the even and odd functions don't form a direct sum.
-8. Is the set of real matrices $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$ with $ad - bc = 0$ a subspace of $M_{2 \times 2}(\mathbb{R})$?
+:::exercise
+Which of the following sets are subspaces of $\mathbb{R}^3?$
+
+1. $\{x : x_1 + 2x_2 + 3x_3 = 0\}$
+2. $\{x : x_1 + 2x_2 + 3x_3 = 4\}$
+3. $\{x : x_1 x_2 x_3 = 0\}$
+4. $\{x : x_1 = 5x_3\}$
+5. $\{x : x_1^2 + x_2^2 = 0\}$
+:::
+
+:::exercise
+Is the last set in the previous exercise also a subspace if we replace $\mathbb{R}$ by $\mathbb{C}?$
+:::
+
+:::exercise
+Show that the differentiable functions $f \colon \mathbb{R} \to \mathbb{R}$ with $f'(-1) = 3f(2)$ form a subspace of the space of all functions.
+:::
+
+:::exercise
+Is the set of real matrices $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$ with $ad - bc = 0$ a subspace of $M_2(\mathbb{R})?$
+:::
+
+:::exercise
+Let $U$ be a subspace of $V.$ What is $U + U?$ Is there a subspace $W$ with $U + W = \{0\}?$
+:::
+
+:::exercise
+Find subspaces $U_1, U_2$ and $W$ of $\mathbb{R}^2$ with $U_1 \oplus W = U_2 \oplus W$ and $U_1 \neq U_2.$ So we cannot cancel $W.$
+:::
+
+:::exercise
+Let $U_1, U_2$ and $U_3$ be three different lines through the origin in $\mathbb{R}^2.$ Compare $(U_1 + U_2) \cap U_3$ with $(U_1 \cap U_3) + (U_2 \cap U_3).$
+:::
+
+:::exercise
+Let $U, W$ and $X$ be subspaces of $V$ with $U \subseteq X.$ Show that $(U + W) \cap X = U + (W \cap X).$
+:::
+
+:::exercise
+Show that every function $f \colon \mathbb{F}_2 \to \mathbb{F}_2$ is even and odd. So the even and the odd functions do not form a direct sum here.
+:::
+
+:::exercise
+Let $U_1 \subseteq U_2 \subseteq U_3 \subseteq \ldots$ be subspaces of $V.$ Show that their union is a subspace. Find such a sequence in $\mathcal{P}(\mathbb{F})$ whose union is the whole space.
+:::
+
+:::exercise
+Let $\mathbb{F}$ be a field with infinitely many elements. Show that $V$ is not the union of three subspaces that are all different from $V.$ (*Hint:* if two of them are not enough, then look at the vectors $u + tw$ for a good choice of $u$ and $w$ and for many $t \in \mathbb{F}.$)
+:::
+
+## References
+
+- <span id="axl24">[Axl24]</span> S. Axler, *Linear Algebra Done Right*, 4th edition, Springer, 2024.
+- <span id="fis19">[FIS19]</span> S. H. Friedberg, A. J. Insel and L. E. Spence, *Linear Algebra*, 5th edition, Pearson, 2019.
