@@ -3,7 +3,7 @@ title: C++ Programming - 8
 subtitle: "Vectors"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-19T22:10:00+02:00
-modDatetime: 2026-12-30T04:15:00+02:00
+modDatetime: 2026-12-30T22:35:00+02:00
 featured: false
 draft: false
 tags:
@@ -12,6 +12,10 @@ tags:
 description: Storing lists of values with std::vector.
 ---
 
+import aTextIsARow from "./cpp-8-figures/a-text-is-a-row-moving.svg";
+import aTextIsARowStill from "./cpp-8-figures/a-text-is-a-row.svg";
+import bracesOrParentheses from "./cpp-8-figures/braces-or-parentheses-moving.svg";
+import bracesOrParenthesesStill from "./cpp-8-figures/braces-or-parentheses.svg";
 import theLargestScore from "./cpp-8-figures/the-largest-score-moving.svg";
 import theLargestScoreStill from "./cpp-8-figures/the-largest-score.svg";
 import inAndOutAtTheEnd from "./cpp-8-figures/in-and-out-at-the-end-moving.svg";
@@ -21,11 +25,11 @@ import theBackpackStill from "./cpp-8-figures/the-backpack.svg";
 
 ## Introduction
 
-So far, every variable we've created has held exactly one value: one `int`, one `double`, one `std::string`. But programs often need to work with many values of the same kind. Think of the scores in a game, the items in an inventory, or the names of all players.
+So far, every variable that we have created has held exactly one value: one `int`, one `double`, one `std::string`. But programs often need to work with many values of the same kind. Think of the scores in a game, the things in a backpack, or the names of all players.
 
 We could create a separate variable for each one, but that quickly gets out of hand, and it doesn't work at all when we don't know in advance how many values there will be.
 
-In this post we will look at `std::vector`, the most commonly used container in C++. A vector stores a list of values and can grow and shrink while our program runs. Combined with loops and `if` statements, it lets us write programs that work with any amount of data.
+In this article we will look at `std::vector`, the most commonly used container in C++. A vector stores a list of values and can grow and shrink while our program runs. Combined with loops and `if` statements, it lets us write programs that work with any amount of data.
 
 ## Creating A Vector
 
@@ -36,7 +40,7 @@ To use vectors, we include the `<vector>` header. Like `<print>` and `<string>`,
 
 int main()
 {
-    std::vector<int> numbers;
+    std::vector<int> numbers {};
 
     return 0;
 }
@@ -44,7 +48,7 @@ int main()
 
 The type between the angle brackets (`< >`) says what kind of values the vector holds. Here, `std::vector<int>` is a vector of integers. Every element in a vector must have this same type.
 
-The vector `numbers` above starts out empty. We can also give it values right away using brace initialization:
+The braces are empty, so the vector `numbers` starts without any element. We can also give it values right away:
 
 ```cpp
 #include <string>
@@ -60,9 +64,53 @@ int main()
 }
 ```
 
+### Braces Or Parentheses?
+
+There is a famous trap here. What is the difference between these lines?
+
+```cpp
+#include <print>
+#include <vector>
+
+int main()
+{
+    std::vector<int> a {5};
+    std::vector<int> b(5);
+    std::vector<int> c(3, 20);
+
+    std::println("{} {} {}", a.size(), b.size(), c.size());
+    std::println("{} {} {}", a[0], b[0], c[0]);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+1 5 3
+5 0 20
+```
+
+With *braces*, we list the elements. So `a` has one element, the number 5. With *parentheses*, we say how many elements we want. So `b` has five elements, and all of them are 0. And `c` has three elements with the value 20.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={bracesOrParenthesesStill.src} />
+  <img
+    src={bracesOrParentheses.src}
+    alt="On the left, a vector with 5 in braces has one element, the 5. On the right, a vector with 5 in parentheses has five elements, and all of them are 0"
+    width={bracesOrParentheses.width}
+    height={bracesOrParentheses.height}
+  />
+</picture>
+
+*Figure. The same 5, but two different vectors.*
+
+Most of the time we take braces. Parentheses are useful if we need many equal values, for example `std::vector<int> tiles(1'000'000);`. (The small strokes in the number are only there for our eyes, so that we can count the zeros.)
+
 ## Accessing Elements
 
-Each value in a vector is called an **element**, and each element has a position called its **index**. Indexes start at **0**, not 1:
+Each value in a vector is called an *element*, and each element has a position called its *index*. Indexes start at 0, not 1:
 
 ```text
 scores:  [ 10 | 20 | 30 ]
@@ -113,7 +161,7 @@ std::println("{}", scores.back());  // 30
 
 ### Using `at()` For Safer Access
 
-What happens if we use an index that doesn't exist, like `scores[3]`? With square brackets, C++ doesn't check. The program might print a random value, crash, or seem to work fine. This is called **undefined behaviour**, and it is one of the most common sources of bugs in C++.
+What happens if we use an index that doesn't exist, like `scores[3]`? With square brackets, C++ doesn't check. The program might print a random value, crash, or seem to work fine. This is called *undefined behaviour*, and it is one of the most common sources of bugs in C++.
 
 The `at()` function does the same as square brackets, but it checks the index first:
 
@@ -142,7 +190,7 @@ To find out how many elements a vector has, we use `size()`. To check whether it
 
 ```cpp
 std::vector<int> scores {10, 20, 30};
-std::vector<int> numbers;
+std::vector<int> numbers {};
 
 std::println("{}", scores.size());   // 3
 std::println("{}", numbers.empty()); // true
@@ -152,20 +200,20 @@ std::println("{}", numbers.empty()); // true
 
 ## Adding Elements With `push_back`
 
-This is where vectors become really useful. With `push_back()` we add a new element to the **end** of a vector:
+This is where vectors become really useful. With `push_back()` we add a new element to the *end* of a vector:
 
 ```cpp
-std::vector<int> numbers;  // []
+std::vector<int> numbers {}; // []
 
-numbers.push_back(5);      // [5]
-numbers.push_back(8);      // [5, 8]
-numbers.push_back(2);      // [5, 8, 2]
+numbers.push_back(5);        // [5]
+numbers.push_back(8);        // [5, 8]
+numbers.push_back(2);        // [5, 8, 2]
 ```
 
 The vector grows automatically. We never have to say in advance how big it will be. This makes `push_back()` a natural fit for loops, for example to fill a vector with the first ten square numbers:
 
 ```cpp
-std::vector<int> squares;
+std::vector<int> squares {};
 
 for (int i {1}; i <= 10; ++i)
 {
@@ -176,7 +224,7 @@ for (int i {1}; i <= 10; ++i)
 
 ## Removing Elements With `pop_back`
 
-The opposite of `push_back()` is `pop_back()`. It removes the **last** element:
+The opposite of `push_back()` is `pop_back()`. It removes the *last* element:
 
 ```cpp
 std::vector<int> numbers {5, 8, 2};
@@ -253,7 +301,7 @@ Very often we want to do something with every element of a vector. There are two
 
 ### Range-Based For Loop
 
-The simplest way is a **range-based for loop**:
+The simplest way is a *range-based for loop*:
 
 ```cpp
 std::vector<int> scores {10, 20, 30};
@@ -266,7 +314,7 @@ for (int score : scores)
 
 We can read it as "for each `score` in `scores`". In each round, `score` holds the next element. This is the loop to reach for whenever we just need the values themselves.
 
-Note that `score` is a **copy** of the element. Changing `score` inside the loop does not change the vector.
+Note that `score` is a *copy* of the element. Changing `score` inside the loop does not change the vector.
 
 ### Loop With An Index
 
@@ -351,9 +399,112 @@ for (int score : scores)
 // passed is 2
 ```
 
+## A Text Is A Row Of Characters
+
+There is another list that we have been using all the time. A `std::string` is a row of characters, and it works nearly like a vector:
+
+```cpp
+#include <print>
+#include <string>
+
+int main()
+{
+    std::string word {"dragon"};
+
+    word[0] = 'D';
+    word.push_back('!');
+    std::println("{} has {} characters.", word, word.size());
+
+    int vowels {0}; // only a and o appear in this word
+    for (char letter : word)
+    {
+        if (letter == 'a' || letter == 'o')
+        {
+            ++vowels;
+        }
+    }
+    std::println("{} of them are vowels.", vowels);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Dragon! has 7 characters.
+2 of them are vowels.
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aTextIsARowStill.src} />
+  <img
+    src={aTextIsARow.src}
+    alt="Six boxes with the characters of the word dragon and the indexes 0 to 5. The first one becomes a capital D, and then an exclamation mark is added at the end with the index 6"
+    width={aTextIsARow.width}
+    height={aTextIsARow.height}
+  />
+</picture>
+
+*Figure. The word dragon as a row.*
+
+We have `[]`, `at`, `size`, `empty`, `front`, `back`, `push_back` and `pop_back`, and we can go through a text with a range-based `for` loop. The indexes begin at 0 again, and `[]` doesn't check them.
+
+### Searching And Cutting
+
+A string can do a few things that a vector can't. In the old text adventures, the player typed commands such as `take sword`. The program had to find out what he wanted to do, and with what:
+
+```cpp
+#include <print>
+#include <string>
+
+int main()
+{
+    const std::string command {"take golden sword"};
+
+    const std::size_t space {command.find(' ')};
+    if (space == std::string::npos)
+    {
+        std::println("What do you want to {}?", command);
+        return 0;
+    }
+
+    const std::string verb {command.substr(0, space)};
+    const std::string thing {command.substr(space + 1)};
+    std::println("Verb: {}", verb);
+    std::println("Thing: {}", thing);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Verb: take
+Thing: golden sword
+```
+
+- `find` looks for a character or a piece of text, and gives us its position. If it doesn't find anything, we get the special value `std::string::npos`, which means "no position". So we have to check this first.
+- `substr(start, length)` cuts out a piece. Without the length, we get everything up to the end.
+
+If you only want to know *whether* something is in a text, `command.contains("sword")` gives you `true` or `false`.
+
+### From Text To Number And Back
+
+The text `"42"` and the number `42` are different things. We can turn one into the other:
+
+```cpp
+const std::string typed {"42"};
+const int health {std::stoi(typed)};                          // 42
+const std::string label {"Level " + std::to_string(health)}; // "Level 42"
+```
+
+The name `stoi` stands for *string to int*, and for decimal numbers there is `std::stod`. If the text doesn't begin with a number, `std::stoi` stops the program with an error. We will learn how to deal with this later in the series.
+
 ## Putting Everything Together
 
-Let's use what we've learned to manage a small game inventory:
+Let's use what we have learned and look after the backpack of our hero:
 
 ```cpp
 #include <print>
@@ -362,24 +513,24 @@ Let's use what we've learned to manage a small game inventory:
 
 int main()
 {
-    std::vector<std::string> inventory {"sword", "shield"};
+    std::vector<std::string> backpack {"sword", "shield"};
 
     // Pick up some items
-    inventory.push_back("potion");
-    inventory.push_back("map");
+    backpack.push_back("potion");
+    backpack.push_back("map");
 
-    std::println("You are carrying {} items:", inventory.size());
-    for (std::size_t i {0}; i < inventory.size(); ++i)
+    std::println("You are carrying {} items:", backpack.size());
+    for (std::size_t i {0}; i < backpack.size(); ++i)
     {
-        std::println("{}. {}", i + 1, inventory[i]);
+        std::println("{}. {}", i + 1, backpack[i]);
     }
 
     // Upgrade the sword
-    inventory.at(0) = "magic sword";
+    backpack.at(0) = "magic sword";
 
     // Count how many times a potion appears
     int potions {0};
-    for (std::string item : inventory)
+    for (std::string item : backpack)
     {
         if (item == "potion")
         {
@@ -389,15 +540,15 @@ int main()
     std::println("Potions: {}", potions);
 
     // Drop everything, last item first
-    while (!inventory.empty())
+    while (!backpack.empty())
     {
-        std::println("You drop the {}.", inventory.back());
-        inventory.pop_back();
+        std::println("You drop the {}.", backpack.back());
+        backpack.pop_back();
     }
 
-    if (inventory.empty())
+    if (backpack.empty())
     {
-        std::println("Your inventory is empty.");
+        std::println("Your backpack is empty.");
     }
 
     return 0;
@@ -417,7 +568,7 @@ You drop the map.
 You drop the potion.
 You drop the shield.
 You drop the magic sword.
-Your inventory is empty.
+Your backpack is empty.
 ```
 
 Compile and run it with the command from [](post:cpp-0):
@@ -429,22 +580,24 @@ g++ -std=c++23 -Wall -Wextra -Wpedantic -o main main.cpp
 
 ## A Few Things To Remember
 
-- Indexes start at **0**. The last element is at index `size() - 1`.
+- Indexes start at 0. The last element is at index `size() - 1`.
 - Square brackets don't check the index. Use `at()` if you want the program to stop with an error instead of silently misbehaving.
 - `pop_back()` removes the last element but doesn't return it. Read it with `back()` first if you need it.
+- With braces you list the elements, and with parentheses you say how many there are.
 - Check `empty()` before calling `pop_back()`, `front()` or `back()`.
 - In a range-based for loop, the loop variable is a copy. Use an index loop to change elements. (In [](post:cpp-11) we will see another way.)
 - Use `std::size_t` for indexes to avoid sign-compare warnings.
 
 ## Summary
 
-In this post we learned how to store lists of values with `std::vector`:
+In this article we learned how to store lists of values with `std::vector`:
 
 - We include `<vector>` and write the element type in angle brackets, as in `std::vector<int>`.
 - Elements are accessed by index with `[]` or `at()`, and the first and last with `front()` and `back()`.
 - `size()` tells us how many elements there are, and `empty()` whether there are none.
 - `push_back()` adds an element to the end, `pop_back()` removes the last one, and `clear()` removes them all.
 - Range-based for loops go through every element, and index loops give us the position as well.
+- A `std::string` is a row of characters. `find` searches in it, and `substr` cuts out a piece.
 - Loops and `if` statements let us sum, search and count the elements of a vector.
 
 ## Outlook
@@ -477,6 +630,14 @@ A horde of trolls attacks! Store the health of each troll in a `std::vector<int>
 
 :::exercise
 Find the position of the *smallest* element of a vector, not only its value.
+:::
+
+:::exercise
+Write a function `bool isPalindrome(std::string word)`. It says whether a word is the same from the front and from the back, such as `level`. How far do you have to go?
+:::
+
+:::exercise
+A secret message: move each small letter by three places in the alphabet, so that `a` becomes `d`. After `z` you begin again with `a`. (*Hint*: you can calculate with characters, for example `letter - 'a'`.) How do you turn the message back?
 :::
 
 :::exercise

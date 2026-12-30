@@ -140,7 +140,7 @@ The pointer goes to the new owner, and the old one gets `nullptr`. Three small m
 
 ## The Two Ampersands
 
-How does the compiler know that somebody doesn't need his rooms any more? For this, C++ has another kind of reference with *two* ampersands, `NumberList &&`. It only accepts objects that nobody needs any more. So we can write a second version of the constructor and of the assignment. These are the *move constructor*
+How does the compiler know that somebody doesn't need his rooms any more? For this, C++ has another kind of reference with *two* ampersands, `NumberList &&`. In [](post:cpp-11) we met the word *rvalue*, for a value without a permanent place. So this is called an *rvalue reference*. It only accepts objects that nobody needs any more. So we can write a second version of the constructor and of the assignment. These are the *move constructor*
 
 ```cpp
 NumberList(NumberList &&other) noexcept
@@ -429,7 +429,7 @@ In this article, we learned what happens when an object gets the content of anot
 - A shallow copy shares the rooms, and a deep copy has its own.
 - The copy constructor and the copy assignment make a real copy.
 - The move constructor and the move assignment only take over the pointer, and this is always fast.
-- A reference with two ampersands accepts objects that nobody needs any more.
+- An rvalue reference with two ampersands accepts objects that nobody needs any more.
 - Vectors and strings can do all this already.
 
 ## Outlook
