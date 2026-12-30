@@ -1,0 +1,571 @@
+---
+title: "C++ Programming - 23"
+subtitle: "Containers"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-30T23:55:00+02:00
+description: "Maps, sets and queues in C++: how to look things up by name, which container fits when, and how a hero finds the shortest way out of a dungeon."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import waterRunsThroughTheDungeon from "./cpp-23-figures/water-runs-through-the-dungeon-moving.svg";
+import waterRunsThroughTheDungeonStill from "./cpp-23-figures/water-runs-through-the-dungeon.svg";
+import aWindowIntoAText from "./cpp-23-figures/a-window-into-a-text-moving.svg";
+import aWindowIntoATextStill from "./cpp-23-figures/a-window-into-a-text.svg";
+import whoIsNext from "./cpp-23-figures/who-is-next-moving.svg";
+import whoIsNextStill from "./cpp-23-figures/who-is-next.svg";
+import leftOrRight from "./cpp-23-figures/left-or-right-moving.svg";
+import leftOrRightStill from "./cpp-23-figures/left-or-right.svg";
+import aQuestionThatChangesTheMap from "./cpp-23-figures/a-question-that-changes-the-map-moving.svg";
+import aQuestionThatChangesTheMapStill from "./cpp-23-figures/a-question-that-changes-the-map.svg";
+import aNameInsteadOfANumber from "./cpp-23-figures/a-name-instead-of-a-number-moving.svg";
+import aNameInsteadOfANumberStill from "./cpp-23-figures/a-name-instead-of-a-number.svg";
+
+## Introduction
+
+In the shop of our dungeon there are a hundred things. The hero asks: "How much is the sword?" With a vector, the merchant has to go along the shelf. Is this the sword? No, this is a shield. Is *this* the sword? In the worst case he looks at all hundred things.
+
+A vector is wonderful if we know the *number* of an element. But here we know its *name*.
+
+This is the beginning of a new chapter. We have learned how to build our own types, and now we look at the treasures that others have built for us. In this article, we meet the other containers of the standard library. With each of them, some task that was tiresome becomes very easy.
+
+## Looking Things Up By Name: map
+
+A `std::map` stores pairs. Each pair consists of a *key*, by which we look something up, and a *value*, which belongs to it. In our shop, the key is the name, and the value is the price:
+
+```cpp
+#include <map>
+#include <print>
+#include <string>
+
+int main()
+{
+    std::map<std::string, int> prices {
+        {"sword", 45},
+        {"potion", 9},
+        {"shield", 20},
+    };
+
+    prices["torch"] = 2;
+    prices["sword"] = 40;
+
+    std::println("A potion costs {} silver.", prices.at("potion"));
+
+    for (const auto &[thing, price] : prices)
+    {
+        std::println("{:<8}{:>4}", thing, price);
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+A potion costs 9 silver.
+potion     9
+shield    20
+sword     40
+torch      2
+```
+
+Between the angle brackets, we write the type of the keys and the type of the values. Then we can use a map nearly like a vector, only that there is a name in the brackets instead of a number.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aNameInsteadOfANumberStill.src} />
+  <img
+    src={aNameInsteadOfANumber.src}
+    alt="On the left a vector with four things and their prices. A frame goes through all of them until it finds the sword at the end. On the right a map with the same things, and a key goes directly to the sword"
+    width={aNameInsteadOfANumber.width}
+    height={aNameInsteadOfANumber.height}
+  />
+</picture>
+
+*Figure. The merchant with a vector and with a map.*
+
+- `prices["torch"] = 2;` adds something new. If the key is already there, its value is changed, as for the sword. Every key exists only once.
+- `prices.at("potion")` gives us the value. If the key doesn't exist, the program stops with an error, as with a vector.
+- In the loop, each element is a pair. With the structured binding from [](post:cpp-15), we take it apart into `thing` and `price`.
+
+Have you noticed that the output is in alphabetical order? A map keeps its keys sorted, no matter in which order we put them in.
+
+There is also `prices.contains("lamp")`, which tells us whether a key exists, and `prices.erase("shield")`, which takes it out.
+
+### A Question That Changes The Map
+
+There is a famous trap here. The merchant makes a typing error:
+
+```cpp
+#include <map>
+#include <print>
+#include <string>
+
+int main()
+{
+    std::map<std::string, int> prices {{"sword", 45}, {"shield", 20}};
+
+    std::println("{} things", prices.size());
+    std::println("{} silver", prices["shild"]); // a typing error!
+    std::println("{} things", prices.size());
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+2 things
+0 silver
+3 things
+```
+
+We have only asked for a price, and suddenly there is one thing more in the shop! If the brackets don't find a key, they *create* it, with an empty value.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aQuestionThatChangesTheMapStill.src} />
+  <img
+    src={aQuestionThatChangesTheMap.src}
+    alt="A map with shield and sword. Somebody asks for shild, and a third entry with this name and the value 0 appears. The size changes from 2 to 3"
+    width={aQuestionThatChangesTheMap.width}
+    height={aQuestionThatChangesTheMap.height}
+  />
+</picture>
+
+*Figure. The brackets create what they do not find.*
+
+So use the brackets if you want to write something, and `at` or `contains` if you only want to look. For a `const` map, the compiler doesn't even allow the brackets, because they could change it.
+
+### The Trap Can Be Useful
+
+The same behaviour makes counting very short. How many monsters of each kind has the hero defeated?
+
+```cpp
+std::map<std::string, int> count {};
+for (const std::string &name : defeated)
+{
+    ++count[name];
+}
+```
+
+When a name appears for the first time, the brackets create it with the value 0, and `++` turns this into 1. Every further time it goes up by one. With the list `Troll, Ghost, Troll, Dragon, Troll, Ghost` we get
+
+```text
+Dragon: 1
+Ghost: 2
+Troll: 3
+```
+
+Remember this pattern. You will need it again and again.
+
+## How Does It Find Things So Fast?
+
+A map with a million names finds one of them in about 20 steps. How is this possible?
+
+It plays the old game of guessing a number. It doesn't keep its keys in a row, but in a *tree*. At each place there is one key. Everything that comes before it in the alphabet is on the left, and everything that comes after it is on the right.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={leftOrRightStill.src} />
+  <img
+    src={leftOrRight.src}
+    alt="A tree with seven words and mirror at the top. The search for potion goes to the right to sword and then to the left to potion"
+    width={leftOrRight.width}
+    height={leftOrRight.height}
+  />
+</picture>
+
+*Figure. Three questions for seven words.*
+
+With every question, we throw away one half of what is left. From a million, there are 500000 left, then 250000, and after 20 questions there is only one. A vector would have to look at 500000 names on average.
+
+This is why the keys must have an order. Numbers and texts have one. For our own types, we need the operator `<`, and we know since [](post:cpp-18) how to get it for free:
+
+```cpp
+#include <compare>
+#include <map>
+#include <print>
+#include <string>
+
+struct Position
+{
+    int row {0};
+    int column {0};
+
+    auto operator<=>(const Position &other) const = default;
+};
+
+int main()
+{
+    std::map<Position, std::string> things {};
+    things[{3, 7}] = "chest";
+    things[{1, 2}] = "key";
+
+    const Position hero {3, 7};
+    if (things.contains(hero))
+    {
+        std::println("You find a {}.", things.at(hero));
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+You find a chest.
+```
+
+So a map can also be a real map! Each place in the dungeon can have something on it, and the empty places don't need any space at all. Without the spaceship operator, we get a long and frightening error message. Look for the words `no match for 'operator<'` in it.
+
+### Even Faster: unordered_map
+
+There is a relative with the name `std::unordered_map`. It calculates a number directly from the key, called a *hash*, and this number says in which drawer the value is. So it usually needs only one step, no matter how many keys there are.
+
+The drawers are in no particular order, however, so you never know in which order a loop goes through them. And for your own types as keys, there is a little more work to do.
+
+Take `std::map` first. If it is really too slow one day, change the type to `std::unordered_map`. The rest of the program can usually stay as it is.
+
+## Has He Been Here Before? set
+
+Sometimes we only want to know whether something is there. There are keys, but no values. This is a `std::set`:
+
+```cpp
+#include <print>
+#include <set>
+#include <string>
+#include <vector>
+
+int main()
+{
+    const std::vector<std::string> way {"Hall", "Cave", "Hall", "Cellar", "Cave"};
+    std::set<std::string> visited {};
+
+    for (const std::string &room : way)
+    {
+        if (visited.contains(room))
+        {
+            std::println("{}: I have been here before.", room);
+            continue;
+        }
+
+        visited.insert(room);
+        std::println("{}: a new room!", room);
+    }
+
+    std::println("{} rooms", visited.size());
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Hall: a new room!
+Cave: a new room!
+Hall: I have been here before.
+Cellar: a new room!
+Cave: I have been here before.
+3 rooms
+```
+
+A set is like a set in mathematics: each element is in it once or not at all. If we insert something twice, nothing happens the second time. Like a map, it is sorted and fast, and there is a `std::unordered_set`, too.
+
+A set is also the easiest way to get rid of duplicates. Put everything in, and take it out again.
+
+## Who Is Next? queue
+
+In many games, everybody has his turn, one after the other. Whoever has had his turn goes back to the end of the line. This is a *queue*, as at the baker's:
+
+```cpp
+#include <print>
+#include <queue>
+#include <string>
+
+int main()
+{
+    std::queue<std::string> turns {};
+    turns.push("Knight");
+    turns.push("Troll");
+    turns.push("Wizard");
+
+    for (int i {0}; i < 5; ++i)
+    {
+        const std::string name {turns.front()};
+        turns.pop();
+
+        std::println("It's your turn, {}!", name);
+        turns.push(name); // back to the end of the line
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+It's your turn, Knight!
+It's your turn, Troll!
+It's your turn, Wizard!
+It's your turn, Knight!
+It's your turn, Troll!
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whoIsNextStill.src} />
+  <img
+    src={whoIsNext.src}
+    alt="A knight, a troll and a wizard stand in a line. The first one has his turn and goes back to the end, and all the others move up by one place"
+    width={whoIsNext.width}
+    height={whoIsNext.height}
+  />
+</picture>
+
+*Figure. A line for the next turn.*
+
+`push` puts somebody at the end, `front` shows us who is first, and `pop` takes him out. More isn't possible, and this is on purpose. We can't look into the middle, and nobody can jump the queue.
+
+There are two relatives that work in the same way:
+
+- With a `std::stack`, the last one to come is the first one to go, like our stack of plates. It is good for undoing something: the last step first.
+- With a `std::priority_queue`, the *largest* element is always at the front. So the most dangerous monster could have its turn first.
+
+## A Window Into A Text: string_view
+
+One more helper is not a container, but it fits in here. In [](post:cpp-8) we cut the command `take golden sword` into pieces. Each call of `substr` makes a new text and copies the characters. If we only want to *look* at a piece, this is unnecessary:
+
+```cpp
+#include <print>
+#include <string>
+#include <string_view>
+
+std::string_view firstWord(std::string_view text)
+{
+    return text.substr(0, text.find(' '));
+}
+
+int main()
+{
+    const std::string command {"take golden sword"};
+
+    std::println("{}", firstWord(command));
+    std::println("{}", firstWord("open the door"));
+    std::println("[{}]", firstWord("jump"));
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+take
+open
+[jump]
+```
+
+A `std::string_view` is a window into a text that belongs to somebody else. It only knows where the piece begins and how long it is.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aWindowIntoATextStill.src} />
+  <img
+    src={aWindowIntoAText.src}
+    alt="The text take golden sword. A frame with the name string_view shows the word take, then golden, then sword"
+    width={aWindowIntoAText.width}
+    height={aWindowIntoAText.height}
+  />
+</picture>
+
+*Figure. The text stays where it is.*
+
+It is the same idea as `std::span` from [](post:cpp-13), only for texts. As a parameter, it is even better than `const std::string &`, because it also accepts a text such as `"open the door"` without making a string out of it first.
+
+But a window needs a wall. When the text dies, the window looks into nothing:
+
+```cpp
+std::string_view name {std::string {"Claire"}}; // the string dies at once!
+```
+
+This compiles, often without any warning. So use `std::string_view` for parameters, and `std::string` for everything that you want to keep.
+
+## Which One Should We Take?
+
+| We want to ... | Container |
+|:--|:--|
+| store things in a row | `std::vector` |
+| store a fixed number of things | `std::array` |
+| look something up by a key | `std::map` or `std::unordered_map` |
+| know whether something is there | `std::set` or `std::unordered_set` |
+| work in the order of arrival | `std::queue` |
+| take the last one first | `std::stack` |
+| take the largest one first | `std::priority_queue` |
+
+There are a few more, for example `std::list`, in which each element knows its neighbours, and `std::deque`, which can grow at both ends. You will rarely need them.
+
+If you aren't sure, take a vector. It has everything in one row, and computers love this. For twenty things, searching in a vector is often even faster than a map.
+
+## Putting Everything Together
+
+Our hero sits in a cell and wants to get to the gate. The dungeon has eight rooms with doors between them. Which is the *shortest* way?
+
+Here is a beautiful idea. We open a tap at the gate and let water run through the dungeon. First it reaches the rooms next to the gate, then the rooms next to those, and so on. In each room we write down where the water came from. Then the hero only has to follow the water back to its source.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={waterRunsThroughTheDungeonStill.src} />
+  <img
+    src={waterRunsThroughTheDungeon.src}
+    alt="A dungeon with eight rooms. Beginning at the gate, the rooms are coloured one after the other and get the numbers 0 to 4. Then the hero walks from the cell through the corridor, the kitchen and the cellar to the gate"
+    width={waterRunsThroughTheDungeon.width}
+    height={waterRunsThroughTheDungeon.height}
+  />
+</picture>
+
+*Figure. First the water runs, and then the hero walks.*
+
+For this we need nearly everything from this article: a map for the doors, a queue for the rooms that the water has reached, and another map for the notes on the walls.
+
+```cpp
+#include <map>
+#include <print>
+#include <queue>
+#include <string>
+#include <vector>
+
+using Dungeon = std::map<std::string, std::vector<std::string>>;
+using Notes = std::map<std::string, std::string>;
+
+// The note in each room says in which room we have to go next.
+Notes findWays(const Dungeon &doors, const std::string &goal)
+{
+    Notes nextRoom {{goal, goal}};
+    std::queue<std::string> waiting {};
+    waiting.push(goal);
+
+    while (!waiting.empty())
+    {
+        const std::string room {waiting.front()};
+        waiting.pop();
+
+        for (const std::string &neighbour : doors.at(room))
+        {
+            if (!nextRoom.contains(neighbour))
+            {
+                nextRoom[neighbour] = room;
+                waiting.push(neighbour);
+            }
+        }
+    }
+
+    return nextRoom;
+}
+
+int main()
+{
+    const Dungeon doors {
+        {"Cell", {"Corridor"}},
+        {"Corridor", {"Cell", "Library", "Kitchen"}},
+        {"Library", {"Corridor", "Tower"}},
+        {"Tower", {"Library", "Bridge"}},
+        {"Bridge", {"Tower", "Gate"}},
+        {"Kitchen", {"Corridor", "Cellar"}},
+        {"Cellar", {"Kitchen", "Gate"}},
+        {"Gate", {"Bridge", "Cellar"}},
+    };
+
+    const Notes nextRoom {findWays(doors, "Gate")};
+
+    std::string room {"Cell"};
+    std::print("{}", room);
+    while (room != "Gate")
+    {
+        room = nextRoom.at(room);
+        std::print(" -> {}", room);
+    }
+    std::println("");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Cell -> Corridor -> Kitchen -> Cellar -> Gate
+```
+
+Why is this really the shortest way? Because of the queue! The rooms wait in the order in which the water has reached them. So all rooms at distance 1 have their turn before those at distance 2, and those before the ones at distance 3. When a room gets its note, there can't be a shorter way.
+
+And `nextRoom.contains(neighbour)` makes sure that the water doesn't run back. Without this line, it would go round in circles for ever.
+
+This method is called *breadth-first search*. Whenever a monster in a game runs around a wall to get you, something like this is at work. And we didn't only find the way from the cell. The map tells us the way to the gate from *every* room.
+
+## A Few Things To Remember
+
+- A map has keys and values, and each key exists only once.
+- `map[key]` creates what it doesn't find. Use `at` or `contains` for looking.
+- Your own types need an order, so that they can be keys in a map.
+- A set answers the question whether something is there.
+- A `std::string_view` must not live longer than its text.
+- If you aren't sure, take a vector.
+
+## Summary
+
+In this article, we met new containers:
+
+- `std::map` finds a value by its key, and its keys are always sorted.
+- `std::unordered_map` is usually faster, but it has no order.
+- `std::set` contains each element at most once.
+- `std::queue`, `std::stack` and `std::priority_queue` decide who comes next.
+- `std::string_view` looks at a piece of text without copying it.
+- With a queue and two maps, we can find the shortest way through a dungeon.
+
+## Outlook
+
+We go through a vector, a map and a set with the same `for` loop. But a vector is a row, and a map is a tree. How does the loop know where to go next?
+
+The answer is a small guide that every container brings along. In [](post:cpp-24) we get to know it. It is called an *iterator*.
+
+## Exercises
+
+:::exercise
+Write a small dictionary. The program asks for a word and prints its translation. What does it say if it doesn't know the word?
+:::
+
+:::exercise
+Count how often each letter appears in a text that the user types in. Which type do the keys have? Print only the letters that appear at least twice.
+:::
+
+:::exercise
+The hero has a backpack of the type `std::map<std::string, int>`, which says how many of each thing he has. Write the functions `add` and `use`. When the last potion has been drunk, the word "potion" should disappear from the backpack.
+:::
+
+:::exercise
+What does this program print? Think about the brackets.
+
+```cpp
+std::map<std::string, int> gold {{"knight", 50}};
+if (gold["wizard"] == 0)
+{
+    std::println("The wizard is poor.");
+}
+std::println("{}", gold.size());
+```
+:::
+
+:::exercise
+Somebody types numbers until he types 0. Print how many *different* numbers there were. Which container do you take?
+:::
+
+:::exercise
+A text contains round, square and curly brackets. Write a function that says whether they fit together. For example, `([]{})` is right, and `([)]` is wrong. (*Hint*: a `std::stack` helps you to remember what is still open.)
+:::
+
+:::exercise
+Extend our search for the way. (a) Print also how many steps it is. (b) What happens if there is no way from the cell to the gate? Repair it. (c) The door between the kitchen and the cellar is locked now. Which way does the hero take?
+:::

@@ -131,7 +131,7 @@ export const chapters: Record<string, Chapter[]> = {
     {
       title: "The Standard Library",
       description: "What has already been written for us?",
-      from: "cpp-24",
+      from: "cpp-23",
     },
     {
       title: "Building Real Programs",
