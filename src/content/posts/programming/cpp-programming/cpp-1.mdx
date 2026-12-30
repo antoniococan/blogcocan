@@ -1,0 +1,203 @@
+---
+title: "C++ Programming - 1"
+subtitle: "The Simplest Program"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-08T21:18:00+02:00
+modDatetime: 2026-12-30T04:15:00+02:00
+description: "Introducing the simplest C++ program."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import startAndReturn from "./cpp-1-figures/start-and-return-moving.svg";
+import startAndReturnStill from "./cpp-1-figures/start-and-return.svg";
+
+## Introduction
+
+C++ is a powerful, general-purpose programming language that combines high performance with modern programming features. It is widely used in systems programming, game development, embedded systems, desktop applications, and many other areas of software development.
+
+When learning a new programming language, one of the best ways to get started is by writing the simplest possible program.
+
+In this first article, we will explore the structure of a minimal C++ program and gradually enhance it to display a message in the console.
+
+## The Simplest C++ Program
+
+The following is the simplest C++ program:
+
+```cpp
+int main()
+{
+    return 0;
+}
+```
+
+Although this program does not produce any visible output, it is a complete C++ program.
+
+Let's take a closer look at its components.
+
+Every C++ program must have an entry point. This entry point is the `main()` function. When we start a program, the operating system loads it, and after a few preparations the `main()` function is called. When `main()` is finished, a number goes back to the system.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={startAndReturnStill.src} />
+  <img
+    src={startAndReturn.src}
+    alt="On the left a terminal with the command ./main, on the right the function main. The word start goes from the terminal to the function, and then the number 0 comes back"
+    width={startAndReturn.width}
+    height={startAndReturn.height}
+  />
+</picture>
+
+*Figure. The system starts our program and gets a number back.*
+
+The `int` keyword specifies that the function returns an integer value.
+
+The statement `return 0;` ends the execution of the `main()` function and returns the value 0 to the operating system. By convention, returning 0 indicates that the program completed successfully.
+
+In modern C++, explicitly writing `return 0;` in `main()` is optional because reaching the end of main() implicitly returns 0. Nevertheless, including it makes the program's intention clear.
+
+We can even see this number. After running a program, the terminal keeps it in the variable `$?`:
+
+```bash
+./main
+echo $?
+# 0
+```
+
+If you write `return 1;` instead, compile and run again, then you will see `1`. By convention, every number other than 0 means that something went wrong.
+
+## Braces, Semicolons And Spaces
+
+Three small things in this program appear in all C++ code.
+
+- **Braces** `{ }` mark where something begins and ends. Everything between them belongs to `main()`. We call this a *block*.
+- **Semicolons** `;` end a statement, like the full stop at the end of a sentence. There is no semicolon after `int main()` or after the closing brace of `main()`.
+- **Spaces and line breaks** don't matter to the compiler. The following is exactly the same program:
+
+```cpp
+int main(){return 0;}
+```
+
+But they matter to us! We write one statement per line and indent everything inside a block by four spaces, so that we can see at a glance what belongs together.
+
+C++ also distinguishes between upper and lower case. `main` and `Main` are two different names, and a program without `main` is not complete.
+
+## Comments
+
+When writing code, we often want to add explanations to make it easier to understand.
+
+For this purpose, C++ provides *comments*.
+
+Comments are notes written directly in the source code. They are ignored by the compiler and do not affect the program's execution.
+
+C++ supports two types of comments.
+
+### Single-Line Comments
+
+A single-line comment begins with two forward slashes `//`.
+
+Everything written after `//` on that line is treated as a comment. For instance
+
+```cpp
+// This is a single-line comment.
+
+int main()
+{
+    // The program starts executing here.
+    return 0; // Successful program termination.
+}
+```
+
+Single-line comments are useful for short explanations or notes next to instructions.
+
+### Multi-Line Comments
+
+When we want to write a comment that spans multiple lines, we can use `/* */`.
+
+Everything between these two markers is treated as a comment. For instance
+
+```cpp
+/*
+    This is a multi-line comment.
+
+    We can write several lines of explanations
+    without having to start each line with //.
+*/
+
+int main()
+{
+    return 0;
+}
+```
+
+Multi-line comments are useful when we need to provide longer explanations.
+
+### When To Use Comments
+
+Comments can help us understand what a particular piece of code does and why it was written in a certain way.
+
+However, we should avoid adding unnecessary comments that simply repeat what the code already says.
+
+A good rule is to write code that is easy to understand and use comments when additional explanation is genuinely helpful.
+
+Here is an example. The first comment only repeats the code. The second one tells us something that we could not know otherwise:
+
+```cpp
+return 1; // return 1
+
+return 1; // 1 means that the input file was not found
+```
+
+Comments are also useful for switching off a line for a moment. We put `//` in front of it and can bring it back at any time.
+
+## Summary
+
+In this article, we explored the simplest possible C++ program and introduced the `main()` function, the `return` statement, blocks, and comments.
+
+We learned that:
+
+- Every C++ program starts its execution from `main()`.
+
+- The `int` return type indicates that `main()` returns an integer.
+
+- Returning 0 indicates successful program termination.
+
+- Braces mark a block, and semicolons end a statement.
+
+- Spaces and line breaks don't matter to the compiler, but they make our code readable.
+
+- Comments allow us to document our code.
+
+- C++ supports single-line `//` and multi-line `/* */` comments.
+
+This is our starting point for learning modern C++.
+
+## Exercises
+
+:::exercise
+Write a program that returns `42`, and check the number with `echo $?`.
+:::
+
+:::exercise
+What happens if you return `256`? And `257`? (On Linux and macOS, only one byte of the number is kept.)
+:::
+
+:::exercise
+Which of these programs compile? Guess first, and then try.
+
+1. `int main() { }`
+2. `int main() { return 0 }`
+3. `int main() { return 0;; }`
+4. `int Main() { return 0; }`
+:::
+
+:::exercise
+Can you put a multi-line comment inside another multi-line comment? Try it and read the message of the compiler.
+:::
+
+## Outlook
+
+In [](post:cpp-2), we will extend this program to print our first message to the console using `std::println()`.
+

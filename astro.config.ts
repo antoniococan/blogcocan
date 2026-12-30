@@ -30,9 +30,26 @@ import {
 } from "./src/utils/rehypeInlineToc";
 import config from "./astro-paper.config";
 
+// The folder of the C++ series was once called "cpp-pogramming". The old
+// addresses lead to the new ones.
+const oldCpp = "/posts/programming/cpp-pogramming";
+const newCpp = "/blogcocan/posts/programming/cpp-programming";
+const redirects = {
+  [`${oldCpp}/cpp-0`]: `${newCpp}/cpp-0/`,
+  [`${oldCpp}/cpp-1`]: `${newCpp}/cpp-1/`,
+  [`${oldCpp}/cpp-2`]: `${newCpp}/cpp-2/`,
+  [`${oldCpp}/cpp-3`]: `${newCpp}/cpp-3/`,
+  [`${oldCpp}/cpp-4`]: `${newCpp}/cpp-4/`,
+  [`${oldCpp}/cpp-vectors`]: `${newCpp}/cpp-8/`,
+  [`${oldCpp}/cpp-iterators`]: `${newCpp}/cpp-24/`,
+  "/topics/programming/cpp-pogramming":
+    "/blogcocan/topics/programming/cpp-programming/",
+};
+
 export default defineConfig({
   site: config.site.url,
   base: "/blogcocan",
+  redirects,
   integrations: [
     mermaid({
       theme: "default",

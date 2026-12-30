@@ -18,7 +18,7 @@ type MutableTopic = {
 const customNames: Record<string, string> = {
   ai: "Artificial Intelligence",
   cpp: "C++",
-  "cpp-pogramming": "C++ Programming",
+  "cpp-programming": "C++ Programming",
   "geometers-laboratory": "The Geometer’s Laboratory",
   "intro-algebraic-geometry": "Introduction to Algebraic Geometry",
   opengl: "OpenGL",
