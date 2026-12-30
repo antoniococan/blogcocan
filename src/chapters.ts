@@ -96,6 +96,7 @@ export const chapters: Record<string, Chapter[]> = {
     {
       title: "Object-Oriented Programming",
       description: "How do we make our own types?",
+      from: "cpp-15",
     },
     {
       title: "The Standard Library",

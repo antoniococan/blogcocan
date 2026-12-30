@@ -1,0 +1,586 @@
+---
+title: "C++ Programming - 15"
+subtitle: "Structs and Enums"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-30T19:36:00+02:00
+description: "Making our own types in C++: structs that keep values together, and enum classes for a fixed choice."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import theForgottenGhost from "./cpp-15-figures/the-forgotten-ghost-moving.svg";
+import theForgottenGhostStill from "./cpp-15-figures/the-forgotten-ghost.svg";
+import whereIsTheGame from "./cpp-15-figures/where-is-the-game-moving.svg";
+import whereIsTheGameStill from "./cpp-15-figures/where-is-the-game.svg";
+import oneTypeManyEnemies from "./cpp-15-figures/one-type-many-enemies-moving.svg";
+import oneTypeManyEnemiesStill from "./cpp-15-figures/one-type-many-enemies.svg";
+import aPageForTheDragon from "./cpp-15-figures/a-page-for-the-dragon-moving.svg";
+import aPageForTheDragonStill from "./cpp-15-figures/a-page-for-the-dragon.svg";
+
+## Introduction
+
+For fourteen parts, our dragon was a number. We had its health in one variable, its armour in another, and its attack in a third. This worked, because there was only one dragon.
+
+Now imagine a dungeon with twenty enemies. Do we want `dragonHealth`, `trollHealth`, `ghostHealth`, and the same again for the armour and the attack? And a function for a battle, does it need eight parameters?
+
+What we want to say is simply: *here is an enemy*. C++ doesn't know what an enemy is. But we can teach it!
+
+This is the beginning of a new chapter. From now on, we don't only use the types that others have made, we build our own. In this article, we start with the two simplest ways: a *struct* keeps values together, and an *enum class* is a choice between a few possibilities.
+
+## A Page In The Book Of Monsters
+
+Every adventurer knows the book of monsters. Each monster has its page, and each page has the same lines: name, health, armour, attack. A `struct` describes such an empty page:
+
+```cpp
+struct Enemy
+{
+    std::string name {};
+    int health {0};
+    int armour {10};
+    int attack {1};
+};
+```
+
+This is not a variable yet. It's a new *type* with the name `Enemy`, and we can use it like `int` or `std::string`. The variables inside it are called its *members*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aPageForTheDragonStill.src} />
+  <img
+    src={aPageForTheDragon.src}
+    alt="Four loose variables, dragonName, dragonHealth, dragonArmour and dragonAttack. Their values fly one by one to a page with a picture of the dragon, and at the end the page is complete"
+    width={aPageForTheDragon.width}
+    height={aPageForTheDragon.height}
+  />
+</picture>
+
+*Figure. Everything that belongs to the dragon is on one page.*
+
+Note the semicolon after the closing brace. Everybody forgets it sometimes, and the compiler says
+
+```text
+error: expected ';' after struct definition
+```
+
+Now we can create enemies:
+
+```cpp
+#include <print>
+#include <string>
+
+struct Enemy
+{
+    std::string name {};
+    int health {0};
+    int armour {10};
+    int attack {1};
+};
+
+int main()
+{
+    Enemy dragon {"Dragon", 50, 14, 6};
+    Enemy troll {.name = "Troll", .health = 30, .attack = 4};
+
+    dragon.health -= 8;
+
+    std::println("{}: {} health", dragon.name, dragon.health);
+    std::println("{}: {} health, {} armour", troll.name, troll.health, troll.armour);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Dragon: 42 health
+Troll: 30 health, 10 armour
+```
+
+- With the dot we get to a member: `dragon.health` is the health of the dragon.
+- `Enemy dragon {"Dragon", 50, 14, 6};` fills the lines from top to bottom.
+- `.name = "Troll"` names the member. This is easier to read, and we can leave some out. The troll didn't get an armour, so it has the 10 from the empty page. The order must be the same as in the struct.
+
+### One Type, Many Enemies
+
+The page is empty, but we can fill it as often as we like. Each enemy has its own values, and they don't disturb each other.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneTypeManyEnemiesStill.src} />
+  <img
+    src={oneTypeManyEnemies.src}
+    alt="A shield with the name Enemy. Three filled pages come out of it, for a dragon with 50 health, a troll with 30 and a ghost with 12"
+    width={oneTypeManyEnemies.width}
+    height={oneTypeManyEnemies.height}
+  />
+</picture>
+
+*Figure. The type is the plan, and the enemies are made from it.*
+
+The type is the plan, and `dragon` and `troll` are *objects* of this type. This is one of the most important ideas of this chapter: *one* type, *many* objects.
+
+### Names For Types
+
+We write our own types with a capital letter, `Enemy`, and variables with a small one, `enemy`. So one sees at once which is which, and even a line such as `Enemy enemy {};` is easy to read.
+
+## Working With Structs
+
+A struct behaves like any other type.
+
+**We can copy it.** The copy has all the values, and it's independent of the original:
+
+```cpp
+Enemy twin {dragon};
+twin.health = 1; // the dragon doesn't notice anything
+```
+
+**We can put it into a vector.** Finally we have a real horde:
+
+```cpp
+std::vector<Enemy> enemies {
+    {"Dragon", 50, 14, 6},
+    {"Troll", 30, 10, 4},
+    {"Ghost", 12, 16, 3},
+};
+```
+
+**We can give it to a function**, and here everything from the last chapter helps us. A function that only looks takes a `const` reference, and a function that changes something takes a reference:
+
+```cpp
+#include <print>
+#include <string>
+
+struct Enemy
+{
+    std::string name {};
+    int health {0};
+    int armour {10};
+    int attack {1};
+};
+
+void print(const Enemy &enemy)
+{
+    std::println("{:<8} health {:>3}   armour {:>3}", enemy.name, enemy.health, enemy.armour);
+}
+
+void hit(Enemy &enemy, int roll, int damage)
+{
+    if (roll >= enemy.armour)
+    {
+        enemy.health -= damage;
+    }
+}
+
+int main()
+{
+    Enemy dragon {"Dragon", 50, 14, 6};
+
+    hit(dragon, 17, 8);
+    hit(dragon, 9, 8);
+    print(dragon);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Dragon   health  42   armour  14
+```
+
+Look at `hit(dragon, 17, 8)`. We say whom we hit, and the function finds the armour itself. If enemies get a new member one day, for example a speed, this function doesn't have to change at all.
+
+We need the function `print`, because `std::println("{}", dragon)` doesn't compile. How should C++ know what a page looks like?
+
+**We can use a pointer.** Then we need the arrow from [](post:cpp-12): if `target` is an `Enemy *`, we write `target->health`.
+
+### Giving Back Several Values
+
+A function can only return *one* value. But this value may be a struct! This is often nicer than several references:
+
+```cpp
+struct Position
+{
+    int row {0};
+    int column {0};
+};
+
+Position step(Position position, char key)
+{
+    switch (key)
+    {
+    case 'w':
+        --position.row;
+        break;
+    case 's':
+        ++position.row;
+        break;
+    case 'a':
+        --position.column;
+        break;
+    case 'd':
+        ++position.column;
+        break;
+    }
+
+    return position;
+}
+```
+
+A `Position` consists of two numbers only, so we simply pass it by value.
+
+If we need the two numbers in separate variables, we can unpack them in one line. This is called a *structured binding*:
+
+```cpp
+auto [row, column] {step(Position {1, 1}, 'd')}; // row is 1, column is 2
+```
+
+The word `auto` means that the compiler finds out the types itself.
+
+### Structs Inside Structs
+
+A member can be a struct as well. An enemy stands somewhere in the dungeon:
+
+```cpp
+struct Enemy
+{
+    std::string name {};
+    int health {0};
+    Position position {};
+};
+```
+
+Then `dragon.position.row` is the row in which the dragon stands. In this way we build large things out of small ones.
+
+## A Choice Between A Few Possibilities
+
+Every game is always in some *state*. We are in the main menu, or we are playing, or the game is paused, or it is over. How can we store this?
+
+The first idea is a number:
+
+```cpp
+int state {2}; // 0 menu, 1 playing, 2 paused, 3 game over
+```
+
+After a week, nobody remembers what 2 means. And what is `state = 17`? Nothing stops us from writing it.
+
+The second idea is a text, `"paused"`. But then `"Paused"` and `"puased"` are different states, and the compiler doesn't notice any typing error.
+
+What we want is a type that has *exactly* these four values. This is an `enum class`:
+
+```cpp
+enum class GameState
+{
+    MainMenu,
+    Playing,
+    Paused,
+    GameOver,
+};
+
+GameState state {GameState::MainMenu};
+```
+
+The name comes from *enumeration*, because we list all the values. Now `state` can only be one of these four, and we read `GameState::Paused` without any comment. With a typing error, the program doesn't compile.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whereIsTheGameStill.src} />
+  <img
+    src={whereIsTheGame.src}
+    alt="Four boxes: MainMenu, Playing, Paused and GameOver, with arrows between them. A frame moves from the menu to the game, to the pause, back to the game, to the end, and back to the menu"
+    width={whereIsTheGame.width}
+    height={whereIsTheGame.height}
+  />
+</picture>
+
+*Figure. The states of a game and the ways between them.*
+
+This way of thinking is called a *state machine*, and it is used in almost every game: for the game itself, for an enemy that is asleep, on guard or attacking, or for a door that is open, closed or locked.
+
+### The Best Friend Of switch
+
+An `enum class` and a `switch` belong together. How much gold do we find when we defeat an enemy?
+
+```cpp
+enum class EnemyKind
+{
+    Dragon,
+    Troll,
+};
+
+int goldFor(EnemyKind kind)
+{
+    switch (kind)
+    {
+    case EnemyKind::Dragon:
+        return 500;
+    case EnemyKind::Troll:
+        return 20;
+    }
+
+    return 0;
+}
+```
+
+Some weeks later we add a third kind, `Ghost`, and we forget this function. What happens?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theForgottenGhostStill.src} />
+  <img
+    src={theForgottenGhost.src}
+    alt="A knight, who is the compiler, stands in front of the doors case Dragon and case Troll. The dragon and the troll go through their doors. For the ghost there is no door, and the knight says that we have forgotten it"
+    width={theForgottenGhost.width}
+    height={theForgottenGhost.height}
+  />
+</picture>
+
+*Figure. No case may be missing.*
+
+The compiler warns us:
+
+```text
+warning: enumeration value 'Ghost' not handled in switch [-Wswitch]
+```
+
+This is wonderful! In a large program there may be ten such functions, and the compiler finds them all for us. But it only works if we don't write a `default`. With `default`, we would say that we have thought of everything else already.
+
+### Printing A Value
+
+`std::println` can't print an `enum class`. We write a small function that gives each value its name:
+
+```cpp
+std::string nameOf(GameState state)
+{
+    switch (state)
+    {
+    case GameState::MainMenu:
+        return "main menu";
+    case GameState::Playing:
+        return "playing";
+    case GameState::Paused:
+        return "paused";
+    case GameState::GameOver:
+        return "game over";
+    }
+
+    return "unknown";
+}
+```
+
+Inside of the computer the values are numbers after all: the first one is 0, the next one is 1, and so on. If we really need the number, we have to ask for it, with `static_cast<int>(state)`, or with `std::to_underlying(state)` from the header `<utility>`.
+
+### The Old enum
+
+In older programs you will see `enum` without the word `class`:
+
+```cpp
+enum Monster { Dragon, Troll, Ghost };
+```
+
+It has two weaknesses. First, the names are not kept together. We write `Dragon` and not `Monster::Dragon`, so no other enum nearby can have a `Dragon`:
+
+```cpp
+enum Boat { Dragon, Canoe }; // error: 'Dragon' conflicts with a previous declaration
+```
+
+Second, the values turn into numbers without being asked. This nonsense compiles, and the result is 31:
+
+```cpp
+int health {30 + Troll};
+```
+
+With an `enum class`, both are impossible. So we always take `enum class`.
+
+## How We Write Names
+
+In this series we use these rules:
+
+| What | How | Example |
+|:--|:--|:--|
+| variables and functions | small first letter | `dragonHealth`, `goldFor` |
+| our own types | capital first letter | `Enemy`, `GameState` |
+| values of an `enum class` | capital first letter | `GameState::MainMenu` |
+| members of a struct | like variables | `enemy.health` |
+| files | small letters and hyphens | `main-menu.hpp` |
+
+Other projects have other rules. If you work on an existing program, follow the rules you find there. It's more important that a program looks the same everywhere than which rules it has.
+
+## Putting Everything Together
+
+Let's build a small game with a menu, a pause and an end. Everything that belongs to the game is in one struct, `Game`. For each key, the function `update` looks at the state and decides what to do:
+
+```cpp
+#include <print>
+#include <string>
+
+struct Fighter
+{
+    std::string name {};
+    int health {0};
+    int attack {1};
+};
+
+enum class GameState
+{
+    MainMenu,
+    Playing,
+    Paused,
+    GameOver,
+};
+
+struct Game
+{
+    GameState state {GameState::MainMenu};
+    Fighter hero {};
+    Fighter dragon {};
+};
+
+void startBattle(Game &game)
+{
+    game.hero = {"Hero", 12, 8};
+    game.dragon = {"Dragon", 20, 6};
+    game.state = GameState::Playing;
+    std::println("A dragon appears!");
+}
+
+void fightOneRound(Game &game)
+{
+    game.dragon.health -= game.hero.attack;
+    if (game.dragon.health > 0)
+    {
+        game.hero.health -= game.dragon.attack;
+    }
+
+    std::println("Hero {}, dragon {}", game.hero.health, game.dragon.health);
+
+    if (game.hero.health <= 0 || game.dragon.health <= 0)
+    {
+        game.state = GameState::GameOver;
+        std::println("Game over. {} wins.", game.hero.health > 0 ? "The hero" : "The dragon");
+    }
+}
+
+void update(Game &game, char key)
+{
+    switch (game.state)
+    {
+    case GameState::MainMenu:
+        if (key == 's')
+        {
+            startBattle(game);
+        }
+        break;
+    case GameState::Playing:
+        if (key == 'a')
+        {
+            fightOneRound(game);
+        }
+        else if (key == 'p')
+        {
+            game.state = GameState::Paused;
+            std::println("Time for a cup of tea.");
+        }
+        break;
+    case GameState::Paused:
+        if (key == 'p')
+        {
+            game.state = GameState::Playing;
+            std::println("Back to the battle!");
+        }
+        break;
+    case GameState::GameOver:
+        if (key == 's')
+        {
+            game.state = GameState::MainMenu;
+            std::println("Welcome back to the main menu.");
+        }
+        break;
+    }
+}
+
+int main()
+{
+    const std::string keys {"sapaapas"};
+    Game game {};
+
+    for (char key : keys)
+    {
+        update(game, key);
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+A dragon appears!
+Hero 6, dragon 12
+Time for a cup of tea.
+Back to the battle!
+Hero 0, dragon 4
+Game over. The dragon wins.
+Welcome back to the main menu.
+```
+
+The same key can mean different things. An `a` is an attack while we are playing, but it does nothing during the pause. We didn't need a single complicated condition for this. The outer `switch` asks *where are we?*, and then each state takes care of itself.
+
+Look at `main()`, too. There is one variable `game`, and it contains everything: the state, the hero and the dragon. If we wanted to save the game, we would know exactly what to save.
+
+## A Few Things To Remember
+
+- After the closing brace of a struct or an enum comes a semicolon.
+- Give every member a value in the struct. Then no object begins with junk.
+- Large structs go to functions by `const` reference, or by reference if the function changes them.
+- Take `enum class` and not `enum`.
+- In a `switch` over an `enum class`, leave out `default`. Then the compiler tells you if you forget a case.
+
+## Summary
+
+In this article, we made our first own types:
+
+- A `struct` keeps values together that belong together.
+- With the dot we use a member of an object, and with the arrow a member of the object a pointer leads to.
+- One type can have as many objects as we like.
+- A function can return a struct, and so several values at once.
+- An `enum class` is a type with a few fixed values that have names.
+- A state machine is always in exactly one state, and each state decides what comes next.
+
+## Outlook
+
+Our struct has one problem: it trusts everybody. Any line of the program can write `dragon.health = -1000;` or `dragon.health = 1000000;`. And the functions `hit` and `print` stand somewhere else, although they belong to the enemy.
+
+In the next part we will let the enemy look after itself. A *class* keeps its values under lock and key, and it brings along the functions that may use them.
+
+## Exercises
+
+:::exercise
+Write a struct `Item` with a name, a price and a weight. Put five items into a vector, and print the name of the most expensive one and the total weight.
+:::
+
+:::exercise
+Write a function `Enemy strongest(const std::vector<Enemy> &enemies)` that returns the enemy with the most health. What should it do if the vector is empty? Would a pointer be a better answer?
+:::
+
+:::exercise
+Write an `enum class Direction` with four values, and a function `Direction opposite(Direction direction)`.
+:::
+
+:::exercise
+Write `enum class Rarity` with the values `Common`, `Rare`, `Epic` and `Legendary`, and give each `Item` a rarity. A function `int priceOf(const Item &item)` multiplies the price by 1, 3, 10 or 50.
+:::
+
+:::exercise
+A traffic light is a small state machine. Write a function `Light next(Light light)`, and let it run through ten steps.
+:::
+
+:::exercise
+A guard is asleep, on guard, or attacking. A noise wakes him up. If he sees the hero, he attacks. If he hears nothing for three rounds, he falls asleep again. Draw the states and the arrows first, and then write the program.
+:::
+
+:::exercise
+Add to our game that the hero can drink a potion with the key `h`, but only once and only while playing. Which struct gets a new member?
+:::
