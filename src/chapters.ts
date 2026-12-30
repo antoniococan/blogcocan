@@ -37,6 +37,36 @@ export const chapters: Record<string, Chapter[]> = {
     },
   ],
 
+  "mathematics/algebra/linear-algebra": [
+    {
+      title: "Vector Spaces",
+      description: "What can we add and scale?",
+      from: "linear-algebra-1",
+    },
+    {
+      title: "Linear Maps",
+      description: "Which maps respect the structure?",
+      from: "linear-algebra-6",
+    },
+    {
+      title: "Eigenvalues and Diagonalisation",
+      description: "When does an operator have a basis of eigenvectors?",
+      from: "linear-algebra-13",
+    },
+    {
+      title: "Inner Product Spaces",
+      description: "What changes when we can measure lengths and angles?",
+    },
+    {
+      title: "The Jordan Form",
+      description: "What if there are not enough eigenvectors?",
+    },
+    {
+      title: "Determinants",
+      description: "How does a linear map change volumes?",
+    },
+  ],
+
   "mathematics/algebra/abstract-algebra": [
     {
       title: "Groups",

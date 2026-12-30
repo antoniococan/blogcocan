@@ -1,10 +1,10 @@
 ---
 title: "Linear Algebra - 2"
-subtitle: "Vector Spaces"
+subtitle: "Subspaces"
 author: "Antonio Cocan"
-pubDatetime: 2026-12-20T22:30:00+02:00
-modDatetime: 2026-12-20T22:30:00+02:00
-description: "The definition of a vector space over a field, the basic examples, and the first consequences of the axioms."
+pubDatetime: 2026-12-20T22:45:00+02:00
+modDatetime: 2026-12-20T22:45:00+02:00
+description: "Subspaces, intersections and sums of subspaces, and direct sums."
 tags:
   - mathematics
   - linear-algebra
@@ -14,244 +14,287 @@ draft: false
 
 ## Introduction
 
-In [](post:linear-algebra-1) we saw that arrows in the plane can be added and scaled, and that these operations satisfy eight rules. We also saw that polynomials, functions and solutions of homogeneous equations satisfy the same rules. In this post we turn those rules into a definition.
+In [](post:linear-algebra-1) we defined vector spaces and saw many examples. Several of those examples sit naturally inside others: $\mathcal{P}_m(\mathbb{F})$ inside $\mathcal{P}(\mathbb{F})$, the lines and planes through the origin from [](post:linear-algebra-0) inside $\mathbb{R}^3$, and the solutions of a homogeneous equation inside $\mathbb{F}^n$. In this post we study such subsets, called subspaces, and two ways of combining them: sums and direct sums.
 
-The scalars don't need to be real numbers. All we use about $\mathbb{R}$ is that we can add, subtract, multiply and divide by nonzero elements, so we start by recalling what a field is.
+Throughout, $V$ is a vector space over a field $\mathbb{F}$.
 
-## Fields
+## Subspaces
 
-:::definition{title="Field"}
-A **field** is a set $\mathbb{F}$ with two operations, addition $+$ and multiplication $\cdot$, and two distinct elements $0 \neq 1$, such that for all $a, b, c \in \mathbb{F}$:
-
-1. $a + b = b + a$ and $ab = ba$;
-2. $(a + b) + c = a + (b + c)$ and $(ab)c = a(bc)$;
-3. $a + 0 = a$ and $1a = a$;
-4. there is $-a \in \mathbb{F}$ with $a + (-a) = 0$;
-5. if $a \neq 0$, there is $a^{-1} \in \mathbb{F}$ with $a a^{-1} = 1$;
-6. $a(b + c) = ab + ac$.
+:::definition{title="Subspace"}
+A subset $U \subseteq V$ is a **subspace** of $V$ if $U$ is a vector space over $\mathbb{F}$ with the addition and scalar multiplication of $V$, restricted to $U$.
 :::
 
-The main examples are $\mathbb{Q}$, $\mathbb{R}$ and $\mathbb{C}$, and the finite fields $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$ for $p$ prime. The smallest field is $\mathbb{F}_2 = \{0, 1\}$, where $1 + 1 = 0$. The integers $\mathbb{Z}$ are not a field, since $2$ has no multiplicative inverse in $\mathbb{Z}$.
+To check that a subset is a subspace, we don't need to verify all eight axioms. Most of them, such as commutativity and distributivity, hold in $U$ automatically because they hold in $V$. What can go wrong is that the operations take us outside $U$.
 
-From now on, $\mathbb{F}$ denotes an arbitrary field, and its elements are called **scalars**. Readers who prefer to think concretely can take $\mathbb{F} = \mathbb{R}$ or $\mathbb{C}$ throughout. Nothing in this post depends on that choice.
+:::lemma{title="Subspace test"}
+A subset $U \subseteq V$ is a subspace of $V$ if and only if
 
-## Vector Spaces
-
-:::definition{title="Vector space"}
-A **vector space** over $\mathbb{F}$ is a set $V$ together with
-
-- an **addition** $V \times V \to V$, $(u, v) \mapsto u + v$, and
-- a **scalar multiplication** $\mathbb{F} \times V \to V$, $(a, v) \mapsto av$,
-
-such that the following hold for all $u, v, w \in V$ and all $a, b \in \mathbb{F}$:
-
-1. **(Commutativity)** $u + v = v + u$.
-2. **(Associativity)** $(u + v) + w = u + (v + w)$.
-3. **(Additive identity)** There is an element $0 \in V$ such that $v + 0 = v$ for all $v \in V$.
-4. **(Additive inverses)** For every $v \in V$ there is $w \in V$ such that $v + w = 0$.
-5. **(Multiplicative identity)** $1v = v$.
-6. **(Compatibility)** $(ab)v = a(bv)$.
-7. **(Distributivity over vector addition)** $a(u + v) = au + av$.
-8. **(Distributivity over scalar addition)** $(a + b)v = av + bv$.
-
-The elements of $V$ are called **vectors** or **points**. A vector space over $\mathbb{R}$ is called a **real vector space**, and one over $\mathbb{C}$ a **complex vector space**.
+1. $0 \in U$;
+2. $u + w \in U$ for all $u, w \in U$ (**closed under addition**);
+3. $au \in U$ for all $a \in \mathbb{F}$ and $u \in U$ (**closed under scalar multiplication**).
 :::
 
-These are exactly the eight rules from [](post:linear-algebra-1). A vector no longer has to be an arrow. It is anything that can be added and scaled in a way that satisfies the axioms.
+:::proof
+Suppose $U$ is a subspace. Then conditions 2 and 3 hold, since the operations of $U$ are those of $V$ and they take values in $U$. For condition 1, $U$ has an additive identity $0_U$, and $0_U + 0_U = 0_U = 0_U + 0$ in $V$. By cancellation in $V$, $0_U = 0$, so $0 \in U$.
 
-:::remark{title="Vector spaces as modules"}
-Axioms 1 to 4 say that $(V, +)$ is an abelian group, and axioms 5 to 8 say how $\mathbb{F}$ acts on it. If you know about modules over a ring, a vector space over $\mathbb{F}$ is exactly an $\mathbb{F}$-module. Much of linear algebra is the study of modules over a ring that happens to be a field, and we will see at the end of this post one reason fields behave so much better than general rings.
+Conversely, suppose the three conditions hold. Conditions 2 and 3 say that addition and scalar multiplication restrict to operations $U \times U \to U$ and $\mathbb{F} \times U \to U$. Axioms 1, 2 and 5 to 8 hold in $U$ because they hold for all vectors of $V$. Axiom 3 holds because $0 \in U$. For axiom 4, if $u \in U$, then $-u = (-1)u \in U$ by condition 3 and the fact that $(-1)u = -u$ from [](post:linear-algebra-1).
 :::
+
+In practice, we almost always check that a subset is a subspace using this test.
+
+:::corollary{title="One-step test"}
+A subset $U \subseteq V$ is a subspace if and only if $U$ is nonempty and $au + w \in U$ for all $a \in \mathbb{F}$ and $u, w \in U$.
+:::
+
+The proof is Exercise 3.
 
 ## Examples
 
-:::example{title="The space $\mathbb{F}^n$"}
-For $n \geq 1$, let
-
-$$
-\mathbb{F}^n = \{ (x_1, \dots, x_n) : x_1, \dots, x_n \in \mathbb{F} \}
-$$
-
-be the set of lists of length $n$, with componentwise operations
-
-$$
-(x_1, \dots, x_n) + (y_1, \dots, y_n) = (x_1 + y_1, \dots, x_n + y_n), \qquad a(x_1, \dots, x_n) = (ax_1, \dots, ax_n).
-$$
-
-Each axiom reduces to the corresponding property of $\mathbb{F}$, applied in each coordinate. For example, for axiom 8,
-
-$$
-(a + b)(x_1, \dots, x_n) = ((a + b)x_1, \dots, (a + b)x_n) = (ax_1 + bx_1, \dots, ax_n + bx_n) = a(x_1, \dots, x_n) + b(x_1, \dots, x_n).
-$$
-
-The zero vector is $(0, \dots, 0)$, and the additive inverse of $(x_1, \dots, x_n)$ is $(-x_1, \dots, -x_n)$. The case $\mathbb{R}^2$ is the plane from [](post:linear-algebra-1), and $\mathbb{R}^3$ is space.
+:::example{title="The extreme cases"}
+For any vector space $V$, the sets $\{0\}$ and $V$ are subspaces of $V$. A subspace different from $V$ is called a **proper** subspace.
 :::
 
-:::example{title="Functions on a set"}
-Let $S$ be any set, and let $\mathbb{F}^S$ be the set of all functions $f : S \to \mathbb{F}$. Define the operations pointwise:
-
-$$
-(f + g)(s) = f(s) + g(s), \qquad (af)(s) = a f(s).
-$$
-
-Again every axiom follows from the corresponding property of $\mathbb{F}$, now applied at each point $s \in S$. The zero vector is the function that is identically $0$.
-
-This one example contains several others:
-
-- If $S = \{1, \dots, n\}$, a function $S \to \mathbb{F}$ is the same thing as the list of its values $(f(1), \dots, f(n))$, so $\mathbb{F}^S$ is $\mathbb{F}^n$.
-- If $S = \{1, 2, 3, \dots\}$, then $\mathbb{F}^S$ is the space $\mathbb{F}^\infty$ of infinite sequences $(x_1, x_2, \dots)$.
-- If $S = \mathbb{R}$ and $\mathbb{F} = \mathbb{R}$, we get the space of all functions $\mathbb{R} \to \mathbb{R}$.
+:::example{title="Lines and planes through the origin"}
+If $v \in V$, the set $\{tv : t \in \mathbb{F}\}$ is a subspace: it contains $0 = 0v$, and $sv + tv = (s + t)v$ and $a(tv) = (at)v$ are again multiples of $v$. Similarly, $\{su + tv : s, t \in \mathbb{F}\}$ is a subspace for any $u, v \in V$.
 :::
 
-:::example{title="Matrices"}
-The set $M_{m \times n}(\mathbb{F})$ of $m \times n$ matrices with entries in $\mathbb{F}$ is a vector space under entrywise addition and scalar multiplication. In fact, it is $\mathbb{F}^S$ for $S = \{1, \dots, m\} \times \{1, \dots, n\}$, since a matrix is just the function $(i, j) \mapsto A_{ij}$.
+:::example{title="Solutions of homogeneous equations"}
+Fix $a_1, \dots, a_n \in \mathbb{F}$. The set
+
+$$
+U = \{ (x_1, \dots, x_n) \in \mathbb{F}^n : a_1 x_1 + \dots + a_n x_n = 0 \}
+$$
+
+is a subspace of $\mathbb{F}^n$. It contains $0$. If $x, y \in U$ and $c \in \mathbb{F}$, then
+
+$$
+\sum_i a_i (x_i + y_i) = \sum_i a_i x_i + \sum_i a_i y_i = 0, \qquad \sum_i a_i (c x_i) = c \sum_i a_i x_i = 0.
+$$
+
+The intersection of several such sets is also a subspace (see the [lemma on intersections](#lemma-intersections-of-subspaces) below), so the solution set of any homogeneous system of linear equations is a subspace of $\mathbb{F}^n$.
+
+On the other hand, for $b \in \mathbb{F}$, the set $\{ x \in \mathbb{F}^n : a_1 x_1 + \dots + a_n x_n = b \}$ is a subspace only if $b = 0$ (assuming some $a_i \neq 0$), since otherwise it doesn't contain $0$.
 :::
 
 :::example{title="Polynomials"}
-A **polynomial** with coefficients in $\mathbb{F}$ is a formal expression
-
-$$
-p = a_0 + a_1 x + a_2 x^2 + \dots + a_m x^m, \qquad a_0, \dots, a_m \in \mathbb{F}.
-$$
-
-Two polynomials are equal if all their coefficients are equal. Let $\mathcal{P}(\mathbb{F})$ be the set of all polynomials, with coefficientwise addition and scalar multiplication. This is a vector space. More precisely, a polynomial is the same thing as its sequence of coefficients $(a_0, a_1, a_2, \dots)$, which has only finitely many nonzero terms.
-
-For $m \geq 0$, let $\mathcal{P}_m(\mathbb{F})$ be the set of polynomials of degree at most $m$, together with the zero polynomial. It is again a vector space, since adding two such polynomials or scaling one doesn't raise the degree.
+$\mathcal{P}_m(\mathbb{F})$ is a subspace of $\mathcal{P}(\mathbb{F})$. So is the set of polynomials $p$ with $p(3) = 0$, because $(p + q)(3) = p(3) + q(3)$ and $(ap)(3) = a\,p(3)$.
 :::
 
-:::remark{title="Formal polynomials versus polynomial functions"}
-Some books define polynomials as *functions* $\mathbb{F} \to \mathbb{F}$ of the form $x \mapsto a_0 + a_1 x + \dots + a_m x^m$. Over $\mathbb{R}$ or $\mathbb{C}$, the two definitions agree, because a nonzero polynomial has only finitely many roots. Over a finite field they don't agree. In $\mathbb{F}_2$, the polynomial $x^2 + x$ is nonzero, but $0^2 + 0 = 0$ and $1^2 + 1 = 0$, so it gives the zero function. That is why we use formal polynomials here.
+:::example{title="Spaces of functions"}
+Inside $\mathbb{R}^{\mathbb{R}}$, the space of all functions $\mathbb{R} \to \mathbb{R}$, each of the following is a subspace:
+
+- the continuous functions;
+- the differentiable functions;
+- the differentiable functions with $f'(2) = 0$;
+- the twice-differentiable functions with $f'' + f = 0$.
+
+In each case, the theorems from analysis that sums and multiples of continuous (or differentiable) functions are continuous (or differentiable), together with linearity of the derivative, give closure.
 :::
 
-:::example{title="Field extensions"}
-If $\mathbb{F} \subseteq \mathbb{K}$ are fields, then $\mathbb{K}$ is a vector space over $\mathbb{F}$, using the addition of $\mathbb{K}$ and multiplication by elements of $\mathbb{F}$. For example, $\mathbb{C}$ is a real vector space, and $\mathbb{R}$ is a vector space over $\mathbb{Q}$. The same set can be a vector space over different fields, and the choice of field matters. We will see in the post on dimension that $\mathbb{C}$ has dimension $1$ over $\mathbb{C}$ but dimension $2$ over $\mathbb{R}$.
-:::
-
-:::example{#example-the-positive-reals title="The positive reals"}
-Let $V = \mathbb{R}_{>0}$ be the set of positive real numbers, and define
-
-$$
-x \oplus y = xy, \qquad a \odot x = x^a \qquad (x, y \in V,\ a \in \mathbb{R}).
-$$
-
-Then $V$ is a real vector space. Its "zero vector" is the number $1$, and the "additive inverse" of $x$ is $1/x$. For example, axiom 8 holds because $(a + b) \odot x = x^{a + b} = x^a x^b = (a \odot x) \oplus (b \odot x)$. So the symbols $+$ and $0$ in the axioms are just names for an operation and an element: they don't have to be ordinary addition and the number zero.
-:::
-
-:::example{title="The zero space"}
-The set $\{0\}$ with $0 + 0 = 0$ and $a0 = 0$ is a vector space, the **zero space**. It is the smallest possible vector space, since axiom 3 says a vector space contains at least one element.
+:::example{title="Matrices"}
+In $M_{n \times n}(\mathbb{F})$, the **symmetric** matrices ($A^{T} = A$), the **upper-triangular** matrices, and the matrices of **trace zero** ($A_{11} + \dots + A_{nn} = 0$) are all subspaces.
 :::
 
 :::examples{title="Non-examples"}
-- $\mathbb{Z}^2$ with the operations of $\mathbb{R}^2$ is not a real vector space, because scalar multiplication leaves it: $\tfrac12 (1, 0) = (\tfrac12, 0) \notin \mathbb{Z}^2$.
-- $\mathbb{R}^2$ with the usual addition and the scalar multiplication $a(x, y) = (ax, 0)$ satisfies every axiom except axiom 5: $1(0, 1) = (0, 0) \neq (0, 1)$. So axiom 5 is not redundant.
-- The solutions of $x - y + 2z = 1$ do not form a vector space with the operations of $\mathbb{R}^3$, since the sum of two solutions is a solution of $x - y + 2z = 2$.
+- The first quadrant $\{(x, y) \in \mathbb{R}^2 : x, y \geq 0\}$ contains $0$ and is closed under addition, but not under scalar multiplication: $(-1)(1, 0) = (-1, 0)$ is not in it.
+- The union of the two coordinate axes in $\mathbb{R}^2$ contains $0$ and is closed under scalar multiplication, but not under addition: $(1, 0) + (0, 1) = (1, 1)$ lies on neither axis.
+- $\mathbb{Z}^2 \subseteq \mathbb{R}^2$ is closed under addition but not under scalar multiplication.
 :::
 
-## First Consequences of the Axioms
+These non-examples show that none of the three conditions in the subspace test follows from the other two.
 
-We now prove some basic facts that hold in every vector space. All of them are "obvious" in $\mathbb{R}^n$. The point is that they follow from the axioms alone, so they hold in every example above, including the positive reals. Throughout, $V$ is a vector space over $\mathbb{F}$.
-
-:::lemma{title="Uniqueness of the additive identity"}
-The additive identity of $V$ is unique.
+:::remark
+We will show in the post on dimension that the subspaces of $\mathbb{R}^2$ are exactly $\{0\}$, the lines through the origin and $\mathbb{R}^2$ itself, and that the subspaces of $\mathbb{R}^3$ are $\{0\}$, the lines and planes through the origin, and $\mathbb{R}^3$.
 :::
 
-:::proof
-Suppose $0$ and $0'$ are both additive identities. Then
+## Intersections and Unions
 
-$$
-0 = 0 + 0' = 0' + 0 = 0',
-$$
-
-where the first equality uses that $0'$ is an additive identity, the second uses commutativity, and the third uses that $0$ is an additive identity.
-:::
-
-:::lemma{title="Uniqueness of additive inverses"}
-Every $v \in V$ has a unique additive inverse.
+:::lemma{#lemma-intersections-of-subspaces title="Intersections of subspaces"}
+Let $(U_i)_{i \in I}$ be any family of subspaces of $V$. Then $\bigcap_{i \in I} U_i$ is a subspace of $V$.
 :::
 
 :::proof
-Suppose $w$ and $w'$ are both additive inverses of $v$. Then
-
-$$
-w = w + 0 = w + (v + w') = (w + v) + w' = 0 + w' = w'.
-$$
+Each $U_i$ contains $0$, so the intersection does. If $u, w$ lie in every $U_i$ and $a \in \mathbb{F}$, then $u + w$ and $au$ lie in every $U_i$, since each $U_i$ is closed under the operations.
 :::
 
-Since additive inverses are unique, we can write $-v$ for the additive inverse of $v$ without ambiguity, and we define $w - v = w + (-v)$.
+Unions behave much worse.
 
-:::lemma{title="Cancellation"}
-If $u + w = v + w$, then $u = v$.
-:::
+![Two lines U and W through the origin, vectors u in U and w in W, and their sum u + w lying on neither line](./linear-algebra-2-figures/subspaces-union.svg)
 
-:::proof
-Add $-w$ to both sides and use associativity: $u = u + (w + (-w)) = (u + w) + (-w) = (v + w) + (-w) = v$.
-:::
+*Figure. The union of two lines through the origin is not a subspace: $u \in U$ and $w \in W$, but $u + w$ lies on neither line.*
 
-The next two lemmas use two different zeros: the scalar $0 \in \mathbb{F}$ and the vector $0 \in V$. Context always makes clear which one is meant.
-
-:::lemma
-For every $v \in V$, we have $0v = 0$.
+:::lemma{title="Unions of subspaces"}
+Let $U$ and $W$ be subspaces of $V$. Then $U \cup W$ is a subspace of $V$ if and only if $U \subseteq W$ or $W \subseteq U$.
 :::
 
 :::proof
-By axiom 8,
+If one contains the other, then $U \cup W$ is the larger of the two, so it is a subspace.
 
-$$
-0v = (0 + 0)v = 0v + 0v.
-$$
-
-So $0 + 0v = 0v + 0v$, and cancellation gives $0 = 0v$.
+Conversely, suppose $U \cup W$ is a subspace, but $U \not\subseteq W$ and $W \not\subseteq U$. Choose $u \in U \setminus W$ and $w \in W \setminus U$. Then $u + w \in U \cup W$, so $u + w \in U$ or $u + w \in W$. If $u + w \in U$, then $w = (u + w) - u \in U$, which is a contradiction. If $u + w \in W$, then $u = (u + w) - w \in W$, which is also a contradiction.
 :::
 
-:::lemma
-For every $a \in \mathbb{F}$, we have $a0 = 0$.
+## Sums of Subspaces
+
+Since the union of two subspaces is usually not a subspace, we need a different way to combine them.
+
+:::definition{title="Sum of subspaces"}
+Let $U_1, \dots, U_m$ be subspaces of $V$. Their **sum** is
+
+$$
+U_1 + \dots + U_m = \{ u_1 + \dots + u_m : u_1 \in U_1, \dots, u_m \in U_m \}.
+$$
+:::
+
+:::example{#example-two-lines}
+In $\mathbb{F}^3$, let $U = \{(x, 0, 0) : x \in \mathbb{F}\}$ and $W = \{(0, y, 0) : y \in \mathbb{F}\}$. Then
+
+$$
+U + W = \{(x, y, 0) : x, y \in \mathbb{F}\}.
+$$
+
+The sum of the two lines is the plane containing them.
+:::
+
+:::example{#example-two-planes}
+In $\mathbb{F}^4$, let
+
+$$
+U = \{(x, x, y, y) : x, y \in \mathbb{F}\}, \qquad W = \{(x, x, x, y) : x, y \in \mathbb{F}\}.
+$$
+
+Then $U + W = \{(x, x, y, z) : x, y, z \in \mathbb{F}\}$. Every element of $U + W$ has equal first two coordinates. Conversely, $(x, x, y, z) = (x, x, y, y) + (0, 0, 0, z - y)$, with the first vector in $U$ and the second in $W$.
+:::
+
+:::proposition{title="The sum is the smallest subspace containing the summands"}
+$U_1 + \dots + U_m$ is a subspace of $V$. It contains each $U_j$, and it is contained in every subspace of $V$ that contains all the $U_j$.
 :::
 
 :::proof
-By axiom 7, $0 + a0 = a0 = a(0 + 0) = a0 + a0$, and cancellation gives $a0 = 0$.
+The sum contains $0 = 0 + \dots + 0$. It is closed under the operations, since
+
+$$
+(u_1 + \dots + u_m) + (u_1' + \dots + u_m') = (u_1 + u_1') + \dots + (u_m + u_m'), \qquad a(u_1 + \dots + u_m) = au_1 + \dots + au_m,
+$$
+
+and each $u_j + u_j'$ and $au_j$ lies in $U_j$. Each $U_j$ is contained in the sum: take $u_j \in U_j$ and all other terms $0$. Finally, a subspace containing every $U_j$ is closed under addition, so it contains every sum $u_1 + \dots + u_m$.
 :::
 
-:::lemma
-For every $v \in V$, we have $(-1)v = -v$.
+So the sum plays the role for subspaces that the union plays for sets: it is the smallest subspace containing them all. If you know about ideals, this is the same construction as the sum of ideals in a ring, where $I + J$ is the smallest ideal containing $I$ and $J$.
+
+## Direct Sums
+
+In [](#example-two-lines), every vector of $U + W$ can be written as $u + w$ in exactly one way. In [](#example-two-planes) it can't: for example, $(1, 1, 1, 1)$ lies in both $U$ and $W$, so
+
+$$
+(1, 1, 1, 1) = (1, 1, 1, 1) + 0 = 0 + (1, 1, 1, 1).
+$$
+
+Sums where the decomposition is unique are particularly well behaved.
+
+:::definition{title="Direct sum"}
+The sum $U_1 + \dots + U_m$ is a **direct sum** if every element of it can be written in exactly one way as $u_1 + \dots + u_m$ with $u_j \in U_j$. In that case we write it as
+
+$$
+U_1 \oplus \dots \oplus U_m.
+$$
+:::
+
+![Two lines U and W through the origin, and a vector v decomposed as u + w with u on U and w on W](./linear-algebra-2-figures/subspaces-direct-sum.svg)
+
+*Figure. $\mathbb{R}^2 = U \oplus W$ for any two distinct lines through the origin. Every $v$ splits uniquely as $u + w$, found by drawing lines through $v$ parallel to $U$ and $W$.*
+
+:::examples
+- $\mathbb{F}^3 = \{(x, y, 0)\} \oplus \{(0, 0, z)\}$, since $(x, y, z) = (x, y, 0) + (0, 0, z)$ is the only possible decomposition.
+- More generally, if $U_j = \{ (0, \dots, 0, x, 0, \dots, 0) : x \in \mathbb{F} \}$ is the $j$-th coordinate axis, then $\mathbb{F}^n = U_1 \oplus \dots \oplus U_n$.
+:::
+
+:::example{#example-a-sum-that-is-not-direct title="A sum that is not direct"}
+In $\mathbb{F}^3$, let
+
+$$
+U_1 = \{(x, y, 0)\}, \qquad U_2 = \{(0, 0, z)\}, \qquad U_3 = \{(0, y, y)\}.
+$$
+
+Then $U_1 + U_2 + U_3 = \mathbb{F}^3$, since already $U_1 + U_2 = \mathbb{F}^3$. But the sum is not direct, since $0$ has two different decompositions:
+
+$$
+(0, 0, 0) = (0, 0, 0) + (0, 0, 0) + (0, 0, 0) = (0, 1, 0) + (0, 0, 1) + (0, -1, -1).
+$$
+:::
+
+[](#example-a-sum-that-is-not-direct) suggests that it's enough to look at decompositions of $0$.
+
+:::proposition{#proposition-condition-for-a-direct-sum title="Condition for a direct sum"}
+$U_1 + \dots + U_m$ is a direct sum if and only if the only way to write $0 = u_1 + \dots + u_m$ with $u_j \in U_j$ is to take every $u_j = 0$.
 :::
 
 :::proof
-Using axioms 5 and 8 and the fact that $0v = 0$,
+If the sum is direct, then $0 = 0 + \dots + 0$ is the only decomposition of $0$.
+
+Conversely, suppose $0$ has only the trivial decomposition, and let $v = u_1 + \dots + u_m = u_1' + \dots + u_m'$ be two decompositions of some $v$. Subtracting,
 
 $$
-v + (-1)v = 1v + (-1)v = (1 + (-1))v = 0v = 0.
+0 = (u_1 - u_1') + \dots + (u_m - u_m'),
 $$
 
-So $(-1)v$ is an additive inverse of $v$, and by uniqueness of additive inverses it is *the* additive inverse $-v$.
+with $u_j - u_j' \in U_j$. So every $u_j - u_j' = 0$, that is, $u_j = u_j'$ for all $j$.
 :::
 
-:::lemma{#lemma-no-torsion title="No torsion"}
-Let $a \in \mathbb{F}$ and $v \in V$. If $av = 0$, then $a = 0$ or $v = 0$.
+For two subspaces the condition becomes especially simple.
+
+:::proposition{title="Direct sum of two subspaces"}
+Let $U$ and $W$ be subspaces of $V$. Then $U + W$ is a direct sum if and only if $U \cap W = \{0\}$.
 :::
 
 :::proof
-Suppose $av = 0$ and $a \neq 0$. Since $\mathbb{F}$ is a field, $a$ has an inverse $a^{-1}$, and
+Suppose $U + W$ is direct and $v \in U \cap W$. Then $0 = v + (-v)$ with $v \in U$ and $-v \in W$. By [](#proposition-condition-for-a-direct-sum), $v = 0$.
 
-$$
-v = 1v = (a^{-1}a)v = a^{-1}(av) = a^{-1}0 = 0,
-$$
-
-using axioms 5 and 6 and the fact that $a0 = 0$.
+Conversely, suppose $U \cap W = \{0\}$ and $0 = u + w$ with $u \in U$, $w \in W$. Then $u = -w \in W$, so $u \in U \cap W = \{0\}$. Hence $u = 0$ and $w = 0$, and the sum is direct by [](#proposition-condition-for-a-direct-sum).
 :::
 
 :::remark
-[](#lemma-no-torsion) is the first place where we used that the scalars form a field rather than just a ring. It fails for modules over general rings. For example, $\mathbb{Z}/6\mathbb{Z}$ is a $\mathbb{Z}$-module, and $2 \cdot \bar{3} = \bar{0}$ although $2 \neq 0$ and $\bar{3} \neq \bar{0}$. Elements like $\bar{3}$ are called *torsion* elements. It says that vector spaces have no torsion, and this is a large part of why their theory is so much simpler than that of modules.
+For three or more subspaces, it is *not* enough for the subspaces to intersect pairwise in $\{0\}$. In [](#example-a-sum-that-is-not-direct), each pairwise intersection is $\{0\}$, but the sum is not direct.
 :::
+
+:::example{title="Even and odd functions"}
+Let $U_e$ and $U_o$ be the subspaces of even and odd functions in $\mathbb{R}^{\mathbb{R}}$, that is, $f(-x) = f(x)$ and $f(-x) = -f(x)$ respectively. Then $\mathbb{R}^{\mathbb{R}} = U_e \oplus U_o$.
+
+Every function splits as
+
+$$
+f(x) = \underbrace{\frac{f(x) + f(-x)}{2}}_{\text{even}} + \underbrace{\frac{f(x) - f(-x)}{2}}_{\text{odd}},
+$$
+
+so $U_e + U_o = \mathbb{R}^{\mathbb{R}}$. If $f$ is both even and odd, then $f(x) = f(-x) = -f(x)$, so $2f(x) = 0$ and $f = 0$. So $U_e \cap U_o = \{0\}$.
+
+The same argument shows that $M_{n \times n}(\mathbb{F})$ is the direct sum of the symmetric and the skew-symmetric matrices, using $A = \tfrac12 (A + A^{T}) + \tfrac12 (A - A^{T})$. Both arguments divide by $2$, so they need $2 \neq 0$ in $\mathbb{F}$. Over $\mathbb{F}_2$ they fail (Exercise 7).
+:::
+
+## Complements
+
+:::definition{title="Complement"}
+If $V = U \oplus W$, we say that $W$ is a **complement** of $U$ in $V$.
+:::
+
+[](#figure-subspaces-direct-sum) shows that complements are far from unique: in $\mathbb{R}^2$, *every* line through the origin other than $U$ itself is a complement of $U$. This is different from the orthogonal complement, which we will meet with inner products, and which *is* unique.
+
+We will prove in the post on bases that, in a finite-dimensional vector space, every subspace has a complement.
 
 ## What's Next
 
-In [](post:linear-algebra-3) we look at **subspaces**: subsets of a vector space that are vector spaces in their own right, such as the lines and planes through the origin from [](post:linear-algebra-1). We will also see how to combine subspaces using sums and direct sums.
+In [](post:linear-algebra-3) we look at **span** and **linear independence**. The span of a list of vectors is the smallest subspace containing them, which is the sum of the lines they span. For nonzero vectors, linear independence is exactly the condition that this sum is direct.
 
 ## Exercises
 
-1. Prove that $-(-v) = v$ and $(-a)v = -(av) = a(-v)$ for all $a \in \mathbb{F}$ and $v \in V$.
-2. Show that in a vector space over $\mathbb{F}_2$, every vector satisfies $v + v = 0$.
-3. Check the remaining axioms for the [positive reals example](#example-the-positive-reals).
-4. Show that axiom 1 (commutativity) follows from the other seven. *Hint:* expand $(1 + 1)(u + v)$ in two ways.
-5. Let $V = \mathbb{R}^2$ with the usual scalar multiplication and the addition $(x_1, y_1) + (x_2, y_2) = (x_1 + x_2, 0)$. Which axioms fail?
-6. Let $S$ be a set. Is the set of functions $f : S \to \mathbb{R}$ with $f(s) \geq 0$ for all $s$ a real vector space under the pointwise operations? Why or why not?
+1. Which of the following are subspaces of $\mathbb{F}^3$?
+   1. $\{x : x_1 + 2x_2 + 3x_3 = 0\}$
+   2. $\{x : x_1 + 2x_2 + 3x_3 = 4\}$
+   3. $\{x : x_1 x_2 x_3 = 0\}$
+   4. $\{x : x_1 = 5x_3\}$
+2. Show that the set of differentiable $f : \mathbb{R} \to \mathbb{R}$ with $f'(-1) = 3f(2)$ is a subspace of $\mathbb{R}^{\mathbb{R}}$.
+3. Prove the one-step subspace test.
+4. Show that if $U$ is a subspace of $V$, then $U + U = U$.
+5. Is addition of subspaces commutative? Associative? Does it have an identity element? Which subspaces have additive inverses?
+6. Find subspaces $U_1, U_2, W$ of $\mathbb{R}^2$ with $U_1 \oplus W = U_2 \oplus W$ but $U_1 \neq U_2$. So there is no cancellation law for direct sums.
+7. Over $\mathbb{F}_2$, show that every function $f : \mathbb{F}_2 \to \mathbb{F}_2$ is both even and odd. Conclude that the even and odd functions don't form a direct sum.
+8. Is the set of real matrices $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$ with $ad - bc = 0$ a subspace of $M_{2 \times 2}(\mathbb{R})$?

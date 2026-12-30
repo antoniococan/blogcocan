@@ -1,10 +1,10 @@
 ---
 title: "Linear Algebra - 3"
-subtitle: "Subspaces"
+subtitle: "Span and Linear Independence"
 author: "Antonio Cocan"
-pubDatetime: 2026-12-20T22:45:00+02:00
-modDatetime: 2026-12-20T22:45:00+02:00
-description: "Subspaces, intersections and sums of subspaces, and direct sums."
+pubDatetime: 2026-12-20T22:55:00+02:00
+modDatetime: 2026-12-20T22:55:00+02:00
+description: "Linear combinations, span, finite-dimensional spaces, linear independence, and the theorem that independent lists are never longer than spanning lists."
 tags:
   - mathematics
   - linear-algebra
@@ -14,287 +14,254 @@ draft: false
 
 ## Introduction
 
-In [](post:linear-algebra-2) we defined vector spaces and saw many examples. Several of those examples sit naturally inside others: $\mathcal{P}_m(\mathbb{F})$ inside $\mathcal{P}(\mathbb{F})$, the lines and planes through the origin from [](post:linear-algebra-1) inside $\mathbb{R}^3$, and the solutions of a homogeneous equation inside $\mathbb{F}^n$. In this post we study such subsets, called subspaces, and two ways of combining them: sums and direct sums.
+In [](post:linear-algebra-0) we described lines and planes through the origin as the sets $\{tv\}$ and $\{su + tv\}$, and noted that $u$ and $v$ must be "not parallel" for the second to be a plane. In this post we make both ideas precise: the first becomes the **span** of a list of vectors, and the second becomes **linear independence**. The main result is that, in a finite-dimensional space, a linearly independent list is never longer than a spanning list. This is the key step towards the definition of dimension.
 
 Throughout, $V$ is a vector space over a field $\mathbb{F}$.
 
-## Subspaces
+A **list** of vectors $v_1, \dots, v_m$ is a finite sequence. Order matters, and repetitions are allowed. The number $m$ is the **length** of the list, and we allow the **empty list**, of length $0$.
 
-:::definition{title="Subspace"}
-A subset $U \subseteq V$ is a **subspace** of $V$ if $U$ is a vector space over $\mathbb{F}$ with the addition and scalar multiplication of $V$, restricted to $U$.
+## Linear Combinations and Span
+
+:::definition{title="Linear combination"}
+A **linear combination** of the list $v_1, \dots, v_m$ is a vector of the form
+
+$$
+a_1 v_1 + \dots + a_m v_m, \qquad a_1, \dots, a_m \in \mathbb{F}.
+$$
 :::
 
-To check that a subset is a subspace, we don't need to verify all eight axioms. Most of them, such as commutativity and distributivity, hold in $U$ automatically because they hold in $V$. What can go wrong is that the operations take us outside $U$.
+:::example
+In $\mathbb{R}^3$, the vector $(17, -4, 2)$ is a linear combination of $(2, 1, -3)$ and $(1, -2, 4)$, since
 
-:::lemma{title="Subspace test"}
-A subset $U \subseteq V$ is a subspace of $V$ if and only if
+$$
+(17, -4, 2) = 6(2, 1, -3) + 5(1, -2, 4).
+$$
 
-1. $0 \in U$;
-2. $u + w \in U$ for all $u, w \in U$ (**closed under addition**);
-3. $au \in U$ for all $a \in \mathbb{F}$ and $u \in U$ (**closed under scalar multiplication**).
+But $(17, -4, 5)$ is not. If $a(2, 1, -3) + b(1, -2, 4) = (17, -4, 5)$, the first two coordinates give $2a + b = 17$ and $a - 2b = -4$, so $a = 6$ and $b = 5$. But then the third coordinate is $-18 + 20 = 2 \neq 5$.
+:::
+
+:::definition{title="Span"}
+The **span** of $v_1, \dots, v_m$ is the set of all their linear combinations:
+
+$$
+\operatorname{span}(v_1, \dots, v_m) = \{ a_1 v_1 + \dots + a_m v_m : a_1, \dots, a_m \in \mathbb{F} \}.
+$$
+
+The span of the empty list is defined to be $\{0\}$.
+:::
+
+:::proposition{title="The span is the smallest subspace containing the list"}
+$\operatorname{span}(v_1, \dots, v_m)$ is a subspace of $V$. It contains each $v_j$, and it is contained in every subspace of $V$ that contains all the $v_j$.
 :::
 
 :::proof
-Suppose $U$ is a subspace. Then conditions 2 and 3 hold, since the operations of $U$ are those of $V$ and they take values in $U$. For condition 1, $U$ has an additive identity $0_U$, and $0_U + 0_U = 0_U = 0_U + 0$ in $V$. By cancellation in $V$, $0_U = 0$, so $0 \in U$.
-
-Conversely, suppose the three conditions hold. Conditions 2 and 3 say that addition and scalar multiplication restrict to operations $U \times U \to U$ and $\mathbb{F} \times U \to U$. Axioms 1, 2 and 5 to 8 hold in $U$ because they hold for all vectors of $V$. Axiom 3 holds because $0 \in U$. For axiom 4, if $u \in U$, then $-u = (-1)u \in U$ by condition 3 and the fact that $(-1)u = -u$ from [](post:linear-algebra-2).
-:::
-
-In practice, we almost always check that a subset is a subspace using this test.
-
-:::corollary{title="One-step test"}
-A subset $U \subseteq V$ is a subspace if and only if $U$ is nonempty and $au + w \in U$ for all $a \in \mathbb{F}$ and $u, w \in U$.
-:::
-
-The proof is Exercise 3.
-
-## Examples
-
-:::example{title="The extreme cases"}
-For any vector space $V$, the sets $\{0\}$ and $V$ are subspaces of $V$. A subspace different from $V$ is called a **proper** subspace.
-:::
-
-:::example{title="Lines and planes through the origin"}
-If $v \in V$, the set $\{tv : t \in \mathbb{F}\}$ is a subspace: it contains $0 = 0v$, and $sv + tv = (s + t)v$ and $a(tv) = (at)v$ are again multiples of $v$. Similarly, $\{su + tv : s, t \in \mathbb{F}\}$ is a subspace for any $u, v \in V$.
-:::
-
-:::example{title="Solutions of homogeneous equations"}
-Fix $a_1, \dots, a_n \in \mathbb{F}$. The set
+Writing $\mathbb{F} v_j = \{ a v_j : a \in \mathbb{F} \}$ for the line through $v_j$, we have
 
 $$
-U = \{ (x_1, \dots, x_n) \in \mathbb{F}^n : a_1 x_1 + \dots + a_n x_n = 0 \}
+\operatorname{span}(v_1, \dots, v_m) = \mathbb{F} v_1 + \dots + \mathbb{F} v_m.
 $$
 
-is a subspace of $\mathbb{F}^n$. It contains $0$. If $x, y \in U$ and $c \in \mathbb{F}$, then
-
-$$
-\sum_i a_i (x_i + y_i) = \sum_i a_i x_i + \sum_i a_i y_i = 0, \qquad \sum_i a_i (c x_i) = c \sum_i a_i x_i = 0.
-$$
-
-The intersection of several such sets is also a subspace (see the [lemma on intersections](#lemma-intersections-of-subspaces) below), so the solution set of any homogeneous system of linear equations is a subspace of $\mathbb{F}^n$.
-
-On the other hand, for $b \in \mathbb{F}$, the set $\{ x \in \mathbb{F}^n : a_1 x_1 + \dots + a_n x_n = b \}$ is a subspace only if $b = 0$ (assuming some $a_i \neq 0$), since otherwise it doesn't contain $0$.
+Each $\mathbb{F} v_j$ is a subspace, so this is a sum of subspaces, and the claims follow from the corresponding proposition about sums in [](post:linear-algebra-2). For the empty list, $\{0\}$ is contained in every subspace.
 :::
 
-:::example{title="Polynomials"}
-$\mathcal{P}_m(\mathbb{F})$ is a subspace of $\mathcal{P}(\mathbb{F})$. So is the set of polynomials $p$ with $p(3) = 0$, because $(p + q)(3) = p(3) + q(3)$ and $(ap)(3) = a\,p(3)$.
+:::definition{title="Spanning list"}
+If $\operatorname{span}(v_1, \dots, v_m) = V$, we say that $v_1, \dots, v_m$ **spans** $V$.
 :::
-
-:::example{title="Spaces of functions"}
-Inside $\mathbb{R}^{\mathbb{R}}$, the space of all functions $\mathbb{R} \to \mathbb{R}$, each of the following is a subspace:
-
-- the continuous functions;
-- the differentiable functions;
-- the differentiable functions with $f'(2) = 0$;
-- the twice-differentiable functions with $f'' + f = 0$.
-
-In each case, the theorems from analysis that sums and multiples of continuous (or differentiable) functions are continuous (or differentiable), together with linearity of the derivative, give closure.
-:::
-
-:::example{title="Matrices"}
-In $M_{n \times n}(\mathbb{F})$, the **symmetric** matrices ($A^{T} = A$), the **upper-triangular** matrices, and the matrices of **trace zero** ($A_{11} + \dots + A_{nn} = 0$) are all subspaces.
-:::
-
-:::examples{title="Non-examples"}
-- The first quadrant $\{(x, y) \in \mathbb{R}^2 : x, y \geq 0\}$ contains $0$ and is closed under addition, but not under scalar multiplication: $(-1)(1, 0) = (-1, 0)$ is not in it.
-- The union of the two coordinate axes in $\mathbb{R}^2$ contains $0$ and is closed under scalar multiplication, but not under addition: $(1, 0) + (0, 1) = (1, 1)$ lies on neither axis.
-- $\mathbb{Z}^2 \subseteq \mathbb{R}^2$ is closed under addition but not under scalar multiplication.
-:::
-
-These non-examples show that none of the three conditions in the subspace test follows from the other two.
-
-:::remark
-We will show in the post on dimension that the subspaces of $\mathbb{R}^2$ are exactly $\{0\}$, the lines through the origin and $\mathbb{R}^2$ itself, and that the subspaces of $\mathbb{R}^3$ are $\{0\}$, the lines and planes through the origin, and $\mathbb{R}^3$.
-:::
-
-## Intersections and Unions
-
-:::lemma{#lemma-intersections-of-subspaces title="Intersections of subspaces"}
-Let $(U_i)_{i \in I}$ be any family of subspaces of $V$. Then $\bigcap_{i \in I} U_i$ is a subspace of $V$.
-:::
-
-:::proof
-Each $U_i$ contains $0$, so the intersection does. If $u, w$ lie in every $U_i$ and $a \in \mathbb{F}$, then $u + w$ and $au$ lie in every $U_i$, since each $U_i$ is closed under the operations.
-:::
-
-Unions behave much worse.
-
-![Two lines U and W through the origin, vectors u in U and w in W, and their sum u + w lying on neither line](./linear-algebra-3-figures/subspaces-union.svg)
-
-*Figure. The union of two lines through the origin is not a subspace: $u \in U$ and $w \in W$, but $u + w$ lies on neither line.*
-
-:::lemma{title="Unions of subspaces"}
-Let $U$ and $W$ be subspaces of $V$. Then $U \cup W$ is a subspace of $V$ if and only if $U \subseteq W$ or $W \subseteq U$.
-:::
-
-:::proof
-If one contains the other, then $U \cup W$ is the larger of the two, so it is a subspace.
-
-Conversely, suppose $U \cup W$ is a subspace, but $U \not\subseteq W$ and $W \not\subseteq U$. Choose $u \in U \setminus W$ and $w \in W \setminus U$. Then $u + w \in U \cup W$, so $u + w \in U$ or $u + w \in W$. If $u + w \in U$, then $w = (u + w) - u \in U$, which is a contradiction. If $u + w \in W$, then $u = (u + w) - w \in W$, which is also a contradiction.
-:::
-
-## Sums of Subspaces
-
-Since the union of two subspaces is usually not a subspace, we need a different way to combine them.
-
-:::definition{title="Sum of subspaces"}
-Let $U_1, \dots, U_m$ be subspaces of $V$. Their **sum** is
-
-$$
-U_1 + \dots + U_m = \{ u_1 + \dots + u_m : u_1 \in U_1, \dots, u_m \in U_m \}.
-$$
-:::
-
-:::example{#example-two-lines}
-In $\mathbb{F}^3$, let $U = \{(x, 0, 0) : x \in \mathbb{F}\}$ and $W = \{(0, y, 0) : y \in \mathbb{F}\}$. Then
-
-$$
-U + W = \{(x, y, 0) : x, y \in \mathbb{F}\}.
-$$
-
-The sum of the two lines is the plane containing them.
-:::
-
-:::example{#example-two-planes}
-In $\mathbb{F}^4$, let
-
-$$
-U = \{(x, x, y, y) : x, y \in \mathbb{F}\}, \qquad W = \{(x, x, x, y) : x, y \in \mathbb{F}\}.
-$$
-
-Then $U + W = \{(x, x, y, z) : x, y, z \in \mathbb{F}\}$. Every element of $U + W$ has equal first two coordinates. Conversely, $(x, x, y, z) = (x, x, y, y) + (0, 0, 0, z - y)$, with the first vector in $U$ and the second in $W$.
-:::
-
-:::proposition{title="The sum is the smallest subspace containing the summands"}
-$U_1 + \dots + U_m$ is a subspace of $V$. It contains each $U_j$, and it is contained in every subspace of $V$ that contains all the $U_j$.
-:::
-
-:::proof
-The sum contains $0 = 0 + \dots + 0$. It is closed under the operations, since
-
-$$
-(u_1 + \dots + u_m) + (u_1' + \dots + u_m') = (u_1 + u_1') + \dots + (u_m + u_m'), \qquad a(u_1 + \dots + u_m) = au_1 + \dots + au_m,
-$$
-
-and each $u_j + u_j'$ and $au_j$ lies in $U_j$. Each $U_j$ is contained in the sum: take $u_j \in U_j$ and all other terms $0$. Finally, a subspace containing every $U_j$ is closed under addition, so it contains every sum $u_1 + \dots + u_m$.
-:::
-
-So the sum plays the role for subspaces that the union plays for sets: it is the smallest subspace containing them all. If you know about ideals, this is the same construction as the sum of ideals in a ring, where $I + J$ is the smallest ideal containing $I$ and $J$.
-
-## Direct Sums
-
-In [](#example-two-lines), every vector of $U + W$ can be written as $u + w$ in exactly one way. In [](#example-two-planes) it can't: for example, $(1, 1, 1, 1)$ lies in both $U$ and $W$, so
-
-$$
-(1, 1, 1, 1) = (1, 1, 1, 1) + 0 = 0 + (1, 1, 1, 1).
-$$
-
-Sums where the decomposition is unique are particularly well behaved.
-
-:::definition{title="Direct sum"}
-The sum $U_1 + \dots + U_m$ is a **direct sum** if every element of it can be written in exactly one way as $u_1 + \dots + u_m$ with $u_j \in U_j$. In that case we write it as
-
-$$
-U_1 \oplus \dots \oplus U_m.
-$$
-:::
-
-![Two lines U and W through the origin, and a vector v decomposed as u + w with u on U and w on W](./linear-algebra-3-figures/subspaces-direct-sum.svg)
-
-*Figure. $\mathbb{R}^2 = U \oplus W$ for any two distinct lines through the origin. Every $v$ splits uniquely as $u + w$, found by drawing lines through $v$ parallel to $U$ and $W$.*
 
 :::examples
-- $\mathbb{F}^3 = \{(x, y, 0)\} \oplus \{(0, 0, z)\}$, since $(x, y, z) = (x, y, 0) + (0, 0, z)$ is the only possible decomposition.
-- More generally, if $U_j = \{ (0, \dots, 0, x, 0, \dots, 0) : x \in \mathbb{F} \}$ is the $j$-th coordinate axis, then $\mathbb{F}^n = U_1 \oplus \dots \oplus U_n$.
+- The **standard basis vectors**
+
+  $$
+  e_1 = (1, 0, \dots, 0), \quad e_2 = (0, 1, 0, \dots, 0), \quad \dots, \quad e_n = (0, \dots, 0, 1)
+  $$
+
+  span $\mathbb{F}^n$, since $(x_1, \dots, x_n) = x_1 e_1 + \dots + x_n e_n$.
+- The list $1, x, x^2, \dots, x^m$ spans $\mathcal{P}_m(\mathbb{F})$, by the definition of a polynomial of degree at most $m$.
+- The list $(1, 0), (0, 1), (1, 1)$ spans $\mathbb{F}^2$. Adding a vector to a spanning list keeps it spanning.
 :::
 
-:::example{#example-a-sum-that-is-not-direct title="A sum that is not direct"}
-In $\mathbb{F}^3$, let
+## Finite-Dimensional Vector Spaces
 
-$$
-U_1 = \{(x, y, 0)\}, \qquad U_2 = \{(0, 0, z)\}, \qquad U_3 = \{(0, y, y)\}.
-$$
-
-Then $U_1 + U_2 + U_3 = \mathbb{F}^3$, since already $U_1 + U_2 = \mathbb{F}^3$. But the sum is not direct, since $0$ has two different decompositions:
-
-$$
-(0, 0, 0) = (0, 0, 0) + (0, 0, 0) + (0, 0, 0) = (0, 1, 0) + (0, 0, 1) + (0, -1, -1).
-$$
+:::definition{title="Finite-dimensional vector space"}
+$V$ is **finite-dimensional** if some list of vectors in $V$ spans $V$. Otherwise, $V$ is **infinite-dimensional**.
 :::
 
-[](#example-a-sum-that-is-not-direct) suggests that it's enough to look at decompositions of $0$.
+We haven't defined dimension yet. That happens in [](post:linear-algebra-5), after we have shown that the notion makes sense. For now, "finite-dimensional" is just a name for "spanned by a finite list".
 
-:::proposition{#proposition-condition-for-a-direct-sum title="Condition for a direct sum"}
-$U_1 + \dots + U_m$ is a direct sum if and only if the only way to write $0 = u_1 + \dots + u_m$ with $u_j \in U_j$ is to take every $u_j = 0$.
+:::example{title="Finite-dimensional spaces"}
+$\mathbb{F}^n$, $\mathcal{P}_m(\mathbb{F})$ and $M_{m \times n}(\mathbb{F})$ are finite-dimensional. The third is spanned by the $mn$ matrices with a single entry $1$ and all other entries $0$.
 :::
 
-:::proof
-If the sum is direct, then $0 = 0 + \dots + 0$ is the only decomposition of $0$.
-
-Conversely, suppose $0$ has only the trivial decomposition, and let $v = u_1 + \dots + u_m = u_1' + \dots + u_m'$ be two decompositions of some $v$. Subtracting,
-
-$$
-0 = (u_1 - u_1') + \dots + (u_m - u_m'),
-$$
-
-with $u_j - u_j' \in U_j$. So every $u_j - u_j' = 0$, that is, $u_j = u_j'$ for all $j$.
-:::
-
-For two subspaces the condition becomes especially simple.
-
-:::proposition{title="Direct sum of two subspaces"}
-Let $U$ and $W$ be subspaces of $V$. Then $U + W$ is a direct sum if and only if $U \cap W = \{0\}$.
+:::proposition{title="$\mathcal{P}(\mathbb{F})$ is infinite-dimensional"}
+No finite list spans $\mathcal{P}(\mathbb{F})$.
 :::
 
 :::proof
-Suppose $U + W$ is direct and $v \in U \cap W$. Then $0 = v + (-v)$ with $v \in U$ and $-v \in W$. By [](#proposition-condition-for-a-direct-sum), $v = 0$.
-
-Conversely, suppose $U \cap W = \{0\}$ and $0 = u + w$ with $u \in U$, $w \in W$. Then $u = -w \in W$, so $u \in U \cap W = \{0\}$. Hence $u = 0$ and $w = 0$, and the sum is direct by [](#proposition-condition-for-a-direct-sum).
+Let $p_1, \dots, p_m$ be any list in $\mathcal{P}(\mathbb{F})$, and let $d$ be the largest degree among the nonzero $p_j$ (or $d = 0$ if all of them are zero). Every linear combination of $p_1, \dots, p_m$ is zero or has degree at most $d$. So $x^{d + 1} \notin \operatorname{span}(p_1, \dots, p_m)$.
 :::
 
-:::remark
-For three or more subspaces, it is *not* enough for the subspaces to intersect pairwise in $\{0\}$. In [](#example-a-sum-that-is-not-direct), each pairwise intersection is $\{0\}$, but the sum is not direct.
+:::remark{title="Spans of arbitrary sets"}
+In an infinite-dimensional space, it is useful to take spans of infinite sets. If $S \subseteq V$ is any subset, $\operatorname{span}(S)$ is the set of all linear combinations of *finitely many* elements of $S$, with $\operatorname{span}(\emptyset) = \{0\}$. It is again the smallest subspace containing $S$. For example, $\mathcal{P}(\mathbb{F}) = \operatorname{span}(\{1, x, x^2, \dots\})$. There are no infinite sums here: linear algebra without a topology only ever adds finitely many vectors.
 :::
 
-:::example{title="Even and odd functions"}
-Let $U_e$ and $U_o$ be the subspaces of even and odd functions in $\mathbb{R}^{\mathbb{R}}$, that is, $f(-x) = f(x)$ and $f(-x) = -f(x)$ respectively. Then $\mathbb{R}^{\mathbb{R}} = U_e \oplus U_o$.
+## Linear Independence
 
-Every function splits as
+![A plane through the origin containing u, v and w, and a vector r pointing out of the plane](./linear-algebra-3-figures/span-independence.svg)
+
+*Figure. $w$ lies in the plane $\operatorname{span}(u, v)$, so $u, v, w$ is linearly dependent: $w = au + bv$ for some $a, b$. The vector $r$ points out of the plane, and $u, v, r$ is linearly independent.*
+
+:::definition{title="Linear independence"}
+A list $v_1, \dots, v_m$ is **linearly independent** if the only choice of $a_1, \dots, a_m \in \mathbb{F}$ with
 
 $$
-f(x) = \underbrace{\frac{f(x) + f(-x)}{2}}_{\text{even}} + \underbrace{\frac{f(x) - f(-x)}{2}}_{\text{odd}},
+a_1 v_1 + \dots + a_m v_m = 0
 $$
 
-so $U_e + U_o = \mathbb{R}^{\mathbb{R}}$. If $f$ is both even and odd, then $f(x) = f(-x) = -f(x)$, so $2f(x) = 0$ and $f = 0$. So $U_e \cap U_o = \{0\}$.
-
-The same argument shows that $M_{n \times n}(\mathbb{F})$ is the direct sum of the symmetric and the skew-symmetric matrices, using $A = \tfrac12 (A + A^{T}) + \tfrac12 (A - A^{T})$. Both arguments divide by $2$, so they need $2 \neq 0$ in $\mathbb{F}$. Over $\mathbb{F}_2$ they fail (Exercise 7).
+is $a_1 = \dots = a_m = 0$. Otherwise, the list is **linearly dependent**. The empty list is declared to be linearly independent.
 :::
 
-## Complements
+So a list is dependent exactly when some nontrivial linear combination of it is $0$.
 
-:::definition{title="Complement"}
-If $V = U \oplus W$, we say that $W$ is a **complement** of $U$ in $V$.
+:::examples
+- $e_1, \dots, e_n$ is linearly independent in $\mathbb{F}^n$, since $x_1 e_1 + \dots + x_n e_n = (x_1, \dots, x_n)$ is $0$ only when every $x_j = 0$.
+- $1, x, \dots, x^m$ is linearly independent in $\mathcal{P}(\mathbb{F})$, because a polynomial is zero only when all its coefficients are zero.
+- $(2, 3, 1), (1, -1, 2), (7, 3, 8)$ is linearly dependent in $\mathbb{R}^3$, since
+
+  $$
+  2(2, 3, 1) + 3(1, -1, 2) - (7, 3, 8) = 0.
+  $$
+- Any list containing $0$ is dependent, since $1 \cdot 0 = 0$.
+- Any list with a repeated vector is dependent, since $v - v = 0$.
 :::
 
-[](#figure-subspaces-direct-sum) shows that complements are far from unique: in $\mathbb{R}^2$, *every* line through the origin other than $U$ itself is a complement of $U$. This is different from the orthogonal complement, which we will meet with inner products, and which *is* unique.
+:::proposition{title="Short lists"}
+1. A list $v$ of length one is linearly independent if and only if $v \neq 0$.
+2. A list $u, v$ of length two is linearly independent if and only if neither vector is a scalar multiple of the other.
+:::
 
-We will prove in the post on bases that, in a finite-dimensional vector space, every subspace has a complement.
+:::proof
+1. If $v = 0$, then $1 \cdot v = 0$. If $v \neq 0$ and $av = 0$, then $a = 0$ by the ["no torsion" lemma](post:linear-algebra-1#lemma-no-torsion) of [](post:linear-algebra-1).
+2. If $u = cv$, then $u - cv = 0$ is a nontrivial combination, and similarly if $v = cu$. Conversely, suppose $au + bv = 0$ with, say, $a \neq 0$. Then $u = -\tfrac{b}{a} v$ is a multiple of $v$. If instead $b \neq 0$, then $v$ is a multiple of $u$.
+:::
+
+The second part is the precise meaning of "not parallel" from [](post:linear-algebra-0).
+
+:::remark{title="Independence depends on the field"}
+$\mathbb{C}$ is a vector space over both $\mathbb{R}$ and $\mathbb{C}$. Over $\mathbb{R}$, the list $1, i$ is linearly independent, since $a + bi = 0$ with $a, b \in \mathbb{R}$ forces $a = b = 0$. Over $\mathbb{C}$, it is dependent: $i \cdot 1 + (-1) \cdot i = 0$.
+
+The characteristic of the field matters too. In $\mathbb{F}^2$, the list $(1, 1), (1, -1)$ is independent when $2 \neq 0$ in $\mathbb{F}$. Over $\mathbb{F}_2$, we have $-1 = 1$, so the two vectors are equal and the list is dependent.
+:::
+
+The next proposition explains the name "linearly independent" and connects it to the direct sums of [](post:linear-algebra-2).
+
+:::proposition{title="Independence and unique representation"}
+For a list $v_1, \dots, v_m$, the following are equivalent:
+
+1. $v_1, \dots, v_m$ is linearly independent.
+2. Every $v \in \operatorname{span}(v_1, \dots, v_m)$ can be written as $a_1 v_1 + \dots + a_m v_m$ in exactly one way.
+3. Every $v_j$ is nonzero and the sum $\mathbb{F} v_1 + \dots + \mathbb{F} v_m$ is direct.
+:::
+
+:::proof
+(1 ⇒ 2) If $v = \sum a_j v_j = \sum b_j v_j$, then $\sum (a_j - b_j) v_j = 0$, so every $a_j = b_j$.
+
+(2 ⇒ 1) The vector $0 = 0 v_1 + \dots + 0 v_m$ has only this representation, which is exactly the definition of independence.
+
+(1 ⇔ 3) By the criterion for direct sums in [](post:linear-algebra-2), the sum $\mathbb{F} v_1 + \dots + \mathbb{F} v_m$ is direct if and only if $a_1 v_1 + \dots + a_m v_m = 0$ forces each $a_j v_j = 0$. If every $v_j \neq 0$, then $a_j v_j = 0$ is equivalent to $a_j = 0$. So, given that every $v_j$ is nonzero, the sum is direct if and only if the list is independent. And an independent list has no zero vectors.
+:::
+
+So, for a linearly independent list,
+
+$$
+\operatorname{span}(v_1, \dots, v_m) = \mathbb{F} v_1 \oplus \dots \oplus \mathbb{F} v_m.
+$$
+
+## The Linear Dependence Lemma
+
+If a list is dependent, then one of its vectors is redundant: we can remove it without making the span smaller. The next lemma makes this precise, and it is the engine behind the rest of this post.
+
+:::lemma{#lemma-linear-dependence-lemma title="Linear dependence lemma"}
+Suppose $v_1, \dots, v_m$ is linearly dependent. Then there is an index $k \in \{1, \dots, m\}$ such that
+
+$$
+v_k \in \operatorname{span}(v_1, \dots, v_{k - 1}).
+$$
+
+Moreover, for any such $k$, removing $v_k$ from the list doesn't change its span.
+:::
+
+:::proof
+Since the list is dependent, there are scalars, not all zero, with $a_1 v_1 + \dots + a_m v_m = 0$. Let $k$ be the largest index with $a_k \neq 0$. Then $a_1 v_1 + \dots + a_k v_k = 0$, so
+
+$$
+v_k = -\frac{a_1}{a_k} v_1 - \dots - \frac{a_{k - 1}}{a_k} v_{k - 1} \in \operatorname{span}(v_1, \dots, v_{k - 1}).
+$$
+
+(If $k = 1$, this says $v_1 = 0$, which lies in the span of the empty list.)
+
+For the second statement, suppose $v_k = c_1 v_1 + \dots + c_{k - 1} v_{k - 1}$. Any linear combination $b_1 v_1 + \dots + b_m v_m$ can be rewritten without $v_k$ by substituting this expression for $v_k$. So every vector in the span of the original list is in the span of the shorter list. The reverse inclusion is clear.
+:::
+
+## Independent Lists Are Shorter Than Spanning Lists
+
+We can now prove the main theorem of this post.
+
+:::theorem{#theorem-length-of-independent-lists-length-of-spanning-lists title="Length of independent lists ≤ length of spanning lists"}
+Suppose $V$ is finite-dimensional, $u_1, \dots, u_m$ is linearly independent in $V$, and $w_1, \dots, w_n$ spans $V$. Then $m \leq n$.
+:::
+
+:::proof
+We exchange the $w$'s for the $u$'s one at a time, keeping a spanning list of length $n$ at every step.
+
+*Step 1.* Since $w_1, \dots, w_n$ spans $V$, the vector $u_1$ is in its span, so the list
+
+$$
+u_1, w_1, \dots, w_n
+$$
+
+is linearly dependent. By the [linear dependence lemma](#lemma-linear-dependence-lemma), some vector in this list is in the span of the vectors before it. It isn't $u_1$, since $u_1 \neq 0$. So it is one of the $w$'s, and removing it gives a list of length $n$ that consists of $u_1$ and $n - 1$ of the $w$'s and still spans $V$.
+
+*Step $k$, for $k = 2, \dots, m$.* After step $k - 1$, we have a spanning list of length $n$ consisting of $u_1, \dots, u_{k - 1}$ and $n - k + 1$ of the $w$'s. Insert $u_k$ right after $u_{k - 1}$:
+
+$$
+u_1, \dots, u_{k - 1}, u_k, \text{(remaining } w\text{'s)}.
+$$
+
+This list is dependent, since $u_k$ is in the span of the others. By the [linear dependence lemma](#lemma-linear-dependence-lemma), some vector in it is in the span of the vectors before it. That vector cannot be any of $u_1, \dots, u_k$, since they form a linearly independent list. So it is one of the $w$'s. In particular, at least one $w$ is still left. Removing it gives a spanning list of length $n$ consisting of $u_1, \dots, u_k$ and $n - k$ of the $w$'s.
+
+Each step removes one $w$, and step $k$ is only possible if at least one $w$ remains, so $k \leq n$ for every $k \leq m$. Taking $k = m$ gives $m \leq n$.
+:::
+
+This is the **Steinitz exchange lemma** in Axler's formulation. It already has useful consequences.
+
+:::examples
+- The list $(1, 2, 3), (4, 5, 8), (9, 6, 7), (-3, 2, 8)$ is linearly dependent in $\mathbb{R}^3$. It has length $4$, but $e_1, e_2, e_3$ spans $\mathbb{R}^3$ with length $3$. We know this without computing anything.
+- No list of length $3$ spans $\mathbb{F}^4$, since $e_1, \dots, e_4$ is linearly independent with length $4$.
+:::
+
+:::proposition{title="Subspaces of finite-dimensional spaces"}
+Every subspace of a finite-dimensional vector space is finite-dimensional.
+:::
+
+:::proof
+Let $U$ be a subspace of $V$, and let $V$ be spanned by a list of length $n$. We build a spanning list of $U$ step by step.
+
+If $U = \{0\}$, it is spanned by the empty list. Otherwise, choose a nonzero $u_1 \in U$. If $U = \operatorname{span}(u_1)$, stop. Otherwise, choose $u_2 \in U$ with $u_2 \notin \operatorname{span}(u_1)$. Continue in this way: at step $k$, if $U = \operatorname{span}(u_1, \dots, u_{k - 1})$, stop, and otherwise choose $u_k \in U$ outside this span.
+
+At each stage, the list $u_1, \dots, u_k$ is linearly independent. If it weren't, the [linear dependence lemma](#lemma-linear-dependence-lemma) would give some $u_j$ in the span of $u_1, \dots, u_{j - 1}$, which is impossible by the choice of $u_j$ (and $u_1 \neq 0$). By [](#theorem-length-of-independent-lists-length-of-spanning-lists), an independent list in $V$ has length at most $n$, so the process stops after at most $n$ steps. When it stops, $u_1, \dots, u_k$ spans $U$.
+:::
 
 ## What's Next
 
-In [](post:linear-algebra-4) we look at **span** and **linear independence**. The span of a list of vectors is the smallest subspace containing them, which is the sum of the lines they span. For nonzero vectors, linear independence is exactly the condition that this sum is direct.
+A list that is both linearly independent and spanning is called a **basis**. In [](post:linear-algebra-4) we show that every spanning list can be shrunk to a basis, and that every independent list can be extended to one. In [](post:linear-algebra-5), [](#theorem-length-of-independent-lists-length-of-spanning-lists) will show that all bases of a finite-dimensional space have the same length, which we will call its **dimension**.
 
 ## Exercises
 
-1. Which of the following are subspaces of $\mathbb{F}^3$?
-   1. $\{x : x_1 + 2x_2 + 3x_3 = 0\}$
-   2. $\{x : x_1 + 2x_2 + 3x_3 = 4\}$
-   3. $\{x : x_1 x_2 x_3 = 0\}$
-   4. $\{x : x_1 = 5x_3\}$
-2. Show that the set of differentiable $f : \mathbb{R} \to \mathbb{R}$ with $f'(-1) = 3f(2)$ is a subspace of $\mathbb{R}^{\mathbb{R}}$.
-3. Prove the one-step subspace test.
-4. Show that if $U$ is a subspace of $V$, then $U + U = U$.
-5. Is addition of subspaces commutative? Associative? Does it have an identity element? Which subspaces have additive inverses?
-6. Find subspaces $U_1, U_2, W$ of $\mathbb{R}^2$ with $U_1 \oplus W = U_2 \oplus W$ but $U_1 \neq U_2$. So there is no cancellation law for direct sums.
-7. Over $\mathbb{F}_2$, show that every function $f : \mathbb{F}_2 \to \mathbb{F}_2$ is both even and odd. Conclude that the even and odd functions don't form a direct sum.
-8. Is the set of real matrices $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$ with $ad - bc = 0$ a subspace of $M_{2 \times 2}(\mathbb{R})$?
+1. Show that $(3, 1, 4), (2, -3, 5), (5, 9, t)$ is linearly dependent in $\mathbb{R}^3$ if and only if $t = 2$.
+2. Suppose $v_1, v_2, v_3, v_4$ is linearly independent. Show that $v_1 - v_2,\ v_2 - v_3,\ v_3 - v_4,\ v_4$ is also linearly independent.
+3. Suppose $v_1, \dots, v_m$ is linearly independent and $w \in V$. Show that if $v_1 + w, \dots, v_m + w$ is linearly dependent, then $w \in \operatorname{span}(v_1, \dots, v_m)$.
+4. Show that $\mathbb{F}^\infty$ is infinite-dimensional. *Hint:* find, for every $m$, a linearly independent list of length $m$.
+5. Is $1 + i, 1 - i$ linearly independent in $\mathbb{C}$ as a real vector space? As a complex vector space?
+6. Show that if $p_0, p_1, \dots, p_m \in \mathcal{P}(\mathbb{F})$ and each $p_j$ has degree exactly $j$, then $p_0, \dots, p_m$ is linearly independent.
+7. Find three vectors in $\mathbb{F}_2^2$ such that any two of them form a linearly independent list, but all three together form a dependent list.
+8. Show that the real vector space of continuous functions $[0, 1] \to \mathbb{R}$ is infinite-dimensional.

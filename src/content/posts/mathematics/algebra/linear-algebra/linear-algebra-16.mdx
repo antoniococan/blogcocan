@@ -1,10 +1,10 @@
 ---
 title: "Linear Algebra - 16"
-subtitle: "Upper-Triangular Matrices"
+subtitle: "Diagonalisation"
 author: "Antonio Cocan"
-pubDatetime: 2026-12-21T00:15:00+02:00
-modDatetime: 2026-12-21T00:16:00+02:00
-description: "Upper-triangular matrices, invariant flags, eigenvalues on the diagonal, and the theorem that an operator has an upper-triangular matrix exactly when its minimal polynomial splits."
+pubDatetime: 2026-12-21T00:20:00+02:00
+modDatetime: 2026-12-21T00:21:00+02:00
+description: "Diagonalisable operators: equivalent conditions, the minimal polynomial criterion, diagonalising matrices and computing powers, and simultaneous diagonalisation of commuting operators."
 tags:
   - mathematics
   - linear-algebra
@@ -14,198 +14,222 @@ draft: false
 
 ## Introduction
 
-The simplest matrix an operator can have is a diagonal one, but not every operator has one. The shear $(x, y) \mapsto (x + y, y)$ from [](post:linear-algebra-14) has too few eigenvectors. The next best thing is an **upper-triangular** matrix, with zeros below the diagonal. In this post we show that such a matrix exists exactly when the minimal polynomial splits into linear factors. In particular, every operator on a finite-dimensional complex vector space has an upper-triangular matrix. We also show that the eigenvalues can be read off from the diagonal.
+The simplest possible matrix is a diagonal one. An operator with a diagonal matrix just stretches each basis direction by a scalar, and everything about it is visible at once: eigenvalues, kernel, image, powers, invertibility. In this post we find out exactly which operators have a diagonal matrix. The answer comes in two forms: in terms of eigenspaces, and in terms of the minimal polynomial. We also look at an application, a closed formula for the Fibonacci numbers, and at operators that can be diagonalised simultaneously.
 
-Throughout, $V$ is a finite-dimensional vector space over a field $\mathbb{F}$, with $n = \dim V \geq 1$, and $T \in \mathcal{L}(V)$.
+Throughout, $V$ is a finite-dimensional vector space over a field $\mathbb{F}$, with $n = \dim V$, and $T \in \mathcal{L}(V)$.
 
-## Upper-Triangular Matrices
+## Diagonalisable Operators
 
-:::definition{title="Upper-triangular matrix"}
-A square matrix $A$ is **upper-triangular** if $A_{jk} = 0$ whenever $j > k$, that is, all entries below the diagonal are $0$:
-
-$$
-A = \begin{pmatrix} \lambda_1 & & \ast \\ & \ddots & \\ 0 & & \lambda_n \end{pmatrix}.
-$$
-
-The **diagonal** of $A$ is the list $A_{11}, \dots, A_{nn}$.
+:::definition{title="Diagonal matrix and diagonalisable operator"}
+A square matrix is **diagonal** if all its entries off the diagonal are $0$. An operator $T$ is **diagonalisable** if its matrix is diagonal with respect to some basis of $V$.
 :::
 
-Here $\ast$ stands for entries we don't care about, and the $0$ in the lower-left corner means all entries below the diagonal are $0$.
+A matrix is diagonal with respect to $v_1, \dots, v_n$ exactly when $Tv_k = \lambda_k v_k$ for each $k$. So $T$ is diagonalisable if and only if $V$ has a basis of eigenvectors of $T$.
 
-:::proposition{title="Conditions for an upper-triangular matrix"}
-Let $v_1, \dots, v_n$ be a basis of $V$. The following are equivalent:
+![A grid built on two eigenvectors v1 and v2, and its image under T: the grid is stretched by 2 along v1 and squashed by one half along v2, so each cell keeps its directions](./linear-algebra-16-figures/diagonalisation-grid.svg)
 
-1. the matrix of $T$ with respect to $v_1, \dots, v_n$ is upper-triangular;
-2. $\operatorname{span}(v_1, \dots, v_k)$ is invariant under $T$ for each $k = 1, \dots, n$;
-3. $Tv_k \in \operatorname{span}(v_1, \dots, v_k)$ for each $k = 1, \dots, n$.
+*Figure. A diagonalisable operator, viewed in a basis of eigenvectors $v_1, v_2$. $T$ stretches the $v_1$ direction by $2$ and the $v_2$ direction by $\tfrac12$. The grid of parallelograms built on $v_1, v_2$ is mapped to a grid with the same directions. In this basis, $\mathcal{M}(T) = \begin{pmatrix} 2 & 0 \\ 0 & \tfrac12 \end{pmatrix}$.*
+
+:::example
+Let $T(x, y) = (41x + 7y,\ -20x + 74y)$ on $\mathbb{R}^2$. Its matrix in the standard basis is not very illuminating. But
+
+$$
+T(1, 4) = (69, 276) = 69\,(1, 4), \qquad T(7, 5) = (322, 230) = 46\,(7, 5),
+$$
+
+so with respect to the basis $(1, 4), (7, 5)$, the matrix of $T$ is $\begin{pmatrix} 69 & 0 \\ 0 & 46 \end{pmatrix}$.
 :::
 
-:::proof
-(1 ⇔ 3) Column $k$ of the matrix holds the coordinates of $Tv_k$. The entries below the diagonal in column $k$ are the coefficients of $v_{k + 1}, \dots, v_n$. They are all $0$ exactly when $Tv_k \in \operatorname{span}(v_1, \dots, v_k)$.
-
-(2 ⇒ 3) $Tv_k \in T(\operatorname{span}(v_1, \dots, v_k)) \subseteq \operatorname{span}(v_1, \dots, v_k)$.
-
-(3 ⇒ 2) For $j \leq k$, we have $Tv_j \in \operatorname{span}(v_1, \dots, v_j) \subseteq \operatorname{span}(v_1, \dots, v_k)$. So $T$ maps each $v_j$ with $j \leq k$, and hence their span, into $\operatorname{span}(v_1, \dots, v_k)$.
+:::examples{title="Non-examples"}
+- The shear $(x, y) \mapsto (x + y, y)$ has only the eigenvalue $1$, and its eigenspace is the $x$-axis. There are not enough eigenvectors to form a basis.
+- The rotation of $\mathbb{R}^2$ by $90^\circ$ has no eigenvectors at all over $\mathbb{R}$. Over $\mathbb{C}$, it is diagonalisable ([](post:linear-algebra-15)).
+- A nonzero operator $N$ with $N^2 = 0$ is never diagonalisable. Its only eigenvalue is $0$, so a diagonal matrix for it would be the zero matrix.
 :::
 
-So an upper-triangular matrix is the same thing as a chain of invariant subspaces
+## Conditions in Terms of Eigenspaces
 
-$$
-\{0\} = V_0 \subset V_1 \subset V_2 \subset \dots \subset V_n = V, \qquad \dim V_k = k,
-$$
+Recall from [](post:linear-algebra-13) that $E(\lambda, T) = \ker(T - \lambda I)$, and that the sum of the eigenspaces for distinct eigenvalues is always direct.
 
-with $V_k = \operatorname{span}(v_1, \dots, v_k)$. Such a chain is called a **flag**, and if every $V_k$ is invariant under $T$, an **invariant flag**. In particular, $v_1$ is always an eigenvector.
+:::theorem{title="Conditions for diagonalisability"}
+Let $\lambda_1, \dots, \lambda_m$ be the distinct eigenvalues of $T$. The following are equivalent:
 
-![A line span(v1) inside a plane span(v1, v2) in three-dimensional space; T maps v1 to a multiple Tv1 on the line and v2 to Tv2 in the plane, while v3 points out of the plane; beside it, an upper-triangular 3 by 3 matrix with λ1, λ2, λ3 on the diagonal](./linear-algebra-16-figures/upper-triangular-flag.svg)
-
-*Figure. An invariant flag in $\mathbb{R}^3$. $T$ maps the line $\operatorname{span}(v_1)$ into itself and the plane $\operatorname{span}(v_1, v_2)$ into itself. With respect to $v_1, v_2, v_3$, its matrix is upper-triangular.*
-
-## The Diagonal of an Upper-Triangular Matrix
-
-:::proposition{#proposition-the-diagonal-entries-kill-t title="The diagonal entries kill T"}
-Suppose $\mathcal{M}(T)$ is upper-triangular with respect to some basis, with diagonal $\lambda_1, \dots, \lambda_n$. Then
-
-$$
-(T - \lambda_1 I)(T - \lambda_2 I) \cdots (T - \lambda_n I) = 0.
-$$
+1. $T$ is diagonalisable;
+2. $V$ has a basis consisting of eigenvectors of $T$;
+3. $V = E(\lambda_1, T) \oplus \dots \oplus E(\lambda_m, T)$;
+4. $n = \dim E(\lambda_1, T) + \dots + \dim E(\lambda_m, T)$.
 :::
 
 :::proof
-Let $v_1, \dots, v_n$ be the basis and $V_k = \operatorname{span}(v_1, \dots, v_k)$. Since column $k$ of the matrix has $\lambda_k$ on the diagonal and zeros below it,
+(1 ⇔ 2) This is the remark before [](#figure-diagonalisation-grid).
 
-$$
-Tv_k = \lambda_k v_k + (\text{a combination of } v_1, \dots, v_{k - 1}),
-$$
+(2 ⇒ 3) Every vector is a combination of eigenvectors, so $V$ is the sum of the eigenspaces. The sum is direct by [](post:linear-algebra-13).
 
-so $(T - \lambda_k I)v_k \in V_{k - 1}$. Since also $(T - \lambda_k I)v_j \in V_j \subseteq V_{k - 1}$ for $j < k$, the operator $T - \lambda_k I$ maps $V_k$ into $V_{k - 1}$.
+(3 ⇒ 4) The dimension of a direct sum is the sum of the dimensions ([](post:linear-algebra-5)).
 
-Now apply the factors from right to left: $T - \lambda_n I$ maps $V = V_n$ into $V_{n - 1}$, then $T - \lambda_{n - 1} I$ maps $V_{n - 1}$ into $V_{n - 2}$, and so on, until $T - \lambda_1 I$ maps $V_1$ into $V_0 = \{0\}$. (The factors commute, since they are polynomials in $T$, so the order of the product doesn't matter.)
+(4 ⇒ 2) Choose a basis of each $E(\lambda_k, T)$ and put them together. This list has length $n$, and it is linearly independent: the sum of the eigenspaces is direct, so a linear combination equal to $0$ has each eigenspace-part equal to $0$, and then all coefficients vanish. A linearly independent list of length $n$ is a basis ([](post:linear-algebra-5)), and it consists of eigenvectors.
 :::
 
-:::theorem{title="Eigenvalues are on the diagonal"}
-Suppose $\mathcal{M}(T)$ is upper-triangular with respect to some basis. Then the eigenvalues of $T$ are exactly the entries on the diagonal of $\mathcal{M}(T)$.
-:::
-
-:::proof
-Let the diagonal be $\lambda_1, \dots, \lambda_n$.
-
-*Each $\lambda_k$ is an eigenvalue.* By the previous proof, $T - \lambda_k I$ maps $V_k$ into $V_{k - 1}$. Since $\dim V_k = k > k - 1 = \dim V_{k - 1}$, the restriction of $T - \lambda_k I$ to $V_k$ is not injective ([](post:linear-algebra-8)). So $T - \lambda_k I$ is not injective, and $\lambda_k$ is an eigenvalue.
-
-*Every eigenvalue is some $\lambda_k$.* By [](#proposition-the-diagonal-entries-kill-t), the polynomial $(z - \lambda_1) \cdots (z - \lambda_n)$ kills $T$, so the minimal polynomial divides it ([](post:linear-algebra-15)). The eigenvalues are roots of the minimal polynomial, hence among $\lambda_1, \dots, \lambda_n$.
-:::
-
-:::corollary{title="Invertibility of upper-triangular matrices"}
-An upper-triangular matrix is invertible if and only if all its diagonal entries are nonzero.
+:::corollary{#corollary-enough-distinct-eigenvalues title="Enough distinct eigenvalues"}
+If $T$ has $n = \dim V$ distinct eigenvalues, then $T$ is diagonalisable.
 :::
 
 :::proof
-A matrix is invertible if and only if $0$ is not an eigenvalue of it.
+Each of the $n$ eigenspaces has dimension at least $1$, and their dimensions add up to at most $n$. So each has dimension $1$, and condition (4) holds.
 :::
 
-Determining invertibility or eigenvalues of a general matrix takes work. For an upper-triangular matrix, both can be read off at a glance.
+For example, an upper-triangular matrix with distinct diagonal entries is diagonalisable. The converse of [](#corollary-enough-distinct-eigenvalues) is false: the identity is diagonal but has only one eigenvalue.
 
-## When Does an Upper-Triangular Matrix Exist?
+## The Minimal Polynomial Criterion
 
-We say a polynomial **splits** over $\mathbb{F}$ if it is a product of linear factors $z - \lambda$ with $\lambda \in \mathbb{F}$ (times a constant).
+For upper-triangular matrices, the minimal polynomial had to split ([](post:linear-algebra-15)). For diagonal ones, it must split *with no repeated factor*.
 
-:::theorem{title="Existence of an upper-triangular matrix"}
-$T$ has an upper-triangular matrix with respect to some basis of $V$ if and only if the minimal polynomial of $T$ splits over $\mathbb{F}$, that is,
-
-$$
-p = (z - \lambda_1) \cdots (z - \lambda_m)
-$$
-
-for some $\lambda_1, \dots, \lambda_m \in \mathbb{F}$ (not necessarily distinct).
-:::
-
-:::proof
-(⇒) If the matrix is upper-triangular with diagonal $\lambda_1, \dots, \lambda_n$, then $(z - \lambda_1) \cdots (z - \lambda_n)$ kills $T$, so the minimal polynomial divides it. A monic divisor of a product of linear factors is itself a product of some of those factors.
-
-(⇐) We prove this by induction on $m$, the degree of the minimal polynomial. If $m = 1$, then $T - \lambda_1 I = 0$, so $T = \lambda_1 I$, whose matrix is diagonal in every basis.
-
-Suppose $m > 1$ and the result holds for smaller $m$. Let
+:::lemma{#lemma-kernel-of-a-product title="Kernel of a product"}
+For $S, T \in \mathcal{L}(V)$,
 
 $$
-U = \operatorname{im}(T - \lambda_m I).
+\dim \ker(ST) \leq \dim \ker S + \dim \ker T.
 $$
-
-This subspace is invariant under $T$ ([](post:linear-algebra-15)). Let $q = (z - \lambda_1) \cdots (z - \lambda_{m - 1})$. Every $u \in U$ has the form $u = (T - \lambda_m I)v$, so
-
-$$
-q(T)u = q(T)(T - \lambda_m I)v = p(T)v = 0.
-$$
-
-So $q$ kills $T|_U$, and the minimal polynomial of $T|_U$ divides $q$. It is a product of at most $m - 1$ linear factors. By the induction hypothesis (applied to $T|_U$, and trivially true if $U = \{0\}$), there is a basis $u_1, \dots, u_M$ of $U$ with respect to which $T|_U$ has an upper-triangular matrix. So
-
-$$
-Tu_j \in \operatorname{span}(u_1, \dots, u_j) \qquad \text{for each } j.
-$$
-
-Extend this to a basis $u_1, \dots, u_M, v_1, \dots, v_N$ of $V$. For each $k$,
-
-$$
-Tv_k = (T - \lambda_m I)v_k + \lambda_m v_k \in U + \operatorname{span}(v_k) \subseteq \operatorname{span}(u_1, \dots, u_M, v_1, \dots, v_k).
-$$
-
-So each vector of the basis $u_1, \dots, u_M, v_1, \dots, v_N$ is mapped by $T$ into the span of itself and the vectors before it. By the conditions for an upper-triangular matrix, $\mathcal{M}(T)$ is upper-triangular with respect to this basis.
-:::
-
-:::corollary{title="Operators on complex vector spaces"}
-If $\mathbb{F} = \mathbb{C}$ (or any algebraically closed field), every operator on $V$ has an upper-triangular matrix with respect to some basis. Equivalently, every square complex matrix is similar to an upper-triangular matrix.
 :::
 
 :::proof
-By the [fundamental theorem of algebra](post:linear-algebra-15#theorem-fundamental-theorem-of-algebra), every polynomial over $\mathbb{C}$ splits.
-:::
-
-Note that, by the [theorem on eigenvalues](post:linear-algebra-15#theorem-eigenvalues-and-the-minimal-polynomial), the minimal polynomial splits if and only if all of its roots lie in $\mathbb{F}$, so these roots are exactly the eigenvalues of $T$.
-
-## Examples
-
-:::example{title="Triangularising a 2 × 2 matrix"}
-Let $T(x, y) = (x - y,\ x + 3y)$ on $\mathbb{R}^2$. Looking for eigenvectors, $T(x, y) = \lambda(x, y)$ gives $-y = (\lambda - 1)x$ and $x = (\lambda - 3)y$, so $x = -(\lambda - 3)(\lambda - 1)x$, which forces $(\lambda - 2)^2 = 0$ for a nonzero solution. So the only eigenvalue is $2$, with eigenvector $v_1 = (1, -1)$.
-
-Extend $v_1$ to a basis with $v_2 = (1, 0)$. Then $Tv_1 = 2v_1$ and
+Let $K = \ker(ST)$. The restriction $T|_K$ maps $K$ into $\ker S$, since $S(Tv) = 0$ for $v \in K$. Its kernel is contained in $\ker T$. By rank–nullity applied to $T|_K$,
 
 $$
-Tv_2 = (1, 1) = -v_1 + 2v_2,
+\dim K = \dim \ker(T|_K) + \dim \operatorname{im}(T|_K) \leq \dim \ker T + \dim \ker S.
 $$
-
-so with respect to $v_1, v_2$,
-
-$$
-\mathcal{M}(T) = \begin{pmatrix} 2 & -1 \\ 0 & 2 \end{pmatrix}.
-$$
-
-The diagonal shows that $2$ is the only eigenvalue, and the minimal polynomial is $(z - 2)^2$, since $T \neq 2I$.
 :::
 
-:::example{title="Rotation"}
-The rotation $T(x, y) = (-y, x)$ of $\mathbb{R}^2$ has minimal polynomial $z^2 + 1$, which doesn't split over $\mathbb{R}$. So $T$ has no upper-triangular matrix over $\mathbb{R}$, which is clear anyway: its first basis vector would have to be an eigenvector. Over $\mathbb{C}$, it has the diagonal matrix $\begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix}$ with respect to $(1, -i), (1, i)$.
+:::theorem{title="Diagonalisability and the minimal polynomial"}
+$T$ is diagonalisable if and only if its minimal polynomial has the form
+
+$$
+(z - \lambda_1)(z - \lambda_2) \cdots (z - \lambda_m)
+$$
+
+for some *distinct* $\lambda_1, \dots, \lambda_m \in \mathbb{F}$.
 :::
 
-:::example{title="Finite fields"}
-Over $\mathbb{F}_2$, the operator $T(x, y) = (y,\ x + y)$ has minimal polynomial $z^2 + z + 1$ (since $T^2 = T + I$ and $T$ is not a scalar). This polynomial has no root in $\mathbb{F}_2$, so $T$ has no upper-triangular matrix over $\mathbb{F}_2$. Over the field $\mathbb{F}_4$ with four elements, it splits, and $T$ becomes triangularisable (in fact diagonalisable).
+:::proof
+(⇒) Suppose $V$ has a basis of eigenvectors, and let $\lambda_1, \dots, \lambda_m$ be the distinct eigenvalues. Let $q = (z - \lambda_1) \cdots (z - \lambda_m)$. For each basis vector $v$, with eigenvalue $\lambda_k$, the factor $T - \lambda_k I$ kills $v$. The factors commute, so $q(T)v = 0$. Hence $q(T) = 0$, and the minimal polynomial divides $q$. Since every eigenvalue is a root of the minimal polynomial ([](post:linear-algebra-14)), the minimal polynomial is exactly $q$.
+
+(⇐) Suppose the minimal polynomial is $p = (z - \lambda_1) \cdots (z - \lambda_m)$ with distinct $\lambda_k$. These are exactly the eigenvalues of $T$ ([](post:linear-algebra-14)). Since $p(T) = 0$, applying [](#lemma-kernel-of-a-product) $m - 1$ times gives
+
+$$
+n = \dim \ker p(T) \leq \dim \ker(T - \lambda_1 I) + \dots + \dim \ker(T - \lambda_m I) = \sum_{k = 1}^m \dim E(\lambda_k, T).
+$$
+
+The sum of the eigenspaces is direct, so the right-hand side is also at most $n$. So equality holds, and $T$ is diagonalisable by condition (4).
 :::
 
-## Remarks
+This criterion is very useful, because it can often be checked without finding any eigenvectors.
 
-- The proof is constructive: to triangularise $T$, find an eigenvalue $\lambda$, triangularise $T$ on the smaller invariant subspace $\operatorname{im}(T - \lambda I)$, and extend.
-- The diagonal of an upper-triangular matrix lists the eigenvalues, possibly with repetitions. How often each eigenvalue appears does not depend on the chosen basis. We will prove this in Part 23, where the number of appearances turns out to be the dimension of the corresponding generalised eigenspace (the **algebraic multiplicity**).
-- An upper-triangular matrix has a lot of freedom above the diagonal. In Parts 23 and 24 we will make it much more economical: first block-diagonal with one block per eigenvalue, and then in Jordan form.
+:::examples{#examples-diagonalisable-operators}
+- **Projections.** If $P^2 = P$, the minimal polynomial divides $z(z - 1)$, which has distinct roots. So every projection is diagonalisable, with eigenvalues among $0, 1$.
+- **Involutions.** If $T^2 = I$ and $2 \neq 0$ in $\mathbb{F}$, the minimal polynomial divides $z^2 - 1 = (z - 1)(z + 1)$, which has distinct roots since $1 \neq -1$. So $T$ is diagonalisable. Over $\mathbb{F}_2$ this fails: $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ satisfies $T^2 = I$ but is not diagonalisable.
+- **Finite fields.** Over $\mathbb{F}_p$, if $T^p = T$, then $T$ is diagonalisable. Indeed, every $a \in \mathbb{F}_p$ satisfies $a^p = a$ (Fermat's little theorem), so $z^p - z = \prod_{a \in \mathbb{F}_p} (z - a)$, with distinct roots.
+- **Over $\mathbb{C}$.** If $T^k = I$ for some $k \geq 1$, then $T$ is diagonalisable, since $z^k - 1$ has $k$ distinct roots in $\mathbb{C}$ (the $k$-th roots of unity).
+- **Nilpotent operators.** If $N^k = 0$ and $N \neq 0$, the minimal polynomial is a power $z^j$ with $j \geq 2$, so $N$ is not diagonalisable.
+:::
+
+:::corollary{#corollary-restrictions-of-diagonalisable-operators title="Restrictions of diagonalisable operators"}
+If $T$ is diagonalisable and $U$ is invariant under $T$, then $T|_U$ is diagonalisable.
+:::
+
+:::proof
+The minimal polynomial of $T|_U$ divides that of $T$ ([](post:linear-algebra-14)), so it is also a product of distinct linear factors.
+:::
+
+This corollary is not obvious from the eigenvector point of view: a basis of eigenvectors of $V$ need not contain a basis of $U$.
+
+## Diagonalising Matrices
+
+For a matrix $A \in M_n(\mathbb{F})$, "diagonalisable" means that the operator $x \mapsto Ax$ is diagonalisable. In matrix language ([](post:linear-algebra-9)), this says $A$ is similar to a diagonal matrix.
+
+:::proposition{title="Diagonalising a matrix"}
+$A \in M_n(\mathbb{F})$ is diagonalisable if and only if there is an invertible $Q$ and a diagonal $D$ with
+
+$$
+A = Q D Q^{-1}.
+$$
+
+In that case, the columns of $Q$ are eigenvectors of $A$, and the diagonal entries of $D$ are the corresponding eigenvalues.
+:::
+
+:::proof
+If $v_1, \dots, v_n$ is a basis of eigenvectors with $Av_k = \lambda_k v_k$, let $Q$ have columns $v_1, \dots, v_n$ and let $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$. Then $Q$ is the change-of-basis matrix from the eigenbasis to the standard basis, so $Q^{-1}AQ = D$ by [](post:linear-algebra-9). Conversely, if $AQ = QD$, comparing columns gives $Av_k = \lambda_k v_k$ for the columns $v_k$ of $Q$, which form a basis since $Q$ is invertible.
+:::
+
+The main practical benefit is that powers become easy:
+
+$$
+A^k = (QDQ^{-1})(QDQ^{-1}) \cdots (QDQ^{-1}) = Q D^k Q^{-1}, \qquad D^k = \operatorname{diag}(\lambda_1^k, \dots, \lambda_n^k).
+$$
+
+More generally, $p(A) = Q\,p(D)\,Q^{-1}$ for any polynomial $p$.
+
+## Application: The Fibonacci Numbers
+
+The Fibonacci numbers are defined by $F_0 = 0$, $F_1 = 1$ and $F_{k + 2} = F_{k + 1} + F_k$. The recurrence says
+
+$$
+\begin{pmatrix} F_{k + 1} \\ F_k \end{pmatrix} = A \begin{pmatrix} F_k \\ F_{k - 1} \end{pmatrix}, \qquad A = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix},
+$$
+
+so $\begin{pmatrix} F_{k + 1} \\ F_k \end{pmatrix} = A^k \begin{pmatrix} 1 \\ 0 \end{pmatrix}$.
+
+Let's diagonalise $A$ over $\mathbb{R}$. If $A(x, y) = \lambda(x, y)$ with $(x, y) \neq 0$, the second row says $x = \lambda y$ (so $y \neq 0$), and then the first row says $\lambda y + y = \lambda^2 y$. So the eigenvalues are the roots of $\lambda^2 = \lambda + 1$:
+
+$$
+\varphi = \frac{1 + \sqrt5}{2}, \qquad \psi = \frac{1 - \sqrt5}{2},
+$$
+
+with eigenvectors $(\varphi, 1)$ and $(\psi, 1)$. They are distinct, so $A$ is diagonalisable. Since $\varphi - \psi = \sqrt5$,
+
+$$
+\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \frac{1}{\sqrt5} \left( \begin{pmatrix} \varphi \\ 1 \end{pmatrix} - \begin{pmatrix} \psi \\ 1 \end{pmatrix} \right),
+$$
+
+and therefore
+
+$$
+A^k \begin{pmatrix} 1 \\ 0 \end{pmatrix} = \frac{1}{\sqrt5} \left( \varphi^k \begin{pmatrix} \varphi \\ 1 \end{pmatrix} - \psi^k \begin{pmatrix} \psi \\ 1 \end{pmatrix} \right).
+$$
+
+Reading off the second coordinate gives **Binet's formula**:
+
+$$
+F_k = \frac{\varphi^k - \psi^k}{\sqrt5}.
+$$
+
+Since $|\psi| < 1$, the term $\psi^k$ tends to $0$, so $F_k$ is the integer closest to $\varphi^k / \sqrt5$. The same method solves any linear recurrence with constant coefficients whose associated matrix is diagonalisable (Exercise 7).
+
+## Simultaneous Diagonalisation
+
+Two diagonal matrices always commute. So if $S$ and $T$ are diagonal with respect to the same basis, they commute. The converse also holds for diagonalisable operators.
+
+:::theorem{title="Simultaneous diagonalisation"}
+Let $S, T \in \mathcal{L}(V)$ be diagonalisable. Then there is a basis of $V$ with respect to which both $S$ and $T$ have diagonal matrices if and only if $ST = TS$.
+:::
+
+:::proof
+(⇒) Diagonal matrices commute, and $\mathcal{M}(ST) = \mathcal{M}(S)\mathcal{M}(T)$.
+
+(⇐) Since $S$ is diagonalisable, $V = E(\lambda_1, S) \oplus \dots \oplus E(\lambda_m, S)$. Each $E(\lambda_k, S)$ is invariant under $T$: if $Sv = \lambda_k v$, then $S(Tv) = T(Sv) = \lambda_k Tv$. By the [corollary on restrictions](#corollary-restrictions-of-diagonalisable-operators), $T|_{E(\lambda_k, S)}$ is diagonalisable, so each $E(\lambda_k, S)$ has a basis of eigenvectors of $T$. These vectors are also eigenvectors of $S$, since they lie in an eigenspace of $S$. Putting these bases together gives a basis of $V$ consisting of common eigenvectors of $S$ and $T$.
+:::
 
 ## What's Next
 
-In [](post:linear-algebra-17) we characterise the operators that have a **diagonal** matrix: those whose minimal polynomial splits into *distinct* linear factors. Equivalently, those for which $V$ is the direct sum of the eigenspaces.
+This finishes the chapter on eigenvalues. In Part 17 we start studying **inner product spaces**, where vectors have lengths and angles. This extra structure will lead to the spectral theorem in Part 21, which says that certain operators are always diagonalisable, and moreover with respect to an *orthonormal* basis.
 
 ## Exercises
 
-1. Find a basis of $\mathbb{R}^3$ with respect to which $T(x, y, z) = (2x + y,\ 2y,\ x + 3z)$ has an upper-triangular matrix.
-2. Suppose $T$ has an upper-triangular matrix with respect to $v_1, \dots, v_n$. Show that $p(T)$ also has an upper-triangular matrix with respect to $v_1, \dots, v_n$, for every polynomial $p$, and that its diagonal is $p(\lambda_1), \dots, p(\lambda_n)$.
-3. Suppose $T$ is invertible and has an upper-triangular matrix with respect to $v_1, \dots, v_n$. Show that $T^{-1}$ does too, with diagonal $1/\lambda_1, \dots, 1/\lambda_n$.
-4. Show that the matrix of $T$ with respect to $v_1, \dots, v_n$ is upper-triangular if and only if its matrix with respect to $v_n, \dots, v_1$ is lower-triangular.
-5. Show that $T$ has an upper-triangular matrix with respect to some basis if and only if the dual map $T'$ does.
-6. Give an operator on $\mathbb{R}^3$ that has an eigenvalue but no upper-triangular matrix.
-7. Suppose $\mathbb{F} = \mathbb{C}$ and $T^2$ has an eigenvalue $\mu$. Show that $T$ has an eigenvalue $\lambda$ with $\lambda^2 = \mu$.
-8. Which operators on $\mathbb{F}_2^2$ have an upper-triangular matrix? *Hint:* there are only a few possible minimal polynomials.
-9. **(Harder.)** Suppose $\mathbb{F} = \mathbb{C}$ and $S, T \in \mathcal{L}(V)$ commute. Show that there is a basis with respect to which both $\mathcal{M}(S)$ and $\mathcal{M}(T)$ are upper-triangular. *Hint:* first show that $S$ and $T$ have a common eigenvector, using Exercise 3 of [](post:linear-algebra-14).
+1. Diagonalise $A = \begin{pmatrix} 4 & -2 \\ 1 & 1 \end{pmatrix}$: find $Q$ and $D$ with $A = QDQ^{-1}$, and a formula for $A^k$.
+2. For which $a \in \mathbb{F}$ is $\begin{pmatrix} 1 & a \\ 0 & 1 \end{pmatrix}$ diagonalisable? For which $a, b$ is $\begin{pmatrix} a & 1 \\ 0 & b \end{pmatrix}$ diagonalisable?
+3. Suppose $T$ is diagonalisable and $U$ is invariant under $T$. Show that the quotient operator $T/U$ is diagonalisable.
+4. Show that $T$ is diagonalisable if and only if the dual map $T'$ is.
+5. Suppose $\mathbb{F} = \mathbb{C}$. Show that $T$ is diagonalisable if and only if $V = \ker(T - \lambda I) \oplus \operatorname{im}(T - \lambda I)$ for every $\lambda \in \mathbb{C}$.
+6. Suppose $T$ has $n$ distinct eigenvalues and $ST = TS$. Show that $S$ is diagonalisable, and in fact that $S$ is a polynomial in $T$.
+7. Solve the recurrence $a_{k + 2} = a_{k + 1} + 2a_k$, $a_0 = 0$, $a_1 = 1$, by diagonalising a $2 \times 2$ matrix.
+8. Is differentiation diagonalisable on $\operatorname{span}(e^x, e^{2x}, e^{3x})$? On $\operatorname{span}(e^x, xe^x)$?
+9. Suppose $T$ is diagonalisable. Show that the trace of $T$ ([](post:linear-algebra-9)) equals $\sum_k (\dim E(\lambda_k, T))\,\lambda_k$.
+10. Show that over $\mathbb{F}_2$, the operator $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ satisfies $T^2 = I$ but is not diagonalisable. Why doesn't this contradict the [example on involutions](#examples-diagonalisable-operators)?
