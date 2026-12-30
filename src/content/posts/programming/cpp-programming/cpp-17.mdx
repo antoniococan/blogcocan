@@ -337,7 +337,11 @@ No matter how we leave the function, at the end, in the middle, or because of an
 
 This is perhaps the best idea in the whole language. Something that has to be given back is tied to the life of an object: the constructor takes it, and the destructor gives it back. It works for memory, but also for files, windows, network connections, and the music in the main menu.
 
-It has a terrible name, *RAII*, for "resource acquisition is initialization". Don't try to understand the name. Remember the torch: *whoever lights it also puts it out.*
+This idea has a famous name, *RAII*, for "resource acquisition is initialization". A *resource* is anything that we have to give back: memory, a file, a window. The name says that we take it when an object is *initialized*, so in the constructor.
+
+That's true, but it is only half of the story, and the less interesting half! The best part is the *destructor*, which gives the resource back, and the name doesn't say a word about it. So don't worry if the name tells you nothing. Remember the torch: *whoever lights it also puts it out.*
+
+Why does this work so well? Because the end of a block is the one thing that C++ never forgets. We put what *we* would forget into the place that is never forgotten. And the order is right by itself, too: what was taken last is given back first.
 
 This is the secret of `std::vector` and `std::string`. There is no magic in them, only a destructor.
 
