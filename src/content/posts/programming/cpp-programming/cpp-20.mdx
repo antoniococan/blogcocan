@@ -1,0 +1,585 @@
+---
+title: "C++ Programming - 20"
+subtitle: "Smart Pointers"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-30T22:55:00+02:00
+description: "Pointers that clean up after themselves in C++: unique_ptr, shared_ptr and weak_ptr, and the question of who owns the dragon."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import theDragonFlees from "./cpp-20-figures/the-dragon-flees-moving.svg";
+import theDragonFleesStill from "./cpp-20-figures/the-dragon-flees.svg";
+import aRingOfFriends from "./cpp-20-figures/a-ring-of-friends-moving.svg";
+import aRingOfFriendsStill from "./cpp-20-figures/a-ring-of-friends.svg";
+import threeOwnersOneMap from "./cpp-20-figures/three-owners-one-map-moving.svg";
+import threeOwnersOneMapStill from "./cpp-20-figures/three-owners-one-map.svg";
+import onlyOneOwner from "./cpp-20-figures/only-one-owner-moving.svg";
+import onlyOneOwnerStill from "./cpp-20-figures/only-one-owner.svg";
+import theDragonAndItsOwner from "./cpp-20-figures/the-dragon-and-its-owner-moving.svg";
+import theDragonAndItsOwnerStill from "./cpp-20-figures/the-dragon-and-its-owner.svg";
+
+## Introduction
+
+In [](post:cpp-14) we rented a room on the heap for our dragon, and we saw all the things that can go wrong. We can forget the `delete`, we can write it twice, or we can follow a pointer to a room that belongs to somebody else.
+
+The reason is always the same. An ordinary pointer knows *where* the dragon is. But it doesn't say *who is responsible* for it. Is it the function that created the dragon? The room in which it lives? The hero who fights it? If nobody knows, then nobody cleans up, or everybody does.
+
+In this article, we meet pointers that answer this question. They are called *smart pointers*. They have a very simple idea behind them, and we already know it: whoever lights the torch also puts it out.
+
+## We Build One Ourselves
+
+In [](post:cpp-17) we tied something on the heap to the life of an object. Let's do this with an enemy. The class `EnemyOwner` gets a pointer, and its destructor calls `delete`:
+
+```cpp
+#include <print>
+#include <string>
+
+class Enemy
+{
+public:
+    Enemy(const std::string &name, int health)
+        : mName {name}, mHealth {health}
+    {
+        std::println("{} appears.", mName);
+    }
+
+    ~Enemy()
+    {
+        std::println("{} is gone.", mName);
+    }
+
+    void hit(int damage)
+    {
+        mHealth -= damage;
+        std::println("{} has {} health.", mName, mHealth);
+    }
+
+private:
+    std::string mName {};
+    int mHealth {0};
+};
+
+class EnemyOwner
+{
+public:
+    explicit EnemyOwner(Enemy *enemy)
+        : mEnemy {enemy}
+    {
+    }
+
+    ~EnemyOwner()
+    {
+        delete mEnemy;
+    }
+
+    EnemyOwner(const EnemyOwner &) = delete;
+    EnemyOwner &operator=(const EnemyOwner &) = delete;
+
+    Enemy &operator*() const
+    {
+        return *mEnemy;
+    }
+
+    Enemy *operator->() const
+    {
+        return mEnemy;
+    }
+
+private:
+    Enemy *mEnemy {nullptr};
+};
+
+int main()
+{
+    EnemyOwner dragon {new Enemy {"Dragon", 50}};
+    dragon->hit(8);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Dragon appears.
+Dragon has 42 health.
+Dragon is gone.
+```
+
+There is no `delete` in `main()`, and still the dragon is gone at the end. With the two operators, our object feels like a pointer:
+
+- `operator*` gives us the enemy itself, so we can write `*dragon`.
+- `operator->` gives us the pointer, so we can write `dragon->hit(8)`. We didn't mention this operator in [](post:cpp-18), but it works in the same way as the others.
+
+Copies are forbidden, because two owners would call `delete` twice.
+
+This is a real smart pointer! But it only works for enemies. For a chest or a map, we would have to write everything again. Fortunately, the standard library has a version that works for all types.
+
+## One Owner: unique_ptr
+
+It is called `std::unique_ptr` and comes from the header `<memory>`. Between the angle brackets we write the type of the thing that it owns. We use the same class `Enemy` as before:
+
+```cpp
+#include <memory>
+
+std::unique_ptr<Enemy> createDragon()
+{
+    return std::make_unique<Enemy>("Dragon", 50);
+}
+
+int main()
+{
+    std::unique_ptr<Enemy> dragon {createDragon()};
+    dragon->hit(8);
+    std::println("The hero runs away.");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Dragon appears.
+Dragon has 42 health.
+The hero runs away.
+Dragon is gone.
+```
+
+The function `std::make_unique` rents a room on the heap and creates the enemy in it. In the parentheses we write what the constructor needs. So we don't see any `new`, either.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theDragonAndItsOwnerStill.src} />
+  <img
+    src={theDragonAndItsOwner.src}
+    alt="A block of code, a smart pointer with the name dragon on the stack, and the dragon on the heap. The dragon appears in the first line and is hit in the second one. At the closing brace, both the pointer and the dragon disappear"
+    width={theDragonAndItsOwner.width}
+    height={theDragonAndItsOwner.height}
+  />
+</picture>
+
+*Figure. No delete, and nothing is lost.*
+
+Here the dragon survives the function that created it, just as in [](post:cpp-14). But this time nobody can forget it. The type of the function says it clearly: *here is an enemy, and from now on you are responsible for it.*
+
+What does this cost? Nothing at all. On our computer, a `std::unique_ptr` has 8 bytes, exactly like an ordinary pointer, and following it is just as fast. The `delete` is written by the compiler at the right place. We would have needed it anyway.
+
+### Handing Over The Dragon
+
+The word *unique* means that there is only one owner. So we can't copy such a pointer:
+
+```cpp
+std::unique_ptr<Enemy> cave {std::make_unique<Enemy>("Dragon", 50)};
+std::unique_ptr<Enemy> castle {};
+
+castle = cave; // error: use of deleted function
+```
+
+But we can *move* it, as we learned in [](post:cpp-19):
+
+```cpp
+castle = std::move(cave);
+```
+
+Now the castle owns the dragon, and `cave` is `nullptr`. The dragon itself hasn't moved at all. It still lives in the same room on the heap. Only the key has changed hands.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onlyOneOwnerStill.src} />
+  <img
+    src={onlyOneOwner.src}
+    alt="The pointer cave leads to a dragon. The line castle = cave is refused by the compiler. With castle = std::move(cave), a key goes from cave to castle, and now castle leads to the dragon and cave is nullptr"
+    width={onlyOneOwner.width}
+    height={onlyOneOwner.height}
+  />
+</picture>
+
+*Figure. The dragon gets a new owner.*
+
+### Nobody At Home
+
+A `std::unique_ptr` can also be empty, like `castle` at the beginning. Then it is equal to `nullptr`, and we have to ask before we follow it:
+
+```cpp
+if (castle != nullptr)
+{
+    castle->hit(8);
+}
+```
+
+If we want to get rid of the dragon before the end of the block, we write `castle.reset();`. This deletes the dragon at once and leaves `nullptr` behind. So this paper is never wrong, as it was in our story with the chest. (Only be careful with other pointers that still lead to the dragon.)
+
+## Looking Is Not Owning
+
+How do we give such a dragon to a function? Most functions don't want to *own* the dragon. They only want to look at it or to hit it. Then they don't have to know anything about smart pointers. They take a reference, as always:
+
+```cpp
+void hitTwice(Enemy &enemy)
+{
+    enemy.hit(5);
+    enemy.hit(5);
+}
+
+hitTwice(*dragon);
+```
+
+This function works for every enemy, no matter where it lives. If there may be no enemy, we take an ordinary pointer. With `dragon.get()` we get one from a smart pointer.
+
+So ordinary pointers are not bad! They are perfectly fine, as long as they only *look*. The rule for modern C++ is:
+
+| The function ... | Parameter |
+|:--|:--|
+| looks at the enemy | `const Enemy &enemy` |
+| changes the enemy | `Enemy &enemy` |
+| looks, but maybe there is nobody | `const Enemy *enemy` |
+| takes over the responsibility | `std::unique_ptr<Enemy> enemy` |
+
+Whoever sees an ordinary pointer or a reference knows: *I may use this, but I must not delete it.*
+
+## Many Owners: shared_ptr
+
+Sometimes there really is more than one owner. A knight and a wizard have found a treasure map. Each of them wants to look at it whenever he likes. When the knight goes home, the wizard still needs it, and the other way round. Only when *both* are gone, nobody needs the map any more.
+
+For this there is `std::shared_ptr`. It can be copied, and it *counts* its owners:
+
+```cpp
+#include <memory>
+#include <print>
+#include <string>
+
+struct TreasureMap
+{
+    std::string place {};
+
+    ~TreasureMap()
+    {
+        std::println("The map falls to dust.");
+    }
+};
+
+int main()
+{
+    std::shared_ptr<TreasureMap> knight {std::make_shared<TreasureMap>("Old mill")};
+    std::println("{} owner", knight.use_count());
+
+    {
+        std::shared_ptr<TreasureMap> wizard {knight};
+        std::println("{} owners, both read: {}", knight.use_count(), wizard->place);
+    }
+
+    std::println("{} owner", knight.use_count());
+    knight.reset();
+    std::println("Nobody has the map any more.");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+1 owner
+2 owners, both read: Old mill
+1 owner
+The map falls to dust.
+Nobody has the map any more.
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeOwnersOneMapStill.src} />
+  <img
+    src={threeOwnersOneMap.src}
+    alt="A knight, a wizard and a thief hold the same treasure map one after the other. The counter goes from 1 to 3 and back to 0, and then the map disappears"
+    width={threeOwnersOneMap.width}
+    height={threeOwnersOneMap.height}
+  />
+</picture>
+
+*Figure. The map lives as long as somebody holds it.*
+
+With every copy, the counter goes up by one. When an owner dies or calls `reset`, it goes down by one. And at zero, the map is deleted. We can ask for the number with `use_count()`.
+
+This sounds even better than `std::unique_ptr`. Why don't we always take it? For two reasons:
+
+- It costs more. The pointer is twice as large, and somebody has to do the counting.
+- It makes the program harder to understand. With one owner, we know exactly when the dragon dies. With ten owners, who knows?
+
+So take `std::unique_ptr` first, and `std::shared_ptr` only if there really is no single owner.
+
+## Friends For Ever: weak_ptr
+
+Counting has a weakness. The knight and the wizard are friends, and each of them remembers the other one:
+
+```cpp
+#include <memory>
+#include <print>
+#include <string>
+
+struct Hero
+{
+    std::string name {};
+    std::shared_ptr<Hero> friendOfMine {};
+
+    ~Hero()
+    {
+        std::println("{} goes home.", name);
+    }
+};
+
+int main()
+{
+    std::shared_ptr<Hero> knight {std::make_shared<Hero>("Knight")};
+    std::shared_ptr<Hero> wizard {std::make_shared<Hero>("Wizard")};
+
+    knight->friendOfMine = wizard;
+    wizard->friendOfMine = knight;
+
+    std::println("The game is over.");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+The game is over.
+```
+
+Nobody goes home! What happened? At the end of `main()`, the two variables die. But the knight is still owned by the wizard, and the wizard is still owned by the knight. Both counters stay at 1. The two hold each other for ever, and nobody else can reach them. This is a memory leak, in spite of all our smart pointers.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aRingOfFriendsStill.src} />
+  <img
+    src={aRingOfFriends.src}
+    alt="On the left a knight and a wizard hold each other with strong arrows. When the variables of main disappear, they stay for ever. On the right the arrows are dashed, and both heroes disappear at the end"
+    width={aRingOfFriends.width}
+    height={aRingOfFriends.height}
+  />
+</picture>
+
+*Figure. Strong and weak friendships.*
+
+The solution is a pointer that looks but doesn't count. It is called `std::weak_ptr`. We change a single word in the struct:
+
+```cpp
+std::weak_ptr<Hero> friendOfMine {};
+```
+
+Now the output is
+
+```text
+The game is over.
+Wizard goes home.
+Knight goes home.
+```
+
+A `std::weak_ptr` knows whether its target is still alive. We can't follow it directly. First we have to ask with `lock()`. Then we get a `std::shared_ptr`, which is `nullptr` if the target is gone:
+
+```cpp
+if (std::shared_ptr<Hero> companion {knight->friendOfMine.lock()})
+{
+    std::println("{} is still here.", companion->name);
+}
+```
+
+As long as we are in this block, we are an owner too, so nobody can take the companion away from us.
+
+You will rarely need a `std::weak_ptr`. But if two things own each other, think of the knight and the wizard. Usually one of them should be the owner, and the other one should only look.
+
+## Which One Should We Take?
+
+Before we choose a pointer, there is an even better question: do we need one at all?
+
+| We need ... | Take |
+|:--|:--|
+| a thing that lives in a block, or in another thing | an ordinary variable or member |
+| many things of the same type | `std::vector` |
+| one thing on the heap with one owner | `std::unique_ptr` |
+| one thing with several owners | `std::shared_ptr` |
+| only looking | a reference, or an ordinary pointer |
+| looking at something shared, without holding it | `std::weak_ptr` |
+
+`std::vector<Enemy>` is almost always better than a vector of pointers. There are three good reasons for a `std::unique_ptr`: the thing should outlive its block, there may be *none* of it, or we don't know its exact type yet. The third reason sounds mysterious. We will meet it very soon, when different monsters stand in the same row.
+
+And `new` and `delete`? We don't need them any more. If you see a `delete` in a new program, somebody has probably forgotten the header `<memory>`.
+
+## Putting Everything Together
+
+A dungeon has four rooms. In each room there is an enemy, or nobody. This is exactly what a `std::unique_ptr` can say. Our hero attacks the dragon, and whenever it is wounded, it flees to the next room:
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theDragonFleesStill.src} />
+  <img
+    src={theDragonFlees.src}
+    alt="Four rooms with the names Hall, Library, Cellar and Cave. A sword hits the dragon in the hall, and it flees to the library, then to the cellar, where it is defeated"
+    width={theDragonFlees.width}
+    height={theDragonFlees.height}
+  />
+</picture>
+
+*Figure. The dragon is always in exactly one room.*
+
+```cpp
+#include <array>
+#include <memory>
+#include <print>
+#include <string>
+#include <utility>
+
+struct Enemy
+{
+    std::string name {};
+    int health {0};
+};
+
+struct Room
+{
+    std::string name {};
+    std::unique_ptr<Enemy> enemy {};
+};
+
+using Dungeon = std::array<Room, 4>;
+
+void look(const Room &room)
+{
+    if (room.enemy == nullptr)
+    {
+        std::println("{}: empty", room.name);
+        return;
+    }
+
+    const Enemy &enemy {*room.enemy};
+    std::println("{}: {} with {} health", room.name, enemy.name, enemy.health);
+}
+
+void flee(Room &from, Room &to)
+{
+    std::println("The {} flees to the {}.", from.enemy->name, to.name);
+    to.enemy = std::move(from.enemy);
+}
+
+int main()
+{
+    Dungeon dungeon {Room {"Hall"}, Room {"Library"}, Room {"Cellar"}, Room {"Cave"}};
+    dungeon[0].enemy = std::make_unique<Enemy>("Dragon", 50);
+
+    for (std::size_t i {0}; i < dungeon.size(); ++i)
+    {
+        Room &room {dungeon[i]};
+        if (room.enemy == nullptr)
+        {
+            continue;
+        }
+
+        room.enemy->health -= 15;
+        look(room);
+
+        if (room.enemy->health <= 5)
+        {
+            std::println("The {} is defeated!", room.enemy->name);
+            room.enemy.reset();
+        }
+        else if (i + 1 < dungeon.size())
+        {
+            flee(room, dungeon[i + 1]);
+        }
+    }
+
+    std::println("");
+    for (const Room &room : dungeon)
+    {
+        look(room);
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Hall: Dragon with 35 health
+The Dragon flees to the Library.
+Library: Dragon with 20 health
+The Dragon flees to the Cellar.
+Cellar: Dragon with 5 health
+The Dragon is defeated!
+
+Hall: empty
+Library: empty
+Cellar: empty
+Cave: empty
+```
+
+Look at the function `flee`. With one line, the dragon changes its room, and the old room is empty automatically. It's *impossible* that the dragon is in two rooms at the same time, because it can have only one owner. The compiler makes sure of it.
+
+Also note what is missing. The struct `Room` has no destructor, and no functions for copying or moving. The smart pointer does everything, and this is again the rule of zero. As a side effect, a `Room` can be moved but not copied. This makes sense: who would want to copy a dragon?
+
+## A Few Things To Remember
+
+- Ask first: who owns this? The answer decides which pointer you take.
+- Create things with `std::make_unique` and `std::make_shared`, and don't write `new`.
+- A `std::unique_ptr` can be moved but not copied.
+- After `std::move`, the old pointer is `nullptr`.
+- Functions that only look take a reference, and not a smart pointer.
+- Two objects that own each other with `std::shared_ptr` never die. Take a `std::weak_ptr` for one direction.
+
+## Summary
+
+In this article, we learned how to work with the heap without `new` and `delete`:
+
+- A smart pointer is an object that owns something on the heap and deletes it at the end of its life.
+- `std::unique_ptr` has exactly one owner and costs nothing extra.
+- `std::shared_ptr` counts its owners, and the last one cleans up.
+- `std::weak_ptr` looks at something shared without owning it.
+- References and ordinary pointers are for looking only.
+
+## Outlook
+
+All our enemies look alike so far. They have a name and some health, and that's all. But a dragon breathes fire, a ghost walks through walls, and a mimic pretends to be a chest. Do we need a new class for each of them and write everything about names and health again?
+
+In the next part we will learn how a class can take over everything from another one and add something of its own. This is called *inheritance*.
+
+## Exercises
+
+:::exercise
+Who is the owner of the dragon after each line? Which line doesn't compile?
+
+```cpp
+std::unique_ptr<int> a {std::make_unique<int>(50)};
+std::unique_ptr<int> b {std::move(a)};
+std::unique_ptr<int> c {b};
+int *d {b.get()};
+b.reset();
+```
+
+And what is wrong with `d` at the end?
+:::
+
+:::exercise
+Our class `EnemyOwner` can't be moved yet. Add the move constructor and the move assignment. The two functions in [](post:cpp-19) are a good model.
+:::
+
+:::exercise
+Write a function `std::unique_ptr<Enemy> createEnemy(char symbol)`. For `D` it creates a dragon, for `T` a troll, and for everything else there is no enemy. What does it give back then? Use it to read a map such as `"..T...D."`.
+:::
+
+:::exercise
+Three heroes share a `std::shared_ptr` to a castle. Print the counter while they join and leave the party. What happens if you pass the pointer to a function by value? And by `const` reference?
+:::
+
+:::exercise
+Which type would you choose? (a) The backpack of a hero. (b) A pet that a hero may or may not have. (c) A picture of a troll that is used by a hundred trolls at the same time. (d) The enemy at which the hero is aiming.
+:::
+
+:::exercise
+Take the program with the knight and the wizard and compile it with `-fsanitize=address`. On Linux, the program tells you about the leak. How many bytes are lost? Then repair it with `std::weak_ptr`.
+:::
+
+:::exercise
+In our dungeon, the dragon flees even if there is already somebody in the next room. What happens to the old enemy there? Change `flee` so that the two enemies exchange their rooms instead. (*Hint*: `std::swap` works with smart pointers.)
+:::
