@@ -3,7 +3,7 @@ title: C++ Programming - 24
 subtitle: "Iterators"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-19T23:00:00+02:00
-modDatetime: 2026-12-19T23:02:00+02:00
+modDatetime: 2026-12-30T04:15:00+02:00
 featured: false
 draft: false
 tags:
@@ -11,6 +11,15 @@ tags:
   - cpp-programming
 description: Introducing iterators through std::sort and std::find.
 ---
+
+import theVectorMoves from "./cpp-24-figures/the-vector-moves-moving.svg";
+import theVectorMovesStill from "./cpp-24-figures/the-vector-moves.svg";
+import whereIsIt from "./cpp-24-figures/where-is-it-moving.svg";
+import whereIsItStill from "./cpp-24-figures/where-is-it.svg";
+import fromSmallToLarge from "./cpp-24-figures/from-small-to-large-moving.svg";
+import fromSmallToLargeStill from "./cpp-24-figures/from-small-to-large.svg";
+import fromBeginToEnd from "./cpp-24-figures/from-begin-to-end-moving.svg";
+import fromBeginToEndStill from "./cpp-24-figures/from-begin-to-end.svg";
 
 ## Introduction
 
@@ -110,6 +119,18 @@ Output:
 
 We can read the loop as: start at the first element, continue as long as we haven't reached the end marker, and move one step forward each time.
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fromBeginToEndStill.src} />
+  <img
+    src={fromBeginToEnd.src}
+    alt="Three boxes with 10, 20 and 30 and an empty place after them. The iterator starts at begin, visits all three elements, and stops at the empty place, which is end"
+    width={fromBeginToEnd.width}
+    height={fromBeginToEnd.height}
+  />
+</picture>
+
+*Figure. The iterator walks from begin() to end().*
+
 Now we can see why `end()` points *past* the last element. After visiting `30`, `++it` moves the iterator onto the end marker, `it != scores.end()` becomes `false`, and the loop stops, right after the last element.
 
 This also handles empty vectors for free. In an empty vector, `begin()` and `end()` are the same position, so the loop never runs.
@@ -155,6 +176,18 @@ Output:
 42
 88
 ```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fromSmallToLargeStill.src} />
+  <img
+    src={fromSmallToLarge.src}
+    alt="Five bars with the heights 42, 7, 19, 88 and 3 change their places until they stand in the order 3, 7, 19, 42, 88"
+    width={fromSmallToLarge.width}
+    height={fromSmallToLarge.height}
+  />
+</picture>
+
+*Figure. The scores before and after sorting.*
 
 `scores.begin(), scores.end()` means "everything from the first element up to the end marker", in other words, the whole vector. Note that `std::sort` changes the vector itself. It doesn't create a new one.
 
@@ -207,6 +240,18 @@ What does it return? Not `true` or `false`, but an **iterator**:
 
 - If the value is found, the iterator points to it.
 - If the value is **not** found, the iterator is `end()`.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whereIsItStill.src} />
+  <img
+    src={whereIsIt.src}
+    alt="An iterator goes through the scores 42, 7, 19, 88 and 3. When it looks for 19, it stops at the third element. When it looks for 5, it goes on to the empty place at the end"
+    width={whereIsIt.width}
+    height={whereIsIt.height}
+  />
+</picture>
+
+*Figure. One search that succeeds, and one that does not.*
 
 This is the second big reason `end()` is so useful: since it never points to a real element, it can mean "not found". So after searching, we always compare the result with `end()`:
 
@@ -275,6 +320,18 @@ numbers.push_back(4);    // the elements may move to new memory
 
 std::println("{}", *it); // ⚠️ undefined behaviour: it may be invalid
 ```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theVectorMovesStill.src} />
+  <img
+    src={theVectorMoves.src}
+    alt="A vector with 1, 2 and 3 gets a fourth element. There is no space, so all elements move to a new place. The iterator still points to the old place, where a chest with teeth now sits"
+    width={theVectorMoves.width}
+    height={theVectorMoves.height}
+  />
+</picture>
+
+*Figure. The iterator is left behind, and something else has moved in.*
 
 The simple rule: **after changing the size of a vector, don't use iterators from before. Get new ones.**
 
@@ -394,3 +451,29 @@ In this post we learned what iterators are and how algorithms use them:
 ## Outlook
 
 `std::sort` and `std::find` are only two of the many algorithms in `<algorithm>`. Others count elements, find the largest one, or check whether any element matches a condition, all things we wrote by hand in the vectors post. Iterators also let us insert and remove elements in the middle of a vector. We will look at these next.
+
+## Exercises
+
+:::exercise
+Let `std::vector<int> v{5, 1, 4, 2, 3};`. What are `*v.begin()`, `*(v.begin() + 2)` and `v.end() - v.begin()`?
+:::
+
+:::exercise
+Sort a vector with the names of five monsters alphabetically, and print them with their numbers.
+:::
+
+:::exercise
+Write a program that asks for the name of a thing and says whether it is in the backpack, and if so, at which position.
+:::
+
+:::exercise
+Sort only the *last* three elements of a vector with seven elements.
+:::
+
+:::exercise
+Print the three highest scores of a leaderboard. What does your program do if there are only two?
+:::
+
+:::exercise
+How can you find the *second* place at which a value appears? (Where should the second search begin?)
+:::

@@ -3,7 +3,7 @@ title: C++ Programming - 8
 subtitle: "Vectors"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-19T22:10:00+02:00
-modDatetime: 2026-12-19T22:26:00+02:00
+modDatetime: 2026-12-30T04:15:00+02:00
 featured: false
 draft: false
 tags:
@@ -11,6 +11,13 @@ tags:
   - cpp-programming
 description: Storing lists of values with std::vector.
 ---
+
+import theLargestScore from "./cpp-8-figures/the-largest-score-moving.svg";
+import theLargestScoreStill from "./cpp-8-figures/the-largest-score.svg";
+import inAndOutAtTheEnd from "./cpp-8-figures/in-and-out-at-the-end-moving.svg";
+import inAndOutAtTheEndStill from "./cpp-8-figures/in-and-out-at-the-end.svg";
+import theBackpack from "./cpp-8-figures/the-backpack-moving.svg";
+import theBackpackStill from "./cpp-8-figures/the-backpack.svg";
 
 ## Introduction
 
@@ -71,6 +78,20 @@ int main() {
 ```
 
 Because counting starts at 0, the last element of a vector with three elements has index 2.
+
+In a game, the backpack of the hero is a good example of a vector:
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theBackpackStill.src} />
+  <img
+    src={theBackpack.src}
+    alt="A backpack with four places, numbered from 0 to 3, with a sword, a shield, a potion and a map. A frame shows backpack[0], backpack[2] and backpack[3]. At backpack[4] there is nothing"
+    width={theBackpack.width}
+    height={theBackpack.height}
+  />
+</picture>
+
+*Figure. Four things with the indexes 0 to 3.*
 
 ### The First And Last Element
 
@@ -190,7 +211,19 @@ Removing 2
 Removing 1
 ```
 
-The last element that went in is the first one to come out.
+The last element that went in is the first one to come out. The same happens in our backpack:
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={inAndOutAtTheEndStill.src} />
+  <img
+    src={inAndOutAtTheEnd.src}
+    alt="A sword, a shield and a potion are put into an empty backpack with push_back, and the size grows to 3. Then pop_back takes out the potion, a wizard drinks it, and the size is 2"
+    width={inAndOutAtTheEnd.width}
+    height={inAndOutAtTheEnd.height}
+  />
+</picture>
+
+*Figure. push_back and pop_back both work at the end.*
 
 ### Removing All Elements
 
@@ -272,6 +305,18 @@ for (int score : scores) {
 }
 // highest is 25
 ```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theLargestScoreStill.src} />
+  <img
+    src={theLargestScore.src}
+    alt="An arrow goes through the scores 12, 7, 25 and 18. The box highest contains 12 at first, and it changes to 25 when the arrow arrives there"
+    width={theLargestScore.width}
+    height={theLargestScore.height}
+  />
+</picture>
+
+*Figure. We remember the highest score so far.*
 
 We start with the first element rather than `0`, so this also works when every element is negative. (And as always with `front()`, the vector must not be empty.)
 
@@ -378,3 +423,33 @@ In this post we learned how to store lists of values with `std::vector`:
 ## Outlook
 
 Vectors are only the first of many containers in the C++ standard library. Later we will see how to insert and remove elements in the middle of a vector, and how standard algorithms such as `std::sort` can do much of the looping work for us.
+
+## Exercises
+
+:::exercise
+Let `std::vector<int> v{4, 8, 15, 16, 23, 42};`. What are `v[2]`, `v.back()`, `v[v.size() - 2]` and `v.size()`? What could happen with `v[6]`, and what happens with `v.at(6)`?
+:::
+
+:::exercise
+Write a program that asks for five numbers, stores them in a vector, and prints them in the opposite order.
+:::
+
+:::exercise
+Write a function `double average(std::vector<int> scores)`. What should it return for an empty vector?
+:::
+
+:::exercise
+Our backpack should hold at most five things. Write a program that asks for the names of things and puts them into the backpack. When it is full, the program says so and lists everything.
+:::
+
+:::exercise
+A horde of trolls attacks! Store the health of each troll in a `std::vector<int>`. A fireball takes 10 health from all of them. How many trolls are still alive afterwards? Which of the two kinds of loops do you need for the fireball?
+:::
+
+:::exercise
+Find the position of the *smallest* element of a vector, not only its value.
+:::
+
+:::exercise
+What does `for (std::size_t i{v.size() - 1}; i >= 0; --i)` do? Why does it never end? (A `std::size_t` can't be negative.)
+:::
