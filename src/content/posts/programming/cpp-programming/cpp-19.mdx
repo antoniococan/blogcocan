@@ -1,0 +1,502 @@
+---
+title: "C++ Programming - 19"
+subtitle: "Copying and Moving"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-30T22:05:00+02:00
+description: "What happens when we write b = a in C++: real copies, moving a treasure without touching it, and std::move."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import copyOrMove from "./cpp-19-figures/copy-or-move-moving.svg";
+import copyOrMoveStill from "./cpp-19-figures/copy-or-move.svg";
+import onlyTheKey from "./cpp-19-figures/only-the-key-moving.svg";
+import onlyTheKeyStill from "./cpp-19-figures/only-the-key.svg";
+import aRealCopy from "./cpp-19-figures/a-real-copy-moving.svg";
+import aRealCopyStill from "./cpp-19-figures/a-real-copy.svg";
+import twoOwnersOneTreasure from "./cpp-19-figures/two-owners-one-treasure-moving.svg";
+import twoOwnersOneTreasureStill from "./cpp-19-figures/two-owners-one-treasure.svg";
+
+## Introduction
+
+The hero has collected a million gold coins, and they lie in a chest in the deepest dungeon. Now a second hero should have the same. There are two ways to do this.
+
+We can *copy* the treasure. Then we need a second chest and another million coins, and we need a lot of patience. In the end, both heroes are rich.
+
+Or we can *move* the treasure. The first hero simply hands over the key to the chest. This takes a second, no matter how many coins there are. In the end, only the second hero is rich.
+
+In C++ we have the same choice whenever we write `b = a`. In this article we teach our class `NumberList` to do both. In [](post:cpp-17) we had to forbid copies, and now we finally find out how to do it properly.
+
+## A Copy That Is No Copy
+
+For a struct such as `Purse`, copying is no problem. C++ copies one member after the other, and we have two independent purses.
+
+But the members of `NumberList` are a pointer and two numbers. If C++ copies them, it copies the *pointer*, and not the rooms to which it leads.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoOwnersOneTreasureStill.src} />
+  <img
+    src={twoOwnersOneTreasure.src}
+    alt="Two objects a and b, whose pointers lead to the same three rooms on the heap. When b dies, it gives back the rooms, and when a dies, it gives them back again"
+    width={twoOwnersOneTreasure.width}
+    height={twoOwnersOneTreasure.height}
+  />
+</picture>
+
+*Figure. A shallow copy ends in a crash.*
+
+Now two lists share the same rooms. If we change one of them, the other one changes too. And at the end, both destructors give back the same rooms:
+
+```text
+free(): double free detected
+```
+
+This is called a *shallow copy*. What we want is a *deep copy*: new rooms, with the same numbers in them.
+
+## Writing A Real Copy
+
+There are two moments in which an object is copied:
+
+```cpp
+NumberList backup {treasure}; // a new list is born as a copy
+backup = treasure;            // an old list gets new content
+```
+
+For the first one, there is the *copy constructor*. It is a constructor whose parameter is another object of the same class:
+
+```cpp
+NumberList(const NumberList &other)
+    : mData {new int[other.mCapacity] {}},
+      mSize {other.mSize},
+      mCapacity {other.mCapacity}
+{
+    copyNumbers(other.mData, mData, mSize);
+}
+```
+
+It rents its own rooms and copies the numbers into them. The small function `copyNumbers` is just a loop. We will see it in the full program below.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aRealCopyStill.src} />
+  <img
+    src={aRealCopy.src}
+    alt="The list a has three rooms with the numbers 10, 20 and 30. The list b gets three empty rooms of its own, and then the numbers are copied into them one after the other"
+    width={aRealCopy.width}
+    height={aRealCopy.height}
+  />
+</picture>
+
+*Figure. A deep copy.*
+
+For the second one, there is the *copy assignment*. This is the operator `=`, and since [](post:cpp-18) we know how to write operators:
+
+```cpp
+NumberList &operator=(const NumberList &other)
+{
+    int *newData {new int[other.mCapacity] {}};
+    copyNumbers(other.mData, newData, other.mSize);
+    delete[] mData;
+
+    mData = newData;
+    mSize = other.mSize;
+    mCapacity = other.mCapacity;
+    return *this;
+}
+```
+
+What is the difference? In the constructor, the list is new and has nothing yet. In the assignment, it already has rooms, and it has to give them back. If we forget the `delete[]`, the old rooms are lost.
+
+The order is important here. *First* we rent new rooms and copy, and only *then* we give back the old ones. Why? Imagine that somebody writes `gold = gold;`. This looks silly, but it can happen easily with two references that lead to the same list. If we gave back the rooms first, there would be nothing left to copy.
+
+## When Copying Is A Waste
+
+Our copies are correct now, but they are slow. For a million numbers, we have to copy a million numbers. Sometimes there is no way around it. But look at this:
+
+```cpp
+NumberList chest {};
+chest = collectGold(1000000);
+```
+
+The function `collectGold` builds a large list and gives it back. Then the assignment copies all the numbers into `chest`. And right after that, the original is thrown away, because nobody has a name for it. What a waste! We bought a second chest, moved every single coin, and then burned the first one.
+
+It would be much better to take over the rooms of the old list. It doesn't need them any more.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onlyTheKeyStill.src} />
+  <img
+    src={onlyTheKey.src}
+    alt="The pointer of a leads to three rooms on the heap. A key moves from a to b, and now the pointer of b leads to the same rooms, while a has nullptr"
+    width={onlyTheKey.width}
+    height={onlyTheKey.height}
+  />
+</picture>
+
+*Figure. The treasure gets a new owner.*
+
+The pointer goes to the new owner, and the old one gets `nullptr`. Three small members change, and not a single number has moved. It takes the same time for ten numbers and for ten million.
+
+## The Two Ampersands
+
+How does the compiler know that somebody doesn't need his rooms any more? For this, C++ has another kind of reference with *two* ampersands, `NumberList &&`. It only accepts objects that nobody needs any more. So we can write a second version of the constructor and of the assignment. These are the *move constructor*
+
+```cpp
+NumberList(NumberList &&other) noexcept
+    : mData {std::exchange(other.mData, nullptr)},
+      mSize {std::exchange(other.mSize, 0)},
+      mCapacity {std::exchange(other.mCapacity, 0)}
+{
+}
+```
+
+and the *move assignment*:
+
+```cpp
+NumberList &operator=(NumberList &&other) noexcept
+{
+    if (this != &other)
+    {
+        delete[] mData;
+        mData = std::exchange(other.mData, nullptr);
+        mSize = std::exchange(other.mSize, 0);
+        mCapacity = std::exchange(other.mCapacity, 0);
+    }
+    return *this;
+}
+```
+
+There are a few new things in them:
+
+- The parameter has no `const`. We *want* to change the other list, because we take something away from it.
+- The function `std::exchange` from the header `<utility>` does two things at once. It gives a variable a new value, and it hands us the old one. So `std::exchange(other.mData, nullptr)` takes the pointer and leaves a `nullptr` behind.
+- The `nullptr` is important. The old list will die sooner or later, and then its destructor calls `delete[]`. For `nullptr` this does nothing. If we forgot it, we would be back at the two owners.
+- The condition `this != &other` asks whether it's the same object. Then there is nothing to do.
+- The word `noexcept` is a promise that nothing can go wrong here. It's more than a nicety: when a `std::vector` grows, it moves its elements only if they give this promise. Otherwise it plays safe and copies them.
+
+## Giving Something Away With std::move
+
+An object without a name is moved automatically. But what if the object has a name, and *we* know that we don't need it any more? Then we have to say so:
+
+```cpp
+NumberList chest {std::move(treasure)};
+```
+
+The name `std::move` is misleading, because this function doesn't move anything. It is only a permission. It says: "You may take everything from `treasure`. I don't need it any more." The moving is done by the constructor.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={copyOrMoveStill.src} />
+  <img
+    src={copyOrMove.src}
+    alt="Three assignments and two doors, copy and move. b = a goes to the copy door, b = collectGold(3) goes to the move door, and b = std::move(a) also goes to the move door"
+    width={copyOrMove.width}
+    height={copyOrMove.height}
+  />
+</picture>
+
+*Figure. With a name it is a copy, unless we give the object away.*
+
+What is left in `treasure`? In our class it's an empty list, because we have written it this way. For the types of the standard library, C++ only promises that the object is still valid, but not what is in it. So after `std::move`, don't use the object any more, unless you give it a new value first.
+
+This also works with vectors and strings:
+
+```cpp
+std::string sword {"The golden sword of the forgotten king"};
+
+backpack.push_back(sword);            // a copy, we still have the sword
+backpack.push_back(std::move(sword)); // now the sword is in the backpack
+```
+
+Two warnings:
+
+- An object that is `const` can't be moved, because nobody may take anything from it. C++ doesn't complain. It simply makes a copy. So don't write `const` in front of something that you want to give away.
+- Don't write `return std::move(gold);` at the end of a function. A simple `return gold;` is better. The compiler knows that the variable is about to die, and usually it even builds the list directly at its destination, so that nothing has to be moved at all. With `std::move` we would only stand in its way, and it warns us that this `prevents copy elision`.
+
+### A Better Setter
+
+In [](post:cpp-16) we wrote a setter that takes a text as a `const` reference and then copies it. Now we can do it better:
+
+```cpp
+void setPlayerName(std::string playerName)
+{
+    if (!playerName.empty())
+    {
+        mPlayerName = std::move(playerName);
+    }
+}
+```
+
+The parameter is a copy on purpose, and we move this copy into the member. If somebody passes a text that he still needs, it is copied once, just as before. But if he passes a text that nobody needs any more, nothing is copied at all. The same trick works in constructors.
+
+## Do We Always Have To Write All This?
+
+No, almost never! If a class only has members such as `int`, `std::string` and `std::vector`, then each member knows how to copy and how to move itself. The compiler writes all these functions for us, and they are correct. This is the rule of zero from [](post:cpp-17), and now we see how much work it saves us.
+
+But if a class needs *one* of the following five functions, then it usually needs all of them. This is the *rule of five*:
+
+| Function | Looks like this | When? |
+|:--|:--|:--|
+| Destructor | `~NumberList()` | the object dies |
+| Copy constructor | `NumberList(const NumberList &)` | it is born as a copy |
+| Copy assignment | `operator=(const NumberList &)` | it gets the content of another one |
+| Move constructor | `NumberList(NumberList &&)` | it is born and takes over a treasure |
+| Move assignment | `operator=(NumberList &&)` | it takes over a treasure later |
+
+The reason is simple. Whoever writes a destructor has something to give back. And then the copy that C++ makes for us is wrong.
+
+## Putting Everything Together
+
+Here is the complete class with all five functions. They print what they are doing, so that we can watch them:
+
+```cpp
+#include <print>
+#include <utility>
+
+class NumberList
+{
+public:
+    NumberList() = default;
+
+    ~NumberList()
+    {
+        delete[] mData;
+    }
+
+    NumberList(const NumberList &other)
+        : mData {new int[other.mCapacity] {}},
+          mSize {other.mSize},
+          mCapacity {other.mCapacity}
+    {
+        copyNumbers(other.mData, mData, mSize);
+        std::println("{} numbers copied", mSize);
+    }
+
+    NumberList &operator=(const NumberList &other)
+    {
+        int *newData {new int[other.mCapacity] {}};
+        copyNumbers(other.mData, newData, other.mSize);
+        delete[] mData;
+
+        mData = newData;
+        mSize = other.mSize;
+        mCapacity = other.mCapacity;
+        std::println("{} numbers copied", mSize);
+        return *this;
+    }
+
+    NumberList(NumberList &&other) noexcept
+        : mData {std::exchange(other.mData, nullptr)},
+          mSize {std::exchange(other.mSize, 0)},
+          mCapacity {std::exchange(other.mCapacity, 0)}
+    {
+        std::println("moved");
+    }
+
+    NumberList &operator=(NumberList &&other) noexcept
+    {
+        if (this != &other)
+        {
+            delete[] mData;
+            mData = std::exchange(other.mData, nullptr);
+            mSize = std::exchange(other.mSize, 0);
+            mCapacity = std::exchange(other.mCapacity, 0);
+            std::println("moved");
+        }
+        return *this;
+    }
+
+    void push(int value)
+    {
+        if (mSize == mCapacity)
+        {
+            grow();
+        }
+
+        mData[mSize] = value;
+        ++mSize;
+    }
+
+    int &operator[](std::size_t index)
+    {
+        return mData[index];
+    }
+
+    int operator[](std::size_t index) const
+    {
+        return mData[index];
+    }
+
+    std::size_t size() const
+    {
+        return mSize;
+    }
+
+private:
+    static void copyNumbers(const int *from, int *to, std::size_t size)
+    {
+        for (std::size_t i {0}; i < size; ++i)
+        {
+            to[i] = from[i];
+        }
+    }
+
+    void grow()
+    {
+        const std::size_t newCapacity {mCapacity == 0 ? 1 : 2 * mCapacity};
+        int *newData {new int[newCapacity] {}};
+        copyNumbers(mData, newData, mSize);
+
+        delete[] mData;
+        mData = newData;
+        mCapacity = newCapacity;
+    }
+
+    int *mData {nullptr};
+    std::size_t mSize {0};
+    std::size_t mCapacity {0};
+};
+
+NumberList collectGold(int chests)
+{
+    NumberList gold {};
+    for (int chest {1}; chest <= chests; ++chest)
+    {
+        gold.push(10 * chest);
+    }
+    return gold;
+}
+
+int main()
+{
+    NumberList treasure {collectGold(1000)};
+    std::println("The hero has {} pieces.", treasure.size());
+
+    NumberList backup {treasure};
+    backup[0] = 99;
+    std::println("{} and {}", treasure[0], backup[0]);
+
+    NumberList chest {std::move(treasure)};
+    std::println("{} in the chest, {} with the hero", chest.size(), treasure.size());
+
+    chest = backup;
+    chest = std::move(backup);
+    std::println("{} in the chest", chest.size());
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+The hero has 1000 pieces.
+1000 numbers copied
+10 and 99
+moved
+1000 in the chest, 0 with the hero
+1000 numbers copied
+moved
+1000 in the chest
+```
+
+Let's go through `main()`:
+
+- `collectGold(1000)` builds the list directly in `treasure`. Nothing is copied, and nothing is moved.
+- `backup` is a real copy. When we change its first number, `treasure` keeps its 10.
+- `chest` takes over the rooms of `treasure`, and the hero has nothing left.
+- `chest = backup;` copies, because `backup` has a name and we may still need it.
+- `chest = std::move(backup);` moves, because we allow it.
+
+(With an older compiler or with other options, there may be one more `moved` at the beginning.)
+
+Now `NumberList` can do nearly everything that a `std::vector<int>` can do, and we understand every line of it.
+
+## A Few Things To Remember
+
+- C++ copies member by member. For a pointer, this is only a copy of the paper and not of the room.
+- In a copy assignment, rent and copy first, and then give back the old rooms.
+- After a move, the old owner must have a `nullptr`.
+- `std::move` doesn't move. It's only a permission.
+- Don't use an object after you have given it away.
+- Write `return gold;` and not `return std::move(gold);`.
+- Zero or five: either you need none of the five functions, or all of them.
+
+## Summary
+
+In this article, we learned what happens when an object gets the content of another one:
+
+- A shallow copy shares the rooms, and a deep copy has its own.
+- The copy constructor and the copy assignment make a real copy.
+- The move constructor and the move assignment only take over the pointer, and this is always fast.
+- A reference with two ampersands accepts objects that nobody needs any more.
+- Vectors and strings can do all this already.
+
+## Outlook
+
+We have worked hard for one single pointer: a destructor, two functions for copying and two for moving. Do we have to do this for every class that owns something on the heap?
+
+No. In the next part we meet pointers that clean up after themselves. They have an owner, they can hand over their treasure, and we never have to write `delete` again. They are called *smart pointers*.
+
+## Exercises
+
+:::exercise
+Copy or move? Which function runs in each of these lines?
+
+```cpp
+NumberList a {};
+NumberList b {a};
+b = a;
+NumberList c {std::move(a)};
+c = b;
+b = std::move(c);
+```
+:::
+
+:::exercise
+What does this program print? (Careful with the last line!)
+
+```cpp
+std::vector<int> gold {10, 20, 30};
+std::vector<int> chest {gold};
+chest[0] = 99;
+gold.push_back(40);
+std::println("{} {}", gold[0], chest.size());
+```
+:::
+
+:::exercise
+Add the copy constructor and the copy assignment to the class `Tiles` from [](post:cpp-17). Then add the two functions for moving.
+:::
+
+:::exercise
+Somebody has written the copy assignment in this order. For most lists it works. When does it go wrong, and why?
+
+```cpp
+delete[] mData;
+mData = new int[other.mCapacity] {};
+copyNumbers(other.mData, mData, other.mSize);
+```
+:::
+
+:::exercise
+Write a function `void swap(NumberList &a, NumberList &b)` that exchanges two lists. How many numbers does it copy? Use `std::move` three times.
+:::
+
+:::exercise
+Which of these classes need the five functions? (a) A `Character` with a `std::string` and three `int`. (b) A `Map` with an `int *` that comes from `new int[...]`. (c) A `Backpack` with a `std::vector<std::string>`.
+:::
+
+:::exercise
+There is a famous trick that needs only *one* assignment for both cases. Why does it work, and who cleans up the old rooms?
+
+```cpp
+NumberList &operator=(NumberList other)
+{
+    std::swap(mData, other.mData);
+    std::swap(mSize, other.mSize);
+    std::swap(mCapacity, other.mCapacity);
+    return *this;
+}
+```
+:::
