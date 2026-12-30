@@ -1,0 +1,542 @@
+---
+title: "C++ Programming - 18"
+subtitle: "Operator Overloading"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-30T21:50:00+02:00
+description: "How to teach +, ==, <, [] and << to our own types in C++, and when we shouldn't."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import aCopyOrTheRoom from "./cpp-18-figures/a-copy-or-the-room-moving.svg";
+import aCopyOrTheRoomStill from "./cpp-18-figures/a-copy-or-the-room.svg";
+import theFirstDifferenceDecides from "./cpp-18-figures/the-first-difference-decides-moving.svg";
+import theFirstDifferenceDecidesStill from "./cpp-18-figures/the-first-difference-decides.svg";
+import memberByMember from "./cpp-18-figures/member-by-member-moving.svg";
+import memberByMemberStill from "./cpp-18-figures/member-by-member.svg";
+import anOperatorIsAFunction from "./cpp-18-figures/an-operator-is-a-function-moving.svg";
+import anOperatorIsAFunctionStill from "./cpp-18-figures/an-operator-is-a-function.svg";
+import twoPurses from "./cpp-18-figures/two-purses-moving.svg";
+import twoPursesStill from "./cpp-18-figures/two-purses.svg";
+
+## Introduction
+
+The hero opens a chest. He already has 3 gold and 4 silver coins in his purse, and in the chest he finds 2 gold and 5 silver coins. How do we add them?
+
+For numbers we write `3 + 4`. For two purses we would like to write `purse + treasure`. It's obvious what this means, at least for us. But the compiler says:
+
+```text
+error: no match for 'operator+' (operand types are 'Purse' and 'Purse')
+```
+
+It simply doesn't know what `+` should do with two purses. In this article we tell it. We will teach our own types to add, to compare, and to open a room with `[]`. This is called *operator overloading*.
+
+## An Operator Is A Function
+
+The error message already tells us the name of the thing that is missing: `operator+`. This is an ordinary function with a strange name, and we can write it ourselves:
+
+```cpp
+#include <print>
+
+struct Purse
+{
+    int gold {0};
+    int silver {0};
+};
+
+Purse operator+(const Purse &left, const Purse &right)
+{
+    return {left.gold + right.gold, left.silver + right.silver};
+}
+
+int main()
+{
+    const Purse purse {3, 4};
+    const Purse treasure {2, 5};
+
+    const Purse total {purse + treasure};
+    std::println("{} gold and {} silver", total.gold, total.silver);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+5 gold and 9 silver
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoPursesStill.src} />
+  <img
+    src={twoPurses.src}
+    alt="A purse with 3 gold and 4 silver coins, and a treasure with 2 gold and 5 silver coins. First the gold coins and then the silver coins fly into a third purse, which has 5 gold and 9 silver coins at the end"
+    width={twoPurses.width}
+    height={twoPurses.height}
+  />
+</picture>
+
+*Figure. What we mean by the sum of two purses.*
+
+When the compiler sees `purse + treasure`, it looks for a function `operator+` that fits. The left side becomes the first argument, and the right side becomes the second one. We could even write `operator+(purse, treasure)` ourselves, and it would mean exactly the same.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={anOperatorIsAFunctionStill.src} />
+  <img
+    src={anOperatorIsAFunction.src}
+    alt="Above, the line purse plus treasure. Below, the function operator plus with two empty places. The purse moves to the first place, the treasure moves to the second place, and the result is 5 gold and 9 silver"
+    width={anOperatorIsAFunction.width}
+    height={anOperatorIsAFunction.height}
+  />
+</picture>
+
+*Figure. The left side comes first, and then the right side.*
+
+We know everything else already. The two parameters are `const` references as in [](post:cpp-11), because we only want to look at the purses and not copy them. The function gives back a *new* purse. The two old ones don't change, just as the 3 doesn't change when we calculate `3 + 4`.
+
+The name `operator+` can appear many times, once for each pair of types. The compiler takes the one that fits, as in [](post:cpp-7). This is where the word *overloading* comes from.
+
+## Adding To The Purse
+
+Usually the hero doesn't want a new purse. He wants to put the treasure into the one that he has. For numbers we write `score += 10`, so let's write `purse += treasure`. This operator changes the object on its left. So it's a good idea to make it a *member function*:
+
+```cpp
+struct Purse
+{
+    int gold {0};
+    int silver {0};
+
+    Purse &operator+=(const Purse &other)
+    {
+        gold += other.gold;
+        silver += other.silver;
+        return *this;
+    }
+};
+```
+
+A member operator has only one parameter, the right side. The left side is the object in front of the dot, even though there is no dot: `purse += treasure` means `purse.operator+=(treasure)`.
+
+What does `return *this;` do? In [](post:cpp-16) we saw that every member function secretly has a pointer `this` that leads to its own object. The star follows the pointer, so `*this` is *the object itself*. The function gives back a reference to the purse that it has just changed. This is what `+=` does for numbers too, and so our type behaves in the way that everybody expects.
+
+Now `operator+` is very short. We make a copy of the left side, add the right side to it, and give it back:
+
+```cpp
+Purse operator+(Purse left, const Purse &right)
+{
+    left += right;
+    return left;
+}
+```
+
+This time `left` has no `&`, and this is on purpose. We *want* a copy here, because we are going to change it. The advantage: only `+=` knows how purses are added. If we invent copper coins one day, we change only one place.
+
+## The Same Or Not?
+
+Are two trolls the same? The compiler doesn't know this either. But here it has a good suggestion, and we only have to accept it:
+
+```cpp
+#include <print>
+#include <string>
+
+struct Enemy
+{
+    std::string name {};
+    int health {0};
+
+    bool operator==(const Enemy &other) const = default;
+};
+
+int main()
+{
+    const Enemy troll {"Troll", 30};
+    const Enemy twin {"Troll", 30};
+    const Enemy woundedTroll {"Troll", 12};
+
+    std::println("{}", troll == twin);
+    std::println("{}", troll == woundedTroll);
+    std::println("{}", troll != woundedTroll);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+true
+false
+true
+```
+
+With `= default`, which we know from [](post:cpp-17), the compiler writes the function for us. It compares one member after the other, and it says `true` only if all of them are equal.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={memberByMemberStill.src} />
+  <img
+    src={memberByMember.src}
+    alt="Two pages from the book of monsters. Both trolls have the same name, but one has 30 health and the other one has 12. A frame goes from the name to the health, and the answer is false"
+    width={memberByMember.width}
+    height={memberByMember.height}
+  />
+</picture>
+
+*Figure. The names are equal, but the health is not.*
+
+The `const` after the parentheses says that comparing doesn't change the enemy. And we get `!=` for free, because "not equal" is just the opposite of "equal".
+
+Sometimes we want something else. Perhaps two items in our game are the same if they have the same number, no matter how worn out they are. Then we write the function ourselves, for example with `return id == other.id;`.
+
+## Which One Is Older?
+
+A player has saved his game with version 1.9.5. Meanwhile, the game is at version 1.10.0. Is his save game too old?
+
+This isn't a silly question. If we store the version as a number, then `1.10 > 1.9` is `false`, because 1.10 is the same as 1.1. A version consists of three numbers. We compare the first ones, and only if they are equal, we look at the next ones. It's the same as with words in a dictionary.
+
+For such cases, there is the operator `<=>`. It looks like a small spaceship, and it is really called the *spaceship operator*:
+
+```cpp
+#include <compare>
+#include <print>
+
+struct Version
+{
+    int major {0};
+    int minor {0};
+    int patch {0};
+
+    auto operator<=>(const Version &other) const = default;
+};
+
+int main()
+{
+    const Version game {1, 10, 0};
+    const Version saveGame {1, 9, 5};
+
+    if (saveGame < game)
+    {
+        std::println("This save game is older than the game.");
+    }
+
+    std::println("{}", game == saveGame);
+    std::println("{}", game >= saveGame);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+This save game is older than the game.
+false
+true
+```
+
+This one line gives us all six comparisons: `==`, `!=`, `<`, `<=`, `>` and `>=`. (The word `auto` lets the compiler choose the type of the answer. We need the header `<compare>` for it.)
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theFirstDifferenceDecidesStill.src} />
+  <img
+    src={theFirstDifferenceDecides.src}
+    alt="The versions 1.9.5 and 1.10.0 below each other. The first numbers are equal. The second numbers are 9 and 10, so the first version is older, and the third numbers do not matter"
+    width={theFirstDifferenceDecides.width}
+    height={theFirstDifferenceDecides.height}
+  />
+</picture>
+
+*Figure. Like words in a dictionary.*
+
+The members are compared *in the order in which they are declared in the class*. So write the most important one first. If we put `patch` at the top, then version 1.9.5 would suddenly be newer than 1.10.0.
+
+And don't ask for an order if there is none. Is a troll smaller than a dragon? By health, by weight, or by politeness? If it isn't clear, then leave `<` out and write a function with a clear name.
+
+## Opening A Room With []
+
+At the end of [](post:cpp-17) we built the class `NumberList`. To read an element, we had to write `gold.at(2)`, and there was no way at all to change one. A `std::vector` can do this better, with `gold[2]`. So can we:
+
+```cpp
+int &operator[](std::size_t index)
+{
+    return mData[index];
+}
+
+int operator[](std::size_t index) const
+{
+    return mData[index];
+}
+```
+
+Why are there two of them? Look at the first one. It gives back an `int &`, so it doesn't give us a copy of the number, but the *room* in which the number lives. Therefore we can write into it:
+
+```cpp
+gold[2] = 99;
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aCopyOrTheRoomStill.src} />
+  <img
+    src={aCopyOrTheRoom.src}
+    alt="Two lists with the numbers 10, 20 and 30. On the left, somebody gets a copy of the 30 and writes 99 on it, and the list still contains 30. On the right, the 99 goes into the room itself"
+    width={aCopyOrTheRoom.width}
+    height={aCopyOrTheRoom.height}
+  />
+</picture>
+
+*Figure. A copy of the number, or the room in which it lives.*
+
+Without the `&` we would only get a copy of the number 30. There would be no point in writing a 99 on it, and the compiler doesn't even allow it. It says `lvalue required as left operand of assignment`. This is its way of saying that there is no room on the left side.
+
+The second function is for lists that we may only look at. Suppose that we want to print a list:
+
+```cpp
+void print(const NumberList &list)
+{
+    for (std::size_t i {0}; i < list.size(); ++i)
+    {
+        std::print("{} ", list[i]);
+    }
+    std::println("");
+}
+```
+
+The first function would let us change the list, so it's forbidden for a `const` list. If we only had this one, the compiler would complain that it `discards qualifiers`, which means that somebody has forgotten a `const`. With both functions, the compiler takes the first one for a list that we may change, and the second one for all others.
+
+Like the brackets of `std::vector`, ours don't check the index. This is what everybody expects from `[]`: it is fast, and we have to be careful. So keep `at()` for the cases in which you aren't sure.
+
+## Different Types On Both Sides
+
+Three trolls bring the same reward each. So we want to write `3 * reward`:
+
+```cpp
+Purse operator*(int factor, const Purse &purse)
+{
+    return {factor * purse.gold, factor * purse.silver};
+}
+```
+
+This can't be a member function of `Purse`, because on the left side there is a number, and we can't add a function to `int`. So it stands outside.
+
+We know that `3 * 5` is the same as `5 * 3`. But the compiler doesn't assume this for our types. With `reward * 3` we get an error again, unless we write a second function with the two parameters exchanged. It can simply `return factor * purse;`.
+
+This gives us a good rule:
+
+- Operators that *change* the left side, such as `+=`, are member functions. So is `[]`, where C++ doesn't leave us a choice.
+- Operators that calculate something *new*, such as `+` and `*`, are functions outside of the class.
+
+## Printing Our Own Types
+
+It would be nice to print a purse directly. For the older way with `std::cout`, which we saw in [](post:cpp-2), we need the operator `<<`:
+
+```cpp
+#include <iostream>
+
+std::ostream &operator<<(std::ostream &out, const Purse &purse)
+{
+    out << purse.gold << " gold and " << purse.silver << " silver";
+    return out;
+}
+```
+
+On the left side is the console, whose type is `std::ostream`, and on the right side is our purse. Now this works:
+
+```cpp
+std::cout << "Three trolls bring " << 3 * reward << ".\n";
+```
+
+Output:
+
+```text
+Three trolls bring 6 gold and 15 silver.
+```
+
+The function gives back `out`, so that we can hang the next `<<` onto it. This is the whole secret of the long chains.
+
+For `std::println` we have to teach the type to a so-called *formatter*. For this we need templates, and they come later in this series. Until then we write a small function that turns the object into text, and we will do this in a moment.
+
+## When Not To Do It
+
+Operators are tempting. What could `troll + dragon` mean? A battle? A friendship? A dragon that rides a troll? Nobody can guess it, so nobody should have to. Write `fight(troll, dragon)`, and everybody understands it.
+
+*An operator is only a good idea if everybody can guess what it does.* Money, vectors, times, versions and lists are good examples. And if you overload `+`, it should behave like a plus. It shouldn't change its two sides, and it certainly shouldn't subtract.
+
+There are also a few things that C++ doesn't allow at all:
+
+- We can't invent new operators, such as `**` for powers.
+- We can't change what `+` does with two `int`. At least one side must be a type of our own.
+- We can't change the order of operations. The `*` always comes before the `+`, for our types too.
+- A few operators can't be overloaded, for example the dot `.`, the `::` and the `? :`.
+
+And please leave `&&` and `||` alone, although they are allowed. In [](post:cpp-5) we saw that they stop as soon as the answer is clear. Our own versions wouldn't do this.
+
+## Putting Everything Together
+
+Let's go shopping! Until now, somebody could have 0 gold and 25 silver coins. But in our game, 10 silver coins are worth 1 gold coin. So the purse becomes a class. It secretly counts only silver, and it exchanges the coins when somebody asks:
+
+```cpp
+#include <compare>
+#include <format>
+#include <print>
+#include <string>
+
+class Purse
+{
+public:
+    Purse() = default;
+
+    Purse(int gold, int silver)
+        : mSilver {10 * gold + silver}
+    {
+    }
+
+    int gold() const
+    {
+        return mSilver / 10;
+    }
+
+    int silver() const
+    {
+        return mSilver % 10;
+    }
+
+    Purse &operator+=(const Purse &other)
+    {
+        mSilver += other.mSilver;
+        return *this;
+    }
+
+    Purse &operator-=(const Purse &other)
+    {
+        mSilver -= other.mSilver;
+        return *this;
+    }
+
+    auto operator<=>(const Purse &other) const = default;
+
+private:
+    int mSilver {0};
+};
+
+std::string toString(const Purse &purse)
+{
+    return std::format("{} gold {} silver", purse.gold(), purse.silver());
+}
+
+void buy(Purse &purse, const std::string &item, const Purse &price)
+{
+    if (purse < price)
+    {
+        std::println("{}: too expensive!", item);
+        return;
+    }
+
+    purse -= price;
+    std::println("{}: bought. {} left.", item, toString(purse));
+}
+
+int main()
+{
+    Purse purse {3, 4};
+    const Purse treasure {2, 8};
+
+    purse += treasure;
+    std::println("The hero has {}.", toString(purse));
+
+    buy(purse, "Sword", {4, 5});
+    buy(purse, "Shield", {2, 0});
+    buy(purse, "Potion", {0, 9});
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+The hero has 6 gold 2 silver.
+Sword: bought. 1 gold 7 silver left.
+Shield: too expensive!
+Potion: bought. 0 gold 8 silver left.
+```
+
+Read the function `buy` aloud: "If the purse is less than the price, it's too expensive. Otherwise, take the price out of the purse." The code says exactly what we mean.
+
+- 3 gold and 4 silver plus 2 gold and 8 silver are 6 gold and 2 silver. Nobody had to think of the 12 silver coins, because the class does the exchange.
+- The spaceship compares the only member, `mSilver`. So the comparison is right, whatever the coins look like.
+- The member functions may look into `other.mSilver`, although it is private. The door is locked for other *classes*, not for other *objects* of the same class.
+- `std::format` works like `std::print`, but it gives us the finished text instead of printing it. It comes from the header `<format>`.
+
+## A Few Things To Remember
+
+- `a + b` means `operator+(a, b)`, and `a += b` means `a.operator+=(b)`.
+- Operators that change their left side give back `*this` as a reference.
+- Write `+` with the help of `+=`.
+- Let the compiler write `==` and `<=>` with `= default`, and declare the most important member first.
+- Write `[]` twice: once with `&` for changing, and once with `const` for looking.
+- If nobody can guess what the operator does, write a function with a name.
+
+## Summary
+
+In this article, we taught our own types to behave like the built-in ones:
+
+- An operator is a function with a special name, and we can overload it for our own types.
+- With `= default`, the compiler compares objects member by member.
+- The spaceship operator gives us all six comparisons at once.
+- The brackets give back a reference, so that we can write into the room.
+- Good operators do what everybody expects.
+
+## Outlook
+
+There is one operator that we haven't written yet, although we have already met it. It's the simple `=`. For most classes, C++ writes it for us, and it copies one member after the other. But for `NumberList`, such a copy would be a disaster, because it only copies the pointer. So we have forbidden it.
+
+In the next part we will do it properly. We learn how to copy an object that owns something on the heap. And we learn a trick that is much faster than copying: we simply hand over the treasure.
+
+## Exercises
+
+:::exercise
+What do these lines mean if we write them as function calls? One of them needs two calls.
+
+```cpp
+purse + treasure
+purse += treasure
+gold[2]
+a + b + c
+```
+:::
+
+:::exercise
+Write a struct `Position` with the members `x` and `y` for a hero on a map. Add the operators `+`, `+=` and `==`. Then let the hero walk with `position += {1, 0};`.
+:::
+
+:::exercise
+Write a struct `Time` with minutes and seconds for the best times of a race. Use the spaceship operator. In which order do you have to declare the members? Is `Time {1, 75}` the same as `Time {2, 15}` for your struct? What could you do about it?
+:::
+
+:::exercise
+Add the operator `+=` to `NumberList`, such that `gold += 40;` appends the number 40. Then make sure that `(gold += 40) += 50;` works. Is this a good operator, or would you rather write `gold.push(40)`?
+:::
+
+:::exercise
+What is wrong with this operator? It compiles, but the hero will be angry.
+
+```cpp
+Purse operator+(Purse &left, const Purse &right)
+{
+    left.gold += right.gold;
+    left.silver += right.silver;
+    return left;
+}
+```
+:::
+
+:::exercise
+Our class `Purse` allows `purse -= price` even if the price is too high. What do `gold()` and `silver()` say then? Change the class so that a purse never contains less than nothing. Where is the best place for this?
+:::
+
+:::exercise
+Write a class `Backpack` with a `std::vector<std::string>` inside. Give it the operators `[]` (twice) and `==`. How much of this can the compiler write for you?
+:::
