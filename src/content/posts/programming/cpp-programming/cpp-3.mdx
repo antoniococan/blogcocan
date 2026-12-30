@@ -1,0 +1,363 @@
+---
+title: "C++ Programming - 3"
+subtitle: "Variables and Data Types"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-08T21:50:00+02:00
+modDatetime: 2026-12-30T04:15:00+02:00
+description: "Basic data types in C++."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import boxesInMemory from "./cpp-3-figures/boxes-in-memory-moving.svg";
+import boxesInMemoryStill from "./cpp-3-figures/boxes-in-memory.svg";
+import theFractionIsLost from "./cpp-3-figures/the-fraction-is-lost-moving.svg";
+import theFractionIsLostStill from "./cpp-3-figures/the-fraction-is-lost.svg";
+
+## Introduction
+
+In [](post:cpp-2) we learned how to print text to the console using `std::println()`.
+
+So far, our programs have only printed fixed text. But how do we work with actual data?
+
+In programming, we often need to store information, retrieve it, and perform operations on it. This is where *variables* come into play.
+
+In this article, we will explore variables and some of the most commonly used data types in C++.
+
+## Variables
+
+A *variable* is a named storage location that holds a value that a program can use.
+
+In C++, every variable has a type, which determines what kind of value it can store. For instance, we can store an integer (a whole number) such as $17$ or $-101.$ Or we can store a character, such as a letter, or a whole text.
+
+We can think of a variable as a labelled box in the memory of the computer. The type decides how large the box is and what may go into it.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={boxesInMemoryStill.src} />
+  <img
+    src={boxesInMemory.src}
+    alt="Four boxes of different sizes. The int age has 4 bytes and contains 30, the double height has 8 bytes and contains 1.65, the char initial and the bool is_student have 1 byte each and contain C and true"
+    width={boxesInMemory.width}
+    height={boxesInMemory.height}
+  />
+</picture>
+
+*Figure. Four variables in memory.*
+
+The general syntax for declaring a variable is
+
+```cpp
+type variableName {initialValue};
+```
+
+For example
+
+```cpp
+int age {30};
+double height {1.82};
+```
+
+Above, `int` specifies the variable's data type as an integer. `age` is the variable's name. `30` is its initial value.
+
+Similarly, `double` specifies the variable's data type as `double`, a decimal number. `height` is the variable's name. `1.82` is the variable's initial value.
+
+In modern C++, brace initialization `{}` is a convenient way to initialize variables. It also protects us from a common mistake. What happens if we put a decimal number into an `int`?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theFractionIsLostStill.src} />
+  <img
+    src={theFractionIsLost.src}
+    alt="The number 3.99 falls towards a box with the name int x. The 3 goes into the box, and the .99 falls down next to it and disappears"
+    width={theFractionIsLost.width}
+    height={theFractionIsLost.height}
+  />
+</picture>
+
+*Figure. An int has no place for a fraction.*
+
+The box of an `int` has no place for a fraction. With the older way of writing it, `int x = 3.99;`, C++ throws the fraction away without a word, and `x` is `3`. With braces, the compiler refuses:
+
+```text
+error: narrowing conversion of '3.9900000000000002e+0' from 'double' to 'int'
+```
+
+The strange number is just `3.99` in the way the compiler sees it. We will come back to the many zeros in a moment.
+
+This is exactly what we want. A mistake that the compiler finds is much better than a mistake that we have to find ourselves.
+
+### Always Give An Initial Value
+
+We should always initialize a variable when we declare it. What happens if we don't?
+
+```cpp
+int age; // no initial value!
+std::println("{}", age);
+```
+
+Nobody fills the box for us. It contains whatever was in this part of the memory before, and we often call this *junk*. The program may print `0`, or `32764`, or something else each time. Reading such a variable is a mistake for which C++ gives no guarantees at all. This is called **undefined behaviour**.
+
+If we don't have a value yet, we write empty braces. Then the variable begins with zero, or with an empty text:
+
+```cpp
+int age {}; // age is 0
+```
+
+### Names
+
+We can choose the names of our variables freely, with a few rules:
+
+- A name consists of letters, digits and underscores `_`, and it doesn't begin with a digit.
+- Upper and lower case are different: `age` and `Age` are two variables.
+- Words of the language, such as `int` or `return`, can't be used.
+
+A good name says what the value means. `number_of_students` is longer than `n`, but in a month you will still understand it. For names with several words we write underscores in this series, as in `is_student`.
+
+### Values That Never Change
+
+If a variable should keep its value for ever, we write `const` in front of it:
+
+```cpp
+const int days_in_week {7};
+```
+
+If we try to change it later, the compiler stops us. This protects us from accidents, and it tells everybody who reads the code: you can rely on this value.
+
+## Basic Data Types
+
+C++ provides several fundamental data types. Let's look at some of the most commonly used ones. For now, we will focus on five commonly used types that are sufficient for many introductory programming examples.
+
+### Integer (int)
+
+The `int` type is used to store whole numbers, both positive and negative.
+
+```cpp
+int age {30};
+int temperature {-5};
+int score {100};
+```
+
+For ordinary integer calculations, `int` is a good default choice.
+
+An `int` can't be as large as we like. On almost all computers today, its box has 4 bytes, and the largest value is
+
+$$
+2^{31} - 1 = 2147483647.
+$$
+
+This is a bit more than two billion. That is enough for the age of a person, but not for the number of people on earth! If a calculation leaves this range, we have undefined behaviour again. For large numbers there are bigger types, such as `long long`.
+
+### Decimals (double)
+
+The `double` type is used to represent numbers with fractional parts.
+
+```cpp
+double height {1.82};
+double temperature {21.5};
+double price {19.99};
+```
+
+For most everyday calculations involving decimal numbers, `double` is a good default choice.
+
+But we have to be a little careful, because a `double` is not always exact:
+
+```cpp
+std::println("{}", 0.1 + 0.2);
+```
+
+The output is `0.30000000000000004`. What went wrong? The computer writes numbers with the digits $0$ and $1.$ In this system $0.1$ has infinitely many digits, just like $\frac{1}{3} = 0.333\ldots$ in our own system. So it has to be rounded. The error is tiny and usually doesn't matter. But we shouldn't use `double` for counting money, and we shouldn't ask whether two of them are *exactly* equal.
+
+### Boolean (bool)
+
+The `bool` type represents logical values. It can hold only two possible values: `true` or `false`.
+
+```cpp
+bool is_student {true};
+bool is_finished {false};
+```
+Boolean values are particularly useful when working with conditions and decision-making in programs.
+
+### Character (char)
+
+The `char` type is used to represent a single character.
+
+```cpp
+char initial {'A'};
+char grade {'B'};
+char symbol {'@'};
+```
+
+Notice that character literals are written using single quotation marks `' '`.
+
+There is room for exactly one character. For example, `'A'` is a letter, `'7'` is a digit, which is not the same as the number `7`, and `' '` is a space.
+
+### String (std::string)
+
+Although not a fundamental built-in type, `std::string` is one of the most commonly used types in C++.
+
+It is provided by the standard library and allows us to store and manipulate sequences of characters, such as words and sentences.
+
+To use it, we need to include the `<string>` header.
+
+```cpp
+#include <string>
+
+std::string name {"Claire"};
+std::string message {"Hello, World!"};
+```
+
+Notice that string literals use double quotation marks `" "`.
+
+We can join strings with `+`, and `size()` tells us how many characters there are:
+
+```cpp
+#include <print>
+#include <string>
+
+int main()
+{
+    std::string first {"Ada"};
+    std::string last {"Lovelace"};
+    std::string name {first + " " + last};
+
+    std::println("{} has {} characters.", name, name.size());
+
+    return 0;
+}
+```
+
+The output is:
+
+```text
+Ada Lovelace has 12 characters.
+```
+
+## Using Basic Data Types
+
+Now that we have introduced some basic data types, let's put them together in a complete program.
+
+We will declare several variables and print their values to the console using `std::println()`.
+
+```cpp
+#include <print>
+#include <string>
+
+int main()
+{
+    std::string name {"Claire"};
+    int age {19};
+    double height {1.65};
+    char initial {'C'};
+    bool is_student {true};
+
+    std::println("Name: {}", name);
+    std::println("Age: {}", age);
+    std::println("Height: {} m", height);
+    std::println("Initial: {}", initial);
+    std::println("Is student: {}", is_student);
+
+    return 0;
+}
+```
+
+The output is:
+
+```text
+Name: Claire
+Age: 19
+Height: 1.65 m
+Initial: C
+Is student: true
+```
+
+As you can see, we can use `std::println()` to display different types of values.
+
+The `{}` placeholders are replaced with the values of the corresponding variables.
+
+## Reading Input
+
+Until now, all values were written in the program. It's more fun if the program asks us. For this we use `std::cin` (read: *c in*) from the `<iostream>` header, the counterpart of `std::cout`, which we met in [](post:cpp-2).
+
+```cpp
+#include <iostream>
+#include <print>
+#include <string>
+
+int main()
+{
+    std::string name {};
+    int age {};
+
+    std::print("What is your name? ");
+    std::cin >> name;
+
+    std::print("How old are you? ");
+    std::cin >> age;
+
+    std::println("Hello, {}! Next year you will be {}.", name, age + 1);
+
+    return 0;
+}
+```
+
+If we type `Claire` and `19`, we get:
+
+```text
+What is your name? Claire
+How old are you? 19
+Hello, Claire! Next year you will be 20.
+```
+
+The program waits until we press Enter. Then the operator `>>` takes the value and puts it into the variable. We can think of it as an arrow: from the keyboard into the box.
+
+There is one catch. `>>` stops at the first space, so for `Ada Lovelace` we would only get `Ada`. To read a whole line, we use `std::getline`:
+
+```cpp
+std::getline(std::cin, name);
+```
+
+And what if somebody types `nineteen` instead of `19`? Then reading fails, and `age` is `0`. Later in this series we will learn how to notice this and ask again.
+
+## Summary
+
+In this article, we learned how to store information in variables:
+
+- A variable has a type, a name and a value. We write `int age {30};`.
+- The five types for a start are `int`, `double`, `bool`, `char` and `std::string`.
+- We always give an initial value, because reading a variable without one is undefined behaviour.
+- Braces protect us from losing a part of a number.
+- `const` marks a value that never changes.
+- An `int` has a largest value, and a `double` is not always exact.
+- `std::cin >>` reads one word or number, and `std::getline` reads a whole line.
+
+## Exercises
+
+:::exercise
+Which type would you choose for the following? The number of pages of a book, the weight of an apple, the first letter of your name, a phone number, and whether a light is on.
+:::
+
+:::exercise
+Which of these names are allowed? `my_age`, `2nd_place`, `_x`, `my-age`, `double`, `Double`.
+:::
+
+:::exercise
+Write a program that asks for a name and a city and prints a sentence with both. It should also work for *New York*.
+:::
+
+:::exercise
+Write a program that asks for a price in euros and prints it with exactly two digits after the decimal point.
+:::
+
+:::exercise
+Declare `const int year {2026};` and try to change it in the next line. What does the compiler say?
+:::
+
+:::exercise
+The expression `sizeof(int)` tells us how many bytes an `int` needs. Print the size of all five types. Is there a surprise?
+:::
+
+## Outlook
+
+Now we can store values, and we can even ask for them. In [](post:cpp-4) we start to calculate with them. There we will also meet a trap that surprises almost everybody: what is `10 / 3`?

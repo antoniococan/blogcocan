@@ -36,7 +36,7 @@ export const seriesDrawings: Record<string, string> = {
   "what-waves-reveal":
     '<circle cx="32.0" cy="24.0" r="3.2" fill="var(--a)"/><ellipse cx="32" cy="24" rx="9" ry="6" fill="none" stroke="var(--g)" stroke-width="1.9"/><ellipse cx="32" cy="24" rx="18" ry="12.5" fill="none" stroke="var(--g)" stroke-width="1.7"/><ellipse cx="32" cy="24" rx="27" ry="19" fill="none" stroke="var(--g)" stroke-width="1.4" opacity="0.75"/>',
   // Brackets with a plus
-  "cpp-pogramming":
+  "cpp-programming":
     '<path d="M24.0 8.0L20.0 9.0L19.0 13.0L19.0 19.0L17.0 23.0L14.0 24.0L17.0 25.0L19.0 29.0L19.0 35.0L20.0 39.0L24.0 40.0" fill="none" stroke="var(--g)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.0 8.0L44.0 9.0L45.0 13.0L45.0 19.0L47.0 23.0L50.0 24.0L47.0 25.0L45.0 29.0L45.0 35.0L44.0 39.0L40.0 40.0" fill="none" stroke="var(--g)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.0 24.0L37.0 24.0" fill="none" stroke="var(--a)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.0 19.0L32.0 29.0" fill="none" stroke="var(--a)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
   // A controller
   "game-programming":

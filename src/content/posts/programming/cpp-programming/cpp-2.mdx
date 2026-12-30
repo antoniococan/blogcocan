@@ -1,0 +1,262 @@
+---
+title: "C++ Programming - 2"
+subtitle: "Printing to the Console"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-08T21:31:00+02:00
+modDatetime: 2026-12-30T04:15:00+02:00
+description: "Introducing console output and formatted printing in modern C++."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import oneLineAfterTheOther from "./cpp-2-figures/one-line-after-the-other-moving.svg";
+import oneLineAfterTheOtherStill from "./cpp-2-figures/one-line-after-the-other.svg";
+import valuesFallIntoPlace from "./cpp-2-figures/values-fall-into-place-moving.svg";
+import valuesFallIntoPlaceStill from "./cpp-2-figures/values-fall-into-place.svg";
+
+## Introduction
+
+In [](post:cpp-1) we explored the simplest possible C++ program and learned about the `main()` function.
+
+However, our program did not produce any visible output.
+
+In this article, we will take the next step and learn how to print text to the console using modern C++.
+
+We will also explore some of the formatting capabilities provided by the modern C++ printing functions.
+
+## Printing To The Console
+
+Starting with C++23, the standard library provides two new functions for formatted output: `std::print()` (read: *standard print*) and `std::println()` (read: *standard print line*).
+
+These functions are available through the `<print>` header.
+
+Let's enhance our previous simplest program to display the traditional "Hello, World!" message:
+
+```cpp
+#include <print>
+
+int main()
+{
+    std::println("Hello, World!");
+
+    return 0;
+}
+```
+
+When we compile and run the program, the output is:
+
+```text
+Hello, World!
+```
+
+That's it! We have just written our first C++ program that produces visible output.
+
+The `#include` directive makes the declarations from the `<print>` standard library header available to our program. This header gives us access to the `std::print()` and `std::println()` functions.
+
+The `std::println()` function prints the specified text to the standard output stream, which normally corresponds to the console. It also automatically appends a newline character after the printed text.
+
+The difference between `std::print()` and `std::println()` is that the former does not append a new line at the end whereas the latter does. For ordinary console messages where each message should appear on its own line, `std::println()` is usually the more convenient choice.
+
+If we write several statements, they are executed from top to bottom, one after the other.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneLineAfterTheOtherStill.src} />
+  <img
+    src={oneLineAfterTheOther.src}
+    alt="A program with three print statements. A bar moves from line to line, and the words one, two and three appear in the output one after the other"
+    width={oneLineAfterTheOther.width}
+    height={oneLineAfterTheOther.height}
+  />
+</picture>
+
+*Figure. A program is executed from top to bottom.*
+
+## Placeholders
+
+Until now we have only printed text that never changes. With *placeholders* we can put values into the text. A placeholder is a pair of braces `{}`.
+
+We can use multiple `{}` placeholders in a single format string. Each placeholder is replaced by the corresponding argument, in order. For instance:
+
+```cpp
+#include <print>
+
+int main()
+{
+    std::println("My name is {} and I am {} years old.", "Claire", 19);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+My name is Claire and I am 19 years old.
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={valuesFallIntoPlaceStill.src} />
+  <img
+    src={valuesFallIntoPlace.src}
+    alt="The sentence My name is, placeholder, and I am, placeholder, years old. The name Claire falls into the first placeholder and the number 19 into the second one"
+    width={valuesFallIntoPlace.width}
+    height={valuesFallIntoPlace.height}
+  />
+</picture>
+
+*Figure. Each value takes the place of one pair of braces.*
+
+The number and order of placeholders should match the arguments we provide. If we give too few values, as in `std::println("{} {}", 1)`, then the program doesn't compile. The error message is long and not very friendly, but look for the words *format string* in it. If we give too many values, then the last ones are simply ignored, without any warning.
+
+## Formatting Values
+
+Inside the braces we can say *how* a value should be printed. We write a colon `:` and then the format.
+
+```cpp
+#include <print>
+
+int main()
+{
+    std::println("{:.2f}", 3.14159);
+    std::println("[{:8}]", 42);
+    std::println("[{:<8}]", 42);
+    std::println("[{:^8}]", 42);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+3.14
+[      42]
+[42      ]
+[   42   ]
+```
+
+- `.2f` prints a decimal number with exactly two digits after the point.
+- `8` makes the output at least 8 characters wide. Numbers go to the right.
+- `<`, `^` and `>` mean left, centred and right.
+
+This is perfect for tables. We can combine a width with a number of digits:
+
+```cpp
+#include <print>
+
+int main()
+{
+    std::println("{:<10}{:>8}", "Item", "Price");
+    std::println("{:<10}{:>8.2f}", "Coffee", 3.2);
+    std::println("{:<10}{:>8.2f}", "Cinnamon", 0.95);
+    std::println("{:<10}{:>8.2f}", "Total", 4.15);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Item         Price
+Coffee        3.20
+Cinnamon      0.95
+Total         4.15
+```
+
+## Special Characters
+
+How do we print quotation marks, if they end the text? We put a backslash `\` in front of them. Such a combination is called an *escape sequence*.
+
+| We write | We get |
+|:--|:--|
+| `\n` | a new line |
+| `\t` | a tab |
+| `\"` | a quotation mark |
+| `\\` | a backslash |
+| `{{` and `}}` | braces, in a format string |
+
+For example:
+
+```cpp
+#include <print>
+
+int main()
+{
+    std::println("She said \"Hello\".\nThen she left.");
+    std::println("An empty pair of braces: {{}}");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+She said "Hello".
+Then she left.
+An empty pair of braces: {}
+```
+
+## The Traditional Approach To Printing To Console
+
+Before C++23 introduced `std::print()` and `std::println()`, the traditional C++ approach to console output was to use `std::cout`. The `std::cout` object is provided by the `<iostream>` header and represents the standard output stream.
+
+Here is how we would write our original example using `std::cout`:
+
+```cpp
+#include <iostream>
+
+int main()
+{
+    std::cout << "Hello, World!" << '\n';
+
+    return 0;
+}
+```
+
+Although `std::cout` is the traditional approach, it is still part of modern C++ and is neither obsolete nor deprecated.
+
+However, for straightforward formatted console output, `std::print()` and `std::println()` offer a more convenient syntax.
+
+## Summary
+
+In this article, we introduced console output using modern C++. We learned how to:
+
+- Include the `<print>` header.
+- Print text using `std::print()` and `std::println()`. The former does not add a new line, whereas the latter does.
+- Insert values into formatted strings using `{}` placeholders.
+- Choose the width, the position and the number of digits, as in `{:>8.2f}`.
+- Print special characters with a backslash, such as `\n` and `\"`.
+- Use the traditional `std::cout` approach for printing to the terminal.
+
+## Exercises
+
+:::exercise
+Print your name, your age and your city, each on its own line. Do it once with three statements and once with only one.
+:::
+
+:::exercise
+What does this program print? `std::print("a"); std::print("b"); std::println("c"); std::print("d");`
+:::
+
+:::exercise
+Placeholders can also have numbers: `std::println("{1} comes before {0}", "B", "A")`. What do you get? How can you print the same value twice?
+:::
+
+:::exercise
+Print a table with three cities and their temperatures, with one digit after the decimal point, such that all decimal points are below each other.
+:::
+
+:::exercise
+Print the following line exactly as it is: `C:\new\table "{42}"`.
+:::
+
+## Outlook
+
+So far, we have printed fixed text and experimented with formatted output. But how do we store information and use it in our programs? This is where *variables* and *data types* come into play.
+
+In [](post:cpp-3) we will learn how to declare variables, initialize them, and work with some of the most commonly used C++ types, including integers, decimal numbers, truth values, characters, and strings for text.

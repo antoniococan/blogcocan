@@ -82,6 +82,31 @@ export const chapters: Record<string, Chapter[]> = {
     },
   ],
 
+  "programming/cpp-programming": [
+    {
+      title: "The Basics",
+      description: "From the first line to a program with several files.",
+      from: "cpp-1",
+    },
+    {
+      title: "Memory",
+      description: "Where do our variables live, and for how long?",
+    },
+    {
+      title: "Object-Oriented Programming",
+      description: "How do we make our own types?",
+    },
+    {
+      title: "The Standard Library",
+      description: "What has already been written for us?",
+      from: "cpp-24",
+    },
+    {
+      title: "Building Real Programs",
+      description: "What do we need when a program becomes large?",
+    },
+  ],
+
   "programming/vulkan-engine": [
     {
       title: "The First Triangle",
