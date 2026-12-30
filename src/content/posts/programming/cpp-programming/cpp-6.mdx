@@ -415,33 +415,33 @@ In [](post:cpp-5) we could attack the dragon only once. Now we have a real battl
 
 int main()
 {
-    int hero {40};
-    int dragon {50};
+    int heroHealth {40};
+    int dragonHealth {50};
     int round {1};
 
-    while (hero > 0 && dragon > 0)
+    while (heroHealth > 0 && dragonHealth > 0)
     {
-        std::println("Round {}: hero {}, dragon {}", round, hero, dragon);
+        std::println("Round {}: hero {}, dragon {}", round, heroHealth, dragonHealth);
 
-        dragon -= 12;
-        if (dragon <= 0)
+        dragonHealth -= 12;
+        if (dragonHealth <= 0)
         {
             break; // a defeated dragon doesn't fight back
         }
 
-        hero -= 8;
+        heroHealth -= 8;
         if (round % 3 == 0)
         {
             std::println("The dragon breathes fire!");
-            hero -= 5;
+            heroHealth -= 5;
         }
 
         ++round;
     }
 
-    if (hero > 0)
+    if (heroHealth > 0)
     {
-        std::println("Victory, with {} health left!", hero);
+        std::println("Victory, with {} health left!", heroHealth);
     }
     else
     {

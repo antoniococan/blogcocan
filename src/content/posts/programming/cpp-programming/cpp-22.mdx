@@ -147,6 +147,8 @@ error: 'void Ghost::Hit(int)' marked 'override', but does not override
 
 It also finds a wrong parameter or a forgotten `const`. So always write `override`. It costs nothing, and it is a guard who never sleeps.
 
+(There is also the word `final`. With `class Mimic final : public Enemy` we say that nobody may derive a class from `Mimic`. After the parentheses of a virtual function it means that nobody may replace this function any more. You will see it in other programs, but we rarely need it.)
+
 ## An Empty Line On The Page
 
 How does an *enemy* attack? This is a strange question. A troll attacks with a club, and a mimic bites. But an enemy that is nothing else? There is no good answer, and so we shouldn't invent one.
@@ -198,7 +200,7 @@ enemies.push_back(std::make_unique<Mimic>());
 
 for (const std::unique_ptr<Enemy> &enemy : enemies)
 {
-    hero -= enemy->attack();
+    heroHealth -= enemy->attack();
 }
 ```
 
@@ -444,12 +446,12 @@ int main()
     enemies.push_back(std::make_unique<Ghost>());
     enemies.push_back(std::make_unique<Mimic>());
 
-    int hero {40};
+    int heroHealth {40};
     int round {1};
 
-    while (!enemies.empty() && hero > 0)
+    while (!enemies.empty() && heroHealth > 0)
     {
-        std::println("Round {}, the hero has {} health.", round, hero);
+        std::println("Round {}, the hero has {} health.", round, heroHealth);
 
         Enemy &target {*enemies.front()};
         target.hit(10);
@@ -462,12 +464,12 @@ int main()
 
         for (const std::unique_ptr<Enemy> &enemy : enemies)
         {
-            hero -= enemy->attack();
+            heroHealth -= enemy->attack();
         }
         ++round;
     }
 
-    std::println("{}", hero > 0 ? "Victory!" : "The monsters win.");
+    std::println("{}", heroHealth > 0 ? "Victory!" : "The monsters win.");
 
     return 0;
 }
