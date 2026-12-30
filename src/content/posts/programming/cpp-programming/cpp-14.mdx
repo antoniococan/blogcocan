@@ -1,0 +1,490 @@
+---
+title: "C++ Programming - 14"
+subtitle: "Stack and Heap"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-30T18:58:00+02:00
+description: "The stack and the heap in C++, new and delete, dangling pointers, and how a vector grows."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import howAVectorGrows from "./cpp-14-figures/how-a-vector-grows-moving.svg";
+import howAVectorGrowsStill from "./cpp-14-figures/how-a-vector-grows.svg";
+import aMemoryLeak from "./cpp-14-figures/a-memory-leak-moving.svg";
+import aMemoryLeakStill from "./cpp-14-figures/a-memory-leak.svg";
+import theDragonIsGone from "./cpp-14-figures/the-dragon-is-gone-moving.svg";
+import theDragonIsGoneStill from "./cpp-14-figures/the-dragon-is-gone.svg";
+import theStackAndTheHeap from "./cpp-14-figures/the-stack-and-the-heap-moving.svg";
+import theStackAndTheHeapStill from "./cpp-14-figures/the-stack-and-the-heap.svg";
+
+## Introduction
+
+In [](post:cpp-10) we learned a simple law: a variable is born at its declaration, and it dies at the end of its block. The compiler takes care of everything.
+
+But a game doesn't always follow this law. A function creates a dragon, and the dragon should still be there when the function has ended. The player opens a map, and only then do we know how large it is. When should these things be born, and when should they die? The compiler can't know. *We* have to decide.
+
+In this article, we go down to the last and wildest part of the dungeon of memory. We will see where it is, how we can rent rooms there, and which three mistakes have made it so feared. Finally we will learn how to stay away from it, because modern C++ does most of the work for us.
+
+## The Stack
+
+All our variables so far lived on the *stack*. We can imagine it as a tower. When a function is called, it puts its rooms on top of the tower. When it ends, its rooms are taken away again, and the function below it continues.
+
+This is wonderfully simple. The computer only has to remember where the top is. So the stack is very fast, and nobody can forget to clean up. But it has two limits:
+
+- **The rooms on top always go first.** A variable can't live longer than its function.
+- **The tower isn't very high.** Often it has only about 8 megabytes, and on some systems only one.
+
+The second limit is why endless recursion from [](post:cpp-7) crashes with a *stack overflow*. And it's also easy to reach with one large array:
+
+```cpp
+#include <array>
+#include <print>
+
+int main()
+{
+    std::array<int, 10'000'000> tiles {}; // 40 megabytes!
+    std::println("{}", tiles[5]);
+
+    return 0;
+}
+```
+
+On our computer this program crashes with a segmentation fault before it prints anything. A `std::vector` with ten million elements has no problem at all. We will see why in a moment.
+
+## The Heap
+
+The other part of the dungeon is called the *heap*. It is huge, almost as large as the memory of the computer. Here nothing is ordered. We can rent a room at any time and give it back at any time.
+
+We rent a room with `new`, and we give it back with `delete`:
+
+```cpp
+#include <print>
+
+int *create_dragon()
+{
+    int *dragon {new int {50}};
+    return dragon;
+}
+
+int main()
+{
+    int *enemy {create_dragon()};
+
+    *enemy -= 8;
+    std::println("The dragon has {} health.", *enemy);
+
+    delete enemy;
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+The dragon has 42 health.
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theStackAndTheHeapStill.src} />
+  <img
+    src={theStackAndTheHeap.src}
+    alt="On the left the stack as a tower with main, and create_dragon on top of it. On the right the heap as a dungeon with the rooms 200 to 203. The dragon gets room 203. The function create_dragon disappears from the tower, but the dragon stays, and a pointer in main leads to it"
+    width={theStackAndTheHeap.width}
+    height={theStackAndTheHeap.height}
+  />
+</picture>
+
+*Figure. The function ends, but its dragon lives on.*
+
+For now, our dragon is only a number, its health. In the next chapter it will become a real monster.
+
+- `new int {50}` rents a room on the heap, puts the 50 into it, and gives us its address. The room has *no name*. The pointer is the only way to find it.
+- When `create_dragon` ends, its variable `dragon` dies. But this was only the paper! The number on it has been copied to `enemy`, and the room on the heap still exists.
+- `delete enemy;` gives back the room to which `enemy` leads.
+
+Note that `delete` doesn't delete the pointer. It gives back the *room*. The paper is still in our hands.
+
+## Three Classic Mistakes
+
+With `new` and `delete`, we are responsible ourselves. For every `new` there must be exactly one `delete`, not earlier and not later. This sounds easy, but it isn't. There are three famous ways to get it wrong.
+
+### Mistake 1: The Dragon Is Gone
+
+What happens if we follow the paper after we have given back the room? Let's try it:
+
+```cpp
+#include <print>
+
+int main()
+{
+    int *enemy {new int {50}};
+    std::println("The dragon has {} health.", *enemy);
+
+    delete enemy; // the dragon is defeated
+
+    int *chest {new int {777}}; // a chest with 777 gold coins
+    std::println("The dragon has {} health.", *enemy);
+
+    delete chest;
+
+    return 0;
+}
+```
+
+On our computer it printed:
+
+```text
+The dragon has 50 health.
+The dragon has 777 health.
+```
+
+The dragon is dead, and suddenly it is stronger than ever! What happened? After the `delete`, its room was free. Then the chest needed a room and got exactly this one. But our paper still leads there. So we open the door, expect a dragon, and read the number of gold coins.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theDragonIsGoneStill.src} />
+  <img
+    src={theDragonIsGone.src}
+    alt="A scroll with the name enemy and the number 201, and a map of a dungeon. An arrow leads to the dragon in room 201. After delete the dragon disappears, but the arrow stays. Then a chest with teeth moves into the room. With nullptr the arrow disappears"
+    width={theDragonIsGone.width}
+    height={theDragonIsGone.height}
+  />
+</picture>
+
+*Figure. The paper is still right about the room, but not about who lives there.*
+
+A pointer to a room that doesn't belong to us any more is called a *dangling pointer*. Note that it does *not* point to nothing. If it did, we could ask `if (enemy != nullptr)`. But the paper looks perfectly fine. It has a number on it, and the number even used to be right.
+
+This is undefined behaviour, so on your computer something else may happen. The worst case is that everything seems to work.
+
+It would be even worse to *write* there. The line `*enemy -= 8;` would steal 8 gold coins from the chest, and we would search for the thief for days.
+
+If we still need the pointer after a `delete`, we write
+
+```cpp
+delete enemy;
+enemy = nullptr;
+```
+
+Now the paper honestly says "nowhere", and our question works again. But this only helps with *this* paper. If somebody else has written down the same number, his paper is still wrong.
+
+### Mistake 2: The Forgotten Room
+
+The opposite mistake is that we never give the room back:
+
+```cpp
+void visit()
+{
+    int *torch {new int {1}};
+    std::println("{}", *torch);
+} // torch dies, but the room is still rented
+```
+
+At the end of the function the paper is thrown away. Nobody knows the number of the room any more, so nobody can ever give it back. This is called a *memory leak*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aMemoryLeakStill.src} />
+  <img
+    src={aMemoryLeak.src}
+    alt="A knight throws away one paper after the other, and each time one more room of the dungeon is occupied by a torch, until all sixteen rooms are full"
+    width={aMemoryLeak.width}
+    height={aMemoryLeak.height}
+  />
+</picture>
+
+*Figure. One forgotten room after the other.*
+
+One lost room is no tragedy, and when the program ends, the operating system takes everything back anyway. But a game calls such a function perhaps 60 times per second. After a few hours, the memory is full, the computer becomes slow, and the player is angry.
+
+### Mistake 3: Giving It Back Twice
+
+```cpp
+int *enemy {new int {50}};
+int *target {enemy};
+
+delete enemy;
+delete target; // the same room again!
+```
+
+Both papers lead to the same room, but it was only rented once. Often the program is stopped with a message such as `double free detected`. If we are unlucky, somebody else has rented the room in the meantime, and we throw *him* out.
+
+### A Guard Against All Three
+
+The *address sanitizer* from [](post:cpp-13) finds these mistakes. With the option `-fsanitize=address`, our program with the dragon and the chest stops with
+
+```text
+ERROR: AddressSanitizer: heap-use-after-free
+READ of size 4 at 0x502000000010
+```
+
+It also tells us the line where we read, the line where the room was rented, and the line where it was given back. For the forgotten torches we get, if the system supports it,
+
+```text
+ERROR: LeakSanitizer: detected memory leaks
+Direct leak of 12 byte(s) in 3 object(s)
+```
+
+Get used to this option while you are testing. It saves hours.
+
+## Many Rooms At Once
+
+We can also rent a whole row of rooms, and here the number may be an ordinary variable:
+
+```cpp
+std::size_t size {100};
+int *tiles {new int[size] {}};
+
+tiles[5] = 1;
+
+delete[] tiles;
+```
+
+What was rented with `new[]` must be given back with `delete[]`. If we forget the brackets, it's undefined behaviour again.
+
+You don't need to remember this for your own programs. But now we can answer the question that has followed us since [](post:cpp-8).
+
+## How Does A Vector Grow?
+
+A `std::vector` consists of two parts. On the stack there is a small part of a fixed size, with the address of the elements and how many there are. The elements themselves live on the heap, in a row of rooms.
+
+This is why a vector with ten million elements doesn't destroy our tower. On the stack it needs only 24 bytes on our computer, no matter how many elements it has.
+
+And when we call `push_back`, but the row is full? The rooms next to it may belong to somebody else, so the vector can't just take one more. It has to move! Let's watch it:
+
+```cpp
+#include <print>
+#include <vector>
+
+int main()
+{
+    std::vector<int> backpack {};
+    std::size_t old_capacity {0};
+
+    for (int i {1}; i <= 100; ++i)
+    {
+        backpack.push_back(i);
+
+        if (backpack.capacity() != old_capacity)
+        {
+            old_capacity = backpack.capacity();
+            std::println("size {}, capacity {}", backpack.size(), old_capacity);
+        }
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+size 1, capacity 1
+size 2, capacity 2
+size 3, capacity 4
+size 5, capacity 8
+size 9, capacity 16
+size 17, capacity 32
+size 33, capacity 64
+size 65, capacity 128
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={howAVectorGrowsStill.src} />
+  <img
+    src={howAVectorGrows.src}
+    alt="Rows with space for 1, 2, 4 and 8 elements. Whenever a row is full, all elements move to the next larger one, and the old row disappears"
+    width={howAVectorGrows.width}
+    height={howAVectorGrows.height}
+  />
+</picture>
+
+*Figure. Full? Then the whole vector moves.*
+
+The *size* is the number of elements, and the *capacity* is the number of rooms that are already rented. When they run out, the vector rents a larger row, moves all the elements there, and gives the old row back.
+
+Here the capacity doubles each time. (Some compilers take one and a half times as much.) Why not only one room more? Then the vector would have to move at *every* `push_back`. For a million elements, this would be about $1 + 2 + \ldots + 1000000,$ so roughly 500 billion moves of a single element. With doubling, there are only about one million moves altogether, because $1 + 2 + 4 + \ldots + 2^{n} = 2^{n+1} - 1.$
+
+If we know in advance how many elements we need, we can say so with `backpack.reserve(100);`. Then the vector rents all the rooms at once and doesn't have to move.
+
+### The Hidden Trap
+
+Now we also understand a warning from [](post:cpp-12):
+
+```cpp
+std::vector<int> trolls {12, 25};
+int *target {&trolls[0]};
+
+trolls.push_back(8); // the vector moves!
+*target -= 5;        // target leads to the old place
+```
+
+There is no `delete` in this program, and still `target` is a dangling pointer. The vector gave back the old row itself. The same happens with references and iterators. So after adding elements, get your pointers again.
+
+## Do We Need new And delete?
+
+Almost never! In modern C++, there is a simple rule: **don't write `new` and `delete` yourself.** Let somebody else own the room, somebody who gives it back automatically at the end of his life:
+
+| We need ... | Take |
+|:--|:--|
+| one value that lives in a block | an ordinary variable |
+| a fixed number of elements, not too many | `std::array` |
+| many elements, or an unknown number | `std::vector` |
+| a text | `std::string` |
+| one thing that lives longer than its function | return it by value, or a *smart pointer* |
+
+A vector and a string rent rooms when they need them, and give them back when they die. Smart pointers do the same for a single thing. We will build one ourselves in the next chapter.
+
+So why did we learn all this? Because these mistakes happen in real programs, because old code is full of `new`, and because now you know what a vector does for you day and night.
+
+| | Stack | Heap |
+|:--|:--|:--|
+| How long does a room live? | until the end of the block | until `delete` |
+| Who cleans up? | the compiler | we do, or a vector |
+| Size | a few megabytes | almost the whole memory |
+| Speed of renting | extremely fast | slower |
+
+## Putting Everything Together
+
+To see that a vector is not magic, let's build a very small one ourselves, with `new[]` and `delete[]`:
+
+```cpp
+#include <print>
+
+void push(int *&data, std::size_t &size, std::size_t &capacity, int value)
+{
+    if (size == capacity)
+    {
+        std::size_t new_capacity {capacity == 0 ? 1 : 2 * capacity};
+        int *new_data {new int[new_capacity] {}};
+
+        for (std::size_t i {0}; i < size; ++i)
+        {
+            new_data[i] = data[i];
+        }
+
+        delete[] data; // give the old row back
+        data = new_data;
+        capacity = new_capacity;
+        std::println("Moved, the capacity is now {}.", capacity);
+    }
+
+    data[size] = value;
+    ++size;
+}
+
+int main()
+{
+    int *data {nullptr};
+    std::size_t size {0};
+    std::size_t capacity {0};
+
+    for (int gold {10}; gold <= 50; gold += 10)
+    {
+        push(data, size, capacity, gold);
+    }
+
+    for (std::size_t i {0}; i < size; ++i)
+    {
+        std::print("{} ", data[i]);
+    }
+    std::println("");
+
+    delete[] data;
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Moved, the capacity is now 1.
+Moved, the capacity is now 2.
+Moved, the capacity is now 4.
+Moved, the capacity is now 8.
+10 20 30 40 50
+```
+
+The interesting function is `push`. It changes the pointer `data` itself, because the row gets a new address. So it needs a *reference to a pointer*, `int *&data`. Read it from right to left: `data` is a reference to a pointer to an `int`.
+
+And look at `main()`. We have to carry three variables around, and we must not forget the `delete[]` at the end. A vector packs the three variables together and never forgets. How can we build such a type ourselves? This is exactly the topic of the next chapter.
+
+## A Few Things To Remember
+
+- Variables on the stack clean up after themselves. Rooms on the heap don't.
+- For each `new` there is exactly one `delete`, and for each `new[]` one `delete[]`.
+- After a `delete`, the pointer still contains the old address.
+- When a vector grows, all pointers, references and iterators to its elements may become wrong.
+- Better still: don't use `new` and `delete`. Take a vector.
+
+## Summary
+
+In this article, we learned about the two parts of memory:
+
+- The stack is a tower of functions, fast and tidy, but small.
+- The heap is large, and rooms there live until somebody gives them back.
+- A dangling pointer leads to a room that doesn't belong to us any more.
+- A memory leak is a room that nobody can give back.
+- A vector has its elements on the heap. It moves to a larger place when it grows, and it cleans up when it dies.
+
+## Outlook
+
+This is the end of the second chapter. We know where our variables live, how to lead a function to them, and what happens when we lose something down there.
+
+But our dragon is still nothing but a number. A real monster has a name, health, armour and an attack, and all of this belongs together. In the next chapter, *Object-Oriented Programming*, we will build our own types. We begin with a page from the book of monsters.
+
+## Exercises
+
+:::exercise
+Which of these variables and values live on the stack, and which on the heap?
+
+```cpp
+int a {5};
+int *b {new int {7}};
+std::vector<int> v {1, 2, 3};
+std::array<int, 3> w {1, 2, 3};
+```
+:::
+
+:::exercise
+Find all the mistakes with memory.
+
+```cpp
+int *p {new int {1}};
+int *q {new int {2}};
+q = p;
+delete p;
+delete q;
+```
+:::
+
+:::exercise
+Run the program with the dragon and the chest on your own computer, first without and then with `-fsanitize=address`. What do you get?
+:::
+
+:::exercise
+Print the capacity of a vector while you add 1000 elements. By which factor does it grow with your compiler? What changes if you call `reserve(1000)` first?
+:::
+
+:::exercise
+A vector has the capacity 1 at first, and it doubles whenever it is full. We add 1000 elements. How often does it move, and how many elements are moved altogether?
+:::
+
+:::exercise
+Add a function `void pop(...)` to our own small vector, which removes the last element. Does it have to change the capacity?
+:::
+
+:::exercise
+Is this function correct? If not, why not? How can you repair it without `new`?
+
+```cpp
+int *create_party()
+{
+    int party[4] {30, 25, 40, 18};
+    return party;
+}
+```
+:::
