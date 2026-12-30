@@ -1,17 +1,21 @@
 ---
-title: C++ Programming - 24
+title: "C++ Programming - 24"
 subtitle: "Iterators"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-19T23:00:00+02:00
-modDatetime: 2026-12-30T22:35:00+02:00
-featured: false
-draft: false
+modDatetime: 2026-12-31T00:10:00+02:00
+description: "Iterators in C++: how one loop walks through a row and through a tree, how to sort, search and erase, and how a defeated monster is overlooked."
 tags:
   - programming
   - cpp-programming
-description: Introducing iterators through std::sort and std::find.
+featured: false
+draft: false
 ---
 
+import oneWasSkipped from "./cpp-24-figures/one-was-skipped-moving.svg";
+import oneWasSkippedStill from "./cpp-24-figures/one-was-skipped.svg";
+import theIteratorKnowsTheWay from "./cpp-24-figures/the-iterator-knows-the-way-moving.svg";
+import theIteratorKnowsTheWayStill from "./cpp-24-figures/the-iterator-knows-the-way.svg";
 import theVectorMoves from "./cpp-24-figures/the-vector-moves-moving.svg";
 import theVectorMovesStill from "./cpp-24-figures/the-vector-moves.svg";
 import whereIsIt from "./cpp-24-figures/where-is-it-moving.svg";
@@ -23,96 +27,86 @@ import fromBeginToEndStill from "./cpp-24-figures/from-begin-to-end.svg";
 
 ## Introduction
 
-In [](post:cpp-8) we wrote our own loops to add up elements, find the largest one, and count matches. That works, but these tasks come up so often that the C++ standard library already has ready-made functions for them, called *algorithms*.
+In [](post:cpp-23) we met many containers, and there was something strange about them. A vector keeps its elements in one row. A map keeps them in a tree, scattered all over the heap. And still, we go through both of them in the same way:
 
-Two of the most useful are `std::sort`, which puts elements in order, and `std::find`, which searches for an element. To use them, though, we first need to understand *iterators*, because that's how we tell an algorithm which elements to work on.
+```cpp
+for (const std::string &thing : backpack)
+for (const auto &[thing, price] : prices)
+```
 
-In this article we will start from zero: what an iterator is, how to use one, and then how iterators let us sort and search a vector.
+How does the loop know where the next element is?
 
-## The Problem
-
-Imagine we want to sort a vector of scores. A sorting function needs to know *which elements* to sort. We could just hand it the whole vector, but what if we only want to sort part of it? Or what if our data isn't in a vector at all, but in some other container?
-
-C++ solves this by describing a group of elements with two positions: *where to start* and *where to stop*. These positions are iterators.
+It doesn't know it at all. Each container brings along a small guide that knows the way. This guide is called an *iterator*. It doesn't only lead us through the containers. With its help we can also sort, search, insert and erase.
 
 ## What Is An Iterator?
 
-An *iterator* is an object that points to an element in a container and can move from one element to the next.
+An *iterator* is an object that points to an element of a container and can move on to the next one.
 
-This sounds like a pointer from [](post:cpp-12), and indeed it is nearly the same thing. We follow it with a `*`, and with `++` it goes on to the next element. For a vector, the elements live next to each other, so an iterator hardly does anything else than a pointer that counts, as in [](post:cpp-13).
+This sounds like a pointer from [](post:cpp-12), and we use it in the same way:
 
-Why do we need something new, then? Because not every container keeps its elements in one row. In a `std::map` from [](post:cpp-23), for example, they are scattered all over the heap. A pointer would be lost there, but the iterators of such a container know the way. So we can write `++it` everywhere, and we don't have to think about how the container works inside.
+- `*it` gives us the element to which the iterator points.
+- `it->name` gives us a member of this element.
+- `++it` moves the iterator on to the next element.
+- `it == other` and `it != other` tell us whether two iterators point to the same place.
 
-A good way to picture it is a bookmark in a book. It marks one page, we can read this page, and we can move the bookmark on to the next one.
+For a vector, an iterator is hardly anything else than a pointer that counts, as in [](post:cpp-13). But in a map, a plain pointer would be lost, because the next element can be anywhere. The iterator of a map knows how to walk through the tree. For us it is the same `++it`, and we don't have to think about how the container works inside.
 
-## `begin()` And `end()`
-
-Every vector gives us two iterators:
-
-- `begin()` points to the *first* element.
-- `end()` points *one past the last* element.
-
-```text
-scores:   [ 10 | 20 | 30 ]
-            ^              ^
-         begin()          end()
-```
-
-The second one often surprises people. `end()` does *not* point to the last element. It points to the position just after it, where there is no element at all. Think of it as an "end of the line" marker. We will soon see why this is so useful.
-
-> ⚠️ Since there is no element at `end()`, we must never read from it.
-
-## Using An Iterator
-
-There are three basic things we can do with an iterator:
+Here is an iterator that walks through our backpack:
 
 ```cpp
 #include <print>
+#include <string>
 #include <vector>
 
 int main()
 {
-    std::vector<int> scores {10, 20, 30};
+    std::vector<std::string> backpack {"sword", "potion", "torch"};
 
-    std::vector<int>::iterator it {scores.begin()}; // it points to 10
+    std::vector<std::string>::iterator it {backpack.begin()};
+    std::println("{}", *it);
 
-    std::println("{}", *it);   // 10
+    ++it;
+    std::println("{}", *it);
 
-    ++it;                      // move to the next element
-    std::println("{}", *it);   // 20
-
-    *it = 25;                  // change the element it points to
-    std::println("{}", scores[1]); // 25
+    *it = "empty bottle";
+    std::println("{}", backpack[1]);
+    std::println("{} characters", it->size());
 
     return 0;
 }
 ```
 
-- **`*it`** gives us the element the iterator points to. The `*` means "the element at this position". We can read it or assign to it.
-- **`++it`** moves the iterator forward to the next element.
-- **`it == other`** and **`it != other`** check whether two iterators point to the same position.
+Output:
 
-### The Type Of An Iterator
-
-Let's take a closer look at the first line:
-
-```cpp
-std::vector<int>::iterator it {scores.begin()};
+```text
+sword
+potion
+empty bottle
+12 characters
 ```
 
-The type `std::vector<int>::iterator` reads as "an iterator for a `std::vector<int>`". Every container has its own iterator type, and the `::` means the type `iterator` belongs to `std::vector<int>`. A vector of strings would use `std::vector<std::string>::iterator` instead.
+We begin at the sword, go on to the potion, and exchange it for an empty bottle. As with a pointer, we work with the element itself and not with a copy.
 
-This is a lot to type. But we know a way out from [](post:cpp-15). The compiler can see the type on the right side, so we let it do the work:
+The type `std::vector<std::string>::iterator` means "an iterator for a vector of texts". Every container has its own type of iterator. This is a lot to type, but the compiler can see on the right side what it is. So we let `auto` from [](post:cpp-15) do the work:
 
 ```cpp
-auto it {scores.begin()};
+auto it {backpack.begin()};
 ```
 
 From now on, we always write `auto` for iterators.
 
-## Looping With Iterators
+## The Beginning And The End
 
-With these three operations, we can walk through an entire vector:
+Every container gives us two iterators:
+
+- `begin()` points to the *first* element.
+- `end()` points to the place *after* the last element.
+
+The second one surprises many people. At `end()` there is no element at all. It is like the wall at the end of a corridor. When we get there, we know that we have seen all the rooms.
+
+> ⚠️ Never read from `end()`. There is nothing there, and `*backpack.end()` is undefined behaviour.
+
+With these two, we can walk through a whole vector:
 
 ```cpp
 std::vector<int> scores {10, 20, 30};
@@ -123,15 +117,7 @@ for (auto it {scores.begin()}; it != scores.end(); ++it)
 }
 ```
 
-Output:
-
-```text
-10
-20
-30
-```
-
-We can read the loop as: start at the first element, continue as long as we haven't reached the end marker, and move one step forward each time.
+We start at the first element, go on as long as we haven't reached the end, and move by one place each time.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={fromBeginToEndStill.src} />
@@ -145,26 +131,109 @@ We can read the loop as: start at the first element, continue as long as we have
 
 *Figure. The iterator walks from begin() to end().*
 
-Now we can see why `end()` points *past* the last element. After visiting `30`, `++it` moves the iterator onto the end marker, `it != scores.end()` becomes `false`, and the loop stops, right after the last element.
+Now we see why `end()` is *after* the last element. If it pointed to the 30, the loop would stop too early. And there is a second advantage: in an empty vector, `begin()` and `end()` are the same place. So the loop doesn't run at all, and we don't need an `if`.
 
-This also handles empty vectors for free. In an empty vector, `begin()` and `end()` are the same position, so the loop never runs.
+### We Have Used Iterators All Along
 
-### We've Been Using Iterators All Along
-
-Look at the range-based for loop from [](post:cpp-8):
+A range-based `for` loop is only a short way to write this. The compiler turns
 
 ```cpp
 for (int score : scores)
+```
+
+into a loop with `begin()`, `end()` and `++`, just like ours. So we have used iterators since [](post:cpp-8), without knowing it.
+
+Usually the short loop is the better one. We take an iterator when we want to know more than the value: *where* are we?
+
+## Through The Tree
+
+Now the same with a map. An element of a map is a pair. Its two members have the names `first`, for the key, and `second`, for the value:
+
+```cpp
+#include <map>
+#include <print>
+#include <string>
+
+int main()
 {
-    std::println("{}", score);
+    const std::map<std::string, int> prices {
+        {"sword", 45},
+        {"potion", 9},
+        {"torch", 2},
+    };
+
+    for (auto it {prices.begin()}; it != prices.end(); ++it)
+    {
+        std::println("{} costs {} silver", it->first, it->second);
+    }
+
+    return 0;
 }
 ```
 
-Behind the scenes, the compiler turns this into an iterator loop very much like the one above. So we've been using iterators the whole time. The range-based loop just hides them.
+Output:
 
-## Sorting With `std::sort`
+```text
+potion costs 9 silver
+sword costs 45 silver
+torch costs 2 silver
+```
 
-Now we're ready for our first algorithm. `std::sort` lives in the `<algorithm>` header and puts elements in ascending order. We give it two iterators: where to start, and where to stop.
+The loop is exactly the same as before! But look at what the iterator does behind the scenes:
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theIteratorKnowsTheWayStill.src} />
+  <img
+    src={theIteratorKnowsTheWay.src}
+    alt="A tree with seven words. The iterator visits them in alphabetical order: arrow, dagger, lamp, mirror, potion, sword, torch"
+    width={theIteratorKnowsTheWay.width}
+    height={theIteratorKnowsTheWay.height}
+  />
+</picture>
+
+*Figure. Up and down through the tree, always to the next word in the alphabet.*
+
+It begins at the far left, at the smallest key. Then it climbs up and down in the tree in such a way that it visits all the keys in the right order. This is why a map is always sorted when we go through it.
+
+## Not Every Iterator Can Jump
+
+In a vector, all the elements stand next to each other. So we can go several steps at once by adding a number. `scores.begin() + 2` points to the element with the index 2.
+
+In a map, this doesn't work. To find the third element, one has to walk there. The compiler says it in its own way:
+
+```text
+error: no match for 'operator+'
+```
+
+It could walk three steps for us, of course. But C++ wants us to see that this is slow, and so it offers a `+` only where it is fast.
+
+| | `++it` | `--it` | `it + 3` |
+|:--|:--|:--|:--|
+| `std::vector`, `std::array`, `std::string` | yes | yes | yes |
+| `std::map`, `std::set` | yes | yes | no |
+| `std::unordered_map`, `std::unordered_set` | yes | no | no |
+| `std::queue`, `std::stack` | no iterators at all | | |
+
+A queue has none, because we may only see who is first.
+
+With `--it` we go backwards. If you want to go through a whole container from the back, there is a pair of iterators just for this, `rbegin()` and `rend()`. The `r` stands for *reverse*. Here, too, we write `++it`, and it goes to the left:
+
+```cpp
+for (auto it {scores.rbegin()}; it != scores.rend(); ++it)
+{
+    std::println("{}", *it); // 30, 20, 10
+}
+```
+
+### Only Looking
+
+If the container is `const`, its iterators can only read. Their type is `const_iterator`, and `*it = 5;` gives the error `assignment of read-only location`. If you want such a careful iterator for a container that isn't `const`, take `cbegin()` and `cend()`.
+
+## Putting Things In Order: sort
+
+Two iterators describe a whole piece of a container: here it starts, and here it stops. This is how we tell the standard library what it should work on. Its ready-made functions are called *algorithms*, and most of them live in the header `<algorithm>`.
+
+The first one is `std::sort`. It puts the elements in order:
 
 ```cpp
 #include <algorithm>
@@ -179,8 +248,9 @@ int main()
 
     for (int score : scores)
     {
-        std::println("{}", score);
+        std::print("{} ", score);
     }
+    std::println("");
 
     return 0;
 }
@@ -189,11 +259,7 @@ int main()
 Output:
 
 ```text
-3
-7
-19
-42
-88
+3 7 19 42 88
 ```
 
 <picture>
@@ -208,57 +274,33 @@ Output:
 
 *Figure. The scores before and after sorting.*
 
-`scores.begin(), scores.end()` means "everything from the first element up to the end marker", in other words, the whole vector. Note that `std::sort` changes the vector itself. It doesn't create a new one.
+It changes the vector itself. It doesn't make a new one.
 
-### Sorting Only Part Of A Vector
-
-Because we pass the start and stop positions ourselves, we can also sort just a part of the vector. With a vector, we can move an iterator several steps at once by adding a number to it:
+In [](post:cpp-8) we saw `std::ranges::sort(scores)`, which takes the whole container. This is a newer and shorter way to write the same thing, and later we will use it most of the time. But you will meet the form with two iterators in nearly every C++ program, and it can do something more. It can sort only a *part*:
 
 ```cpp
 std::vector<int> numbers {9, 8, 7, 6, 5};
-
-std::sort(numbers.begin(), numbers.begin() + 3);
-// numbers is now [7, 8, 9, 6, 5]
+std::sort(numbers.begin(), numbers.begin() + 3); // 7 8 9 6 5
 ```
 
-`numbers.begin() + 3` points to the element at index 3. Just like `end()`, the stop position is *not* included, so only the first three elements, at indexes 0, 1 and 2, are sorted.
+The place where we stop doesn't belong to it, just as with `end()`. So the elements with the indexes 0, 1 and 2 are sorted.
 
-### Sorting In Descending Order
-
-By default, `std::sort` sorts from smallest to largest. To sort from largest to smallest, we pass a third argument, `std::greater{}`, which tells it to compare with `>` instead of `<`:
+If you want the largest element first, give it `std::greater {}` from the header `<functional>` as a third argument. Then it compares with `>` instead of `<`:
 
 ```cpp
-#include <functional>
-
-std::sort(scores.begin(), scores.end(), std::greater{});
-// scores is now [88, 42, 19, 7, 3]
+std::sort(scores.begin(), scores.end(), std::greater {}); // 88 42 19 7 3
 ```
 
-`std::greater` lives in the `<functional>` header.
+And `std::sort` works for everything that has an order. Texts are sorted alphabetically. Our own types can be sorted as soon as they have the spaceship operator from [](post:cpp-18).
 
-### Sorting Strings
+A map can't be sorted in this way. It is sorted already, and it doesn't want anybody to disturb its order.
 
-`std::sort` works with any type that can be compared, including `std::string`, which is sorted alphabetically:
+## Where Is The Potion? find
 
-```cpp
-std::vector<std::string> names {"Cleo", "Ana", "Ben"};
+The second algorithm looks for a value. What should it give back? Not `true` or `false`, but an iterator, because then we also know *where* it is:
 
-std::sort(names.begin(), names.end());
-// names is now ["Ana", "Ben", "Cleo"]
-```
-
-## Searching With `std::find`
-
-Our second algorithm, `std::find`, also from `<algorithm>`, searches for a value. Like `std::sort`, it takes a start and a stop position, plus the value to look for:
-
-```cpp
-auto it {std::find(scores.begin(), scores.end(), 19)};
-```
-
-What does it return? Not `true` or `false`, but an *iterator*:
-
-- If the value is found, the iterator points to it.
-- If the value is *not* found, the iterator is `end()`.
+- If the value is there, the iterator points to it.
+- If it isn't there, we get `end()`.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={whereIsItStill.src} />
@@ -272,72 +314,7 @@ What does it return? Not `true` or `false`, but an *iterator*:
 
 *Figure. One search that succeeds, and one that does not.*
 
-This is the second big reason `end()` is so useful: since it never points to a real element, it can mean "not found". So after searching, we always compare the result with `end()`:
-
-```cpp
-#include <algorithm>
-#include <print>
-#include <vector>
-
-int main()
-{
-    std::vector<int> scores {42, 7, 19, 88, 3};
-
-    auto it {std::find(scores.begin(), scores.end(), 19)};
-
-    if (it != scores.end())
-    {
-        std::println("Found {}", *it);
-    }
-    else
-    {
-        std::println("Not found");
-    }
-
-    return 0;
-}
-```
-
-Output:
-
-```text
-Found 19
-```
-
-> ⚠️ Never use `*it` without checking `it != scores.end()` first. If the value wasn't found, `it` is the end marker, and reading from it is undefined behaviour.
-
-### Getting The Index
-
-Sometimes we want to know *where* the value was found, not just that it exists. For a vector, we can subtract `begin()` from the result to get the index:
-
-```cpp
-auto it {std::find(scores.begin(), scores.end(), 19)};
-
-if (it != scores.end())
-{
-    const std::ptrdiff_t index {it - scores.begin()};
-    std::println("Found at index {}", index); // Found at index 2
-}
-```
-
-This works because the difference between two positions is the number of steps between them. The result has the type `std::ptrdiff_t`, a signed integer type made for distances between positions. It is signed because a distance can be negative when one iterator comes before another.
-
-### Changing The Found Element
-
-Since `it` points into the vector itself, we can change the element through it:
-
-```cpp
-auto it {std::find(scores.begin(), scores.end(), 7)};
-
-if (it != scores.end())
-{
-    *it = 70;  // scores is now [42, 70, 19, 88, 3]
-}
-```
-
-## In The Middle Of A Vector
-
-With `push_back` and `pop_back` we can only work at the end. For the other places, a vector wants to know *where*, and we answer with an iterator:
+This is the second reason why `end()` is so useful. There is never an element there, so it can mean "not found". After each search, we first have to ask whether we have found anything:
 
 ```cpp
 #include <algorithm>
@@ -347,7 +324,69 @@ With `push_back` and `pop_back` we can only work at the end. For the other place
 
 int main()
 {
-    std::vector<std::string> backpack {"sword", "potion", "map"};
+    std::vector<std::string> backpack {"sword", "potion", "torch"};
+
+    auto it {std::find(backpack.begin(), backpack.end(), "potion")};
+
+    if (it != backpack.end())
+    {
+        std::println("The hero drinks the {}.", *it);
+        *it = "empty bottle";
+    }
+    else
+    {
+        std::println("There is no potion left!");
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+The hero drinks the potion.
+```
+
+> ⚠️ Never write `*it` before you have compared `it` with `end()`.
+
+### At Which Place?
+
+If we need the index, we subtract `begin()`. The difference of two iterators is the number of steps between them:
+
+```cpp
+const std::ptrdiff_t index {it - backpack.begin()};
+```
+
+The type `std::ptrdiff_t` from the header `<cstddef>` is a whole number for distances. It has a sign, because a distance can also go backwards. Like the jump, this only works where the elements are in one row.
+
+### Maps Search For Themselves
+
+`std::find` looks at one element after the other. For a map this would be a waste, since it can find a key with a few questions. So maps and sets have a `find` of their own:
+
+```cpp
+auto it {prices.find("sword")};
+if (it != prices.end())
+{
+    std::println("It costs {} silver.", it->second);
+}
+```
+
+This is even better than first asking `contains` and then `at`, because the map has to search only once.
+
+## In The Middle Of A Vector
+
+With `push_back` and `pop_back` we can only work at the end. For all the other places, a vector wants to know *where*, and we answer with an iterator:
+
+```cpp
+#include <algorithm>
+#include <print>
+#include <string>
+#include <vector>
+
+int main()
+{
+    std::vector<std::string> backpack {"sword", "potion", "key"};
 
     backpack.insert(backpack.begin() + 1, "torch");
 
@@ -357,9 +396,86 @@ int main()
         backpack.erase(it);
     }
 
-    for (const auto &thing : backpack)
+    for (const std::string &thing : backpack)
     {
-        std::print("{} ", thing);
+        std::println("{}", thing);
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+sword
+torch
+key
+```
+
+- `insert(position, value)` puts the new element *in front of* the position. So `begin() + 1` is the place after the sword.
+- `erase(position)` takes one element out. Never call it with `end()`, because there is nothing to take.
+
+All the elements behind this place have to move by one. For a backpack this doesn't matter. But if you do it all the time with a million elements, you will notice it.
+
+## The Monster That Was Overlooked
+
+After a fight, all the monsters with 0 health should disappear. This looks easy:
+
+```cpp
+std::vector<int> health {80, 0, 0, 15};
+
+for (auto it {health.begin()}; it != health.end(); ++it) // ⚠️ wrong!
+{
+    if (*it == 0)
+    {
+        health.erase(it);
+    }
+}
+```
+
+But one defeated monster is still there! What has happened? When we erase the first 0, the second one moves up into its place. And then `++it` walks right past it.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneWasSkippedStill.src} />
+  <img
+    src={oneWasSkipped.src}
+    alt="Two rows with 80, 0, 0 and 15. In the left one the iterator goes on after erasing, and the second 0 is left. In the right one it stays where it is, and both zeros disappear"
+    width={oneWasSkipped.width}
+    height={oneWasSkipped.height}
+  />
+</picture>
+
+*Figure. Two ways to erase, and only one of them is right.*
+
+It can get even worse. If the *last* element is erased, `++it` jumps over `end()`, and the loop runs on into nothing.
+
+Here is the solution. `erase` gives back an iterator to the element that comes after the erased one. We take it, and we go on only if we haven't erased anything:
+
+```cpp
+#include <print>
+#include <vector>
+
+int main()
+{
+    std::vector<int> health {80, 0, 0, 15};
+
+    auto it {health.begin()};
+    while (it != health.end())
+    {
+        if (*it == 0)
+        {
+            it = health.erase(it); // the next one is here now
+        }
+        else
+        {
+            ++it;
+        }
+    }
+
+    for (int value : health)
+    {
+        std::print("{} ", value);
     }
     std::println("");
 
@@ -370,25 +486,21 @@ int main()
 Output:
 
 ```text
-sword torch map 
+80 15
 ```
 
-- `insert(position, value)` puts the new element *in front of* the position. So `begin() + 1` is the place after the sword.
-- `erase(position)` takes one element out. Never call it with `end()`, because there is nothing to take.
+Remember this pattern. It works with a map in exactly the same way.
 
-All the elements behind this place have to move by one. For a backpack this doesn't matter. But if you do it all the time with a million elements, you will notice it.
+## When An Iterator Is Left Behind
 
-## A Word Of Caution: Invalidated Iterators
-
-In [](post:cpp-14) we watched a vector grow. When its row is full, all the elements move to a larger place. A pointer that we made before leads to the old place then, and with an iterator it's the same. This is called *iterator invalidation*:
+In [](post:cpp-14) we watched a vector grow. When its row is full, all the elements move to a larger place. An iterator from before still points to the old place. We say that it is *invalid*:
 
 ```cpp
 std::vector<int> numbers {1, 2, 3};
 auto it {numbers.begin()};
 
-numbers.push_back(4);    // the elements may move to new memory
-
-std::println("{}", *it); // ⚠️ undefined behaviour: it may be invalid
+numbers.push_back(4);    // the elements may move
+std::println("{}", *it); // ⚠️ undefined behaviour
 ```
 
 <picture>
@@ -403,46 +515,125 @@ std::println("{}", *it); // ⚠️ undefined behaviour: it may be invalid
 
 *Figure. The iterator is left behind, and something else has moved in.*
 
-The simple rule: **after changing the size of a vector, don't use iterators from before. Get new ones.**
+A map is much more relaxed. Each of its elements has its own place on the heap and never moves:
+
+| | after inserting | after erasing |
+|:--|:--|:--|
+| `std::vector` | all iterators may be invalid | those from this place on are invalid |
+| `std::map`, `std::set` | all stay valid | only the one to the erased element is invalid |
+
+If you don't want to learn this by heart, there is a simple rule: **after inserting or erasing, get a new iterator.**
+
+## A Loop For Our Own Class
+
+In [](post:cpp-19) our class `NumberList` could do nearly everything that a vector can do. But the range-based `for` loop doesn't work with it, and now we know what is missing: `begin()` and `end()`.
+
+Do we have to write an iterator for this? No! The numbers are in one row, so a plain pointer can already do everything that an iterator must be able to do. We only add these four functions to the public part of the class:
+
+```cpp
+int *begin()
+{
+    return mData;
+}
+
+int *end()
+{
+    return mData + mSize;
+}
+
+const int *begin() const
+{
+    return mData;
+}
+
+const int *end() const
+{
+    return mData + mSize;
+}
+```
+
+The last two are for a `const` list, as with the two versions of `[]` in [](post:cpp-18). And now this works:
+
+```cpp
+std::sort(gold.begin(), gold.end());
+
+for (int coins : gold)
+{
+    std::println("{}", coins);
+}
+```
+
+Think about what has happened here. The people who wrote `std::sort` have never heard of our `NumberList`. But they and we speak the same language, the language of iterators. This is the great idea of the standard library: the containers don't know the algorithms, and the algorithms don't know the containers. The iterators stand between them, and so everything fits together.
 
 ## Putting Everything Together
 
-Let's build a small leaderboard for a game:
+After the tournament, the best three heroes get into the hall of fame. The points are in a map. Whoever has no points has to go, the others are sorted, and Claire wants to know in which place she is.
 
 ```cpp
 #include <algorithm>
+#include <compare>
 #include <cstddef>
 #include <functional>
+#include <map>
 #include <print>
+#include <string>
 #include <vector>
+
+struct Entry
+{
+    int points {0};
+    std::string name {};
+
+    auto operator<=>(const Entry &other) const = default;
+};
 
 int main()
 {
-    std::vector<int> scores {1200, 850, 2300, 400, 1750};
+    std::map<std::string, int> points {
+        {"Ana", 850},
+        {"Ben", 0},
+        {"Claire", 1200},
+        {"Dora", 2300},
+        {"Emil", 400},
+        {"Finn", 1750},
+    };
 
-    // Sort from highest to lowest
-    std::sort(scores.begin(), scores.end(), std::greater{});
-
-    std::println("Leaderboard:");
-    int rank {1};
-    for (auto it {scores.begin()}; it != scores.end(); ++it)
+    // Whoever has no points doesn't get into the hall of fame.
+    auto it {points.begin()};
+    while (it != points.end())
     {
-        std::println("{}. {}", rank, *it);
-        ++rank;
+        if (it->second == 0)
+        {
+            it = points.erase(it);
+        }
+        else
+        {
+            ++it;
+        }
     }
 
-    // Find out where a particular score ended up
-    const int myScore {1200};
-    auto it {std::find(scores.begin(), scores.end(), myScore)};
-
-    if (it != scores.end())
+    // A map is sorted by its keys. To sort by points, we need a vector.
+    std::vector<Entry> ranking {};
+    for (const auto &[name, value] : points)
     {
-        const std::ptrdiff_t position {it - scores.begin() + 1};
-        std::println("Your score of {} is in place {}.", myScore, position);
+        ranking.push_back(Entry {value, name});
     }
-    else
+    std::sort(ranking.begin(), ranking.end(), std::greater {});
+
+    std::println("Hall of fame");
+    int place {1};
+    for (auto entry {ranking.begin()}; entry != ranking.end() && place <= 3; ++entry)
     {
-        std::println("Your score is not on the leaderboard.");
+        std::println("{}. {:<8}{:>5}", place, entry->name, entry->points);
+        ++place;
+    }
+
+    const Entry claire {points.at("Claire"), "Claire"};
+    const auto found {std::find(ranking.begin(), ranking.end(), claire)};
+    if (found != ranking.end())
+    {
+        const std::ptrdiff_t index {found - ranking.begin()};
+        std::println("Claire is in place {} of {}.", index + 1, ranking.size());
     }
 
     return 0;
@@ -452,45 +643,43 @@ int main()
 Output:
 
 ```text
-Leaderboard:
-1. 2300
-2. 1750
-3. 1200
-4. 850
-5. 400
-Your score of 1200 is in place 3.
+Hall of fame
+1. Dora     2300
+2. Finn     1750
+3. Claire   1200
+Claire is in place 3 of 5.
 ```
 
-Compile and run it with the usual command:
-
-```bash
-g++ -std=c++23 -Wall -Wextra -Wpedantic -Wshadow -o main main.cpp
-./main
-```
+- We erase while we are walking, this time in a map. So we use our pattern with `it = points.erase(it)`.
+- A map can only be sorted by its keys, here by the names. So we put everything into a vector of `Entry`. The points come first in this struct, and so the spaceship operator compares the points first.
+- The loop stops after three places, or earlier if there aren't enough heroes.
+- For Claire's place, we search and then subtract `begin()`.
 
 ## A Few Things To Remember
 
-- `begin()` points to the first element, but `end()` points *one past* the last one.
-- Never read from `end()`.
-- A range of elements is described by a start position and a stop position. The stop position is not included.
-- `std::find` returns `end()` when the value isn't found, so always check the result before using it.
-- After changing a vector's size, get new iterators instead of reusing old ones.
+- Never read from `end()`. There is no element there.
+- The place where we stop doesn't belong to the range.
+- After `std::find`, first compare the result with `end()`.
+- For maps and sets, use their own `find`.
+- When you erase in a loop, write `it = v.erase(it)`, and don't write `++it` in this case.
+- After inserting or erasing, get a new iterator.
 - Write `auto` for the type of an iterator.
 
 ## Summary
 
-In this article we learned what iterators are and how algorithms use them:
+In this article, we learned how iterators lead us through containers:
 
-- An iterator points to an element in a container and can move to the next one.
-- `*it` gives us the element, `++it` moves forward, and `==` and `!=` compare positions.
-- `begin()` and `end()` describe the whole vector. Range-based for loops use them behind the scenes.
-- `std::sort` puts a range of elements in order, ascending by default or descending with `std::greater{}`.
-- `std::find` searches a range and returns an iterator to the element, or `end()` if it isn't there.
+- An iterator points to an element. `*it` is the element, and `++it` goes on to the next one.
+- `begin()` and `end()` describe a whole container, and the range-based `for` loop uses them behind the scenes.
+- For a map, `it->first` is the key and `it->second` is the value.
+- Only iterators of containers with their elements in one row can jump.
+- `std::sort` puts elements in order, and `std::find` tells us where a value is.
 - `insert` and `erase` need an iterator, so that they know where to work.
+- With `begin()` and `end()`, our own classes work with the `for` loop and with the algorithms.
 
 ## Outlook
 
-`std::sort` puts numbers and texts in order. But how do we sort *enemies*, for example by their health? And how do we find the first enemy that is still alive? For this we have to tell the algorithm what we mean, with a small function of our own. In the next part we will learn how to write such a function right where we need it. It is called a *lambda*.
+`std::sort` puts numbers and texts in order. But how do we sort *enemies*, once by their health and once by their names? And how do we find the first enemy that is still alive? For this we have to tell the algorithm what we mean, with a small function of our own. In the next part we will learn how to write such a function right where we need it. It is called a *lambda*.
 
 ## Exercises
 
@@ -499,7 +688,7 @@ Let `std::vector<int> v {5, 1, 4, 2, 3};`. What are `*v.begin()`, `*(v.begin() +
 :::
 
 :::exercise
-Sort a vector with the names of five monsters alphabetically, and print them with their numbers.
+Print the things in a backpack from the last one to the first one, once with `rbegin()` and once with an index loop. Which one do you like better?
 :::
 
 :::exercise
@@ -507,13 +696,17 @@ Write a program that asks for the name of a thing and says whether it is in the 
 :::
 
 :::exercise
-Sort only the *last* three elements of a vector with seven elements.
-:::
-
-:::exercise
-Print the three highest scores of a leaderboard. What does your program do if there are only two?
+Sort only the *last* three elements of a vector with seven elements. What should your program do if there are only two?
 :::
 
 :::exercise
 How can you find the *second* place at which a value appears? (Where should the second search begin?)
+:::
+
+:::exercise
+The merchant throws away everything that costs less than 5 silver. Write the loop for a `std::map<std::string, int>`. Then try the wrong version with `++it` in every step. Perhaps it even seems to work! Now compile it again with `-D_GLIBCXX_DEBUG`. With this, g++ watches over all iterators. What does it say?
+:::
+
+:::exercise
+Why can a queue have no iterators, but a set can? And why can you change the elements of a vector through an iterator, but not the elements of a set? (Think of the tree.)
 :::
