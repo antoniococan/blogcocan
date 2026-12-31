@@ -11,6 +11,8 @@ featured: false
 draft: false
 ---
 
+import behindGlass from "./cpp-12-figures/behind-glass-moving.svg";
+import behindGlassStill from "./cpp-12-figures/behind-glass.svg";
 import aCopyOfThePaper from "./cpp-12-figures/a-copy-of-the-paper-moving.svg";
 import aCopyOfThePaperStill from "./cpp-12-figures/a-copy-of-the-paper.svg";
 import askFirst from "./cpp-12-figures/ask-first-moving.svg";
@@ -382,11 +384,34 @@ With a pointer, the word `const` can protect two different things. Again it is t
 
 There is a trick to remember it: read it from right to left. `const int *p` means "`p` is a pointer to an `int` that is constant". And `int *const p` means "`p` is a constant pointer to an `int`".
 
-By far the most common one is `const int *p`, a pointer for looking only. If a function doesn't change anything, it should take this one. For it, `*p = 5;` gives an error:
+By far the most common one is `const int *p`, a pointer for looking only. If a function doesn't change anything, it should take this one.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={behindGlassStill.src} />
+  <img
+    src={behindGlass.src}
+    alt="On the left, int *p: an imp flies to a crown and can touch it. On the right, const int *p: the crown is behind glass, and the imp can only look at it"
+    width={behindGlass.width}
+    height={behindGlass.height}
+  />
+</picture>
+
+*Figure. We can look at the crown through the glass.*
+
+For it, `*p = 5;` gives an error:
 
 ```text
 error: assignment of read-only location '* p'
 ```
+
+### Breaking The Glass
+
+There are two dangerous casts for pointers. You should know them, so that you can stay away from them:
+
+- `const_cast<int *>(p)` takes the `const` away. This is like breaking the glass. If the variable itself is `const`, then changing it is undefined behaviour.
+- `reinterpret_cast<double *>(p)` claims that something completely different lives at this address. Nothing is converted. The same bytes are only read in another way, and usually we get nonsense. In most cases, even this is undefined behaviour.
+
+An old cast such as `(double *)p` can do both, and it doesn't even tell us which one. This is one more reason not to use it.
 
 ## Pointer Or Reference?
 

@@ -11,6 +11,8 @@ featured: false
 draft: false
 ---
 
+import madeInItsPlace from "./cpp-19-figures/made-in-its-place-moving.svg";
+import madeInItsPlaceStill from "./cpp-19-figures/made-in-its-place.svg";
 import firstTheNewRooms from "./cpp-19-figures/first-the-new-rooms-moving.svg";
 import firstTheNewRoomsStill from "./cpp-19-figures/first-the-new-rooms.svg";
 import copyOrMove from "./cpp-19-figures/copy-or-move-moving.svg";
@@ -222,7 +224,36 @@ backpack.push_back(sword);            // a copy, we still have the sword
 backpack.push_back(std::move(sword)); // now the sword is in the backpack
 ```
 
-Two warnings:
+### Made In Its Place: emplace_back
+
+If the new element doesn't exist yet, there is something even better than moving. Suppose that our class `Enemy` has a constructor with a name and health:
+
+```cpp
+std::vector<Enemy> enemies {};
+
+enemies.push_back(Enemy {"Troll", 30}); // make it, and then move it in
+enemies.emplace_back("Troll", 30);      // make it directly in the vector
+```
+
+`emplace_back` doesn't want an enemy. It wants the arguments for the constructor, and then it makes the enemy at the right place.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={madeInItsPlaceStill.src} />
+  <img
+    src={madeInItsPlace.src}
+    alt="On the left, push_back: a troll is made on an anvil outside of the vector and then moved into it. On the right, emplace_back: the anvil stands under the free place, and the troll is made there"
+    width={madeInItsPlace.width}
+    height={madeInItsPlace.height}
+  />
+</picture>
+
+*Figure. The anvil stands where the troll is made.*
+
+The difference is small, so choose what you find easier to read.
+
+### Two Warnings
+
+Be careful with `std::move` in these two cases:
 
 - An object that is `const` can't be moved, because nobody may take anything from it. C++ doesn't complain. It simply makes a copy. So don't write `const` in front of something that you want to give away.
 - Don't write `return std::move(gold);` at the end of a function. A simple `return gold;` is better. The compiler knows that the variable is about to die, and usually it even builds the list directly at its destination, so that nothing has to be moved at all. With `std::move` we would only stand in its way, and it warns us that this `prevents copy elision`.

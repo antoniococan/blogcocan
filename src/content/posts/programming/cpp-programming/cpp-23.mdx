@@ -11,6 +11,12 @@ featured: false
 draft: false
 ---
 
+import theMostUrgentOneFirst from "./cpp-23-figures/the-most-urgent-one-first-moving.svg";
+import theMostUrgentOneFirstStill from "./cpp-23-figures/the-most-urgent-one-first.svg";
+import theSnailAndTheKnight from "./cpp-23-figures/the-snail-and-the-knight-moving.svg";
+import theSnailAndTheKnightStill from "./cpp-23-figures/the-snail-and-the-knight.svg";
+import twoThingsOrThree from "./cpp-23-figures/two-things-or-three-moving.svg";
+import twoThingsOrThreeStill from "./cpp-23-figures/two-things-or-three.svg";
 import waterRunsThroughTheDungeon from "./cpp-23-figures/water-runs-through-the-dungeon-moving.svg";
 import waterRunsThroughTheDungeonStill from "./cpp-23-figures/water-runs-through-the-dungeon.svg";
 import aWindowIntoAText from "./cpp-23-figures/a-window-into-a-text-moving.svg";
@@ -162,6 +168,40 @@ Troll: 3
 
 Remember this pattern. You will need it again and again.
 
+### Two Things Together: pair
+
+The elements of a map have the type `std::pair`, from the header `<utility>`. A pair puts two values together. The first one has the name `first`, and the second one has the name `second`:
+
+```cpp
+const std::pair<std::string, int> offer {"sword", 45};
+
+std::println("{} for {} silver", offer.first, offer.second);
+```
+
+If two aren't enough, there is `std::tuple` from the header `<tuple>`. It takes as many values as we like, but they have no names, only numbers:
+
+```cpp
+const std::tuple<std::string, int, double> thing {"boots", 12, 1.5};
+
+std::println("{}", std::get<0>(thing)); // boots
+
+const auto [name, price, weight] {thing}; // much nicer
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoThingsOrThreeStill.src} />
+  <img
+    src={twoThingsOrThree.src}
+    alt="On the left, a std::pair with the places first and second is filled with sword and 45. On the right, a std::tuple with the places get 0, get 1 and get 2 is filled with boots, 12 and 1.5"
+    width={twoThingsOrThree.width}
+    height={twoThingsOrThree.height}
+  />
+</picture>
+
+*Figure. The more places there are, the harder it is to remember what they mean.*
+
+This is practical for something short. But what does `second` mean, a price or a weight? If you need the values at more than one place, write a `struct` with good names.
+
 ## How Does It Find Things So Fast?
 
 A map with a million names finds one of them in about 20 steps. How is this possible?
@@ -229,6 +269,34 @@ There is a relative with the name `std::unordered_map`. It calculates a number d
 The drawers are in no particular order, however, so you never know in which order a loop goes through them. And for your own types as keys, there is a little more work to do.
 
 Take `std::map` first. If it is really too slow one day, change the type to `std::unordered_map`. The rest of the program can usually stay as it is.
+
+### How Does The Work Grow?
+
+How many seconds a search takes depends on the computer. So programmers ask a different question: if there are $n$ elements, how many steps do we need? And what happens if $n$ becomes larger and larger?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theSnailAndTheKnightStill.src} />
+  <img
+    src={theSnailAndTheKnight.src}
+    alt="Two rows with the same eight sorted numbers. A snail looks at one after the other and finds the 58 after 8 steps. A knight jumps to the middle of what is left each time and finds it after 4 steps"
+    width={theSnailAndTheKnight.width}
+    height={theSnailAndTheKnight.height}
+  />
+</picture>
+
+*Figure. Both are looking for the 58.*
+
+The snail looks at one element after the other. For twice as many elements, it needs twice as many steps. We write $O(n)$ for this and read it as "order $n$". The knight halves the row each time. For twice as many elements, he needs only *one* step more! This is $O(\log n).$ And if the number of elements doesn't matter at all, we write $O(1).$
+
+| | Example | Steps for a thousand | Steps for a million |
+|:--|:--|--:|--:|
+| $O(1)$ | `v[5]`, or a key in a `std::unordered_map` | 1 | 1 |
+| $O(\log n)$ | a key in a `std::map` or a `std::set` | 10 | 20 |
+| $O(n)$ | searching in a vector, or inserting at its beginning | 1000 | 1000000 |
+| $O(n \log n)$ | sorting a vector | 10000 | 20000000 |
+| $O(n^2)$ | comparing everybody with everybody | 1000000 | 1000000000000 |
+
+The numbers are only rough. The $O$ says nothing about how long a single step takes, and so it doesn't tell us which container is faster for ten elements. It tells us what happens when our game becomes a success. With a million players, the last line keeps the computer busy for many minutes.
 
 ## Has He Been Here Before? set
 
@@ -334,7 +402,57 @@ It's your turn, Troll!
 There are two relatives that work in the same way:
 
 - With a `std::stack`, the last one to come is the first one to go, like our stack of plates. It is good for undoing something: the last step first.
-- With a `std::priority_queue`, the *largest* element is always at the front. So the most dangerous monster could have its turn first.
+- With a `std::priority_queue`, the *largest* element is always at the front.
+
+### The Most Urgent One First
+
+The second relative is worth a closer look. After the battle, three heroes wait for the healer. It wouldn't be fair to go by the order of arrival. Whoever has the most wounds should come first:
+
+```cpp
+#include <print>
+#include <queue>
+#include <string>
+#include <utility>
+
+int main()
+{
+    std::priority_queue<std::pair<int, std::string>> waiting {};
+    waiting.push({20, "Dwarf"});
+    waiting.push({45, "Archer"});
+    waiting.push({80, "Barbarian"});
+
+    while (!waiting.empty())
+    {
+        const auto [wounds, name] {waiting.top()};
+        std::println("{} has {} wounds.", name, wounds);
+        waiting.pop();
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Barbarian has 80 wounds.
+Archer has 45 wounds.
+Dwarf has 20 wounds.
+```
+
+Here a pair is just right. Pairs are compared like the versions in [](post:cpp-18): first by `first`, and only if these are equal by `second`. So we put the wounds at the first place. Note that the function is called `top` here, and not `front`.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theMostUrgentOneFirstStill.src} />
+  <img
+    src={theMostUrgentOneFirst.src}
+    alt="A dwarf with 20 wounds, an archer with 45 and a barbarian with 80 are waiting. The barbarian goes to the healer first, then the archer, and then the dwarf"
+    width={theMostUrgentOneFirst.width}
+    height={theMostUrgentOneFirst.height}
+  />
+</picture>
+
+*Figure. The healer is a fairy, and she knows who needs her most.*
 
 ## A Window Into A Text: string_view
 
@@ -522,6 +640,8 @@ In this article, we met new containers:
 - `std::unordered_map` is usually faster, but it has no order.
 - `std::set` contains each element at most once.
 - `std::queue`, `std::stack` and `std::priority_queue` decide who comes next.
+- `std::pair` and `std::tuple` put a few values together.
+- With $O(1),$ $O(\log n)$ and $O(n)$ we describe how the work grows with the number of elements.
 - `std::string_view` looks at a piece of text without copying it.
 - With a queue and two maps, we can find the shortest way through a dungeon.
 

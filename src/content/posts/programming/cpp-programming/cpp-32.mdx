@@ -11,6 +11,8 @@ featured: false
 draft: false
 ---
 
+import theRavenBringsTheWords from "./cpp-32-figures/the-raven-brings-the-words-moving.svg";
+import theRavenBringsTheWordsStill from "./cpp-32-figures/the-raven-brings-the-words.svg";
 import whatRemains from "./cpp-32-figures/what-remains-moving.svg";
 import whatRemainsStill from "./cpp-32-figures/what-remains.svg";
 import theLettersAreCollected from "./cpp-32-figures/the-letters-are-collected-moving.svg";
@@ -295,6 +297,59 @@ for (const auto &entry : fs::directory_iterator {"saves"})
 
 The files come in no particular order. If you want them sorted, put them into a vector first.
 
+### The Words After The Name
+
+Which game should be loaded? It would be nice to say it right at the start, as we do it with `g++` and its files:
+
+```bash
+./game arthur.txt 3
+```
+
+For this, `main()` has a second form with two parameters. In `argc` is the *number* of words, and in `argv` are the words themselves:
+
+```cpp
+#include <print>
+#include <string>
+#include <vector>
+
+int main(int argc, char *argv[])
+{
+    const std::vector<std::string> words(argv, argv + argc);
+
+    std::println("Started as: {}", words[0]);
+    for (std::size_t i {1}; i < words.size(); ++i)
+    {
+        std::println("Argument: {}", words[i]);
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Started as: ./game
+Argument: arthur.txt
+Argument: 3
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theRavenBringsTheWordsStill.src} />
+  <img
+    src={theRavenBringsTheWords.src}
+    alt="In the terminal somebody has typed ./game arthur.txt 3. A raven carries the three words one after the other to the places argv 0, argv 1 and argv 2 of main, and argc is 3"
+    width={theRavenBringsTheWords.width}
+    height={theRavenBringsTheWords.height}
+  />
+</picture>
+
+*Figure. Three words, and so argc is 3.*
+
+`argv` is one of the old arrays from [](post:cpp-13), which forget their size. This is why `argc` is there. In our first line, we make a proper vector out of it, with a pointer to the beginning and one to the end. After that, we can forget the old array.
+
+The first word is the name of the program itself. So `words[1]` only exists if somebody has really written something, and we have to check `words.size()` first. And all the words are texts, even the `3`.
+
 ## Trust Nobody
 
 When we load a game, we read a file that we have written ourselves. So everything in it is right. Really? The player may have opened it and given himself a million gold coins. Perhaps the computer crashed while it was saving. Or the file comes from an older version of our game.
@@ -576,6 +631,7 @@ In this article, we learned how to work with files:
 - The destructor closes the file.
 - With a `std::istringstream`, we take a line apart.
 - `std::filesystem` knows about paths and folders.
+- `argc` and `argv` contain the words that were typed after the name of the program.
 - A damaged file is not a reason to crash. We say what is wrong, and in which line.
 
 ## Outlook

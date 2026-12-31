@@ -3,7 +3,7 @@ title: "C++ Programming - 3"
 subtitle: "Variables and Data Types"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-08T21:50:00+02:00
-modDatetime: 2026-12-31T21:23:00+02:00
+modDatetime: 2026-12-31T22:22:00+02:00
 description: "Basic data types in C++."
 tags:
   - programming
@@ -12,6 +12,8 @@ featured: false
 draft: false
 ---
 
+import turnedToStone from "./cpp-3-figures/turned-to-stone-moving.svg";
+import turnedToStoneStill from "./cpp-3-figures/turned-to-stone.svg";
 import oneCoinLessThanNothing from "./cpp-3-figures/one-coin-less-than-nothing-moving.svg";
 import oneCoinLessThanNothingStill from "./cpp-3-figures/one-coin-less-than-nothing.svg";
 import stopsAtTheSpace from "./cpp-3-figures/stops-at-the-space-moving.svg";
@@ -129,6 +131,18 @@ const int daysInWeek {7};
 
 If we try to change it later, the compiler stops us. This protects us from accidents, and it tells everybody who reads the code: you can rely on this value.
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={turnedToStoneStill.src} />
+  <img
+    src={turnedToStone.src}
+    alt="Medusa looks at a box with the name int days and the value 7. It turns to stone and is now called const int days. A goblin with the sign ++days runs against it and is sent back"
+    width={turnedToStone.width}
+    height={turnedToStone.height}
+  />
+</picture>
+
+*Figure. Nobody can change it any more, not even we ourselves.*
+
 ## Basic Data Types
 
 C++ provides several fundamental data types. Let's look at some of the most commonly used ones. For now, we will focus on five commonly used types that are sufficient for many introductory programming examples.
@@ -152,6 +166,8 @@ $$
 $$
 
 This is a bit more than two billion. That is enough for the age of a person, but not for the number of people on earth! If a calculation leaves this range, we have undefined behaviour again. For large numbers there are bigger types, such as `long long`.
+
+You don't have to learn this number by heart. With the header `<limits>`, you can ask for it: `std::numeric_limits<int>::max()` is the largest `int`, and `std::numeric_limits<int>::min()` is the smallest one. (We will see the angle brackets again in [](post:cpp-8).)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={theBoxIsFullStill.src} />

@@ -270,6 +270,46 @@ static_assert(!Sellable<int>);
 
 `static_assert` checks something while the program is being compiled. If the condition is false, we don't get a program.
 
+### Two Ways In One Template: if constexpr
+
+Sometimes a template should do something different for some types. How long is a value? For a text, we ask `size()`. But a number has no `size()`, so we count its digits:
+
+```cpp
+#include <concepts>
+#include <print>
+#include <string>
+
+template <typename T>
+std::size_t lengthOf(const T &value)
+{
+    if constexpr (std::integral<T>)
+    {
+        return std::to_string(value).size();
+    }
+    else
+    {
+        return value.size();
+    }
+}
+
+int main()
+{
+    std::println("{}", lengthOf(std::string {"dragon"}));
+    std::println("{}", lengthOf(1234));
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+6
+4
+```
+
+With `if constexpr`, the compiler decides, and it throws the other branch away. With an ordinary `if`, this program wouldn't compile. For an `int`, both branches would have to be correct, and `value.size()` isn't.
+
 ## A Stencil For Classes
 
 It works for classes in the same way. Here is a backpack for things of any type:
@@ -748,6 +788,7 @@ In this article, we learned how to write code for many types at once:
 - For functions, it usually finds the types out by itself. For classes, we write them in angle brackets.
 - Numbers can be template parameters, too.
 - A concept says what a type must be able to do, and `requires` lets us write our own ones.
+- With `if constexpr`, a template can go different ways for different types.
 - With a specialization of `std::formatter`, `std::println` understands our own types.
 - A `std::variant` contains exactly one of a few types that are known in advance.
 
