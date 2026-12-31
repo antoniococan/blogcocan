@@ -140,7 +140,7 @@ A lambda has three pairs of brackets, and each of them answers one question:
   <source media="(prefers-reduced-motion: reduce)" srcset={threePairsOfBracketsStill.src} />
   <img
     src={threePairsOfBrackets.src}
-    alt="The lambda with the capture in square brackets, the parameter int value in round brackets and the body in curly brackets. One after the other gets a frame and an explanation"
+    alt="The lambda with the capture in square brackets, the parameter int value in parentheses and the body in braces. One after the other gets a frame and an explanation"
     width={threePairsOfBrackets.width}
     height={threePairsOfBrackets.height}
   />
@@ -173,7 +173,7 @@ std::sort(enemies.begin(), enemies.end(), [](const Enemy &a, const Enemy &b)
 });
 ```
 
-Don't forget the round bracket at the end. It closes the call of `std::sort`.
+Don't forget the closing parenthesis at the end. It closes the call of `std::sort`.
 
 The name *lambda* is a Greek letter, $\lambda.$ It comes from mathematical logic. In the 1930s, Alonzo Church used it to write down functions without giving them a name.
 
@@ -240,7 +240,7 @@ std::erase_if(enemies, [](const Enemy &enemy) { return enemy.health == 0; });
 
 `std::erase_if` takes the whole container, and it works for vectors, sets and maps. For a map, the lambda gets a pair, with `first` and `second`.
 
-A function that answers with yes or no is called a *predicate*. Many algorithms take one, and we will meet more of them in the next part.
+A function that answers with yes or no is called a *predicate*. Many algorithms take one, and we will meet more of them in [](post:cpp-26).
 
 ## Taking Something Along
 
@@ -445,7 +445,7 @@ private:
 const SomeSecretName isWeak {limit};
 ```
 
-We know everything in it from the third chapter. What the lambda captures becomes a *member*. The body becomes an operator, this time the one with the round brackets. So `isWeak(12)` means `isWeak.operator()(12)`, just as we have seen it for `[]` in [](post:cpp-18). An object that can be called like a function is also known as a *function object*. `std::greater {}` from the last part is one, too.
+We know everything in it from the third chapter. What the lambda captures becomes a *member*. The body becomes an operator, this time the one with the parentheses. So `isWeak(12)` means `isWeak.operator()(12)`, just as we have seen it for `[]` in [](post:cpp-18). An object that can be called like a function is also known as a *function object*. `std::greater {}` from the last part is one, too.
 
 This explains why every lambda has its own type. And it explains the size: a lambda that captures one `int` is as large as an `int`.
 
@@ -690,7 +690,7 @@ spark: Skeleton 8 Troll 17  (mana 1)
 
 ## A Few Things To Remember
 
-- Hand over a function without round brackets. With them, you would call it.
+- Hand over a function without parentheses. With them, you would call it.
 - Keep lambdas short. If one gets longer than about ten lines, give it a name or make it an ordinary function.
 - Write down what you capture, and avoid `[=]` and `[&]`.
 - If a lambda lives longer than the place where it was born, capture copies.
@@ -711,7 +711,7 @@ In this article, we learned how to write functions right where we need them:
 
 ## Outlook
 
-Now we can explain to an algorithm what we want. This opens a door, because the standard library has more than a hundred algorithms. Is *any* monster still alive? Are *all* the doors locked? How much gold do we have in total? In the next part, we go through this treasure chamber and see how many of our loops we never have to write again.
+Now we can explain to an algorithm what we want. This opens a door, because the standard library has more than a hundred algorithms. Is *any* monster still alive? Are *all* the doors locked? How much gold do we have in total? In [](post:cpp-26), we go through this treasure chamber and see how many of our loops we never have to write again.
 
 ## Exercises
 

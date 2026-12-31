@@ -90,7 +90,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(game main.cpp dice.cpp battle.cpp)
-target_compile_options(game PRIVATE -Wall -Wextra -Wpedantic)
+target_compile_options(game PRIVATE -Wall -Wextra -Wpedantic -Wshadow)
 ```
 
 Let's read it from top to bottom:
@@ -98,7 +98,7 @@ Let's read it from top to bottom:
 - `cmake_minimum_required` says which version of CMake we need at least. This is always the first line.
 - `project` gives the project a name. `CXX` is what CMake calls C++, because a `+` isn't allowed in many places.
 - The three lines with `set` stand for `-std=c++23`. The second one says that we insist on it, and the third one switches off the extras that only GCC understands.
-- `add_executable` is the heart of the recipe. It says: *make a program with the name `game` from these three files.* As in Part 9, we list only the `.cpp` files and not the headers.
+- `add_executable` is the heart of the recipe. It says: *make a program with the name `game` from these three files.* As in [](post:cpp-9), we list only the `.cpp` files and not the headers.
 - `target_compile_options` adds our warnings.
 
 A program like `game` is called a *target*. Nearly all commands in CMake begin with a target and then say something about it.
@@ -167,7 +167,7 @@ In [](post:cpp-0) we saw that `g++` on a Mac is really Apple's Clang. CMake also
 cmake -B build -DCMAKE_CXX_COMPILER=g++-15
 ```
 
-The number is the one that you found in Part 0. CMake remembers the compiler in the `build` folder. So if you have already used another one, delete the folder first and begin again.
+The number is the one that you found in [](post:cpp-0). CMake remembers the compiler in the `build` folder. So if you have already used another one, delete the folder first and begin again.
 
 The `-D` means that we set a variable from outside. We will use it once more in a moment.
 
@@ -255,7 +255,7 @@ cmake --build build-release
 
 With `-O3`, the compiler works hard to make the program faster. It changes the order of our lines, leaves out what nobody needs, and calculates some things in advance. The result is the same, but it's hardly possible to follow the program step by step any more. This is why we need `Debug` for looking for mistakes.
 
-How large is the difference? At the end of this article, we play a million battles against the dragon. In my test, `Debug` needs 0.48 seconds and `Release` only 0.12 seconds. It's four times as fast, and we haven't changed a single line.
+How large is the difference? At the end of this article, we play a million battles against the dragon. On our computer, `Debug` needs 0.48 seconds and `Release` only 0.12 seconds. It's four times as fast, and we haven't changed a single line.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={debugAndReleaseStill.src} />
@@ -306,7 +306,7 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_compile_options(-Wall -Wextra -Wpedantic)
+add_compile_options(-Wall -Wextra -Wpedantic -Wshadow)
 
 # Everything that belongs to the rules of the game
 add_library(engine engine/battle.cpp engine/dice.cpp)
@@ -424,7 +424,7 @@ If you want to see what CMake really tells the compiler, use `cmake --build buil
 
 ## Putting Everything Together
 
-Only one file of our project is still missing, the simulation. All the others are the same as in Part 9, only in new folders.
+Only one file of our project is still missing, the simulation. All the others are the same as in [](post:cpp-9), only in new folders.
 
 ```cpp file="apps/simulation.cpp"
 #include "battle.hpp"
@@ -515,7 +515,7 @@ In this article, we learned how to build a program with CMake:
 
 ## Outlook
 
-Now we can build a program, but will it also survive its players? What happens if somebody types in "dragon" where we expect a number? What if a file doesn't exist, or a potion that we are looking for? Until now, we have often given back 0 or `false` and hoped that somebody would notice. In the next part, we learn how a program can say loudly and clearly that something went wrong. These are the *exceptions*.
+Now we can build a program, but will it also survive its players? What happens if somebody types in "dragon" where we expect a number? What if a file doesn't exist, or a potion that we are looking for? Until now, we have often given back 0 or `false` and hoped that somebody would notice. In [](post:cpp-30), we learn how a program can say loudly and clearly that something went wrong. These are the *exceptions*.
 
 ## Exercises
 

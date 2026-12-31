@@ -11,6 +11,8 @@ featured: false
 draft: false
 ---
 
+import aNumberBecomesAnEnemy from "./cpp-17-figures/a-number-becomes-an-enemy-moving.svg";
+import aNumberBecomesAnEnemyStill from "./cpp-17-figures/a-number-becomes-an-enemy.svg";
 import whoCleansUp from "./cpp-17-figures/who-cleans-up-moving.svg";
 import whoCleansUpStill from "./cpp-17-figures/who-cleans-up.svg";
 import theLastTorchGoesFirst from "./cpp-17-figures/the-last-torch-goes-first-moving.svg";
@@ -180,7 +182,21 @@ What does the word `explicit` do in our example? A constructor that can be calle
 attack(50); // C++ turns the 50 into an enemy!
 ```
 
-Nobody wanted to attack a number. With `explicit`, C++ doesn't convert anything silently, and we get an error instead. So write `explicit` in front of every constructor that can be called with one argument, unless you really want the conversion.
+Nobody wanted to attack a number. With `explicit`, C++ doesn't convert anything silently, and we get an error instead.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aNumberBecomesAnEnemyStill.src} />
+  <img
+    src={aNumberBecomesAnEnemy.src}
+    alt="On the left, a constructor without explicit. The number 50 goes in, and a goblin with 50 health comes out. On the right, a golem with the word explicit stops the number 50"
+    width={aNumberBecomesAnEnemy.width}
+    height={aNumberBecomesAnEnemy.height}
+  />
+</picture>
+
+*Figure. With explicit, a number stays a number.*
+
+So write `explicit` in front of every constructor that can be called with one argument, unless you really want the conversion.
 
 ## No Nonsense From The Beginning
 
@@ -195,7 +211,7 @@ Enemy(const std::string &name, int health)
 
 Now it's impossible to create an enemy that is dead from the beginning. The constructor makes the rule true, and all other functions keep it true. So it's true in *every* moment of the object's life. This is the great strength of classes.
 
-Sometimes there is no sensible correction. Then the constructor should refuse to create the object. We will learn how when we talk about errors, later in this series.
+Sometimes there is no sensible correction. Then the constructor should refuse to create the object. We will learn how when we talk about errors, in [](post:cpp-30).
 
 ## The Last Moment
 

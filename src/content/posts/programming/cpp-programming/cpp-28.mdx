@@ -11,6 +11,8 @@ featured: false
 draft: false
 ---
 
+import oneBoxThreePossibilities from "./cpp-28-figures/one-box-three-possibilities-moving.svg";
+import oneBoxThreePossibilitiesStill from "./cpp-28-figures/one-box-three-possibilities.svg";
 import oneStencilManyFunctions from "./cpp-28-figures/one-stencil-many-functions-moving.svg";
 import oneStencilManyFunctionsStill from "./cpp-28-figures/one-stencil-many-functions.svg";
 import twoAnswersForOneQuestion from "./cpp-28-figures/two-answers-for-one-question-moving.svg";
@@ -385,14 +387,14 @@ The number must be known when we compile the program. We can't ask the player fo
 In [](post:cpp-9) we learned to put only the declaration into the header and the body into a `.cpp` file. Let's do this with our template:
 
 ```cpp
-// larger.h
+// larger.hpp
 template <typename T>
 T larger(const T &a, const T &b);
 ```
 
 ```cpp
 // larger.cpp
-#include "larger.h"
+#include "larger.hpp"
 
 template <typename T>
 T larger(const T &a, const T &b)
@@ -413,7 +415,7 @@ What happened? The compiler looks at each `.cpp` file on its own. In `larger.cpp
   <source media="(prefers-reduced-motion: reduce)" srcset={templatesInTheHeaderStill.src} />
   <img
     src={templatesInTheHeader.src}
-    alt="First, main.cpp asks larger.cpp for a version for int, but larger.cpp knows nothing about it. Then the stencil is in larger.h, main.cpp includes it, and it works"
+    alt="First, main.cpp asks larger.cpp for a version for int, but larger.cpp knows nothing about it. Then the stencil is in larger.hpp, main.cpp includes it, and it works"
     width={templatesInTheHeader.width}
     height={templatesInTheHeader.height}
   />
@@ -421,7 +423,7 @@ What happened? The compiler looks at each `.cpp` file on its own. In `larger.cpp
 
 *Figure. With the header, main.cpp can make its own version.*
 
-> ⚠️ Write templates completely into the header, with their bodies. This is an exception to the rule from Part 9.
+> ⚠️ Write templates completely into the header, with their bodies. This is an exception to the rule from [](post:cpp-9).
 
 Because of this, many parts of the standard library consist only of headers. And this is also the reason why programs with many templates take longer to compile: the same work is done again in each file.
 
@@ -487,7 +489,7 @@ We have found a rope (4 silver)!
 
 There is a lot in these few lines:
 
-- `template <>` with empty brackets means: *there is already a stencil, but for this one type, I write my own version.* This is called a *specialisation*.
+- `template <>` with empty brackets means: *there is already a stencil, but for this one type, I write my own version.* This is called a *specialization*.
 - Our formatter inherits from the one for `std::string`, as in [](post:cpp-21). So it already understands things like `{:<18}`, and we get them for free.
 - In `format`, we first make a text out of our item, and then we let the formatter for texts do the rest.
 
@@ -505,6 +507,83 @@ In [](post:cpp-22) we also wrote code that works for different types. There, we 
 | Speed | nothing is lost | a small detour for each call |
 
 So take virtual functions if you need a mixed group, like a vector with a troll, a ghost and a dragon. Take a template if the type is clear when you write the call, as for containers and algorithms.
+
+### A Few Types That We All Know: variant
+
+There is a third way. Sometimes we have only a few types, and we know all of them. In our chests there is a weapon, a potion or some gold, and nothing else. For this, the header `<variant>` has a box that always contains *exactly one* of several types:
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneBoxThreePossibilitiesStill.src} />
+  <img
+    src={oneBoxThreePossibilities.src}
+    alt="A chest is opened three times. The first time there is a weapon in it, the second time a potion, and the third time some gold"
+    width={oneBoxThreePossibilities.width}
+    height={oneBoxThreePossibilities.height}
+  />
+</picture>
+
+*Figure. Before we take something out, we ask what it is.*
+
+```cpp
+#include <print>
+#include <string>
+#include <variant>
+#include <vector>
+
+struct Weapon
+{
+    std::string name {};
+    int damage {0};
+};
+
+struct Potion
+{
+    int healing {0};
+};
+
+using Loot = std::variant<Weapon, Potion, int>;
+
+void describe(const Loot &loot)
+{
+    if (const Weapon *weapon {std::get_if<Weapon>(&loot)})
+    {
+        std::println("a {} with damage {}", weapon->name, weapon->damage);
+    }
+    else if (const Potion *potion {std::get_if<Potion>(&loot)})
+    {
+        std::println("a potion that heals {}", potion->healing);
+    }
+    else if (const int *gold {std::get_if<int>(&loot)})
+    {
+        std::println("{} gold coins", *gold);
+    }
+}
+
+int main()
+{
+    const std::vector<Loot> chests {Weapon {"sword", 8}, 50, Potion {20}};
+
+    for (const Loot &loot : chests)
+    {
+        describe(loot);
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+a sword with damage 8
+50 gold coins
+a potion that heals 20
+```
+
+- `std::variant<Weapon, Potion, int>` is one single type. So we can put different things into the same vector, without a base class and without pointers.
+- `std::get_if<Weapon>(&loot)` asks whether there is a weapon in the box. We get a pointer to it, or `nullptr`. This works like the `dynamic_cast` from [](post:cpp-22).
+
+But if we want to put a map into our chests one day, we have to change `Loot` and every function like `describe`. So take a `std::variant` if the list of types is short and rarely changes, and virtual functions if there will be more and more.
 
 ## Putting Everything Together
 
@@ -669,13 +748,14 @@ In this article, we learned how to write code for many types at once:
 - For functions, it usually finds the types out by itself. For classes, we write them in angle brackets.
 - Numbers can be template parameters, too.
 - A concept says what a type must be able to do, and `requires` lets us write our own ones.
-- With a specialisation of `std::formatter`, `std::println` understands our own types.
+- With a specialization of `std::formatter`, `std::println` understands our own types.
+- A `std::variant` contains exactly one of a few types that are known in advance.
 
 This is also the end of the chapter about the standard library. We know its containers, we walk through them with iterators, we tell its algorithms with lambdas what we want, we connect them with pipes, and now we can even build something that fits into it.
 
 ## Outlook
 
-Our programs have grown. They consist of several files, and each time we have to type a long command with many options to compile them. In the last chapter, we learn how real programs are built, and we begin with a tool that very many C++ projects use. In the next part, *CMake* takes this work off our hands.
+Our programs have grown. They consist of several files, and each time we have to type a long command with many options to compile them. In the last chapter, we learn how real programs are built, and we begin with a tool that very many C++ projects use. In [](post:cpp-29), *CMake* takes this work off our hands.
 
 ## Exercises
 

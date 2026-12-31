@@ -11,6 +11,8 @@ featured: false
 draft: false
 ---
 
+import firstTheNewRooms from "./cpp-19-figures/first-the-new-rooms-moving.svg";
+import firstTheNewRoomsStill from "./cpp-19-figures/first-the-new-rooms.svg";
 import copyOrMove from "./cpp-19-figures/copy-or-move-moving.svg";
 import copyOrMoveStill from "./cpp-19-figures/copy-or-move.svg";
 import onlyTheKey from "./cpp-19-figures/only-the-key-moving.svg";
@@ -110,6 +112,18 @@ NumberList &operator=(const NumberList &other)
 What is the difference? In the constructor, the list is new and has nothing yet. In the assignment, it already has rooms, and it has to give them back. If we forget the `delete[]`, the old rooms are lost.
 
 The order is important here. *First* we rent new rooms and copy, and only *then* we give back the old ones. Why? Imagine that somebody writes `gold = gold;`. This looks silly, but it can happen easily with two references that lead to the same list. If we gave back the rooms first, there would be nothing left to copy.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={firstTheNewRoomsStill.src} />
+  <img
+    src={firstTheNewRooms.src}
+    alt="The list treasure with 10, 20 and 30, and the old rooms of backup with 7 and 8. First three new rooms appear, then the numbers are copied into them, and only then do the old rooms disappear"
+    width={firstTheNewRooms.width}
+    height={firstTheNewRooms.height}
+  />
+</picture>
+
+*Figure. Three steps in the right order.*
 
 ## When Copying Is A Waste
 
