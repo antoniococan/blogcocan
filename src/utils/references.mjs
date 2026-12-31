@@ -33,6 +33,8 @@ export const boxNames = {
   examples: "Examples",
   remark: "Remark",
   conjecture: "Conjecture",
+  law: "Law",
+  experiment: "Experiment",
   exercise: "Exercise",
 };
 

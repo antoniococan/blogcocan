@@ -35,7 +35,11 @@ export async function postPaths() {
         post,
         prevPost: toLink(ordered[index - 1]),
         nextPost: toLink(ordered[index + 1]),
-        series: slug && group.length > 1 ? { slug, size: group.length } : null,
+        // The first part of a new series also shows its series
+        series:
+          slug && (group.length > 1 || / - \d+$/.test(post.data.title))
+            ? { slug, size: group.length }
+            : null,
       },
     }));
   });
