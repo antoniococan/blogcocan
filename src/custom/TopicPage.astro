@@ -28,10 +28,17 @@ const breadcrumbs = topicSegments.map((segment, index) => ({
   slug: topicSegments.slice(0, index + 1).join("/"),
 }));
 
+const count = `${topic.posts.length} ${topic.posts.length === 1 ? "post" : "posts"}`;
+const subtopics = topic.children.length;
+
 const description =
-  topic.children.length > 0
-    ? `${topic.posts.length} posts in ${topic.children.length} subtopics.`
-    : `${topic.posts.length} ${topic.posts.length === 1 ? "post" : "posts"}, in reading order.`;
+  subtopics > 0
+    ? topic.posts.length > 0
+      ? `${count} in ${subtopics} subtopics.`
+      : `${subtopics} series in preparation.`
+    : topic.posts.length > 0
+      ? `${count}, in reading order.`
+      : "In preparation.";
 ---
 
 <Layout
@@ -122,8 +129,9 @@ const description =
                   <h3 class="font-semibold">{child.name}</h3>
 
                   <span class="text-foreground/50 text-sm">
-                    {child.posts.length}{" "}
-                    {child.posts.length === 1 ? "post" : "posts"}
+                    {child.posts.length === 0
+                      ? "In preparation"
+                      : `${child.posts.length} ${child.posts.length === 1 ? "post" : "posts"}`}
                   </span>
                 </div>
 

@@ -90,18 +90,27 @@ const recentPosts = sortedPosts
 // The series in groups, one for each folder in posts/. The groups stand in this
 // order, and a new folder comes after them. In a group, the series are sorted
 // by the alphabet, and "The" at the beginning of a name does not count.
-const groupOrder = ["mathematics", "research", "programming"];
+const groupOrder = ["mathematics", "physics", "research", "programming"];
 const place = (slug: string) => {
   const index = groupOrder.indexOf(slug);
   return index < 0 ? groupOrder.length : index;
 };
 const sortName = (name: string) => name.replace(/^The /, "");
+// These series build on each other, so they stand in this order
+const path = [
+  "Classical Mechanics",
+  "Electromagnetism",
+  "Special Relativity",
+  "General Relativity",
+];
 const groups = getTopicTree(sortedPosts)
   .map(topic => ({
     slug: topic.slug,
     name: topic.name,
-    series: getSeries([topic]).sort((a, b) =>
-      sortName(a.name).localeCompare(sortName(b.name), "en")
+    series: getSeries([topic]).sort(
+      (a, b) =>
+        path.indexOf(a.name) - path.indexOf(b.name) ||
+        sortName(a.name).localeCompare(sortName(b.name), "en")
     ),
   }))
   .filter(group => group.series.length > 0)
@@ -122,8 +131,8 @@ const homePath = getRelativeLocaleUrl(locale, "");
       <h1>Cocan’s Blog</h1>
 
       <p>
-        Notes on mathematics, research and programming, with many moving
-        pictures.
+        Notes on mathematics, physics, research and programming, with many
+        moving pictures.
       </p>
 
       <p class="mt-2">
@@ -199,8 +208,9 @@ const homePath = getRelativeLocaleUrl(locale, "");
                         )}
                       </span>
                       <span class="text-muted-foreground flex-none text-sm">
-                        {topic.posts.length}{" "}
-                        {topic.posts.length === 1 ? "post" : "posts"}
+                        {topic.posts.length === 0
+                          ? "In preparation"
+                          : `${topic.posts.length} ${topic.posts.length === 1 ? "post" : "posts"}`}
                       </span>
                     </a>
                   </li>

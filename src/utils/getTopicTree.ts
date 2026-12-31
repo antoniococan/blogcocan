@@ -1,4 +1,5 @@
 import type { CollectionEntry } from "astro:content";
+import { chapters } from "@/chapters";
 
 type Post = CollectionEntry<"posts">;
 
@@ -27,6 +28,10 @@ const customNames: Record<string, string> = {
 
 /** A second line below the name of a series, by the name of the series. */
 export const seriesSubtitles: Record<string, string> = {
+  "Classical Mechanics": "How Things Move",
+  Electromagnetism: "Charges, Magnets and Light",
+  "Special Relativity": "Space and Time Together",
+  "General Relativity": "Gravity Is Curvature",
   "The Geometer’s Laboratory":
     "Algebraic Geometry With Computer Algebra Systems",
 };
@@ -42,10 +47,14 @@ export function formatTopicName(segment: string): string {
 export function getTopicTree(posts: Post[]): TopicNode[] {
   const roots = new Map<string, MutableTopic>();
 
-  for (const post of posts) {
-    // Every directory except the filename becomes a topic.
-    const segments = post.id.split("/").filter(Boolean).slice(0, -1);
+  // Every directory except the filename becomes a topic. A series that
+  // has chapters is a topic even before its first post is written.
+  const folders = [
+    ...posts.map(post => post.id.split("/").filter(Boolean).slice(0, -1)),
+    ...Object.keys(chapters).map(series => series.split("/")),
+  ];
 
+  for (const segments of folders) {
     // Ignore posts stored directly inside posts/.
     if (segments.length === 0) continue;
 
