@@ -1,0 +1,588 @@
+---
+title: "Classical Mechanics - 6"
+subtitle: "Energy"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-31T17:00:00+02:00
+description: "A number that never changes, and why a roller coaster never gets higher than its start."
+tags:
+  - physics
+  - classical-mechanics
+featured: false
+draft: false
+---
+
+import neverHigherThanTheStart from "./classical-mechanics-6-figures/never-higher-than-the-start-moving.svg";
+import neverHigherThanTheStartStill from "./classical-mechanics-6-figures/never-higher-than-the-start.svg";
+import whatAForceDoesToTheSpeed from "./classical-mechanics-6-figures/what-a-force-does-to-the-speed-moving.svg";
+import whatAForceDoesToTheSpeedStill from "./classical-mechanics-6-figures/what-a-force-does-to-the-speed.svg";
+import fourTimesAsDeep from "./classical-mechanics-6-figures/four-times-as-deep-moving.svg";
+import fourTimesAsDeepStill from "./classical-mechanics-6-figures/four-times-as-deep.svg";
+import threeSlidesOneFinalSpeed from "./classical-mechanics-6-figures/three-slides-one-final-speed-moving.svg";
+import threeSlidesOneFinalSpeedStill from "./classical-mechanics-6-figures/three-slides-one-final-speed.svg";
+import highEnoughAndTooLow from "./classical-mechanics-6-figures/high-enough-and-too-low-moving.svg";
+import highEnoughAndTooLowStill from "./classical-mechanics-6-figures/high-enough-and-too-low.svg";
+import aBallInALandscape from "./classical-mechanics-6-figures/a-ball-in-a-landscape-moving.svg";
+import aBallInALandscapeStill from "./classical-mechanics-6-figures/a-ball-in-a-landscape.svg";
+import twoRoundTrips from "./classical-mechanics-6-figures/two-round-trips-moving.svg";
+import twoRoundTripsStill from "./classical-mechanics-6-figures/two-round-trips.svg";
+import whereTheEnergyGoes from "./classical-mechanics-6-figures/where-the-energy-goes-moving.svg";
+import whereTheEnergyGoesStill from "./classical-mechanics-6-figures/where-the-energy-goes.svg";
+
+## Introduction
+
+A roller coaster is pulled up to the first hill, and then it rolls without a motor. It goes down and up again, through curves and loops. But however the track is built, no later hill can be higher than the first one. Why?
+
+With the methods of the last chapter, this question is hard. We would have to know the exact shape of the track, find the force at every point and solve a complicated equation. But we did not ask *where* the car is after ten seconds. We only asked how high it can get. For questions like this, there is a much better way: we look for a quantity that does not change during the motion. In this post we do the following:
+
+- We find out what a force does to the speed, and we define the *kinetic energy*.
+- We define the *potential* of a force, and we prove that energy is conserved.
+- We answer the question about the roller coaster, and we build a safe loop.
+- We learn to read a motion from a single picture.
+- We prove which forces have a potential, and which ones do not.
+- We find out where the energy goes if there is friction.
+
+A good reference is Chapter 4 of [[Tay05]](#tay05). A reader who likes lectures will enjoy [[Sha19]](#sha19).
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={neverHigherThanTheStartStill.src} />
+  <img
+    src={neverHigherThanTheStart.src}
+    alt="A car rolls down from a hill and over two lower hills. Next to it, two bars show how much energy is in the height and how much in the motion"
+    width="720"
+    height="292"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The car never gets higher than the dashed line.*
+
+## What Does a Force Do to the Speed?
+
+A force can change the velocity of a body. But the velocity has two parts: a speed and a direction. Which forces change the speed?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whatAForceDoesToTheSpeedStill.src} />
+  <img
+    src={whatAForceDoesToTheSpeed.src}
+    alt="Three carts start with the same speed. A force forwards makes the first one faster, a force from the side does not change the speed of the second one, and a force backwards makes the third one slower"
+    width="720"
+    height="284"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Only the part along the motion changes the speed.*
+
+If the force points forwards, then the body becomes faster, and if it points backwards, then the body becomes slower. A force from the side only turns the velocity. So what counts is the part of the force in the direction of the motion. This is exactly what the scalar product measures. For the vectors $a, b \in \mathbb{R}^3,$ we write $a \cdot b$ for it.
+
+Let $x$ be the motion of a body with mass $m,$ and let $F$ be the sum of all forces on it. By [](post:classical-mechanics-3#law-second-law), we have $F = mx''.$ We take the scalar product with the velocity:
+
+$$
+F \cdot x' = mx'' \cdot x' = \left(\frac{1}{2} m |x'|^2\right)'.
+$$
+
+The last step is [](post:classical-mechanics-1#lemma-product-rule), because $|x'|^2 = x' \cdot x'.$ The quantity on the right deserves a name.
+
+:::definition{#definition-kinetic-energy title="Kinetic energy"}
+The *kinetic energy* of a body with the mass $m$ and the velocity $v$ is the number
+
+$$
+\frac{1}{2} m |v|^2.
+$$
+:::
+
+:::definition{#definition-work title="Work"}
+Let $x$ be a motion between the times $t_0$ and $t_1,$ and let $F(t)$ be a force that acts on the body at the time $t.$ The *work* of this force is the number
+
+$$
+\int_{t_0}^{t_1} F(t) \cdot x'(t) \, dt.
+$$
+:::
+
+If the force is constant and points in the direction of the motion, then this is simply force times distance. The unit of work and energy is $1 \, \mathrm{N} \, \mathrm{m} = 1 \, \mathrm{J},$ the *joule*. This is about the work that we need to lift a bar of chocolate by one metre.
+
+:::theorem{#theorem-work title="Work changes the kinetic energy"}
+Let $F$ be the sum of all forces on a body, and let $F$ be continuous in the time. Then the work of $F$ between two times is the difference of the kinetic energies at these times.
+:::
+
+:::proof
+We have seen above that $F \cdot x'$ is the derivative of $\frac{1}{2} m |x'|^2.$ Now we integrate from $t_0$ to $t_1$ and use the fundamental theorem of calculus.
+:::
+
+:::corollary{#corollary-perpendicular title="Forces from the side"}
+If a force is always perpendicular to the velocity, then its work is $0.$ If this is true for the sum of all forces, then the speed is constant.
+:::
+
+:::proof
+The scalar product of perpendicular vectors is $0,$ and so we integrate the function $0.$ If this is true for the sum of all forces, then by [](#theorem-work), the kinetic energy is constant, and so is the speed.
+:::
+
+:::example{#example-braking-again title="Braking again"}
+A car brakes with the constant force $F$ against the motion and stops after the distance $s.$ The work of the force is $-Fs,$ and so $\frac{1}{2}mc^2 = Fs,$ where $c$ was the speed at the beginning. For $F = \mu mg,$ this gives $s = c^2 / (2\mu g).$ This is [](post:classical-mechanics-5#proposition-braking), but now we did not need to know anything about the time.
+:::
+
+With twice the speed, the kinetic energy is four times as large. This was not clear at all in the early days of physics. Many people believed that the right measure for a moving body was mass times *speed*. The following experiment helped to understand the difference.
+
+:::experiment{#experiment-clay title="’s Gravesande 1722"}
+Willem ’s Gravesande let brass balls of the same size fall into soft clay. Balls with different masses made the same hole if the heights were in the opposite ratio: a ball with a third of the mass had to fall from three times the height.
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fourTimesAsDeepStill.src} />
+  <img
+    src={fourTimesAsDeep.src}
+    alt="Two equal balls fall into soft clay from the heights 1 and 4. The second one arrives with twice the speed and sinks in four times as deep"
+    width="720"
+    height="312"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Twice the speed, four times the energy.*
+
+A ball that falls from the height $h$ arrives with the speed $\sqrt{2gh}.$ So $h$ is proportional to the *square* of the speed, and the holes are the same if $m|v|^2$ is the same. Émilie du Châtelet understood how important this was and made it known in her book on physics. (And the other quantity, mass times velocity? It is important too, and it is the topic of the next post.)
+
+:::remark{#remark-observer title="Who measures?"}
+The kinetic energy depends on the observer. For somebody in the train, a suitcase in the train has the kinetic energy $0,$ but not for somebody at the station. This is not a problem. Each inertial observer can use the theorems of this post, but he must use his own numbers from the beginning to the end.
+:::
+
+## The Potential
+
+When a ball flies up, it becomes slower, and its kinetic energy gets smaller. When it comes back, it has the same speed as before. So the kinetic energy was not really lost. It was *stored* in the height. We now make this precise.
+
+In this section, a force depends only on the place. So we have an open set $U \subseteq \mathbb{R}^3$ and a continuous map $F : U \to \mathbb{R}^3,$ and $F(x)$ is the force on the body when it is at the point $x.$ We call $F$ a *force field*. For a continuously differentiable function $V : U \to \mathbb{R},$ let
+
+$$
+\nabla V = \left(\frac{\partial V}{\partial x_1}, \frac{\partial V}{\partial x_2}, \frac{\partial V}{\partial x_3}\right)
+$$
+
+be its *gradient*. By the chain rule, we have $V(x(t))' = \nabla V(x(t)) \cdot x'(t)$ for each motion $x$ in $U.$
+
+:::definition{#definition-potential title="Potential"}
+Let $F : U \to \mathbb{R}^3$ be a force field. A *potential* of $F$ is a continuously differentiable function $V : U \to \mathbb{R}$ with
+
+$$
+F = -\nabla V.
+$$
+
+If $F$ has a potential, then we call $F$ *conservative*. The number $V(x)$ is also called the *potential energy* of the body at the point $x.$
+:::
+
+The gradient points in the direction in which $V$ grows fastest. So because of the minus sign, the force pushes the body to places where the potential is *smaller*, just as a ball rolls downhill.
+
+:::example{#example-potentials title="Weight and spring"}
+1. The weight $F(x) = (0, 0, -mg)$ has the potential $V(x) = mgx_3.$ So the potential energy is $mg$ times the height.
+2. A spring with one end at the point $0$ pulls with the force $F(x) = -kx$ by [](post:classical-mechanics-3#law-hooke). It has the potential $V(x) = \frac{1}{2}k|x|^2,$ because $\frac{\partial}{\partial x_i}\frac{1}{2}k(x_1^2 + x_2^2 + x_3^2) = kx_i.$
+:::
+
+If $V$ is a potential of $F,$ then $V + c$ is also one for each number $c.$ So we can choose where the height $0$ is: on the floor, on the table, or at the level of the sea. Only differences matter.
+
+More generally, each force that points to a fixed centre, and whose strength depends only on the distance, has a potential. This will be important for the planets.
+
+:::proposition{#proposition-central title="Forces to a centre"}
+Let $f : (0, \infty) \to \mathbb{R}$ be continuous, and let
+
+$$
+F(x) = f(|x|) \, \frac{x}{|x|}
+$$
+
+for $x \in \mathbb{R}^3 \setminus \{0\}.$ Let $h$ be a function with $h' = -f.$ Then $V(x) = h(|x|)$ is a potential of $F.$
+:::
+
+:::proof
+For $x \neq 0,$ the derivative of $|x| = \sqrt{x_1^2 + x_2^2 + x_3^2}$ with respect to $x_i$ is $x_i / |x|.$ By the chain rule, $\nabla V(x) = h'(|x|) \, \frac{x}{|x|} = -F(x).$
+:::
+
+## Energy Is Conserved
+
+Now we have everything for the main theorem. We allow two kinds of forces: those with a potential, and those that are perpendicular to the motion, like the push of a smooth track.
+
+:::theorem{#theorem-energy title="Conservation of energy"}
+A body with mass $m$ moves in $U.$ Let the sum of all forces on it be $F + N,$ where $F$ is a force field with the potential $V,$ and $N$ is a force that is always perpendicular to the velocity. Then the *energy*
+
+$$
+E = \frac{1}{2}m|x'|^2 + V(x)
+$$
+
+is constant during the motion.
+:::
+
+:::proof
+We calculate the derivative of $E.$ With $mx'' = F(x) + N$ and $N \cdot x' = 0,$ we get
+
+$$
+\begin{aligned}
+E' &= mx'' \cdot x' + \nabla V(x) \cdot x' \\
+&= (F(x) + N) \cdot x' - F(x) \cdot x' \\
+&= N \cdot x' = 0.
+\end{aligned}
+$$
+:::
+
+The proof has only three lines, but the theorem is very powerful. If we know the speed at *one* point, then we know the speed at *every* point, and we did not solve any equation.
+
+:::corollary{#corollary-coaster title="The roller coaster"}
+A body starts with the speed $c$ and slides on a smooth track that does not move. Only its weight and the push of the track act on it. When it is lower than the start by the height $h,$ then its speed is
+
+$$
+\sqrt{c^2 + 2gh}.
+$$
+
+If it starts at rest, then it never gets higher than its start.
+:::
+
+:::proof
+A smooth track can only push perpendicularly to itself, and so perpendicularly to the velocity. By [](#theorem-energy) with $V(x) = mgx_3,$ the number $\frac{1}{2}m|x'|^2 + mgx_3$ is constant. At the start, let it be $\frac{1}{2}mc^2 + mgH.$ At the height $H - h$ we get $\frac{1}{2}m|x'|^2 = \frac{1}{2}mc^2 + mgh,$ which is the claim. For $c = 0,$ this implies $h \geq 0,$ because $|x'|^2$ cannot be negative.
+:::
+
+This is the answer to our question at the beginning. The shape of the track does not appear in the formula at all.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeSlidesOneFinalSpeedStill.src} />
+  <img
+    src={threeSlidesOneFinalSpeed.src}
+    alt="Three balls roll down on three tracks of different shape between the same two points. They arrive at different times"
+    width="720"
+    height="282"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The shape changes the time, but not the final speed.*
+
+:::example{#example-slides title="How fast?"}
+A roller coaster rolls down from a height of $50$ metres. Without friction, it reaches $\sqrt{2 \cdot 9.8 \cdot 50} \approx 31$ metres per second, or $113$ kilometres per hour. The mass of the passengers does not matter, and neither does the steepness of the track. (But the *time* does depend on the shape.)
+:::
+
+## Through the Loop
+
+Many roller coasters have a loop. At the top, the passengers hang upside down. Why do they not fall down? And from which height does the car have to start?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={highEnoughAndTooLowStill.src} />
+  <img
+    src={highEnoughAndTooLow.src}
+    alt="Two balls roll into a loop. The first one starts high enough and goes around. The second one starts too low, leaves the track and falls down"
+    width="720"
+    height="274"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The dashed line is at five halves of the radius.*
+
+:::proposition{#proposition-loop title="A safe loop"}
+A small body starts at rest at the height $h$ above the lowest point of a smooth loop. The loop is a circle with the radius $r,$ and the body slides on its inner side. Then the track pushes the body during the whole loop if and only if
+
+$$
+h > \frac{5}{2} \, r.
+$$
+:::
+
+:::proof
+Let $\varphi$ be the angle on the circle, with $\varphi = 0$ at the lowest point. In the plane of the loop, the body is at the point $x = r(\sin\varphi, 1 - \cos\varphi)$ and at the height $r(1 - \cos\varphi).$ Let $n = (-\sin\varphi, \cos\varphi)$ be the vector of length $1$ from the body to the centre, and let $e = (\cos\varphi, \sin\varphi)$ be the direction of the track. Then $x' = r\varphi' e$ and $e' = \varphi' n,$ and so
+
+$$
+x'' = r\varphi'' e + r(\varphi')^2 n.
+$$
+
+Let $v = r\varphi'$ be the speed. The track is smooth, and so its push is $Nn$ with a number $N.$ The track can only push and not pull, which means that $N \geq 0.$ The weight is $(0, -mg),$ and its scalar product with $n$ is $-mg\cos\varphi.$ So the second law in the direction of $n$ is
+
+$$
+m\frac{v^2}{r} = N - mg\cos\varphi.
+$$
+
+As long as the body is on the track, we have $v^2 = 2g(h - r + r\cos\varphi)$ by [](#corollary-coaster), and so
+
+$$
+\begin{aligned}
+N &= \frac{mv^2}{r} + mg\cos\varphi \\
+&= mg\left(\frac{2h}{r} - 2 + 3\cos\varphi\right).
+\end{aligned}
+$$
+
+$(\Rightarrow)$ If the track pushes during the whole loop, then it also pushes at the top. There $\cos\varphi = -1,$ and so $0 < N = mg\left(\frac{2h}{r} - 5\right).$ This means that $h > \frac{5}{2}r.$
+
+$(\Leftarrow)$ If $h > \frac{5}{2}r,$ then the formula gives $N \geq mg\left(\frac{2h}{r} - 5\right) > 0$ at each point of the circle. Moreover, $v^2 \geq 2g(h - 2r) > gr,$ so that the body does not stop before it has finished the loop.
+:::
+
+So it is not enough to start at the height $2r$ of the top. The body must still be *fast* when it gets there. Real loops are not circles. They are more strongly curved at the top than at the bottom, because otherwise the passengers would be pressed into their seats too strongly. This is one of the exercises.
+
+## A Motion in One Picture
+
+If a body moves along a line, then we can read off its motion from the graph of the potential, without any calculation. We draw a horizontal line at the height $E.$ The kinetic energy is never negative, and so the body can only be where the graph is *not above* this line. The distance between the graph and the line is the kinetic energy.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aBallInALandscapeStill.src} />
+  <img
+    src={aBallInALandscape.src}
+    alt="The graph of a potential with two valleys and a horizontal dashed line at the height E. A ball goes back and forth in the left valley between two points"
+    width="720"
+    height="298"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The ball stays below the line.*
+
+It behaves like a ball that rolls in a landscape. In a valley, it goes back and forth. Where the graph meets the line, the speed is $0,$ and it turns around. In the picture, there is a second valley, and it would have enough energy to be there. But it can never get there, because the hill between them is too high.
+
+What if a body rests at the bottom of a valley and we push it a little? We expect that it stays close to the bottom. At the top of a hill, this is very different. The following theorem makes this precise, and it is even true in space.
+
+:::theorem{#theorem-stable title="Valleys are stable"}
+Let $F$ be a force field on $U$ with the potential $V,$ and let $F$ be the only force on a body. Let $p \in U$ be a point with $V(x) > V(p)$ for all $x \neq p$ in a neighbourhood of $p.$ Then for each $\varepsilon > 0$ there is a $\delta > 0$ such that every motion with
+
+$$
+|x(0) - p| < \delta, \quad |x'(0)| < \delta
+$$
+
+satisfies $|x(t) - p| < \varepsilon$ for all $t \geq 0$ for which it is defined.
+:::
+
+:::proof
+We can make $\varepsilon$ smaller, so that the closed ball with the radius $\varepsilon$ around $p$ lies in $U,$ and $V(x) > V(p)$ for all $x \neq p$ in it. The sphere $S$ with the radius $\varepsilon$ around $p$ is compact, and so the continuous function $V$ has a minimum $M$ on $S.$ We have $M > V(p).$
+
+The function $\frac{1}{2}m|v|^2 + V(x)$ is continuous in $(x, v),$ and at $(p, 0)$ it has the value $V(p) < M.$ So there is a $\delta$ with $0 < \delta < \varepsilon$ such that it is smaller than $M$ whenever $|x - p| < \delta$ and $|v| < \delta.$
+
+Now let a motion start like this. Then its energy satisfies $E < M.$ Suppose that $|x(t) - p| \geq \varepsilon$ for some $t > 0.$ At the time $0,$ this distance was smaller than $\varepsilon.$ So by the intermediate value theorem, there is a time $s$ with $|x(s) - p| = \varepsilon,$ which means that $x(s) \in S.$ But then
+
+$$
+E \geq V(x(s)) \geq M,
+$$
+
+because the kinetic energy is not negative. This is a contradiction.
+:::
+
+Look at how little we have used. We do not know the motion, and we do not have a formula for it. But we know that it can never leave the valley.
+
+## Which Forces Have a Potential?
+
+A potential is very useful. But does every force field have one? The key is to look at trips that end where they began. If energy is conserved, then nobody can win or lose energy on a round trip.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoRoundTripsStill.src} />
+  <img
+    src={twoRoundTrips.src}
+    alt="A point goes around a circle in two force fields. In the field of the weight, the work goes back to 0. In the whirl, it grows all the time"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A bar shows the work during the trip.*
+
+For this, we need the work along a path. A *path* in $U$ from $p$ to $q$ is a continuous map $x : [t_0, t_1] \to U$ with $x(t_0) = p$ and $x(t_1) = q$ that consists of finitely many continuously differentiable pieces. So it may have corners. The path is *closed* if $p = q.$ The work of the force field $F$ along $x$ is
+
+$$
+\int_{t_0}^{t_1} F(x(t)) \cdot x'(t) \, dt.
+$$
+
+It does not matter how fast we go along the path. This follows from the substitution rule. If we go backwards, then the work changes its sign.
+
+:::theorem{#theorem-conservative title="Round trips"}
+Let $U \subseteq \mathbb{R}^3$ be open and connected, and let $F : U \to \mathbb{R}^3$ be a force field. Then the following statements are equivalent:
+
+1. $F$ has a potential.
+2. The work of $F$ along each closed path is $0.$
+3. The work of $F$ along a path only depends on its start and its end.
+:::
+
+:::proof
+$(1 \Rightarrow 2)$ Let $V$ be a potential, and let $x$ be a path from $p$ to $q.$ Then $F(x) \cdot x' = -V(x)'$ on each piece, and so the work along $x$ is $V(p) - V(q).$ For $p = q,$ this is $0.$
+
+$(2 \Rightarrow 3)$ Let $x$ and $y$ be two paths from $p$ to $q.$ We first go along $x$ and then back along $y.$ This is a closed path, and its work is the work along $x$ minus the work along $y.$ By assumption, it is $0.$
+
+$(3 \Rightarrow 1)$ We choose a point $p \in U.$ Since $U$ is open and connected, there is a path from $p$ to each point $q \in U.$ Let $-V(q)$ be the work along such a path. By assumption, it does not matter which path we take.
+
+Let $e_i$ be the $i$-th standard vector, and let $h \neq 0$ be so small that the segment from $q$ to $q + he_i$ lies in $U.$ To get to $q + he_i,$ we can first go to $q$ and then along this segment. So
+
+$$
+\begin{aligned}
+&V(q) - V(q + he_i) \\
+&\quad = \int_0^h F(q + se_i) \cdot e_i \, ds.
+\end{aligned}
+$$
+
+We divide by $h$ and let $h$ go to $0.$ Since $F$ is continuous, the right side converges to $F_i(q),$ the $i$-th coordinate of $F(q).$ So $\frac{\partial V}{\partial x_i} = -F_i.$ These derivatives are continuous. So $V$ is continuously differentiable, and $F = -\nabla V.$
+:::
+
+:::example{#example-whirl title="A whirl"}
+The force field $F(x) = (-x_2, x_1, 0)$ has no potential. Along the circle $x(t) = (\cos t, \sin t, 0)$ for $0 \leq t \leq 2\pi,$ we have $F(x) = x',$ and so the work is $\int_0^{2\pi} 1 \, dt = 2\pi \neq 0.$ A body that is pushed by this force along the circle gets more energy in each round.
+:::
+
+Friction and the resistance of the air do not have a potential either. They are not even force fields, because they depend on the velocity.
+
+## Where Does the Energy Go?
+
+A real roller coaster does not reach the height of its start again. A swing comes to rest, and a sliding book stops. What happens to the energy?
+
+:::proposition{#proposition-friction-energy title="Friction takes energy"}
+In the situation of [](#theorem-energy), let there be one more force $R$ that always points against the velocity or is $0.$ Then the energy $E$ never grows, and its change is the work of $R.$
+:::
+
+:::proof
+The same calculation as before gives $E' = R \cdot x'.$ Since $R$ points against $x',$ this is not positive. Now we integrate.
+:::
+
+So energy gets lost. But if you rub your hands, then they become warm. In the 1840s, several people had the idea that the lost energy is still there, as *heat*. James Prescott Joule, the son of a brewer, measured it very carefully [[Jou50]](#jou50).
+
+:::experiment{#experiment-joule title="Joule 1845–1850"}
+Weights fall slowly and turn a paddle wheel in a bucket of water. The friction in the water stops them from becoming fast. After many repetitions, the water is a little warmer. The result is always the same: for the same amount of work, we get the same amount of heat. To heat up $1$ kilogram of water by $1$ degree, a weight of $1$ kilogram must fall by about $424$ metres.
+:::
+
+Today's value is about $427$ metres, or $4190$ joules. So Joule was wrong by less than one percent.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whereTheEnergyGoesStill.src} />
+  <img
+    src={whereTheEnergyGoes.src}
+    alt="A ball rolls back and forth in a valley until it rests at the bottom. Three bars show the energy of the height, of the motion and the heat. At the end, everything is heat"
+    width="720"
+    height="288"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. At the end, all the energy is heat.*
+
+This experiment changed physics. If we count the heat, then nothing is lost at all. It turned out to be the same with light, sound, electricity, chemical reactions and later even the nuclei of the atoms. Each time when energy seemed to be lost, people found it in a new form.
+
+:::law{#law-energy title="Conservation of energy"}
+Energy can change from one form into another. But if nothing goes into a system and nothing comes out of it, then the sum of all its energy never changes.
+:::
+
+Be careful: this is a *law*, and [](#theorem-energy) is a *theorem*. The theorem speaks about one body and forces with a potential, and we have proved it from the laws of Newton. The law speaks about all of nature. It cannot be proved, but no experiment has ever contradicted it.
+
+:::example{#example-chocolate title="A bar of chocolate"}
+A bar of chocolate with $100$ grams has an energy of about $2.3$ million joules. Lifting a person with $70$ kilograms by the height $h$ needs the work $mgh.$ So the chocolate would be enough for
+
+$$
+h = \frac{2\,300\,000}{70 \cdot 9.8} \approx 3350
+$$
+
+metres. This is higher than most mountains in the Alps. But our muscles turn only about a quarter of the energy into work. The rest becomes heat, and this is why we sweat.
+:::
+
+## Several Bodies
+
+At the end, let us see that the theorem is also true for several bodies that act on each other, for example the Sun and the planets. Let there be $n$ bodies with the masses $m_1, \ldots, m_n$ at the places $x_1, \ldots, x_n.$ For each pair $i < j,$ let $h_{ij} : (0, \infty) \to \mathbb{R}$ be a continuously differentiable function. We assume that the force of the body $j$ on the body $i$ is
+
+$$
+F_{ij} = -h_{ij}'(|x_i - x_j|) \, \frac{x_i - x_j}{|x_i - x_j|},
+$$
+
+and that $F_{ji} = -F_{ij},$ as [](post:classical-mechanics-4#law-third-law) requires. So the bodies pull or push each other along the line between them.
+
+:::theorem{#theorem-energy-system title="The energy of a system"}
+If there are no other forces, then the total energy
+
+$$
+\begin{aligned}
+E &= \sum_{i=1}^n \frac{1}{2} m_i |x_i'|^2 \\
+&\quad + \sum_{i<j} h_{ij}(|x_i - x_j|)
+\end{aligned}
+$$
+
+is constant.
+:::
+
+:::proof
+By the second law, the derivative of the first sum is $\sum_i m_i x_i'' \cdot x_i' = \sum_{i \neq j} F_{ij} \cdot x_i'.$ For each pair $i < j,$ we put the two terms together and get
+
+$$
+F_{ij} \cdot x_i' + F_{ji} \cdot x_j' = F_{ij} \cdot (x_i' - x_j').
+$$
+
+Now let $d = x_i - x_j.$ By the proof of [](#proposition-central) and the chain rule,
+
+$$
+\begin{aligned}
+h_{ij}(|d|)' &= h_{ij}'(|d|) \, \frac{d}{|d|} \cdot d' \\
+&= -F_{ij} \cdot (x_i' - x_j').
+\end{aligned}
+$$
+
+So the two sums have opposite derivatives, and $E' = 0.$
+:::
+
+So the potential energy does not belong to one of the bodies. It belongs to the *pair*.
+
+## Summary
+
+- The kinetic energy of a body is $\frac{1}{2}m|v|^2,$ and the work of the total force is its change.
+- A force field $F$ has the potential $V$ if $F = -\nabla V.$ Then $\frac{1}{2}m|x'|^2 + V(x)$ is constant.
+- A body that slides on a smooth track from the height $h$ has the speed $\sqrt{2gh},$ whatever the track looks like.
+- A body that rests at a strict minimum of the potential stays close to it after a small push.
+- A force field has a potential if and only if its work along each closed path is $0.$
+- Friction turns energy into heat. If we count all forms, then energy is never lost.
+
+## Outlook
+
+Energy is one number. But when two cars crash, we would like to know more: where do they go, and how fast? A large part of the energy becomes heat and bent metal, and so the energy of the motion alone does not help us. Fortunately, there is another quantity that survives every crash, and it even has a direction. In the next post, we learn about *momentum*. Why can a small ball bounce off a large one and become three times as fast?
+
+## Exercises
+
+:::exercise
+A car with a mass of $1200$ kilograms drives with $100$ kilometres per hour. Calculate its kinetic energy. From which height would it have to fall to get the same speed?
+:::
+
+:::exercise
+A person with $70$ kilograms runs up the stairs by $10$ metres in $20$ seconds. How much work is this for each second? (The unit joule per second is called *watt*.)
+:::
+
+:::exercise
+A spring with the constant $k$ is pressed together by the length $s,$ and it shoots a ball of mass $m$ straight up. How high does the ball fly?
+:::
+
+:::exercise
+Find a potential for the force field $F(x) = (2x_1x_2, \, x_1^2, \, 1).$
+:::
+
+:::exercise
+Show that a twice continuously differentiable potential $V$ satisfies $\frac{\partial F_i}{\partial x_j} = \frac{\partial F_j}{\partial x_i}$ for $F = -\nabla V.$ Use this to show again that the whirl in [](#example-whirl) has no potential.
+:::
+
+:::exercise
+Let $U$ be the space without the $x_3$-axis, and let
+
+$$
+F(x) = \frac{1}{x_1^2 + x_2^2} \, (-x_2, \, x_1, \, 0).
+$$
+
+Show that $F$ satisfies the condition of the last exercise, but has no potential on $U.$
+:::
+
+:::exercise
+A body slides through a loop as in [](#proposition-loop). Show that at the lowest point, the track pushes it with a force of at least $6mg.$ Why is this a problem for the passengers?
+:::
+
+:::exercise
+A small body lies at rest on the top of a smooth ball of radius $r.$ It gets a tiny push and slides down. At which height does it leave the ball?
+:::
+
+:::exercise
+A body moves along a line with the potential $V,$ and between the times $t_0$ and $t_1$ it moves to the right without stopping. Show that
+
+$$
+t_1 - t_0 = \int_{x(t_0)}^{x(t_1)} \sqrt{\frac{m}{2(E - V(s))}} \, ds.
+$$
+:::
+
+:::exercise
+Draw the graph of $V(x) = x^4 - 2x^2.$ Describe all motions of a body with this potential, depending on the energy $E.$ What happens for $E = 0$?
+:::
+
+:::exercise
+Is the converse of [](#theorem-stable) true? Find a potential on the line and a point $p$ that is stable in the sense of the theorem, but where $V$ has no strict local minimum. (*Hint:* let the potential go up and down infinitely often near $p.$)
+:::
+
+:::exercise
+Water falls down a waterfall with a height of $50$ metres. How much warmer is it at the bottom, if all its energy becomes heat?
+:::
+
+## References
+
+- <span id="jou50">[Jou50]</span> J. P. Joule, *On the Mechanical Equivalent of Heat*, Philosophical Transactions of the Royal Society of London 140, 61–82, 1850.
+- <span id="sha19">[Sha19]</span> R. Shankar, *Fundamentals of Physics I: Mechanics, Relativity, and Thermodynamics*, expanded edition, Yale University Press, 2019.
+- <span id="tay05">[Tay05]</span> J. R. Taylor, *Classical Mechanics*, University Science Books, 2005.
