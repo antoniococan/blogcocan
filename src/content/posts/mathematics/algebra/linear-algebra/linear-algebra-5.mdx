@@ -3,8 +3,8 @@ title: "Linear Algebra - 5"
 subtitle: "Dimension"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-20T23:15:00+02:00
-modDatetime: 2026-12-20T23:15:00+02:00
-description: "Why all bases have the same length, dimensions of subspaces, and the dimension of a sum of subspaces."
+modDatetime: 2026-12-31T03:05:00+02:00
+description: "One number for every space: why all bases have the same length, how to count vectors, and what a linear equation does to the dimension."
 tags:
   - mathematics
   - linear-algebra
@@ -12,202 +12,515 @@ featured: false
 draft: false
 ---
 
+import alwaysTwoVectors from "./linear-algebra-5-figures/always-two-vectors-moving.svg";
+import alwaysTwoVectorsStill from "./linear-algebra-5-figures/always-two-vectors.svg";
+import eachVectorDoublesTheNumber from "./linear-algebra-5-figures/each-vector-doubles-the-number-moving.svg";
+import eachVectorDoublesTheNumberStill from "./linear-algebra-5-figures/each-vector-doubles-the-number.svg";
+import onlyIfTheyAreParallel from "./linear-algebra-5-figures/only-if-they-are-parallel-moving.svg";
+import onlyIfTheyAreParallelStill from "./linear-algebra-5-figures/only-if-they-are-parallel.svg";
+import oneInsideTheOther from "./linear-algebra-5-figures/one-inside-the-other-moving.svg";
+import oneInsideTheOtherStill from "./linear-algebra-5-figures/one-inside-the-other.svg";
+import neededOnlyOnce from "./linear-algebra-5-figures/needed-only-once-moving.svg";
+import neededOnlyOnceStill from "./linear-algebra-5-figures/needed-only-once.svg";
+import twoPlanesInFourDimensions from "./linear-algebra-5-figures/two-planes-in-four-dimensions-moving.svg";
+import twoPlanesInFourDimensionsStill from "./linear-algebra-5-figures/two-planes-in-four-dimensions.svg";
+import eachEquationTakesOneDimension from "./linear-algebra-5-figures/each-equation-takes-one-dimension-moving.svg";
+import eachEquationTakesOneDimensionStill from "./linear-algebra-5-figures/each-equation-takes-one-dimension.svg";
+import onePlaceStaysEmpty from "./linear-algebra-5-figures/one-place-stays-empty-moving.svg";
+import onePlaceStaysEmptyStill from "./linear-algebra-5-figures/one-place-stays-empty.svg";
+
 ## Introduction
 
-In [](post:linear-algebra-0) we noticed that a line through the origin needs one parameter and a plane needs two. In this post we make this precise. We show that all bases of a finite-dimensional vector space have the same length, call that length the dimension, and prove its basic properties. The main tools are the [theorem](post:linear-algebra-3#theorem-length-of-independent-lists-length-of-spanning-lists) from [](post:linear-algebra-3) that independent lists are never longer than spanning lists, and the results on bases from [](post:linear-algebra-4).
+A line has dimension one, a plane has dimension two, and we live in a space of dimension three. Everybody knows this. But what does it mean? What is the dimension of the space of all magic squares?
 
-Throughout, $V$ is a vector space over a field $\mathbb{F}$.
+The idea is to count: how many numbers do we need to describe a vector? In [](post:linear-algebra-4) we saw that a basis gives us such numbers, the coordinates. So we count the vectors in a basis. But a space has many bases. Do we always get the same number?
 
-## Dimension
+In this post we do the following:
 
-:::theorem{title="Bases have the same length"}
-Any two bases of a finite-dimensional vector space have the same length.
+- We show that all bases of a space have the same length. This number is the *dimension*.
+- We use it to count vectors, and we find out why there is no field with six elements.
+- We see that with the right number of vectors, half of the work is already done.
+- We compare the dimensions of subspaces, of their sums and of their intersections.
+- We see what a linear equation does to the dimension.
+
+This is Section 2C of [[Axl24]](#axl24) and Section 1.6 of [[FIS19]](#fis19). In this post, $V$ is a vector space over a field $\mathbb{F}.$
+
+## One Number For Every Space
+
+A plane has infinitely many bases, but they all have something in common.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={alwaysTwoVectorsStill.src} />
+  <img
+    src={alwaysTwoVectors.src}
+    alt="A plane with a grid that belongs to two arrows. The arrows and the grid change again and again, but there are always exactly two arrows"
+    width="720"
+    height="318"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Different bases of the same plane.*
+
+:::theorem{#theorem-bases-have-the-same-length title="All bases have the same length"}
+Let $V$ be finite-dimensional. Then any two bases of $V$ have the same length.
 :::
 
 :::proof
-Let $B_1$ and $B_2$ be bases of $V$. Then $B_1$ is linearly independent and $B_2$ spans $V$, so the length of $B_1$ is at most the length of $B_2$ by [](post:linear-algebra-3#theorem-length-of-independent-lists-length-of-spanning-lists). Swapping the roles of $B_1$ and $B_2$ gives the reverse inequality.
+Let $v_1, \ldots, v_m$ and $w_1, \ldots, w_n$ be bases of $V.$ The first list is linearly independent and the second one spans $V,$ and so $m \leq n$ by [](post:linear-algebra-3#theorem-length-of-independent-lists-length-of-spanning-lists). The second list is linearly independent and the first one spans $V,$ and so $n \leq m.$
 :::
 
-This makes the following definition possible.
+So nobody will ever find a basis of $\mathbb{R}^2$ with three vectors. Now the following definition makes sense.
 
-:::definition{title="Dimension"}
-The **dimension** of a finite-dimensional vector space $V$, written $\dim V$, is the length of any basis of $V$. When the field matters, we write $\dim_{\mathbb{F}} V$.
+:::definition{#definition-dimension title="Dimension"}
+Let $V$ be finite-dimensional. The *dimension* of $V$ is the length of a basis of $V.$ We write $\dim V,$ or $\dim_{\mathbb{F}} V$ if we want to say what the field is.
 :::
 
-:::examples
-- $\dim \mathbb{F}^n = n$, since $e_1, \dots, e_n$ is a basis.
-- $\dim \mathcal{P}_m(\mathbb{F}) = m + 1$, since $1, x, \dots, x^m$ is a basis.
-- $\dim M_{m \times n}(\mathbb{F}) = mn$, since the matrices $E_{ij}$ form a basis.
-- $\dim \{0\} = 0$, since the empty list is a basis.
-- $\dim_{\mathbb{C}} \mathbb{C} = 1$ but $\dim_{\mathbb{R}} \mathbb{C} = 2$, with bases $1$ and $1, i$ respectively.
-- The plane $\{(x, y, z) \in \mathbb{F}^3 : x + y + z = 0\}$ has dimension $2$, using the basis $(1, 0, -1), (0, 1, -1)$ from [](post:linear-algebra-4).
+By [](post:linear-algebra-4#corollary-existence-of-a-basis), there is always a basis. In the last post we found many of them, and now we only have to count.
+
+:::example{#example-dimensions title="Some dimensions"}
+| $V$ | Basis | $\dim V$ |
+|:--|:--|:--|
+| $\{0\}$ | the empty list | $0$ |
+| $\mathbb{F}^n$ | $e_1, \ldots, e_n$ | $n$ |
+| $\mathcal{P}_m(\mathbb{F})$ | $1, x, \ldots, x^m$ | $m + 1$ |
+| $M_{m \times n}(\mathbb{F})$ | all $E_{ij}$ | $mn$ |
+
+The plane $x + y + z = 0$ in $\mathbb{F}^3$ has the basis $(1, 0, -1), (0, 1, -1),$ and so its dimension is really $2.$ The space of all sequences with $s_{n+2} = s_{n+1} + s_n$ has the basis $f, g$ from [](post:linear-algebra-4#example-fibonacci), and its dimension is $2,$ too.
+
+The space of magic squares has dimension $3.$ In [](post:linear-algebra-3#example-magic-squares) we saw three squares that span it. They are also linearly independent: if a linear combination with the coefficients $c, a, b$ is $0,$ then the entry in the middle gives $c = 0,$ and the two lower corners give $a = 0$ and $b = 0.$ So a magic square has nine numbers, but only three of them are free.
 :::
 
-:::remark
-More generally, if $V$ is a complex vector space with basis $v_1, \dots, v_n$, then $v_1, i v_1, \dots, v_n, i v_n$ is a basis of $V$ as a real vector space, so $\dim_{\mathbb{R}} V = 2 \dim_{\mathbb{C}} V$. If you know field theory, the same argument proves the tower law $[\mathbb{L} : \mathbb{F}] = [\mathbb{L} : \mathbb{K}]\,[\mathbb{K} : \mathbb{F}]$ for fields $\mathbb{F} \subseteq \mathbb{K} \subseteq \mathbb{L}$, where $[\mathbb{K} : \mathbb{F}] = \dim_{\mathbb{F}} \mathbb{K}$ is the degree of the extension.
+Be careful with $\mathcal{P}_m(\mathbb{F}).$ Its dimension is $m + 1$ and not $m,$ because we also need the constant $1.$
+
+:::example{#example-dimension-and-field title="The field matters"}
+Over $\mathbb{C},$ the space $\mathbb{C}$ has the basis $1.$ Over $\mathbb{R},$ it has the basis $1, i.$ So
+
+$$
+\dim_{\mathbb{C}} \mathbb{C} = 1, \qquad \dim_{\mathbb{R}} \mathbb{C} = 2.
+$$
+
+This is what we meant in [](post:linear-algebra-1) when we said that over $\mathbb{C}$ this space is as small as a line, and over $\mathbb{R}$ it is as large as a plane.
 :::
 
-## Lists of the Right Length
+## Counting Vectors
 
-[](post:linear-algebra-3#theorem-length-of-independent-lists-length-of-spanning-lists) can be restated in terms of dimension: if $\dim V = n$, then every linearly independent list has length at most $n$, and every spanning list has length at least $n$. When a list has length exactly $n$, half of the work of checking that it is a basis comes for free.
+If the field is finite, then we can count the vectors in a space. Let us look at the lamps again. There were three buttons and eight patterns.
 
-:::proposition{#proposition-independent-lists-of-the-right-length title="Independent lists of the right length"}
-Suppose $\dim V = n$. Every linearly independent list of length $n$ in $V$ is a basis of $V$.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={eachVectorDoublesTheNumberStill.src} />
+  <img
+    src={eachVectorDoublesTheNumber.src}
+    alt="Patterns of four lamps. At first there is one pattern, and with each new vector the number doubles to two, four and eight"
+    width="720"
+    height="300"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The patterns that we can reach with none, one, two and three buttons.*
+
+:::proposition{#proposition-counting-vectors title="The number of vectors"}
+Let $\mathbb{F}$ be a field with $q$ elements, and let $\dim V = n.$ Then $V$ has exactly $q^n$ elements.
 :::
 
 :::proof
-By [](post:linear-algebra-4), the list can be extended to a basis. Every basis has length $n$, so the extension adds no vectors, and the list is already a basis.
+Let $v_1, \ldots, v_n$ be a basis of $V.$ By [](post:linear-algebra-4#proposition-unique-coordinates), every $v \in V$ can be written as $a_1 v_1 + \ldots + a_n v_n$ in exactly one way. So there are as many vectors as there are choices of $a_1, \ldots, a_n \in \mathbb{F}.$ There are $q$ choices for each of these $n$ numbers.
 :::
 
-:::proposition{title="Spanning lists of the right length"}
-Suppose $\dim V = n$. Every spanning list of length $n$ in $V$ is a basis of $V$.
+This has a surprising consequence. In [](post:linear-algebra-1) we met the fields $\mathbb{F}_p$ with $p$ elements, where $p$ is a prime number. Is there also a field with six elements? The question has nothing to do with vectors, but vectors answer it.
+
+:::corollary{#corollary-finite-fields title="Finite fields"}
+Let $\mathbb{K}$ be a field with finitely many elements. Then the number of its elements is $p^n$ for some prime number $p$ and some $n \geq 1.$
 :::
 
 :::proof
-By [](post:linear-algebra-4), the list can be reduced to a basis. Every basis has length $n$, so the reduction removes no vectors, and the list is already a basis.
+For an integer $k \geq 0$ we write $k \cdot 1$ for the sum $1 + \ldots + 1$ in $\mathbb{K}$ with $k$ terms. Since $\mathbb{K}$ is finite, there are $k < l$ with $k \cdot 1 = l \cdot 1,$ and so $(l - k) \cdot 1 = 0.$ Let $p$ be the smallest positive integer with $p \cdot 1 = 0.$ Since $1 \neq 0,$ we have $p \geq 2.$ If $p = ab$ with $1 < a, b < p,$ then $(a \cdot 1)(b \cdot 1) = p \cdot 1 = 0.$ In a field, one of the two factors must be $0,$ and this contradicts the choice of $p.$ So $p$ is a prime number.
+
+The elements $0, 1, 2 \cdot 1, \ldots, (p - 1) \cdot 1$ are different, and because of $p \cdot 1 = 0$ we add and multiply them like the elements of $\mathbb{F}_p.$ So they form a field $\mathbb{F} \subseteq \mathbb{K}$ with $p$ elements. By [](post:linear-algebra-1#example-field-extensions), $\mathbb{K}$ is a vector space over $\mathbb{F}.$ It is spanned by the finite list of all its elements, and so it is finite-dimensional. Let $n = \dim_{\mathbb{F}} \mathbb{K}.$ By [](#proposition-counting-vectors), $\mathbb{K}$ has $p^n$ elements. Since $\mathbb{K} \neq \{0\},$ we have $n \geq 1.$
 :::
 
-:::example
-$(5, 7), (4, 3)$ is a basis of $\mathbb{R}^2$. The two vectors are not multiples of each other, so the list is linearly independent, and its length is $2 = \dim \mathbb{R}^2$. We don't need to check that it spans.
+So there is no field with $6,$ $10$ or $12$ elements. On the other hand, there is one with $4 = 2^2$ elements, and in fact there is one for every number $p^n.$
 
-The field matters here. Over $\mathbb{F}_{13}$, we have $6 \cdot (5, 7) = (30, 42) = (4, 3)$, so the list is dependent and not a basis of $\mathbb{F}_{13}^2$.
+## Half Of The Work
+
+To show that a list is a basis, we have to check two things: that it is linearly independent, and that it spans the space. But if we already know the dimension, then one of them is enough.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onlyIfTheyAreParallelStill.src} />
+  <img
+    src={onlyIfTheyAreParallel.src}
+    alt="Two arrows with the same starting point and their parallelogram. One of them turns around. Only when the two arrows are parallel, the parallelogram disappears, and they are not a basis"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. When are two arrows a basis of the plane?*
+
+:::proposition{#proposition-right-length title="Lists of the right length"}
+Let $\dim V = n,$ and let $v_1, \ldots, v_n$ be a list of length $n$ in $V.$ The following are equivalent.
+
+1. The list is a basis of $V.$
+2. The list is linearly independent.
+3. The list spans $V.$
 :::
 
-:::example
-Let $U = \{p \in \mathcal{P}_3(\mathbb{R}) : p'(5) = 0\}$. We show that $1, (x - 5)^2, (x - 5)^3$ is a basis of $U$.
+:::proof
+A basis is linearly independent and spans $V$ by definition. So 1 implies 2 and 3.
 
-Each of the three polynomials is in $U$. They have distinct degrees $0, 2, 3$, so they are linearly independent: in a vanishing linear combination, the coefficient of the highest-degree polynomial must be $0$, since nothing else contributes to that degree, and then the same argument applies to the rest. So $\dim U \geq 3$. On the other hand, $x \notin U$, so $U \neq \mathcal{P}_3(\mathbb{R})$, and by the next section, $\dim U < \dim \mathcal{P}_3(\mathbb{R}) = 4$. Hence $\dim U = 3$, and the list is a basis by the [proposition on independent lists of the right length](#proposition-independent-lists-of-the-right-length).
+*2 implies 1.* By [](post:linear-algebra-4#theorem-extension), we can extend the list to a basis. By [](#theorem-bases-have-the-same-length), this basis has length $n.$ So we have not added any vector, and the list is a basis.
+
+*3 implies 1.* By [](post:linear-algebra-4#theorem-every-spanning-list-contains-a-basis), we can remove some vectors and get a basis. This basis has length $n.$ So we have not removed any vector, and the list is a basis.
 :::
 
-## Dimension of Subspaces
+What about the other lengths? By [](post:linear-algebra-3#theorem-length-of-independent-lists-length-of-spanning-lists), a list with more than $n$ vectors is always dependent, and a list with fewer than $n$ vectors never spans $V.$
+
+:::example{#example-right-length title="Nearly nothing to do"}
+(1) The list $(5, 7), (4, 3)$ is a basis of $\mathbb{R}^2.$ Neither of the two vectors is a multiple of the other, so the list is linearly independent, and it has the right length. But the field matters again! Over $\mathbb{F}_{13}$ we have $6(5, 7) = (30, 42) = (4, 3),$ and so there it is *not* a basis.
+
+(2) Let $U$ be the space of all $p \in \mathcal{P}_3(\mathbb{R})$ with $p'(5) = 0.$ We claim that $1, (x - 5)^2, (x - 5)^3$ is a basis of $U.$ All three polynomials lie in $U.$ They are linearly independent: only the last one contains $x^3,$ so its coefficient must be $0,$ then the same holds for the second one with $x^2,$ and then for the first one. So $\dim U \geq 3.$ On the other hand, $x \notin U,$ and so $U$ is smaller than $\mathcal{P}_3(\mathbb{R}),$ which has dimension $4.$ In the next section we will see that this gives $\dim U < 4.$ So $\dim U = 3,$ and the list is a basis.
+:::
+
+## Smaller Spaces Inside
+
+If one space lies inside another one, then its dimension should be smaller.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneInsideTheOtherStill.src} />
+  <img
+    src={oneInsideTheOther.src}
+    alt="A golden point on a brown line, the line in a green plane, and the plane in a cube. Next to it, a list shows the dimensions 0, 1, 2 and 3"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Four subspaces of $\mathbb{R}^3.$*
 
 :::proposition{#proposition-dimension-of-a-subspace title="Dimension of a subspace"}
-Suppose $V$ is finite-dimensional and $U$ is a subspace of $V$. Then $\dim U \leq \dim V$, with equality if and only if $U = V$.
+Let $V$ be finite-dimensional, and let $U$ be a subspace of $V.$ Then $\dim U \leq \dim V.$ If $\dim U = \dim V,$ then $U = V.$
 :::
 
 :::proof
-By [](post:linear-algebra-3), $U$ is finite-dimensional, so it has a basis. That basis is linearly independent in $V$, so its length is at most $\dim V$. This proves $\dim U \leq \dim V$.
-
-If $\dim U = \dim V = n$, then a basis of $U$ is a linearly independent list of length $n$ in $V$, so it is a basis of $V$ by the previous section. In particular, it spans $V$, so $U = V$.
+By [](post:linear-algebra-3#corollary-subspaces), $U$ is finite-dimensional. Let $u_1, \ldots, u_m$ be a basis of $U.$ This list is linearly independent in $V,$ and so $m \leq \dim V.$ If $m = \dim V,$ then by [](#proposition-right-length) it is a basis of $V.$ Hence $U = \operatorname{span}(u_1, \ldots, u_m) = V.$
 :::
 
-We can now classify the subspaces of $\mathbb{R}^2$ and $\mathbb{R}^3$, as promised in [](post:linear-algebra-2).
+This is very useful. If we want to show that two subspaces $U \subseteq W$ are equal, then we do not have to look at any vectors. We only compare two numbers.
 
-:::corollary{title="Subspaces of $\mathbb{R}^3$"}
-The subspaces of $\mathbb{R}^3$ are exactly $\{0\}$, the lines through the origin, the planes through the origin, and $\mathbb{R}^3$ itself.
-:::
+Now we can keep a promise from [](post:linear-algebra-2) and find *all* subspaces of our space.
 
-:::proof
-Let $U$ be a subspace, so $\dim U \in \{0, 1, 2, 3\}$. If $\dim U = 0$, then $U = \{0\}$. If $\dim U = 1$, then $U = \operatorname{span}(v) = \{tv\}$ for some $v \neq 0$, which is a line through the origin. If $\dim U = 2$, then $U = \operatorname{span}(u, v) = \{su + tv\}$ with $u, v$ independent, which is a plane through the origin. If $\dim U = 3$, then $U = \mathbb{R}^3$ by [](#proposition-dimension-of-a-subspace).
-:::
-
-The same argument shows that the subspaces of $\mathbb{R}^2$ are $\{0\}$, the lines through the origin and $\mathbb{R}^2$.
-
-## Dimension of a Sum
-
-![Two planes U1 and U2 through the origin in three-dimensional space, intersecting in a line](./linear-algebra-5-figures/dimension-two-planes.svg)
-
-*Figure. Two distinct planes $U_1, U_2$ through the origin in $\mathbb{R}^3$ meet in a line, and $U_1 + U_2 = \mathbb{R}^3$. The dimensions fit the formula below: $3 = 2 + 2 - 1$.*
-
-:::theorem{title="Dimension of a sum"}
-Suppose $V$ is finite-dimensional and $U_1, U_2$ are subspaces of $V$. Then
-
-$$
-\dim(U_1 + U_2) = \dim U_1 + \dim U_2 - \dim(U_1 \cap U_2).
-$$
+:::corollary{#corollary-subspaces-of-space title="All subspaces of our space"}
+The subspaces of $\mathbb{R}^3$ are $\{0\},$ the lines through the origin, the planes through the origin, and $\mathbb{R}^3$ itself.
 :::
 
 :::proof
-Let $w_1, \dots, w_k$ be a basis of $U_1 \cap U_2$. It is linearly independent in $U_1$, so we can extend it to a basis
+All these sets are subspaces by [](post:linear-algebra-2#example-lines-and-planes). Conversely, let $U$ be a subspace of $\mathbb{R}^3.$ By [](#proposition-dimension-of-a-subspace), $\dim U$ is $0, 1, 2$ or $3.$
 
-$$
-w_1, \dots, w_k, u_1, \dots, u_m \quad \text{of } U_1,
-$$
-
-and similarly to a basis
-
-$$
-w_1, \dots, w_k, v_1, \dots, v_n \quad \text{of } U_2.
-$$
-
-So $\dim(U_1 \cap U_2) = k$, $\dim U_1 = k + m$ and $\dim U_2 = k + n$. We show that
-
-$$
-w_1, \dots, w_k, u_1, \dots, u_m, v_1, \dots, v_n
-$$
-
-is a basis of $U_1 + U_2$. Then $\dim(U_1 + U_2) = k + m + n = (k + m) + (k + n) - k$, as claimed.
-
-*Spanning.* The span of this list is a subspace of $U_1 + U_2$. It contains $U_1$ and $U_2$, so it contains $U_1 + U_2$, the smallest subspace containing both.
-
-*Independence.* Suppose
-
-$$
-\sum_i a_i w_i + \sum_j b_j u_j + \sum_l c_l v_l = 0.
-$$
-
-Then $\sum_l c_l v_l = -\sum_i a_i w_i - \sum_j b_j u_j$. The left side is in $U_2$ and the right side is in $U_1$, so $\sum_l c_l v_l \in U_1 \cap U_2$. So $\sum_l c_l v_l = \sum_i d_i w_i$ for some scalars $d_i$. But $w_1, \dots, w_k, v_1, \dots, v_n$ is independent, so every $c_l = 0$ (and every $d_i = 0$). The equation becomes $\sum_i a_i w_i + \sum_j b_j u_j = 0$, and since $w_1, \dots, w_k, u_1, \dots, u_m$ is independent, every $a_i$ and $b_j$ is $0$.
+If $\dim U = 0,$ then $U = \{0\}.$ If $\dim U = 1,$ then $U = \{tv : t \in \mathbb{R}\}$ with $v \neq 0,$ and this is a line through the origin. If $\dim U = 2,$ then $U = \{su + tv : s, t \in \mathbb{R}\}$ with a linearly independent list $u, v,$ and this is a plane through the origin. If $\dim U = 3,$ then $U = \mathbb{R}^3$ by [](#proposition-dimension-of-a-subspace).
 :::
 
-:::example
-Two distinct planes through the origin in $\mathbb{R}^3$ always intersect in a line. Indeed, $U_1 + U_2$ strictly contains $U_1$ (since $U_2 \neq U_1$ and both have dimension $2$), so $\dim(U_1 + U_2) = 3$, and the formula gives $\dim(U_1 \cap U_2) = 2 + 2 - 3 = 1$.
+## Two Subspaces
 
-Similarly, two subspaces of dimension $4$ in $\mathbb{F}^6$ intersect in a subspace of dimension at least $4 + 4 - 6 = 2$.
-:::
+What is the dimension of $U_1 + U_2?$ If we put a basis of $U_1$ and a basis of $U_2$ together, then we get a list that spans the sum. But if the two subspaces have vectors in common, then we count something twice.
 
-If you know the inclusion–exclusion formula $|A \cup B| = |A| + |B| - |A \cap B|$ for finite sets, the theorem is its analogue for subspaces. The analogy breaks down for three subspaces, though.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={neededOnlyOnceStill.src} />
+  <img
+    src={neededOnlyOnce.src}
+    alt="Two rows with the names of vectors. The first one contains u1, u2 and w, the second one contains w and v. In the last row they are put together, and w appears only once. The calculation is 3 plus 2 minus 1 equals 4"
+    width="720"
+    height="296"
+    loading="lazy"
+  />
+</picture>
 
-:::remark{title="No inclusion–exclusion for three subspaces"}
-For finite sets,
+*Figure. Two bases become one.*
+
+:::theorem{#theorem-dimension-of-a-sum title="Dimension of a sum"}
+Let $U_1$ and $U_2$ be finite-dimensional subspaces of $V.$ Then
 
 $$
-|A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C| + |A \cap B \cap C|.
+\begin{aligned}
+\dim(U_1 + U_2) &= \dim U_1 + \dim U_2 \\
+&\quad - \dim(U_1 \cap U_2).
+\end{aligned}
 $$
-
-The analogous formula for subspaces is false. Take three distinct lines $U_1, U_2, U_3$ through the origin in $\mathbb{R}^2$. All the intersections are $\{0\}$, so the right-hand side is $1 + 1 + 1 = 3$. But $U_1 + U_2 + U_3 = \mathbb{R}^2$ has dimension $2$.
 :::
 
-## Dimension and Direct Sums
+:::proof
+Let $w_1, \ldots, w_k$ be a basis of $U_1 \cap U_2.$ By [](post:linear-algebra-4#theorem-extension), we can extend it to a basis $w_1, \ldots, w_k, u_1, \ldots, u_m$ of $U_1$ and to a basis $w_1, \ldots, w_k, v_1, \ldots, v_n$ of $U_2.$ We show that
+
+$$
+\begin{aligned}
+&w_1, \ldots, w_k, \\
+&\quad u_1, \ldots, u_m, v_1, \ldots, v_n
+\end{aligned}
+$$
+
+is a basis of $U_1 + U_2.$ Then
+
+$$
+\begin{aligned}
+\dim(U_1 + U_2) &= k + m + n \\
+&= (k + m) \\
+&\quad + (k + n) - k,
+\end{aligned}
+$$
+
+and this is the formula.
+
+*The list spans the sum.* Its span is a subspace that contains $U_1$ and $U_2,$ and so it contains $U_1 + U_2$ by [](post:linear-algebra-2#proposition-sum-is-smallest). Conversely, all vectors of the list lie in $U_1 + U_2.$
+
+*The list is linearly independent.* Let $w + u + v = 0,$ where $w$ is a linear combination of the $w_i,$ $u$ is one of the $u_i,$ and $v$ is one of the $v_i.$ Then $v = -w - u.$ The left-hand side lies in $U_2$ and the right-hand side lies in $U_1,$ and so $v \in U_1 \cap U_2.$ Hence $v$ is also a linear combination of the $w_i.$ But $w_1, \ldots, w_k, v_1, \ldots, v_n$ is linearly independent. So all coefficients in $v$ are $0,$ and $v = 0.$ Now $w + u = 0.$ Since $w_1, \ldots, w_k, u_1, \ldots, u_m$ is linearly independent, all other coefficients are $0,$ too.
+:::
+
+:::example{#example-two-planes title="Two planes"}
+Let $U_1$ and $U_2$ be two different planes through the origin in $\mathbb{R}^3.$ Then $U_1 + U_2$ is larger than $U_1,$ and so its dimension is $3.$ The formula gives
+
+$$
+\dim(U_1 \cap U_2) = 2 + 2 - 3 = 1.
+$$
+
+So two different planes through the origin always meet in a line.
+
+In a space of dimension four there is more room. In $\mathbb{R}^4,$ let
+
+$$
+\begin{aligned}
+U &= \{(x_1, x_2, 0, 0)\}, \\
+W &= \{(0, 0, x_3, x_4)\}.
+\end{aligned}
+$$
+
+These are two planes, and they only have the zero vector in common!
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoPlanesInFourDimensionsStill.src} />
+  <img
+    src={twoPlanesInFourDimensions.src}
+    alt="Two systems of axes next to each other, one for the first two numbers and one for the last two. First only the left arrow moves, then only the right arrow moves, and in between both are zero"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two planes that meet in a single point.*
+
+We cannot see four dimensions, but we can draw the first two numbers of a vector on the left and the last two on the right. In $U,$ only the left arrow moves. In $W,$ only the right one does. A vector that lies in both planes cannot move at all. The formula agrees with this: $2 + 2 - 0 = 4,$ and so $U + W = \mathbb{R}^4.$
+
+The formula looks like the one for finite sets, where $A \cup B$ has $|A| + |B| - |A \cap B|$ elements. For three sets there is a similar formula. But for three subspaces it is wrong, and the reason is our picture from [](post:linear-algebra-2): three different lines through the origin in a plane. Any two of them only have $0$ in common, and so all intersections have dimension $0.$ The formula would give $1 + 1 + 1 = 3,$ but the sum of the three lines is only a plane.
+
+## Direct Sums
+
+We count nothing twice if the sum is direct. This also works for more than two subspaces.
 
 :::proposition{#proposition-dimension-of-a-direct-sum title="Dimension of a direct sum"}
-Suppose $V$ is finite-dimensional and $U_1, \dots, U_m$ are subspaces of $V$. Then
+Let $U_1, \ldots, U_m$ be finite-dimensional subspaces of $V.$ Then
 
 $$
-\dim(U_1 + \dots + U_m) \leq \dim U_1 + \dots + \dim U_m,
+\begin{aligned}
+&\dim(U_1 + \ldots + U_m) \\
+&\quad \leq \dim U_1 + \ldots + \dim U_m,
+\end{aligned}
 $$
 
-with equality if and only if the sum is direct.
+and the two sides are equal if and only if the sum is direct.
 :::
 
 :::proof
-Choose a basis of each $U_j$, and concatenate them into one list $L$. Its length is $\dim U_1 + \dots + \dim U_m$. It spans $U_1 + \dots + U_m$, since its span contains every $U_j$. So the inequality holds, since a spanning list can be reduced to a basis.
+We choose a basis of each $U_j$ and put them together into one long list. Its length $d$ is the right-hand side. Its span is a subspace that contains every $U_j,$ and so the list spans $U_1 + \ldots + U_m.$ By [](post:linear-algebra-4#theorem-every-spanning-list-contains-a-basis), it contains a basis of the sum. This shows the inequality. By [](#proposition-right-length), the two sides are equal if and only if the long list is linearly independent.
 
-Equality holds if and only if $L$ is a basis of the sum, that is, if and only if $L$ is linearly independent. A linear combination of $L$ that equals $0$ can be grouped as $u_1 + \dots + u_m = 0$, where $u_j \in U_j$ is the part coming from the basis of $U_j$. Since each of these bases is independent, $u_j = 0$ exactly when all of its coefficients are $0$. So $L$ is independent if and only if $0$ has only the trivial decomposition, which by the criterion in [](post:linear-algebra-2) means the sum is direct.
+It remains to show that the long list is linearly independent if and only if the sum is direct. A linear combination of the long list has the form $u_1 + \ldots + u_m,$ where $u_j$ is a linear combination of the basis of $U_j.$ Moreover, $u_j = 0$ if and only if all coefficients in $u_j$ are $0.$ So the long list is linearly independent if and only if $u_1 + \ldots + u_m = 0$ with $u_j \in U_j$ is only possible for $u_1 = \ldots = u_m = 0.$ By [](post:linear-algebra-2#proposition-condition-for-a-direct-sum), this means that the sum is direct.
 :::
 
-For two subspaces, this agrees with the dimension formula: $U_1 + U_2$ is direct if and only if $\dim(U_1 \cap U_2) = 0$, that is, $U_1 \cap U_2 = \{0\}$, as we saw in [](post:linear-algebra-2).
-
-:::corollary{title="Complements have complementary dimension"}
-If $V = U \oplus W$ is finite-dimensional, then $\dim W = \dim V - \dim U$.
+:::corollary{#corollary-dimension-of-a-complement title="Dimension of a complement"}
+Let $V$ be finite-dimensional with $V = U \oplus W.$ Then $\dim W = \dim V - \dim U.$
 :::
 
-So, for example, every complement of a plane in $\mathbb{R}^3$ is a line through the origin not lying in the plane.
+:::proof
+By [](#proposition-dimension-of-a-direct-sum) we have $\dim V = \dim U + \dim W.$
+:::
 
-## Infinite-Dimensional Spaces
+A subspace can have many different complements, but all of them have the same dimension.
 
-In an infinite-dimensional space, any two bases have the same cardinality. The proof needs a little cardinal arithmetic. The common cardinality is the **dimension**, so $\dim \mathcal{P}(\mathbb{F})$ is countably infinite, while $\dim_{\mathbb{Q}} \mathbb{R}$ is the cardinality of $\mathbb{R}$ itself. We won't need this in the rest of the series.
+## What An Equation Does
 
-## What's Next
+In space, one linear equation gives a plane, two of them usually give a line, and three of them usually leave only a point.
 
-This finishes the first chapter, on the structure of vector spaces. In [](post:linear-algebra-6) we start the second chapter: **linear maps** between vector spaces, the maps that respect addition and scalar multiplication.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={eachEquationTakesOneDimensionStill.src} />
+  <img
+    src={eachEquationTakesOneDimension.src}
+    alt="A cube becomes a plane, the plane becomes a line, and the line becomes a point. Next to it, a list shows the number of equations and the dimension"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Each new equation takes away one dimension.*
+
+:::proposition{#proposition-one-equation title="One equation"}
+Let $a_1, \ldots, a_n \in \mathbb{F},$ and assume that they are not all $0.$ Then the solutions of
+
+$$
+a_1 x_1 + \ldots + a_n x_n = 0
+$$
+
+form a subspace of $\mathbb{F}^n$ of dimension $n - 1.$
+:::
+
+:::proof
+Let $U$ be the set of solutions. It is a subspace by [](post:linear-algebra-2#example-linear-equation). Let $a_k \neq 0.$ For $j \neq k$ let
+
+$$
+v_j = e_j - \frac{a_j}{a_k} e_k.
+$$
+
+Then $v_j \in U,$ because $a_j - \frac{a_j}{a_k} a_k = 0.$ We show that these $n - 1$ vectors form a basis of $U.$
+
+Let $x \in U,$ and let $y$ be the vector $x$ minus the sum of all $x_j v_j$ with $j \neq k.$ Then $y \in U,$ and $y_j = 0$ for all $j \neq k.$ So the equation for $y$ is $a_k y_k = 0,$ and since $a_k \neq 0,$ we get $y = 0.$ Hence the vectors $v_j$ span $U.$
+
+If a linear combination of the vectors $v_j$ with the coefficients $c_j$ is $0,$ then its entry in the place $j$ is $c_j,$ and so $c_j = 0$ for all $j \neq k.$ Hence the list is linearly independent.
+:::
+
+If we have several equations, then each of them takes away at most one dimension.
+
+:::theorem{#theorem-several-equations title="Several equations"}
+Consider $m$ equations
+
+$$
+\begin{aligned}
+a_{11} x_1 + \ldots + a_{1n} x_n &= 0, \\
+&\;\;\vdots \\
+a_{m1} x_1 + \ldots + a_{mn} x_n &= 0
+\end{aligned}
+$$
+
+with coefficients in $\mathbb{F}.$ The dimension of the space of solutions in $\mathbb{F}^n$ is at least $n - m.$ In particular, if there are more unknowns than equations, then there is a solution that is not $0.$
+:::
+
+:::proof
+Let $S_i$ be the space of all $x \in \mathbb{F}^n$ that satisfy the first $i$ equations, and $S_0 = \mathbb{F}^n.$ We show that $\dim S_i \geq n - i$ for $i = 0, \ldots, m.$ For $i = 0$ we have $\dim S_0 = n.$
+
+Assume that it holds for some $i < m.$ Let $H$ be the space of solutions of equation $i + 1$ alone. Then $S_{i+1} = S_i \cap H.$ By [](#proposition-one-equation), $\dim H \geq n - 1.$ (If all coefficients are $0,$ then $H = \mathbb{F}^n.$) Since $S_i + H$ is a subspace of $\mathbb{F}^n,$ its dimension is at most $n.$ So [](#theorem-dimension-of-a-sum) gives
+
+$$
+\begin{aligned}
+\dim S_{i+1} &= \dim S_i + \dim H \\
+&\quad - \dim(S_i + H) \\
+&\geq (n - i) + (n - 1) - n \\
+&= n - (i + 1).
+\end{aligned}
+$$
+
+For $i = m$ this is the claim. If $n > m,$ then the dimension is at least $1,$ and so there is a solution that is not $0.$
+:::
+
+The dimension can be larger than $n - m,$ because some equations may be superfluous. For example, the second equation could be two times the first one. How do we find out how many equations really count? This number is called the *rank*, and it will be one of the main characters in the next chapter.
+
+:::example{#example-curve-through-points title="A curve through nine points"}
+Here is an application without any calculation. A polynomial in two variables of degree at most three has the form
+
+$$
+\begin{aligned}
+&a_1 + a_2 x + a_3 y + a_4 x^2 + a_5 xy \\
+&\quad + a_6 y^2 + a_7 x^3 + a_8 x^2 y \\
+&\quad + a_9 xy^2 + a_{10} y^3.
+\end{aligned}
+$$
+
+It has ten coefficients. We choose any nine points in the plane. That the polynomial is $0$ at a given point is a linear equation for the coefficients. So we have nine equations and ten unknowns, and there is a solution that is not $0.$ Hence for any nine points, there is a curve of degree at most three through all of them.
+:::
+
+## Infinite Dimension
+
+In [](post:linear-algebra-3) we called a space infinite-dimensional if no list spans it. Then we write $\dim V = \infty.$ We have to be careful with such spaces, because some of our results become false.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onePlaceStaysEmptyStill.src} />
+  <img
+    src={onePlaceStaysEmpty.src}
+    alt="A row with the powers 1, x, x squared and so on. Each of them moves one place to the right into a second row, and there the first place stays empty"
+    width="720"
+    height="278"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The whole basis moves by one place.*
+
+:::example{#example-infinite-dimension title="A smaller space of the same size"}
+Let $U \subseteq \mathcal{P}(\mathbb{F})$ be the subspace of all polynomials without a constant term. If we multiply the basis $1, x, x^2, \ldots$ of $\mathcal{P}(\mathbb{F})$ by $x,$ then we get the basis $x, x^2, x^3, \ldots$ of $U.$ So both spaces have infinite dimension, and their bases even fit together one to one. But $U \neq \mathcal{P}(\mathbb{F}).$ So the second part of [](#proposition-dimension-of-a-subspace) is wrong here.
+:::
+
+(One can also compare infinite bases. It is true that any two bases of a vector space have the same cardinality, but we will not need this.)
+
+## Summary
+
+- All bases of a finite-dimensional space have the same length, and this is its dimension.
+- Over a field with $q$ elements, a space of dimension $n$ has $q^n$ vectors. So the number of elements of a finite field is a power of a prime number.
+- If a list has the right length, then it is a basis as soon as it is linearly independent, and also as soon as it spans the space.
+- A subspace has at most the dimension of the whole space. If the dimensions are equal, then the spaces are equal.
+- We have $\dim(U_1 + U_2) = \dim U_1 + \dim U_2 - \dim(U_1 \cap U_2).$ In a direct sum, the dimensions are added.
+- Each linear equation takes away at most one dimension. With more unknowns than equations, there is always a solution that is not $0.$
+
+## Outlook
+
+This is the end of the first chapter. We know now what a vector space is, and that a single number tells us how large it is. But so far, nothing has happened in our spaces. In the second chapter we set them in motion. We study maps that respect addition and scaling, such as rotations, reflections and projections. In [](post:linear-algebra-6) we meet these *linear maps*, and we see that a basis is enough to know everything about them.
 
 ## Exercises
 
-1. Find the dimension of $\{p \in \mathcal{P}_4(\mathbb{F}) : p(2) = p(5) = 0\}$, and find a basis of it.
-2. Find the dimension of $\{x \in \mathbb{F}^5 : x_1 + x_2 + x_3 + x_4 + x_5 = 0\}$.
-3. Suppose $U$ and $W$ are subspaces of $\mathbb{R}^8$ with $\dim U = 3$, $\dim W = 5$ and $U + W = \mathbb{R}^8$. Show that $\mathbb{R}^8 = U \oplus W$.
-4. Show that the symmetric $n \times n$ matrices form a subspace of dimension $\tfrac{n(n + 1)}{2}$, and the matrices of trace zero a subspace of dimension $n^2 - 1$.
-5. For which primes $p$ is $(1, 2), (3, 4)$ a basis of $\mathbb{F}_p^2$?
-6. Suppose $\dim V = n$ and $U_1, \dots, U_m$ are subspaces with $\dim U_1 + \dots + \dim U_m > (m - 1) n$. Show that $U_1 \cap \dots \cap U_m \neq \{0\}$. *Hint:* start with $m = 2$.
-7. Prove the subspace classification for $\mathbb{R}^2$ in detail.
-8. Suppose $\dim V = n$ and $U$ is a subspace with $\dim U = n - 1$ (a **hyperplane**). Show that every vector $v \notin U$ satisfies $V = U \oplus \operatorname{span}(v)$.
+:::exercise
+Find the dimension of the space of all $p \in \mathcal{P}_4(\mathbb{F})$ with $p(0) = p(1) = 0,$ and find a basis of it.
+:::
+
+:::exercise
+Find the dimensions of the space of the symmetric matrices and of the space of the skew-symmetric matrices in $M_n(\mathbb{R}).$ Check that their sum is $n^2.$ Why must this be so?
+:::
+
+:::exercise
+For which prime numbers $p$ is $(1, 2), (3, 4)$ a basis of $\mathbb{F}_p^2?$
+:::
+
+:::exercise
+Let $U$ and $W$ be subspaces of $\mathbb{R}^8$ with $\dim U = 3,$ $\dim W = 5$ and $U + W = \mathbb{R}^8.$ Show that $\mathbb{R}^8 = U \oplus W.$
+:::
+
+:::exercise
+Let $U$ and $W$ be subspaces of dimension $5$ of $\mathbb{R}^9.$ Show that $U \cap W \neq \{0\}.$
+:::
+
+:::exercise
+Let $\dim V = n,$ and let $U$ be a subspace of dimension $n - 1.$ Show that $V = U \oplus \operatorname{span}(v)$ for every $v \in V$ with $v \notin U.$
+:::
+
+:::exercise
+Let $U_0 \subseteq U_1 \subseteq \ldots \subseteq U_k$ be subspaces of $V$ that are all different, and let $\dim V = n.$ Show that $k \leq n.$ When is $k = n$ possible?
+:::
+
+:::exercise
+Let $V$ be a vector space over $\mathbb{C}$ with $\dim_{\mathbb{C}} V = n.$ What is $\dim_{\mathbb{R}} V?$
+:::
+
+:::exercise
+Show that for any five points in the plane, there is a curve of degree at most two through all of them. How many points can you choose for degree four?
+:::
+
+:::exercise
+How many subspaces of dimension $1$ does $\mathbb{F}_p^2$ have? And $\mathbb{F}_p^n?$ (*Hint:* how many vectors that are not $0$ lie on each line?)
+:::
+
+:::exercise
+On the set $\{0, 1, t, t + 1\}$ we add as in $\mathcal{P}_1(\mathbb{F}_2),$ and we multiply with the additional rule $t^2 = t + 1.$ Write down the table for the multiplication, and check that every element except $0$ has an inverse. So this is a field with four elements.
+:::
+
+## References
+
+- <span id="axl24">[Axl24]</span> S. Axler, *Linear Algebra Done Right*, 4th edition, Springer, 2024.
+- <span id="fis19">[FIS19]</span> S. H. Friedberg, A. J. Insel and L. E. Spence, *Linear Algebra*, 5th edition, Pearson, 2019.
