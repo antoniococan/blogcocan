@@ -1,0 +1,553 @@
+---
+title: "C++ Programming - 31"
+subtitle: "Debugging and Testing"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-31T20:40:00+02:00
+description: "Finding bugs in C++: a program that stands still, a guard called assert, and tests that watch over every change."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import threeNetsForTheBugs from "./cpp-31-figures/three-nets-for-the-bugs-moving.svg";
+import threeNetsForTheBugsStill from "./cpp-31-figures/three-nets-for-the-bugs.svg";
+import cutTheWayInHalf from "./cpp-31-figures/cut-the-way-in-half-moving.svg";
+import cutTheWayInHalfStill from "./cpp-31-figures/cut-the-way-in-half.svg";
+import timeStandsStill from "./cpp-31-figures/time-stands-still-moving.svg";
+import timeStandsStillStill from "./cpp-31-figures/time-stands-still.svg";
+import aGuardWhileWeBuild from "./cpp-31-figures/a-guard-while-we-build-moving.svg";
+import aGuardWhileWeBuildStill from "./cpp-31-figures/a-guard-while-we-build.svg";
+import afterEveryChange from "./cpp-31-figures/after-every-change-moving.svg";
+import afterEveryChangeStill from "./cpp-31-figures/after-every-change.svg";
+import bugsLiveAtTheBorders from "./cpp-31-figures/bugs-live-at-the-borders-moving.svg";
+import bugsLiveAtTheBordersStill from "./cpp-31-figures/bugs-live-at-the-borders.svg";
+import itNeverComesBack from "./cpp-31-figures/it-never-comes-back-moving.svg";
+import itNeverComesBackStill from "./cpp-31-figures/it-never-comes-back.svg";
+
+## Introduction
+
+On 9 September 1947, a large computer at Harvard University didn't work. The engineers searched for the reason and found a moth between the contacts. They taped it into their logbook and wrote next to it: "First actual case of bug being found."
+
+It was a joke, because engineers had already called their problems *bugs* for a long time. But since then, everybody has known the word. A *bug* is a mistake in a program, and looking for it is called *debugging*.
+
+In [](post:cpp-30) we learned how to deal with problems that come from outside. Now we look at our own mistakes. We all make them, every day, and this is nothing to be ashamed of. The question is only how quickly we find them, and how we make sure that they don't come back.
+
+## Three Nets
+
+Some bugs are found by themselves, if we let our tools help us:
+
+- **The compiler** finds typing errors and wrong types. With `-Wall -Wextra -Wpedantic` it also warns us about many things that look suspicious. Take every warning seriously!
+- **The sanitizers** find forbidden things while the program is running. We know the address sanitizer from [](post:cpp-13). It has a brother that looks for other kinds of undefined behaviour, for example numbers that become too large.
+- **Our tests** find everything else: a program that runs without any complaint and still gives the wrong answer.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeNetsForTheBugsStill.src} />
+  <img
+    src={threeNetsForTheBugs.src}
+    alt="Three moths fly to the right. The first one is caught by the compiler, the second one by the sanitizer and the third one by our tests. Nothing reaches the player"
+    width={threeNetsForTheBugs.width}
+    height={threeNetsForTheBugs.height}
+  />
+</picture>
+
+*Figure. What gets through all the nets is found by the player.*
+
+The brother is called `-fsanitize=undefined`, and we can switch on both at once:
+
+```bash
+g++ -std=c++23 -g -fsanitize=address,undefined -o main main.cpp
+```
+
+Let's look at a treasure that is too large for an `int`:
+
+```cpp
+int gold {2'000'000'000};
+gold += 1'000'000'000;
+std::println("{}", gold);
+```
+
+```text
+main.cpp:6:10: runtime error: signed integer overflow: 2000000000 + 1000000000
+cannot be represented in type 'int'
+-1294967296
+```
+
+Without the sanitizer, we would only see the strange negative number, and we would wonder where our gold has gone.
+
+## Think Before You Change Something
+
+And if no tool complains, but the result is wrong? Many beginners now change something at random, try it, change something else, and so on. Sometimes the bug really disappears. But nobody knows why, and often there are two new ones.
+
+It's better to work like a detective:
+
+1. **Make it happen again.** Find an input with which the bug appears *every time*, and make it as small as possible.
+2. **Say what you expect.** "The hero should have 100 health, but he has 25."
+3. **Find the place.** At which point is everything still right, and at which point is it wrong?
+4. **Understand it.** Can you explain why exactly 25 comes out? If not, you haven't found it yet.
+5. **Repair it,** and check with the input from the first step.
+
+For the third step, there is a trick that we know from the binary search. Look at the *middle* of the way. If everything is still right there, the bug comes later. If it's already wrong, the bug comes earlier. With each question, half of the program is no longer suspicious.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={cutTheWayInHalfStill.src} />
+  <img
+    src={cutTheWayInHalf.src}
+    alt="A program with eight steps and a bug in step 6. After step 4 everything is still right, after step 6 it is wrong, and after step 5 it is still right"
+    width={cutTheWayInHalf.width}
+    height={cutTheWayInHalf.height}
+  />
+</picture>
+
+*Figure. The search always continues in the half with the bug.*
+
+The simplest tool for this is `std::println`. Print the important variables at a few places and compare them with what you expect. This is nothing to be ashamed of either, and experienced programmers do it, too.
+
+And here is another trick that sounds silly and works surprisingly often: explain your program to somebody, line by line. It doesn't matter if the other one understands anything. Many programmers have a rubber duck on their desk for this.
+
+## The Debugger
+
+Here is a program with a bug. A hero with 90 health drinks two potions, one with 20 and one with 5. He can't have more than 100. What do we expect? After the first one, he should have 100, and after the second one still 100.
+
+```cpp file="main.cpp"
+#include <print>
+#include <vector>
+
+int drinkAll(int health, const std::vector<int> &potions)
+{
+    for (int potion : potions)
+    {
+        health += potion;
+        if (health > 100)
+        {
+            health = potion;
+        }
+    }
+
+    return health;
+}
+
+int main()
+{
+    const std::vector<int> potions {20, 5};
+
+    std::println("The hero has {} health.", drinkAll(90, potions));
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+The hero has 25 health.
+```
+
+Perhaps you have already seen it. But let's pretend that we haven't, and use a *debugger*. This is a program that runs another program and can stop it at any place. While it stands still, we can walk around and look into all the variables.
+
+On Linux, the debugger is usually `gdb`, and on a Mac it is `lldb`. First we have to compile with `-g`. Then the names of our variables and the line numbers stay in the program. (With CMake, this is the build type `Debug` from [](post:cpp-29).)
+
+```bash
+g++ -std=c++23 -g -o main main.cpp
+gdb ./main
+```
+
+Now we can type commands. We set a *breakpoint* at our function and start the program:
+
+```text
+(gdb) break drinkAll
+(gdb) run
+Breakpoint 1, drinkAll (health=90, ...) at main.cpp:5
+(gdb) next
+6           for (int potion : potions)
+(gdb) next
+8               health += potion;
+(gdb) next
+9               if (health > 100)
+(gdb) print health
+$1 = 110
+(gdb) next
+11                  health = potion;
+(gdb) next
+6           for (int potion : potions)
+(gdb) print health
+$2 = 20
+```
+
+There it is! In line 9, the health is 110, and this is still fine. After line 11, it's 20. It should have been 100. We wanted to write `health = 100;`, and we wrote `health = potion;`.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={timeStandsStillStill.src} />
+  <img
+    src={timeStandsStill.src}
+    alt="An arrow moves through the lines of the function. Next to it are the values: health is 90, then 110, and suddenly 20"
+    width={timeStandsStill.width}
+    height={timeStandsStill.height}
+  />
+</picture>
+
+*Figure. After one line, the health is wrong.*
+
+The debugger always shows the line that comes *next*. It hasn't been executed yet.
+
+These are the most important commands:
+
+| `gdb` | `lldb` | What it does |
+|:--|:--|:--|
+| `break drinkAll` | `b drinkAll` | stop at this function |
+| `break main.cpp:9` | `b main.cpp:9` | stop at this line |
+| `run` | `run` | start the program |
+| `next` | `next` | go to the next line |
+| `step` | `step` | go *into* the function that is called there |
+| `finish` | `finish` | run to the end of the current function |
+| `print health` | `print health` | show a variable |
+| `continue` | `continue` | go on until the next breakpoint |
+| `bt` | `bt` | show who has called whom |
+| `quit` | `quit` | stop |
+
+You don't have to type all this. Every large editor, such as Visual Studio Code, CLion or Xcode, has a debugger with buttons. You click next to a line, and there is your breakpoint. But behind the buttons, there are the same commands.
+
+### Only If Something Is Strange
+
+What if the loop runs a thousand times, and the bug appears only at the end? Then we don't want to stop every time. We can give a condition:
+
+```text
+(gdb) break main.cpp:9 if health > 100
+```
+
+Now the program runs until the health is really larger than 100, and only then it stops.
+
+### Who Was It?
+
+A program is stopped by an exception, and we only read `std::out_of_range`. But where did it happen? We start the program in the debugger with `run`. It stops at the place of the accident, and with `bt` (for *backtrace*) we see all the functions that are running at this moment:
+
+```text
+#11 std::vector<int, std::allocator<int> >::at (__n=3) at stl_vector.h:1201
+#12 scoreOf (scores=std::vector of length 3, player=3) at main.cpp:6
+#13 main () at main.cpp:12
+```
+
+We read it from top to bottom and look for the first line that mentions one of *our* files. Here it's `main.cpp:6`. A vector of length 3 was asked for the player with the index 3, and we have found our bug.
+
+## This Can Never Happen
+
+In many places, we silently assume something. In this function, for example, we assume that `count` isn't 0:
+
+```cpp
+#include <cassert>
+
+int average(int total, int count)
+{
+    assert(count > 0);
+
+    return total / count;
+}
+```
+
+`assert` from the header `<cassert>` writes this down so that the computer checks it. If the condition is false, the program is stopped at once:
+
+```text
+main: main.cpp:6: int average(int, int): Assertion `count > 0' failed.
+```
+
+This is a good thing! The program doesn't continue with nonsense, and we get the exact place.
+
+But isn't this the same as an exception? No:
+
+- An **exception** is for something that can really happen, even in a perfect program: the player types nonsense, the disk is full.
+- An **assert** is for something that can *never* happen if our program is right. If it does happen, we have made a mistake, and nobody should catch it. We should repair it.
+
+And there is one more difference. In Part 29 we saw the option `-DNDEBUG` in the build type `Release`. It switches off all the `assert`s, so that the finished program doesn't lose any time.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aGuardWhileWeBuildStill.src} />
+  <img
+    src={aGuardWhileWeBuild.src}
+    alt="In the Debug build, a guard stops the value count equals 0. In the Release build, the guard is not there, and the value passes"
+    width={aGuardWhileWeBuild.width}
+    height={aGuardWhileWeBuild.height}
+  />
+</picture>
+
+*Figure. An assert only watches in the Debug build.*
+
+> ⚠️ Never do anything important inside an `assert`. With `assert(loadGame());`, the finished program would never load the game!
+
+## Programs That Test Programs
+
+After each change, we start our game and try whether it still works. But we can't try everything each time. And this is boring work. So let's leave it to the computer!
+
+A *test* is a small program that calls one of our functions and compares the result with what we expect. We could write it with a few `if`s. But there are libraries that make it more comfortable. One of them is [doctest](https://github.com/doctest/doctest), and thanks to CMake, we only need a few lines to get it.
+
+We take the dragon game from Part 29 and add a folder `tests`. At the end of the recipe we write:
+
+```cmake file="CMakeLists.txt"
+# The tests
+include(FetchContent)
+FetchContent_Declare(doctest
+    GIT_REPOSITORY https://github.com/doctest/doctest.git
+    GIT_TAG v2.5.3
+)
+FetchContent_MakeAvailable(doctest)
+
+enable_testing()
+add_executable(tests tests/battle_test.cpp)
+target_link_libraries(tests PRIVATE engine doctest::doctest)
+add_test(NAME battle COMMAND tests)
+```
+
+Here we see how good it was to put the rules of the game into a library. The tests are simply a third program that uses the same `engine`.
+
+Now we write our first test. In our game, a hit needs a roll that is at least as large as the armour:
+
+```cpp
+TEST_CASE("a hit needs at least the armour")
+{
+    CHECK(battle::damageOf(13, 14, 8) == 0);
+    CHECK(battle::damageOf(14, 14, 8) == 8);
+    CHECK(battle::damageOf(19, 14, 8) == 8);
+}
+```
+
+- `TEST_CASE` gets a sentence that says what should be true.
+- `CHECK` gets a comparison. If it's false, the test has failed, but the other tests are still run.
+
+We build everything and start all the tests with a single command. It belongs to CMake:
+
+```bash
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+```text
+1/1 Test #1: battle ...........................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 1
+```
+
+### When A Test Fails
+
+What happens if somebody tidies up `battle.cpp` and accidentally writes `>` in place of `>=`? The game still runs. The hero only misses a little more often, and probably nobody would notice it for weeks. But the test does:
+
+```text
+TEST CASE:  a hit needs at least the armour
+
+tests/battle_test.cpp:10: ERROR:
+  CHECK( battle::damageOf(14, 14, 8) == 8 ) is NOT correct!
+  values: CHECK( 0 == 8 )
+```
+
+We see which rule is broken, in which line the test stands, and that 0 came out where we expected 8.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={afterEveryChangeStill.src} />
+  <img
+    src={afterEveryChange.src}
+    alt="A small change is made in battle.cpp. Then twelve tests are run one after the other, and one of them fails"
+    width={afterEveryChange.width}
+    height={afterEveryChange.height}
+  />
+</picture>
+
+*Figure. One of the tests has noticed it.*
+
+This gives us a wonderful freedom. We can rewrite our code and make it more beautiful or faster, and we know after a few seconds if everything still works.
+
+## What Should We Test?
+
+We can't try all possible inputs. So we have to choose, and there is a simple rule: *bugs live at the borders.* Whether somebody has written `<` or `<=` can only be seen at the exact place where one case changes into the other.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={bugsLiveAtTheBordersStill.src} />
+  <img
+    src={bugsLiveAtTheBorders.src}
+    alt="The numbers from 1 to 20 in three areas: up to 13 there is no damage, from 14 to 19 there are 8, and for 20 there are 16. The numbers 13, 14, 19 and 20 are tested"
+    width={bugsLiveAtTheBorders.width}
+    height={bugsLiveAtTheBorders.height}
+  />
+</picture>
+
+*Figure. The rolls against an armour of 14.*
+
+For each function, ask yourself:
+
+- **What is the normal case?** One or two examples are enough.
+- **Where are the borders?** Test the last value on the one side and the first value on the other.
+- **What is with nothing?** An empty vector, an empty text, the number 0.
+- **What must not work?** For exceptions, there is `CHECK_THROWS_AS`:
+
+```cpp
+TEST_CASE("nobody can share with nobody")
+{
+    CHECK_THROWS_AS(divideLoot(100, 0), std::invalid_argument);
+}
+```
+
+### And What About The Dice?
+
+How do we test something that depends on chance? Look at `damageOf`. It gets the roll as a parameter! The function doesn't roll the die itself, and so we can test it with every number that we like.
+
+If a function is hard to test, then it often does too many things at once. Separate the part that calculates from the part that rolls dice, reads from the keyboard or prints. This makes the program easier to test, and nearly always more beautiful, too.
+
+The die itself can't be tested for a certain result. But we can test what must *always* be true: no number is smaller than 1 or larger than the number of sides.
+
+## It Never Comes Back
+
+One day, somebody writes to us: "I found a bug in your game! The dragon was healed when I hit it." What do we do? The first thought is to repair it at once. But there is a better order:
+
+1. We write a test that shows the bug. It *must* fail. If it doesn't, we haven't understood the bug yet.
+2. We repair the program.
+3. We start all the tests again. Now the new one passes, and none of the others is broken.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={itNeverComesBackStill.src} />
+  <img
+    src={itNeverComesBack.src}
+    alt="First a test for the bug that fails, then the repair, and then the same test again, which now passes"
+    width={itNeverComesBack.width}
+    height={itNeverComesBack.height}
+  />
+</picture>
+
+*Figure. First the test, then the repair.*
+
+The test stays in our project. If the same bug ever creeps in again, we notice it within seconds. So over the years, every bug makes our program a little stronger.
+
+Some people even write *every* test before the function that it tests. This is called *test-driven development*. You have to think about what you want before you think about how to do it.
+
+## Putting Everything Together
+
+Here are the complete tests for the rules of our dragon game:
+
+```cpp file="tests/battle_test.cpp"
+#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
+#include <doctest/doctest.h>
+
+#include "battle.hpp"
+#include "dice.hpp"
+
+TEST_CASE("a hit needs at least the armour")
+{
+    CHECK(battle::damageOf(13, 14, 8) == 0);
+    CHECK(battle::damageOf(14, 14, 8) == 8);
+    CHECK(battle::damageOf(19, 14, 8) == 8);
+}
+
+TEST_CASE("a 20 counts twice and always hits")
+{
+    CHECK(battle::damageOf(20, 14, 8) == 16);
+    CHECK(battle::damageOf(20, 30, 8) == 16);
+}
+
+TEST_CASE("the health never falls below 0")
+{
+    CHECK(battle::healthAfter(30, 6) == 24);
+    CHECK(battle::healthAfter(6, 6) == 0);
+    CHECK(battle::healthAfter(5, 6) == 0);
+}
+
+TEST_CASE("the die shows only allowed numbers")
+{
+    for (int i {0}; i < 1000; ++i)
+    {
+        const int roll {dice::roll(6)};
+        CHECK(roll >= 1);
+        CHECK(roll <= 6);
+    }
+}
+```
+
+The first line tells doctest to write a `main()` for us. It must be in exactly one of the test files. If we start the program directly with `./build/tests`, we get a small report:
+
+```text
+===============================================================================
+[doctest] test cases:    4 |    4 passed | 0 failed | 0 skipped
+[doctest] assertions: 2008 | 2008 passed | 0 failed |
+[doctest] Status: SUCCESS!
+```
+
+Read the four sentences again. Together, they are a description of the rules of our game. And unlike a description on paper, this one can never be out of date without us noticing.
+
+## A Few Things To Remember
+
+- Read the first error message and every warning. The answer is often already there.
+- Make the bug happen again before you change anything.
+- Cut the way in half until you have found the place.
+- Compile with `-g` for the debugger, and use the sanitizers while you are developing.
+- An `assert` is for our own mistakes, and an exception is for problems from outside.
+- Test at the borders.
+- First write a test for the bug, and then repair it.
+- A test can show that there is a bug. It can never prove that there is none.
+
+## Summary
+
+In this article, we learned how to find mistakes and keep them away:
+
+- The compiler, the sanitizers and our tests are three nets for bugs.
+- With a debugger, we stop the program and look into its variables.
+- A backtrace shows who has called whom.
+- `assert` checks what should always be true, but only in the `Debug` build.
+- With doctest and `ctest`, we test our whole project with one command.
+- A bug with a test never comes back unnoticed.
+
+## Outlook
+
+Our game now has rules that are tested and errors that are caught. But when we close it, everything is forgotten: the gold, the level, the name of the hero. In the next part, we write to *files* and read from them. We save the game, load it again, and are prepared for somebody who has changed the file in the meantime.
+
+## Exercises
+
+:::exercise
+Type in the program with the potions and find the bug with the debugger on your own computer. Then set a breakpoint that stops only if `health > 100`.
+:::
+
+:::exercise
+This function should count how many scores are above the average. For the scores 1, 3, 3 and 5 it gives 3, but only the 5 is above the average. Find out why, with the debugger or with `std::println`.
+
+```cpp
+int aboveAverage(const std::vector<int> &scores)
+{
+    int total {0};
+    for (int score : scores)
+    {
+        total += score;
+    }
+    const int average {total / static_cast<int>(scores.size())};
+
+    int count {0};
+    for (int score : scores)
+    {
+        if (score >= average)
+        {
+            ++count;
+        }
+    }
+
+    return count;
+}
+```
+:::
+
+:::exercise
+`assert` or exception? (a) A function gets an index that our own loop has calculated. (b) The player gives his hero an empty name. (c) A saved game is damaged. (d) After sorting, the first element must not be larger than the last one.
+:::
+
+:::exercise
+Write tests for the function `toNumber` from Part 30. Which texts do you try? Think of the borders, of empty texts, and of very large numbers.
+:::
+
+:::exercise
+Somebody calls `battle::healthAfter(30, -5)`. What comes out, and what should come out? Decide on a rule, write a test that fails, and then change the function.
+:::
+
+:::exercise
+Write a function that says if a year is a leap year, but write the tests *first*. Which years do you need at least? (*Hint:* 2024, 2025, 1900 and 2000.)
+:::
+
+:::exercise
+Take one of your older programs and compile it with `-fsanitize=address,undefined`. Does the sanitizer find something?
+:::
+
+:::exercise
+A test calls `dice::roll(6)` a thousand times, and nothing is ever smaller than 1 or larger than 6. Could the die still be broken? What else could you test, and why is it difficult to write a test that never fails by accident?
+:::
