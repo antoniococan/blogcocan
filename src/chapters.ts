@@ -117,6 +117,7 @@ export const chapters: Record<string, Chapter[]> = {
     {
       title: "Newton’s Laws",
       description: "What is a force, and what does it do?",
+      from: "classical-mechanics-1",
     },
     {
       title: "What Is Conserved?",

@@ -1,0 +1,656 @@
+---
+title: "Classical Mechanics - 1"
+subtitle: "Motion"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-31T14:40:00+02:00
+description: "Curves in space, velocity and acceleration: how to describe a motion before we ask for its reason."
+tags:
+  - physics
+  - classical-mechanics
+featured: false
+draft: false
+---
+
+import aFlyInARoom from "./classical-mechanics-1-figures/a-fly-in-a-room-moving.svg";
+import aFlyInARoomStill from "./classical-mechanics-1-figures/a-fly-in-a-room.svg";
+import theSamePathTwoMotions from "./classical-mechanics-1-figures/the-same-path-two-motions-moving.svg";
+import theSamePathTwoMotionsStill from "./classical-mechanics-1-figures/the-same-path-two-motions.svg";
+import fromAChordToTheVelocity from "./classical-mechanics-1-figures/from-a-chord-to-the-velocity-moving.svg";
+import fromAChordToTheVelocityStill from "./classical-mechanics-1-figures/from-a-chord-to-the-velocity.svg";
+import theVelocityOfTheVelocity from "./classical-mechanics-1-figures/the-velocity-of-the-velocity-moving.svg";
+import theVelocityOfTheVelocityStill from "./classical-mechanics-1-figures/the-velocity-of-the-velocity.svg";
+import twoMotionsInOne from "./classical-mechanics-1-figures/two-motions-in-one-moving.svg";
+import twoMotionsInOneStill from "./classical-mechanics-1-figures/two-motions-in-one.svg";
+import theBestAngle from "./classical-mechanics-1-figures/the-best-angle-moving.svg";
+import theBestAngleStill from "./classical-mechanics-1-figures/the-best-angle.svg";
+import alongTheRoadAndAcross from "./classical-mechanics-1-figures/along-the-road-and-across-moving.svg";
+import alongTheRoadAndAcrossStill from "./classical-mechanics-1-figures/along-the-road-and-across.svg";
+import aroundACircle from "./classical-mechanics-1-figures/around-a-circle-moving.svg";
+import aroundACircleStill from "./classical-mechanics-1-figures/around-a-circle.svg";
+import theBestCircle from "./classical-mechanics-1-figures/the-best-circle-moving.svg";
+import theBestCircleStill from "./classical-mechanics-1-figures/the-best-circle.svg";
+import upTheSpiralStaircase from "./classical-mechanics-1-figures/up-the-spiral-staircase-moving.svg";
+import upTheSpiralStaircaseStill from "./classical-mechanics-1-figures/up-the-spiral-staircase.svg";
+import aBallInATrain from "./classical-mechanics-1-figures/a-ball-in-a-train-moving.svg";
+import aBallInATrainStill from "./classical-mechanics-1-figures/a-ball-in-a-train.svg";
+
+## Introduction
+
+A fly buzzes around in a room. How can we describe what it does? We could take a photo, but then we only know one moment. We could draw its path on paper, but then we do not know when it was where, and how fast it was.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aFlyInARoomStill.src} />
+  <img
+    src={aFlyInARoom.src}
+    alt="A room drawn as a box with three axes. A point flies along a closed curve, and lines show its three coordinates"
+    width="720"
+    height="298"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The position of a fly has three coordinates.*
+
+Before we ask *why* something moves, we need a language that tells us *how* it moves. This language is the topic of this post. In physics, it is called *kinematics*. We do the following:
+
+- We describe a motion by a curve in space, and we define its velocity and its acceleration as vectors.
+- We show that the acceleration, together with the position and the velocity at the beginning, determines the whole motion.
+- We split the acceleration into two parts. One changes the speed, and the other one changes the direction.
+- We calculate the acceleration of a motion around a circle.
+- We compare what two different observers see.
+
+In this series, we also meet statements that do not appear in a mathematics book. A box with the name *Experiment* tells us what somebody has measured. A box with the name *Law* contains a conjecture about nature that has passed many tests. We use the laws as our axioms, and what we prove from them is a *Theorem*. In this post, there is no law and no experiment at all. Everything is mathematics, and we only need to know derivatives, integrals and vectors.
+
+The topic of this post is covered at the beginning of [[Sha19]](#sha19) and in Chapter 1 of [[Tay05]](#tay05). A short and more mathematical version is in Chapter 1 of [[Arn89]](#arn89).
+
+## Where and When
+
+To say where something is, we need a point from which we measure, for example a corner of the room. We also need three directions that are perpendicular to each other, a unit of length and a clock. Together, this is called an *observer*. For an observer, every place is a vector $(x_1, x_2, x_3)$ in $\mathbb{R}^3,$ and every moment is a number $t \in \mathbb{R}.$
+
+We measure lengths in *metres* (m) and times in *seconds* (s). For two vectors $u, v \in \mathbb{R}^3,$ we write
+
+$$
+\begin{aligned}
+u \cdot v &= u_1 v_1 + u_2 v_2 + u_3 v_3, \\
+|v| &= \sqrt{v \cdot v}
+\end{aligned}
+$$
+
+for their dot product and for the length of $v.$ They are perpendicular if $u \cdot v = 0.$ We also use the Cauchy-Schwarz inequality $|u \cdot v| \leq |u| |v|.$
+
+A real body has a size, and it can turn and bend. In the beginning, we ignore this and treat it as a single point. This is a good description if the body is small compared to its path. Even the Earth is almost a point if we look at its way around the Sun.
+
+:::definition{#definition-motion title="Motion"}
+Let $I \subset \mathbb{R}$ be an interval. A *motion* is a map
+
+$$
+\begin{aligned}
+x \colon I &\to \mathbb{R}^3, \\
+t &\mapsto (x_1(t), x_2(t), x_3(t))
+\end{aligned}
+$$
+
+whose three coordinates are twice continuously differentiable. The vector $x(t)$ is called the *position* at the time $t,$ and the set $x(I)$ of all positions is called the *path* of the motion.
+:::
+
+Why twice differentiable? We will need two derivatives, and nature seems to need them, too. We will see this when we come to the laws of Newton.
+
+A motion is more than its path. If two people walk along the same road, one of them may walk steadily, while the other one starts slowly and then begins to run.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theSamePathTwoMotionsStill.src} />
+  <img
+    src={theSamePathTwoMotions.src}
+    alt="Two copies of the same wavy path. On the first one the places after each second have equal distances. On the second one they are close together at first and then further and further apart"
+    width="720"
+    height="346"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A motion is more than its path.*
+
+:::example{#example-same-path title="One path, two motions"}
+For $0 \leq t \leq 1,$ let $x(t) = (t, 0, 0)$ and $y(t) = (t^2, 0, 0).$ Both motions have the same path, the segment from $(0, 0, 0)$ to $(1, 0, 0).$ But at the time $t = \frac{1}{2},$ the first one is in the middle, and the second one has only covered a quarter of the way.
+:::
+
+## Velocity
+
+Between the times $t$ and $t + h,$ the position changes by $x(t + h) - x(t).$ If we divide this by $h,$ then we get the average change per second. This is a vector along a chord of the path. Now we let $h$ become smaller and smaller.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fromAChordToTheVelocityStill.src} />
+  <img
+    src={fromAChordToTheVelocity.src}
+    alt="A curve with a fixed point and a second point that comes closer to it. The arrow along the chord turns until it touches the curve"
+    width="720"
+    height="300"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The velocity is a limit.*
+
+:::definition{#definition-velocity title="Velocity and speed"}
+The *velocity* of a motion $x$ at the time $t$ is the vector
+
+$$
+\begin{aligned}
+x'(t) &= \lim_{h \to 0} \frac{x(t + h) - x(t)}{h} \\
+&= (x_1'(t), x_2'(t), x_3'(t)).
+\end{aligned}
+$$
+
+Its length $|x'(t)|$ is called the *speed*.
+:::
+
+The limit can be taken in each coordinate, and this is why we can differentiate each coordinate separately. In everyday life, velocity and speed are the same word. For us, the velocity is a vector and tells us *how fast and in which direction*, and the speed is only a number. Both are measured in metres per second. In many books, the velocity is written as $\dot{x}$ or $v.$
+
+If we know the speed at every moment, then we also know how far we have gone.
+
+:::definition{#definition-distance title="Distance covered"}
+Let $x$ be a motion and let $a \leq b$ be two times in $I.$ The *distance covered* between $a$ and $b$ is
+
+$$
+\int_a^b |x'(t)| \, dt.
+$$
+:::
+
+This is exactly what the meter in a car does: it adds up small steps, each one speed times time. It is not the same as the distance between the two endpoints. If you walk around a lake, then you have covered some kilometres, although in the end you are where you started.
+
+:::proposition{#proposition-straight-is-shortest title="The straight way is the shortest"}
+For every motion $x$ and all times $a \leq b$ in $I$ we have
+
+$$
+|x(b) - x(a)| \leq \int_a^b |x'(t)| \, dt.
+$$
+:::
+
+:::proof
+Let $u = x(b) - x(a).$ If $u = 0,$ then there is nothing to show. In general, we have $u = \int_a^b x'(t) \, dt$ in each coordinate, and so
+
+$$
+\begin{aligned}
+|u|^2 &= u \cdot \int_a^b x'(t) \, dt \\
+&= \int_a^b u \cdot x'(t) \, dt \\
+&\leq |u| \int_a^b |x'(t)| \, dt.
+\end{aligned}
+$$
+
+In the last step we have used the Cauchy-Schwarz inequality. For $u \neq 0$ we divide by $|u|.$
+:::
+
+## Acceleration
+
+The velocity is again a vector that changes with time. We can draw all velocities as arrows that start at the same point. Then their tips move along a new curve, and this new motion has a velocity, too.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theVelocityOfTheVelocityStill.src} />
+  <img
+    src={theVelocityOfTheVelocity.src}
+    alt="On the left a point moves along a closed curve with its velocity as an arrow. On the right the same arrow starts at a fixed point, and its tip moves along another curve. A second arrow at this tip is the acceleration"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The velocity (green) and its own velocity, the acceleration (brown).*
+
+:::definition{#definition-acceleration title="Acceleration"}
+The *acceleration* of a motion $x$ at the time $t$ is the derivative of its velocity,
+
+$$
+x''(t) = (x_1''(t), x_2''(t), x_3''(t)).
+$$
+:::
+
+The acceleration tells us how the velocity changes in one second. So it is measured in metres per second, per second, and we write $\mathrm{m}/\mathrm{s}^2.$
+
+In everyday life, "to accelerate" means "to become faster". Here the word means more. The velocity is a vector, and it also changes if only its direction changes. So there is an acceleration when we start, when we brake, *and* when we go around a corner. We can even feel it: in all three cases, the seat or the seat belt pushes us.
+
+What happens if there is no acceleration at all?
+
+:::proposition{#proposition-uniform-motion title="Motion without acceleration"}
+For a motion $x,$ the following statements are equivalent.
+
+1. $x''(t) = 0$ for all $t.$
+2. The velocity is constant.
+3. There are $p, v \in \mathbb{R}^3$ with $x(t) = p + tv$ for all $t.$
+
+Such a motion is called *uniform*.
+:::
+
+:::proof
+$(1 \Rightarrow 2)$ The derivative of each coordinate of $x'$ is $0,$ and so each coordinate of $x'$ is constant.
+
+$(2 \Rightarrow 3)$ Let $x'(t) = v$ for all $t.$ The derivative of $x(t) - tv$ is $v - v = 0.$ So $x(t) - tv$ is a constant vector $p.$
+
+$(3 \Rightarrow 1)$ We differentiate $p + tv$ twice and get $0.$
+:::
+
+So a body without acceleration stays where it is ($v = 0$), or it moves along a straight line with constant speed, forever.
+
+More generally, we can get the motion back from the acceleration. But the acceleration alone is not enough. We also have to know where the motion begins, and with which velocity.
+
+:::theorem{#theorem-acceleration-determines title="The acceleration determines the motion"}
+Let $I$ be an interval with $0 \in I,$ let $a \colon I \to \mathbb{R}^3$ be continuous, and let $p, v \in \mathbb{R}^3.$ Then there is exactly one motion $x \colon I \to \mathbb{R}^3$ with
+
+$$
+\begin{aligned}
+x''(t) &= a(t) \quad \text{for all } t \in I, \\
+x(0) &= p, \quad x'(0) = v.
+\end{aligned}
+$$
+:::
+
+:::proof
+*There is at most one.* Let $x$ and $y$ be two such motions, and let $z = x - y.$ Then $z'' = 0,$ and so $z'$ is constant. Since $z'(0) = v - v = 0,$ we have $z' = 0.$ So $z$ is constant, too, and since $z(0) = p - p = 0,$ we have $z = 0.$
+
+*There is one.* We define, with integrals in each coordinate,
+
+$$
+\begin{aligned}
+w(t) &= v + \int_0^t a(s) \, ds, \\
+x(t) &= p + \int_0^t w(s) \, ds.
+\end{aligned}
+$$
+
+By the fundamental theorem of calculus, $x' = w$ and $x'' = w' = a.$ Moreover, $x(0) = p$ and $x'(0) = w(0) = v.$
+:::
+
+This theorem is more important than it looks. We have to integrate twice, and so we need *two* pieces of information about the beginning. If we know the acceleration, the position and the velocity now, then we know the whole future, and also the whole past.
+
+The easiest case is a constant acceleration.
+
+:::corollary{#corollary-constant-acceleration title="Constant acceleration"}
+If $x''(t) = a$ for all $t$ with a constant vector $a \in \mathbb{R}^3,$ then
+
+$$
+x(t) = p + tv + \frac{1}{2} t^2 a,
+$$
+
+where $p = x(0)$ and $v = x'(0).$
+:::
+
+:::proof
+The right-hand side has the position $p$ and the velocity $v$ at the time $0,$ and its second derivative is $a.$ By [](#theorem-acceleration-determines), there is only one such motion.
+:::
+
+## A Thrown Ball
+
+If we throw a ball and forget about the air, then it has a constant acceleration. This acceleration points straight down, and its length is about $g = 9.8 \, \mathrm{m}/\mathrm{s}^2.$ We will find the reason in the post about the second law. For now, we simply assume it and see what follows.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoMotionsInOneStill.src} />
+  <img
+    src={twoMotionsInOne.src}
+    alt="A ball flies along a parabola. Its shadow on the ground makes equal steps, and its shadow on a wall goes up and down"
+    width="720"
+    height="306"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The two shadows of a thrown ball.*
+
+Let us use the first coordinate for the direction to the side and the third coordinate for the height. Then the acceleration is $a = (0, 0, -g).$ We throw the ball from the point $(0, 0, 0)$ with the speed $c > 0$ and the angle $\theta$ against the ground, where $0 < \theta < 90°.$ So the velocity at the beginning is $(c\cos\theta, 0, c\sin\theta).$ By [](#corollary-constant-acceleration),
+
+$$
+\begin{aligned}
+x_1(t) &= c\cos(\theta) \, t, \\
+x_2(t) &= 0, \\
+x_3(t) &= c\sin(\theta) \, t - \frac{1}{2} g t^2.
+\end{aligned}
+$$
+
+The three coordinates do not disturb each other. To the side, the ball makes equal steps in equal times. Up and down, it moves as if it were thrown straight up. If we put $t = x_1 / (c\cos\theta)$ into the last line, then the height is a quadratic polynomial in $x_1.$ So the path is a parabola.
+
+How should we throw the ball so that it flies as far as possible?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theBestAngleStill.src} />
+  <img
+    src={theBestAngle.src}
+    alt="Five balls are thrown from the same point with the same speed, but with different angles. The ball with 45 degrees flies furthest"
+    width="720"
+    height="294"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Balls with the angles 20°, 35°, 45°, 55° and 70°.*
+
+:::proposition{#proposition-range title="How far does it fly?"}
+The ball reaches the ground again after the time $\frac{2c\sin\theta}{g}$ and at the distance
+
+$$
+\frac{c^2 \sin(2\theta)}{g}.
+$$
+
+For a given speed $c,$ this is largest for $\theta = 45°.$
+:::
+
+:::proof
+We have $x_3(t) = t\left(c\sin(\theta) - \frac{1}{2} g t\right).$ For $t > 0$ this is $0$ exactly if $t = \frac{2c\sin\theta}{g}.$ At this time,
+
+$$
+\begin{aligned}
+x_1(t) &= \frac{2c^2 \sin(\theta)\cos(\theta)}{g} \\
+&= \frac{c^2 \sin(2\theta)}{g}.
+\end{aligned}
+$$
+
+The largest value of $\sin(2\theta)$ is $1,$ and for $0 < \theta < 90°$ it is attained exactly if $2\theta = 90°.$
+:::
+
+For example, a ball with the speed $20 \, \mathrm{m}/\mathrm{s}$ can fly at most $400 / 9.8 \approx 41$ metres. If we want to throw twice as far, then we do not need twice the speed, but only $\sqrt{2} \approx 1.4$ times the speed. We also see that the angles $\theta$ and $90° - \theta$ lead to the same distance: one ball flies low, and the other one flies high.
+
+## Faster or Around the Corner
+
+We now come back to the two effects of an acceleration: it can change the speed, and it can change the direction. Can we separate them? We need the product rule for the dot product.
+
+:::lemma{#lemma-product-rule title="Product rule"}
+Let $u, w \colon I \to \mathbb{R}^3$ be differentiable. Then
+
+$$
+(u \cdot w)' = u' \cdot w + u \cdot w'.
+$$
+:::
+
+:::proof
+We have $(u_i w_i)' = u_i' w_i + u_i w_i'$ for $i = 1, 2, 3$ by the usual product rule, and we add these three equations.
+:::
+
+:::proposition{#proposition-constant-speed title="When is the speed constant?"}
+The speed of a motion $x$ is constant if and only if the acceleration is perpendicular to the velocity at every time.
+:::
+
+:::proof
+By [](#lemma-product-rule), we have
+
+$$
+\left(|x'|^2\right)' = (x' \cdot x')' = 2 \, x' \cdot x''.
+$$
+
+$(\Rightarrow)$ If $|x'|$ is constant, then the left-hand side is $0,$ and so $x' \cdot x'' = 0.$
+
+$(\Leftarrow)$ If $x' \cdot x'' = 0$ at every time, then the derivative of $|x'|^2$ is $0.$ So $|x'|^2$ is constant, and then $|x'|$ is constant, too.
+:::
+
+In general, we split the acceleration into a part along the velocity and a part that is perpendicular to it.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={alongTheRoadAndAcrossStill.src} />
+  <img
+    src={alongTheRoadAndAcross.src}
+    alt="A car drives around an oval road and becomes faster and slower. One arrow points along the road, and another one points to the inner side"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The two parts of the acceleration.*
+
+:::theorem{#theorem-splitting title="Two parts of the acceleration"}
+Let $x$ be a motion with speed $c(t) = |x'(t)| > 0$ for all $t,$ and let $e = x'/c.$ This is a vector of length $1$ in the direction of the motion. Then
+
+$$
+x'' = c' \, e + c \, e',
+$$
+
+and $e'$ is perpendicular to $e$ at every time.
+:::
+
+:::proof
+Since $x' \cdot x' > 0,$ the function $c = \sqrt{x' \cdot x'}$ is differentiable, and then $e$ is differentiable, too. We differentiate $x' = ce$ and get $x'' = c'e + ce'.$ Moreover, $e \cdot e = 1$ is constant. By [](#lemma-product-rule), we get $0 = (e \cdot e)' = 2 \, e \cdot e'.$
+:::
+
+The first part, $c'e,$ is called the *tangential acceleration*. It only knows how the speed changes. If we press the brake, then $c' < 0,$ and this part points backwards. The second part, $ce',$ is called the *normal acceleration*. It only knows how the direction changes, and it points to the inner side of the curve.
+
+## Around a Circle
+
+The most important example is a motion around a circle with constant speed. The horses on a merry-go-round move like this, and so do we all, because the Earth turns. The planets do it approximately.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aroundACircleStill.src} />
+  <img
+    src={aroundACircle.src}
+    alt="A point moves around a circle. The velocity touches the circle, and the acceleration points to the centre"
+    width="720"
+    height="298"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Velocity and acceleration on a circle.*
+
+:::theorem{#theorem-circle title="Motion around a circle"}
+Let $r > 0$ and $\omega > 0,$ and let
+
+$$
+x(t) = (r\cos(\omega t), \, r\sin(\omega t), \, 0).
+$$
+
+This motion runs around a circle with radius $r$ and needs the time $T = 2\pi / \omega$ for one round. Its speed is $c = \omega r,$ and its acceleration is
+
+$$
+x''(t) = -\omega^2 x(t).
+$$
+
+So the acceleration always points to the centre, and its length is
+
+$$
+\omega^2 r = \frac{c^2}{r} = \frac{4\pi^2 r}{T^2}.
+$$
+:::
+
+:::proof
+We have $|x(t)| = r,$ and $\omega t$ grows by $2\pi$ in the time $2\pi / \omega.$ We differentiate twice:
+
+$$
+\begin{aligned}
+x'(t) &= \omega r \, (-\sin(\omega t), \, \cos(\omega t), \, 0), \\
+x''(t) &= -\omega^2 r \, (\cos(\omega t), \, \sin(\omega t), \, 0).
+\end{aligned}
+$$
+
+So $|x'(t)| = \omega r,$ $x''(t) = -\omega^2 x(t)$ and $|x''(t)| = \omega^2 r.$ With $\omega = c/r$ and $\omega = 2\pi / T$ we get the other two formulas.
+:::
+
+The number $\omega$ is called the *angular velocity*, and $T$ is called the *period*.
+
+Look at the formula $c^2 / r.$ If we drive through the same curve twice as fast, then the acceleration is not twice as large, but *four times* as large. This is why it is so dangerous to be a little too fast in a curve.
+
+:::example{#example-car-and-earth title="A car and the Earth"}
+(1) A car drives with $50$ kilometres per hour through a curve with a radius of $50$ metres. Its speed is $c = 50 / 3.6 \approx 13.9$ metres per second. So its acceleration is $c^2 / r \approx 3.9 \, \mathrm{m}/\mathrm{s}^2.$ With $100$ kilometres per hour, it would be about $15 \, \mathrm{m}/\mathrm{s}^2.$ This is more than a normal car can do, and it would slide off the road.
+
+(2) The Earth turns around its axis once in about $86\,164$ seconds. (This is a little less than $24$ hours, because during a day the Earth also moves on around the Sun.) At the equator, the radius is about $6.378 \cdot 10^6$ metres. So a person there moves with a speed of about $465$ metres per second, faster than sound! But the acceleration is only
+
+$$
+\frac{4\pi^2 r}{T^2} \approx 0.034 \, \mathrm{m}/\mathrm{s}^2,
+$$
+
+and this is so small that we do not notice it.
+:::
+
+The formula helps us with every other curve, too. Close to a point, a curve looks almost like a circle.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theBestCircleStill.src} />
+  <img
+    src={theBestCircle.src}
+    alt="A point moves along an ellipse. A circle touches the ellipse at this point and changes its size"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The radius of the best circle is the radius of curvature.*
+
+:::definition{#definition-radius-of-curvature title="Radius of curvature"}
+Let $x$ be a motion with speed $c > 0,$ and let $n(t)$ be its normal acceleration at the time $t.$ If $n(t) \neq 0,$ then
+
+$$
+\rho(t) = \frac{c(t)^2}{|n(t)|}
+$$
+
+is called the *radius of curvature* of the path at $x(t).$
+:::
+
+For the motion around a circle, this is the radius of the circle by [](#theorem-circle). In general, $\rho$ is small where the path bends strongly, and large where it is almost straight. The normal acceleration has the length $c^2 / \rho,$ just as on a circle. The radius of curvature depends only on the path, and not on how fast we move along it. This is one of the exercises.
+
+Here is a motion that does not stay in a plane.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={upTheSpiralStaircaseStill.src} />
+  <img
+    src={upTheSpiralStaircase.src}
+    alt="A point moves up along a spiral around a cylinder. The velocity points forwards and up, and the acceleration points to the axis"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A motion that does not stay in a plane.*
+
+:::example{#example-helix title="A spiral staircase"}
+For $r, \omega, b > 0$ let
+
+$$
+x(t) = (r\cos(\omega t), \, r\sin(\omega t), \, bt).
+$$
+
+The first two coordinates go around a circle, and the third one grows steadily. The velocity is $(-\omega r\sin(\omega t), \, \omega r\cos(\omega t), \, b),$ and so the speed is $\sqrt{\omega^2 r^2 + b^2}$ and constant. The acceleration is
+
+$$
+x''(t) = -\omega^2 r \, (\cos(\omega t), \, \sin(\omega t), \, 0).
+$$
+
+It is horizontal and points to the axis of the staircase. The radius of curvature is
+
+$$
+\rho = \frac{\omega^2 r^2 + b^2}{\omega^2 r} = r + \frac{b^2}{\omega^2 r}.
+$$
+
+So the staircase bends less than the circle below it.
+:::
+
+## Two Observers
+
+You sit in a train that moves steadily, and you drop a ball. You see that it falls straight down. But your friend stands outside next to the rails and sees a parabola, because during the fall the ball also moves forwards with the train. Who is right?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aBallInATrainStill.src} />
+  <img
+    src={aBallInATrain.src}
+    alt="A train moves to the right, and a ball falls inside of it. In the train the ball moves along a vertical line, but for somebody outside it moves along a curve"
+    width="720"
+    height="292"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The same ball for two observers.*
+
+Both are right. They are two different observers, and they describe the same event in different coordinates. Let us see how to translate between them. We assume that both use the same units and the same clock, and that their axes always point in the same directions.
+
+:::proposition{#proposition-two-observers title="Two observers"}
+For the first observer, let $x(t)$ be the position of a body, and let $q(t)$ be the position of the second observer. Then the second observer finds the position
+
+$$
+y(t) = x(t) - q(t),
+$$
+
+and therefore
+
+$$
+\begin{aligned}
+y'(t) &= x'(t) - q'(t), \\
+y''(t) &= x''(t) - q''(t).
+\end{aligned}
+$$
+
+Both observers find the same acceleration for every motion if and only if the second one moves uniformly for the first one.
+:::
+
+:::proof
+The second observer measures from the point $q(t)$ and in the same directions. So the position is $x(t) - q(t),$ and we differentiate twice.
+
+$(\Rightarrow)$ If $x'' = y''$ for a motion $x,$ then $q'' = 0.$ By [](#proposition-uniform-motion), $q$ is uniform.
+
+$(\Leftarrow)$ If $q$ is uniform, then $q'' = 0$ by [](#proposition-uniform-motion), and so $y'' = x''$ for every motion $x.$
+:::
+
+So position and velocity depend on who is watching. Nobody can say that a body "really" has the velocity $0.$ We sit still on a chair, but the Earth carries us around the Sun with about $30$ kilometres per second. The acceleration is different: all observers who move uniformly to each other agree on it. This is a first hint that the laws of nature should speak about accelerations, and not about velocities.
+
+(We have assumed that both observers can use the same clock. This sounds obvious, and for trains and planes it works extremely well. But close to the speed of light it is wrong, and there we would need the theory of relativity.)
+
+## Summary
+
+- A motion is a curve $x(t)$ in $\mathbb{R}^3.$ It contains more information than its path.
+- The velocity $x'$ and the acceleration $x''$ are vectors. The speed is the length of the velocity.
+- The acceleration determines the motion as soon as we know the position and the velocity at one time.
+- With a constant acceleration, we have $x(t) = p + tv + \frac{1}{2} t^2 a.$
+- The acceleration has two parts. The part along the velocity changes the speed, and the perpendicular part changes the direction.
+- On a circle with constant speed $c,$ the acceleration points to the centre and has the length $c^2 / r.$
+- Observers who move uniformly to each other find the same accelerations.
+
+## Outlook
+
+We can now describe every motion, but we do not know yet which motions really happen. What does a body do if nothing pushes or pulls it? For almost two thousand years, the answer seemed clear: it comes to rest. In the next post, we see why this is wrong, and we meet the first law of Newton. It also tells us which observers we should trust.
+
+## Exercises
+
+:::exercise
+Let $x(t) = (t, t^2, 0).$ Calculate the velocity, the speed and the acceleration. Find the tangential and the normal acceleration at the time $0.$
+:::
+
+:::exercise
+Show that $x(t) = (\cos t, \sin t, 0)$ and $y(t) = (\cos(t^2), \sin(t^2), 0)$ for $t \geq 0$ have the same path. Which of them has constant speed? Calculate the distance covered between the times $0$ and $\sqrt{2\pi}$ for both.
+:::
+
+:::exercise
+A train starts from rest and moves on a straight line with the constant acceleration $0.5 \, \mathrm{m}/\mathrm{s}^2.$ After which time does it move with $100$ kilometres per hour? How far has it gone until then?
+:::
+
+:::exercise
+A car with speed $c$ brakes on a straight road with constant acceleration of length $b.$ Show that it needs the distance $c^2 / (2b)$ until it stops. What happens to this distance if the car is twice as fast?
+:::
+
+:::exercise
+A ball is thrown horizontally from a tower of height $h$ with the speed $c.$ When and where does it reach the ground? Compare the time with that of a ball that is simply dropped.
+:::
+
+:::exercise
+An apple hangs on a tree. You aim exactly at it and throw a ball. At the same moment, the apple falls down. Show that the ball hits the apple if it is fast enough to reach it before the ground. (*Hint:* what does an observer see who falls together with the apple?)
+:::
+
+:::exercise
+Let $x$ be a motion with $x(t) \cdot x'(t) = 0$ for all $t.$ Show that it stays on a sphere around the origin.
+:::
+
+:::exercise
+Let $\varphi$ be twice continuously differentiable, and let $x(t) = (r\cos\varphi(t), \, r\sin\varphi(t), \, 0).$ Calculate the tangential and the normal acceleration. What do you get for $\varphi(t) = \omega t?$
+:::
+
+:::exercise
+Let $x$ be a motion with speed $c > 0,$ and let $y(t) = x(\varphi(t)),$ where $\varphi$ is twice continuously differentiable with $\varphi' > 0.$ Show that the normal acceleration of $y$ at the time $t$ is $\varphi'(t)^2$ times the normal acceleration of $x$ at the time $\varphi(t).$ Conclude that the radius of curvature depends only on the path and not on the speed.
+:::
+
+:::exercise
+Calculate the radius of curvature of the parabola of a thrown ball at its highest point.
+:::
+
+:::exercise
+A river flows with $1 \, \mathrm{m}/\mathrm{s},$ and you can swim with $2 \, \mathrm{m}/\mathrm{s}$ in still water. In which direction do you have to swim so that you cross the river along the shortest way? In which direction do you have to swim so that you arrive on the other side as soon as possible?
+:::
+
+## References
+
+- <span id="arn89">[Arn89]</span> V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd edition, Springer, 1989.
+- <span id="sha19">[Sha19]</span> R. Shankar, *Fundamentals of Physics I: Mechanics, Relativity, and Thermodynamics*, expanded edition, Yale University Press, 2019.
+- <span id="tay05">[Tay05]</span> J. R. Taylor, *Classical Mechanics*, University Science Books, 2005.
