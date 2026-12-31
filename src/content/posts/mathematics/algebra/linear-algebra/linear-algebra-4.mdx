@@ -3,8 +3,8 @@ title: "Linear Algebra - 4"
 subtitle: "Bases"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-20T23:05:00+02:00
-modDatetime: 2026-12-20T23:05:00+02:00
-description: "Bases, coordinates, reducing spanning lists and extending independent lists to bases, and the existence of complements."
+modDatetime: 2026-12-31T02:45:00+02:00
+description: "Not too many vectors and not too few: bases and coordinates, how a good basis makes a problem easy, and two ways to find one."
 tags:
   - mathematics
   - linear-algebra
@@ -12,200 +12,562 @@ featured: false
 draft: false
 ---
 
+import tooFewJustRightTooMany from "./linear-algebra-4-figures/too-few-just-right-too-many-moving.svg";
+import tooFewJustRightTooManyStill from "./linear-algebra-4-figures/too-few-just-right-too-many.svg";
+import onePointTwoAddresses from "./linear-algebra-4-figures/one-point-two-addresses-moving.svg";
+import onePointTwoAddressesStill from "./linear-algebra-4-figures/one-point-two-addresses.svg";
+import fromCoarseToFine from "./linear-algebra-4-figures/from-coarse-to-fine-moving.svg";
+import fromCoarseToFineStill from "./linear-algebra-4-figures/from-coarse-to-fine.svg";
+import onePolynomialForEachPoint from "./linear-algebra-4-figures/one-polynomial-for-each-point-moving.svg";
+import onePolynomialForEachPointStill from "./linear-algebra-4-figures/one-polynomial-for-each-point.svg";
+import twoStrangeSequences from "./linear-algebra-4-figures/two-strange-sequences-moving.svg";
+import twoStrangeSequencesStill from "./linear-algebra-4-figures/two-strange-sequences.svg";
+import removingUntilItFits from "./linear-algebra-4-figures/removing-until-it-fits-moving.svg";
+import removingUntilItFitsStill from "./linear-algebra-4-figures/removing-until-it-fits.svg";
+import addingUntilItFits from "./linear-algebra-4-figures/adding-until-it-fits-moving.svg";
+import addingUntilItFitsStill from "./linear-algebra-4-figures/adding-until-it-fits.svg";
+import aPlaneAndALine from "./linear-algebra-4-figures/a-plane-and-a-line-moving.svg";
+import aPlaneAndALineStill from "./linear-algebra-4-figures/a-plane-and-a-line.svg";
+
 ## Introduction
 
-In [](post:linear-algebra-3) we studied spanning lists, which are big enough to reach every vector, and linearly independent lists, which are small enough to have no redundancy. A list that is both is called a basis. In this post we show that bases exist in every finite-dimensional space, that every spanning list can be shrunk to a basis, and that every independent list can be extended to one. As an application, we prove that every subspace has a complement, which was left open in [](post:linear-algebra-2).
+In [](post:linear-algebra-3) we had four lamps and four buttons. With three of the buttons, we could reach every pattern that is possible at all, and none of the three was superfluous. This was just right.
 
-Throughout, $V$ is a vector space over a field $\mathbb{F}$.
+In this post we do the following:
 
-## Bases
+- We call such a list a *basis*, and we see many examples.
+- With a basis, every vector gets an address: a list of numbers. If we choose another basis, then the same vector gets another address, and sometimes a much better one.
+- We find a basis in two ways. We begin with too many vectors and remove some, or we begin with too few and add some.
+- We use this to show that every subspace has a complement. This question was left open in [](post:linear-algebra-2).
 
-:::definition{title="Basis"}
-A **basis** of $V$ is a list of vectors in $V$ that is linearly independent and spans $V$.
+This is Section 2B of [[Axl24]](#axl24) and Section 1.6 of [[FIS19]](#fis19). In this post, $V$ is a vector space over a field $\mathbb{F}.$
+
+## Just Right
+
+How many arrows do we need to reach every point in space, and how many are too many?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={tooFewJustRightTooManyStill.src} />
+  <img
+    src={tooFewJustRightTooMany.src}
+    alt="Three cubes. In the first one two arrows span a plane, and a golden point lies outside of it. In the second one there are three arrows. In the third one there is a fourth golden arrow"
+    width="720"
+    height="316"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two, three and four arrows in space.*
+
+Two arrows are too few for the whole space. They only span a plane, and there are points outside of it. Four arrows are too many, because one of them is always a linear combination of the others. We want to have enough vectors, but not too many.
+
+:::definition{#definition-basis title="Basis"}
+A *basis* of $V$ is a list in $V$ that is linearly independent and spans $V.$
 :::
 
-:::examples
-- The standard basis $e_1, \dots, e_n$ is a basis of $\mathbb{F}^n$.
-- $(1, 2), (3, 5)$ is a basis of $\mathbb{F}^2$, for any field $\mathbb{F}$. Solving $a(1, 2) + b(3, 5) = (x, y)$ gives the unique solution $a = -5x + 3y$, $b = 2x - y$.
-- $1, x, \dots, x^m$ is a basis of $\mathcal{P}_m(\mathbb{F})$.
-- The $mn$ matrices $E_{ij}$, with a $1$ in position $(i, j)$ and $0$ elsewhere, form a basis of $M_{m \times n}(\mathbb{F})$.
-- $1, i$ is a basis of $\mathbb{C}$ as a real vector space, and the single vector $1$ is a basis of $\mathbb{C}$ as a complex vector space.
-- The empty list is a basis of $\{0\}$.
+Many lists from the last post are examples.
+
+:::example{#example-standard-bases title="Some bases"}
+(1) The list $e_1, \ldots, e_n$ is a basis of $\mathbb{F}^n.$ It is called the *standard basis*.
+
+(2) The list $1, x, \ldots, x^m$ is a basis of $\mathcal{P}_m(\mathbb{F}).$
+
+(3) Let $E_{ij}$ be the matrix with the entry $1$ in the place $(i, j)$ and $0$ in all other places. These $mn$ matrices form a basis of $M_{m \times n}(\mathbb{F}).$
+
+(4) The three buttons $b_1, b_2, b_3$ form a basis of the space $U$ of all patterns with an even number of lamps that are on.
+
+(5) The empty list is a basis of $\{0\}.$
+
+(6) The list $1, i$ is a basis of $\mathbb{C}$ over $\mathbb{R}.$ Over $\mathbb{C},$ the single vector $1$ is already a basis. So the field matters again.
 :::
 
-:::example{title="A basis of a subspace"}
-Let $U = \{(x, y, z) \in \mathbb{F}^3 : x + y + z = 0\}$. Every vector of $U$ has the form
+:::example{#example-basis-of-a-plane title="A basis of a plane"}
+Let $U = \{(x, y, z) \in \mathbb{F}^3 : x + y + z = 0\}.$ How do we find a basis? We solve the equation for $z.$ Then $x$ and $y$ are free, and every vector in $U$ has the form
 
 $$
-(x, y, -x - y) = x(1, 0, -1) + y(0, 1, -1),
+\begin{aligned}
+&(x, y, -x - y) \\
+&\quad = x(1, 0, -1) + y(0, 1, -1).
+\end{aligned}
 $$
 
-so $(1, 0, -1), (0, 1, -1)$ spans $U$. Neither vector is a multiple of the other, so the list is linearly independent. Hence it is a basis of $U$.
+So $(1, 0, -1), (0, 1, -1)$ spans $U.$ If this linear combination is $0,$ then we see from the first two places that $x = y = 0.$ So the list is also linearly independent, and it is a basis of $U.$
 :::
 
-:::examples{title="Non-examples"}
-- $(1, 2), (3, 6)$ is not a basis of $\mathbb{R}^2$. It is dependent, and its span is only the line through $(1, 2)$.
-- $(1, 0, 0), (0, 1, 0)$ is not a basis of $\mathbb{F}^3$. It is independent but doesn't span, since $e_3$ is not a combination of it.
-- $e_1, e_2, (1, 1)$ is not a basis of $\mathbb{F}^2$. It spans but is dependent.
+This often works. We solve the equations, and for each number that is still free we get one vector of a basis.
+
+:::example{#example-no-bases title="Not a basis"}
+- The list $(1, 0, 0), (0, 1, 0)$ is linearly independent in $\mathbb{F}^3,$ but it does not span $\mathbb{F}^3.$ It is too short.
+- The list $(1, 0), (0, 1), (1, 1)$ spans $\mathbb{F}^2,$ but it is dependent. It is too long.
+- The list $(1, 2), (3, 6)$ in $\mathbb{R}^2$ is neither independent, nor does it span $\mathbb{R}^2.$ So the right number of vectors is not enough.
 :::
 
-## Coordinates
+## An Address For Every Vector
 
-The next result is a restatement of the unique representation criterion from [](post:linear-algebra-3), and it is what makes bases useful.
-
-:::proposition{title="Unique representation"}
-A list $v_1, \dots, v_n$ of vectors in $V$ is a basis of $V$ if and only if every $v \in V$ can be written uniquely as
+:::proposition{#proposition-unique-coordinates title="Unique coefficients"}
+A list $v_1, \ldots, v_n$ in $V$ is a basis of $V$ if and only if every $v \in V$ can be written as
 
 $$
-v = a_1 v_1 + \dots + a_n v_n, \qquad a_1, \dots, a_n \in \mathbb{F}.
+v = a_1 v_1 + \ldots + a_n v_n
 $$
+
+with $a_1, \ldots, a_n \in \mathbb{F}$ in exactly one way.
 :::
 
 :::proof
-"Every $v$ can be written in this form" says that the list spans $V$. "In at most one way" is equivalent to linear independence, by the unique representation criterion of [](post:linear-algebra-3).
+That every $v \in V$ can be written in at least one way means that the list spans $V.$ If the list spans $V,$ then by [](post:linear-algebra-3#proposition-unique-representation) every $v \in V$ can be written in only one way if and only if the list is linearly independent.
 :::
 
-:::definition{title="Coordinates"}
-If $v_1, \dots, v_n$ is a basis of $V$ and $v = a_1 v_1 + \dots + a_n v_n$, the scalars $a_1, \dots, a_n$ are the **coordinates** of $v$ with respect to this basis.
+:::definition{#definition-coordinates title="Coordinates"}
+Let $v_1, \ldots, v_n$ be a basis of $V,$ and let $v = a_1 v_1 + \ldots + a_n v_n.$ Then $a_1, \ldots, a_n$ are called the *coordinates* of $v$ with respect to this basis.
 :::
 
-So a basis of $V$ lets us describe every vector by a list of $n$ scalars, that is, by an element of $\mathbb{F}^n$. We will see in the posts on linear maps that $v \mapsto (a_1, \dots, a_n)$ is an isomorphism $V \to \mathbb{F}^n$.
+The coordinates are like an address. They tell us how to get to $v$ from the origin. But an address only makes sense if we know the streets.
 
-Coordinates depend on the basis, and so on the *order* of the vectors in it. This is why we work with lists, not sets. It is also the precise version of the remark in [](post:linear-algebra-0) that coordinates depend on the choice of axes, while vectors don't.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onePointTwoAddressesStill.src} />
+  <img
+    src={onePointTwoAddresses.src}
+    alt="The same golden point on two grids. On the left we reach it with three green arrows to the right and one brown arrow up. On the right the grid is turned, and we reach it with two green arrows and one brown arrow"
+    width="720"
+    height="294"
+    loading="lazy"
+  />
+</picture>
 
-![The same vector v drawn on two grids: on the left v = 3e1 + e2 in the standard basis, on the right v = 2b1 + b2 in the basis b1 = (1, 1), b2 = (1, -1)](./linear-algebra-4-figures/bases-coordinates.svg)
+*Figure. The vector $(3, 1)$ in two different bases.*
 
-*Figure. The vector $v = (3, 1)$ has coordinates $(3, 1)$ with respect to $e_1, e_2$, but coordinates $(2, 1)$ with respect to $b_1 = (1, 1)$, $b_2 = (1, -1)$, since $2(1, 1) + (1, -1) = (3, 1)$.*
+:::example{#example-two-addresses title="One point, two addresses"}
+The vector $v = (3, 1)$ in $\mathbb{R}^2$ has the coordinates $3, 1$ with respect to the standard basis. Now we take the basis $b_1 = (1, 1),$ $b_2 = (1, -1).$ Then
 
-## Reducing a Spanning List to a Basis
+$$
+(3, 1) = 2(1, 1) + 1(1, -1),
+$$
+
+and so $v$ has the coordinates $2, 1.$ The vector is the same, but its address has changed.
+
+For a general vector $(x, y)$ we solve the equations $a + b = x$ and $a - b = y,$ and we get
+
+$$
+a = \frac{x + y}{2}, \qquad b = \frac{x - y}{2}.
+$$
+:::
+
+This is what we meant in [](post:linear-algebra-0) when we said that the arrow is there before the numbers. The numbers depend on the basis, and also on the *order* of the vectors in it. This is one reason why we work with lists and not with sets.
+
+What happens to the addresses if we add two vectors? They are added, too.
+
+:::lemma{#lemma-calculating-with-coordinates title="Calculating with coordinates"}
+Let $v_1, \ldots, v_n$ be a basis of $V,$ and let $v, w \in V$ have the coordinates $a_1, \ldots, a_n$ and $b_1, \ldots, b_n.$ Then $v + w$ has the coordinates $a_1 + b_1, \ldots, a_n + b_n,$ and $cv$ has the coordinates $ca_1, \ldots, ca_n$ for every $c \in \mathbb{F}.$
+:::
+
+:::proof
+We have
+
+$$
+\begin{aligned}
+v + w &= (a_1 + b_1) v_1 + \ldots \\
+&\quad + (a_n + b_n) v_n
+\end{aligned}
+$$
+
+and $cv = ca_1 v_1 + \ldots + ca_n v_n.$ By [](#proposition-unique-coordinates) the coefficients are unique, and so these are the coordinates.
+:::
+
+So as soon as we have a basis of $n$ vectors, we can calculate in $V$ as if it were $\mathbb{F}^n,$ no matter whether the vectors are arrows, polynomials or magic squares. In [](post:linear-algebra-9) we will say this more precisely.
+
+## A Good Choice
+
+If every space $\mathbb{F}^n$ already has the standard basis, why should we want another one? Because a problem can become very easy in the right basis. Here are three examples.
+
+:::example{#example-four-pixels title="From coarse to fine"}
+Four neighbouring points of a picture have the brightness $9, 7, 3, 5.$ This is a vector in $\mathbb{R}^4.$ In the standard basis, each coordinate belongs to one point. Now we take the basis
+
+$$
+\begin{aligned}
+h_1 &= (1, 1, 1, 1), \\
+h_2 &= (1, 1, -1, -1), \\
+h_3 &= (1, -1, 0, 0), \\
+h_4 &= (0, 0, 1, -1).
+\end{aligned}
+$$
+
+Then
+
+$$
+(9, 7, 3, 5) = 6h_1 + 2h_2 + h_3 - h_4.
+$$
+
+The first coordinate is the average. The second one tells us that the left half is brighter than the right half. The last two contain the small details. If we have to save space, then we can leave out the small numbers at the end, and we still have $(8, 8, 4, 4),$ which is nearly the same picture. This is the idea behind many methods to store pictures in small files.
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fromCoarseToFineStill.src} />
+  <img
+    src={fromCoarseToFine.src}
+    alt="On the left a table with the four vectors of the basis and the coefficients 6, 2, 1 and minus 1. On the right four bars. First they all have the same height, then the left half grows and the right half shrinks, and in the end they have the heights 9, 7, 3 and 5"
+    width="720"
+    height="292"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. One coordinate after the other.*
+
+Why is this a basis? If $a_1 h_1 + a_2 h_2 + a_3 h_3 + a_4 h_4 = (x_1, x_2, x_3, x_4),$ then we can calculate the coefficients: $a_1$ must be the average of all four numbers, $a_3 = \frac{x_1 - x_2}{2},$ $a_4 = \frac{x_3 - x_4}{2},$ and $a_2$ is half of the difference between the averages of the left pair and the right pair. Conversely, these numbers work for every $x \in \mathbb{R}^4.$ So there is exactly one way.
+
+The second example answers an old question. Through two points there is exactly one line. What about three points, or ten?
+
+:::proposition{#proposition-interpolation title="A polynomial through given points"}
+Let $x_0, \ldots, x_m$ be different elements of $\mathbb{F}.$ For $j = 0, \ldots, m$ let $L_j \in \mathcal{P}_m(\mathbb{F})$ be the product of the $m$ factors
+
+$$
+\frac{x - x_i}{x_j - x_i}, \qquad i \neq j.
+$$
+
+Then $L_0, \ldots, L_m$ is a basis of $\mathcal{P}_m(\mathbb{F}),$ and the coordinates of a polynomial $p$ are its values $p(x_0), \ldots, p(x_m).$
+:::
+
+:::proof
+If we put $x = x_j$ into $L_j,$ then every factor is $1,$ and so $L_j(x_j) = 1.$ If we put in $x = x_i$ with $i \neq j,$ then one of the factors is $0,$ and so $L_j(x_i) = 0.$
+
+*The list is linearly independent.* Let $a_0 L_0 + \ldots + a_m L_m = 0.$ If we put in $x = x_j,$ then only one term is left, and we get $a_j = 0.$
+
+*The list spans the space.* Let $p \in \mathcal{P}_m(\mathbb{F}),$ and let
+
+$$
+\begin{aligned}
+q = p &- p(x_0) L_0 - \ldots \\
+&- p(x_m) L_m.
+\end{aligned}
+$$
+
+Then $q(x_j) = p(x_j) - p(x_j) = 0$ for all $j.$ So $q \in \mathcal{P}_m(\mathbb{F})$ has $m + 1$ different zeros. But a polynomial in $\mathcal{P}_m(\mathbb{F})$ that is not $0$ has at most $m$ zeros. So $q = 0,$ and $p = p(x_0) L_0 + \ldots + p(x_m) L_m.$
+:::
+
+So if somebody gives us the values $y_0, \ldots, y_m,$ then there is exactly one polynomial in $\mathcal{P}_m(\mathbb{F})$ with $p(x_j) = y_j$ for all $j,$ and we can write it down immediately:
+
+$$
+p = y_0 L_0 + \ldots + y_m L_m.
+$$
+
+These polynomials are named after Lagrange.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onePolynomialForEachPointStill.src} />
+  <img
+    src={onePolynomialForEachPoint.src}
+    alt="On the left the graphs of three polynomials. Each of them has a dot at one of three points and is zero at the other two. On the right the graph of their sum goes through all three dots. The dots move up and down"
+    width="720"
+    height="286"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Three values and one polynomial.*
+
+In the third example, the right basis explains a formula that looks like magic.
+
+:::example{#example-fibonacci title="The Fibonacci numbers"}
+Let $W$ be the set of all real sequences $(s_0, s_1, s_2, \ldots)$ in which each number is the sum of the two numbers before it:
+
+$$
+s_{n+2} = s_{n+1} + s_n \quad \text{for all } n \geq 0.
+$$
+
+This is a subspace of the space of all sequences. We can choose $s_0$ and $s_1,$ and then all other numbers are determined.
+
+Are there sequences in $W$ of the form $1, t, t^2, t^3, \ldots?$ For this we need $t^{n+2} = t^{n+1} + t^n,$ and this holds if $t^2 = t + 1.$ This equation has the two solutions $\varphi = \frac{1 + \sqrt{5}}{2}$ and $\psi = \frac{1 - \sqrt{5}}{2}$ from [](post:linear-algebra-0). So we have two vectors in $W:$
+
+$$
+\begin{aligned}
+f &= (1, \varphi, \varphi^2, \varphi^3, \ldots), \\
+g &= (1, \psi, \psi^2, \psi^3, \ldots).
+\end{aligned}
+$$
+
+They form a basis of $W.$ Indeed, let $s \in W.$ Then $s = af + bg$ if and only if both sides agree in the first two places, that is, $a + b = s_0$ and $a\varphi + b\psi = s_1.$ Since $\varphi \neq \psi,$ there is exactly one solution $a, b.$
+
+For the Fibonacci numbers we have $s_0 = 0$ and $s_1 = 1.$ We get $b = -a$ and $a(\varphi - \psi) = 1,$ and since $\varphi - \psi = \sqrt{5},$ the coordinates are $\frac{1}{\sqrt{5}}$ and $-\frac{1}{\sqrt{5}}.$ This is the formula
+
+$$
+F_n = \frac{\varphi^n - \psi^n}{\sqrt{5}}.
+$$
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoStrangeSequencesStill.src} />
+  <img
+    src={twoStrangeSequences.src}
+    alt="A table with two sequences of decimal numbers and their sum. A golden frame moves over the columns, and the sums are 0, 1, 1, 2, 3, 5 and 8"
+    width="720"
+    height="278"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The first numbers of $\frac{1}{\sqrt{5}} f$ and $-\frac{1}{\sqrt{5}} g.$*
+
+## Removing Until It Fits
+
+Now we ask how to find a basis. In the first method we begin with a list that spans $V.$ It may have too many vectors. So we go through it from left to right and remove every vector that brings nothing new.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={removingUntilItFitsStill.src} />
+  <img
+    src={removingUntilItFits.src}
+    alt="Five arrows in a cube and a row with their five names. A golden frame goes from left to right. The second and the fourth arrow disappear, and three arrows are left"
+    width="720"
+    height="318"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two of the five vectors have to go.*
 
 :::theorem{#theorem-every-spanning-list-contains-a-basis title="Every spanning list contains a basis"}
-Every list that spans $V$ can be reduced to a basis of $V$ by removing some of its vectors.
+Let $v_1, \ldots, v_n$ be a list that spans $V.$ Then we can remove some of its vectors such that the remaining list is a basis of $V.$
 :::
 
 :::proof
-Let $v_1, \dots, v_n$ span $V$. Go through the list from left to right, and for each $j$:
-
-- if $v_j$ is in the span of the vectors before it that are still in the list, remove $v_j$;
-- otherwise, keep $v_j$.
-
-(In particular, $v_1$ is removed exactly when $v_1 = 0$.) Call the resulting list $B$.
-
-$B$ still spans $V$, because each removed vector was in the span of vectors kept before it, so removing it doesn't change the span ([linear dependence lemma](post:linear-algebra-3#lemma-linear-dependence-lemma), [](post:linear-algebra-3)).
-
-$B$ is linearly independent. If it weren't, the [linear dependence lemma](post:linear-algebra-3#lemma-linear-dependence-lemma) would give a vector of $B$ in the span of the vectors of $B$ before it. But a vector like that would have been removed when we reached it.
+If the list is linearly independent, then it is a basis, and we remove nothing. If it is linearly dependent, then by [](post:linear-algebra-3#lemma-linear-dependence-lemma) there is a vector that we can remove without changing the span. The shorter list still spans $V.$ If it is linearly dependent, then we do the same again. Each time the list becomes shorter, and so we have to stop after at most $n$ steps. (The empty list is linearly independent.) When we stop, the list is linearly independent and spans $V.$
 :::
 
-:::example
-Reduce the list $(1, 2), (3, 6), (4, 7), (5, 9)$, which spans $\mathbb{R}^2$:
-
-- Keep $(1, 2)$, since it is nonzero.
-- Remove $(3, 6) = 3(1, 2)$.
-- Keep $(4, 7)$, since it is not a multiple of $(1, 2)$.
-- Remove $(5, 9)$, since $(1, 2), (4, 7)$ already spans $\mathbb{R}^2$.
-
-So $(1, 2), (4, 7)$ is a basis of $\mathbb{R}^2$. To see that $(1, 2), (4, 7)$ spans $\mathbb{R}^2$, note that $e_1 = -7(1, 2) + 2(4, 7)$ and $e_2 = 4(1, 2) - (4, 7)$.
-:::
-
-:::corollary{title="Existence of bases"}
+:::corollary{#corollary-existence-of-a-basis title="Existence of a basis"}
 Every finite-dimensional vector space has a basis.
 :::
 
 :::proof
-By definition, a finite-dimensional space has a spanning list. Reduce it to a basis.
+By [](post:linear-algebra-3#definition-finite-dimensional), there is a list that spans $V.$ By [](#theorem-every-spanning-list-contains-a-basis), it contains a basis.
 :::
 
-## Extending an Independent List to a Basis
+:::example{#example-removing title="Four vectors in the plane"}
+The list $(1, 2), (3, 6), (4, 7), (5, 9)$ spans $\mathbb{R}^2.$ We go from left to right.
 
-:::theorem{title="Every independent list extends to a basis"}
-Suppose $V$ is finite-dimensional. Every linearly independent list in $V$ can be extended to a basis of $V$ by adding vectors to the end of it.
+- We keep $(1, 2),$ because it is not $0.$
+- We remove $(3, 6),$ because it is $3(1, 2).$
+- We keep $(4, 7),$ because it is not a multiple of $(1, 2).$
+- We remove $(5, 9),$ because it is $(1, 2) + (4, 7).$
+
+So $(1, 2), (4, 7)$ is a basis of $\mathbb{R}^2.$ If we went from right to left, then we would keep $(5, 9)$ and $(4, 7).$ This is also a basis. There is not only one correct answer.
+:::
+
+## Adding Until It Fits
+
+In the second method we begin with a linearly independent list. It may have too few vectors. So we add a vector that we cannot reach yet, and then another one, until we can reach everything.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={addingUntilItFitsStill.src} />
+  <img
+    src={addingUntilItFits.src}
+    alt="One arrow with its line. A second arrow appears, and the line becomes a plane. A third arrow appears, and the plane becomes the whole space. Next to it, a row of names grows"
+    width="720"
+    height="318"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A line, a plane, and the whole space.*
+
+:::theorem{#theorem-extension title="Every independent list can be extended to a basis"}
+Let $V$ be finite-dimensional, and let $u_1, \ldots, u_m$ be a linearly independent list in $V.$ Then there are vectors $u_{m+1}, \ldots, u_n$ in $V$ such that $u_1, \ldots, u_n$ is a basis of $V.$
+
+If $w_1, \ldots, w_k$ is any list that spans $V,$ then we can choose the new vectors from this list.
 :::
 
 :::proof
-Let $u_1, \dots, u_m$ be linearly independent, and let $w_1, \dots, w_n$ be a basis of $V$. The list
+Let $w_1, \ldots, w_k$ be a list that spans $V.$ It exists because $V$ is finite-dimensional. We go through this list from $w_1$ to $w_k.$ If $w_j$ lies in the span of the list that we have at this moment, then we do nothing. Otherwise we add $w_j$ at the end of our list.
 
-$$
-u_1, \dots, u_m, w_1, \dots, w_n
-$$
-
-spans $V$, since the $w$'s already do. Reduce it to a basis using the procedure from [](#theorem-every-spanning-list-contains-a-basis). None of the $u_j$ are removed, since $u_j$ is not in the span of $u_1, \dots, u_{j - 1}$ (the list of $u$'s is independent). So the resulting basis consists of $u_1, \dots, u_m$ followed by some of the $w$'s.
+At the beginning, the list is linearly independent. By part 3 of [](post:linear-algebra-3#lemma-shorter-and-longer), it remains linearly independent whenever we add a vector. In the end, all vectors $w_1, \ldots, w_k$ lie in its span. By [](post:linear-algebra-3#proposition-span-is-smallest), the span contains $\operatorname{span}(w_1, \ldots, w_k) = V.$ So the final list is a basis of $V.$
 :::
 
-:::example{#example-extending-to-a-basis}
-Extend $(1, 1, 0), (0, 1, 1)$ to a basis of $\mathbb{R}^3$. Apply the procedure to
+:::example{#example-extending-to-a-basis title="From two vectors to three"}
+We extend the list $(1, 1, 0), (0, 1, 1)$ to a basis of $\mathbb{R}^3,$ and we take the new vectors from $e_1, e_2, e_3.$ The span of the two vectors is
 
 $$
-(1, 1, 0),\ (0, 1, 1),\ e_1,\ e_2,\ e_3.
+\{(a, a + b, b) : a, b \in \mathbb{R}\}.
 $$
 
-The span of the first two vectors is $\{(a, a + b, b)\}$, which doesn't contain $e_1$, so we keep $e_1$. Next, $e_2 = (1, 1, 0) - e_1$, so we remove $e_2$, and $e_3 = (0, 1, 1) - (1, 1, 0) + e_1$, so we remove $e_3$. The result is the basis $(1, 1, 0), (0, 1, 1), e_1$.
+The vector $e_1 = (1, 0, 0)$ does not lie in it, because $a = 1$ and $b = 0$ would give $(1, 1, 0).$ So we add $e_1.$ Now $e_2 = (1, 1, 0) - e_1$ and $e_3 = (0, 1, 1) - e_2$ lie in the span, and we do not need them. So
+
+$$
+(1, 1, 0), \; (0, 1, 1), \; (1, 0, 0)
+$$
+
+is a basis of $\mathbb{R}^3.$
 :::
 
-## Complements
+## Not Too Many, Not Too Few
 
-In [](post:linear-algebra-2) we saw that complements are not unique. We can now show that they always exist.
+We came to a basis from two sides. So a basis should be a longest possible independent list and also a shortest possible spanning list. This is true, and we can even use it as a definition.
 
-:::corollary{title="Every subspace has a complement"}
-Suppose $V$ is finite-dimensional and $U$ is a subspace of $V$. Then there is a subspace $W$ of $V$ with $V = U \oplus W$.
+:::theorem{#theorem-three-descriptions title="Three descriptions of a basis"}
+Let $v_1, \ldots, v_n$ be a list in $V.$ The following are equivalent.
+
+1. The list is a basis of $V.$
+2. The list is linearly independent, but if we add any vector of $V$ to it, then it becomes linearly dependent.
+3. The list spans $V,$ but if we remove any vector from it, then it does not span $V$ any more.
 :::
 
 :::proof
-By [](post:linear-algebra-3), $U$ is finite-dimensional, so it has a basis $u_1, \dots, u_m$. This list is linearly independent in $V$, so we can extend it to a basis $u_1, \dots, u_m, w_1, \dots, w_n$ of $V$. Let $W = \operatorname{span}(w_1, \dots, w_n)$.
+*1 implies 2.* Let $v \in V.$ Since the list spans $V,$ we have $v \in \operatorname{span}(v_1, \ldots, v_n).$ By part 3 of [](post:linear-algebra-3#lemma-shorter-and-longer), the list $v_1, \ldots, v_n, v$ is linearly dependent.
 
-To show $V = U + W$: every $v \in V$ can be written as
+*2 implies 1.* Let $v \in V.$ The list $v_1, \ldots, v_n$ is linearly independent and $v_1, \ldots, v_n, v$ is not. By the same lemma, $v \in \operatorname{span}(v_1, \ldots, v_n).$ So the list spans $V.$
 
-$$
-v = \underbrace{a_1 u_1 + \dots + a_m u_m}_{\in U} + \underbrace{b_1 w_1 + \dots + b_n w_n}_{\in W}.
-$$
+*1 implies 3.* Assume that we remove $v_k$ and the other vectors still span $V.$ Then $v_k$ is a linear combination of the others. So we can write $v_k$ in two ways, once in this way and once as $1 v_k.$ This contradicts [](#proposition-unique-coordinates).
 
-To show $U \cap W = \{0\}$: if $v \in U \cap W$, then $v = a_1 u_1 + \dots + a_m u_m = b_1 w_1 + \dots + b_n w_n$, so
-
-$$
-a_1 u_1 + \dots + a_m u_m - b_1 w_1 - \dots - b_n w_n = 0.
-$$
-
-Since $u_1, \dots, u_m, w_1, \dots, w_n$ is linearly independent, all the $a_j$ and $b_k$ are $0$, so $v = 0$. By the criterion for direct sums of two subspaces in [](post:linear-algebra-2), $V = U \oplus W$.
+*3 implies 1.* If the list were linearly dependent, then by [](post:linear-algebra-3#lemma-linear-dependence-lemma) we could remove a vector without changing the span. This contradicts our assumption. So the list is linearly independent.
 :::
 
-In [](#example-extending-to-a-basis), $U = \operatorname{span}((1, 1, 0), (0, 1, 1))$ has the complement $W = \operatorname{span}(e_1)$ in $\mathbb{R}^3$.
+## Every Subspace Has A Complement
 
-:::remark
-The same argument shows something slightly more general. If $v_1, \dots, v_n$ is a basis of $V$ and we split it into two parts, then $V$ is the direct sum of the spans of the two parts. More generally, splitting a basis into $k$ parts writes $V$ as a direct sum of $k$ subspaces.
+In [](post:linear-algebra-2) we split vectors into two parts with the help of direct sums. Bases make this very easy. We begin with a basis of the whole space and cut it into two pieces.
+
+:::proposition{#proposition-bases-and-direct-sums title="Bases and direct sums"}
+Let $U$ and $W$ be subspaces of $V.$ Let $u_1, \ldots, u_m$ be a basis of $U,$ and let $w_1, \ldots, w_n$ be a basis of $W.$ Then $V = U \oplus W$ if and only if
+
+$$
+u_1, \ldots, u_m, w_1, \ldots, w_n
+$$
+
+is a basis of $V.$
 :::
 
-## Infinite-Dimensional Spaces
+:::proof
+Assume that $V = U \oplus W.$ Let $v \in V.$ Then $v = u + w$ with $u \in U$ and $w \in W.$ Since $u$ is a linear combination of $u_1, \ldots, u_m$ and $w$ is one of $w_1, \ldots, w_n,$ the long list spans $V.$ Now let
 
-Everything above was for finite-dimensional spaces, where bases are finite lists. For infinite-dimensional spaces, we use sets instead: a subset $B \subseteq V$ is **linearly independent** if every finite list of distinct elements of $B$ is linearly independent, and a **basis** if it is also spanning (using finite linear combinations, as in [](post:linear-algebra-3)). These are sometimes called **Hamel bases**.
+$$
+\begin{aligned}
+&a_1 u_1 + \ldots + a_m u_m \\
+&\quad + b_1 w_1 + \ldots + b_n w_n = 0.
+\end{aligned}
+$$
 
-:::example
-$\{1, x, x^2, \dots\}$ is a basis of $\mathcal{P}(\mathbb{F})$. On the other hand, $\{e_1, e_2, \dots\}$ is *not* a basis of $\mathbb{F}^\infty$. It is linearly independent, but its span consists only of the sequences with finitely many nonzero terms. For example, $(1, 1, 1, \dots)$ is not in it.
+The first line lies in $U$ and the second one lies in $W.$ Since the sum is direct, both are $0$ by [](post:linear-algebra-2#proposition-condition-for-a-direct-sum). The two short lists are linearly independent, and so all coefficients are $0.$
+
+Now assume that the long list is a basis of $V.$ Then every $v \in V$ is a linear combination of it, and so $v \in U + W.$ Hence $V = U + W.$ Let $0 = u + w$ with $u \in U$ and $w \in W.$ We write $u$ and $w$ as linear combinations of the two short lists. Since the long list is linearly independent, all coefficients are $0,$ and so $u = w = 0.$ By [](post:linear-algebra-2#proposition-condition-for-a-direct-sum) the sum is direct.
 :::
+
+:::corollary{#corollary-complements title="Every subspace has a complement"}
+Let $V$ be finite-dimensional, and let $U$ be a subspace of $V.$ Then there is a subspace $W$ of $V$ with $V = U \oplus W.$
+:::
+
+:::proof
+By [](post:linear-algebra-3#corollary-subspaces), $U$ is finite-dimensional, and so it has a basis $u_1, \ldots, u_m$ by [](#corollary-existence-of-a-basis). This list is linearly independent in $V.$ By [](#theorem-extension) we can extend it to a basis $u_1, \ldots, u_m, w_1, \ldots, w_n$ of $V.$ Let $W = \operatorname{span}(w_1, \ldots, w_n).$ Then $w_1, \ldots, w_n$ is a basis of $W,$ and $V = U \oplus W$ by [](#proposition-bases-and-direct-sums).
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aPlaneAndALineStill.src} />
+  <img
+    src={aPlaneAndALine.src}
+    alt="A green plane U with two thin arrows and a line W that points out of it. A golden arrow moves through the space, and it is always the sum of a green arrow in the plane and a brown arrow on the line"
+    width="720"
+    height="326"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The subspace $U$ and a complement $W.$*
+
+For example, the plane $U$ that is spanned by $(1, 1, 0)$ and $(0, 1, 1)$ has the complement $\operatorname{span}(e_1)$ by [](#example-extending-to-a-basis). If we had taken the new vectors from another spanning list, then we could have found another complement.
+
+## Infinitely Many Vectors
+
+What about spaces that are not finite-dimensional? Our lists are finite, and so they are too short. We replace them by sets.
+
+:::definition{#definition-infinite-basis title="Bases of arbitrary vector spaces"}
+A subset $B \subseteq V$ is called *linearly independent* if every list of different vectors in $B$ is linearly independent. It is called a *basis* of $V$ if it is linearly independent and $\operatorname{span}(B) = V.$
+:::
+
+Remember that $\operatorname{span}(B)$ only contains linear combinations of *finitely many* vectors in $B.$
+
+:::example{#example-infinite-bases title="Polynomials and sequences"}
+The set $\{1, x, x^2, \ldots\}$ is a basis of $\mathcal{P}(\mathbb{F}).$
+
+In the space $\mathbb{F}^\infty$ of all sequences, let $e_j$ be the sequence with $1$ in the place $j$ and $0$ in all other places. The set $\{e_1, e_2, \ldots\}$ is linearly independent, but it is *not* a basis. With finitely many of these vectors, we only reach sequences that are $0$ from some place on. So we never reach $(1, 1, 1, \ldots).$
+:::
+
+Does $\mathbb{F}^\infty$ have a basis at all? Yes, but nobody has ever seen one.
 
 :::theorem{#theorem-every-vector-space-has-a-basis title="Every vector space has a basis"}
-Every vector space $V$ has a basis. More precisely, every linearly independent subset of $V$ is contained in a basis.
+Let $S$ be a linearly independent subset of $V.$ Then $V$ has a basis $B$ with $S \subseteq B.$ In particular, every vector space has a basis.
 :::
+
+The idea is the same as before: we add vectors until it fits. But now this may never end, and so we need a tool from set theory, *Zorn's lemma*. It says the following. Let $\mathcal{L}$ be a partially ordered set in which every chain has an upper bound. Then $\mathcal{L}$ has a maximal element. (If you see this for the first time, you can skip the proof.)
 
 :::proof
-If you know Zorn's lemma, here is the argument. Let $S \subseteq V$ be linearly independent, and let $\mathcal{L}$ be the set of linearly independent subsets of $V$ that contain $S$, partially ordered by inclusion. It is nonempty, since $S \in \mathcal{L}$.
+Let $\mathcal{L}$ be the set of all linearly independent subsets of $V$ that contain $S,$ ordered by inclusion. We check the condition in Zorn's lemma. The empty chain has the upper bound $S \in \mathcal{L}.$ Let $\mathcal{C} \subseteq \mathcal{L}$ be a chain that is not empty, and let $A$ be the union of all sets in $\mathcal{C}.$ Then $S \subseteq A.$ Let $a_1, \ldots, a_n$ be different vectors in $A.$ Each of them lies in some set of the chain. The largest of these $n$ sets contains all of them, and since it is linearly independent, the list $a_1, \ldots, a_n$ is linearly independent. So $A \in \mathcal{L},$ and it is an upper bound of $\mathcal{C}.$
 
-If $\mathcal{C} \subseteq \mathcal{L}$ is a nonempty chain, then $\bigcup \mathcal{C}$ is linearly independent. Any finitely many elements of it lie in a single member of the chain, which is independent. So every nonempty chain has an upper bound in $\mathcal{L}$, and the empty chain is bounded by $S$, and by Zorn's lemma, $\mathcal{L}$ has a maximal element $B$.
-
-Suppose $B$ doesn't span $V$, and choose $v \notin \operatorname{span}(B)$. Then $B \cup \{v\}$ is still linearly independent. Indeed, if $a v + \sum_j a_j b_j = 0$ with $a \neq 0$, then $v \in \operatorname{span}(B)$, so $a = 0$, and then all $a_j = 0$ since $B$ is independent. This contradicts the maximality of $B$. So $B$ spans $V$, and it is a basis.
+By Zorn's lemma, $\mathcal{L}$ has a maximal element $B.$ Assume that there is a vector $v \in V$ with $v \notin \operatorname{span}(B).$ If $b_1, \ldots, b_n$ are different vectors in $B,$ then $v \notin \operatorname{span}(b_1, \ldots, b_n),$ and by part 3 of [](post:linear-algebra-3#lemma-shorter-and-longer) the list $b_1, \ldots, b_n, v$ is linearly independent. So $B \cup \{v\}$ is linearly independent and larger than $B.$ This is a contradiction. Hence $\operatorname{span}(B) = V,$ and $B$ is a basis of $V.$ For the last statement we take $S = \emptyset.$
 :::
 
-The proof gives no way to write the basis down. For example, $\mathbb{F}^\infty$ and $\mathbb{R}$ (as a vector space over $\mathbb{Q}$) both have bases, but nobody can describe one explicitly. In fact, the statement that every vector space has a basis is equivalent to the axiom of choice. For the rest of the series we will mostly work with finite-dimensional spaces, where none of this is needed.
+The proof does not tell us what such a basis looks like. For example, $\mathbb{R}$ has a basis as a vector space over $\mathbb{Q},$ but nobody can write it down. For most of this series, our spaces are finite-dimensional, and then we can find a basis with a pencil.
 
-## What's Next
+## Summary
 
-In [](post:linear-algebra-5) we use [](post:linear-algebra-3#theorem-length-of-independent-lists-length-of-spanning-lists) to show that any two bases of a finite-dimensional space have the same length. That length is the **dimension** of the space, and we will prove its basic properties, including the formula for the dimension of a sum of subspaces.
+- A basis is a list that is linearly independent and spans the space.
+- With respect to a basis, every vector has unique coordinates. Another basis gives other coordinates, and a good choice can make a problem easy.
+- Every spanning list contains a basis: we remove the vectors that bring nothing new.
+- In a finite-dimensional space, every linearly independent list can be extended to a basis: we add vectors that we cannot reach yet.
+- A basis is the same as an independent list that cannot become longer, and the same as a spanning list that cannot become shorter.
+- If we put a basis of $U$ and a basis of $W$ together, then we get a basis of $V$ exactly if $V = U \oplus W.$ Every subspace of a finite-dimensional space has a complement.
+
+## Outlook
+
+Our two methods can give completely different bases. In [](#example-removing) we found two bases of $\mathbb{R}^2,$ and both have two vectors. Is this an accident? Could somebody else find a basis of $\mathbb{R}^2$ with three vectors? In [](post:linear-algebra-5) we show that this is impossible: all bases of a space have the same length. This number is its *dimension*.
 
 ## Exercises
 
-1. Find a basis of $U = \{x \in \mathbb{F}^5 : x_1 = 3x_2,\ x_3 = 7x_4\}$, then extend it to a basis of $\mathbb{F}^5$, and find a complement of $U$.
-2. Suppose $v_1, v_2, v_3, v_4$ is a basis of $V$. Show that $v_1 + v_2,\ v_2 + v_3,\ v_3 + v_4,\ v_4$ is also a basis of $V$.
-3. Let $U = \{p \in \mathcal{P}_4(\mathbb{F}) : p(6) = 0\}$. Show that $x - 6, (x - 6)^2, (x - 6)^3, (x - 6)^4$ is a basis of $U$.
-4. True or false: there is a basis $p_0, p_1, p_2, p_3$ of $\mathcal{P}_3(\mathbb{F})$ in which no polynomial has degree $2$.
-5. Suppose $V = U \oplus W$, with $u_1, \dots, u_m$ a basis of $U$ and $w_1, \dots, w_n$ a basis of $W$. Show that $u_1, \dots, u_m, w_1, \dots, w_n$ is a basis of $V$.
-6. Find a basis of $\mathbb{C}^2$ as a real vector space.
-7. Find the coordinates of $(x, y) \in \mathbb{F}^2$ with respect to the basis $(1, 1), (1, -1)$, assuming $2 \neq 0$ in $\mathbb{F}$. What goes wrong over $\mathbb{F}_2$?
-8. Give an example of a vector space $V$ and a subspace $U$ with two different complements, and a vector $v \in V$ whose $U$-component is different in the two resulting decompositions.
+:::exercise
+Is the list a basis of $\mathbb{R}^3?$
+
+1. $(1, 0, 1), (0, 1, 1), (1, 1, 0)$
+2. $(1, 0, -1), (0, 1, -1), (1, -1, 0)$
+
+What changes if you replace $\mathbb{R}$ by $\mathbb{F}_2?$
+:::
+
+:::exercise
+Let $U$ be the subspace of all $x \in \mathbb{R}^5$ with $x_1 = 3x_2$ and $x_3 = 7x_4.$ Find a basis of $U,$ extend it to a basis of $\mathbb{R}^5,$ and find a complement of $U.$
+:::
+
+:::exercise
+Find the coordinates of $1 + x + x^2$ with respect to the basis $1, x - 1, (x - 1)^2$ of $\mathcal{P}_2(\mathbb{R}).$
+:::
+
+:::exercise
+Let $v_1, v_2, v_3, v_4$ be a basis of $V.$ Show that $v_1 + v_2, v_2 + v_3, v_3 + v_4, v_4$ is also a basis of $V.$
+:::
+
+:::exercise
+Find the polynomial $p \in \mathcal{P}_2(\mathbb{R})$ with $p(0) = 1,$ $p(1) = 0$ and $p(2) = 3.$ Use the polynomials $L_0, L_1, L_2.$
+:::
+
+:::exercise
+What is $L_0 + L_1 + \ldots + L_m$ in the basis of [](#proposition-interpolation)? You do not have to multiply anything.
+:::
+
+:::exercise
+Find all real numbers $t$ such that the sequence $1, t, t^2, t^3, \ldots$ satisfies $s_{n+2} = 5s_{n+1} - 6s_n$ for all $n \geq 0.$ Then find a formula for the sequence with this rule that begins with $s_0 = 0$ and $s_1 = 1.$
+:::
+
+:::exercise
+Find a basis of the space of the magic squares, and a basis of the space of the symmetric matrices in $M_3(\mathbb{R}).$
+:::
+
+:::exercise
+True or false: the space $\mathcal{P}_3(\mathbb{F})$ has a basis $p_0, p_1, p_2, p_3$ in which $x^2$ is never the highest power.
+:::
+
+:::exercise
+Let $v_1, \ldots, v_n$ be a basis of a vector space $V$ over $\mathbb{C}.$ Show that $v_1, iv_1, \ldots, v_n, iv_n$ is a basis of $V$ over $\mathbb{R}.$
+:::
+
+:::exercise
+How many bases does $\mathbb{F}_2^2$ have? And how many does $\mathbb{F}_p^n$ have? (*Hint:* choose the vectors one after the other. How many vectors can you not take?)
+:::
+
+## References
+
+- <span id="axl24">[Axl24]</span> S. Axler, *Linear Algebra Done Right*, 4th edition, Springer, 2024.
+- <span id="fis19">[FIS19]</span> S. H. Friedberg, A. J. Insel and L. E. Spence, *Linear Algebra*, 5th edition, Pearson, 2019.
