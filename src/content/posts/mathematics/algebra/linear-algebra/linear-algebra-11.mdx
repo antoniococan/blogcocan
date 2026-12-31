@@ -3,8 +3,8 @@ title: "Linear Algebra - 11"
 subtitle: "The Dual Space"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-21T00:00:00+02:00
-modDatetime: 2026-12-21T00:01:00+02:00
-description: "Linear functionals, the dual space and dual bases, annihilators, the dual of a linear map, row rank equals column rank, and the double dual."
+modDatetime: 2027-01-01T01:38:00+02:00
+description: "A basket is a vector, and a price list is a functional. A slow introduction to the dual space, to dual maps, and to the question what the rank of a matrix really counts."
 tags:
   - mathematics
   - linear-algebra
@@ -12,268 +12,839 @@ featured: false
 draft: false
 ---
 
+import oneBasketAndTwoPriceLists from "./linear-algebra-11-figures/one-basket-and-two-price-lists-moving.svg";
+import oneBasketAndTwoPriceListsStill from "./linear-algebra-11-figures/one-basket-and-two-price-lists.svg";
+import linesOfEqualPrice from "./linear-algebra-11-figures/lines-of-equal-price-moving.svg";
+import linesOfEqualPriceStill from "./linear-algebra-11-figures/lines-of-equal-price.svg";
+import onePointForEachFunctional from "./linear-algebra-11-figures/one-point-for-each-functional-moving.svg";
+import onePointForEachFunctionalStill from "./linear-algebra-11-figures/one-point-for-each-functional.svg";
+import eachFunctionalReadsOneCoordinate from "./linear-algebra-11-figures/each-functional-reads-one-coordinate-moving.svg";
+import eachFunctionalReadsOneCoordinateStill from "./linear-algebra-11-figures/each-functional-reads-one-coordinate.svg";
+import allPlanesThroughALine from "./linear-algebra-11-figures/all-planes-through-a-line-moving.svg";
+import allPlanesThroughALineStill from "./linear-algebra-11-figures/all-planes-through-a-line.svg";
+import quantitiesForwardsPricesBackwards from "./linear-algebra-11-figures/quantities-forwards-prices-backwards-moving.svg";
+import quantitiesForwardsPricesBackwardsStill from "./linear-algebra-11-figures/quantities-forwards-prices-backwards.svg";
+import howMuchSurvives from "./linear-algebra-11-figures/how-much-survives-moving.svg";
+import howMuchSurvivesStill from "./linear-algebra-11-figures/how-much-survives.svg";
+import twoOfThemAreEnough from "./linear-algebra-11-figures/two-of-them-are-enough-moving.svg";
+import twoOfThemAreEnoughStill from "./linear-algebra-11-figures/two-of-them-are-enough.svg";
+import throughANarrowDoor from "./linear-algebra-11-figures/through-a-narrow-door-moving.svg";
+import throughANarrowDoorStill from "./linear-algebra-11-figures/through-a-narrow-door.svg";
+import whoAsksWhom from "./linear-algebra-11-figures/who-asks-whom-moving.svg";
+import whoAsksWhomStill from "./linear-algebra-11-figures/who-asks-whom.svg";
+
 ## Introduction
 
-The simplest linear maps are those with values in the field itself, such as $(x, y, z) \mapsto 4x - 5y + 2z$ or $p \mapsto \int_0^1 p$. They are called **linear functionals**, and together they form a new vector space, the **dual space** $V^*$. Duality is a powerful tool: every linear map $T : V \to W$ has a dual map $T' : W^* \to V^*$ going the other way, and comparing the two gives quick proofs of facts that are otherwise mysterious. The highlight of this post is that the row rank of a matrix equals its column rank.
+In our basket there are $2$ breads and $1$ milk. What does it cost? This depends on the shop. In the first shop, a bread costs $1$ euro and a milk costs $2$ euros. In the second shop, a bread costs $3$ euros and a milk costs $1$ euro.
 
-Throughout, $V$ and $W$ are vector spaces over a field $\mathbb{F}$.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneBasketAndTwoPriceListsStill.src} />
+  <img
+    src={oneBasketAndTwoPriceLists.src}
+    alt="A basket with 2 breads and 1 milk goes through two price lists. The first shop asks 1 for bread and 2 for milk, and the result is 4. The second shop asks 3 for bread and 1 for milk, and the result is 7"
+    width="720"
+    height="312"
+    loading="lazy"
+  />
+</picture>
 
-## Linear Functionals and the Dual Space
+*Figure. One basket in two shops.*
 
-:::definition{title="Linear functional and dual space"}
-A **linear functional** on $V$ is a linear map $\varphi : V \to \mathbb{F}$. The **dual space** of $V$ is the vector space of all linear functionals on $V$:
+There are two kinds of things in this picture. A *basket* says how much we take of each product. A *price list* says how much each product costs. Both consist of two numbers, but they are not the same kind of thing. A price list is something that we *do* to a basket: we put a basket in, and a number comes out.
+
+In linear algebra, the baskets are the vectors. The price lists are linear maps from vectors to numbers, and they are called *linear functionals*. We can add two price lists, and we can double a price list. So the price lists form a vector space as well! It is called the *dual space*.
+
+"A space whose elements are maps" sounds strange at first. If you get lost, then think of price lists. A whole price list is one point of the new space, and there is nothing more behind it.
+
+In this post we do the following:
+
+- We get to know linear functionals, and we see how to draw them.
+- We make a vector space out of them, and we find a basis of it.
+- We look at a linear map backwards: quantities go forwards, and prices go backwards.
+- We find out what the *rank* of a matrix really counts, and why the rows and the columns always give the same number.
+
+This is Section 3F of [[Axl24]](#axl24), together with the part of Section 3C about the rank, and it is Sections 2.6 and 3.2 of [[FIS19]](#fis19). In this post, $V$ and $W$ are vector spaces over a field $\mathbb{F}.$
+
+## Maps To The Numbers
+
+:::definition{#definition-linear-functional title="Linear functional"}
+A *linear functional* on $V$ is a linear map $\varphi \colon V \to \mathbb{F}.$
+:::
+
+So this is nothing new. It is a linear map as in [](post:linear-algebra-6), only that the results are numbers.
+
+:::example{#example-functionals title="Some linear functionals"}
+(1) The first shop is the functional
+
+$$
+\varphi \colon \mathbb{R}^2 \to \mathbb{R}, \quad \varphi(x, y) = x + 2y.
+$$
+
+For our basket we get $\varphi(2, 1) = 2 + 2 \cdot 1 = 4.$
+
+(2) More generally, let $a_1, \ldots, a_n \in \mathbb{F}$ be prices. Then
+
+$$
+\varphi(x_1, \ldots, x_n) = a_1 x_1 + \ldots + a_n x_n
+$$
+
+is a linear functional on $\mathbb{F}^n.$ By [](post:linear-algebra-6#corollary-all-maps-between-lists), all linear functionals on $\mathbb{F}^n$ look like this.
+
+(3) On $\mathcal{P}(\mathbb{R})$ we have the functional $\varphi(p) = p(3),$ which takes the value at the point $3,$ and the functional $\varphi(p) = \int_0^1 p(x) \, dx.$ They also turn a vector into one number.
+
+(4) On $M_n(\mathbb{F}),$ the trace is a linear functional.
+:::
+
+How can we draw a functional? A good way is to draw all vectors with the same value in the same line. For the first shop, these are all baskets that cost the same.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={linesOfEqualPriceStill.src} />
+  <img
+    src={linesOfEqualPrice.src}
+    alt="Parallel lines in the plane, each of them for one price. An arrow moves to different baskets, and next to it the price x plus 2y is calculated. Three baskets lie on the golden line and cost 4"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. All baskets on one line cost the same.*
+
+The green line contains all vectors with the value $0.$ It is the kernel of $\varphi.$ The golden line contains all vectors with the value $4,$ and the baskets $(2, 1),$ $(4, 0)$ and $(0, 2)$ lie on it. (A negative number in a basket means that we give something back.) All these lines are parallel, because they are the translates of the kernel, as in [](post:linear-algebra-10).
+
+So a functional on the plane looks like a set of parallel lines with numbers on them. To calculate $\varphi(v),$ we look at the line on which $v$ ends.
+
+:::proposition{#proposition-kernel-of-a-functional title="The kernel of a functional"}
+Let $\varphi$ be a linear functional on $V$ with $\varphi \neq 0.$ Then $\varphi$ is surjective. If $V$ is finite-dimensional, then $\dim \ker \varphi = \dim V - 1.$
+:::
+
+:::proof
+Since $\varphi \neq 0,$ there is a $v \in V$ with $\varphi(v) \neq 0.$ For every $c \in \mathbb{F}$ we have
+
+$$
+\varphi\Big(\frac{c}{\varphi(v)} v\Big) = c,
+$$
+
+and so $\varphi$ is surjective. Hence $\dim \operatorname{im} \varphi = \dim \mathbb{F} = 1,$ and the claim follows from [](post:linear-algebra-7#theorem-rank-nullity-theorem).
+:::
+
+So in the plane the kernel is a line, and in space it is a plane.
+
+## The Space Of All Price Lists
+
+Now we take the important step. We look at all functionals *at the same time*.
+
+:::definition{#definition-dual-space title="Dual space"}
+The *dual space* of $V$ is the vector space of all linear functionals on $V,$
 
 $$
 V^* = \mathcal{L}(V, \mathbb{F}).
 $$
 :::
 
-Axler writes $V'$ for the dual space. Friedberg, Insel and Spence write $V^*$, as we do.
+We know already from [](post:linear-algebra-6#proposition-space-of-linear-maps) that this is a vector space. We add functionals and scale them by their values:
 
-:::examples
-- $\varphi : \mathbb{F}^3 \to \mathbb{F}$, $\varphi(x, y, z) = 4x - 5y + 2z$. More generally, every linear functional on $\mathbb{F}^n$ has the form $x \mapsto a_1 x_1 + \dots + a_n x_n$ ([](post:linear-algebra-6), with $m = 1$).
-- Integration $p \mapsto \int_0^1 p(x)\,dx$ on $\mathcal{P}(\mathbb{R})$.
-- Evaluation at a point: $p \mapsto p(c)$ on $\mathcal{P}(\mathbb{F})$.
-- The trace $A \mapsto \operatorname{tr} A$ on $M_n(\mathbb{F})$.
-- The $j$-th coordinate with respect to a basis, $v \mapsto c_j$ where $v = c_1 v_1 + \dots + c_n v_n$.
+$$
+\begin{aligned}
+(\varphi + \psi)(v) &= \varphi(v) + \psi(v), \\
+(c \varphi)(v) &= c \varphi(v).
+\end{aligned}
+$$
+
+What does this mean for price lists? If a delivery service adds its own prices to the prices of the shop, then we get the sum of two price lists. If everything is sold at half price, then the whole price list is multiplied by $\frac{1}{2}.$ And the zero functional is a shop where everything is free.
+
+:::example{#example-adding-functionals title="Adding two price lists"}
+Let $\varphi(x, y) = x + 2y$ and $\psi(x, y) = 3x + y$ be our two shops. Then
+
+$$
+\begin{aligned}
+(\varphi + \psi)(x, y) &= 4x + 3y, \\
+(2 \varphi)(x, y) &= 2x + 4y.
+\end{aligned}
+$$
+
+So we add the prices of bread, and we add the prices of milk.
 :::
 
-![Parallel level lines of the functional x + y in the plane, with the kernel through the origin highlighted, and a vector v = (2, 1) ending on the level line φ = 3](./linear-algebra-11-figures/functional-level-lines.svg)
+A functional on $\mathbb{R}^2$ is determined by its two prices $a$ and $b.$ So we can draw it as *one point* $(a, b)$ in another plane.
 
-*Figure. A nonzero linear functional $\varphi$ on $\mathbb{R}^2$ can be pictured by its level sets $\{\varphi = c\}$, a family of evenly spaced parallel lines. The level $\varphi = 0$ is the kernel, a line through the origin. To evaluate $\varphi(v)$, see which level line the tip of $v$ lands on.*
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onePointForEachFunctionalStill.src} />
+  <img
+    src={onePointForEachFunctional.src}
+    alt="On the left the parallel lines of a functional, on the right a point with the coordinates a and b. While the point moves in a circle, the lines turn and come closer or move apart"
+    width="720"
+    height="336"
+    loading="lazy"
+  />
+</picture>
 
-The picture generalises: the kernel of a nonzero functional on an $n$-dimensional space has dimension $n - 1$ by rank–nullity, and the level sets are the translates of it.
+*Figure. A set of lines on the left, a point on the right.*
 
-By [](post:linear-algebra-8), if $V$ is finite-dimensional, then
+On the left we see $V$ with the lines $ax + by = 0, 1, 2$ and so on. On the right we see $V^*.$ There, all these lines together are only one point. If the point moves, then the lines on the left turn. If it moves away from the origin, then the lines come closer to each other, because with higher prices we get less for the same money.
+
+Now both sides are planes. Are $V$ and $V^*$ the same? Not quite, and there is an easy way to keep them apart.
+
+| | in $V$ | in $V^*$ |
+|:--|:--|:--|
+| element | a vector $v$ | a functional $\varphi$ |
+| in the shop | a basket | a price list |
+| for $\mathbb{F}^n$ | a column | a row |
+
+By [](post:linear-algebra-8#definition-matrix-of-a-linear-map), a linear map $\mathbb{F}^n \to \mathbb{F}$ has a $1 \times n$ matrix, and this is a *row*. A row times a column is a number:
 
 $$
-\dim V^* = \dim \mathcal{L}(V, \mathbb{F}) = (\dim V)(\dim \mathbb{F}) = \dim V.
+\begin{pmatrix} 1 & 2 \end{pmatrix}
+\begin{pmatrix} 2 \\ 1 \end{pmatrix}
+= 1 \cdot 2 + 2 \cdot 1 = 4.
 $$
 
-So $V^* \cong V$. But, as we will see, there is no natural isomorphism between them.
+**Vectors are columns, and functionals are rows.** This will be the key to the rank.
 
-## Dual Bases
-
-:::definition{title="Dual basis"}
-Let $v_1, \dots, v_n$ be a basis of $V$. The **dual basis** is the list $\varphi_1, \dots, \varphi_n \in V^*$ defined by
-
-$$
-\varphi_j(v_k) = \begin{cases} 1 & \text{if } j = k, \\ 0 & \text{if } j \neq k. \end{cases}
-$$
+:::proposition{#proposition-dimension-of-the-dual title="Dimension of the dual space"}
+If $V$ is finite-dimensional, then $\dim V^* = \dim V.$
 :::
 
-Each $\varphi_j$ exists and is unique by [](post:linear-algebra-6), since we have specified it on a basis. Explicitly, $\varphi_j$ is the $j$-th coordinate functional: if $v = c_1 v_1 + \dots + c_n v_n$, then $\varphi_j(v) = c_j$.
+:::proof
+By [](post:linear-algebra-8#theorem-linear-maps-and-matrices) we have $\dim \mathcal{L}(V, \mathbb{F}) = \dim V \cdot \dim \mathbb{F} = \dim V.$
+:::
 
-:::proposition{title="The dual basis is a basis"}
-The dual basis $\varphi_1, \dots, \varphi_n$ is a basis of $V^*$. Moreover, for every $v \in V$ and $\varphi \in V^*$,
+## Each One Reads One Coordinate
+
+What is a good basis of $V^*?$ Let us ask the shops again. The simplest price list says that a bread costs $1$ and a milk costs nothing. For the basket $(x, y)$ it gives the number $x.$ So this price list *counts the breads*. Another one counts the milk. Every other price list is a mixture of these two: in the first shop we pay $1$ times the number of breads plus $2$ times the number of milks.
+
+This works for every basis.
+
+:::definition{#definition-dual-basis title="Dual basis"}
+Let $v_1, \ldots, v_n$ be a basis of $V.$ The *dual basis* consists of the functionals $\varphi_1, \ldots, \varphi_n \in V^*$ with
 
 $$
-v = \varphi_1(v)\,v_1 + \dots + \varphi_n(v)\,v_n, \qquad \varphi = \varphi(v_1)\,\varphi_1 + \dots + \varphi(v_n)\,\varphi_n.
+\varphi_j(c_1 v_1 + \ldots + c_n v_n) = c_j.
+$$
+
+So $\varphi_j$ reads the coordinate $j.$
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={eachFunctionalReadsOneCoordinateStill.src} />
+  <img
+    src={eachFunctionalReadsOneCoordinate.src}
+    alt="A slanted grid with two basis arrows. A golden point moves from place to place, and next to it two functionals show its two coordinates in this grid"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The dual basis reads the coordinates.*
+
+The functional $\varphi_1$ only wants to know how far we go in the direction of $v_1,$ and $\varphi_2$ only wants to know how far we go in the direction of $v_2.$ In particular, on the basis vectors themselves we have
+
+$$
+\varphi_j(v_k) =
+\begin{cases}
+1 & \text{if } j = k, \\
+0 & \text{if } j \neq k.
+\end{cases}
+$$
+
+By [](post:linear-algebra-6#theorem-linear-maps-are-determined-by-a-basis), these values already determine the functionals.
+
+:::theorem{#theorem-dual-basis title="The dual basis is a basis"}
+Let $v_1, \ldots, v_n$ be a basis of $V.$ Then the dual basis $\varphi_1, \ldots, \varphi_n$ is a basis of $V^*.$ For all $v \in V$ and $\varphi \in V^*$ we have
+
+$$
+\begin{aligned}
+v &= \varphi_1(v) v_1 + \ldots + \varphi_n(v) v_n, \\
+\varphi &= \varphi(v_1) \varphi_1 + \ldots + \varphi(v_n) \varphi_n.
+\end{aligned}
 $$
 :::
 
 :::proof
-The first formula holds because $\varphi_j(v)$ is the $j$-th coordinate of $v$. For the second, both sides are linear functionals, and they agree on each $v_k$: the right side gives $\sum_j \varphi(v_j)\varphi_j(v_k) = \varphi(v_k)$. So they are equal.
-
-The second formula shows that $\varphi_1, \dots, \varphi_n$ spans $V^*$. It is a list of length $n = \dim V^*$, so it is a basis ([](post:linear-algebra-5)).
-:::
-
-:::examples
-- The dual basis of the standard basis $e_1, \dots, e_n$ of $\mathbb{F}^n$ consists of the coordinate functionals $e_j^*(x) = x_j$.
-- The dual basis of $(1, 1), (1, -1)$ in $\mathbb{F}^2$ (with $2 \neq 0$) is $\varphi_1(x, y) = \tfrac12(x + y)$, $\varphi_2(x, y) = \tfrac12(x - y)$. These are the coordinates we computed in [](post:linear-algebra-9).
-- In $\mathcal{P}_m(\mathbb{R})$ with basis $1, x, \dots, x^m$, the dual basis is $\varphi_j(p) = \dfrac{p^{(j)}(0)}{j!}$, the $j$-th Taylor coefficient at $0$.
-:::
-
-Note that $\varphi_j$ depends on the *whole* basis, not just on $v_j$. For example, in $\mathbb{F}^2$, the first dual basis vector of $e_1, e_2$ is $(x, y) \mapsto x$, but that of $e_1, e_1 + e_2$ is $(x, y) \mapsto x - y$.
-
-## Annihilators
-
-:::definition{title="Annihilator"}
-For a subset $U \subseteq V$, the **annihilator** of $U$ is
+The first equation holds because $\varphi_j(v)$ is the coordinate $j$ of $v.$ In the second equation, both sides are linear functionals. If we put in $v_k,$ then the right-hand side is
 
 $$
-U^0 = \{ \varphi \in V^* : \varphi(u) = 0 \text{ for all } u \in U \}.
+\sum_{j=1}^n \varphi(v_j) \varphi_j(v_k) = \varphi(v_k),
+$$
+
+because only the term with $j = k$ remains. So both sides agree on a basis, and they are equal by [](post:linear-algebra-6#theorem-linear-maps-are-determined-by-a-basis).
+
+By the second equation, $\varphi_1, \ldots, \varphi_n$ spans $V^*.$ This list has the length $n = \dim V^*,$ and so it is a basis by [](post:linear-algebra-5#proposition-right-length).
+:::
+
+The second equation says: to know a price list, we only have to know the price $\varphi(v_j)$ of each product $v_j.$ This is what everybody would expect.
+
+:::example{#example-dual-bases title="Some dual bases"}
+(1) For the standard basis of $\mathbb{F}^n$ we get $\varphi_j(x) = x_j.$ We denote these functionals by $e_1^*, \ldots, e_n^*.$ As rows they are $(1, 0, \ldots, 0),$ $(0, 1, \ldots, 0)$ and so on.
+
+(2) For the basis $b_1 = (1, 1),$ $b_2 = (1, -1)$ of $\mathbb{R}^2$ we calculated the coordinates of $(x, y)$ in [](post:linear-algebra-4#example-two-addresses). They are
+
+$$
+\begin{aligned}
+\varphi_1(x, y) &= \frac{x + y}{2}, \\
+\varphi_2(x, y) &= \frac{x - y}{2},
+\end{aligned}
+$$
+
+and this is the dual basis.
+
+(3) Take the basis $1, x, \ldots, x^m$ of $\mathcal{P}_m(\mathbb{F}).$ Then $\varphi_j(p)$ is the coefficient of $x^j$ in $p.$
+
+(4) Let $x_0, \ldots, x_m \in \mathbb{F}$ be different. For the polynomials $L_0, \ldots, L_m$ from [](post:linear-algebra-4#proposition-interpolation), the dual basis is $\varphi_j(p) = p(x_j).$ So here the coordinates of a polynomial are its values.
+:::
+
+:::remark{#remark-whole-basis title="A small trap"}
+It looks as if $\varphi_1$ belongs to $v_1$ alone. This is not true. It depends on the *whole* basis. For $e_1, e_2$ we have $\varphi_1(x, y) = x.$ But for the basis $e_1, e_1 + e_2$ we have
+
+$$
+(x, y) = (x - y) e_1 + y(e_1 + e_2),
+$$
+
+and so $\varphi_1(x, y) = x - y,$ although the first basis vector is the same.
+:::
+
+## All Equations Of A Subspace
+
+If $\varphi$ is a functional, then $\varphi(v) = 0$ is a linear equation. For example, $\varphi(x, y, z) = x - z$ belongs to the equation $x - z = 0.$ So we can ask: given a subspace $U,$ which equations are true for all vectors in $U?$
+
+:::definition{#definition-annihilator title="Annihilator"}
+Let $U$ be a subspace of $V.$ The *annihilator* of $U$ is
+
+$$
+\begin{aligned}
+U^0 = \{\varphi \in V^* : \; &\varphi(u) = 0 \\
+&\text{for all } u \in U\}.
+\end{aligned}
 $$
 :::
 
-It is a subspace of $V^*$ (Exercise 5). Geometrically, if $U$ is a line in $\mathbb{R}^2$, then $U^0$ consists of the functionals whose level lines are parallel to $U$, together with $0$.
+If $\varphi$ and $\psi$ are $0$ on $U,$ then so are $\varphi + \psi$ and $c \varphi.$ Hence $U^0$ is a subspace. Note that it is a subspace of $V^*$ and not of $V.$
 
-:::example
-Let $U = \operatorname{span}(e_1, e_2) \subseteq \mathbb{F}^5$. Then $U^0 = \operatorname{span}(e_3^*, e_4^*, e_5^*)$. Indeed, $\varphi = \sum_j a_j e_j^*$ vanishes on $U$ exactly when $a_1 = \varphi(e_1) = 0$ and $a_2 = \varphi(e_2) = 0$.
-:::
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={allPlanesThroughALineStill.src} />
+  <img
+    src={allPlanesThroughALine.src}
+    alt="A line stands in space, and a golden plane turns around it like a door around its hinge. The line always lies in the plane"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
 
-:::proposition{title="Dimension of the annihilator"}
-Suppose $V$ is finite-dimensional and $U$ is a subspace of $V$. Then
+*Figure. Every plane that contains $U$ belongs to a functional in $U^0.$*
+
+In space, let $U$ be a line. A plane that contains $U$ is the kernel of a functional in $U^0.$ There are many such planes. But two of them, if they are different, are enough to describe the line, because it is their intersection. So $U^0$ should have dimension $2,$ and this is $3 - 1.$
+
+:::proposition{#proposition-dimension-of-the-annihilator title="Dimension of the annihilator"}
+Let $V$ be finite-dimensional, and let $U$ be a subspace of $V.$ Then
 
 $$
 \dim U^0 = \dim V - \dim U.
 $$
+
+Moreover, if $v \in V$ does not lie in $U,$ then there is a $\varphi \in U^0$ with $\varphi(v) \neq 0.$
 :::
 
 :::proof
-Let $u_1, \dots, u_m$ be a basis of $U$, extend it to a basis $u_1, \dots, u_m, v_{m + 1}, \dots, v_n$ of $V$, and let $\varphi_1, \dots, \varphi_n$ be the dual basis. Write a functional as $\varphi = \sum_j c_j \varphi_j$, where $c_j$ is the value of $\varphi$ on the $j$-th basis vector. Then $\varphi$ vanishes on $U$ if and only if $c_1 = \dots = c_m = 0$. So $U^0 = \operatorname{span}(\varphi_{m + 1}, \dots, \varphi_n)$, which has dimension $n - m$.
-:::
-
-The annihilator turns "big" subspaces into "small" ones: $\{0\}^0 = V^*$ and $V^0 = \{0\}$.
-
-## The Dual Map
-
-:::definition{title="Dual map"}
-The **dual map** (or **transpose**) of $T \in \mathcal{L}(V, W)$ is the map $T' : W^* \to V^*$ defined by
+Let $u_1, \ldots, u_m$ be a basis of $U.$ We extend it to a basis $u_1, \ldots, u_m, v_{m+1}, \ldots, v_n$ of $V.$ Let $\varphi_1, \ldots, \varphi_n$ be the dual basis. By [](#theorem-dual-basis), every $\varphi \in V^*$ has the form
 
 $$
-T'(\psi) = \psi \circ T.
+\varphi = c_1 \varphi_1 + \ldots + c_n \varphi_n,
+$$
+
+where $c_j$ is the value of $\varphi$ on the vector $j$ of the basis. So $\varphi$ is $0$ on $U$ if and only if $c_1 = \ldots = c_m = 0.$ Hence $\varphi_{m+1}, \ldots, \varphi_n$ is a basis of $U^0,$ and $\dim U^0 = n - m.$
+
+*The second claim.* If $v \notin U,$ then $u_1, \ldots, u_m, v$ is linearly independent. So we can choose $v_{m+1} = v$ in the basis above, and then $\varphi_{m+1} \in U^0$ and $\varphi_{m+1}(v) = 1.$
+:::
+
+The second claim says that $U$ is determined by its equations: a vector that satisfies all of them lies in $U.$
+
+:::example{#example-annihilator title="Equations of a line"}
+Let $U = \operatorname{span}((1, 2, 1))$ in $\mathbb{R}^3.$ The functional $ax + by + cz$ lies in $U^0$ if and only if $a + 2b + c = 0.$ Two linearly independent solutions are $(1, 0, -1)$ and $(2, -1, 0).$ So all equations of $U$ are mixtures of
+
+$$
+x - z = 0 \quad \text{and} \quad 2x - y = 0.
 $$
 :::
 
-If $\psi$ is a functional on $W$, then $\psi \circ T$ is a functional on $V$, so $T'$ does go from $W^*$ to $V^*$. Note the reversal of direction. $T'$ is linear, since $(a\psi_1 + \psi_2) \circ T = a(\psi_1 \circ T) + \psi_2 \circ T$.
+## Quantities Forwards, Prices Backwards
 
-:::example
-Let $D : \mathcal{P}(\mathbb{R}) \to \mathcal{P}(\mathbb{R})$ be differentiation and $\psi(p) = p(3)$. Then $D'(\psi)$ is the functional $p \mapsto (Dp)(3) = p'(3)$.
+Let us go back to the bakery from [](post:linear-algebra-8). For a cake it needs $2$ units of flour, $3$ of eggs and $1$ of butter, and for a bread it needs $4$ units of flour and $1$ of butter. The recipes are a linear map
+
+$$
+T \colon \{\text{products}\} \to \{\text{ingredients}\}.
+$$
+
+If we order one cake, then $T$ tells us the ingredients. So the *quantities* go from the products to the ingredients.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={quantitiesForwardsPricesBackwardsStill.src} />
+  <img
+    src={quantitiesForwardsPricesBackwards.src}
+    alt="On the left cake and bread, on the right flour, eggs and butter, connected by lines with the numbers of the recipes. First one cake becomes 2, 3 and 1 units of the ingredients on the right. Then the prices 1, 1 and 2 of the ingredients go to the left, and a cake costs 7 and a bread 6"
+    width="720"
+    height="322"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The same numbers, read in two directions.*
+
+And the prices? In the shop we find a price list for the *ingredients*. Suppose that flour costs $1,$ eggs cost $1$ and butter costs $2.$ From this we can calculate a price list for the *products*. A cake costs $2 \cdot 1 + 3 \cdot 1 + 1 \cdot 2 = 7,$ and a bread costs $4 \cdot 1 + 1 \cdot 2 = 6.$ So the prices go in the other direction! From a price list on the right we get a price list on the left.
+
+How does this work in general? We have a functional $\psi$ on $W,$ and we want one on $V.$ So we take a vector $v,$ send it to $W$ with $T,$ and then ask $\psi$ for the price.
+
+:::definition{#definition-dual-map title="Dual map"}
+Let $T \in \mathcal{L}(V, W).$ The *dual map* of $T$ is the map
+
+$$
+T' \colon W^* \to V^*, \quad T'(\psi) = \psi T.
+$$
 :::
 
-:::proposition{title="Algebraic properties of the dual map"}
-$(S + T)' = S' + T'$ and $(aT)' = aT'$ for $S, T \in \mathcal{L}(V, W)$, and $(ST)' = T'S'$ for $T \in \mathcal{L}(U, V)$, $S \in \mathcal{L}(V, W)$.
+So $T'(\psi)$ is the functional $v \mapsto \psi(T(v)).$ The dual map is linear, because $(a \psi_1 + \psi_2) T = a \psi_1 T + \psi_2 T$ by [](post:linear-algebra-6#proposition-product).
+
+:::example{#example-dual-map title="Three dual maps"}
+(1) For the bakery, the shop is $\psi(f, e, b) = f + e + 2b.$ We have $T(x, y) = (2x + 4y, 3x, x + y)$ for $x$ cakes and $y$ breads. So
+
+$$
+\begin{aligned}
+&T'(\psi)(x, y) \\
+&\quad = \psi(2x + 4y, 3x, x + y) \\
+&\quad = (2x + 4y) + 3x + 2(x + y) \\
+&\quad = 7x + 6y.
+\end{aligned}
+$$
+
+This is the price list with $7$ for a cake and $6$ for a bread.
+
+(2) Let $D$ be the derivative on $\mathcal{P}(\mathbb{R}),$ and let $\psi(p) = p(3).$ Then $D'(\psi)(p) = p'(3).$ So $D'$ turns the question "What is the value at $3$?" into the question "What is the slope at $3$?".
+
+(3) The dual map of the identity on $V$ is the identity on $V^*,$ because $\psi I = \psi.$
+:::
+
+If we do two maps, one after the other, then the prices have to go back through both of them, and they reach the last one first.
+
+:::proposition{#proposition-rules-for-dual-maps title="Rules for dual maps"}
+Let $S, T \in \mathcal{L}(V, W)$ and $c \in \mathbb{F}.$ Then
+
+$$
+(S + T)' = S' + T', \quad (cT)' = cT'.
+$$
+
+For $T \in \mathcal{L}(U, V)$ and $S \in \mathcal{L}(V, W)$ we have
+
+$$
+(ST)' = T' S'.
+$$
 :::
 
 :::proof
-For the last one, $(ST)'(\psi) = \psi \circ S \circ T = T'(\psi \circ S) = T'(S'(\psi))$. The others are similar.
-:::
-
-### The Matrix of the Dual Map
-
-:::proposition{title="The matrix of the dual map is the transpose"}
-Let $v_1, \dots, v_n$ and $w_1, \dots, w_m$ be bases of $V$ and $W$, with dual bases $\varphi_1, \dots, \varphi_n$ and $\psi_1, \dots, \psi_m$. Then, with respect to the dual bases,
+The first two rules follow from [](post:linear-algebra-6#proposition-product). For the third one, let $\psi \in W^*.$ Then
 
 $$
-\mathcal{M}(T') = \mathcal{M}(T)^{T}.
+\begin{aligned}
+(ST)'(\psi) &= \psi (ST) = (\psi S) T \\
+&= T'(\psi S) = T'(S'(\psi)).
+\end{aligned}
+$$
+:::
+
+This looks familiar. In [](post:linear-algebra-8#proposition-transpose) we saw that $(AB)^T = B^T A^T,$ and we did not know what it means. Now we find out.
+
+:::theorem{#theorem-matrix-of-the-dual-map title="The matrix of the dual map"}
+Let $V$ and $W$ be finite-dimensional with fixed bases, and take the dual bases of $V^*$ and $W^*.$ Then
+
+$$
+\mathcal{M}(T') = \mathcal{M}(T)^T
+$$
+
+for all $T \in \mathcal{L}(V, W).$
+:::
+
+:::proof
+Let $v_1, \ldots, v_n$ and $w_1, \ldots, w_m$ be the bases, and let $\varphi_1, \ldots, \varphi_n$ and $\psi_1, \ldots, \psi_m$ be the dual bases. Let $\mathcal{M}(T) = (a_{ij}),$ so that $T(v_k) = \sum_i a_{ik} w_i.$ By [](#theorem-dual-basis), the coordinate $k$ of $T'(\psi_j)$ is its value on $v_k,$ and this is
+
+$$
+\begin{aligned}
+T'(\psi_j)(v_k) &= \psi_j(T(v_k)) \\
+&= \psi_j\Big(\sum_{i=1}^m a_{ik} w_i\Big) = a_{jk}.
+\end{aligned}
+$$
+
+So the column $j$ of $\mathcal{M}(T')$ is $a_{j1}, \ldots, a_{jn}.$ This is the row $j$ of $\mathcal{M}(T).$
+:::
+
+So to transpose a matrix means to read it backwards: from the prices of the ingredients to the prices of the products. For the bakery we have
+
+$$
+\begin{gathered}
+\mathcal{M}(T) = \begin{pmatrix} 2 & 4 \\ 3 & 0 \\ 1 & 1 \end{pmatrix}, \\
+\begin{pmatrix} 2 & 3 & 1 \\ 4 & 0 & 1 \end{pmatrix}
+\begin{pmatrix} 1 \\ 1 \\ 2 \end{pmatrix}
+= \begin{pmatrix} 7 \\ 6 \end{pmatrix}.
+\end{gathered}
+$$
+
+## What The Rank Really Counts
+
+Now we come to a word that confuses many people. In [](post:linear-algebra-7#definition-rank) we defined the *rank* of a linear map as the dimension of its image. What does this number tell us?
+
+Think of a cube in space, and of a linear map $\mathbb{R}^3 \to \mathbb{R}^3$ that moves it. What remains of the cube?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={howMuchSurvivesStill.src} />
+  <img
+    src={howMuchSurvives.src}
+    alt="Four cubes are changed by four linear maps. The first one becomes crooked but stays solid, the second one becomes a flat parallelogram, the third one a piece of a line, and the fourth one a point"
+    width="720"
+    height="268"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Maps of rank $3,$ $2,$ $1$ and $0.$*
+
+If the rank is $3,$ then the cube may become crooked, but it is still solid. If the rank is $2,$ then it is squashed flat. If the rank is $1,$ then only a piece of a line remains, and if the rank is $0,$ then everything lands in one point. So we can say:
+
+**The rank is the number of dimensions that survive.**
+
+The rank does not say how large the image of the cube is. A map that makes everything a thousand times smaller has the rank $3.$ And a map that makes the cube enormous, but flat, has the rank $2.$
+
+How can we see the rank in a matrix?
+
+:::definition{#definition-rank-of-a-matrix title="Rank of a matrix"}
+The *rank* of a matrix $A \in M_{m \times n}(\mathbb{F})$ is the dimension of the span of its columns,
+
+$$
+\operatorname{rank} A = \dim \operatorname{span}(a_1, \ldots, a_n) \subseteq \mathbb{F}^m.
+$$
+
+We also call it the *column rank*. The *row rank* of $A$ is the dimension of the span of its rows.
+:::
+
+By [](post:linear-algebra-8#proposition-columns-and-rows), $Ax$ is a mixture of the columns. So the span of the columns is exactly the image of the map $x \mapsto Ax,$ and the two definitions of the rank fit together. This is true for all linear maps and all bases.
+
+:::proposition{#proposition-rank-of-a-map-and-its-matrix title="Rank of a map and rank of its matrix"}
+Let $V$ and $W$ be finite-dimensional, and let $T \in \mathcal{L}(V, W).$ For every choice of bases, the rank of $T$ is the rank of the matrix $\mathcal{M}(T).$
+:::
+
+:::proof
+Let $v_1, \ldots, v_n$ be the basis of $V.$ By [](post:linear-algebra-9#corollary-coordinates), the map $w \mapsto \mathcal{M}(w)$ is an isomorphism $W \to \mathbb{F}^m.$ It sends $T(v_1), \ldots, T(v_n)$ to the columns of $\mathcal{M}(T).$ So it sends $\operatorname{im} T = \operatorname{span}(T(v_1), \ldots, T(v_n))$ to the span of the columns, and this gives an isomorphism between the two subspaces. Hence they have the same dimension by [](post:linear-algebra-9#theorem-same-dimension).
+:::
+
+So the rank counts how many columns are really needed. Let us do this for an example.
+
+:::example{#example-rank title="Three columns and three rows"}
+Let
+
+$$
+A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 1 & 3 \\ 1 & 1 & 2 \end{pmatrix}.
+$$
+
+*The columns.* The third column is the sum of the first two. So it brings nothing new. The first two columns are not multiples of each other, and so they are linearly independent. The column rank is $2.$
+
+*The rows.* The sum of the first two rows is $(3, 3, 6),$ and this is $3$ times the third row. So the third row brings nothing new either. The first two rows are not multiples of each other. The row rank is also $2.$
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoOfThemAreEnoughStill.src} />
+  <img
+    src={twoOfThemAreEnough.src}
+    alt="A matrix with three rows and three columns. First the columns are marked: the first two add up to the third one. Then the rows are marked: the first two add up to 3 times the third one"
+    width="720"
+    height="312"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The same matrix by columns and by rows.*
+
+Is it a coincidence that we got $2$ both times? The two calculations have nothing to do with each other. For the columns we only had to add, and for the rows we also needed the factor $\frac{1}{3}.$ If the matrix has $3$ rows and $100$ columns, then the rows are vectors in $\mathbb{F}^{100},$ and the columns are vectors in $\mathbb{F}^3.$ And still, the two numbers are always the same. This is one of the most surprising theorems at the beginning of linear algebra.
+
+## Through A Narrow Door
+
+Why should this be true? Here is the idea. In the example, the first two columns are enough. So we can write *every* column as a mixture of them. We write the two columns into a matrix $C,$ and we write the recipes for the mixtures into a matrix $R.$ Then we have
+
+$$
+\begin{gathered}
+\begin{pmatrix} 1 & 2 & 3 \\ 2 & 1 & 3 \\ 1 & 1 & 2 \end{pmatrix} \\
+= \begin{pmatrix} 1 & 2 \\ 2 & 1 \\ 1 & 1 \end{pmatrix}
+\begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \end{pmatrix}.
+\end{gathered}
+$$
+
+The last column of $R$ says: take the first column once and the second one once. So $A = CR.$
+
+What does this mean for the map? The three numbers in $x$ first go through $R,$ and then there are only *two* numbers left. After that, $C$ makes three numbers out of them. So everything has to go through a narrow door, and only two numbers fit through it.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={throughANarrowDoorStill.src} />
+  <img
+    src={throughANarrowDoor.src}
+    alt="Three points on the left and three points on the right are connected through two points in a gap of a wall. Dots go from the left through the gap to the right, and then from the right through the same gap to the left"
+    width="720"
+    height="328"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The rank is the width of the door.*
+
+And now comes the point. If we go backwards, then we have to go through *the same door*. The transpose is $A^T = R^T C^T,$ and in the middle there are again only two numbers. So the door is equally narrow in both directions. This is why the rows and the columns give the same number.
+
+:::theorem{#theorem-row-rank-equals-column-rank title="Row rank equals column rank"}
+For every matrix $A \in M_{m \times n}(\mathbb{F}),$ the row rank is equal to the column rank. In other words,
+
+$$
+\operatorname{rank} A = \operatorname{rank} A^T.
 $$
 :::
 
 :::proof
-Let $A = \mathcal{M}(T)$, so $Tv_k = \sum_i A_{ik} w_i$. By the formula for $\varphi$ in terms of the dual basis,
+Let $r$ be the column rank of $A.$ If $r = 0,$ then $A = 0,$ and the row rank is $0$ as well. So let $r \geq 1.$
+
+*We write $A$ as a product.* Let $c_1, \ldots, c_r$ be a basis of the span of the columns of $A,$ and let $C$ be the $m \times r$ matrix with these columns. Each column $a_k$ of $A$ is a linear combination of $c_1, \ldots, c_r.$ We write its coefficients into the column $k$ of an $r \times n$ matrix $R.$ By [](post:linear-algebra-8#proposition-columns-and-rows), $a_k$ is $C$ times the column $k$ of $R,$ and so $A = CR.$
+
+*The row rank is at most $r.$* We have $A^T = R^T C^T$ by [](post:linear-algebra-8#proposition-transpose). So each column of $A^T$ is a linear combination of the $r$ columns of $R^T.$ The columns of $A^T$ are the rows of $A.$ Hence the rows of $A$ lie in the span of $r$ vectors, and the row rank is at most $r.$
+
+So we have shown that
 
 $$
-T'(\psi_j) = \sum_k (\psi_j \circ T)(v_k)\,\varphi_k = \sum_k \psi_j\Big( \sum_i A_{ik} w_i \Big) \varphi_k = \sum_k A_{jk}\,\varphi_k.
+\text{row rank of } A \leq \text{column rank of } A
 $$
 
-So the $j$-th column of $\mathcal{M}(T')$ has entries $A_{j1}, \dots, A_{jn}$, which is the $j$-th row of $A$.
+for *every* matrix $A.$
+
+*The other inequality.* We use this for $A^T.$ The rows of $A^T$ are the columns of $A,$ and the columns of $A^T$ are the rows of $A.$ So we get that the column rank of $A$ is at most the row rank of $A.$ Hence the two numbers are equal.
 :::
 
-This explains why the dual map is also called the transpose, and why $(AC)^{T} = C^{T} A^{T}$ ([](post:linear-algebra-8)): it is the matrix form of $(ST)' = T'S'$.
+The proof also shows what the rank *is*, without any choice of rows or columns: it is the width of the narrowest door. The matrix $A$ is a product of an $m \times r$ and an $r \times n$ matrix, and no smaller $r$ is possible, because the columns of a product $CR$ always lie in the span of the columns of $C.$
 
-## Kernel and Image of the Dual Map
+:::example{#example-rank-one title="The multiplication table"}
+Take the multiplication table from school, with $10$ rows and $10$ columns. The entry in row $i$ and column $j$ is $ij.$ These are $100$ numbers, but the column $j$ is $j$ times the first column. So the rank is only $1.$ The table is the product of one column and one row:
+
+$$
+\begin{pmatrix} 1 \\ 2 \\ \vdots \\ 10 \end{pmatrix}
+\begin{pmatrix} 1 & 2 & \cdots & 10 \end{pmatrix}.
+$$
+
+Instead of $100$ numbers we only have to store $20.$ In the same way, one can save a lot of space with large tables of small rank.
+:::
+
+What do the rows mean? In a system of equations $Ax = 0,$ each row is one equation. So the row rank counts how many equations say something *new*. With this we can complete [](post:linear-algebra-5#theorem-several-equations), where we only had an inequality.
+
+:::corollary{#corollary-rank-and-solutions title="Rank and solutions"}
+Let $A \in M_{m \times n}(\mathbb{F})$ have the rank $r.$
+
+1. The space of solutions of $Ax = 0$ has the dimension $n - r.$
+2. We have $r \leq m$ and $r \leq n.$
+3. If $m = n,$ then $A$ is invertible if and only if $r = n.$
+:::
+
+:::proof
+1. The space of solutions is the kernel of $T_A(x) = Ax,$ and $\dim \operatorname{im} T_A = r.$ So this is [](post:linear-algebra-7#theorem-rank-nullity-theorem).
+2. The matrix has $n$ columns, and they lie in $\mathbb{F}^m,$ which has dimension $m.$
+3. There are $n$ columns in $\mathbb{F}^n.$ They have an $n$-dimensional span if and only if they are a basis of $\mathbb{F}^n$ by [](post:linear-algebra-5#proposition-right-length), and this holds if and only if $A$ is invertible by [](post:linear-algebra-9#theorem-invertible-matrices).
+:::
+
+:::remark{#remark-one-number title="One number, many meanings"}
+Each of these numbers is the rank of $A,$ and so they are all equal:
+
+1. the dimension of the image of $x \mapsto Ax,$
+2. the number of columns that are really needed,
+3. the number of rows that are really needed,
+4. the number of equations in $Ax = 0$ that say something new,
+5. the number of dimensions that survive.
+:::
+
+How to calculate the rank of a large matrix quickly, we will learn in [](post:linear-algebra-12).
+
+## The Rank And The Dual Map
+
+We can now see the same theorem without matrices. The rows of $A$ are functionals, and the transpose belongs to the dual map. So $\operatorname{rank} A = \operatorname{rank} A^T$ says that $T$ and $T'$ have the same rank. The next theorem says more: it also tells us what the kernel and the image of $T'$ are.
 
 :::theorem{#theorem-kernel-and-image-of-the-dual-map title="Kernel and image of the dual map"}
-Suppose $V$ and $W$ are finite-dimensional and $T \in \mathcal{L}(V, W)$. Then
+Let $V$ and $W$ be finite-dimensional, and let $T \in \mathcal{L}(V, W).$ Then
 
-1. $\ker T' = (\operatorname{im} T)^0$;
-2. $\operatorname{im} T' = (\ker T)^0$;
-3. $\dim \operatorname{im} T' = \dim \operatorname{im} T$.
+1. $\ker T' = (\operatorname{im} T)^0,$
+2. $\dim \operatorname{im} T' = \dim \operatorname{im} T,$
+3. $\operatorname{im} T' = (\ker T)^0.$
 :::
 
 :::proof
-(1) $T'(\psi) = 0$ means $\psi(Tv) = 0$ for all $v$, that is, $\psi$ vanishes on $\operatorname{im} T$.
+1. We have $T'(\psi) = 0$ if and only if $\psi(T(v)) = 0$ for all $v \in V.$ This means that $\psi$ is $0$ on $\operatorname{im} T.$
 
-(3) By (1) and the dimension of annihilators,
+2. By [](post:linear-algebra-7#theorem-rank-nullity-theorem) for $T',$ the first part and [](#proposition-dimension-of-the-annihilator) we have
 
 $$
-\dim \operatorname{im} T' = \dim W^* - \dim \ker T' = \dim W - (\dim W - \dim \operatorname{im} T) = \dim \operatorname{im} T.
+\begin{aligned}
+&\dim \operatorname{im} T' \\
+&\quad = \dim W^* - \dim \ker T' \\
+&\quad = \dim W - (\dim W - \dim \operatorname{im} T) \\
+&\quad = \dim \operatorname{im} T.
+\end{aligned}
 $$
 
-(2) If $\varphi = \psi \circ T \in \operatorname{im} T'$ and $v \in \ker T$, then $\varphi(v) = \psi(0) = 0$. So $\operatorname{im} T' \subseteq (\ker T)^0$. Both have the same dimension, since $\dim (\ker T)^0 = \dim V - \dim \ker T = \dim \operatorname{im} T = \dim \operatorname{im} T'$. So they are equal.
+3. Let $\varphi = \psi T$ lie in $\operatorname{im} T'.$ For $v \in \ker T$ we have $\varphi(v) = \psi(T(v)) = \psi(0) = 0.$ So $\operatorname{im} T' \subseteq (\ker T)^0.$ The two spaces have the same dimension, because
+
+$$
+\begin{aligned}
+\dim (\ker T)^0 &= \dim V - \dim \ker T \\
+&= \dim \operatorname{im} T = \dim \operatorname{im} T'.
+\end{aligned}
+$$
+
+Hence they are equal by [](post:linear-algebra-5#proposition-dimension-of-a-subspace).
 :::
 
-:::corollary{title="Injectivity and surjectivity of the dual map"}
-Under the same hypotheses, $T$ is surjective if and only if $T'$ is injective, and $T$ is injective if and only if $T'$ is surjective.
+The second part is a second proof that the row rank equals the column rank. In the bakery, the first part has a nice meaning. A price list $\psi$ lies in $\ker T'$ if all products are free with it, although the ingredients may have prices different from $0.$
+
+:::corollary{#corollary-dual-map-injective title="Injective and surjective change places"}
+Let $V$ and $W$ be finite-dimensional, and let $T \in \mathcal{L}(V, W).$ Then $T'$ is injective if and only if $T$ is surjective, and $T'$ is surjective if and only if $T$ is injective.
 :::
 
 :::proof
-$T'$ is injective $\iff (\operatorname{im} T)^0 = \{0\} \iff \dim \operatorname{im} T = \dim W \iff T$ is surjective. The second statement is similar, using (2).
+By [](#theorem-kernel-and-image-of-the-dual-map) and [](#proposition-dimension-of-the-annihilator), $\dim \ker T' = \dim W - \dim \operatorname{im} T.$ This is $0$ if and only if $\operatorname{im} T = W,$ and so the first claim holds. For the second one, $\operatorname{im} T' = V^*$ holds if and only if $\dim \operatorname{im} T = \dim V,$ and by [](post:linear-algebra-7#theorem-rank-nullity-theorem) this means $\ker T = \{0\}.$
 :::
 
-## Row Rank Equals Column Rank
+## Who Asks Whom?
 
-:::definition{title="Row rank and column rank"}
-For $A \in M_{m \times n}(\mathbb{F})$, the **column rank** is the dimension of the span of its columns in $\mathbb{F}^m$, and the **row rank** is the dimension of the span of its rows in $\mathbb{F}^n$ (as row vectors).
-:::
+At the end we turn the whole story around. A price list takes a basket and gives a number. But we can also hold the basket fixed and go from shop to shop. Then the *basket* takes a price list and gives a number.
 
-The row rank of $A$ is the column rank of $A^{T}$. It is not at all obvious that the two numbers should be equal: the rows and the columns live in different spaces.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whoAsksWhomStill.src} />
+  <img
+    src={whoAsksWhom.src}
+    alt="A table with three baskets and three price lists, and in it the nine prices. First a column is marked: one price list for all baskets. Then a row is marked: one basket for all price lists"
+    width="720"
+    height="360"
+    loading="lazy"
+  />
+</picture>
 
-:::example
+*Figure. A column is a functional on $V,$ and a row is a functional on $V^*.$*
+
+In the table, each column belongs to a price list, and each row belongs to a basket. If we read a column, then we see a functional on $V.$ If we read a row, then we see a functional on $V^*.$ The numbers in the table are the same. So every vector $v \in V$ gives a functional on $V^*,$ and this is an element of $(V^*)^* = V^{**},$ the *double dual space*.
+
+:::theorem{#theorem-double-dual title="The double dual space"}
+For $v \in V$ let $\Lambda(v) \in V^{**}$ be the functional
+
 $$
-A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \end{pmatrix}.
+\Lambda(v)(\varphi) = \varphi(v).
 $$
 
-The rows span a line in $\mathbb{F}^3$ (the second row is twice the first), so the row rank is $1$. The columns $(1, 2), (2, 4), (3, 6)$ are all multiples of $(1, 2)$, so the column rank is also $1$.
-:::
-
-:::lemma{#lemma-rank-of-a-map-equals-the-column-rank-of-its-matrix title="Rank of a map equals the column rank of its matrix"}
-If $T \in \mathcal{L}(V, W)$, then $\dim \operatorname{im} T$ equals the column rank of $\mathcal{M}(T)$, for any choice of bases.
+If $V$ is finite-dimensional, then $\Lambda \colon V \to V^{**}$ is an isomorphism.
 :::
 
 :::proof
-The coordinate isomorphism $W \to \mathbb{F}^m$ sends $Tv_k$ to the $k$-th column of $\mathcal{M}(T)$. So it sends $\operatorname{im} T = \operatorname{span}(Tv_1, \dots, Tv_n)$ isomorphically onto the span of the columns.
-:::
-
-:::theorem{title="Row rank equals column rank"}
-For every $A \in M_{m \times n}(\mathbb{F})$, the row rank of $A$ equals the column rank of $A$.
-:::
-
-:::proof
-Let $T : \mathbb{F}^n \to \mathbb{F}^m$, $Tx = Ax$, so $\mathcal{M}(T) = A$ with respect to the standard bases. Then
+*The map $\Lambda$ is linear.* For $v, w \in V,$ $a \in \mathbb{F}$ and $\varphi \in V^*$ we have
 
 $$
-\text{column rank of } A = \dim \operatorname{im} T = \dim \operatorname{im} T' = \text{column rank of } \mathcal{M}(T') = \text{column rank of } A^{T} = \text{row rank of } A,
+\begin{aligned}
+\Lambda(av + w)(\varphi) &= \varphi(av + w) \\
+&= a \varphi(v) + \varphi(w) \\
+&= \big(a \Lambda(v) + \Lambda(w)\big)(\varphi).
+\end{aligned}
 $$
 
-using [](#lemma-rank-of-a-map-equals-the-column-rank-of-its-matrix), the [theorem on the dual map](#theorem-kernel-and-image-of-the-dual-map), [](#lemma-rank-of-a-map-equals-the-column-rank-of-its-matrix) again, and the matrix of the dual map.
+*It is injective.* Let $v \neq 0.$ By [](#proposition-dimension-of-the-annihilator) with $U = \{0\},$ there is a $\varphi \in V^*$ with $\varphi(v) \neq 0.$ So $\Lambda(v)(\varphi) \neq 0,$ and hence $\Lambda(v) \neq 0.$
+
+*It is an isomorphism.* By [](#proposition-dimension-of-the-dual), used twice, $\dim V^{**} = \dim V^* = \dim V.$ So the claim follows from [](post:linear-algebra-9#theorem-invertibility-of-operators).
 :::
 
-The common value is simply called the **rank** of $A$. In [](post:linear-algebra-12) we will see how to compute it by row reduction.
-
-## The Double Dual
-
-The dual of $V^*$ is $V^{**} = (V^*)^*$, the space of linear functionals on linear functionals. Every vector $v \in V$ gives one: "evaluate at $v$".
-
-:::definition{title="Evaluation map"}
-The **evaluation map** $\Lambda : V \to V^{**}$ is defined by
-
-$$
-(\Lambda v)(\varphi) = \varphi(v).
-$$
+:::remark{#remark-natural title="With and without a choice"}
+If $V$ is finite-dimensional, then $V,$ $V^*$ and $V^{**}$ all have the same dimension, and so they are all isomorphic. But there is a difference. To translate between $V$ and $V^*,$ we have to choose a basis, for example in order to send $v_j$ to $\varphi_j.$ With another basis we get another translation. A basket does not come with a price list of its own. For $\Lambda \colon V \to V^{**}$ we did not choose anything. It is the same for everybody. Such an isomorphism is called *natural*.
 :::
 
-:::theorem{title="The double dual"}
-$\Lambda$ is linear and injective. If $V$ is finite-dimensional, it is an isomorphism $V \cong V^{**}$.
-:::
+In infinite dimensions, $\Lambda$ is still injective, but no longer surjective. There, the dual space is much larger than the space itself.
 
-:::proof
-$\Lambda$ is linear, since $(\Lambda(av + w))(\varphi) = \varphi(av + w) = a\varphi(v) + \varphi(w)$.
+## Summary
 
-Suppose $v \neq 0$. Extend $v$ to a basis of $V$ (using the [theorem](post:linear-algebra-4#theorem-every-vector-space-has-a-basis) from [](post:linear-algebra-4) that every vector space has a basis, if $V$ is infinite-dimensional), and let $\varphi$ be the functional that sends $v$ to $1$ and the other basis vectors to $0$. Then $(\Lambda v)(\varphi) = 1 \neq 0$, so $\Lambda v \neq 0$. So $\Lambda$ is injective.
+- A linear functional is a linear map $V \to \mathbb{F}.$ We can think of a price list for the vectors.
+- All linear functionals together form the dual space $V^*.$ If $V$ is finite-dimensional, then $\dim V^* = \dim V.$
+- In $\mathbb{F}^n,$ vectors are columns, and functionals are rows.
+- The functional $\varphi_j$ of the dual basis reads the coordinate $j.$
+- The annihilator $U^0$ contains all equations that are true on $U,$ and $\dim U^0 = \dim V - \dim U.$
+- The dual map $T' \colon W^* \to V^*$ goes backwards. Its matrix is the transpose of the matrix of $T.$
+- The rank is the number of dimensions that survive. It is the number of columns that are really needed, and also the number of rows that are really needed.
+- We can write a matrix $A$ of rank $r$ as $A = CR,$ where only $r$ numbers go through the door in the middle.
+- A finite-dimensional space is naturally isomorphic to its double dual space.
 
-If $V$ is finite-dimensional, then $\dim V^{**} = \dim V^* = \dim V$, so the injective map $\Lambda$ is an isomorphism ([](post:linear-algebra-7)).
-:::
+## Outlook
 
-:::remark{title="Natural and unnatural isomorphisms"}
-Both $V \cong V^*$ and $V \cong V^{**}$ hold for finite-dimensional $V$, but they are very different. To write down an isomorphism $V \to V^*$, we have to choose something, such as a basis (sending $v_j$ to $\varphi_j$), and different choices give different isomorphisms. The isomorphism $\Lambda : V \to V^{**}$ requires no choices at all. It is **natural**, and that is why we can safely identify $V$ with $V^{**}$. (If you know category theory, "natural" here has a precise meaning: $\Lambda$ is a natural transformation from the identity functor to the double-dual functor, and no such natural isomorphism to the dual exists.)
-:::
-
-In infinite dimensions, the dual is genuinely bigger. For example, a functional on $\mathcal{P}(\mathbb{F})$ is determined by its values on $1, x, x^2, \dots$, and these values can be arbitrary, so $\mathcal{P}(\mathbb{F})^* \cong \mathbb{F}^\infty$. But $\mathcal{P}(\mathbb{F})$ has a countable basis, while $\mathbb{F}^\infty$ doesn't (when $\mathbb{F}$ is, for instance, $\mathbb{R}$). So $\mathcal{P}(\mathbb{F}) \not\cong \mathcal{P}(\mathbb{F})^*$, and $\Lambda$ is not surjective.
-
-## What's Next
-
-In [](post:linear-algebra-12) we turn to computation: **row reduction**. We will see that elementary row operations are multiplication by invertible matrices, reduce any matrix to reduced row echelon form, and use this to solve linear systems, compute ranks and invert matrices.
+We have asked many questions about matrices: What is the rank? What is the inverse? What are the solutions of $Ax = b?$ In small examples we could see the answers. For larger matrices we need a method that always works. In [](post:linear-algebra-12) we learn it. It is about two thousand years old, and it only uses three very simple steps.
 
 ## Exercises
 
-1. Find the dual basis of the basis $(2, 1), (3, 2)$ of $\mathbb{R}^2$.
-2. Suppose $\varphi \in V^*$ is nonzero. Show that $\varphi$ is surjective, and that $V = \ker \varphi \oplus \operatorname{span}(v)$ for any $v$ with $\varphi(v) \neq 0$.
-3. Suppose $\varphi, \psi \in V^*$ and $\ker \varphi \subseteq \ker \psi$. Show that $\psi = c\varphi$ for some $c \in \mathbb{F}$.
-4. Let $c_0, \dots, c_m \in \mathbb{F}$ be distinct, and let $\varepsilon_i(p) = p(c_i)$. Show that $\varepsilon_0, \dots, \varepsilon_m$ is a basis of $\mathcal{P}_m(\mathbb{F})^*$. Find the basis $p_0, \dots, p_m$ of $\mathcal{P}_m(\mathbb{F})$ whose dual basis is $\varepsilon_0, \dots, \varepsilon_m$. (Compare with Lagrange interpolation in [](post:linear-algebra-7).)
-5. Show that $U^0$ is a subspace of $V^*$ for every subset $U \subseteq V$, and that $U^0 = (\operatorname{span} U)^0$.
-6. Suppose $V$ is finite-dimensional and $U, W$ are subspaces. Show that $(U + W)^0 = U^0 \cap W^0$ and $(U \cap W)^0 = U^0 + W^0$.
-7. Suppose $V$ is finite-dimensional and $U$ is a subspace. Show that $\Lambda(U) = (U^0)^0$, where $(U^0)^0 \subseteq V^{**}$.
-8. Show that the dual of the inclusion $U \hookrightarrow V$ is the restriction map $V^* \to U^*$, and that it induces an isomorphism $V^*/U^0 \cong U^*$.
-9. Let $T : \mathbb{R}^3 \to \mathbb{R}^2$, $T(x, y, z) = (x + 2y,\ 3y - z)$. Compute $T'(\psi_1)$ and $T'(\psi_2)$, where $\psi_1, \psi_2$ is the dual basis of the standard basis, and check that $\mathcal{M}(T') = \mathcal{M}(T)^T$.
+:::exercise
+Let $\varphi(x, y) = 2x - y$ on $\mathbb{R}^2.$ Draw the lines on which $\varphi$ has the values $-2, 0, 2$ and $4.$ On which line does $(3, 1)$ lie? Then draw $\varphi$ as a point in the plane of all functionals.
+:::
+
+:::exercise
+Which of these maps are linear functionals?
+
+1. $\varphi \colon \mathbb{R}^3 \to \mathbb{R}$ with $\varphi(x, y, z) = x - 4z$
+2. $\varphi \colon \mathbb{R}^2 \to \mathbb{R}$ with $\varphi(x, y) = xy$
+3. $\varphi \colon \mathcal{P}(\mathbb{R}) \to \mathbb{R}$ with $\varphi(p) = p(0) + p'(1)$
+4. $\varphi \colon \mathcal{P}(\mathbb{R}) \to \mathbb{R}$ with $\varphi(p) = p(0) + 1$
+:::
+
+:::exercise
+Find the dual basis of the basis $(2, 1), (3, 2)$ of $\mathbb{R}^2.$ Check your result with the four numbers $\varphi_j(v_k).$
+:::
+
+:::exercise
+Let $v_1, \ldots, v_n$ be a basis of $\mathbb{F}^n,$ and let $Q$ be the matrix with these columns. Show that the rows of $Q^{-1}$ are the dual basis. (*Hint:* what does $Q^{-1} Q = I$ say about rows and columns?)
+:::
+
+:::exercise
+Find a basis of $U^0$ for $U = \operatorname{span}((1, 0, 1, 0), (0, 1, 0, 1))$ in $\mathbb{R}^4.$
+:::
+
+:::exercise
+Let $T \colon \mathbb{R}^3 \to \mathbb{R}^2$ with $T(x, y, z) = (x + 2y, 3y - z),$ and let $\psi(a, b) = 5a + b.$ Calculate $T'(\psi)$ in two ways: with the definition, and with the transposed matrix.
+:::
+
+:::exercise
+Find the rank of each matrix, once with the columns and once with the rows.
+
+$$
+\begin{gathered}
+\begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \end{pmatrix}, \quad
+\begin{pmatrix} 1 & 0 \\ 0 & 1 \\ 1 & 1 \end{pmatrix}, \\
+\begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{pmatrix}
+\end{gathered}
+$$
+
+Then write each of them as a product $CR$ with a door that is as narrow as possible.
+:::
+
+:::exercise
+Show that a matrix $A \in M_{m \times n}(\mathbb{F})$ has the rank $1$ if and only if $A = c r$ with a column $c \neq 0$ and a row $r \neq 0.$
+:::
+
+:::exercise
+Let $A$ and $B$ be matrices such that $AB$ is defined. Show that $\operatorname{rank}(AB) \leq \operatorname{rank} A$ and $\operatorname{rank}(AB) \leq \operatorname{rank} B.$ What does this mean if we think of two doors, one behind the other?
+:::
+
+:::exercise
+Let $\varphi, \psi \in V^*$ with $\ker \varphi \subseteq \ker \psi.$ Show that $\psi = c \varphi$ for some $c \in \mathbb{F}.$ What does this say about the parallel lines in the pictures?
+:::
+
+:::exercise
+Let $U_1$ and $U_2$ be subspaces of a finite-dimensional space $V.$ Show that
+
+$$
+\begin{aligned}
+(U_1 + U_2)^0 &= U_1^0 \cap U_2^0, \\
+(U_1 \cap U_2)^0 &= U_1^0 + U_2^0.
+\end{aligned}
+$$
+:::
+
+## References
+
+- <span id="axl24">[Axl24]</span> S. Axler, *Linear Algebra Done Right*, 4th edition, Springer, 2024.
+- <span id="fis19">[FIS19]</span> S. H. Friedberg, A. J. Insel and L. E. Spence, *Linear Algebra*, 5th edition, Pearson, 2019.
