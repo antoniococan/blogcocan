@@ -3,8 +3,8 @@ title: "Linear Algebra - 3"
 subtitle: "Span and Linear Independence"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-20T22:55:00+02:00
-modDatetime: 2026-12-31T03:20:00+02:00
-description: "Four lamps and four buttons: what can we reach with a list of vectors, and which of them do we really need? Linear combinations, span, independence and the exchange of Steinitz."
+modDatetime: 2026-12-31T23:45:00+02:00
+description: "What can we reach with a list of vectors, and which of them do we really need? Linear combinations, span, independence and the exchange of Steinitz."
 tags:
   - mathematics
   - linear-algebra
@@ -12,6 +12,8 @@ featured: false
 draft: false
 ---
 
+import twoArrowsAndManyTargets from "./linear-algebra-3-figures/two-arrows-and-many-targets-moving.svg";
+import twoArrowsAndManyTargetsStill from "./linear-algebra-3-figures/two-arrows-and-many-targets.svg";
 import fourLampsAndFourButtons from "./linear-algebra-3-figures/four-lamps-and-four-buttons-moving.svg";
 import fourLampsAndFourButtonsStill from "./linear-algebra-3-figures/four-lamps-and-four-buttons.svg";
 import aMixtureOfTwoArrows from "./linear-algebra-3-figures/a-mixture-of-two-arrows-moving.svg";
@@ -37,27 +39,29 @@ import oneAfterTheOtherStill from "./linear-algebra-3-figures/one-after-the-othe
 
 ## Introduction
 
-Here is a small puzzle. Four lamps stand in a row, and there are four buttons. Each button changes two of the lamps: if a lamp is off, it goes on, and if it is on, it goes off.
+Two arrows $u$ and $v$ lie in the plane, but not on one line. We may take as many steps as we like along $u$ and along $v,$ also backwards and also parts of a step. Which points can we reach?
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset={fourLampsAndFourButtonsStill.src} />
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoArrowsAndManyTargetsStill.src} />
   <img
-    src={fourLampsAndFourButtons.src}
-    alt="Four lamps in a row and four buttons below them. Three buttons are pressed one after the other, and each of them changes two lamps. In the end the first and the last lamp are on, and then the fourth button switches both of them off"
+    src={twoArrowsAndManyTargets.src}
+    alt="A grid that belongs to two arrows u and v. Golden targets appear one after the other, and a point walks to each of them, first along u and then along v. At the end the steps are written down, for example 2u plus 2v"
     width="720"
-    height="292"
+    height="332"
     loading="lazy"
   />
 </picture>
 
-*Figure. Which patterns are possible?*
+*Figure. Four targets, reached with two arrows.*
 
-Now two questions come up.
+In the picture we reach every target. In fact we reach every point of the plane, and for each point there is only one way to do it. What happens if we take away one of the arrows? Then we only reach the points on a line. And what happens if we add a third arrow in the same plane? Then we do not reach anything new, and so the third arrow is superfluous.
 
-- Which patterns can we reach? For example, can we switch on only the first lamp?
-- Do we need all four buttons, or is one of them superfluous?
+These are the two questions of this post.
 
-The first question is about the *span*, and the second one is about *linear independence*. These two notions will be with us through the whole series. In this post we do the following:
+- Which vectors can we reach with a given list of vectors? This is the *span*.
+- Do we need all of them, or is one of them superfluous? This is *linear independence*.
+
+These two notions will be with us through the whole series. In this post we do the following:
 
 - We take a list of vectors and ask which vectors we can build from it.
 - We ask whether every vector in the list is really needed.
@@ -96,20 +100,13 @@ with $a_1, \ldots, a_m \in \mathbb{F}.$ The numbers $a_1, \ldots, a_m$ are calle
 
 In the picture, the two arrows stay the same, and only the two coefficients change. Every point of the plane can be reached in this way.
 
-:::example{#example-lamps title="The four lamps"}
-We describe the lamps by a vector in $\mathbb{F}_2^4,$ with $1$ for a lamp that is on. To press a button means to add one of the vectors
+With numbers it looks like this. In $\mathbb{R}^3$ we have
 
 $$
-\begin{aligned}
-b_1 &= (1, 1, 0, 0), \\
-b_2 &= (0, 1, 1, 0), \\
-b_3 &= (0, 0, 1, 1), \\
-b_4 &= (1, 0, 0, 1).
-\end{aligned}
+2(2, 3, 1) + 3(1, -1, 2) = (7, 3, 8),
 $$
 
-If all lamps are off at the beginning, then after some buttons we see the vector $a_1 b_1 + a_2 b_2 + a_3 b_3 + a_4 b_4,$ where $a_j \in \mathbb{F}_2$ says whether we have pressed the button $j$ an odd or an even number of times. So the patterns that we can reach are the linear combinations of $b_1, b_2, b_3, b_4.$
-:::
+and so $(7, 3, 8)$ is a linear combination of $(2, 3, 1)$ and $(1, -1, 2)$ with the coefficients $2$ and $3.$
 
 ## Everything We Can Reach
 
@@ -154,30 +151,6 @@ $$
 $$
 
 By [](post:linear-algebra-2#proposition-sum-is-smallest), this is a subspace that contains every $U_j,$ and so it contains $v_j = 1 v_j.$ Let $X$ be a subspace that contains $v_1, \ldots, v_m.$ Since $X$ is closed under scaling, it contains every $U_j,$ and by the same proposition it contains $U_1 + \ldots + U_m.$
-:::
-
-Now we can answer the first question of our puzzle.
-
-:::example{#example-span-of-the-lamps title="Which patterns can we reach?"}
-Every button changes two lamps. So the number of lamps that are on stays even, and we can never switch on only the first lamp. In the language of vectors, all linear combinations of $b_1, \ldots, b_4$ lie in the subspace
-
-$$
-\begin{aligned}
-U = \{x \in \mathbb{F}_2^4 : \; &x_1 + x_2 \\
-&+ x_3 + x_4 = 0\}.
-\end{aligned}
-$$
-
-On the other hand, we reach every $x \in U.$ Indeed, we have
-
-$$
-\begin{aligned}
-x = x_1 b_1 &+ (x_1 + x_2) b_2 \\
-&+ (x_1 + x_2 + x_3) b_3,
-\end{aligned}
-$$
-
-because the last entry of the right-hand side is $x_1 + x_2 + x_3 = x_4.$ (Remember that $1 + 1 = 0.$) So $\operatorname{span}(b_1, b_2, b_3, b_4) = U.$ These are $8$ of the $16$ patterns, and we did not even need the last button.
 :::
 
 :::example{#example-spanning-lists title="Lists that span"}
@@ -252,6 +225,65 @@ What about $(17, -4, 5)?$ The first two equations are the same, so again $a = 6$
 :::
 
 This always works in the same way. The coefficients are the unknowns, and each place gives one equation. For large systems we will learn a systematic method in [](post:linear-algebra-12).
+
+## A Game With Lamps
+
+Until now we thought of arrows. But the two questions make sense in every vector space, also over a field in which nobody can draw arrows. Here is a small puzzle. Four lamps stand in a row, and there are four buttons. Each button changes two of the lamps: if a lamp is off, it goes on, and if it is on, it goes off.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fourLampsAndFourButtonsStill.src} />
+  <img
+    src={fourLampsAndFourButtons.src}
+    alt="Four lamps in a row and four buttons below them. Three buttons are pressed one after the other, and each of them changes two lamps. In the end the first and the last lamp are on, and then the fourth button switches both of them off"
+    width="720"
+    height="292"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Which patterns are possible?*
+
+- Which patterns can we reach? For example, can we switch on only the first lamp?
+- Do we need all four buttons, or is one of them superfluous?
+
+:::example{#example-lamps title="The four lamps"}
+We describe the state of the lamps by a vector in $\mathbb{F}_2^4,$ with $1$ for a lamp that is on. To press a button means to add one of the vectors
+
+$$
+\begin{aligned}
+b_1 &= (1, 1, 0, 0), \\
+b_2 &= (0, 1, 1, 0), \\
+b_3 &= (0, 0, 1, 1), \\
+b_4 &= (1, 0, 0, 1).
+\end{aligned}
+$$
+
+If all lamps are off at the beginning, then after some buttons we see the vector $a_1 b_1 + a_2 b_2 + a_3 b_3 + a_4 b_4,$ where $a_j \in \mathbb{F}_2$ says whether we have pressed the button $j$ an odd or an even number of times. So the patterns that we can reach are the linear combinations of $b_1, b_2, b_3, b_4.$
+:::
+
+Now we can answer the first question.
+
+:::example{#example-span-of-the-lamps title="Which patterns can we reach?"}
+Every button changes two lamps. So the number of lamps that are on stays even, and we can never switch on only the first lamp. In the language of vectors, all linear combinations of $b_1, \ldots, b_4$ lie in the subspace
+
+$$
+\begin{aligned}
+U = \{x \in \mathbb{F}_2^4 : \; &x_1 + x_2 \\
+&+ x_3 + x_4 = 0\}.
+\end{aligned}
+$$
+
+On the other hand, we reach every $x \in U.$ Indeed, we have
+
+$$
+\begin{aligned}
+x = x_1 b_1 &+ (x_1 + x_2) b_2 \\
+&+ (x_1 + x_2 + x_3) b_3,
+\end{aligned}
+$$
+
+because the last entry of the right-hand side is $x_1 + x_2 + x_3 = x_4.$ (Remember that $1 + 1 = 0.$) So $\operatorname{span}(b_1, b_2, b_3, b_4) = U.$ These are $8$ of the $16$ patterns, and we did not even need the last button.
+:::
 
 ## Finitely Many Vectors Are Enough, Or Not
 
@@ -341,13 +373,13 @@ $$
 \end{aligned}
 $$
 
-(4) The four buttons $b_1, b_2, b_3, b_4$ are linearly dependent, because in $\mathbb{F}_2^4$ we have
+(4) The four buttons $b_1, b_2, b_3, b_4$ from [](#example-lamps) are linearly dependent, because in $\mathbb{F}_2^4$ we have
 
 $$
 b_1 + b_2 + b_3 + b_4 = 0.
 $$
 
-If we press every button once, then nothing has changed. So $b_4 = b_1 + b_2 + b_3,$ and this answers our second question. The three buttons $b_1, b_2, b_3$ are linearly independent: the first lamp tells us that $a_1 = 0,$ then the second one tells us that $a_2 = 0,$ and the third one that $a_3 = 0.$
+If we press every button once, then nothing has changed. So $b_4 = b_1 + b_2 + b_3,$ and this answers the second question of our puzzle: one button is superfluous. The three buttons $b_1, b_2, b_3$ are linearly independent: the first lamp tells us that $a_1 = 0,$ then the second one tells us that $a_2 = 0,$ and the third one that $a_3 = 0.$
 :::
 
 To check independence, we solve the equation $a_1 v_1 + \ldots + a_m v_m = 0,$ again place by place. For functions there are no places, but we can put in some numbers for $x.$
@@ -632,7 +664,7 @@ Let $V$ be spanned by a list of length $n,$ and let $U$ be a subspace of $V.$ A 
 
 ## Outlook
 
-The three buttons $b_1, b_2, b_3$ are just right. They reach all $8$ patterns, and none of them is superfluous. A list that spans the whole space *and* is linearly independent is called a *basis*. In [](post:linear-algebra-4) we show that every finite-dimensional space has one, and that we can find it in two ways: we begin with too many vectors and remove some, or we begin with too few and add some.
+Two arrows that do not lie on one line are just right for the plane. They reach every point, and none of them is superfluous. A list that spans the whole space *and* is linearly independent is called a *basis*. In [](post:linear-algebra-4) we show that every finite-dimensional space has one, and that we can find it in two ways: we begin with too many vectors and remove some, or we begin with too few and add some.
 
 ## Exercises
 

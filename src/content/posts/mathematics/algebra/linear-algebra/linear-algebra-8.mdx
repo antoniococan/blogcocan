@@ -3,7 +3,7 @@ title: "Linear Algebra - 8"
 subtitle: "Matrices"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-20T23:45:00+02:00
-modDatetime: 2026-12-31T23:26:00+02:00
+modDatetime: 2026-12-31T23:45:00+02:00
 description: "Why matrices are multiplied in this way: from recipes and prices to a matrix for every linear map, with magic squares and bridges on the way."
 tags:
   - mathematics
@@ -132,7 +132,42 @@ $$
 
 An operation from analysis has become a small table of numbers. A computer that has never heard of limits can now differentiate polynomials.
 
-The next example is about the magic squares from [](post:linear-algebra-3#example-magic-squares). They form a space of dimension $3$ by [](post:linear-algebra-5#example-dimensions).
+## The Matrix Depends On The Bases
+
+A linear map has many matrices, one for each choice of bases.
+
+:::example{#example-two-matrices title="One reflection, two matrices"}
+Let $T(x, y) = (y, x)$ on $\mathbb{R}^2.$ With respect to the standard basis we have $T(e_1) = e_2$ and $T(e_2) = e_1,$ and so
+
+$$
+\mathcal{M}(T) = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.
+$$
+
+Now we take the basis $b_1 = (1, 1),$ $b_2 = (1, -1)$ from [](post:linear-algebra-4#example-two-addresses). Then $T(b_1) = b_1$ and $T(b_2) = (-1, 1) = -b_2,$ and so
+
+$$
+\mathcal{M}(T) = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+$$
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneReflectionInTwoBasesStill.src} />
+  <img
+    src={oneReflectionInTwoBases.src}
+    alt="The same reflection in two grids. On the left the two arrows of the standard basis change places, together with a house. On the right one arrow lies on the axis of the reflection and stays, and the other one turns around"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The same map in two bases.*
+
+Both matrices describe the same map. But the second one tells us at a glance what it does: it keeps the direction $b_1$ and turns the direction $b_2$ around. So it is the reflection in the line $y = x.$ To find a basis in which the matrix is as simple as possible is one of the great questions of linear algebra. It will keep us busy in the whole third chapter.
+
+How the two matrices are related to each other is the topic of [](post:linear-algebra-9).
+
+Sometimes the right basis even shows us something that we did not expect. We look at the magic squares from [](post:linear-algebra-3#example-magic-squares). They form a space of dimension $3$ by [](post:linear-algebra-5#example-dimensions).
 
 :::example{#example-turning-magic-squares title="Turning magic squares"}
 If we turn a magic square clockwise by a quarter turn, then it is still magic: rows become columns, columns become rows, and the two diagonals change places. This gives us an operator $T$ on the space of magic squares, and it is linear, because the numbers only move to other places. We take the basis $E, A, B$ with
@@ -170,41 +205,6 @@ $$
 *Figure. A turn of nine numbers is a turn of the plane.*
 
 Look at the four numbers in the lower right corner. By [](post:linear-algebra-6#example-rotation), they are the matrix of a rotation of the plane by $-90$ degrees! So behind the magic squares there is a line that does not move, and a plane that turns. We could not see this in the nine numbers, but in the right basis it is obvious.
-
-## The Matrix Depends On The Bases
-
-A linear map has many matrices, one for each choice of bases.
-
-:::example{#example-two-matrices title="One reflection, two matrices"}
-Let $T(x, y) = (y, x)$ on $\mathbb{R}^2.$ With respect to the standard basis we have $T(e_1) = e_2$ and $T(e_2) = e_1,$ and so
-
-$$
-\mathcal{M}(T) = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.
-$$
-
-Now we take the basis $b_1 = (1, 1),$ $b_2 = (1, -1)$ from [](post:linear-algebra-4#example-two-addresses). Then $T(b_1) = b_1$ and $T(b_2) = (-1, 1) = -b_2,$ and so
-
-$$
-\mathcal{M}(T) = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
-$$
-:::
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset={oneReflectionInTwoBasesStill.src} />
-  <img
-    src={oneReflectionInTwoBases.src}
-    alt="The same reflection in two grids. On the left the two arrows of the standard basis change places, together with a house. On the right one arrow lies on the axis of the reflection and stays, and the other one turns around"
-    width="720"
-    height="332"
-    loading="lazy"
-  />
-</picture>
-
-*Figure. The same map in two bases.*
-
-Both matrices describe the same map. But the second one tells us at a glance what it does: it keeps the direction $b_1$ and turns the direction $b_2$ around. So it is the reflection in the line $y = x.$ To find a basis in which the matrix is as simple as possible is one of the great questions of linear algebra. It will keep us busy in the whole third chapter.
-
-How the two matrices are related to each other is the topic of [](post:linear-algebra-9).
 
 ## Calculating With Matrices
 
@@ -635,7 +635,7 @@ $$
 A = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}.
 $$
 
-Calculate $A^2, A^3, A^4$ and $A^5.$ Which numbers do you see? Prove it by induction. Then use $A^{m+n} = A^m A^n$ to find a formula for $F_{m+n}.$
+Calculate $A^2, A^3, A^4$ and $A^5.$ Where do you find the Fibonacci numbers $F_n$ from [](post:linear-algebra-0) in $A^n?$ Prove it by induction. Then use $A^{m+n} = A^m A^n$ to find a formula for $F_{m+n}.$
 :::
 
 :::exercise

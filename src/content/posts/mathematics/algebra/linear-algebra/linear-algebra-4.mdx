@@ -3,7 +3,7 @@ title: "Linear Algebra - 4"
 subtitle: "Bases"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-20T23:05:00+02:00
-modDatetime: 2026-12-31T03:20:00+02:00
+modDatetime: 2026-12-31T23:45:00+02:00
 description: "Not too many vectors and not too few: bases and coordinates, how a good basis makes a problem easy, and two ways to find one."
 tags:
   - mathematics
@@ -31,14 +31,15 @@ import aPlaneAndALineStill from "./linear-algebra-4-figures/a-plane-and-a-line.s
 
 ## Introduction
 
-In [](post:linear-algebra-3) we had four lamps and four buttons. With three of the buttons, we could reach every pattern that is possible at all, and none of the three was superfluous. This was just right.
+In [](post:linear-algebra-3) we asked two questions about a list of vectors. Do we reach everything? And is every vector really needed? In the plane, one arrow is not enough, and three arrows are too many. But two arrows that do not lie on one line are just right.
 
 In this post we do the following:
 
 - We call such a list a *basis*, and we see many examples.
-- With a basis, every vector gets an address: a list of numbers. If we choose another basis, then the same vector gets another address, and sometimes a much better one.
+- With a basis, every vector gets an address: a list of numbers. If we choose another basis, then the same vector gets another address.
 - We find a basis in two ways. We begin with too many vectors and remove some, or we begin with too few and add some.
 - We use this to show that every subspace has a complement. This question was left open in [](post:linear-algebra-2).
+- We see that a difficult problem can become very easy in the right basis.
 
 This is Section 2B of [[Axl24]](#axl24) and Section 1.6 of [[FIS19]](#fis19). In this post, $V$ is a vector space over a field $\mathbb{F}.$
 
@@ -74,7 +75,7 @@ Many lists from the last post are examples.
 
 (3) Let $E_{ij}$ be the matrix with the entry $1$ in the place $(i, j)$ and $0$ in all other places. These $mn$ matrices form a basis of $M_{m \times n}(\mathbb{F}).$
 
-(4) The three buttons $b_1, b_2, b_3$ form a basis of the space $U$ of all patterns with an even number of lamps that are on.
+(4) The three buttons $b_1, b_2, b_3$ from [](post:linear-algebra-3#example-lamps) form a basis of the space $U$ of all patterns with an even number of lamps that are on.
 
 (5) The empty list is a basis of $\{0\}.$
 
@@ -177,138 +178,6 @@ and $cv = ca_1 v_1 + \ldots + ca_n v_n.$ By [](#proposition-unique-coordinates) 
 :::
 
 So as soon as we have a basis of $n$ vectors, we can calculate in $V$ as if it were $\mathbb{F}^n,$ no matter whether the vectors are arrows, polynomials or magic squares. In [](post:linear-algebra-9) we will say this more precisely.
-
-## A Good Choice
-
-If every space $\mathbb{F}^n$ already has the standard basis, why should we want another one? Because a problem can become very easy in the right basis. Here are three examples.
-
-:::example{#example-four-pixels title="From coarse to fine"}
-Four neighbouring points of a picture have the brightness $9, 7, 3, 5.$ This is a vector in $\mathbb{R}^4.$ In the standard basis, each coordinate belongs to one point. Now we take the basis
-
-$$
-\begin{aligned}
-h_1 &= (1, 1, 1, 1), \\
-h_2 &= (1, 1, -1, -1), \\
-h_3 &= (1, -1, 0, 0), \\
-h_4 &= (0, 0, 1, -1).
-\end{aligned}
-$$
-
-Then
-
-$$
-(9, 7, 3, 5) = 6h_1 + 2h_2 + h_3 - h_4.
-$$
-
-The first coordinate is the average. The second one tells us that the left half is brighter than the right half. The last two contain the small details. If we have to save space, then we can leave out the small numbers at the end, and we still have $(8, 8, 4, 4),$ which is nearly the same picture. This is the idea behind many methods to store pictures in small files.
-:::
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset={fromCoarseToFineStill.src} />
-  <img
-    src={fromCoarseToFine.src}
-    alt="On the left a table with the four vectors of the basis and the coefficients 6, 2, 1 and minus 1. On the right four bars. First they all have the same height, then the left half grows and the right half shrinks, and in the end they have the heights 9, 7, 3 and 5"
-    width="720"
-    height="292"
-    loading="lazy"
-  />
-</picture>
-
-*Figure. One coordinate after the other.*
-
-Why is this a basis? If $a_1 h_1 + a_2 h_2 + a_3 h_3 + a_4 h_4 = (x_1, x_2, x_3, x_4),$ then we can calculate the coefficients: $a_1$ must be the average of all four numbers, $a_3 = \frac{x_1 - x_2}{2},$ $a_4 = \frac{x_3 - x_4}{2},$ and $a_2$ is half of the difference between the averages of the left pair and the right pair. Conversely, these numbers work for every $x \in \mathbb{R}^4.$ So there is exactly one way.
-
-The second example answers an old question. Through two points there is exactly one line. What about three points, or ten?
-
-:::proposition{#proposition-interpolation title="A polynomial through given points"}
-Let $x_0, \ldots, x_m$ be different elements of $\mathbb{F}.$ For $j = 0, \ldots, m$ let $L_j \in \mathcal{P}_m(\mathbb{F})$ be the product of the $m$ factors
-
-$$
-\frac{x - x_i}{x_j - x_i}, \qquad i \neq j.
-$$
-
-Then $L_0, \ldots, L_m$ is a basis of $\mathcal{P}_m(\mathbb{F}),$ and the coordinates of a polynomial $p$ are its values $p(x_0), \ldots, p(x_m).$
-:::
-
-:::proof
-If we put $x = x_j$ into $L_j,$ then every factor is $1,$ and so $L_j(x_j) = 1.$ If we put in $x = x_i$ with $i \neq j,$ then one of the factors is $0,$ and so $L_j(x_i) = 0.$
-
-*The list is linearly independent.* Let $a_0 L_0 + \ldots + a_m L_m = 0.$ If we put in $x = x_j,$ then only one term is left, and we get $a_j = 0.$
-
-*The list spans the space.* Let $p \in \mathcal{P}_m(\mathbb{F}),$ and let
-
-$$
-\begin{aligned}
-q = p &- p(x_0) L_0 - \ldots \\
-&- p(x_m) L_m.
-\end{aligned}
-$$
-
-Then $q(x_j) = p(x_j) - p(x_j) = 0$ for all $j.$ So $q \in \mathcal{P}_m(\mathbb{F})$ has $m + 1$ different zeros. But a polynomial in $\mathcal{P}_m(\mathbb{F})$ that is not $0$ has at most $m$ zeros. So $q = 0,$ and $p = p(x_0) L_0 + \ldots + p(x_m) L_m.$
-:::
-
-So if somebody gives us the values $y_0, \ldots, y_m,$ then there is exactly one polynomial in $\mathcal{P}_m(\mathbb{F})$ with $p(x_j) = y_j$ for all $j,$ and we can write it down immediately:
-
-$$
-p = y_0 L_0 + \ldots + y_m L_m.
-$$
-
-These polynomials are named after Lagrange.
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset={onePolynomialForEachPointStill.src} />
-  <img
-    src={onePolynomialForEachPoint.src}
-    alt="On the left the graphs of three polynomials. Each of them has a dot at one of three points and is zero at the other two. On the right the graph of their sum goes through all three dots. The dots move up and down"
-    width="720"
-    height="286"
-    loading="lazy"
-  />
-</picture>
-
-*Figure. Three values and one polynomial.*
-
-In the third example, the right basis explains a formula that looks like magic.
-
-:::example{#example-fibonacci title="The Fibonacci numbers"}
-Let $W$ be the set of all real sequences $(s_0, s_1, s_2, \ldots)$ in which each number is the sum of the two numbers before it:
-
-$$
-s_{n+2} = s_{n+1} + s_n \quad \text{for all } n \geq 0.
-$$
-
-This is a subspace of the space of all sequences. We can choose $s_0$ and $s_1,$ and then all other numbers are determined.
-
-Are there sequences in $W$ of the form $1, t, t^2, t^3, \ldots?$ For this we need $t^{n+2} = t^{n+1} + t^n,$ and this holds if $t^2 = t + 1.$ This equation has the two solutions $\varphi = \frac{1 + \sqrt{5}}{2}$ and $\psi = \frac{1 - \sqrt{5}}{2}$ from [](post:linear-algebra-0). So we have two vectors in $W:$
-
-$$
-\begin{aligned}
-f &= (1, \varphi, \varphi^2, \varphi^3, \ldots), \\
-g &= (1, \psi, \psi^2, \psi^3, \ldots).
-\end{aligned}
-$$
-
-They form a basis of $W.$ Indeed, let $s \in W.$ Then $s = af + bg$ if and only if both sides agree in the first two places, that is, $a + b = s_0$ and $a\varphi + b\psi = s_1.$ Since $\varphi \neq \psi,$ there is exactly one solution $a, b.$
-
-For the Fibonacci numbers we have $s_0 = 0$ and $s_1 = 1.$ We get $b = -a$ and $a(\varphi - \psi) = 1,$ and since $\varphi - \psi = \sqrt{5},$ the coordinates are $\frac{1}{\sqrt{5}}$ and $-\frac{1}{\sqrt{5}}.$ This is the formula
-
-$$
-F_n = \frac{\varphi^n - \psi^n}{\sqrt{5}}.
-$$
-:::
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset={twoStrangeSequencesStill.src} />
-  <img
-    src={twoStrangeSequences.src}
-    alt="A table with two sequences of decimal numbers and their sum. A golden frame moves over the columns, and the sums are 0, 1, 1, 2, 3, 5 and 8"
-    width="720"
-    height="278"
-    loading="lazy"
-  />
-</picture>
-
-*Figure. The first numbers of $\frac{1}{\sqrt{5}} f$ and $-\frac{1}{\sqrt{5}} g.$*
 
 ## Removing Until It Fits
 
@@ -472,6 +341,138 @@ By [](post:linear-algebra-3#corollary-subspaces), $U$ is finite-dimensional, and
 *Figure. The subspace $U$ and a complement $W.$*
 
 For example, the plane $U$ that is spanned by $(1, 1, 0)$ and $(0, 1, 1)$ has the complement $\operatorname{span}(e_1)$ by [](#example-extending-to-a-basis). If we had taken the new vectors from another spanning list, then we could have found another complement.
+
+## A Good Choice
+
+If every space $\mathbb{F}^n$ already has the standard basis, why should we want another one? Because a problem can become very easy in the right basis. Here are three examples.
+
+:::example{#example-four-pixels title="From coarse to fine"}
+Four neighbouring points of a picture have the brightness $9, 7, 3, 5.$ This is a vector in $\mathbb{R}^4.$ In the standard basis, each coordinate belongs to one point. Now we take the basis
+
+$$
+\begin{aligned}
+h_1 &= (1, 1, 1, 1), \\
+h_2 &= (1, 1, -1, -1), \\
+h_3 &= (1, -1, 0, 0), \\
+h_4 &= (0, 0, 1, -1).
+\end{aligned}
+$$
+
+Then
+
+$$
+(9, 7, 3, 5) = 6h_1 + 2h_2 + h_3 - h_4.
+$$
+
+The first coordinate is the average. The second one tells us that the left half is brighter than the right half. The last two contain the small details. If we have to save space, then we can leave out the small numbers at the end, and we still have $(8, 8, 4, 4),$ which is nearly the same picture. This is the idea behind many methods to store pictures in small files.
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fromCoarseToFineStill.src} />
+  <img
+    src={fromCoarseToFine.src}
+    alt="On the left a table with the four vectors of the basis and the coefficients 6, 2, 1 and minus 1. On the right four bars. First they all have the same height, then the left half grows and the right half shrinks, and in the end they have the heights 9, 7, 3 and 5"
+    width="720"
+    height="292"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. One coordinate after the other.*
+
+Why is this a basis? If $a_1 h_1 + a_2 h_2 + a_3 h_3 + a_4 h_4 = (x_1, x_2, x_3, x_4),$ then we can calculate the coefficients: $a_1$ must be the average of all four numbers, $a_3 = \frac{x_1 - x_2}{2},$ $a_4 = \frac{x_3 - x_4}{2},$ and $a_2$ is half of the difference between the averages of the left pair and the right pair. Conversely, these numbers work for every $x \in \mathbb{R}^4.$ So there is exactly one way.
+
+The second example answers an old question. Through two points there is exactly one line. What about three points, or ten?
+
+:::proposition{#proposition-interpolation title="A polynomial through given points"}
+Let $x_0, \ldots, x_m$ be different elements of $\mathbb{F}.$ For $j = 0, \ldots, m$ let $L_j \in \mathcal{P}_m(\mathbb{F})$ be the product of the $m$ factors
+
+$$
+\frac{x - x_i}{x_j - x_i}, \qquad i \neq j.
+$$
+
+Then $L_0, \ldots, L_m$ is a basis of $\mathcal{P}_m(\mathbb{F}),$ and the coordinates of a polynomial $p$ are its values $p(x_0), \ldots, p(x_m).$
+:::
+
+:::proof
+If we put $x = x_j$ into $L_j,$ then every factor is $1,$ and so $L_j(x_j) = 1.$ If we put in $x = x_i$ with $i \neq j,$ then one of the factors is $0,$ and so $L_j(x_i) = 0.$
+
+*The list is linearly independent.* Let $a_0 L_0 + \ldots + a_m L_m = 0.$ If we put in $x = x_j,$ then only one term is left, and we get $a_j = 0.$
+
+*The list spans the space.* Let $p \in \mathcal{P}_m(\mathbb{F}),$ and let
+
+$$
+\begin{aligned}
+q = p &- p(x_0) L_0 - \ldots \\
+&- p(x_m) L_m.
+\end{aligned}
+$$
+
+Then $q(x_j) = p(x_j) - p(x_j) = 0$ for all $j.$ So $q \in \mathcal{P}_m(\mathbb{F})$ has $m + 1$ different zeros. But a polynomial in $\mathcal{P}_m(\mathbb{F})$ that is not $0$ has at most $m$ zeros. (You probably know this from school, and we prove it in [](post:linear-algebra-7#proposition-number-of-zeros).) So $q = 0,$ and $p = p(x_0) L_0 + \ldots + p(x_m) L_m.$
+:::
+
+So if somebody gives us the values $y_0, \ldots, y_m,$ then there is exactly one polynomial in $\mathcal{P}_m(\mathbb{F})$ with $p(x_j) = y_j$ for all $j,$ and we can write it down immediately:
+
+$$
+p = y_0 L_0 + \ldots + y_m L_m.
+$$
+
+These polynomials are named after Lagrange.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onePolynomialForEachPointStill.src} />
+  <img
+    src={onePolynomialForEachPoint.src}
+    alt="On the left the graphs of three polynomials. Each of them has a dot at one of three points and is zero at the other two. On the right the graph of their sum goes through all three dots. The dots move up and down"
+    width="720"
+    height="286"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Three values and one polynomial.*
+
+In the third example, the right basis explains a formula that looks like magic.
+
+:::example{#example-fibonacci title="The Fibonacci numbers"}
+Let $W$ be the set of all real sequences $(s_0, s_1, s_2, \ldots)$ in which each number is the sum of the two numbers before it:
+
+$$
+s_{n+2} = s_{n+1} + s_n \quad \text{for all } n \geq 0.
+$$
+
+This is a subspace of the space of all sequences. We can choose $s_0$ and $s_1,$ and then all other numbers are determined.
+
+Are there sequences in $W$ of the form $1, t, t^2, t^3, \ldots?$ For this we need $t^{n+2} = t^{n+1} + t^n,$ and this holds if $t^2 = t + 1.$ This equation has the two solutions $\varphi = \frac{1 + \sqrt{5}}{2}$ and $\psi = \frac{1 - \sqrt{5}}{2}$ from [](post:linear-algebra-0). So we have two vectors in $W:$
+
+$$
+\begin{aligned}
+f &= (1, \varphi, \varphi^2, \varphi^3, \ldots), \\
+g &= (1, \psi, \psi^2, \psi^3, \ldots).
+\end{aligned}
+$$
+
+They form a basis of $W.$ Indeed, let $s \in W.$ Then $s = af + bg$ if and only if both sides agree in the first two places, that is, $a + b = s_0$ and $a\varphi + b\psi = s_1.$ Since $\varphi \neq \psi,$ there is exactly one solution $a, b.$
+
+For the Fibonacci numbers we have $s_0 = 0$ and $s_1 = 1.$ We get $b = -a$ and $a(\varphi - \psi) = 1,$ and since $\varphi - \psi = \sqrt{5},$ the coordinates are $\frac{1}{\sqrt{5}}$ and $-\frac{1}{\sqrt{5}}.$ This is the formula
+
+$$
+F_n = \frac{\varphi^n - \psi^n}{\sqrt{5}}.
+$$
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoStrangeSequencesStill.src} />
+  <img
+    src={twoStrangeSequences.src}
+    alt="A table with two sequences of decimal numbers and their sum. A golden frame moves over the columns, and the sums are 0, 1, 1, 2, 3, 5 and 8"
+    width="720"
+    height="278"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The first numbers of $\frac{1}{\sqrt{5}} f$ and $-\frac{1}{\sqrt{5}} g.$*
 
 ## Infinitely Many Vectors
 
