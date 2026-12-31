@@ -3,7 +3,7 @@ title: "Linear Algebra - 5"
 subtitle: "Dimension"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-20T23:15:00+02:00
-modDatetime: 2026-12-31T03:20:00+02:00
+modDatetime: 2026-12-31T23:45:00+02:00
 description: "One number for every space: why all bases have the same length, how to count vectors, and what a linear equation does to the dimension."
 tags:
   - mathematics
@@ -31,17 +31,17 @@ import onePlaceStaysEmptyStill from "./linear-algebra-5-figures/one-place-stays-
 
 ## Introduction
 
-A line has dimension one, a plane has dimension two, and we live in a space of dimension three. Everybody knows this. But what does it mean? What is the dimension of the space of all magic squares?
+A line has dimension one, a plane has dimension two, and we live in a space of dimension three. Everybody knows this. But what does it mean? What is the dimension of a space of polynomials, in which we cannot see any directions?
 
 The idea is to count: how many numbers do we need to describe a vector? In [](post:linear-algebra-4) we saw that a basis gives us such numbers, the coordinates. So we count the vectors in a basis. But a space has many bases. Do we always get the same number?
 
 In this post we do the following:
 
 - We show that all bases of a space have the same length. This number is the *dimension*.
-- We use it to count vectors, and we find out why there is no field with six elements.
 - We see that with the right number of vectors, half of the work is already done.
 - We compare the dimensions of subspaces, of their sums and of their intersections.
 - We see what a linear equation does to the dimension.
+- We count vectors, and we find out why there is no field with six elements.
 
 This is Section 2C of [[Axl24]](#axl24) and Section 1.6 of [[FIS19]](#fis19). In this post, $V$ is a vector space over a field $\mathbb{F}.$
 
@@ -102,45 +102,6 @@ $$
 
 This is what we meant in [](post:linear-algebra-1) when we said that over $\mathbb{C}$ this space is as small as a line, and over $\mathbb{R}$ it is as large as a plane.
 :::
-
-## Counting Vectors
-
-If the field is finite, then we can count the vectors in a space. Let us look at the lamps again. There were three buttons and eight patterns.
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset={eachVectorDoublesTheNumberStill.src} />
-  <img
-    src={eachVectorDoublesTheNumber.src}
-    alt="Patterns of four lamps. At first there is one pattern, and with each new vector the number doubles to two, four and eight"
-    width="720"
-    height="300"
-    loading="lazy"
-  />
-</picture>
-
-*Figure. The patterns that we can reach with none, one, two and three buttons.*
-
-:::proposition{#proposition-counting-vectors title="The number of vectors"}
-Let $\mathbb{F}$ be a field with $q$ elements, and let $\dim V = n.$ Then $V$ has exactly $q^n$ elements.
-:::
-
-:::proof
-Let $v_1, \ldots, v_n$ be a basis of $V.$ By [](post:linear-algebra-4#proposition-unique-coordinates), every $v \in V$ can be written as $a_1 v_1 + \ldots + a_n v_n$ in exactly one way. So there are as many vectors as there are choices of $a_1, \ldots, a_n \in \mathbb{F}.$ There are $q$ choices for each of these $n$ numbers.
-:::
-
-This has a surprising consequence. In [](post:linear-algebra-1) we met the fields $\mathbb{F}_p$ with $p$ elements, where $p$ is a prime number. Is there also a field with six elements? The question has nothing to do with vectors, but vectors answer it.
-
-:::corollary{#corollary-finite-fields title="Finite fields"}
-Let $\mathbb{K}$ be a field with finitely many elements. Then the number of its elements is $p^n$ for some prime number $p$ and some $n \geq 1.$
-:::
-
-:::proof
-For an integer $k \geq 0$ we write $k \cdot 1$ for the sum $1 + \ldots + 1$ in $\mathbb{K}$ with $k$ terms. Since $\mathbb{K}$ is finite, there are $k < l$ with $k \cdot 1 = l \cdot 1,$ and so $(l - k) \cdot 1 = 0.$ Let $p$ be the smallest positive integer with $p \cdot 1 = 0.$ Since $1 \neq 0,$ we have $p \geq 2.$ If $p = ab$ with $1 < a, b < p,$ then $(a \cdot 1)(b \cdot 1) = p \cdot 1 = 0.$ In a field, one of the two factors must be $0,$ and this contradicts the choice of $p.$ So $p$ is a prime number.
-
-The elements $0, 1, 2 \cdot 1, \ldots, (p - 1) \cdot 1$ are different, and because of $p \cdot 1 = 0$ we add and multiply them like the elements of $\mathbb{F}_p.$ So they form a field $\mathbb{F} \subseteq \mathbb{K}$ with $p$ elements. By [](post:linear-algebra-1#example-field-extensions), $\mathbb{K}$ is a vector space over $\mathbb{F}.$ It is spanned by the finite list of all its elements, and so it is finite-dimensional. Let $n = \dim_{\mathbb{F}} \mathbb{K}.$ By [](#proposition-counting-vectors), $\mathbb{K}$ has $p^n$ elements. Since $\mathbb{K} \neq \{0\},$ we have $n \geq 1.$
-:::
-
-So there is no field with $6,$ $10$ or $12$ elements. On the other hand, there is one with $4 = 2^2$ elements, and in fact there is one for every number $p^n.$
 
 ## Half Of The Work
 
@@ -442,6 +403,45 @@ $$
 It has ten coefficients. We choose any nine points in the plane. That the polynomial is $0$ at a given point is a linear equation for the coefficients. So we have nine equations and ten unknowns, and there is a solution that is not $0.$ Hence for any nine points, there is a curve of degree at most three through all of them.
 :::
 
+## Counting Vectors
+
+If the field is finite, then we can count the vectors in a space. Let us look at the lamps from [](post:linear-algebra-3#example-lamps) again. There were three buttons and eight patterns.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={eachVectorDoublesTheNumberStill.src} />
+  <img
+    src={eachVectorDoublesTheNumber.src}
+    alt="Patterns of four lamps. At first there is one pattern, and with each new vector the number doubles to two, four and eight"
+    width="720"
+    height="300"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The patterns that we can reach with none, one, two and three buttons.*
+
+:::proposition{#proposition-counting-vectors title="The number of vectors"}
+Let $\mathbb{F}$ be a field with $q$ elements, and let $\dim V = n.$ Then $V$ has exactly $q^n$ elements.
+:::
+
+:::proof
+Let $v_1, \ldots, v_n$ be a basis of $V.$ By [](post:linear-algebra-4#proposition-unique-coordinates), every $v \in V$ can be written as $a_1 v_1 + \ldots + a_n v_n$ in exactly one way. So there are as many vectors as there are choices of $a_1, \ldots, a_n \in \mathbb{F}.$ There are $q$ choices for each of these $n$ numbers.
+:::
+
+This has a surprising consequence. In [](post:linear-algebra-1) we met the fields $\mathbb{F}_p$ with $p$ elements, where $p$ is a prime number. Is there also a field with six elements? The question has nothing to do with vectors, but vectors answer it.
+
+:::corollary{#corollary-finite-fields title="Finite fields"}
+Let $\mathbb{K}$ be a field with finitely many elements. Then the number of its elements is $p^n$ for some prime number $p$ and some $n \geq 1.$
+:::
+
+:::proof
+For an integer $k \geq 0$ we write $k \cdot 1$ for the sum $1 + \ldots + 1$ in $\mathbb{K}$ with $k$ terms. Since $\mathbb{K}$ is finite, there are $k < l$ with $k \cdot 1 = l \cdot 1,$ and so $(l - k) \cdot 1 = 0.$ Let $p$ be the smallest positive integer with $p \cdot 1 = 0.$ Since $1 \neq 0,$ we have $p \geq 2.$ If $p = ab$ with $1 < a, b < p,$ then $(a \cdot 1)(b \cdot 1) = p \cdot 1 = 0.$ In a field, one of the two factors must be $0,$ and this contradicts the choice of $p.$ So $p$ is a prime number.
+
+The elements $0, 1, 2 \cdot 1, \ldots, (p - 1) \cdot 1$ are different, and because of $p \cdot 1 = 0$ we add and multiply them like the elements of $\mathbb{F}_p.$ So they form a field $\mathbb{F} \subseteq \mathbb{K}$ with $p$ elements. By [](post:linear-algebra-1#example-field-extensions), $\mathbb{K}$ is a vector space over $\mathbb{F}.$ It is spanned by the finite list of all its elements, and so it is finite-dimensional. Let $n = \dim_{\mathbb{F}} \mathbb{K}.$ By [](#proposition-counting-vectors), $\mathbb{K}$ has $p^n$ elements. Since $\mathbb{K} \neq \{0\},$ we have $n \geq 1.$
+:::
+
+So there is no field with $6,$ $10$ or $12$ elements. On the other hand, there is one with $4 = 2^2$ elements, and in fact there is one for every number $p^n.$
+
 ## Infinite Dimension
 
 In [](post:linear-algebra-3) we called a space infinite-dimensional if no list spans it. Then we write $\dim V = \infty.$ We have to be careful with such spaces, because some of our results become false.
@@ -468,11 +468,11 @@ Let $U \subseteq \mathcal{P}(\mathbb{F})$ be the subspace of all polynomials wit
 ## Summary
 
 - All bases of a finite-dimensional space have the same length, and this is its dimension.
-- Over a field with $q$ elements, a space of dimension $n$ has $q^n$ vectors. So the number of elements of a finite field is a power of a prime number.
 - If a list has the right length, then it is a basis as soon as it is linearly independent, and also as soon as it spans the space.
 - A subspace has at most the dimension of the whole space. If the dimensions are equal, then the spaces are equal.
 - We have $\dim(U_1 + U_2) = \dim U_1 + \dim U_2 - \dim(U_1 \cap U_2).$ In a direct sum, the dimensions are added.
 - Each linear equation takes away at most one dimension. With more unknowns than equations, there is always a solution that is not $0.$
+- Over a field with $q$ elements, a space of dimension $n$ has $q^n$ vectors. So the number of elements of a finite field is a power of a prime number.
 
 ## Outlook
 
