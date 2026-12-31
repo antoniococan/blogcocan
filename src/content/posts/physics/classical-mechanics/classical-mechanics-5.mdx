@@ -1,0 +1,466 @@
+---
+title: "Classical Mechanics - 5"
+subtitle: "Friction and Air"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-31T16:40:00+02:00
+description: "Why a book stops, how one hand can hold a ship, and why a raindrop does not hit us like a bullet."
+tags:
+  - physics
+  - classical-mechanics
+featured: false
+draft: false
+---
+
+import frictionGivesWay from "./classical-mechanics-5-figures/friction-gives-way-moving.svg";
+import frictionGivesWayStill from "./classical-mechanics-5-figures/friction-gives-way.svg";
+import threeRoads from "./classical-mechanics-5-figures/three-roads-moving.svg";
+import threeRoadsStill from "./classical-mechanics-5-figures/three-roads.svg";
+import howSteepCanItBe from "./classical-mechanics-5-figures/how-steep-can-it-be-moving.svg";
+import howSteepCanItBeStill from "./classical-mechanics-5-figures/how-steep-can-it-be.svg";
+import oneHandHoldsAShip from "./classical-mechanics-5-figures/one-hand-holds-a-ship-moving.svg";
+import oneHandHoldsAShipStill from "./classical-mechanics-5-figures/one-hand-holds-a-ship.svg";
+import itDoesNotGrowForever from "./classical-mechanics-5-figures/it-does-not-grow-forever-moving.svg";
+import itDoesNotGrowForeverStill from "./classical-mechanics-5-figures/it-does-not-grow-forever.svg";
+import smallDropsAndLargeDrops from "./classical-mechanics-5-figures/small-drops-and-large-drops-moving.svg";
+import smallDropsAndLargeDropsStill from "./classical-mechanics-5-figures/small-drops-and-large-drops.svg";
+import theParachuteOpens from "./classical-mechanics-5-figures/the-parachute-opens-moving.svg";
+import theParachuteOpensStill from "./classical-mechanics-5-figures/the-parachute-opens.svg";
+import withAirAndWithoutAir from "./classical-mechanics-5-figures/with-air-and-without-air-moving.svg";
+import withAirAndWithoutAirStill from "./classical-mechanics-5-figures/with-air-and-without-air.svg";
+
+## Introduction
+
+In the last posts, roads were smooth, ropes were light, and there was no air. In such a world, a book would slide across the table forever, nobody could walk, and a raindrop would hit us like a bullet. Our world is different, and the reason is two forces that we forget too easily: friction and the resistance of the air.
+
+They are not as beautiful as gravity. There is no simple law that describes them exactly. But there are simple *rules* that work surprisingly well, and with them we can answer many questions of everyday life. In this post we do the following:
+
+- We learn the rules of friction, and we calculate how far a car needs to stop.
+- We tilt a ramp until a block slides, and we hold a ship with one hand.
+- We find out why falling bodies do not become faster and faster in the air.
+- We calculate the speed of raindrops and parachutists.
+- We look at a thrown ball again, now with air.
+
+The resistance of the air is the topic of Chapter 2 of [[Tay05]](#tay05). At the end, we collect all laws of the first chapter.
+
+## Friction
+
+Pull at a heavy block that lies on the floor. At first, nothing happens. By the second law, the total force on the block must be $0,$ and so the floor holds it back exactly as strongly as you pull. Pull more, and the floor holds back more. But at some point, it gives way: the block starts to slide, and suddenly it is a little easier to keep it moving.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={frictionGivesWayStill.src} />
+  <img
+    src={frictionGivesWay.src}
+    alt="A block is pulled with a growing force. At first the friction is as large as the pull, and the block rests. Then it starts to slide, and the friction is a little smaller and stays constant"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Friction holds the block, up to a certain point.*
+
+How strong is friction? The first person who wrote down the answer was Leonardo da Vinci, around the year 1500, but only in his private notebooks. So Amontons had to find it again.
+
+:::experiment{#experiment-friction title="Amontons 1699, Coulomb 1785"}
+A block is pulled over a flat surface.
+
+1. If the block is pressed twice as strongly to the ground, then the friction is twice as large.
+2. It does not matter if the block lies on its large side or on its small side.
+3. When it slides, the friction hardly depends on the speed.
+:::
+
+The second point is surprising. Should there not be more friction if more of the block touches the ground? The explanation is that even smooth surfaces are rough if we look closely. They only touch at a few tiny peaks. If we put the block on its small side, then there are fewer peaks, but they are pressed together more strongly, and the total area where the bodies *really* touch remains the same. The history of these experiments is described in [[PP15]](#pp15).
+
+:::law{#law-friction title="Friction"}
+A body is pressed to a surface with a force of the size $N$ perpendicular to the surface.
+
+1. If it slides, then the friction has the size $\mu N$ and points against the velocity.
+2. If it rests, then the friction cancels all forces along the surface, as long as their sum is not larger than $\mu_0 N.$
+
+The numbers $\mu$ and $\mu_0$ depend on the two materials, and usually $\mu$ is a little smaller than $\mu_0.$
+:::
+
+These numbers have no unit. They must be measured, and they are only known roughly. Here are some typical values of $\mu.$
+
+| Materials | $\mu$ |
+|---|---|
+| Rubber on a dry road | $0.8$ |
+| Rubber on a wet road | $0.45$ |
+| Wood on wood | $0.3$ |
+| Rubber on ice | $0.1$ |
+| Steel on ice | $0.02$ |
+
+So this law is not as deep as the laws of Newton. It is a rule that is approximately right in many situations. But it has a remarkable consequence.
+
+:::proposition{#proposition-braking title="How far does it slide?"}
+A body slides with the speed $c$ on a horizontal floor. If only friction acts along the floor, then it stops after the distance
+
+$$
+\frac{c^2}{2\mu g}.
+$$
+
+Its mass does not matter.
+:::
+
+:::proof
+The body does not move up or down, and so the floor pushes it up with $N = mg.$ By [](#law-friction), the friction is $\mu mg$ against the motion. So the acceleration is $-\mu g,$ and the velocity is $c - \mu g t.$ It is $0$ at the time $t = \frac{c}{\mu g}.$ Until then, the body has moved by
+
+$$
+ct - \frac{1}{2}\mu g t^2 = \frac{c^2}{\mu g} - \frac{c^2}{2\mu g} = \frac{c^2}{2\mu g}.
+$$
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeRoadsStill.src} />
+  <img
+    src={threeRoads.src}
+    alt="Three cars brake from the same speed. On a dry road the car stops soon, on a wet road later, and on ice it slides very far"
+    width="720"
+    height="270"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The same car on a dry road, on a wet road and on ice.*
+
+:::example{#example-braking title="A full brake"}
+A car drives with $50$ kilometres per hour, or $c \approx 13.9 \, \mathrm{m}/\mathrm{s},$ and the wheels are blocked. On a dry road, it needs $13.9^2 / (2 \cdot 0.8 \cdot 9.8) \approx 12$ metres until it stops. On a wet road it needs $22$ metres, and on ice it needs $98$ metres. With twice the speed, all these distances are *four times* as long, because of the square.
+:::
+
+What happens when the body has stopped? The formula $c - \mu g t$ would become negative, and the body would come back. This is nonsense. When the velocity is $0,$ the first part of [](#law-friction) no longer applies, and the second part takes over: the body stays at rest. So the force changes suddenly, and the acceleration jumps. In this post, we allow such jumps at single moments.
+
+## Friction Is Our Friend
+
+Friction does not only stop things. Without it, nothing would *start* to move, either. When you walk, your foot pushes the ground backwards, and friction is the reason why it does not slip. The same is true for the wheels of a car.
+
+:::example{#example-curve title="How fast through the curve?"}
+A car drives with the speed $c$ through a flat curve with the radius $r.$ By [](post:classical-mechanics-1#theorem-circle), its acceleration is $c^2 / r$ and points to the inner side. Only friction can push it there, and so $mc^2 / r \leq \mu_0 mg.$ This means that
+
+$$
+c \leq \sqrt{\mu_0 g r}.
+$$
+
+For $r = 50$ metres and $\mu_0 = 0.9$ this is $21 \, \mathrm{m}/\mathrm{s},$ or $76$ kilometres per hour. On ice with $\mu_0 = 0.1,$ it is only $25$ kilometres per hour.
+:::
+
+Now put a block on a board and slowly lift one end of the board. When does the block slide?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={howSteepCanItBeStill.src} />
+  <img
+    src={howSteepCanItBe.src}
+    alt="A block lies on a board, and one end of the board is lifted. The block stays at rest until the angle is large enough, and then it slides down"
+    width="720"
+    height="292"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. At a certain angle, the block begins to slide.*
+
+:::proposition{#proposition-steep title="How steep can it be?"}
+A block is put at rest on a ramp with the angle $\alpha$ against the ground, where $0 \leq \alpha < 90°.$ It stays at rest if and only if
+
+$$
+\tan\alpha \leq \mu_0.
+$$
+:::
+
+:::proof
+As in [](post:classical-mechanics-3#example-ramp), we split the weight into the part $mg\sin\alpha$ along the ramp and the part $mg\cos\alpha$ into the ramp. The block does not move perpendicularly to the ramp, and so $N = mg\cos\alpha.$
+
+$(\Rightarrow)$ If the block stays at rest, then the friction cancels the force $mg\sin\alpha.$ By [](#law-friction), it is not larger than $\mu_0 N.$ So $mg\sin\alpha \leq \mu_0 mg\cos\alpha,$ and we divide by $mg\cos\alpha > 0.$
+
+$(\Leftarrow)$ If $\tan\alpha \leq \mu_0,$ then $mg\sin\alpha \leq \mu_0 mg\cos\alpha = \mu_0 N.$ So by [](#law-friction), the friction cancels this force, and the block stays at rest.
+:::
+
+This is a nice way to measure $\mu_0$ at home. We only need a board and a ruler: $\mu_0$ is the height of the board divided by its length on the ground at the moment when the block begins to slide.
+
+## One Hand Holds a Ship
+
+In a harbour, you can see how a single person holds a large ship. He winds the rope around a post two or three times and holds the end in his hand.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneHandHoldsAShipStill.src} />
+  <img
+    src={oneHandHoldsAShip.src}
+    alt="A rope runs from a ship around a post several times and then to the hand of a person. The ship pulls with a long arrow, the person with a very short one"
+    width="720"
+    height="278"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The post does most of the work.*
+
+Why does this work? The rope is pressed to the post by its own tension. So there is friction, and it takes over a part of the pull. After a little piece of the way, the tension is a little smaller. Then the rope is also pressed a little less, and so on. A quantity that changes in proportion to itself: this is an exponential function.
+
+:::theorem{#theorem-rope-around-post title="A rope around a post"}
+A light rope lies around a round post and touches it along the angle $\varphi$ (in radians). At one end, somebody holds it with the force $S_0.$ Then the largest force that the other end can hold without sliding is
+
+$$
+S = S_0 \, e^{\mu_0 \varphi}.
+$$
+:::
+
+:::proof
+Let $s$ be the angle along the post, from $s = 0$ at the side of the hand to $s = \varphi$ at the side of the ship. Let $e(s)$ be the vector of length $1$ along the rope in the direction of growing $s,$ and let $n(s)$ be the vector of length $1$ that points away from the post. When we go around the post, both turn, and we have $e' = -n.$
+
+Let $S(s)$ be the tension. A piece of the rope between $s$ and $s + h$ is pulled by the rest of the rope with $S(s + h)e(s + h)$ and $-S(s)e(s).$ The post pushes it outwards. Let $N(s)$ be this push for each unit of angle. Let $f(s)$ be the friction for each unit of angle. It points against $e(s),$ because the ship wants to pull the rope in the direction of $e(s).$ By [](#law-friction), the rope does not slide as long as $f \leq \mu_0 N.$ The rope is light and at rest, and so all these forces add up to $0.$ We divide by $h$ and let $h$ go to $0$:
+
+$$
+\begin{aligned}
+0 &= (Se)' + Nn - fe \\
+&= S'e - Sn + Nn - fe.
+\end{aligned}
+$$
+
+The vectors $e$ and $n$ are perpendicular, and so both coefficients are $0$: $N = S$ and $S' = f.$ So $S' \leq \mu_0 N = \mu_0 S,$ and we get
+
+$$
+\left(S e^{-\mu_0 s}\right)' = (S' - \mu_0 S) \, e^{-\mu_0 s} \leq 0.
+$$
+
+So $S(\varphi)e^{-\mu_0\varphi} \leq S(0) = S_0,$ which means that $S(\varphi) \leq S_0 e^{\mu_0\varphi}.$ If the friction is as large as possible everywhere, that is $f = \mu_0 N,$ then the derivative is $0,$ and we have equality.
+:::
+
+The radius of the post does not appear at all. For three full turns, we have $\varphi = 6\pi,$ and with $\mu_0 = 0.3$ we get $e^{0.3 \cdot 6\pi} \approx 286.$ So a hand that pulls with $100 \, \mathrm{N}$ can hold about $28\,600 \, \mathrm{N}.$ This is the weight of almost three tons. With one more turn, it is already about $19$ tons.
+
+## The Resistance of the Air
+
+Put your hand out of the window of a car. The air pushes it back, and the faster the car is, the stronger the push. This is different from friction on the floor, which does not care about the speed.
+
+:::law{#law-air title="Resistance of the air"}
+A body moves with the velocity $v$ through air that is at rest. Then the air acts on it with a force that points against the velocity.
+
+1. If the body is very small and slow, then the force is $-bv$ with a number $b > 0.$
+2. If it is large or fast, then the force is $-c|v|v$ with a number $c > 0.$ So its size is $c|v|^2.$
+:::
+
+Like the law of friction, this is a rule and not an exact law. Between the two cases, there is a region where neither of them is really good. The first case describes the tiny drops in a fog, or a small ball in honey. For such balls with radius $r,$ the number $b$ is proportional to $r.$ The second case describes almost everything that we see: balls, cars, birds and people. We can even understand the square. If you are twice as fast, then you hit twice as much air in each second, and you have to make this air twice as fast. The number $c$ is
+
+$$
+c = \frac{1}{2} \, \varrho \, A \, k.
+$$
+
+Here $\varrho \approx 1.2 \, \mathrm{kg}/\mathrm{m}^3$ is the density of the air, $A$ is the area of the body as seen from the front, and $k$ is a number that depends on the shape. For a ball, $k$ is about $0.5.$
+
+What does this mean for a falling body? At the beginning, it is slow, and only its weight counts. So it becomes faster. But then the air pushes back more and more. At some speed, the air pushes up exactly as strongly as the weight pulls down. Then the total force is $0,$ and by the first law, the velocity does not change any more.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={itDoesNotGrowForeverStill.src} />
+  <img
+    src={itDoesNotGrowForever.src}
+    alt="A ball falls. The arrow of the weight stays the same, and the arrow of the air grows until both have the same length. The graph of the speed becomes flat"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The speed grows until the air is as strong as the weight.*
+
+For $c w^2 = mg$ we get $w = \sqrt{mg/c}.$ This is called the *terminal speed*. Let us see how the body gets there.
+
+:::theorem{#theorem-falling-with-air title="Falling through the air"}
+A body with mass $m$ starts at rest and falls straight down. The air acts on it with a force of the size $c|v|^2.$ Let $w = \sqrt{mg/c}.$ Then its speed at the time $t \geq 0$ is
+
+$$
+v(t) = w \, \frac{e^{gt/w} - e^{-gt/w}}{e^{gt/w} + e^{-gt/w}}.
+$$
+
+It grows all the time, it is always smaller than $w,$ and it converges to $w$ for $t \to \infty.$
+:::
+
+:::proof
+We measure the way downwards. Then the second law is
+
+$$
+mv' = mg - c|v|v,
+$$
+
+and because of $c = mg / w^2,$ this means $v' = g\left(1 - \frac{|v|v}{w^2}\right).$ The function $|v|v$ is continuously differentiable. So by [](post:classical-mechanics-3#theorem-determinism), there is only one motion that starts at rest at a given place, and it is enough to check that the function in the theorem satisfies the equation.
+
+Let $p = e^{gt/w} - e^{-gt/w}$ and $q = e^{gt/w} + e^{-gt/w}.$ Then $p' = \frac{g}{w} q$ and $q' = \frac{g}{w} p.$ For $v = w\frac{p}{q}$ we get $v(0) = 0$ and
+
+$$
+\begin{aligned}
+v' &= w \, \frac{p'q - pq'}{q^2} \\
+&= g \, \frac{q^2 - p^2}{q^2} \\
+&= g\left(1 - \frac{v^2}{w^2}\right).
+\end{aligned}
+$$
+
+For $t \geq 0$ we have $v \geq 0,$ and so $v^2 = |v|v.$ This is the equation. Moreover, $0 \leq p < q,$ so that $v < w$ and $v' > 0.$ If we multiply $p$ and $q$ by $e^{-gt/w},$ then we see that
+
+$$
+v(t) = w \, \frac{1 - e^{-2gt/w}}{1 + e^{-2gt/w}},
+$$
+
+and this converges to $w.$
+:::
+
+(The fraction in the theorem is called the *hyperbolic tangent*, and the formula is often written as $v = w \tanh(gt/w).$)
+
+## Rain and Parachutes
+
+:::example{#example-raindrop title="Why rain does not hurt"}
+A drop falls from a cloud at a height of $2$ kilometres. Without air, it would reach the ground with the speed $\sqrt{2gh} \approx 198$ metres per second. This is more than $700$ kilometres per hour, and nobody would survive a shower.
+
+With air, we calculate the terminal speed. A large drop has a radius of $2.5$ millimetres, and so its mass is about $6.5 \cdot 10^{-5}$ kilograms. With $A = \pi r^2$ and $k = 0.5,$ we get $c \approx 5.9 \cdot 10^{-6} \, \mathrm{kg}/\mathrm{m}$ and
+
+$$
+w = \sqrt{\frac{mg}{c}} \approx 10 \, \mathrm{m}/\mathrm{s}.
+$$
+
+If we measure it, then we find about $9$ metres per second. (The drop is not a perfect ball. The air presses it flat.)
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={smallDropsAndLargeDropsStill.src} />
+  <img
+    src={smallDropsAndLargeDrops.src}
+    alt="Four drops of different size fall next to each other. The largest one is the fastest, and the tiny one of the fog hardly moves"
+    width="720"
+    height="288"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The larger the drop, the faster it falls.*
+
+Small drops are slower than large ones. Let us look at balls of the same material with different radius $r.$ The mass grows with $r^3,$ but the area $A$ grows only with $r^2.$ So $w = \sqrt{mg/c}$ grows with $\sqrt{r}.$ This is why a mouse can fall from a high tower and run away, while a horse cannot. The tiny drops in a fog fall so slowly that they seem to float.
+
+Now we can also say what is right in the old idea that heavy bodies fall faster. If two balls have the same size and shape, then $c$ is the same for both, and the heavier one has the larger terminal speed. So *in the air*, heavy bodies really fall faster. Without air, all bodies fall in the same way, as we have seen in [](post:classical-mechanics-3#theorem-free-fall).
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theParachuteOpensStill.src} />
+  <img
+    src={theParachuteOpens.src}
+    alt="A person falls, and the speed grows to about 180 kilometres per hour. Then a parachute opens, and the speed drops to about 20 kilometres per hour"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The parachute changes the terminal speed.*
+
+:::example{#example-parachute title="A jump"}
+A parachutist has a mass of $80$ kilograms with his equipment. If he lies flat in the air, then $A$ is about $0.5 \, \mathrm{m}^2$ and $k$ is about $1,$ and so $c \approx 0.3.$ His terminal speed is $\sqrt{80 \cdot 9.8 / 0.3} \approx 51 \, \mathrm{m}/\mathrm{s},$ or $184$ kilometres per hour. The open parachute has an area of about $45$ square metres. So $c \approx 27,$ and the terminal speed is only $5.4 \, \mathrm{m}/\mathrm{s}.$ This is as if he jumped from a wall of $1.5$ metres.
+
+When the parachute opens at full speed, the force $cv^2$ suddenly becomes much larger than the weight. This is why he feels a strong pull upwards.
+:::
+
+And what happens if there is almost no air?
+
+:::experiment{#experiment-baumgartner title="A jump from 39 kilometres, 2012"}
+On 14 October 2012, Felix Baumgartner jumped from a balloon at a height of almost $39$ kilometres. The air there is so thin that it hardly held him back, and after $50$ seconds he fell with $1357.6$ kilometres per hour, faster than sound. Then he came into thicker air, and although he was still falling, he became *slower*.
+:::
+
+This fits our formula. If the density $\varrho$ is small, then $c$ is small, and the terminal speed $\sqrt{mg/c}$ is large. On the way down, $\varrho$ grows, and the terminal speed becomes smaller and smaller.
+
+## The Thrown Ball Again
+
+Without air, a thrown ball flies along a parabola. With air, the second law becomes
+
+$$
+mx'' = (0, 0, -mg) - c|x'|x'.
+$$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={withAirAndWithoutAirStill.src} />
+  <img
+    src={withAirAndWithoutAir.src}
+    alt="Two balls are thrown in the same way. Without air the ball flies along a parabola. With air it does not fly as far and comes down more steeply"
+    width="720"
+    height="288"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The same throw with and without air.*
+
+This looks harmless, but the three coordinates are now connected by $|x'|,$ and there is no simple formula for the solution any more. But we have seen in the post about the second law how to calculate the motion in small steps, and this is how the picture was made. The path is no longer symmetric: the ball comes down more steeply than it went up. The best angle is not $45°$ any more, but smaller. For the ball in the picture, it is about $39°.$
+
+This is typical for physics. The simple case has a beautiful formula, and it shows us what is important. The realistic case needs a computer. We need both.
+
+## The Laws So Far
+
+With this, the first chapter is complete. Here is everything that we have *assumed* about nature up to now. All the rest was proved.
+
+| Law | What it says |
+|---|---|
+| [](post:classical-mechanics-2#law-first-law) | There is an inertial observer. |
+| [](post:classical-mechanics-2#law-principle-of-relativity) | All inertial observers are equal. |
+| [](post:classical-mechanics-3#law-second-law) | $mx''$ is the sum of all forces. |
+| [](post:classical-mechanics-4#law-third-law) | Forces come in opposite pairs. |
+
+These four laws are the foundation. For the single forces, we have the weight, the spring, friction and the air. The first two will stay with us for the whole series. The last two are only useful rules, and behind them there is the complicated world of atoms.
+
+## Summary
+
+- If a body slides, then the friction has the size $\mu N$ and points against the velocity. If it rests, then friction holds it up to the size $\mu_0 N.$
+- A body that slides with the speed $c$ stops after the distance $c^2 / (2\mu g).$
+- A block stays at rest on a ramp if and only if $\tan\alpha \leq \mu_0.$
+- Around a post, the force that a rope can hold grows exponentially with the angle.
+- The resistance of the air grows with the speed. So a falling body reaches a terminal speed. In the second case of the law, it is $\sqrt{mg/c}.$
+
+## Outlook
+
+In principle, we can now calculate every motion. But this can be hard work, and sometimes there is no formula at all. In the next chapter, we find quantities that *do not change* during a motion, however complicated it is. With them, we can answer many questions without solving any equation. The first one is the most famous quantity in physics: *energy*. Why does a roller coaster never get higher than its start?
+
+## Exercises
+
+:::exercise
+A driver needs one second until he hits the brake. How far does his car go in total from $50$ and from $100$ kilometres per hour on a dry road, and how far on a wet road?
+:::
+
+:::exercise
+You push a box over the floor with a force that points down at the angle $\beta$ against the floor. Your friend pulls it with a force that points up at the same angle. Who has to use less force, and why?
+:::
+
+:::exercise
+A block slides down a ramp with the angle $\alpha$ and the friction number $\mu.$ Show that its acceleration is $g(\sin\alpha - \mu\cos\alpha)$ if this is positive. What happens if it is negative?
+:::
+
+:::exercise
+A block with mass $m_1$ lies on a table. A light rope connects it over a pulley with a body of mass $m_2$ that hangs down. For which $m_2$ does the block start to slide? Find the acceleration if it slides.
+:::
+
+:::exercise
+You hold a rope that runs around a post with one full turn, and it holds ten times your force. How much does it hold with two and with three full turns?
+:::
+
+:::exercise
+A tiny drop falls through the air with the resistance $-bv.$ Show that its speed is $v(t) = w\left(1 - e^{-gt/w}\right)$ with $w = mg/b,$ if it starts at rest.
+:::
+
+:::exercise
+For a tiny drop of radius $r,$ we have $b = 6\pi\eta r$ with $\eta \approx 1.8 \cdot 10^{-5} \, \mathrm{kg}/(\mathrm{m} \, \mathrm{s})$ for air. Calculate the terminal speed of a drop with $r = 0.005$ millimetres. How long does it need for one metre?
+:::
+
+:::exercise
+Show that the way that the body in [](#theorem-falling-with-air) has fallen until the time $t$ is
+
+$$
+\frac{w^2}{g} \ln\left(\frac{e^{gt/w} + e^{-gt/w}}{2}\right).
+$$
+:::
+
+:::exercise
+A ball is thrown straight up in the air and comes back. Does it need longer for the way up or for the way down? (*Hint:* compare the speeds at the same height.)
+:::
+
+:::exercise
+A cyclist on a flat road works against the resistance of the air $cv^2.$ How much more force does he need for $40$ than for $20$ kilometres per hour? What changes if he rides against a wind of $20$ kilometres per hour?
+:::
+
+:::exercise
+Write a small program that calculates the path of a thrown ball with air in small steps. Find the best angle for a football with $m = 0.43$ kilograms and a radius of $11$ centimetres that is kicked with $25$ metres per second.
+:::
+
+## References
+
+- <span id="pp15">[PP15]</span> E. Popova and V. L. Popov, *The research works of Coulomb and Amontons and generalized laws of friction*, Friction 3, 183–190, 2015.
+- <span id="tay05">[Tay05]</span> J. R. Taylor, *Classical Mechanics*, University Science Books, 2005.
