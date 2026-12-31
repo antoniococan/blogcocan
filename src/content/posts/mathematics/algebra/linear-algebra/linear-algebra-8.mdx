@@ -3,8 +3,8 @@ title: "Linear Algebra - 8"
 subtitle: "Matrices"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-20T23:45:00+02:00
-modDatetime: 2026-12-20T23:45:00+02:00
-description: "The matrix of a linear map with respect to bases, matrix multiplication as composition, coordinate vectors, and the dimension of the space of linear maps."
+modDatetime: 2026-12-31T23:26:00+02:00
+description: "Why matrices are multiplied in this way: from recipes and prices to a matrix for every linear map, with magic squares and bridges on the way."
 tags:
   - mathematics
   - linear-algebra
@@ -12,278 +12,649 @@ featured: false
 draft: false
 ---
 
+import fromTheRecipeToThePrice from "./linear-algebra-8-figures/from-the-recipe-to-the-price-moving.svg";
+import fromTheRecipeToThePriceStill from "./linear-algebra-8-figures/from-the-recipe-to-the-price.svg";
+import columnByColumn from "./linear-algebra-8-figures/column-by-column-moving.svg";
+import columnByColumnStill from "./linear-algebra-8-figures/column-by-column.svg";
+import twoTurnsAtOnce from "./linear-algebra-8-figures/two-turns-at-once-moving.svg";
+import twoTurnsAtOnceStill from "./linear-algebra-8-figures/two-turns-at-once.svg";
+import oneReflectionInTwoBases from "./linear-algebra-8-figures/one-reflection-in-two-bases-moving.svg";
+import oneReflectionInTwoBasesStill from "./linear-algebra-8-figures/one-reflection-in-two-bases.svg";
+import rowTimesColumn from "./linear-algebra-8-figures/row-times-column-moving.svg";
+import rowTimesColumnStill from "./linear-algebra-8-figures/row-times-column.svg";
+import fiveRoundTrips from "./linear-algebra-8-figures/five-round-trips-moving.svg";
+import fiveRoundTripsStill from "./linear-algebra-8-figures/five-round-trips.svg";
+import twoWaysOneResult from "./linear-algebra-8-figures/two-ways-one-result-moving.svg";
+import twoWaysOneResultStill from "./linear-algebra-8-figures/two-ways-one-result.svg";
+import aMixtureOfTheColumns from "./linear-algebra-8-figures/a-mixture-of-the-columns-moving.svg";
+import aMixtureOfTheColumnsStill from "./linear-algebra-8-figures/a-mixture-of-the-columns.svg";
+
 ## Introduction
 
-In [](post:linear-algebra-6) we saw that a linear map is determined by what it does to a basis, and that every linear map $\mathbb{F}^n \to \mathbb{F}^m$ is given by an array of scalars $A_{ij}$. In this post we do the same for linear maps between any two finite-dimensional spaces. Once bases are chosen, a linear map becomes a **matrix**, and composition of maps becomes **matrix multiplication**. This explains where the (at first sight strange) rule for multiplying matrices comes from.
+A bakery makes cakes and bread. For one cake it needs $2$ units of flour, $3$ of eggs and $1$ of butter. For a bread it needs $4$ units of flour, no eggs and $1$ of butter. There are two shops where the bakery can buy all this, and they have different prices.
 
-Throughout, all vector spaces are finite-dimensional over a field $\mathbb{F}$.
+| | flour | eggs | butter |
+|:--|:-:|:-:|:-:|
+| first shop | $1$ | $1$ | $2$ |
+| second shop | $2$ | $1$ | $1$ |
 
-## Matrices
-
-:::definition{title="Matrix"}
-For positive integers $m$ and $n$, an $m \times n$ **matrix** $A$ is a rectangular array of elements of $\mathbb{F}$ with $m$ rows and $n$ columns:
+What does a cake cost if we buy everything in the first shop? We go through the three ingredients and add up:
 
 $$
-A = \begin{pmatrix} A_{11} & \cdots & A_{1n} \\ \vdots & & \vdots \\ A_{m1} & \cdots & A_{mn} \end{pmatrix}.
+1 \cdot 2 + 1 \cdot 3 + 2 \cdot 1 = 7.
 $$
 
-The entry in row $j$ and column $k$ is $A_{jk}$. The set of all $m \times n$ matrices is $M_{m \times n}(\mathbb{F})$, and we write $M_n(\mathbb{F}) = M_{n \times n}(\mathbb{F})$.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fromTheRecipeToThePriceStill.src} />
+  <img
+    src={fromTheRecipeToThePrice.src}
+    alt="On the left are cake and bread, in the middle flour, eggs and butter, and on the right two shops. Lines with numbers connect them. For each product and each shop, the three ways light up, and the products of their numbers are added to give 7, 8, 6 and 9"
+    width="720"
+    height="352"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Every price is a sum over three ways.*
+
+In the same way we get the other three numbers, and we can write them in a table again. So out of two tables, one with recipes and one with prices, we have made a third one:
+
+$$
+\begin{pmatrix} 1 & 1 & 2 \\ 2 & 1 & 1 \end{pmatrix}
+\begin{pmatrix} 2 & 4 \\ 3 & 0 \\ 1 & 1 \end{pmatrix}
+= \begin{pmatrix} 7 & 6 \\ 8 & 9 \end{pmatrix}.
+$$
+
+This is the famous rule for multiplying matrices. Many people learn it by heart and never find out where it comes from. But here it is quite natural. The recipes are a linear map from products to ingredients, and the prices are a linear map from ingredients to money. If we do one after the other, then we get a linear map from products to money, and its matrix is the product.
+
+In this post we do the following:
+
+- We describe *every* linear map between finite-dimensional spaces by a matrix, not only maps between lists.
+- We see that the matrix depends on the bases, and that a good basis makes it simple.
+- We define the product of matrices such that it belongs to the product of linear maps. Then all its rules come for free.
+- We count ways between islands, and we find the dimension of the space $\mathcal{L}(V, W).$
+
+This is Section 3C of [[Axl24]](#axl24) and Sections 2.2 and 2.3 of [[FIS19]](#fis19). In this post, all vector spaces are finite-dimensional over the same field $\mathbb{F},$ and they are not $\{0\}.$
+
+## A Matrix For Every Linear Map
+
+In [](post:linear-algebra-6#corollary-all-maps-between-lists) we saw that each linear map $\mathbb{F}^n \to \mathbb{F}^m$ has a matrix, and that its columns are the images of $e_1, \ldots, e_n.$ What do we need for other spaces? In $V$ we need vectors that we can put into the map, and in $W$ we need a way to write down the results as columns. For both, a basis is just right.
+
+:::definition{#definition-matrix-of-a-linear-map title="Matrix of a linear map"}
+Let $T \in \mathcal{L}(V, W),$ let $v_1, \ldots, v_n$ be a basis of $V,$ and let $w_1, \ldots, w_m$ be a basis of $W.$ The *matrix of $T$* with respect to these bases is the $m \times n$ matrix $\mathcal{M}(T) = (a_{ij})$ with
+
+$$
+T(v_j) = a_{1j} w_1 + \ldots + a_{mj} w_m
+$$
+
+for $j = 1, \ldots, n.$
 :::
 
-We write $A_{j, \cdot}$ for the $j$-th row of $A$ (a $1 \times n$ matrix) and $A_{\cdot, k}$ for its $k$-th column (an $m \times 1$ matrix). We identify $\mathbb{F}^n$ with the space $M_{n \times 1}(\mathbb{F})$ of **column vectors**.
+By [](post:linear-algebra-4#proposition-unique-coordinates), the numbers $a_{1j}, \ldots, a_{mj}$ are uniquely determined. They are the coordinates of $T(v_j),$ and they stand below each other in the column $j.$ So there is only one thing to remember:
 
-## The Matrix of a Linear Map
+**The column $j$ contains the coordinates of $T(v_j).$**
 
-:::definition{title="Matrix of a linear map"}
-Let $T \in \mathcal{L}(V, W)$, let $v_1, \dots, v_n$ be a basis of $V$, and let $w_1, \dots, w_m$ be a basis of $W$. The **matrix of $T$** with respect to these bases is the $m \times n$ matrix $\mathcal{M}(T)$ whose entries are defined by
+If $T$ is an operator on $V,$ then we usually take the same basis on both sides, and we speak of the matrix of $T$ with respect to this basis.
 
-$$
-T v_k = A_{1k} w_1 + \dots + A_{mk} w_m, \qquad k = 1, \dots, n.
-$$
-
-When the bases are not clear from context, we write $\mathcal{M}\big(T, (v_1, \dots, v_n), (w_1, \dots, w_m)\big)$.
-:::
-
-In words: **the $k$-th column of $\mathcal{M}(T)$ is the list of coordinates of $Tv_k$ with respect to $w_1, \dots, w_m$.** This is the one thing to remember. A useful picture is
+:::example{#example-matrix-of-the-derivative title="The derivative as a matrix"}
+Let $D \colon \mathcal{P}_3(\mathbb{R}) \to \mathcal{P}_2(\mathbb{R})$ be the derivative, with the bases $1, x, x^2, x^3$ and $1, x, x^2.$ We have
 
 $$
-\begin{array}{c c}
-& \begin{array}{ccccc} v_1 & \cdots & v_k & \cdots & v_n \end{array} \\
-\begin{array}{c} w_1 \\ \vdots \\ w_m \end{array} &
-\left( \begin{array}{ccccc} & & A_{1k} & & \\ & & \vdots & & \\ & & A_{mk} & & \end{array} \right)
-\end{array}
+\begin{aligned}
+D(1) &= 0, & D(x) &= 1, \\
+D(x^2) &= 2x, & D(x^3) &= 3x^2.
+\end{aligned}
 $$
 
-with the domain basis along the top and the target basis down the side.
-
-By [](post:linear-algebra-6#theorem-linear-maps-are-determined-by-a-basis), $T$ is determined by the vectors $Tv_1, \dots, Tv_n$, and these are determined by the matrix. So, once the bases are fixed, the matrix determines $T$.
-
-(Friedberg, Insel and Spence write $[T]_\beta^\gamma$ for this matrix, where $\beta$ and $\gamma$ are the two bases.)
-
-:::example{title="A map between coordinate spaces"}
-Let $T : \mathbb{F}^2 \to \mathbb{F}^3$, $T(x, y) = (x + 3y,\ 2x + 5y,\ 7x + 9y)$. With respect to the standard bases, $Te_1 = (1, 2, 7)$ and $Te_2 = (3, 5, 9)$, so
+So the four columns are
 
 $$
-\mathcal{M}(T) = \begin{pmatrix} 1 & 3 \\ 2 & 5 \\ 7 & 9 \end{pmatrix}.
-$$
-
-For maps between coordinate spaces with the standard bases, this is the array $A_{ij}$ from [](post:linear-algebra-6).
-:::
-
-:::example{title="Differentiation"}
-Let $D : \mathcal{P}_3(\mathbb{R}) \to \mathcal{P}_2(\mathbb{R})$ be differentiation, with the bases $1, x, x^2, x^3$ and $1, x, x^2$. Since $D1 = 0$, $Dx = 1$, $Dx^2 = 2x$ and $Dx^3 = 3x^2$,
-
-$$
-\mathcal{M}(D) = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3 \end{pmatrix}.
+\mathcal{M}(D) = \begin{pmatrix}
+0 & 1 & 0 & 0 \\
+0 & 0 & 2 & 0 \\
+0 & 0 & 0 & 3
+\end{pmatrix}.
 $$
 :::
 
-:::example{title="The matrix depends on the bases"}
-Let $T$ be the operator on $\mathbb{F}^2$ that swaps the coordinates, $T(x, y) = (y, x)$. With respect to the standard basis (used for both domain and target),
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={columnByColumnStill.src} />
+  <img
+    src={columnByColumn.src}
+    alt="An empty matrix with three rows and four columns. The derivatives of 1, x, x squared and x cubed are calculated one after the other, and the coordinates of each result fill one column"
+    width="720"
+    height="312"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The matrix of the derivative.*
+
+An operation from analysis has become a small table of numbers. A computer that has never heard of limits can now differentiate polynomials.
+
+The next example is about the magic squares from [](post:linear-algebra-3#example-magic-squares). They form a space of dimension $3$ by [](post:linear-algebra-5#example-dimensions).
+
+:::example{#example-turning-magic-squares title="Turning magic squares"}
+If we turn a magic square clockwise by a quarter turn, then it is still magic: rows become columns, columns become rows, and the two diagonals change places. This gives us an operator $T$ on the space of magic squares, and it is linear, because the numbers only move to other places. We take the basis $E, A, B$ with
+
+$$
+\begin{gathered}
+E = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}, \\
+A = \begin{pmatrix} 0 & 1 & -1 \\ -1 & 0 & 1 \\ 1 & -1 & 0 \end{pmatrix}, \\
+B = \begin{pmatrix} -1 & 1 & 0 \\ 1 & 0 & -1 \\ 0 & -1 & 1 \end{pmatrix}.
+\end{gathered}
+$$
+
+Clearly $T(E) = E.$ If we turn $A,$ then the first column, read from the bottom to the top, becomes the first row. This is $1, -1, 0,$ the first row of $-B.$ The other rows fit as well, and so $T(A) = -B.$ In the same way we see that $T(B) = A.$ So
+
+$$
+\mathcal{M}(T) = \begin{pmatrix}
+1 & 0 & 0 \\
+0 & 0 & 1 \\
+0 & -1 & 0
+\end{pmatrix}.
+$$
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoTurnsAtOnceStill.src} />
+  <img
+    src={twoTurnsAtOnce.src}
+    alt="On the left a magic square with the numbers 1 to 9 turns clockwise by quarter turns, and the 5 stays in the middle. On the right an arrow in a plane with the axes a and b turns by the same angle"
+    width="720"
+    height="328"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A turn of nine numbers is a turn of the plane.*
+
+Look at the four numbers in the lower right corner. By [](post:linear-algebra-6#example-rotation), they are the matrix of a rotation of the plane by $-90$ degrees! So behind the magic squares there is a line that does not move, and a plane that turns. We could not see this in the nine numbers, but in the right basis it is obvious.
+
+## The Matrix Depends On The Bases
+
+A linear map has many matrices, one for each choice of bases.
+
+:::example{#example-two-matrices title="One reflection, two matrices"}
+Let $T(x, y) = (y, x)$ on $\mathbb{R}^2.$ With respect to the standard basis we have $T(e_1) = e_2$ and $T(e_2) = e_1,$ and so
 
 $$
 \mathcal{M}(T) = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.
 $$
 
-With respect to the basis $b_1 = (1, 1)$, $b_2 = (1, -1)$, we have $Tb_1 = b_1$ and $Tb_2 = (-1, 1) = -b_2$, so
+Now we take the basis $b_1 = (1, 1),$ $b_2 = (1, -1)$ from [](post:linear-algebra-4#example-two-addresses). Then $T(b_1) = b_1$ and $T(b_2) = (-1, 1) = -b_2,$ and so
 
 $$
 \mathcal{M}(T) = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
 $$
-
-The second matrix is much simpler, and it shows at a glance what $T$ does: it fixes the line through $b_1$ and reflects across it. Finding a basis in which an operator has a simple matrix is one of the main themes of the rest of the series.
 :::
 
-## Addition and Scalar Multiplication
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneReflectionInTwoBasesStill.src} />
+  <img
+    src={oneReflectionInTwoBases.src}
+    alt="The same reflection in two grids. On the left the two arrows of the standard basis change places, together with a house. On the right one arrow lies on the axis of the reflection and stays, and the other one turns around"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
 
-Matrices in $M_{m \times n}(\mathbb{F})$ are added and scaled entrywise ([](post:linear-algebra-1)). This matches the operations on linear maps.
+*Figure. The same map in two bases.*
 
-:::proposition{#proposition-the-matrix-of-a-sum-and-of-a-scalar-multiple title="The matrix of a sum and of a scalar multiple"}
-For $S, T \in \mathcal{L}(V, W)$ and $a \in \mathbb{F}$, with fixed bases,
+Both matrices describe the same map. But the second one tells us at a glance what it does: it keeps the direction $b_1$ and turns the direction $b_2$ around. So it is the reflection in the line $y = x.$ To find a basis in which the matrix is as simple as possible is one of the great questions of linear algebra. It will keep us busy in the whole third chapter.
 
-$$
-\mathcal{M}(S + T) = \mathcal{M}(S) + \mathcal{M}(T), \qquad \mathcal{M}(aT) = a\,\mathcal{M}(T).
-$$
-:::
+How the two matrices are related to each other is the topic of [](post:linear-algebra-9).
 
-:::proof
-If $Sv_k = \sum_j A_{jk} w_j$ and $Tv_k = \sum_j C_{jk} w_j$, then $(S + T)v_k = \sum_j (A_{jk} + C_{jk}) w_j$ and $(aT)v_k = \sum_j a A_{jk} w_j$.
-:::
+## Calculating With Matrices
 
-## Matrix Multiplication
+We can add linear maps and scale them, and we can add matrices and scale them. The two fit together.
 
-We now *define* the product of matrices so that it corresponds to composition of maps.
-
-:::definition{title="Matrix multiplication"}
-If $A$ is an $m \times n$ matrix and $C$ is an $n \times p$ matrix, their product $AC$ is the $m \times p$ matrix with entries
-
-$$
-(AC)_{jk} = \sum_{r = 1}^n A_{jr} C_{rk}.
-$$
-
-The product is only defined when the number of columns of $A$ equals the number of rows of $C$.
-:::
-
-So the $(j, k)$ entry of $AC$ is row $j$ of $A$ "times" column $k$ of $C$: multiply the corresponding entries and add.
-
-:::example
-$$
-\begin{pmatrix} 1 & 2 \\ 3 & 4 \\ 5 & 6 \end{pmatrix}
-\begin{pmatrix} 6 & 5 & 4 & 3 \\ 2 & 1 & 0 & -1 \end{pmatrix}
-=
-\begin{pmatrix} 10 & 7 & 4 & 1 \\ 26 & 19 & 12 & 5 \\ 42 & 31 & 20 & 9 \end{pmatrix}.
-$$
-
-For example, the $(2, 1)$ entry is $3 \cdot 6 + 4 \cdot 2 = 26$.
-:::
-
-:::theorem{#theorem-the-matrix-of-a-composition title="The matrix of a composition"}
-Let $T \in \mathcal{L}(U, V)$ and $S \in \mathcal{L}(V, W)$, and fix bases $u_1, \dots, u_p$ of $U$, $v_1, \dots, v_n$ of $V$ and $w_1, \dots, w_m$ of $W$. Then
+:::proposition{#proposition-the-matrix-of-a-sum-and-of-a-scalar-multiple title="Sums and multiples"}
+Let $S, T \in \mathcal{L}(V, W)$ and $c \in \mathbb{F}.$ With respect to fixed bases of $V$ and $W$ we have
 
 $$
-\mathcal{M}(ST) = \mathcal{M}(S)\,\mathcal{M}(T).
+\begin{aligned}
+\mathcal{M}(S + T) &= \mathcal{M}(S) + \mathcal{M}(T), \\
+\mathcal{M}(cT) &= c \, \mathcal{M}(T).
+\end{aligned}
 $$
 :::
 
 :::proof
-Let $A = \mathcal{M}(S)$ and $C = \mathcal{M}(T)$. For each $k$,
-
-$$
-(ST)u_k = S\Big( \sum_{r = 1}^n C_{rk} v_r \Big) = \sum_{r = 1}^n C_{rk}\,S v_r = \sum_{r = 1}^n C_{rk} \sum_{j = 1}^m A_{jr} w_j = \sum_{j = 1}^m \Big( \sum_{r = 1}^n A_{jr} C_{rk} \Big) w_j.
-$$
-
-So the $(j, k)$ entry of $\mathcal{M}(ST)$ is $\sum_r A_{jr} C_{rk} = (AC)_{jk}$.
+We compare the columns $j.$ The coordinates of $(S + T)(v_j) = S(v_j) + T(v_j)$ are the sums of the coordinates of $S(v_j)$ and $T(v_j)$ by [](post:linear-algebra-4#lemma-calculating-with-coordinates). In the same way, the coordinates of $(cT)(v_j) = cT(v_j)$ are $c$ times the coordinates of $T(v_j).$
 :::
 
-This explains the definition of matrix multiplication, and it gives the algebraic rules for free. Matrix multiplication is associative and distributes over addition, because composition of linear maps does ([](post:linear-algebra-6)). It is not commutative, because composition isn't:
+And what about doing one map after the other? We have three spaces $U,$ $V$ and $W,$ and two maps $T \colon U \to V$ and $S \colon V \to W.$ Let $\mathcal{M}(S) = (a_{ij})$ and $\mathcal{M}(T) = (b_{jk}).$ We follow the basis vector $u_k$ on its way. First, $T$ sends it to
 
 $$
-\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \qquad \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}.
+T(u_k) = \sum_{j=1}^n b_{jk} v_j.
 $$
 
-The matrix of the identity operator on $V$, using the same basis for domain and target, is the **identity matrix** $I_n$, with $1$'s on the diagonal and $0$'s elsewhere. Using two *different* bases, the identity operator has a different matrix. This is the change-of-basis matrix of [](post:linear-algebra-9).
+Then $S$ sends each $v_j$ to $\sum_i a_{ij} w_i.$ So the vector $w_i$ appears with the coefficient $a_{ij} b_{jk}$ for each $j,$ and together this is $\sum_j a_{ij} b_{jk}.$ This is exactly what we did in the bakery: $u_k$ is the cake, the $v_j$ are the ingredients, and $w_i$ is the money for one of the shops. We have no choice. If the product of matrices should belong to the product of maps, then it must be defined like this.
 
-## Rows and Columns
+:::definition{#definition-product title="Product of matrices"}
+Let $A = (a_{ij})$ be an $m \times n$ matrix, and let $B = (b_{jk})$ be an $n \times p$ matrix. Their *product* $AB$ is the $m \times p$ matrix whose entry in row $i$ and column $k$ is
 
-The entry formula is not the only useful way to think about matrix products. The following descriptions are often more illuminating, and they all follow directly from the formula.
+$$
+(AB)_{ik} = \sum_{j=1}^n a_{ij} b_{jk}.
+$$
+:::
 
-:::proposition{title="Products by columns and rows"}
-Let $A$ be $m \times n$ and $C$ be $n \times p$.
+Written out, this is $a_{i1} b_{1k} + a_{i2} b_{2k} + \ldots + a_{in} b_{nk}.$ So we lay the row $i$ of $A$ over the column $k$ of $B,$ multiply the numbers that lie on top of each other, and add up.
 
-1. Column $k$ of $AC$ is $A$ times column $k$ of $C$: $(AC)_{\cdot, k} = A\,C_{\cdot, k}$.
-2. Row $j$ of $AC$ is row $j$ of $A$ times $C$: $(AC)_{j, \cdot} = A_{j, \cdot}\,C$.
-3. For a column vector $c \in \mathbb{F}^n$,
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={rowTimesColumnStill.src} />
+  <img
+    src={rowTimesColumn.src}
+    alt="The matrix A stands on the left, the matrix B stands above, and the product stands where they cross. A frame marks a row of A and a column of B, the products of their entries are added, and the result appears at the crossing"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
 
-   $$
-   Ac = c_1 A_{\cdot, 1} + \dots + c_n A_{\cdot, n}.
-   $$
+*Figure. How to multiply two matrices.*
 
-   That is, $Ac$ is a linear combination of the columns of $A$, with coefficients the entries of $c$.
+For this, the rows of $A$ must be as long as the columns of $B.$ An $m \times n$ matrix can only be multiplied by an $n \times p$ matrix. The two numbers $n$ in the middle must be equal, and they disappear. For the bakery this is clear: the recipes and the prices must be about the same ingredients.
+
+:::theorem{#theorem-the-matrix-of-a-composition title="The matrix of a product"}
+Let $T \in \mathcal{L}(U, V)$ and $S \in \mathcal{L}(V, W).$ With respect to fixed bases of $U,$ $V$ and $W$ we have
+
+$$
+\mathcal{M}(ST) = \mathcal{M}(S) \, \mathcal{M}(T).
+$$
 :::
 
 :::proof
-All three follow by comparing entries. For example, in (3) the $j$-th entry of $Ac$ is $\sum_k A_{jk} c_k$, which is also the $j$-th entry of $\sum_k c_k A_{\cdot, k}$.
-:::
-
-Part (3) explains a fact from [](post:linear-algebra-7): the image of the map $x \mapsto Ax$ is the span of the columns of $A$. Its dimension is called the **column rank** of $A$. We will show in [](post:linear-algebra-11) that it equals the **row rank**, the dimension of the span of the rows.
-
-## Coordinates
-
-Matrices also act on coordinates.
-
-:::definition{title="Coordinate vector"}
-Let $v_1, \dots, v_n$ be a basis of $V$. The **coordinate vector** of $v = c_1 v_1 + \dots + c_n v_n$ is the column vector
+Let $u_1, \ldots, u_p,$ $v_1, \ldots, v_n$ and $w_1, \ldots, w_m$ be the bases, and let $\mathcal{M}(S) = (a_{ij})$ and $\mathcal{M}(T) = (b_{jk}).$ Then
 
 $$
-\mathcal{M}(v) = \begin{pmatrix} c_1 \\ \vdots \\ c_n \end{pmatrix} \in \mathbb{F}^n.
+\begin{aligned}
+(ST)(u_k) &= S\Big(\sum_{j=1}^n b_{jk} v_j\Big) \\
+&= \sum_{j=1}^n b_{jk} S(v_j) \\
+&= \sum_{j=1}^n b_{jk} \sum_{i=1}^m a_{ij} w_i \\
+&= \sum_{i=1}^m \Big(\sum_{j=1}^n a_{ij} b_{jk}\Big) w_i.
+\end{aligned}
+$$
+
+So the entry of $\mathcal{M}(ST)$ in row $i$ and column $k$ is $\sum_{j=1}^n a_{ij} b_{jk},$ and this is the entry of $\mathcal{M}(S) \, \mathcal{M}(T).$
+:::
+
+:::example{#example-second-derivative title="The second derivative"}
+Let $D$ be the derivative on $\mathcal{P}_3(\mathbb{R}),$ now as an operator with the basis $1, x, x^2, x^3$ on both sides. The matrix of $D^2$ is
+
+$$
+\begin{gathered}
+\begin{pmatrix}
+0 & 1 & 0 & 0 \\
+0 & 0 & 2 & 0 \\
+0 & 0 & 0 & 3 \\
+0 & 0 & 0 & 0
+\end{pmatrix}
+\begin{pmatrix}
+0 & 1 & 0 & 0 \\
+0 & 0 & 2 & 0 \\
+0 & 0 & 0 & 3 \\
+0 & 0 & 0 & 0
+\end{pmatrix} \\
+= \begin{pmatrix}
+0 & 0 & 2 & 0 \\
+0 & 0 & 0 & 6 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0
+\end{pmatrix}.
+\end{gathered}
+$$
+
+The last two columns say that $(x^2)'' = 2$ and $(x^3)'' = 6x.$ With every further derivative, the numbers move one diagonal up, and the fourth power is the zero matrix. Of course: after four derivatives, nothing is left of a polynomial of degree at most $3.$
+:::
+
+## Rules For Free
+
+Do we have $(AB)C = A(BC)?$ With the formula, this is a calculation with two sums and many indices. But we don't need it. We know already that this is true for linear maps, and matrices are linear maps in disguise.
+
+The matrix of the identity on $V,$ with the same basis on both sides, has the entries $1$ on the diagonal and $0$ everywhere else. It is called the *identity matrix* and is denoted by $I$ or $I_n.$
+
+:::corollary{#corollary-rules title="Rules for matrices"}
+Whenever the sums and products are defined, we have
+
+$$
+\begin{aligned}
+(AB)C &= A(BC), \\
+(A + B)C &= AC + BC, \\
+A(B + C) &= AB + AC, \\
+IA &= AI = A.
+\end{aligned}
 $$
 :::
 
-This is the list of coordinates from [](post:linear-algebra-4), written as a column.
+:::proof
+An $m \times n$ matrix $A$ is the matrix of the linear map $T_A \colon \mathbb{F}^n \to \mathbb{F}^m$ with respect to the standard bases, by [](post:linear-algebra-6#corollary-all-maps-between-lists). By [](#theorem-the-matrix-of-a-composition), the two sides of the first equation are the matrices of $(T_A T_B) T_C$ and $T_A (T_B T_C).$ These two maps are equal by [](post:linear-algebra-6#proposition-product). The other equations follow in the same way, together with [](#proposition-the-matrix-of-a-sum-and-of-a-scalar-multiple).
+:::
+
+But one rule does *not* hold. The order of linear maps matters, and so the order of matrices matters, too. For example,
+
+$$
+\begin{aligned}
+\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}
+\begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}
+&= \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \\
+\begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}
+\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}
+&= \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}.
+\end{aligned}
+$$
+
+There is another surprise. The square of the first matrix is $0,$ although the matrix itself is not $0.$ So from $AB = 0$ we cannot conclude that $A = 0$ or $B = 0.$
+
+The rule $(AB)C = A(BC)$ is more useful than it looks. In a computer game, a figure with a million points is turned, made smaller and turned again, and each step is a matrix. We could send every point through all the matrices. But it is much faster to multiply the matrices *first*. Then there is only one matrix left, and each point has to go through only one.
+
+## Counting Ways
+
+If we look at the bakery once more, then we see that a product of matrices adds up over all *ways* from the start to the end. This has a beautiful application.
+
+:::example{#example-islands title="Three islands"}
+There are three islands. Between the first and the second one there are two bridges, and from the third one there is one bridge to each of the other two. In the matrix $A,$ the entry $a_{ij}$ says how many bridges there are from island $j$ to island $i.$ This gives
+
+$$
+A = \begin{pmatrix}
+0 & 2 & 1 \\
+2 & 0 & 1 \\
+1 & 1 & 0
+\end{pmatrix}.
+$$
+
+In how many ways can we walk from island $k$ to island $i$ if we cross exactly two bridges? In the middle, we are on some island $j.$ There are $a_{jk}$ bridges to it and $a_{ij}$ bridges away from it, so there are $a_{ij} a_{jk}$ ways over $j.$ Together this is $\sum_j a_{ij} a_{jk},$ and this is the entry of $A^2 = AA$ in row $i$ and column $k.$ We calculate
+
+$$
+A^2 = \begin{pmatrix}
+5 & 1 & 2 \\
+1 & 5 & 2 \\
+2 & 2 & 2
+\end{pmatrix}.
+$$
+
+So there are $5$ round trips from the first island back to itself: four of them over the second island, and one over the third.
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fiveRoundTripsStill.src} />
+  <img
+    src={fiveRoundTrips.src}
+    alt="Three islands with bridges, two of them between the islands 1 and 2. A point walks from island 1 over two bridges and back to island 1. There are five different ways, and a counter counts them"
+    width="720"
+    height="316"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The entry $5$ in the matrix $A^2.$*
+
+In the same way, $A^3$ counts the ways with three bridges, and so on. Large networks are studied with ideas of this kind, only that their matrices have millions of rows.
+
+## Matrices And Coordinates
+
+Until now, matrices were a way to *write down* a linear map. But we can also calculate with them. For this we write the coordinates of a vector as a column.
+
+:::definition{#definition-coordinate-vector title="Coordinate vector"}
+Let $v_1, \ldots, v_n$ be a basis of $V,$ and let $v = c_1 v_1 + \ldots + c_n v_n.$ The *coordinate vector* of $v$ with respect to this basis is the column
+
+$$
+\mathcal{M}(v) = \begin{pmatrix} c_1 \\ \vdots \\ c_n \end{pmatrix}.
+$$
+:::
+
+A column with $n$ entries is an $n \times 1$ matrix, and so we can multiply an $m \times n$ matrix $A$ by it. The result is a column with $m$ entries. In fact, $Ax$ is nothing else than $T_A(x)$ from [](post:linear-algebra-6#example-maps-between-coordinate-spaces). From now on, we write $Ax$ for it.
 
 :::theorem{#theorem-matrices-act-on-coordinates title="Matrices act on coordinates"}
-Let $T \in \mathcal{L}(V, W)$, with bases fixed for $V$ and $W$. Then for every $v \in V$,
+Let $T \in \mathcal{L}(V, W).$ With respect to fixed bases of $V$ and $W$ we have
 
 $$
-\mathcal{M}(Tv) = \mathcal{M}(T)\,\mathcal{M}(v).
+\mathcal{M}(T(v)) = \mathcal{M}(T) \, \mathcal{M}(v)
+$$
+
+for all $v \in V.$
+:::
+
+:::proof
+Let $v = \sum_{j=1}^n c_j v_j$ and $\mathcal{M}(T) = (a_{ij}).$ Then
+
+$$
+\begin{aligned}
+T(v) &= \sum_{j=1}^n c_j T(v_j) \\
+&= \sum_{j=1}^n c_j \sum_{i=1}^m a_{ij} w_i \\
+&= \sum_{i=1}^m \Big(\sum_{j=1}^n a_{ij} c_j\Big) w_i.
+\end{aligned}
+$$
+
+So the coordinate $i$ of $T(v)$ is $\sum_{j=1}^n a_{ij} c_j,$ and this is the entry $i$ of $\mathcal{M}(T) \, \mathcal{M}(v).$
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoWaysOneResultStill.src} />
+  <img
+    src={twoWaysOneResult.src}
+    alt="A square with four corners. At the top a polynomial and its derivative, at the bottom their coordinates. A golden point goes first along the top and then down, and then first down and along the bottom. Both ways end in the same corner"
+    width="720"
+    height="306"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two ways to the coordinates of the derivative.*
+
+There are two ways to get from $v$ to the coordinates of $T(v).$ We can apply $T$ and then write down the coordinates. Or we first write down the coordinates and then multiply by the matrix. Both ways lead to the same result. For the polynomial in the picture, the second way is
+
+$$
+\begin{gathered}
+\begin{pmatrix}
+0 & 1 & 0 & 0 \\
+0 & 0 & 2 & 0 \\
+0 & 0 & 0 & 3
+\end{pmatrix}
+\begin{pmatrix} 5 \\ 1 \\ 3 \\ 2 \end{pmatrix}
+= \begin{pmatrix} 1 \\ 6 \\ 6 \end{pmatrix},
+\end{gathered}
+$$
+
+and this is $1 + 6x + 6x^2.$
+
+So after we have chosen bases, *every* question about linear maps between finite-dimensional spaces becomes a question about matrices and columns. This is why computers are so good at linear algebra.
+
+## Rows And Columns
+
+The formula for the entries is not always the best way to look at a product. Often it is better to think in whole columns or whole rows.
+
+:::proposition{#proposition-columns-and-rows title="Products by columns and rows"}
+Let $A$ be an $m \times n$ matrix, and let $B$ be an $n \times p$ matrix.
+
+1. Let $a_1, \ldots, a_n$ be the columns of $A,$ and let $x \in \mathbb{F}^n$ have the entries $x_1, \ldots, x_n.$ Then
+
+$$
+Ax = x_1 a_1 + \ldots + x_n a_n.
+$$
+
+2. The column $k$ of $AB$ is $A$ times the column $k$ of $B.$
+3. The row $i$ of $AB$ is the row $i$ of $A$ times $B.$
+:::
+
+:::proof
+1. The entry $i$ of the left-hand side is $\sum_{j=1}^n a_{ij} x_j.$ The entry $i$ of the column $a_j$ is $a_{ij},$ and so this is also the entry $i$ of the right-hand side.
+2. The entry $i$ of $A$ times the column $k$ of $B$ is $\sum_{j=1}^n a_{ij} b_{jk} = (AB)_{ik}.$
+3. The entry $k$ of the row $i$ of $A$ times $B$ is $\sum_{j=1}^n a_{ij} b_{jk} = (AB)_{ik}.$
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aMixtureOfTheColumnsStill.src} />
+  <img
+    src={aMixtureOfTheColumns.src}
+    alt="Two arrows are the columns of a matrix. They are stretched by the numbers x1 and x2 and put together, and a golden point shows the sum. The numbers change, and the point moves"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. What $Ax$ means.*
+
+The first part is the most important one. **A matrix times a column mixes the columns of the matrix**, and the column tells us how much we take of each. So we see once more that the image of $x \mapsto Ax$ is the span of the columns of $A.$ The second part says that $B$ gives us several such mixtures at the same time.
+
+We can also exchange the roles of rows and columns. In [](post:linear-algebra-2#example-symmetric-and-skew) we met the transpose of a square matrix. The same works for every matrix.
+
+:::definition{#definition-transpose title="Transpose"}
+Let $A = (a_{ij})$ be an $m \times n$ matrix. Its *transpose* $A^T$ is the $n \times m$ matrix whose entry in row $j$ and column $i$ is $a_{ij}.$
+:::
+
+So the rows of $A$ are the columns of $A^T.$ For example,
+
+$$
+\begin{pmatrix} 1 & 1 & 2 \\ 2 & 1 & 1 \end{pmatrix}^T
+= \begin{pmatrix} 1 & 2 \\ 1 & 1 \\ 2 & 1 \end{pmatrix}.
+$$
+
+:::proposition{#proposition-transpose title="Rules for the transpose"}
+Whenever the sums and products are defined, we have
+
+$$
+\begin{aligned}
+(A + B)^T &= A^T + B^T, \\
+(cA)^T &= cA^T, \\
+(AB)^T &= B^T A^T.
+\end{aligned}
 $$
 :::
 
 :::proof
-Write $v = \sum_k c_k v_k$ and $A = \mathcal{M}(T)$. Then
+The first two equations are clear. For the third one, the entry of $(AB)^T$ in row $k$ and column $i$ is
 
 $$
-Tv = \sum_k c_k\,T v_k = \sum_k c_k \sum_j A_{jk} w_j = \sum_j \Big( \sum_k A_{jk} c_k \Big) w_j,
+\begin{aligned}
+(AB)_{ik} &= \sum_{j=1}^n a_{ij} b_{jk} \\
+&= \sum_{j=1}^n b_{jk} a_{ij}.
+\end{aligned}
 $$
 
-so the $j$-th coordinate of $Tv$ is $\sum_k A_{jk} c_k$, which is the $j$-th entry of $A\,\mathcal{M}(v)$.
+Here $b_{jk}$ is the entry of $B^T$ in row $k$ and column $j,$ and $a_{ij}$ is the entry of $A^T$ in row $j$ and column $i.$ So this is the entry of $B^T A^T$ in row $k$ and column $i.$
 :::
 
-![A commutative square: T maps V to W along the top, the coordinate maps go down to F^n and F^m, and multiplication by M(T) maps F^n to F^m along the bottom](./linear-algebra-8-figures/matrix-square.svg)
+Note that the order changes! What this means for linear maps, we will see in [](post:linear-algebra-11).
 
-*Figure. Taking coordinates turns $T$ into multiplication by its matrix. Going right then down gives the same result as going down then right.*
+## How Many Linear Maps Are There?
 
-:::example
-With $T(x, y) = (x + 3y,\ 2x + 5y,\ 7x + 9y)$ as above and $v = (2, -1)$,
+After we have fixed the bases, each linear map has a matrix. Does each matrix also belong to a linear map? Yes, and to only one.
 
-$$
-\begin{pmatrix} 1 & 3 \\ 2 & 5 \\ 7 & 9 \end{pmatrix} \begin{pmatrix} 2 \\ -1 \end{pmatrix} = \begin{pmatrix} -1 \\ -1 \\ 5 \end{pmatrix},
-$$
-
-and indeed $T(2, -1) = (2 - 3,\ 4 - 5,\ 14 - 9) = (-1, -1, 5)$.
-:::
-
-So, once bases are chosen, *every* question about a linear map between finite-dimensional spaces becomes a question about a matrix acting on column vectors. The price is that the answer may depend on the choice of bases, and part of the art of linear algebra is choosing them well.
-
-## The Dimension of $\mathcal{L}(V, W)$
-
-:::theorem{title="Linear maps and matrices"}
-Let $\dim V = n$ and $\dim W = m$, and fix bases of $V$ and $W$. Then
+:::theorem{#theorem-linear-maps-and-matrices title="Linear maps and matrices"}
+Let $\dim V = n$ and $\dim W = m,$ and let bases of $V$ and $W$ be fixed. Then the map
 
 $$
-\mathcal{M} : \mathcal{L}(V, W) \to M_{m \times n}(\mathbb{F}), \qquad T \mapsto \mathcal{M}(T),
+\begin{gathered}
+\mathcal{M} \colon \mathcal{L}(V, W) \to M_{m \times n}(\mathbb{F}), \\
+T \mapsto \mathcal{M}(T)
+\end{gathered}
 $$
 
-is a linear bijection. In particular, $\dim \mathcal{L}(V, W) = mn = (\dim V)(\dim W)$.
+is linear, injective and surjective. In particular,
+
+$$
+\dim \mathcal{L}(V, W) = mn.
+$$
 :::
 
 :::proof
-$\mathcal{M}$ is linear by the [proposition on sums and scalar multiples](#proposition-the-matrix-of-a-sum-and-of-a-scalar-multiple).
+The map is linear by [](#proposition-the-matrix-of-a-sum-and-of-a-scalar-multiple). Let $(a_{ij})$ be any $m \times n$ matrix, and let $v_1, \ldots, v_n$ and $w_1, \ldots, w_m$ be the bases. By [](post:linear-algebra-6#theorem-linear-maps-are-determined-by-a-basis), there is exactly one linear map $T$ with
 
-It is injective: if $\mathcal{M}(T) = 0$, then $Tv_k = 0$ for every basis vector $v_k$, so $T = 0$.
+$$
+T(v_j) = a_{1j} w_1 + \ldots + a_{mj} w_m
+$$
 
-It is surjective: given any $m \times n$ matrix $A$, [](post:linear-algebra-6) gives a linear map $T$ with $Tv_k = \sum_j A_{jk} w_j$ for each $k$, and then $\mathcal{M}(T) = A$.
+for all $j.$ This says that there is exactly one $T$ with $\mathcal{M}(T) = (a_{ij}).$ So $\mathcal{M}$ is injective and surjective.
 
-Finally, a linear bijection sends a basis to a basis (the image of a basis under a linear bijection is independent and spanning), so $\dim \mathcal{L}(V, W) = \dim M_{m \times n}(\mathbb{F}) = mn$.
+*The dimension.* For all $i$ and $j,$ let $T_{ij}$ be the linear map with $\mathcal{M}(T_{ij}) = E_{ij},$ where $E_{ij}$ are the matrices from [](post:linear-algebra-4#example-standard-bases). We show that these $mn$ maps form a basis of $\mathcal{L}(V, W).$ Let $T \in \mathcal{L}(V, W).$ Since $\mathcal{M}$ is linear and injective,
+
+$$
+T = \sum_{i,j} c_{ij} T_{ij}
+$$
+
+holds if and only if $\mathcal{M}(T) = \sum_{i,j} c_{ij} E_{ij}.$ The matrices $E_{ij}$ form a basis, and so there is exactly one choice of the $c_{ij}.$ By [](post:linear-algebra-4#proposition-unique-coordinates), the $T_{ij}$ form a basis of $\mathcal{L}(V, W).$
 :::
 
-In [](post:linear-algebra-9) we will call a linear bijection an **isomorphism**, and this theorem says $\mathcal{L}(V, W) \cong M_{m \times n}(\mathbb{F})$. Combined with the [theorem on compositions](#theorem-the-matrix-of-a-composition), it also says that $\mathcal{L}(V) \cong M_n(\mathbb{F})$ as algebras: addition, scalar multiplication *and* composition correspond to the matrix operations.
+For example, the operators on a space of dimension $3$ form a space of dimension $9.$ So if $T$ is such an operator, then the ten maps $I, T, T^2, \ldots, T^9$ must be linearly dependent. This means that every operator satisfies an equation such as $T^3 - 2T + I = 0.$ In [](post:linear-algebra-14) this small remark will grow into a powerful tool.
 
-## The Transpose
+## Summary
 
-One more operation on matrices will be important later, especially in [](post:linear-algebra-11) on duality.
+- After we have chosen bases of $V$ and $W,$ every linear map $T \colon V \to W$ has a matrix. Its column $j$ contains the coordinates of $T(v_j).$
+- The matrix depends on the bases. In a good basis it is simple.
+- The product of matrices is defined such that $\mathcal{M}(ST) = \mathcal{M}(S) \, \mathcal{M}(T).$ The entry in row $i$ and column $k$ is the row $i$ of the first matrix times the column $k$ of the second one.
+- So $(AB)C = A(BC),$ but in general $AB \neq BA.$
+- Matrices act on coordinates: $\mathcal{M}(T(v)) = \mathcal{M}(T) \, \mathcal{M}(v).$
+- $Ax$ is a mixture of the columns of $A.$
+- $\dim \mathcal{L}(V, W) = \dim V \cdot \dim W.$
 
-:::definition{title="Transpose"}
-The **transpose** of an $m \times n$ matrix $A$ is the $n \times m$ matrix $A^{T}$ with $(A^{T})_{jk} = A_{kj}$. Its rows are the columns of $A$, and vice versa.
-:::
+## Outlook
 
-:::proposition{title="Properties of the transpose"}
-$(A + C)^{T} = A^{T} + C^{T}$, $(aA)^{T} = aA^{T}$, and, when the product is defined, $(AC)^{T} = C^{T} A^{T}$.
-:::
-
-The first two are immediate. The third is Exercise 6. Notice that the order of the factors is reversed.
-
-## What's Next
-
-In [](post:linear-algebra-9) we study **invertible** linear maps and **isomorphisms**, prove that every $n$-dimensional space is isomorphic to $\mathbb{F}^n$, and work out how the matrix of a map changes when we change bases. This leads to the notion of **similar** matrices.
+The space $\mathcal{L}(V, W)$ and the space of matrices are different sets, but we can calculate in one of them as in the other. The same is true for $\mathcal{P}_2(\mathbb{F})$ and $\mathbb{F}^3.$ When are two vector spaces "the same"? In [](post:linear-algebra-9) we make this precise, and the answer is surprisingly short. After that, we find out what happens to a matrix when we change the basis.
 
 ## Exercises
 
-1. Find the matrix of $D : \mathcal{P}_3(\mathbb{R}) \to \mathcal{P}_3(\mathbb{R})$ with respect to the basis $1, x, x^2, x^3$, and with respect to the basis $1, (x - 1), (x - 1)^2, (x - 1)^3$. What do you notice?
-2. Find the matrix of $T : \mathcal{P}_2(\mathbb{R}) \to \mathbb{R}^3$, $Tp = (p(0), p(1), p(2))$, with respect to the standard bases.
-3. Let $R_\theta$ be rotation of $\mathbb{R}^2$ by the angle $\theta$. Find $\mathcal{M}(R_\theta)$ with respect to the standard basis. Use $R_\alpha R_\beta = R_{\alpha + \beta}$ to derive the addition formulas for $\sin$ and $\cos$.
-4. Suppose $T \in \mathcal{L}(V, W)$ has rank $r$. Show that there are bases of $V$ and $W$ with respect to which $\mathcal{M}(T)$ has $1$ in the entries $(1, 1), \dots, (r, r)$ and $0$ everywhere else. *Hint:* use the proof of rank–nullity.
-5. Prove that matrix multiplication is associative using linear maps, without writing out any sums.
-6. Prove that $(AC)^{T} = C^{T} A^{T}$.
-7. Find $2 \times 2$ matrices $A$ and $C$ with $AC = 0$ but $CA \neq 0$.
-8. Show that the matrices $A \in M_2(\mathbb{F})$ that commute with every matrix in $M_2(\mathbb{F})$ are exactly the scalar multiples of $I_2$. *Hint:* test against the matrices $E_{ij}$.
+:::exercise
+Let
+
+$$
+A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \\ 3 & -1 \end{pmatrix}, \quad
+B = \begin{pmatrix} 2 & 0 & 1 \\ 1 & 1 & 0 \end{pmatrix}.
+$$
+
+Calculate $AB$ and $BA.$ How large are they?
+:::
+
+:::exercise
+Find the matrix of $T \colon \mathcal{P}_2(\mathbb{R}) \to \mathbb{R}^3$ with $T(p) = (p(0), p(1), p(2))$ with respect to the bases $1, x, x^2$ and $e_1, e_2, e_3.$
+:::
+
+:::exercise
+Find the matrix of the derivative on $\mathcal{P}_3(\mathbb{R})$ with respect to the basis $1, x - 1, (x - 1)^2, (x - 1)^3.$ What do you notice?
+:::
+
+:::exercise
+Let $T \in \mathcal{L}(V, W)$ have the rank $r.$ Show that there are bases of $V$ and $W$ such that $\mathcal{M}(T)$ has the entry $1$ in the places $(1, 1), \ldots, (r, r)$ and $0$ everywhere else. (*Hint:* look at the proof of [](post:linear-algebra-7#theorem-rank-nullity-theorem).)
+:::
+
+:::exercise
+Find the matrix of the reflection in the first axis with respect to the basis $b_1 = (1, 1),$ $b_2 = (1, -1).$ Compare it with [](#example-two-matrices). What do you notice?
+:::
+
+:::exercise
+Let $T$ be the operator that turns magic squares, as in [](#example-turning-magic-squares). Calculate $\mathcal{M}(T)^2$ and $\mathcal{M}(T)^4.$ What do they mean? Then find the matrix of the reflection that exchanges the left and the right column.
+:::
+
+:::exercise
+Let
+
+$$
+A = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}.
+$$
+
+Calculate $A^2, A^3, A^4$ and $A^5.$ Which numbers do you see? Prove it by induction. Then use $A^{m+n} = A^m A^n$ to find a formula for $F_{m+n}.$
+:::
+
+:::exercise
+How many ways with exactly three bridges are there from the first island to the second one in [](#example-islands)?
+:::
+
+:::exercise
+Find a real matrix $A \in M_2(\mathbb{R})$ with $A^2 = -I.$ (*Hint:* think of a rotation.) Is there a matrix $A \in M_2(\mathbb{R})$ with $A \neq I$ and $A^3 = I?$
+:::
+
+:::exercise
+Find $2 \times 2$ matrices $A$ and $B$ with $AB = 0$ and $BA \neq 0.$
+:::
+
+:::exercise
+Let $A \in M_2(\mathbb{F})$ with $AB = BA$ for all $B \in M_2(\mathbb{F}).$ Show that $A = cI$ for some $c \in \mathbb{F}.$ (*Hint:* take $B = E_{12}$ and $B = E_{21}.$)
+:::
+
+## References
+
+- <span id="axl24">[Axl24]</span> S. Axler, *Linear Algebra Done Right*, 4th edition, Springer, 2024.
+- <span id="fis19">[FIS19]</span> S. H. Friedberg, A. J. Insel and L. E. Spence, *Linear Algebra*, 5th edition, Pearson, 2019.
