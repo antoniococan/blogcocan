@@ -42,7 +42,8 @@ std::transform(toSell.begin(), toSell.end(), std::back_inserter(names),
 In modern C++, it can look like this:
 
 ```cpp
-auto names {loot | std::views::filter(isValuable) | std::views::transform(&Item::name)};
+auto names {loot | std::views::filter(isValuable)
+                 | std::views::transform(&Item::name)};
 ```
 
 Now the program reads like the sentence. In this article, we see how this works.
@@ -525,7 +526,8 @@ int main()
     // The three most expensive things
     std::ranges::sort(loot, std::ranges::greater {}, &Item::price);
     std::println("The best three:");
-    for (const auto &[index, item] : loot | std::views::take(3) | std::views::enumerate)
+    for (const auto &[index, item] : loot | std::views::take(3)
+                                          | std::views::enumerate)
     {
         std::println("  {}. {:<12}{:>4}", index + 1, item.name, item.price);
     }
@@ -603,7 +605,7 @@ In this article, we learned how to work with whole ranges:
 
 ## Outlook
 
-For two chapters, one question has been waiting for an answer. `std::vector<int>`, `std::vector<std::string>`, `std::vector<Enemy>`: how can one vector contain everything? And how can `std::ranges::sort` sort things that nobody knew when it was written? The answer is a kind of stencil for functions and classes. In the next part, we write our own *templates*, and with them, we finish the chapter about the standard library.
+For two chapters, one question has been waiting for an answer. `std::vector<int>`, `std::vector<std::string>`, `std::vector<Enemy>`: how can one vector contain everything? And how can `std::ranges::sort` sort things that nobody knew when it was written? The answer is a kind of stencil for functions and classes. In [](post:cpp-28), we write our own *templates*, and with them, we finish the chapter about the standard library.
 
 ## Exercises
 

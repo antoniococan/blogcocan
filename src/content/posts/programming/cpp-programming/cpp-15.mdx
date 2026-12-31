@@ -164,7 +164,8 @@ struct Enemy
 
 void print(const Enemy &enemy)
 {
-    std::println("{:<8} health {:>3}   armour {:>3}", enemy.name, enemy.health, enemy.armour);
+    std::println("{:<8} health {:>3}   armour {:>3}",
+                 enemy.name, enemy.health, enemy.armour);
 }
 
 void hit(Enemy &enemy, int roll, int damage)
@@ -528,7 +529,8 @@ void fightOneRound(Game &game)
     if (game.hero.health <= 0 || game.dragon.health <= 0)
     {
         game.state = GameState::GameOver;
-        std::println("Game over. {} wins.", game.hero.health > 0 ? "The hero" : "The dragon");
+        std::println("Game over. {} wins.",
+                     game.hero.health > 0 ? "The hero" : "The dragon");
     }
 }
 

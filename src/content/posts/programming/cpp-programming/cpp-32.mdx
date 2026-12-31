@@ -327,7 +327,7 @@ It's also a good idea to write a *version number* into the first line. In a year
 
 One danger is left, and it's a nasty one. We want to save, and `std::ofstream` opens the file. At this moment, the old saved game is already deleted. And now the battery is empty! The old game is gone, and the new one isn't there yet.
 
-We know the solution from Part 30: *first do what can fail, and only then change the rest.* So we write the new game into a *second* file. Only when it's completely finished, we give it the right name:
+We know the solution from [](post:cpp-30): *first do what can fail, and only then change the rest.* So we write the new game into a *second* file. Only when it's completely finished, we give it the right name:
 
 ```cpp
 const fs::path temporary {path.string() + ".tmp"};
@@ -489,7 +489,8 @@ SavedGame load(const fs::path &path)
         }
         catch (const std::runtime_error &error)
         {
-            throw std::runtime_error {std::format("line {}: {}", number, error.what())};
+            throw std::runtime_error {
+                std::format("line {}: {}", number, error.what())};
         }
     }
 

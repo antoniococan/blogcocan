@@ -11,6 +11,8 @@ featured: false
 draft: false
 ---
 
+import theSameRoomTwice from "./cpp-14-figures/the-same-room-twice-moving.svg";
+import theSameRoomTwiceStill from "./cpp-14-figures/the-same-room-twice.svg";
 import howAVectorGrows from "./cpp-14-figures/how-a-vector-grows-moving.svg";
 import howAVectorGrowsStill from "./cpp-14-figures/how-a-vector-grows.svg";
 import aMemoryLeak from "./cpp-14-figures/a-memory-leak-moving.svg";
@@ -210,6 +212,18 @@ delete target; // the same room again!
 ```
 
 Both papers lead to the same room, but it was only rented once. Often the program is stopped with a message such as `double free detected`. If we are unlucky, somebody else has rented the room in the meantime, and we throw *him* out.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theSameRoomTwiceStill.src} />
+  <img
+    src={theSameRoomTwice.src}
+    alt="Two papers, enemy and target, lead to the room 201, in which a goblin lives. After delete enemy the room is free, and a slime moves in. Then delete target makes the room free again, and the slime has to go"
+    width={theSameRoomTwice.width}
+    height={theSameRoomTwice.height}
+  />
+</picture>
+
+*Figure. The slime had paid its rent.*
 
 ### A Guard Against All Three
 

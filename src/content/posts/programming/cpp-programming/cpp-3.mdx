@@ -3,7 +3,7 @@ title: "C++ Programming - 3"
 subtitle: "Variables and Data Types"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-08T21:50:00+02:00
-modDatetime: 2026-12-31T00:45:00+02:00
+modDatetime: 2026-12-31T21:23:00+02:00
 description: "Basic data types in C++."
 tags:
   - programming
@@ -12,6 +12,8 @@ featured: false
 draft: false
 ---
 
+import oneCoinLessThanNothing from "./cpp-3-figures/one-coin-less-than-nothing-moving.svg";
+import oneCoinLessThanNothingStill from "./cpp-3-figures/one-coin-less-than-nothing.svg";
 import stopsAtTheSpace from "./cpp-3-figures/stops-at-the-space-moving.svg";
 import stopsAtTheSpaceStill from "./cpp-3-figures/stops-at-the-space.svg";
 import theBoxIsFull from "./cpp-3-figures/the-box-is-full-moving.svg";
@@ -163,7 +165,21 @@ This is a bit more than two billion. That is enough for the age of a person, but
 
 *Figure. Nobody knows what comes after the largest number.*
 
-There is also the type `unsigned int`, which has no negative numbers. It looks like a good choice for things that are never negative, such as gold. But it has a trap: if we take 1 away from 0, the result isn't -1 but 4294967295. Suddenly the poorest hero is the richest one. So we take `int` for ordinary numbers, even if they are never negative.
+There is also the type `unsigned int`, which has no negative numbers. It looks like a good choice for things that are never negative, such as gold. But it has a trap: if we take 1 away from 0, the result isn't -1 but 4294967295. Suddenly the poorest hero is the richest one.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneCoinLessThanNothingStill.src} />
+  <img
+    src={oneCoinLessThanNothing.src}
+    alt="A purse of the type unsigned int contains 2 coins. A rat steals one coin after the other, and the number becomes 1 and then 0. When the rat comes again, the number becomes 4294967295"
+    width={oneCoinLessThanNothing.width}
+    height={oneCoinLessThanNothing.height}
+  />
+</picture>
+
+*Figure. A rat comes once too often.*
+
+So we take `int` for ordinary numbers, even if they are never negative.
 
 ### Decimals (double)
 
@@ -318,7 +334,7 @@ std::getline(std::cin, name);
 
 If a `>>` came before it, there is a small trap. The `>>` takes the number but leaves the Enter key behind, and then `std::getline` thinks that the line is already over and gives us an empty text. In this case we write `std::getline(std::cin >> std::ws, name);`. The `std::ws` first throws away all spaces and line ends that are still waiting.
 
-And what if somebody types `nineteen` instead of `19`? Then reading fails, and `age` is `0`. Later in this series we will learn how to notice this and ask again.
+And what if somebody types `nineteen` instead of `19`? Then reading fails, and `age` is `0`. In [](post:cpp-30) we will learn how to notice this and ask again.
 
 ## Putting Everything Together
 

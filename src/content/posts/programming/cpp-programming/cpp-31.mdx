@@ -38,7 +38,7 @@ In [](post:cpp-30) we learned how to deal with problems that come from outside. 
 
 Some bugs are found by themselves, if we let our tools help us:
 
-- **The compiler** finds typing errors and wrong types. With `-Wall -Wextra -Wpedantic` it also warns us about many things that look suspicious. Take every warning seriously!
+- **The compiler** finds typing errors and wrong types. With `-Wall -Wextra -Wpedantic -Wshadow` it also warns us about many things that look suspicious. Take every warning seriously!
 - **The sanitizers** find forbidden things while the program is running. We know the address sanitizer from [](post:cpp-13). It has a brother that looks for other kinds of undefined behaviour, for example numbers that become too large.
 - **Our tests** find everything else: a program that runs without any complaint and still gives the wrong answer.
 
@@ -258,7 +258,7 @@ But isn't this the same as an exception? No:
 - An **exception** is for something that can really happen, even in a perfect program: the player types nonsense, the disk is full.
 - An **assert** is for something that can *never* happen if our program is right. If it does happen, we have made a mistake, and nobody should catch it. We should repair it.
 
-And there is one more difference. In Part 29 we saw the option `-DNDEBUG` in the build type `Release`. It switches off all the `assert`s, so that the finished program doesn't lose any time.
+And there is one more difference. In [](post:cpp-29) we saw the option `-DNDEBUG` in the build type `Release`. It switches off all the `assert`s, so that the finished program doesn't lose any time.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={aGuardWhileWeBuildStill.src} />
@@ -280,7 +280,7 @@ After each change, we start our game and try whether it still works. But we can'
 
 A *test* is a small program that calls one of our functions and compares the result with what we expect. We could write it with a few `if`s. But there are libraries that make it more comfortable. One of them is [doctest](https://github.com/doctest/doctest), and thanks to CMake, we only need a few lines to get it.
 
-We take the dragon game from Part 29 and add a folder `tests`. At the end of the recipe we write:
+We take the dragon game from [](post:cpp-29) and add a folder `tests`. At the end of the recipe we write:
 
 ```cmake file="CMakeLists.txt"
 # The tests
@@ -493,7 +493,7 @@ In this article, we learned how to find mistakes and keep them away:
 
 ## Outlook
 
-Our game now has rules that are tested and errors that are caught. But when we close it, everything is forgotten: the gold, the level, the name of the hero. In the next part, we write to *files* and read from them. We save the game, load it again, and are prepared for somebody who has changed the file in the meantime.
+Our game now has rules that are tested and errors that are caught. But when we close it, everything is forgotten: the gold, the level, the name of the hero. In [](post:cpp-32), we write to *files* and read from them. We save the game, load it again, and are prepared for somebody who has changed the file in the meantime.
 
 ## Exercises
 
@@ -533,7 +533,7 @@ int aboveAverage(const std::vector<int> &scores)
 :::
 
 :::exercise
-Write tests for the function `toNumber` from Part 30. Which texts do you try? Think of the borders, of empty texts, and of very large numbers.
+Write tests for the function `toNumber` from [](post:cpp-30). Which texts do you try? Think of the borders, of empty texts, and of very large numbers.
 :::
 
 :::exercise

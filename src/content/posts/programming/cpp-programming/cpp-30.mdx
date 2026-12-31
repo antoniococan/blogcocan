@@ -56,7 +56,7 @@ int readHealth(const std::string &typed); // -1 means: this wasn't a number
 
 This has been done for many years, and it causes trouble again and again:
 
-- **We can forget it.** Nobody forces us to check for `-1`. Then the hero has a health of -1, and the program fails much later, in a completely different place.
+- **We can forget it.** Nobody forces us to check for `-1`. Then the hero has a health of -1, and the program fails much later, in a completely different place. (If we write `[[nodiscard]]` in front of a function, the compiler warns us when somebody throws the result away. But it can't know whether we have looked at it properly.)
 - **There isn't always a special value.** What if we read a temperature? There, -1 is quite normal.
 - **It doesn't say why.** Was it not a number, or was it too large?
 
@@ -438,7 +438,7 @@ The hero starts with 42.
 
 *Figure. The question is repeated until the answer is right.*
 
-`toNumber` knows how to recognise a number, and `readNumber` knows what to do if there isn't one. Each of them does only its own job.
+`toNumber` knows how to recognize a number, and `readNumber` knows what to do if there isn't one. Each of them does only its own job.
 
 What if a number has 20 digits? Then it doesn't fit into an `int`, and `std::stoi` itself throws a `std::out_of_range`. So our second `catch` deals with it at no extra cost.
 
@@ -614,7 +614,7 @@ Now we have several tools. How do we choose?
 
 Exceptions are for what is *exceptional*. If nothing is thrown, they cost almost nothing. But throwing one is slow, and for the reader it's a jump to a place that he doesn't see. So we don't use them for things that happen in every round of the game.
 
-And the last line? If we use an index that can never be right, no `catch` in the world will help us. How we find such mistakes is the topic of the next part.
+And the last line? If we use an index that can never be right, no `catch` in the world will help us. How we find such mistakes is the topic of [](post:cpp-31).
 
 ## First What Can Fail
 
@@ -867,7 +867,7 @@ In this article, we learned how to deal with errors:
 
 ## Outlook
 
-Now our program can deal with everything that comes from outside. But what about the mistakes that we make ourselves? A loop that runs once too often, a wrong sign, a forgotten case? In the next part, we learn how to stop a program in the middle and look at its variables. And we write small programs that test our program, so that a mistake that we have repaired once never comes back.
+Now our program can deal with everything that comes from outside. But what about the mistakes that we make ourselves? A loop that runs once too often, a wrong sign, a forgotten case? In [](post:cpp-31), we learn how to stop a program in the middle and look at its variables. And we write small programs that test our program, so that a mistake that we have repaired once never comes back.
 
 ## Exercises
 

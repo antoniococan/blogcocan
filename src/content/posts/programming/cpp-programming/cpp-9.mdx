@@ -165,7 +165,7 @@ g++ -std=c++23 -Wall -Wextra -Wpedantic -c dice.cpp
 g++ -o main main.o dice.o
 ```
 
-If we now change `dice.cpp`, we only repeat the second and the third line. For our small game this makes no difference. But for a large program, it's the difference between seconds and an hour. Of course nobody types all this by hand. Later we will meet *CMake*, a tool that does it for us.
+If we now change `dice.cpp`, we only repeat the second and the third line. For our small game this makes no difference. But for a large program, it's the difference between seconds and an hour. Of course nobody types all this by hand. In [](post:cpp-29) we will meet *CMake*, a tool that does it for us.
 
 ## Included Twice
 
@@ -536,7 +536,8 @@ int main()
         heroHealth = battle::healthAfter(heroHealth, damage);
     }
 
-    std::println("{}", heroHealth > 0 ? "The dragon is defeated!" : "The dragon wins.");
+    std::println("{}",
+                 heroHealth > 0 ? "The dragon is defeated!" : "The dragon wins.");
 
     return 0;
 }

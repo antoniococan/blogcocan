@@ -11,6 +11,8 @@ featured: false
 draft: false
 ---
 
+import oneHeadLessTwoHeadsMore from "./cpp-6-figures/one-head-less-two-heads-more-moving.svg";
+import oneHeadLessTwoHeadsMoreStill from "./cpp-6-figures/one-head-less-two-heads-more.svg";
 import tenRooms from "./cpp-6-figures/ten-rooms-moving.svg";
 import tenRoomsStill from "./cpp-6-figures/ten-rooms.svg";
 import roundAndRound from "./cpp-6-figures/round-and-round-moving.svg";
@@ -101,6 +103,30 @@ One run through the block is called an *iteration*. The condition is checked *be
 What happens if we forget the line `--n;`? Then `n` is always `3`, the condition is always true, and the program prints `3` for ever. This is called an *infinite loop*.
 
 It happens to everybody. You can stop the program in the terminal with **Ctrl + C**.
+
+Sometimes the condition does change, but in the wrong direction. In an old story, a hero fights against the *hydra*, a monster with many heads. For each head that he cuts off, two new ones grow:
+
+```cpp
+int heads {3};
+
+while (heads > 0)
+{
+    --heads;    // cut one off
+    heads += 2; // and two new ones grow
+}
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneHeadLessTwoHeadsMoreStill.src} />
+  <img
+    src={oneHeadLessTwoHeadsMore.src}
+    alt="A hydra with 3 heads. A sword cuts off one head, and two new ones grow, so there are 4, then 5, then 6"
+    width={oneHeadLessTwoHeadsMore.width}
+    height={oneHeadLessTwoHeadsMore.height}
+  />
+</picture>
+
+*Figure. The more he fights, the longer it takes.*
 
 A game loop is meant to run for a long time. But even there we need a way out, for example a variable `isRunning` that becomes `false` when the player closes the window.
 
@@ -262,7 +288,7 @@ You open door 2. It creaks.
 
 Here the condition is checked *after* each round. Note the semicolon at the very end.
 
-> ⚠️ This program has a weakness. If somebody types `two`, reading fails, and all further attempts fail too, so the loop never ends. We will learn how to deal with wrong input later in this series.
+> ⚠️ This program has a weakness. If somebody types `two`, reading fails, and all further attempts fail too, so the loop never ends. We will learn how to deal with wrong input in [](post:cpp-30).
 
 ## Leaving Early: break And continue
 
