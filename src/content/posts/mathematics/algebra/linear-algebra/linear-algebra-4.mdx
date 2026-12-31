@@ -3,7 +3,7 @@ title: "Linear Algebra - 4"
 subtitle: "Bases"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-20T23:05:00+02:00
-modDatetime: 2026-12-31T02:45:00+02:00
+modDatetime: 2026-12-31T03:20:00+02:00
 description: "Not too many vectors and not too few: bases and coordinates, how a good basis makes a problem easy, and two ways to find one."
 tags:
   - mathematics
@@ -115,7 +115,9 @@ with $a_1, \ldots, a_n \in \mathbb{F}$ in exactly one way.
 :::
 
 :::proof
-That every $v \in V$ can be written in at least one way means that the list spans $V.$ If the list spans $V,$ then by [](post:linear-algebra-3#proposition-unique-representation) every $v \in V$ can be written in only one way if and only if the list is linearly independent.
+$(\Rightarrow)$ Assume that the list is a basis. Since it spans $V,$ every $v \in V$ can be written in at least one way. Since it is linearly independent, there is only one way by [](post:linear-algebra-3#proposition-unique-representation).
+
+$(\Leftarrow)$ Assume that every $v \in V$ can be written in exactly one way. Then the list spans $V,$ and by [](post:linear-algebra-3#proposition-unique-representation) it is linearly independent.
 :::
 
 :::definition{#definition-coordinates title="Coordinates"}
@@ -410,13 +412,13 @@ Let $v_1, \ldots, v_n$ be a list in $V.$ The following are equivalent.
 :::
 
 :::proof
-*1 implies 2.* Let $v \in V.$ Since the list spans $V,$ we have $v \in \operatorname{span}(v_1, \ldots, v_n).$ By part 3 of [](post:linear-algebra-3#lemma-shorter-and-longer), the list $v_1, \ldots, v_n, v$ is linearly dependent.
+$(1 \Rightarrow 2)$ Let $v \in V.$ Since the list spans $V,$ we have $v \in \operatorname{span}(v_1, \ldots, v_n).$ By part 3 of [](post:linear-algebra-3#lemma-shorter-and-longer), the list $v_1, \ldots, v_n, v$ is linearly dependent.
 
-*2 implies 1.* Let $v \in V.$ The list $v_1, \ldots, v_n$ is linearly independent and $v_1, \ldots, v_n, v$ is not. By the same lemma, $v \in \operatorname{span}(v_1, \ldots, v_n).$ So the list spans $V.$
+$(2 \Rightarrow 1)$ Let $v \in V.$ The list $v_1, \ldots, v_n$ is linearly independent and $v_1, \ldots, v_n, v$ is not. By the same lemma, $v \in \operatorname{span}(v_1, \ldots, v_n).$ So the list spans $V.$
 
-*1 implies 3.* Assume that we remove $v_k$ and the other vectors still span $V.$ Then $v_k$ is a linear combination of the others. So we can write $v_k$ in two ways, once in this way and once as $1 v_k.$ This contradicts [](#proposition-unique-coordinates).
+$(1 \Rightarrow 3)$ Assume that we remove $v_k$ and the other vectors still span $V.$ Then $v_k$ is a linear combination of the others. So we can write $v_k$ in two ways, once in this way and once as $1 v_k.$ This contradicts [](#proposition-unique-coordinates).
 
-*3 implies 1.* If the list were linearly dependent, then by [](post:linear-algebra-3#lemma-linear-dependence-lemma) we could remove a vector without changing the span. This contradicts our assumption. So the list is linearly independent.
+$(3 \Rightarrow 1)$ If the list were linearly dependent, then by [](post:linear-algebra-3#lemma-linear-dependence-lemma) we could remove a vector without changing the span. This contradicts our assumption. So the list is linearly independent.
 :::
 
 ## Every Subspace Has A Complement
@@ -434,7 +436,7 @@ is a basis of $V.$
 :::
 
 :::proof
-Assume that $V = U \oplus W.$ Let $v \in V.$ Then $v = u + w$ with $u \in U$ and $w \in W.$ Since $u$ is a linear combination of $u_1, \ldots, u_m$ and $w$ is one of $w_1, \ldots, w_n,$ the long list spans $V.$ Now let
+$(\Rightarrow)$ Assume that $V = U \oplus W.$ Let $v \in V.$ Then $v = u + w$ with $u \in U$ and $w \in W.$ Since $u$ is a linear combination of $u_1, \ldots, u_m$ and $w$ is one of $w_1, \ldots, w_n,$ the long list spans $V.$ Now let
 
 $$
 \begin{aligned}
@@ -445,7 +447,7 @@ $$
 
 The first line lies in $U$ and the second one lies in $W.$ Since the sum is direct, both are $0$ by [](post:linear-algebra-2#proposition-condition-for-a-direct-sum). The two short lists are linearly independent, and so all coefficients are $0.$
 
-Now assume that the long list is a basis of $V.$ Then every $v \in V$ is a linear combination of it, and so $v \in U + W.$ Hence $V = U + W.$ Let $0 = u + w$ with $u \in U$ and $w \in W.$ We write $u$ and $w$ as linear combinations of the two short lists. Since the long list is linearly independent, all coefficients are $0,$ and so $u = w = 0.$ By [](post:linear-algebra-2#proposition-condition-for-a-direct-sum) the sum is direct.
+$(\Leftarrow)$ Assume that the long list is a basis of $V.$ Then every $v \in V$ is a linear combination of it, and so $v \in U + W.$ Hence $V = U + W.$ Let $0 = u + w$ with $u \in U$ and $w \in W.$ We write $u$ and $w$ as linear combinations of the two short lists. Since the long list is linearly independent, all coefficients are $0,$ and so $u = w = 0.$ By [](post:linear-algebra-2#proposition-condition-for-a-direct-sum) the sum is direct.
 :::
 
 :::corollary{#corollary-complements title="Every subspace has a complement"}

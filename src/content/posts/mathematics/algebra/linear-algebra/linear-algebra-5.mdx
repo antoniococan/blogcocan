@@ -3,7 +3,7 @@ title: "Linear Algebra - 5"
 subtitle: "Dimension"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-20T23:15:00+02:00
-modDatetime: 2026-12-31T03:05:00+02:00
+modDatetime: 2026-12-31T03:20:00+02:00
 description: "One number for every space: why all bases have the same length, how to count vectors, and what a linear equation does to the dimension."
 tags:
   - mathematics
@@ -168,11 +168,11 @@ Let $\dim V = n,$ and let $v_1, \ldots, v_n$ be a list of length $n$ in $V.$ The
 :::
 
 :::proof
-A basis is linearly independent and spans $V$ by definition. So 1 implies 2 and 3.
+$(1 \Rightarrow 2)$ and $(1 \Rightarrow 3)$ A basis is linearly independent and spans $V$ by definition.
 
-*2 implies 1.* By [](post:linear-algebra-4#theorem-extension), we can extend the list to a basis. By [](#theorem-bases-have-the-same-length), this basis has length $n.$ So we have not added any vector, and the list is a basis.
+$(2 \Rightarrow 1)$ By [](post:linear-algebra-4#theorem-extension), we can extend the list to a basis. By [](#theorem-bases-have-the-same-length), this basis has length $n.$ So we have not added any vector, and the list is a basis.
 
-*3 implies 1.* By [](post:linear-algebra-4#theorem-every-spanning-list-contains-a-basis), we can remove some vectors and get a basis. This basis has length $n.$ So we have not removed any vector, and the list is a basis.
+$(3 \Rightarrow 1)$ By [](post:linear-algebra-4#theorem-every-spanning-list-contains-a-basis), we can remove some vectors and get a basis. This basis has length $n.$ So we have not removed any vector, and the list is a basis.
 :::
 
 What about the other lengths? By [](post:linear-algebra-3#theorem-length-of-independent-lists-length-of-spanning-lists), a list with more than $n$ vectors is always dependent, and a list with fewer than $n$ vectors never spans $V.$
@@ -335,7 +335,11 @@ and the two sides are equal if and only if the sum is direct.
 :::proof
 We choose a basis of each $U_j$ and put them together into one long list. Its length $d$ is the right-hand side. Its span is a subspace that contains every $U_j,$ and so the list spans $U_1 + \ldots + U_m.$ By [](post:linear-algebra-4#theorem-every-spanning-list-contains-a-basis), it contains a basis of the sum. This shows the inequality. By [](#proposition-right-length), the two sides are equal if and only if the long list is linearly independent.
 
-It remains to show that the long list is linearly independent if and only if the sum is direct. A linear combination of the long list has the form $u_1 + \ldots + u_m,$ where $u_j$ is a linear combination of the basis of $U_j.$ Moreover, $u_j = 0$ if and only if all coefficients in $u_j$ are $0.$ So the long list is linearly independent if and only if $u_1 + \ldots + u_m = 0$ with $u_j \in U_j$ is only possible for $u_1 = \ldots = u_m = 0.$ By [](post:linear-algebra-2#proposition-condition-for-a-direct-sum), this means that the sum is direct.
+It remains to show that the long list is linearly independent if and only if the sum is direct. A linear combination of the long list has the form $u_1 + \ldots + u_m,$ where $u_j$ is a linear combination of the basis of $U_j.$ Since each of the short lists is linearly independent, $u_j = 0$ is only possible if all coefficients in $u_j$ are $0.$
+
+$(\Rightarrow)$ Assume that the long list is linearly independent, and let $u_1 + \ldots + u_m = 0$ with $u_j \in U_j.$ This is a linear combination of the long list. So all coefficients are $0,$ and hence $u_1 = \ldots = u_m = 0.$ By [](post:linear-algebra-2#proposition-condition-for-a-direct-sum) the sum is direct.
+
+$(\Leftarrow)$ Assume that the sum is direct, and let a linear combination $u_1 + \ldots + u_m$ of the long list be $0.$ By [](post:linear-algebra-2#proposition-condition-for-a-direct-sum) we have $u_j = 0$ for all $j,$ and so all coefficients are $0.$ Hence the long list is linearly independent.
 :::
 
 :::corollary{#corollary-dimension-of-a-complement title="Dimension of a complement"}

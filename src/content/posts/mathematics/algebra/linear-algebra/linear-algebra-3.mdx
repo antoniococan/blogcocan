@@ -3,7 +3,7 @@ title: "Linear Algebra - 3"
 subtitle: "Span and Linear Independence"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-20T22:55:00+02:00
-modDatetime: 2026-12-31T02:45:00+02:00
+modDatetime: 2026-12-31T03:20:00+02:00
 description: "Four lamps and four buttons: what can we reach with a list of vectors, and which of them do we really need? Linear combinations, span, independence and the exchange of Steinitz."
 tags:
   - mathematics
@@ -396,8 +396,13 @@ Let $u, v \in V.$
 :::
 
 :::proof
-1. If $v = 0,$ then $1v = 0,$ and so the list is dependent. If $v \neq 0$ and $av = 0,$ then $a = 0$ by [](post:linear-algebra-1#lemma-no-torsion).
-2. If $u = cv,$ then $1u - cv = 0,$ and so the list is dependent. The same holds if $v = cu.$ Conversely, assume that the list is dependent. Then $au + bv = 0,$ where $a \neq 0$ or $b \neq 0.$ If $a \neq 0,$ then $u = -\frac{b}{a} v.$ If $b \neq 0,$ then $v = -\frac{a}{b} u.$
+1. $(\Rightarrow)$ If $v = 0,$ then $1v = 0,$ and so the list is dependent.
+
+   $(\Leftarrow)$ If $v \neq 0$ and $av = 0,$ then $a = 0$ by [](post:linear-algebra-1#lemma-no-torsion).
+
+2. $(\Rightarrow)$ If $u = cv,$ then $1u - cv = 0,$ and so the list is dependent. The same holds if $v = cu.$
+
+   $(\Leftarrow)$ Assume that the list is dependent. We show that one of the vectors is a multiple of the other. Then $au + bv = 0,$ where $a \neq 0$ or $b \neq 0.$ If $a \neq 0,$ then $u = -\frac{b}{a} v.$ If $b \neq 0,$ then $v = -\frac{a}{b} u.$
 :::
 
 But this does not work for three vectors! In $\mathbb{R}^2,$ none of the vectors $(1, 0),$ $(0, 1)$ and $(1, 1)$ is a multiple of another one. But together they are linearly dependent, because $(1, 0) + (0, 1) - (1, 1) = 0.$
@@ -428,9 +433,9 @@ Let $v_1, \ldots, v_m$ be a list in $V.$
 :::proof
 1. If a linear combination of the remaining vectors is $0,$ then we add the removed vectors with the coefficient $0.$ This is a linear combination of $v_1, \ldots, v_m$ that is $0,$ and so all coefficients are $0.$
 2. If $v_j = 0,$ then we take the coefficient $1$ for $v_j$ and $0$ for all others. If $v_i = v_j$ with $i \neq j,$ then we take $1$ for $v_i,$ $-1$ for $v_j,$ and $0$ for all others. In both cases the linear combination is $0,$ although not all coefficients are $0.$
-3. Assume that $v \in \operatorname{span}(v_1, \ldots, v_m).$ Then $v = a_1 v_1 + \ldots + a_m v_m,$ and so $a_1 v_1 + \ldots + a_m v_m - 1v = 0.$ Since $-1 \neq 0,$ the longer list is dependent.
+3. $(\Rightarrow)$ Assume that $v \in \operatorname{span}(v_1, \ldots, v_m).$ Then $v = a_1 v_1 + \ldots + a_m v_m,$ and so $a_1 v_1 + \ldots + a_m v_m - 1v = 0.$ Since $-1 \neq 0,$ the longer list is dependent.
 
-   Now assume that $v \notin \operatorname{span}(v_1, \ldots, v_m),$ and let $a_1 v_1 + \ldots + a_m v_m + av = 0.$ If $a \neq 0,$ then $v = -\frac{1}{a}(a_1 v_1 + \ldots + a_m v_m)$ would lie in the span, which is false. So $a = 0.$ Then $a_1 v_1 + \ldots + a_m v_m = 0,$ and since $v_1, \ldots, v_m$ is independent, all $a_j$ are $0.$
+   $(\Leftarrow)$ Assume that $v \notin \operatorname{span}(v_1, \ldots, v_m),$ and let $a_1 v_1 + \ldots + a_m v_m + av = 0.$ If $a \neq 0,$ then $v = -\frac{1}{a}(a_1 v_1 + \ldots + a_m v_m)$ would lie in the span, which is false. So $a = 0.$ Then $a_1 v_1 + \ldots + a_m v_m = 0,$ and since $v_1, \ldots, v_m$ is independent, all $a_j$ are $0.$
 :::
 
 The last part tells us how to build long independent lists. We only have to choose, again and again, a vector that we cannot reach yet.
@@ -469,7 +474,7 @@ Let $v_1, \ldots, v_m$ be a list in $V.$ The following are equivalent.
 :::
 
 :::proof
-*1 implies 2.* Let $v = a_1 v_1 + \ldots + a_m v_m = b_1 v_1 + \ldots + b_m v_m.$ We subtract and get
+$(1 \Rightarrow 2)$ Let $v = a_1 v_1 + \ldots + a_m v_m = b_1 v_1 + \ldots + b_m v_m.$ We subtract and get
 
 $$
 \begin{aligned}
@@ -480,9 +485,9 @@ $$
 
 Since the list is independent, $a_j = b_j$ for all $j.$
 
-*2 implies 3.* We have $0 = 0v_1 + \ldots + 0v_m,$ and by assumption this is the only way to write $0.$ If some $v_j$ were $0,$ then we could change its coefficient to $1.$ So $v_j \neq 0$ for all $j.$ Now let $0 = u_1 + \ldots + u_m$ with $u_j \in \operatorname{span}(v_j).$ Then $u_j = a_j v_j$ for some $a_j \in \mathbb{F},$ and so all $a_j$ are $0.$ Hence all $u_j$ are $0.$ By [](post:linear-algebra-2#proposition-condition-for-a-direct-sum) the sum is direct.
+$(2 \Rightarrow 3)$ We have $0 = 0v_1 + \ldots + 0v_m,$ and by assumption this is the only way to write $0.$ If some $v_j$ were $0,$ then we could change its coefficient to $1.$ So $v_j \neq 0$ for all $j.$ Now let $0 = u_1 + \ldots + u_m$ with $u_j \in \operatorname{span}(v_j).$ Then $u_j = a_j v_j$ for some $a_j \in \mathbb{F},$ and so all $a_j$ are $0.$ Hence all $u_j$ are $0.$ By [](post:linear-algebra-2#proposition-condition-for-a-direct-sum) the sum is direct.
 
-*3 implies 1.* Let $a_1 v_1 + \ldots + a_m v_m = 0.$ Then $a_j v_j \in \operatorname{span}(v_j),$ and since the sum is direct, $a_j v_j = 0$ for all $j.$ Since $v_j \neq 0,$ we get $a_j = 0$ by [](post:linear-algebra-1#lemma-no-torsion).
+$(3 \Rightarrow 1)$ Let $a_1 v_1 + \ldots + a_m v_m = 0.$ Then $a_j v_j \in \operatorname{span}(v_j),$ and since the sum is direct, $a_j v_j = 0$ for all $j.$ Since $v_j \neq 0,$ we get $a_j = 0$ by [](post:linear-algebra-1#lemma-no-torsion).
 :::
 
 So for a linearly independent list we have
@@ -599,9 +604,9 @@ The space $V$ is infinite-dimensional if and only if for every $m$ there is a li
 :::
 
 :::proof
-If $V$ is spanned by a list of length $n,$ then by [](#theorem-length-of-independent-lists-length-of-spanning-lists) there is no linearly independent list of length $n + 1.$
+$(\Rightarrow)$ Let $V$ be infinite-dimensional. The empty list is linearly independent. If we have a linearly independent list $v_1, \ldots, v_m,$ then it does not span $V.$ So there is a $v \in V$ with $v \notin \operatorname{span}(v_1, \ldots, v_m),$ and by part 3 of [](#lemma-shorter-and-longer) the list $v_1, \ldots, v_m, v$ is linearly independent. In this way we get lists of every length.
 
-Now let $V$ be infinite-dimensional. The empty list is linearly independent. If we have a linearly independent list $v_1, \ldots, v_m,$ then it does not span $V.$ So there is a $v \in V$ with $v \notin \operatorname{span}(v_1, \ldots, v_m),$ and by part 3 of [](#lemma-shorter-and-longer) the list $v_1, \ldots, v_m, v$ is linearly independent. In this way we get lists of every length.
+$(\Leftarrow)$ Assume that $V$ is finite-dimensional. Then it is spanned by a list of some length $n,$ and by [](#theorem-length-of-independent-lists-length-of-spanning-lists) there is no linearly independent list of length $n + 1.$
 :::
 
 For example, the continuous functions $\mathbb{R} \to \mathbb{R}$ form an infinite-dimensional space, because $1, x, x^2, \ldots, x^m$ is linearly independent for every $m.$ (A polynomial that is $0$ for all real $x$ has only the coefficient $0.$)

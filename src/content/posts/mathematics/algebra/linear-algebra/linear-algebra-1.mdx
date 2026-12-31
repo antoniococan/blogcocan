@@ -3,7 +3,7 @@ title: "Linear Algebra - 1"
 subtitle: "Vector Spaces"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-20T22:30:00+02:00
-modDatetime: 2026-12-30T20:50:00+02:00
+modDatetime: 2026-12-31T03:20:00+02:00
 description: "Fields and vector spaces, many examples from light switches to slide rules, and the first consequences of the axioms."
 tags:
   - mathematics
@@ -12,6 +12,10 @@ featured: false
 draft: false
 ---
 
+import placeByPlace from "./linear-algebra-1-figures/place-by-place-moving.svg";
+import placeByPlaceStill from "./linear-algebra-1-figures/place-by-place.svg";
+import firstTheRowThenTheColumn from "./linear-algebra-1-figures/first-the-row-then-the-column-moving.svg";
+import firstTheRowThenTheColumnStill from "./linear-algebra-1-figures/first-the-row-then-the-column.svg";
 import twoClocks from "./linear-algebra-1-figures/two-clocks-moving.svg";
 import twoClocksStill from "./linear-algebra-1-figures/two-clocks.svg";
 import twoOperations from "./linear-algebra-1-figures/two-operations-moving.svg";
@@ -87,9 +91,9 @@ Let $n \geq 2.$ Then $\mathbb{Z}/n\mathbb{Z}$ is a field if and only if $n$ is a
 :::proof
 We only have to consider the fifth condition in [](#definition-field).
 
-Let $n = p$ be a prime number, and let $a \in \{1, \ldots, p - 1\}.$ We look at the map $b \mapsto ab$ from $\mathbb{Z}/p\mathbb{Z}$ to itself. If $ab = ac,$ then $p$ divides the integer $a(b - c).$ Since $p$ is prime and does not divide $a,$ it divides $b - c,$ and so $b = c$ in $\mathbb{Z}/p\mathbb{Z}.$ So the map is injective. An injective map from a finite set to itself is also surjective. In particular, there is a $b$ with $ab = 1.$
+$(\Rightarrow)$ Assume that $n$ is not a prime number. We show that $\mathbb{Z}/n\mathbb{Z}$ is not a field. Then $n = kl$ with $1 < k, l < n.$ If $k$ had an inverse $k^{-1},$ then we would get $l = k^{-1} k l = k^{-1} n = 0$ in $\mathbb{Z}/n\mathbb{Z}.$ But $l$ is not divisible by $n.$
 
-Now assume that $n$ is not prime. Then $n = kl$ with $1 < k, l < n.$ If $k$ had an inverse $k^{-1},$ then we would get $l = k^{-1} k l = k^{-1} n = 0$ in $\mathbb{Z}/n\mathbb{Z}.$ But $l$ is not divisible by $n.$
+$(\Leftarrow)$ Let $n = p$ be a prime number, and let $a \in \{1, \ldots, p - 1\}.$ We look at the map $b \mapsto ab$ from $\mathbb{Z}/p\mathbb{Z}$ to itself. If $ab = ac,$ then $p$ divides the integer $a(b - c).$ Since $p$ is prime and does not divide $a,$ it divides $b - c,$ and so $b = c$ in $\mathbb{Z}/p\mathbb{Z}.$ So the map is injective. An injective map from a finite set to itself is also surjective. In particular, there is a $b$ with $ab = 1.$
 :::
 
 For a prime number $p$ we write $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}.$ The smallest field is $\mathbb{F}_2 = \{0, 1\}$ with $1 + 1 = 0.$ It is the field of computers and of light switches, and we will meet it again below.
@@ -161,6 +165,17 @@ $$
 \end{aligned}
 $$
 
+For short, we write $x = (x_1, \ldots, x_n),$ and $x_i$ is the entry in the place $i.$ Then the two operations are
+
+$$
+\begin{aligned}
+(x + y)_i &= x_i + y_i, \\
+(ax)_i &= ax_i.
+\end{aligned}
+$$
+
+For example, $(1, 2, 3) + (4, 0, -1) = (5, 2, 2)$ and $2(1, 2, 3) = (2, 4, 6)$ in $\mathbb{R}^3.$
+
 This is a vector space over $\mathbb{F}.$ The zero vector is $(0, \ldots, 0),$ and the additive inverse of $(x_1, \ldots, x_n)$ is $(-x_1, \ldots, -x_n).$ For $n = 1$ we see that the field $\mathbb{F}$ is a vector space over itself. The space $\mathbb{R}^2$ is the plane, and $\mathbb{R}^3$ is the space around us, once we have chosen axes.
 :::
 
@@ -211,12 +226,140 @@ Every axiom for functions comes from a rule for scalars, used at each place. Thi
 
 :::example{#example-many-functions title="Spaces of functions"}
 - For $S = \{1, \ldots, n\}$ we get the space $\mathbb{F}^n$ of lists, and so we have now checked [](#example-lists).
-- For $S = \{1, 2, 3, \ldots\}$ we get the space $\mathbb{F}^\infty$ of all sequences $(x_1, x_2, x_3, \ldots).$
-- For $S = \mathbb{F} = \mathbb{R}$ we get the space of all functions $\mathbb{R} \to \mathbb{R}.$
-- A *matrix* with $m$ rows and $n$ columns has an entry $A_{ij}$ for each pair $(i, j).$ So it is a function on the set $S$ of these pairs. The space of all these matrices is denoted by $M_{m \times n}(\mathbb{F}).$ We add and scale matrices entry by entry.
+- For $S = \{1, 2, 3, \ldots\}$ we get the space $\mathbb{F}^\infty$ of all *sequences* $(x_1, x_2, x_3, \ldots).$ The operations are
+
+$$
+\begin{aligned}
+&(x_1, x_2, \ldots) + (y_1, y_2, \ldots) \\
+&\quad = (x_1 + y_1, x_2 + y_2, \ldots), \\
+&a(x_1, x_2, \ldots) = (ax_1, ax_2, \ldots).
+\end{aligned}
+$$
+
+- For $S = \mathbb{F} = \mathbb{R}$ we get the space of all functions $\mathbb{R} \to \mathbb{R}.$ For example, if $f(x) = x^2$ and $g(x) = \sin x,$ then $f + g$ and $3f$ are the functions
+
+$$
+\begin{aligned}
+(f + g)(x) &= x^2 + \sin x, \\
+(3f)(x) &= 3x^2.
+\end{aligned}
+$$
 :::
 
-Everybody uses vectors of the last kind every day. A black and white photo is a matrix that says how dark each pixel is.
+## Matrices
+
+If we write numbers not in a row but in a rectangle, then we get a matrix. Matrices will be with us through the whole series, so let us look at them carefully.
+
+:::definition{#definition-matrix title="Matrix"}
+Let $m, n \geq 1.$ A *matrix* with $m$ rows and $n$ columns, or an $m \times n$ matrix, is a rectangle of scalars
+
+$$
+\underbrace{\begin{pmatrix}
+a_{11} & a_{12} & \cdots & a_{1n} \\
+a_{21} & a_{22} & \cdots & a_{2n} \\
+\vdots & \vdots & \ddots & \vdots \\
+a_{m1} & a_{m2} & \cdots & a_{mn}
+\end{pmatrix}}_{n \text{ columns}}
+\left.\vphantom{\begin{matrix} a \\ a \\ \vdots \\ a \end{matrix}}\right\} m \text{ rows}
+$$
+
+with $a_{ij} \in \mathbb{F}.$ The number $a_{ij}$ is called the *entry* in row $i$ and column $j.$ We write $A = (a_{ij})$ for short. The set of all these matrices is denoted by $M_{m \times n}(\mathbb{F}).$
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={firstTheRowThenTheColumnStill.src} />
+  <img
+    src={firstTheRowThenTheColumn.src}
+    alt="A matrix with three rows and four columns. A green bar marks a row and a brown bar marks a column. Where they cross, a golden frame shows the entry with these two numbers"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The entry $a_{23}$ stands in row $2$ and column $3.$*
+
+The first index always tells us the row, and the second one tells us the column. So $a_{23}$ and $a_{32}$ are two different entries. Two matrices are equal if they have the same number of rows, the same number of columns, and the same entry in every place.
+
+How do we add two matrices, and how do we scale them? In the same way as lists, place by place.
+
+:::definition{#definition-matrix-operations title="Adding and scaling matrices"}
+Let $A = (a_{ij})$ and $B = (b_{ij})$ be two $m \times n$ matrices, and let $c \in \mathbb{F}.$ Then
+
+$$
+\begin{aligned}
+&A + B \\
+&= \begin{pmatrix}
+a_{11} + b_{11} & \cdots & a_{1n} + b_{1n} \\
+\vdots & \ddots & \vdots \\
+a_{m1} + b_{m1} & \cdots & a_{mn} + b_{mn}
+\end{pmatrix}
+\end{aligned}
+$$
+
+and
+
+$$
+cA = \begin{pmatrix}
+ca_{11} & \cdots & ca_{1n} \\
+\vdots & \ddots & \vdots \\
+ca_{m1} & \cdots & ca_{mn}
+\end{pmatrix}.
+$$
+
+In the short notation, this is
+
+$$
+\begin{aligned}
+(a_{ij}) + (b_{ij}) &= (a_{ij} + b_{ij}), \\
+c(a_{ij}) &= (ca_{ij}).
+\end{aligned}
+$$
+:::
+
+For example,
+
+$$
+\begin{gathered}
+\begin{pmatrix} 1 & 2 & 0 \\ -1 & 3 & 5 \end{pmatrix}
++ \begin{pmatrix} 4 & 0 & 2 \\ 3 & 1 & -2 \end{pmatrix} \\
+= \begin{pmatrix} 5 & 2 & 2 \\ 2 & 4 & 3 \end{pmatrix}
+\end{gathered}
+$$
+
+and
+
+$$
+2 \begin{pmatrix} 1 & 2 & 0 \\ -1 & 3 & 5 \end{pmatrix}
+= \begin{pmatrix} 2 & 4 & 0 \\ -2 & 6 & 10 \end{pmatrix}.
+$$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={placeByPlaceStill.src} />
+  <img
+    src={placeByPlace.src}
+    alt="Two matrices with two rows and three columns and their sum. Golden frames move over the same place in all three matrices, and the entries of the sum appear one after the other"
+    width="720"
+    height="256"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The sum of two matrices.*
+
+We can only add two matrices if they have the same number of rows and the same number of columns. Otherwise some entries would have no partner.
+
+:::corollary{#corollary-matrices title="Matrices form a vector space"}
+The set $M_{m \times n}(\mathbb{F})$ is a vector space over $\mathbb{F}.$
+:::
+
+:::proof
+Let $S$ be the set of all pairs $(i, j)$ with $1 \leq i \leq m$ and $1 \leq j \leq n.$ An $m \times n$ matrix is a function $S \to \mathbb{F},$ namely the function with the value $a_{ij}$ at $(i, j).$ The operations in [](#definition-matrix-operations) are those in [](#proposition-functions). So the claim follows from [](#proposition-functions).
+:::
+
+The zero vector of this space is the *zero matrix*, in which all entries are $0,$ and $-A$ is the matrix with the entries $-a_{ij}.$
+
+Everybody uses matrices every day. A black and white photo is a matrix that says how dark each pixel is.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={aPictureIsAMatrixStill.src} />
@@ -235,6 +378,18 @@ When one picture fades into another one, then the computer calculates $(1 - t)A 
 
 :::example{#example-lamps title="Light switches"}
 Here is an example over the field $\mathbb{F}_2.$ Nine lamps stand in a square. We describe a state of the lamps by a vector in $\mathbb{F}_2^9,$ with $1$ for a lamp that is on and $0$ for a lamp that is off. Each lamp is also a button. If we press it, then it changes itself and its neighbours above, below, to the left and to the right. In $\mathbb{F}_2$ we have $0 + 1 = 1$ and $1 + 1 = 0,$ so to change a lamp means to add $1.$ So to press a button means to add a fixed vector, a cross.
+
+We can also write the nine numbers as a $3 \times 3$ matrix, just as the lamps stand. If only the lamp in the upper left corner is on and we press the button in the middle, then we get
+
+$$
+\begin{gathered}
+\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}
++ \begin{pmatrix} 0 & 1 & 0 \\ 1 & 1 & 1 \\ 0 & 1 & 0 \end{pmatrix} \\
+= \begin{pmatrix} 1 & 1 & 0 \\ 1 & 1 & 1 \\ 0 & 1 & 0 \end{pmatrix}.
+\end{gathered}
+$$
+
+If we press it once more, then in five places we have $1 + 1 = 0,$ and we are back at the beginning.
 :::
 
 <picture>
@@ -261,7 +416,17 @@ $$
 p = a_0 + a_1 x + a_2 x^2 + \ldots + a_m x^m
 $$
 
-with $a_0, \ldots, a_m \in \mathbb{F}.$ Two polynomials are equal if they have the same coefficients, where missing coefficients count as $0.$ So a polynomial is the same as a sequence $(a_0, a_1, a_2, \ldots)$ in which only finitely many entries are not $0.$ We add and scale polynomials coefficient by coefficient. The set $\mathcal{P}(\mathbb{F})$ of all polynomials is a vector space.
+with $a_0, \ldots, a_m \in \mathbb{F}.$ Two polynomials are equal if they have the same coefficients, where missing coefficients count as $0.$ So a polynomial is the same as a sequence $(a_0, a_1, a_2, \ldots)$ in which only finitely many entries are not $0.$ We add and scale polynomials coefficient by coefficient. If $q = b_0 + b_1 x + \ldots + b_m x^m$ and $c \in \mathbb{F},$ then
+
+$$
+\begin{aligned}
+p + q &= (a_0 + b_0) + (a_1 + b_1) x \\
+&\quad + \ldots + (a_m + b_m) x^m, \\
+cp &= ca_0 + ca_1 x + \ldots + ca_m x^m.
+\end{aligned}
+$$
+
+(If one of the polynomials is shorter, then we fill it up with coefficients $0.$) The set $\mathcal{P}(\mathbb{F})$ of all polynomials is a vector space.
 
 For $m \geq 0,$ let $\mathcal{P}_m(\mathbb{F})$ be the set of all polynomials $a_0 + a_1 x + \ldots + a_m x^m,$ in which $x^m$ is the highest power that is allowed. It is a vector space, too, because sums and multiples do not contain higher powers.
 :::
@@ -290,7 +455,19 @@ We can put a number into a polynomial, and so every polynomial $p$ gives a funct
 The following examples show how much freedom the definition leaves.
 
 :::example{#example-magic-squares title="Magic squares"}
-A *magic square* is a matrix with three rows and three columns and with real entries, such that the sum is the same for each row, each column and the two diagonals. If we add two magic squares with the sums $s$ and $t,$ then we get a magic square with the sum $s + t.$ If we multiply a magic square by $a,$ then we get a magic square with the sum $as.$ So these squares form a real vector space. (The axioms hold because they hold for all matrices. The zero vector is the square with nine zeros, and it is magic.)
+A *magic square* is a matrix with three rows and three columns and with real entries, such that the sum is the same for each row, each column and the two diagonals. For
+
+$$
+\begin{pmatrix}
+a_{11} & a_{12} & a_{13} \\
+a_{21} & a_{22} & a_{23} \\
+a_{31} & a_{32} & a_{33}
+\end{pmatrix}
+$$
+
+with the sum $s,$ this means for example that $a_{11} + a_{12} + a_{13} = s$ for the first row, $a_{11} + a_{21} + a_{31} = s$ for the first column, and $a_{11} + a_{22} + a_{33} = s$ for one of the diagonals. All together these are eight equations.
+
+If we add two magic squares with the sums $s$ and $t,$ then we get a magic square with the sum $s + t.$ If we multiply a magic square by $a,$ then we get a magic square with the sum $as.$ So these squares form a real vector space. (The axioms hold because they hold for all matrices. The zero vector is the square with nine zeros, and it is magic.)
 :::
 
 <picture>
@@ -309,7 +486,17 @@ A *magic square* is a matrix with three rows and three columns and with real ent
 The next example shows that the same vectors can belong to different fields.
 
 :::example{#example-field-extensions title="A field in a larger field"}
-Let $\mathbb{K}$ be a field, and let $\mathbb{F} \subseteq \mathbb{K}$ be a smaller field with the same operations. Then we can add elements of $\mathbb{K}$ and multiply them by elements of $\mathbb{F}.$ So $\mathbb{K}$ is a vector space over $\mathbb{F}.$ For example, $\mathbb{C}$ is a real vector space, and $\mathbb{R}$ is a vector space over $\mathbb{Q}.$
+Let $\mathbb{K}$ be a field, and let $\mathbb{F} \subseteq \mathbb{K}$ be a smaller field with the same operations. Then we can add elements of $\mathbb{K}$ and multiply them by elements of $\mathbb{F}.$ So $\mathbb{K}$ is a vector space over $\mathbb{F}.$ For example, $\mathbb{C}$ is a real vector space with the operations
+
+$$
+\begin{aligned}
+&(a + bi) + (c + di) \\
+&\quad = (a + c) + (b + d)i, \\
+&t(a + bi) = ta + tbi
+\end{aligned}
+$$
+
+for $a, b, c, d, t \in \mathbb{R}.$ And $\mathbb{R}$ is a vector space over $\mathbb{Q}.$
 :::
 
 The set $\mathbb{C}$ is a vector space over $\mathbb{R}$ and also over $\mathbb{C}.$ This makes a big difference.
