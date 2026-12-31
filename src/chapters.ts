@@ -208,6 +208,7 @@ export const chapters: Record<string, Chapter[]> = {
     {
       title: "Building Real Programs",
       description: "What do we need when a program becomes large?",
+      from: "cpp-29",
     },
   ],
 

@@ -1,0 +1,552 @@
+---
+title: "C++ Programming - 29"
+subtitle: "CMake"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-31T19:50:00+02:00
+description: "CMake: one recipe for every computer, fast and slow builds, a library of our own, and the libraries of others."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import oneRecipeForEverybody from "./cpp-29-figures/one-recipe-for-everybody-moving.svg";
+import oneRecipeForEverybodyStill from "./cpp-29-figures/one-recipe-for-everybody.svg";
+import firstPrepareThenBuild from "./cpp-29-figures/first-prepare-then-build-moving.svg";
+import firstPrepareThenBuildStill from "./cpp-29-figures/first-prepare-then-build.svg";
+import onlyOneFileAgain from "./cpp-29-figures/only-one-file-again-moving.svg";
+import onlyOneFileAgainStill from "./cpp-29-figures/only-one-file-again.svg";
+import weCanBuildItAgain from "./cpp-29-figures/we-can-build-it-again-moving.svg";
+import weCanBuildItAgainStill from "./cpp-29-figures/we-can-build-it-again.svg";
+import debugAndRelease from "./cpp-29-figures/debug-and-release-moving.svg";
+import debugAndReleaseStill from "./cpp-29-figures/debug-and-release.svg";
+import oneEngineTwoPrograms from "./cpp-29-figures/one-engine-two-programs-moving.svg";
+import oneEngineTwoProgramsStill from "./cpp-29-figures/one-engine-two-programs.svg";
+import aLibraryFromFarAway from "./cpp-29-figures/a-library-from-far-away-moving.svg";
+import aLibraryFromFarAwayStill from "./cpp-29-figures/a-library-from-far-away.svg";
+
+## Introduction
+
+Do you still remember our game with the dragon from [](post:cpp-9)? It has three `.cpp` files, and this is how we compiled it:
+
+```bash
+g++ -std=c++23 -Wall -Wextra -Wpedantic -o game main.cpp dice.cpp battle.cpp
+```
+
+For a small game, this is fine. But a real program has hundreds of files. Do we want to type in all their names? What if a friend uses another compiler, or another operating system? And if we change only one line in one file, must everything really be compiled again?
+
+In this chapter, we learn how large programs are built, and we begin with the building itself. We write down *once* what our program consists of. The rest is done by *CMake*.
+
+## What Is CMake?
+
+CMake is not a compiler. It reads a recipe that we have written, and then it tells the compiler what to do.
+
+To be precise, it doesn't even do this itself. On each computer, there are other tools for building programs: Make and Ninja on Linux, Xcode on a Mac, Visual Studio on Windows. CMake knows all of them. It turns our recipe into the files that these tools need.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneRecipeForEverybodyStill.src} />
+  <img
+    src={oneRecipeForEverybody.src}
+    alt="From the file CMakeLists.txt, three arrows lead to Linux with Make and Ninja, to macOS with Make and Xcode, and to Windows with Visual Studio"
+    width={oneRecipeForEverybody.width}
+    height={oneRecipeForEverybody.height}
+  />
+</picture>
+
+*Figure. The same recipe works everywhere.*
+
+This is why so many projects use it. The recipe is the same for everybody, and it doesn't matter who builds the program on which computer.
+
+On many computers, CMake isn't there yet. So we install it:
+
+```bash
+# macOS
+brew install cmake
+
+# Ubuntu and Debian
+sudo apt install cmake
+
+# Fedora
+sudo dnf install cmake
+
+# Arch Linux
+sudo pacman -S cmake
+```
+
+With `cmake --version` you can check whether it worked. For this article, version 3.25 or newer is enough.
+
+## The First Recipe
+
+The recipe is a text file, and its name must be exactly `CMakeLists.txt`. We put it next to our source files:
+
+```cmake file="CMakeLists.txt"
+cmake_minimum_required(VERSION 3.25)
+
+project(DragonGame LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_executable(game main.cpp dice.cpp battle.cpp)
+target_compile_options(game PRIVATE -Wall -Wextra -Wpedantic)
+```
+
+Let's read it from top to bottom:
+
+- `cmake_minimum_required` says which version of CMake we need at least. This is always the first line.
+- `project` gives the project a name. `CXX` is what CMake calls C++, because a `+` isn't allowed in many places.
+- The three lines with `set` stand for `-std=c++23`. The second one says that we insist on it, and the third one switches off the extras that only GCC understands.
+- `add_executable` is the heart of the recipe. It says: *make a program with the name `game` from these three files.* As in Part 9, we list only the `.cpp` files and not the headers.
+- `target_compile_options` adds our warnings.
+
+A program like `game` is called a *target*. Nearly all commands in CMake begin with a target and then say something about it.
+
+## Two Steps
+
+Now we go to the folder with the recipe and type two commands. The first one is the preparation:
+
+```bash
+cmake -B build
+```
+
+```text
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++-14 - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/hero/game/build
+```
+
+CMake looks for a compiler, tries it out, and prepares everything in a new folder with the name `build`. The `-B` stands for this folder.
+
+The second command builds the program:
+
+```bash
+cmake --build build
+```
+
+```text
+[ 25%] Building CXX object CMakeFiles/game.dir/main.cpp.o
+[ 50%] Building CXX object CMakeFiles/game.dir/dice.cpp.o
+[ 75%] Building CXX object CMakeFiles/game.dir/battle.cpp.o
+[100%] Linking CXX executable game
+[100%] Built target game
+```
+
+And there it is! We start it with
+
+```bash
+./build/game
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={firstPrepareThenBuildStill.src} />
+  <img
+    src={firstPrepareThenBuild.src}
+    alt="The first command turns the recipe into the folder build. The second command turns the folder into the finished program game"
+    width={firstPrepareThenBuild.width}
+    height={firstPrepareThenBuild.height}
+  />
+</picture>
+
+*Figure. Two commands, and the second one is the one that we use every day.*
+
+From now on, we only need the second command. If we change the recipe, `cmake --build build` notices it and does the preparation again by itself.
+
+### On A Mac
+
+In [](post:cpp-0) we saw that `g++` on a Mac is really Apple's Clang. CMake also finds this one first. If you have installed GCC with Homebrew, tell CMake its name in the first command:
+
+```bash
+cmake -B build -DCMAKE_CXX_COMPILER=g++-15
+```
+
+The number is the one that you found in Part 0. CMake remembers the compiler in the `build` folder. So if you have already used another one, delete the folder first and begin again.
+
+The `-D` means that we set a variable from outside. We will use it once more in a moment.
+
+## Only What Has Changed
+
+Now we make a small change in `battle.cpp` and build again:
+
+```text
+[ 25%] Building CXX object CMakeFiles/game.dir/battle.cpp.o
+[ 50%] Linking CXX executable game
+[100%] Built target game
+```
+
+Only *one* file was compiled! The object files for `main.cpp` and `dice.cpp` are still there from the last time, and so only the linker has to work again. If we type the command once more without a change, nothing is compiled at all.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onlyOneFileAgainStill.src} />
+  <img
+    src={onlyOneFileAgain.src}
+    alt="Three source files become three object files and then the program game. Only battle.cpp has changed, and so only battle.o and the game are made again"
+    width={onlyOneFileAgain.width}
+    height={onlyOneFileAgain.height}
+  />
+</picture>
+
+*Figure. A change in one file goes only this way.*
+
+It gets even better. What happens if we change the header `battle.hpp`?
+
+```text
+[ 25%] Building CXX object CMakeFiles/game.dir/main.cpp.o
+[ 50%] Building CXX object CMakeFiles/game.dir/battle.cpp.o
+[ 75%] Linking CXX executable game
+[100%] Built target game
+```
+
+We never told CMake about the headers. But it has found out that `main.cpp` and `battle.cpp` include this one, and that `dice.cpp` doesn't. In a project with a thousand files, this is the difference between ten seconds and ten minutes.
+
+This is also a good reason to include only the headers that we really need.
+
+## The Build Folder
+
+Everything that CMake makes is in the folder `build`, and our own files stay clean. We can delete this folder at any time, and with the two commands we get everything back.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={weCanBuildItAgainStill.src} />
+  <img
+    src={weCanBuildItAgain.src}
+    alt="On the left are our own files, on the right the folder build with the compiled files. The folder is thrown away and then built again from our files"
+    width={weCanBuildItAgain.width}
+    height={weCanBuildItAgain.height}
+  />
+</picture>
+
+*Figure. Everything in the folder comes from our own files.*
+
+If something is strange and you don't know why, then this is a good first idea: delete `build` and start again.
+
+> ⚠️ Never write anything into the `build` folder yourself. Sooner or later, you will delete it.
+
+If you use Git, the folder doesn't belong in it either. Write one line into the file `.gitignore`:
+
+```text
+build*/
+```
+
+## Debug And Release
+
+A compiler can build the same program in different ways. While we are writing it, we want to find our mistakes. When it's finished, we want it to be fast. For this, CMake has *build types*, and we give each of them its own folder:
+
+```bash
+cmake -B build-debug -DCMAKE_BUILD_TYPE=Debug
+cmake -B build-release -DCMAKE_BUILD_TYPE=Release
+
+cmake --build build-debug
+cmake --build build-release
+```
+
+| | `Debug` | `Release` |
+|:--|:--|:--|
+| Options for GCC | `-g` | `-O3 -DNDEBUG` |
+| The program is | slow | fast |
+| Names and line numbers | are still in the program | are gone |
+| We use it | while we write the program | when we give it to others |
+
+With `-O3`, the compiler works hard to make the program faster. It changes the order of our lines, leaves out what nobody needs, and calculates some things in advance. The result is the same, but it's hardly possible to follow the program step by step any more. This is why we need `Debug` for looking for mistakes.
+
+How large is the difference? At the end of this article, we play a million battles against the dragon. In my test, `Debug` needs 0.48 seconds and `Release` only 0.12 seconds. It's four times as fast, and we haven't changed a single line.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={debugAndReleaseStill.src} />
+  <img
+    src={debugAndRelease.src}
+    alt="Under Debug, a helmet moves slowly from left to right. Under Release, a knight on a horse covers the same way four times"
+    width={debugAndRelease.width}
+    height={debugAndRelease.height}
+  />
+</picture>
+
+*Figure. The same game, built in two ways.*
+
+> ⚠️ Without a build type, we usually get neither the one nor the other: no names for looking for mistakes, and no speed. So always say which one you want.
+
+(In Visual Studio and Xcode, it's a little different. There, one folder contains both, and we choose when we build: `cmake --build build --config Release`.)
+
+## A Library Of Our Own
+
+Is our battle fair? To find out, we want to write a second program. It should play very many battles and count how often the hero wins. It needs the same rules as the game, but it shouldn't be a part of the game.
+
+We don't want to copy the code. And if we list `battle.cpp` and `dice.cpp` for both programs, they are compiled twice. It's better to make a *library* out of them. A library is a collection of compiled code without a `main()`. Others can use it.
+
+This is also a good moment to tidy up. Our project gets folders:
+
+```text
+dragon-game/
+├── CMakeLists.txt
+├── engine/
+│   ├── battle.cpp
+│   ├── battle.hpp
+│   ├── dice.cpp
+│   ├── dice.hpp
+│   └── rules.hpp
+└── apps/
+    ├── game.cpp
+    └── simulation.cpp
+```
+
+What was `main.cpp` is now called `game.cpp`. This is the new recipe:
+
+```cmake file="CMakeLists.txt"
+cmake_minimum_required(VERSION 3.25)
+
+project(DragonGame LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_compile_options(-Wall -Wextra -Wpedantic)
+
+# Everything that belongs to the rules of the game
+add_library(engine engine/battle.cpp engine/dice.cpp)
+target_include_directories(engine PUBLIC engine)
+
+# The game itself
+add_executable(game apps/game.cpp)
+target_link_libraries(game PRIVATE engine)
+
+# Plays many battles and counts
+add_executable(simulation apps/simulation.cpp)
+target_link_libraries(simulation PRIVATE engine)
+```
+
+There are four new commands:
+
+- `add_library` works like `add_executable`, but it makes a library.
+- `target_include_directories` says in which folder the headers of the engine are. So we can still write `#include "battle.hpp"`, although this file is in another folder now.
+- `target_link_libraries` connects a program with a library.
+- `add_compile_options` gives the warnings to all targets that come after it. So we don't have to repeat them three times.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneEngineTwoProgramsStill.src} />
+  <img
+    src={oneEngineTwoPrograms.src}
+    alt="In the middle is the library engine with battle.cpp and dice.cpp. It is connected with the game on the left and with the simulation on the right"
+    width={oneEngineTwoPrograms.width}
+    height={oneEngineTwoPrograms.height}
+  />
+</picture>
+
+*Figure. Both programs use the same rules.*
+
+### PUBLIC Or PRIVATE?
+
+You know these words from our classes, and here the idea is similar. They say who should know about something:
+
+- `PRIVATE`: only the target itself needs it.
+- `PUBLIC`: the target needs it, and everybody who uses the target needs it, too.
+
+The folder with the headers is `PUBLIC`, because the game has to find `battle.hpp` as well. When we connect `game` with `engine`, it gets this folder automatically. The game itself isn't used by anybody, and so everything about it is `PRIVATE`.
+
+If we forget the line `target_link_libraries` for the simulation, the compiler doesn't find the header:
+
+```text
+fatal error: battle.hpp: No such file or directory
+```
+
+## Libraries From Others
+
+The most beautiful thing about CMake is that we can use the libraries of other people as easily as our own. Let's give the dragon some colour! For this, there is the library [fmt](https://github.com/fmtlib/fmt). It is an old friend, because `std::format` and `std::print` in the standard library were made after its example. But it can do a few things more:
+
+```cmake file="CMakeLists.txt"
+cmake_minimum_required(VERSION 3.25)
+
+project(Colours LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 23)
+
+include(FetchContent)
+FetchContent_Declare(fmt
+    GIT_REPOSITORY https://github.com/fmtlib/fmt.git
+    GIT_TAG 12.1.0
+)
+FetchContent_MakeAvailable(fmt)
+
+add_executable(colours main.cpp)
+target_link_libraries(colours PRIVATE fmt::fmt)
+```
+
+```cpp file="main.cpp"
+#include <fmt/color.h>
+
+int main()
+{
+    fmt::print(fg(fmt::color::red), "The dragon spits fire!\n");
+    fmt::print(fg(fmt::color::green), "The hero drinks a potion.\n");
+
+    return 0;
+}
+```
+
+`FetchContent_Declare` says where the library is and which version we want. `FetchContent_MakeAvailable` downloads it with Git into our `build` folder and adds it to our project. After that, we connect it exactly like our own engine. Now the dragon is red, and the hero is green.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aLibraryFromFarAwayStill.src} />
+  <img
+    src={aLibraryFromFarAway.src}
+    alt="The library fmt moves from the internet into our folder build and is connected with the game there"
+    width={aLibraryFromFarAway.width}
+    height={aLibraryFromFarAway.height}
+  />
+</picture>
+
+*Figure. FetchContent brings the library to us.*
+
+Always write down an exact version, as here `12.1.0`. Otherwise, your program could suddenly stop working because somebody else has changed something.
+
+> ⚠️ A foreign library runs with the same rights as your own code. Only take libraries that you trust, and look whether many people use them and whether somebody still takes care of them.
+
+If a library is already installed on the computer, we can use `find_package` instead. Then nothing has to be downloaded.
+
+## When Something Goes Wrong
+
+These are the most common error messages:
+
+| Message | What it means |
+|:--|:--|
+| `does not appear to contain CMakeLists.txt` | We are in the wrong folder, or the file has a wrong name. |
+| `Cannot find source file: batle.cpp` | There is a typing error in the recipe, or we have forgotten to create the file. |
+| `No such file or directory` for a header | A `target_link_libraries` or a `target_include_directories` is missing. |
+| `undefined reference` | A `.cpp` file is missing in the recipe, or a `target_link_libraries`. |
+
+If you want to see what CMake really tells the compiler, use `cmake --build build --verbose`. There you will find our old friend again, the long line with `g++`.
+
+## Putting Everything Together
+
+Only one file of our project is still missing, the simulation. All the others are the same as in Part 9, only in new folders.
+
+```cpp file="apps/simulation.cpp"
+#include "battle.hpp"
+#include "dice.hpp"
+#include "rules.hpp"
+
+#include <print>
+
+bool heroWins()
+{
+    int heroHealth {rules::heroHealth};
+    int dragonHealth {rules::dragonHealth};
+
+    while (true)
+    {
+        const int sword {
+            battle::damageOf(dice::roll(20), rules::dragonArmour, rules::sword)};
+        dragonHealth = battle::healthAfter(dragonHealth, sword);
+        if (dragonHealth == 0)
+        {
+            return true;
+        }
+
+        const int fire {
+            battle::damageOf(dice::roll(20), rules::heroArmour, rules::fire)};
+        heroHealth = battle::healthAfter(heroHealth, fire);
+        if (heroHealth == 0)
+        {
+            return false;
+        }
+    }
+}
+
+int main()
+{
+    constexpr int battles {1'000'000};
+
+    int wins {0};
+    for (int i {0}; i < battles; ++i)
+    {
+        if (heroWins())
+        {
+            ++wins;
+        }
+    }
+
+    const double share {100.0 * wins / battles};
+    std::println("The hero wins {:.1f}% of {} battles.", share, battles);
+
+    return 0;
+}
+```
+
+We build both programs at once and start the simulation:
+
+```bash
+cmake -B build-release -DCMAKE_BUILD_TYPE=Release
+cmake --build build-release
+./build-release/simulation
+```
+
+```text
+The hero wins 37.9% of 1000000 battles.
+```
+
+So the battle isn't fair at all! The dragon wins nearly two out of three times. We can now change `rules.hpp`, type `cmake --build build-release`, and see at once what happens. And since the game uses the same engine, it gets the new rules, too.
+
+## A Few Things To Remember
+
+- The file must be called `CMakeLists.txt`, with exactly these large and small letters.
+- `cmake -B build` prepares, and `cmake --build build` builds.
+- Delete the `build` folder if something is strange, and never put it into Git.
+- Always choose a build type: `Debug` for looking for mistakes, `Release` for speed.
+- Measure the speed of a program only with `Release`.
+- When you add a new `.cpp` file, add it to the recipe, too.
+- For libraries of others, write down an exact version.
+
+## Summary
+
+In this article, we learned how to build a program with CMake:
+
+- `CMakeLists.txt` is a recipe that works on every computer.
+- `add_executable` makes a program, and `add_library` makes a library.
+- `target_link_libraries` connects them, and with `PUBLIC` a library passes on what its users need.
+- Only those files are compiled again that are affected by a change.
+- `Debug` and `Release` are two ways to build the same program.
+- With `FetchContent`, we can use the libraries of other people.
+
+## Outlook
+
+Now we can build a program, but will it also survive its players? What happens if somebody types in "dragon" where we expect a number? What if a file doesn't exist, or a potion that we are looking for? Until now, we have often given back 0 or `false` and hoped that somebody would notice. In the next part, we learn how a program can say loudly and clearly that something went wrong. These are the *exceptions*.
+
+## Exercises
+
+:::exercise
+Take one of your older programs and write a `CMakeLists.txt` for it. Build it with `Debug` and with `Release`.
+:::
+
+:::exercise
+Build the dragon game, and then change only `rules.hpp`. Which files are compiled again? Think first, and then try it.
+:::
+
+:::exercise
+Change `rules.hpp` until the hero wins about half of the battles. Which number did you change, and why?
+:::
+
+:::exercise
+Add a third program `dicetest` to the project. It rolls the die with 20 sides 100000 times and prints how often each number has appeared. Which lines do you have to add to the recipe?
+:::
+
+:::exercise
+Write a program that sorts a vector with five million random numbers. How long does it need with `Debug`, and how long with `Release`? On Linux and on a Mac, you can measure it with `time ./build/sorting`.
+:::
+
+:::exercise
+Remove the word `PUBLIC` in `target_include_directories` and write `PRIVATE` in its place. What happens, and why?
+:::
+
+:::exercise
+Use `fmt` in the dragon game, so that the health bars become green, yellow or red, depending on how much health is left. Does `fmt` have to be connected with the engine or with the game? And with `PUBLIC` or with `PRIVATE`?
+:::
+
+:::exercise
+Add a new build type of your own: with `-DCMAKE_CXX_FLAGS="-fsanitize=address"`, the program gets the address sanitizer from [](post:cpp-13). Build the game with it in a folder `build-asan`. Does the sanitizer find anything?
+:::
