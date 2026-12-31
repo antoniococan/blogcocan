@@ -1,0 +1,712 @@
+---
+title: "C++ Programming - 28"
+subtitle: "Templates"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-31T19:20:00+02:00
+description: "Templates in C++: one stencil for many types, concepts at the door, a backpack for everything, and a new word for std::println."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import oneStencilManyFunctions from "./cpp-28-figures/one-stencil-many-functions-moving.svg";
+import oneStencilManyFunctionsStill from "./cpp-28-figures/one-stencil-many-functions.svg";
+import twoAnswersForOneQuestion from "./cpp-28-figures/two-answers-for-one-question-moving.svg";
+import twoAnswersForOneQuestionStill from "./cpp-28-figures/two-answers-for-one-question.svg";
+import aConceptAtTheDoor from "./cpp-28-figures/a-concept-at-the-door-moving.svg";
+import aConceptAtTheDoorStill from "./cpp-28-figures/a-concept-at-the-door.svg";
+import oneClassForEverything from "./cpp-28-figures/one-class-for-everything-moving.svg";
+import oneClassForEverythingStill from "./cpp-28-figures/one-class-for-everything.svg";
+import aNumberAsAParameter from "./cpp-28-figures/a-number-as-a-parameter-moving.svg";
+import aNumberAsAParameterStill from "./cpp-28-figures/a-number-as-a-parameter.svg";
+import templatesInTheHeader from "./cpp-28-figures/templates-in-the-header-moving.svg";
+import templatesInTheHeaderStill from "./cpp-28-figures/templates-in-the-header.svg";
+import teachingANewWord from "./cpp-28-figures/teaching-a-new-word-moving.svg";
+import teachingANewWordStill from "./cpp-28-figures/teaching-a-new-word.svg";
+
+## Introduction
+
+Which of two numbers is larger? That's easy:
+
+```cpp
+int larger(int a, int b)
+{
+    return a < b ? b : a;
+}
+```
+
+But what if we have two `double`? Or two texts, and we want the one that comes later in the alphabet? In [](post:cpp-7) we learned that several functions may have the same name. So we could write this:
+
+```cpp
+double larger(double a, double b)
+{
+    return a < b ? b : a;
+}
+
+std::string larger(const std::string &a, const std::string &b)
+{
+    return a < b ? b : a;
+}
+```
+
+Look at the three functions. The body is always the same, letter by letter. Only the types are different. And when somebody finds a mistake, we have to repair it in three places.
+
+The standard library doesn't have this problem. There is one `std::vector`, and we have filled it with numbers, texts and monsters. How does it do that? In this article, we find out, and then we do it ourselves.
+
+## A Stencil For Functions
+
+We write the function only once, and we leave a gap where the type should be:
+
+```cpp
+#include <print>
+#include <string>
+
+template <typename T>
+T larger(const T &a, const T &b)
+{
+    return a < b ? b : a;
+}
+
+int main()
+{
+    const std::string knight {"Arthur"};
+    const std::string wizard {"Merlin"};
+
+    std::println("{}", larger(3, 7));
+    std::println("{}", larger(2.5, 1.5));
+    std::println("{}", larger(knight, wizard));
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+7
+2.5
+Merlin
+```
+
+The first line is new. It says: *what comes now is a template, and `T` stands for some type.* After that, we can use `T` like every other type. The name is up to us, but for a single type, nearly everybody writes `T`.
+
+We take the parameters as `const T &`. We don't know what `T` will be. It may be a small number, but it may also be a very long text, and we don't want to copy it.
+
+### The Compiler Does The Writing
+
+A template is not a function. It is a *stencil* for functions. When the compiler reads `larger(3, 7)`, it sees two `int`. So it takes the stencil, puts `int` into every gap, and gets a real function. With `larger(2.5, 1.5)`, it makes another one for `double`.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneStencilManyFunctionsStill.src} />
+  <img
+    src={oneStencilManyFunctions.src}
+    alt="A stencil for the function larger with the gap T. Below it, versions for int, double and std::string appear one after the other, each with the call that needs it"
+    width={oneStencilManyFunctions.width}
+    height={oneStencilManyFunctions.height}
+  />
+</picture>
+
+*Figure. The compiler fills the gap in the stencil.*
+
+In the finished program, there are really three functions, just as if we had written them ourselves. This has two consequences:
+
+- A template is as *fast* as a function written by hand. When the program runs, all the decisions have already been made.
+- If we never use a template, then no function is made from it at all.
+
+The brackets `<int>` that we know from `std::vector<int>` say what comes into the gap. We can write them for functions, too: `larger<int>(3, 7)`. But usually, the compiler finds the type out by itself.
+
+### Two Different Types
+
+What happens here?
+
+```cpp
+larger(3, 4.5);
+```
+
+```text
+error: no matching function for call to 'larger(int, double)'
+note: deduced conflicting types for parameter 'const T' ('int' and 'double')
+```
+
+The first argument says that `T` is an `int`, and the second one says that it is a `double`. But there is only one `T`. The compiler could guess, but it doesn't, and this is a good thing.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoAnswersForOneQuestionStill.src} />
+  <img
+    src={twoAnswersForOneQuestion.src}
+    alt="The call larger with 3 and 4.5. The 3 says that T is an int, and the 4.5 says that T is a double. Both cannot be true"
+    width={twoAnswersForOneQuestion.width}
+    height={twoAnswersForOneQuestion.height}
+  />
+</picture>
+
+*Figure. T can only be one type.*
+
+We have to say what we want:
+
+```cpp
+larger<double>(3, 4.5); // 4.5
+```
+
+A template may also have more than one type. Then we write them with a comma between them:
+
+```cpp
+template <typename Key, typename Value>
+void printPair(const Key &key, const Value &value)
+{
+    std::println("{} -> {}", key, value);
+}
+```
+
+Now `printPair("gold", 50)` works, although both arguments have different types. If you look closely, this is how a `std::map` begins.
+
+### A Shorter Way
+
+Since C++20, we can also write `auto` for a parameter. Then the function becomes a template all by itself:
+
+```cpp
+void printPair(const auto &key, const auto &value)
+{
+    std::println("{} -> {}", key, value);
+}
+```
+
+This is short and practical when we don't need the name of the type. It works for lambdas in the same way.
+
+## What Must T Be Able To Do?
+
+Can we really put *everything* into the gap? Let's try it with two enemies:
+
+```cpp
+struct Enemy
+{
+    std::string name {};
+    int health {0};
+};
+
+larger(Enemy {"Troll", 30}, Enemy {"Dragon", 50});
+```
+
+```text
+error: no match for 'operator<' (operand types are 'const Enemy' and 'const Enemy')
+```
+
+Of course: our template uses `<`, and nobody has said what this means for enemies. But look at *where* the compiler complains. The error is in the middle of the template, in a line that is perfectly fine. With a small function, we can still see what happened. In the standard library, we would get a whole page of messages about code that we have never seen.
+
+It would be better to check the type at the door.
+
+## Concepts
+
+A *concept* is a condition for a type. We write it in place of the word `typename`:
+
+```cpp
+#include <concepts>
+
+template <std::totally_ordered T>
+T larger(const T &a, const T &b)
+{
+    return a < b ? b : a;
+}
+```
+
+`std::totally_ordered` means that two objects of this type can be compared with `<`, `>`, `==` and so on. Now the compiler says:
+
+```text
+error: no matching function for call to 'larger(Enemy, Enemy)'
+note: constraints not satisfied
+```
+
+This time, it complains about *our call*, and this is where the mistake is.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aConceptAtTheDoorStill.src} />
+  <img
+    src={aConceptAtTheDoor.src}
+    alt="A guard at a door asks each type whether it can do the comparison. int and std::string may come in, and Enemy is sent away"
+    width={aConceptAtTheDoor.width}
+    height={aConceptAtTheDoor.height}
+  />
+</picture>
+
+*Figure. The guard asks before anybody comes in.*
+
+Here are some useful concepts from the header `<concepts>`:
+
+| Concept | Which types? |
+|:--|:--|
+| `std::integral` | whole numbers, like `int` and `long`, but also `char` and `bool` |
+| `std::floating_point` | `float` and `double` |
+| `std::totally_ordered` | everything that can be compared with `<` and `==` |
+| `std::same_as<int>` | only `int` |
+| `std::convertible_to<double>` | everything that can become a `double` |
+
+A concept is also good for the reader. The first line already says what the function expects.
+
+### Our Own Concept
+
+We can write concepts ourselves. A merchant wants to buy things. It doesn't matter if they are weapons or potions, as long as they have a name and a price:
+
+```cpp
+template <typename T>
+concept Sellable = requires(const T &thing)
+{
+    { thing.name } -> std::convertible_to<std::string>;
+    { thing.price } -> std::convertible_to<int>;
+};
+```
+
+We read it like this: *a type `T` is `Sellable` if, for a `thing` of this type, `thing.name` can become a text and `thing.price` can become an `int`.* The compiler doesn't run these lines. It only checks whether they would work.
+
+We can even ask directly, and then we get `true` or `false`:
+
+```cpp
+static_assert(Sellable<Weapon>);
+static_assert(!Sellable<int>);
+```
+
+`static_assert` checks something while the program is being compiled. If the condition is false, we don't get a program.
+
+## A Stencil For Classes
+
+It works for classes in the same way. Here is a backpack for things of any type:
+
+```cpp
+#include <print>
+#include <string>
+#include <vector>
+
+template <typename T>
+class Backpack
+{
+public:
+    void add(const T &item)
+    {
+        mItems.push_back(item);
+    }
+
+    int count() const
+    {
+        return static_cast<int>(mItems.size());
+    }
+
+    const T &last() const
+    {
+        return mItems.back();
+    }
+
+private:
+    std::vector<T> mItems {};
+};
+
+int main()
+{
+    Backpack<std::string> things {};
+    things.add("rope");
+    things.add("map");
+
+    Backpack<int> dice {};
+    dice.add(5);
+
+    std::println("{} things, the last one is a {}", things.count(), things.last());
+    std::println("{} die, it shows {}", dice.count(), dice.last());
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+2 things, the last one is a map
+1 die, it shows 5
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneClassForEverythingStill.src} />
+  <img
+    src={oneClassForEverything.src}
+    alt="Three equal backpacks. The first one is filled with numbers, the second one with words and the third one with weapons"
+    width={oneClassForEverything.width}
+    height={oneClassForEverything.height}
+  />
+</picture>
+
+*Figure. One stencil, and three different classes.*
+
+`Backpack` alone is not a type, but only the stencil. `Backpack<std::string>` is a type, and `Backpack<int>` is another one. They have nothing to do with each other. We can't put a backpack with numbers into a function that wants a backpack with texts.
+
+And this is the answer to our question from the beginning: `std::vector` is a class template, and so are `std::map`, `std::unique_ptr` and all the others.
+
+### Numbers In The Brackets
+
+Not only types can be in the angle brackets, but also numbers. You know this from `std::array<int, 3>` in [](post:cpp-13). So we can give our backpack a limited size:
+
+```cpp
+template <typename T, int Capacity>
+class Backpack
+{
+public:
+    bool add(const T &item)
+    {
+        if (std::ssize(mItems) >= Capacity)
+        {
+            return false;
+        }
+        mItems.push_back(item);
+        return true;
+    }
+
+private:
+    std::vector<T> mItems {};
+};
+
+Backpack<std::string, 3> small {};
+Backpack<std::string, 5> large {};
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aNumberAsAParameterStill.src} />
+  <img
+    src={aNumberAsAParameter.src}
+    alt="A backpack with three places and one with five are filled. In the first one, there is no more space for the sword"
+    width={aNumberAsAParameter.width}
+    height={aNumberAsAParameter.height}
+  />
+</picture>
+
+*Figure. The size belongs to the type.*
+
+The number must be known when we compile the program. We can't ask the player for it. And here, too, every number makes a type of its own: `small = large` doesn't work.
+
+## Templates Belong In The Header
+
+In [](post:cpp-9) we learned to put only the declaration into the header and the body into a `.cpp` file. Let's do this with our template:
+
+```cpp
+// larger.h
+template <typename T>
+T larger(const T &a, const T &b);
+```
+
+```cpp
+// larger.cpp
+#include "larger.h"
+
+template <typename T>
+T larger(const T &a, const T &b)
+{
+    return a < b ? b : a;
+}
+```
+
+Both files compile without a complaint. But then the linker says:
+
+```text
+undefined reference to `int larger<int>(int const&, int const&)'
+```
+
+What happened? The compiler looks at each `.cpp` file on its own. In `larger.cpp` it sees the stencil, but nobody uses it there. So it doesn't make any function. In `main.cpp` it sees that we need a version for `int`, but there it doesn't have the stencil. In the end, nobody has made the function.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={templatesInTheHeaderStill.src} />
+  <img
+    src={templatesInTheHeader.src}
+    alt="First, main.cpp asks larger.cpp for a version for int, but larger.cpp knows nothing about it. Then the stencil is in larger.h, main.cpp includes it, and it works"
+    width={templatesInTheHeader.width}
+    height={templatesInTheHeader.height}
+  />
+</picture>
+
+*Figure. With the header, main.cpp can make its own version.*
+
+> ⚠️ Write templates completely into the header, with their bodies. This is an exception to the rule from Part 9.
+
+Because of this, many parts of the standard library consist only of headers. And this is also the reason why programs with many templates take longer to compile: the same work is done again in each file.
+
+## Teaching std::println A New Word
+
+A promise is still open. In [](post:cpp-18) we taught our own types to understand `+` and `<<`. But for `std::println`, we had to wait for templates. Now we can do it!
+
+`std::println` asks a class template called `std::formatter` how to turn something into text. For `int` and `std::string`, there are already versions. For our own type, we write a *special* one:
+
+```cpp
+#include <format>
+#include <print>
+#include <string>
+
+struct Item
+{
+    std::string name {};
+    int price {0};
+};
+
+template <>
+struct std::formatter<Item> : std::formatter<std::string>
+{
+    auto format(const Item &item, std::format_context &context) const
+    {
+        const std::string text {std::format("{} ({} silver)", item.name, item.price)};
+        return std::formatter<std::string>::format(text, context);
+    }
+};
+
+int main()
+{
+    const Item rope {"rope", 4};
+    const Item map {"map", 30};
+
+    std::println("We have found a {}!", rope);
+    std::println("[{:<18}]", rope);
+    std::println("[{:>18}]", map);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+We have found a rope (4 silver)!
+[rope (4 silver)   ]
+[   map (30 silver)]
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={teachingANewWordStill.src} />
+  <img
+    src={teachingANewWord.src}
+    alt="An Item goes into the box std::formatter for Item, and out comes the text rope, 4 silver"
+    width={teachingANewWord.width}
+    height={teachingANewWord.height}
+  />
+</picture>
+
+*Figure. Our own version turns an item into text.*
+
+There is a lot in these few lines:
+
+- `template <>` with empty brackets means: *there is already a stencil, but for this one type, I write my own version.* This is called a *specialisation*.
+- Our formatter inherits from the one for `std::string`, as in [](post:cpp-21). So it already understands things like `{:<18}`, and we get them for free.
+- In `format`, we first make a text out of our item, and then we let the formatter for texts do the rest.
+
+You can use these lines as a pattern for all your types. Only the line with `std::format` is different.
+
+## Templates Or Virtual Functions?
+
+In [](post:cpp-22) we also wrote code that works for different types. There, we had a base class with virtual functions. When do we take which one?
+
+| | Templates | Virtual functions |
+|:--|:--|:--|
+| Who decides which code runs? | the compiler | the running program |
+| Do the types need a common base class? | no | yes |
+| Can one vector contain different types? | no | yes, with pointers |
+| Speed | nothing is lost | a small detour for each call |
+
+So take virtual functions if you need a mixed group, like a vector with a troll, a ghost and a dragon. Take a template if the type is clear when you write the call, as for containers and algorithms.
+
+## Putting Everything Together
+
+A backpack for everything, a merchant who buys everything that has a name and a price, and a formatter for a nice list. The backpack also gets `begin()` and `end()`. With them it becomes a range, and so the whole treasure chamber from [](post:cpp-27) works with our own class!
+
+```cpp
+#include <algorithm>
+#include <concepts>
+#include <format>
+#include <print>
+#include <string>
+#include <vector>
+
+template <typename T>
+concept Sellable = requires(const T &thing)
+{
+    { thing.name } -> std::convertible_to<std::string>;
+    { thing.price } -> std::convertible_to<int>;
+};
+
+template <typename T, int Capacity>
+class Backpack
+{
+public:
+    bool add(const T &item)
+    {
+        if (isFull())
+        {
+            return false;
+        }
+        mItems.push_back(item);
+        return true;
+    }
+
+    bool isFull() const
+    {
+        return std::ssize(mItems) >= Capacity;
+    }
+
+    auto begin() const { return mItems.begin(); }
+    auto end() const { return mItems.end(); }
+
+private:
+    std::vector<T> mItems {};
+};
+
+struct Weapon
+{
+    std::string name {};
+    int price {0};
+    int damage {0};
+};
+
+struct Potion
+{
+    std::string name {};
+    int price {0};
+    bool isSweet {false};
+};
+
+template <>
+struct std::formatter<Weapon> : std::formatter<std::string>
+{
+    auto format(const Weapon &weapon, std::format_context &context) const
+    {
+        const std::string text {
+            std::format("{}, damage {}", weapon.name, weapon.damage)};
+        return std::formatter<std::string>::format(text, context);
+    }
+};
+
+template <>
+struct std::formatter<Potion> : std::formatter<std::string>
+{
+    auto format(const Potion &potion, std::format_context &context) const
+    {
+        const std::string taste {potion.isSweet ? "sweet" : "bitter"};
+        const std::string text {std::format("{}, {}", potion.name, taste)};
+        return std::formatter<std::string>::format(text, context);
+    }
+};
+
+// The merchant looks at everything and names his price.
+template <Sellable T, int Capacity>
+void showToMerchant(const Backpack<T, Capacity> &backpack)
+{
+    int total {0};
+    for (const T &item : backpack)
+    {
+        std::println("  {:<20}{:>4}", item, item.price);
+        total += item.price;
+    }
+    std::println("  {:<20}{:>4}", "together", total);
+
+    const auto best {std::ranges::max_element(backpack, {}, &T::price)};
+    if (best != backpack.end())
+    {
+        std::println("  \"I would love to have the {}!\"", best->name);
+    }
+}
+
+int main()
+{
+    Backpack<Weapon, 2> weapons {};
+    for (const Weapon &weapon : {Weapon {"sword", 45, 8}, Weapon {"dagger", 20, 4},
+                                 Weapon {"axe", 60, 10}})
+    {
+        if (!weapons.add(weapon))
+        {
+            std::println("No more space for the {}.", weapon.name);
+        }
+    }
+
+    Backpack<Potion, 10> potions {};
+    potions.add({"healing", 25, true});
+    potions.add({"invisibility", 90, false});
+
+    std::println("Weapons:");
+    showToMerchant(weapons);
+    std::println("Potions:");
+    showToMerchant(potions);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+No more space for the axe.
+Weapons:
+  sword, damage 8       45
+  dagger, damage 4      20
+  together              65
+  "I would love to have the sword!"
+Potions:
+  healing, sweet        25
+  invisibility, bitter  90
+  together             115
+  "I would love to have the invisibility!"
+```
+
+- `Weapon` and `Potion` know nothing about each other, and they have no common base class. For the merchant, it is enough that both are `Sellable`.
+- In `showToMerchant`, the compiler finds out both parameters by itself, the type *and* the size of the backpack.
+- `std::ranges::max_element` was written many years before our backpack. It works with it anyway, because it only needs `begin()` and `end()`.
+
+## A Few Things To Remember
+
+- First write a function for *one* type and test it. Then turn it into a template.
+- Take parameters as `const T &`, because `T` can be large.
+- Use a concept instead of `typename` if your template expects something from the type.
+- Write templates into the header.
+- `Backpack<int>` and `Backpack<double>` are two different types.
+- Read long error messages from the top, and look for the first line that mentions your own file.
+- Don't write a template for something that you only need once.
+
+## Summary
+
+In this article, we learned how to write code for many types at once:
+
+- A template is a stencil, and the compiler makes a real function or a real class from it for each type.
+- For functions, it usually finds the types out by itself. For classes, we write them in angle brackets.
+- Numbers can be template parameters, too.
+- A concept says what a type must be able to do, and `requires` lets us write our own ones.
+- With a specialisation of `std::formatter`, `std::println` understands our own types.
+
+This is also the end of the chapter about the standard library. We know its containers, we walk through them with iterators, we tell its algorithms with lambdas what we want, we connect them with pipes, and now we can even build something that fits into it.
+
+## Outlook
+
+Our programs have grown. They consist of several files, and each time we have to type a long command with many options to compile them. In the last chapter, we learn how real programs are built, and we begin with a tool that very many C++ projects use. In the next part, *CMake* takes this work off our hands.
+
+## Exercises
+
+:::exercise
+Write a function template `smallest` that gets three values of the same type and returns the smallest one. Test it with numbers and with texts. Which concept should `T` satisfy?
+:::
+
+:::exercise
+Write a function template `average` for a `std::vector<T>` that always gives back a `double`. With a concept, make sure that `T` can become a `double`. What do you do if the vector is empty?
+:::
+
+:::exercise
+What does the compiler say about `larger("Arthur", "Tom")`, and why? What happens with two words of the same length? (*Hint:* think about what a text in quotation marks really is, as in [](post:cpp-13).)
+:::
+
+:::exercise
+Write a class template `Pair<A, B>` with two public members `first` and `second`. Add a function `swapped()` that gives back a `Pair<B, A>`.
+:::
+
+:::exercise
+Write a class template `History<T>` for a game: `save(value)` remembers a value, and `undo()` goes back to the one before it. Use it for the position of a hero and for the text in an input field.
+:::
+
+:::exercise
+Write your own concept `Fighter` for everything that has a function `attack()`, which gives back an `int`, and a function `isAlive()`, which gives back a `bool`. Then write a function template `duel` for two fighters of *different* types.
+:::
+
+:::exercise
+Write a formatter for a struct `Position` with `x` and `y`, so that `std::println("{}", position)` prints `(3, 7)`. Then use `std::println("{:>10}", position)`.
+:::
+
+:::exercise
+Add a function `remove(name)` to the `Backpack` from the last program. It should work only if `T` is `Sellable`. (*Hint:* you can write `requires Sellable<T>` behind the brackets of a member function.) What happens if you call it for a `Backpack<int, 5>`? And what happens if you don't call it?
+:::
