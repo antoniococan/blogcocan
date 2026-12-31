@@ -1,10 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { getCollection } from "astro:content";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
-import { getSortedPosts } from "@/utils/getSortedPosts";
+import { getLastUpdated } from "@/utils/getLastUpdated";
 import config from "@/config";
 
 dayjs.extend(utc);
@@ -18,15 +17,7 @@ const { noMarginTop = false, class: className, ...attrs } = Astro.props;
 
 const now = dayjs().tz(config.site.timezone);
 
-// The last change of a post decides the date, so it never needs editing by hand.
-const lastChanges = getSortedPosts(await getCollection("posts")).map(
-  ({ data }) => (data.modDatetime ?? data.pubDatetime).getTime()
-);
-const updated =
-  lastChanges.length > 0 &&
-  dayjs(Math.max(...lastChanges))
-    .tz(config.site.timezone)
-    .format("D MMMM YYYY");
+const updated = await getLastUpdated();
 ---
 
 <footer
