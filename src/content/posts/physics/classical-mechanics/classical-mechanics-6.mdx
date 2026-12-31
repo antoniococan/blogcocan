@@ -27,6 +27,10 @@ import twoRoundTrips from "./classical-mechanics-6-figures/two-round-trips-movin
 import twoRoundTripsStill from "./classical-mechanics-6-figures/two-round-trips.svg";
 import whereTheEnergyGoes from "./classical-mechanics-6-figures/where-the-energy-goes-moving.svg";
 import whereTheEnergyGoesStill from "./classical-mechanics-6-figures/where-the-energy-goes.svg";
+import theSameHole from "./classical-mechanics-6-figures/the-same-hole-moving.svg";
+import theSameHoleStill from "./classical-mechanics-6-figures/the-same-hole.svg";
+import thePaddleWheel from "./classical-mechanics-6-figures/the-paddle-wheel-moving.svg";
+import thePaddleWheelStill from "./classical-mechanics-6-figures/the-paddle-wheel.svg";
 
 ## Introduction
 
@@ -73,9 +77,9 @@ A force can change the velocity of a body. But the velocity has two parts: a spe
 
 *Figure. Only the part along the motion changes the speed.*
 
-If the force points forwards, then the body becomes faster, and if it points backwards, then the body becomes slower. A force from the side only turns the velocity. So what counts is the part of the force in the direction of the motion. This is exactly what the scalar product measures. For the vectors $a, b \in \mathbb{R}^3,$ we write $a \cdot b$ for it.
+If the force points forwards, then the body becomes faster, and if it points backwards, then the body becomes slower. A force from the side only turns the velocity. So what counts is the part of the force in the direction of the motion. This is exactly what the dot product measures. For the vectors $a, b \in \mathbb{R}^3,$ it is $a \cdot b.$
 
-Let $x$ be the motion of a body with mass $m,$ and let $F$ be the sum of all forces on it. By [](post:classical-mechanics-3#law-second-law), we have $F = mx''.$ We take the scalar product with the velocity:
+Let $x$ be the motion of a body with mass $m,$ and let $F$ be the sum of all forces on it. By [](post:classical-mechanics-3#law-second-law), we have $F = mx''.$ We take the dot product with the velocity:
 
 $$
 F \cdot x' = mx'' \cdot x' = \left(\frac{1}{2} m |x'|^2\right)'.
@@ -114,7 +118,7 @@ If a force is always perpendicular to the velocity, then its work is $0.$ If thi
 :::
 
 :::proof
-The scalar product of perpendicular vectors is $0,$ and so we integrate the function $0.$ If this is true for the sum of all forces, then by [](#theorem-work), the kinetic energy is constant, and so is the speed.
+The dot product of perpendicular vectors is $0,$ and so we integrate the function $0.$ If this is true for the sum of all forces, then by [](#theorem-work), the kinetic energy is constant, and so is the speed.
 :::
 
 :::example{#example-braking-again title="Braking again"}
@@ -126,6 +130,21 @@ With twice the speed, the kinetic energy is four times as large. This was not cl
 :::experiment{#experiment-clay title="’s Gravesande 1722"}
 Willem ’s Gravesande let brass balls of the same size fall into soft clay. Balls with different masses made the same hole if the heights were in the opposite ratio: a ball with a third of the mass had to fall from three times the height.
 :::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theSameHoleStill.src} />
+  <img
+    src={theSameHole.src}
+    alt="A light ball falls from the height 3, and a ball of the same size with three times the mass falls from the height 1. Both sink into the clay equally deep"
+    width="720"
+    height="302"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A third of the mass, three times the height, and the same hole.*
+
+A ball that falls from the height $h$ arrives with the speed $\sqrt{2gh}.$ So $h$ is proportional to the *square* of the speed, and the holes are the same if $m|v|^2$ is the same. In particular, a ball with twice the speed makes a hole that is four times as deep. Émilie du Châtelet understood how important this was and made it known in her book on physics. (And the other quantity, mass times velocity? It is important too, and it is the topic of the next post.)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={fourTimesAsDeepStill.src} />
@@ -140,8 +159,6 @@ Willem ’s Gravesande let brass balls of the same size fall into soft clay. Bal
 
 *Figure. Twice the speed, four times the energy.*
 
-A ball that falls from the height $h$ arrives with the speed $\sqrt{2gh}.$ So $h$ is proportional to the *square* of the speed, and the holes are the same if $m|v|^2$ is the same. Émilie du Châtelet understood how important this was and made it known in her book on physics. (And the other quantity, mass times velocity? It is important too, and it is the topic of the next post.)
-
 :::remark{#remark-observer title="Who measures?"}
 The kinetic energy depends on the observer. For somebody in the train, a suitcase in the train has the kinetic energy $0,$ but not for somebody at the station. This is not a problem. Each inertial observer can use the theorems of this post, but he must use his own numbers from the beginning to the end.
 :::
@@ -150,7 +167,7 @@ The kinetic energy depends on the observer. For somebody in the train, a suitcas
 
 When a ball flies up, it becomes slower, and its kinetic energy gets smaller. When it comes back, it has the same speed as before. So the kinetic energy was not really lost. It was *stored* in the height. We now make this precise.
 
-In this section, a force depends only on the place. So we have an open set $U \subseteq \mathbb{R}^3$ and a continuous map $F : U \to \mathbb{R}^3,$ and $F(x)$ is the force on the body when it is at the point $x.$ We call $F$ a *force field*. For a continuously differentiable function $V : U \to \mathbb{R},$ let
+In this section, a force depends only on the place. So we have an open set $U \subseteq \mathbb{R}^3$ and a continuous map $F \colon U \to \mathbb{R}^3,$ and $F(x)$ is the force on the body when it is at the point $x.$ We call $F$ a *force field*. For a continuously differentiable function $V \colon U \to \mathbb{R},$ let
 
 $$
 \nabla V = \left(\frac{\partial V}{\partial x_1}, \frac{\partial V}{\partial x_2}, \frac{\partial V}{\partial x_3}\right)
@@ -159,7 +176,7 @@ $$
 be its *gradient*. By the chain rule, we have $V(x(t))' = \nabla V(x(t)) \cdot x'(t)$ for each motion $x$ in $U.$
 
 :::definition{#definition-potential title="Potential"}
-Let $F : U \to \mathbb{R}^3$ be a force field. A *potential* of $F$ is a continuously differentiable function $V : U \to \mathbb{R}$ with
+Let $F \colon U \to \mathbb{R}^3$ be a force field. A *potential* of $F$ is a continuously differentiable function $V \colon U \to \mathbb{R}$ with
 
 $$
 F = -\nabla V.
@@ -172,7 +189,7 @@ The gradient points in the direction in which $V$ grows fastest. So because of t
 
 :::example{#example-potentials title="Weight and spring"}
 1. The weight $F(x) = (0, 0, -mg)$ has the potential $V(x) = mgx_3.$ So the potential energy is $mg$ times the height.
-2. A spring with one end at the point $0$ pulls with the force $F(x) = -kx$ by [](post:classical-mechanics-3#law-hooke). It has the potential $V(x) = \frac{1}{2}k|x|^2,$ because $\frac{\partial}{\partial x_i}\frac{1}{2}k(x_1^2 + x_2^2 + x_3^2) = kx_i.$
+2. A body on a spring moves along the first axis, and at $x_1 = 0$ the spring has its natural length. By [](post:classical-mechanics-3#law-hooke), the force is $F(x) = (-kx_1, 0, 0).$ It has the potential $V(x) = \frac{1}{2}kx_1^2.$ So the potential energy is the same for a spring that is stretched and for a spring that is compressed by the same length.
 :::
 
 If $V$ is a potential of $F,$ then $V + c$ is also one for each number $c.$ So we can choose where the height $0$ is: on the floor, on the table, or at the level of the sea. Only differences matter.
@@ -180,7 +197,7 @@ If $V$ is a potential of $F,$ then $V + c$ is also one for each number $c.$ So w
 More generally, each force that points to a fixed centre, and whose strength depends only on the distance, has a potential. This will be important for the planets.
 
 :::proposition{#proposition-central title="Forces to a centre"}
-Let $f : (0, \infty) \to \mathbb{R}$ be continuous, and let
+Let $f \colon (0, \infty) \to \mathbb{R}$ be continuous, and let
 
 $$
 F(x) = f(|x|) \, \frac{x}{|x|}
@@ -286,7 +303,7 @@ $$
 x'' = r\varphi'' e + r(\varphi')^2 n.
 $$
 
-Let $v = r\varphi'$ be the speed. The track is smooth, and so its push is $Nn$ with a number $N.$ The track can only push and not pull, which means that $N \geq 0.$ The weight is $(0, -mg),$ and its scalar product with $n$ is $-mg\cos\varphi.$ So the second law in the direction of $n$ is
+Let $v = r\varphi'$ be the speed. The track is smooth, and so its push is $Nn$ with a number $N.$ The track can only push and not pull, which means that $N \geq 0.$ The weight is $(0, -mg),$ and its dot product with $n$ is $-mg\cos\varphi.$ So the second law in the direction of $n$ is
 
 $$
 m\frac{v^2}{r} = N - mg\cos\varphi.
@@ -372,7 +389,7 @@ A potential is very useful. But does every force field have one? The key is to l
 
 *Figure. A bar shows the work during the trip.*
 
-For this, we need the work along a path. A *path* in $U$ from $p$ to $q$ is a continuous map $x : [t_0, t_1] \to U$ with $x(t_0) = p$ and $x(t_1) = q$ that consists of finitely many continuously differentiable pieces. So it may have corners. The path is *closed* if $p = q.$ The work of the force field $F$ along $x$ is
+For this, we need the work along a path. A *path* in $U$ from $p$ to $q$ is a continuous map $x \colon [t_0, t_1] \to U$ with $x(t_0) = p$ and $x(t_1) = q$ that consists of finitely many continuously differentiable pieces. So it may have corners. The path is *closed* if $p = q.$ The work of the force field $F$ along $x$ is
 
 $$
 \int_{t_0}^{t_1} F(x(t)) \cdot x'(t) \, dt.
@@ -381,7 +398,7 @@ $$
 It does not matter how fast we go along the path. This follows from the substitution rule. If we go backwards, then the work changes its sign.
 
 :::theorem{#theorem-conservative title="Round trips"}
-Let $U \subseteq \mathbb{R}^3$ be open and connected, and let $F : U \to \mathbb{R}^3$ be a force field. Then the following statements are equivalent:
+Let $U \subseteq \mathbb{R}^3$ be open and connected, and let $F \colon U \to \mathbb{R}^3$ be a force field. Then the following statements are equivalent:
 
 1. $F$ has a potential.
 2. The work of $F$ along each closed path is $0.$
@@ -431,6 +448,19 @@ So energy gets lost. But if you rub your hands, then they become warm. In the 18
 Weights fall slowly and turn a paddle wheel in a bucket of water. The friction in the water stops them from becoming fast. After many repetitions, the water is a little warmer. The result is always the same: for the same amount of work, we get the same amount of heat. To heat up $1$ kilogram of water by $1$ degree, a weight of $1$ kilogram must fall by about $424$ metres.
 :::
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={thePaddleWheelStill.src} />
+  <img
+    src={thePaddleWheel.src}
+    alt="A weight sinks slowly and turns a wheel with paddles in a bucket of water. It falls again and again, and the thermometer rises a little"
+    width="720"
+    height="296"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The experiment of Joule. In reality, the water becomes warmer by much less.*
+
 Today's value is about $427$ metres, or $4190$ joules. So Joule was wrong by less than one percent.
 
 <picture>
@@ -466,7 +496,7 @@ metres. This is higher than most mountains in the Alps. But our muscles turn onl
 
 ## Several Bodies
 
-At the end, let us see that the theorem is also true for several bodies that act on each other, for example the Sun and the planets. Let there be $n$ bodies with the masses $m_1, \ldots, m_n$ at the places $x_1, \ldots, x_n.$ For each pair $i < j,$ let $h_{ij} : (0, \infty) \to \mathbb{R}$ be a continuously differentiable function. We assume that the force of the body $j$ on the body $i$ is
+At the end, let us see that the theorem is also true for several bodies that act on each other, for example the Sun and the planets. Let there be $n$ bodies with the masses $m_1, \ldots, m_n$ at the places $x_1, \ldots, x_n.$ For each pair $i < j,$ let $h_{ij} \colon (0, \infty) \to \mathbb{R}$ be a continuously differentiable function. We assume that the force of the body $j$ on the body $i$ is
 
 $$
 F_{ij} = -h_{ij}'(|x_i - x_j|) \, \frac{x_i - x_j}{|x_i - x_j|},
