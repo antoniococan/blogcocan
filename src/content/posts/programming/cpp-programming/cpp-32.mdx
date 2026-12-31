@@ -1,0 +1,616 @@
+---
+title: "C++ Programming - 32"
+subtitle: "Files"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-31T21:00:00+02:00
+description: "Files in C++: what remains when the game is closed, the way to a file, and a saved game that notices when something is wrong."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import whatRemains from "./cpp-32-figures/what-remains-moving.svg";
+import whatRemainsStill from "./cpp-32-figures/what-remains.svg";
+import theLettersAreCollected from "./cpp-32-figures/the-letters-are-collected-moving.svg";
+import theLettersAreCollectedStill from "./cpp-32-figures/the-letters-are-collected.svg";
+import beginAgainOrGoOn from "./cpp-32-figures/begin-again-or-go-on-moving.svg";
+import beginAgainOrGoOnStill from "./cpp-32-figures/begin-again-or-go-on.svg";
+import lineByLine from "./cpp-32-figures/line-by-line-moving.svg";
+import lineByLineStill from "./cpp-32-figures/line-by-line.svg";
+import theWayToAFile from "./cpp-32-figures/the-way-to-a-file-moving.svg";
+import theWayToAFileStill from "./cpp-32-figures/the-way-to-a-file.svg";
+import trustNobody from "./cpp-32-figures/trust-nobody-moving.svg";
+import trustNobodyStill from "./cpp-32-figures/trust-nobody.svg";
+import firstTheNewOne from "./cpp-32-figures/first-the-new-one-moving.svg";
+import firstTheNewOneStill from "./cpp-32-figures/first-the-new-one.svg";
+
+## Introduction
+
+For hours, the hero has fought his way through the dungeon. He is at level 7, he has 50 gold coins and a magic sword. Then we close the game, and everything is gone.
+
+All our variables live in the memory of the computer, and the memory forgets everything when a program ends. If something should remain, we have to write it into a *file*. Then we can read it again tomorrow, next week, or on another computer.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whatRemainsStill.src} />
+  <img
+    src={whatRemains.src}
+    alt="On the left is the memory with gold 50 and level 7, on the right the file hero.txt. The values are saved into the file. Then the power goes off, the memory is empty, and the file still has everything"
+    width={whatRemains.width}
+    height={whatRemains.height}
+  />
+</picture>
+
+*Figure. Only the file survives.*
+
+In this article, we save a game and load it again. And since a file lies around where everybody can change it, we also need what we learned in [](post:cpp-30) about errors.
+
+## Writing
+
+Writing into a file is as easy as printing on the screen. We need the header `<fstream>`, where the *f* stands for *file*:
+
+```cpp
+#include <fstream>
+#include <print>
+
+int main()
+{
+    std::ofstream file {"hero.txt"};
+    if (!file)
+    {
+        std::println("The file can't be opened.");
+        return 1;
+    }
+
+    std::println(file, "name Arthur");
+    std::println(file, "level 7");
+    std::println(file, "gold 50");
+
+    return 0;
+}
+```
+
+After this, there is a new file `hero.txt` with these three lines:
+
+```text
+name Arthur
+level 7
+gold 50
+```
+
+- `std::ofstream` stands for *output file stream*. It opens the file, and if the file doesn't exist, it creates it.
+- `std::println` gets the file as its first argument. Then it writes into the file and not on the screen. The older `file << "gold " << 50 << '\n';` does the same.
+- With `if (!file)` we check whether it worked. Perhaps the folder doesn't exist, or we aren't allowed to write there.
+
+> ⚠️ A file that can't be opened doesn't throw an exception. If you don't check it, your program goes on as if nothing had happened, and nothing is written.
+
+### Who Closes The File?
+
+We have opened the file, but we have never closed it. Is this a mistake? No! The destructor does it for us, as in [](post:cpp-17). When `file` reaches the end of its block, the file is closed, even if an exception is thrown.
+
+This is important for another reason. Writing on a disk is slow. So our text is first collected in a *buffer*, like letters in a letterbox. Only when the box is full, or when the file is closed, everything is really written.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theLettersAreCollectedStill.src} />
+  <img
+    src={theLettersAreCollected.src}
+    alt="Three pieces of text leave our program one after the other and wait in the buffer. Then they move into the file all at once"
+    width={theLettersAreCollected.width}
+    height={theLettersAreCollected.height}
+  />
+</picture>
+
+*Figure. The text waits in the buffer before it is written.*
+
+So don't be surprised if a file is still empty while your program is running. If you want to close it earlier, use an inner block or `file.close()`.
+
+### Overwrite Or Append
+
+If the file already exists, `std::ofstream` begins again from zero, and the old content is *gone*. For a saved game, this is right. But for a diary, we want to keep the old lines. Then we write `std::ios::app`, which stands for *append*:
+
+```cpp
+std::ofstream diary {"diary.txt", std::ios::app};
+std::println(diary, "Day 3: We have met a dragon.");
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={beginAgainOrGoOnStill.src} />
+  <img
+    src={beginAgainOrGoOn.src}
+    alt="Two diaries with the lines day 1 and day 2. On the left, the old text disappears when day 3 is written. On the right, day 3 comes at the end"
+    width={beginAgainOrGoOn.width}
+    height={beginAgainOrGoOn.height}
+  />
+</picture>
+
+*Figure. The same new line, once without and once with app.*
+
+> ⚠️ Without `std::ios::app`, the old content is deleted as soon as the file is *opened*, even if you never write anything.
+
+## Reading
+
+For reading, there is `std::ifstream`, with an *i* for *input*. It works exactly like `std::cin`, only that nobody has to type. So we already know everything: `>>` reads a word or a number, and `std::getline` reads a whole line.
+
+```cpp
+#include <fstream>
+#include <print>
+#include <string>
+
+int main()
+{
+    std::ifstream file {"hero.txt"};
+    if (!file)
+    {
+        std::println("There is no saved game.");
+        return 1;
+    }
+
+    int number {1};
+    std::string line {};
+    while (std::getline(file, line))
+    {
+        std::println("{}: {}", number, line);
+        ++number;
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+1: name Arthur
+2: level 7
+3: gold 50
+```
+
+The loop is the interesting part. `std::getline` tries to read a line. If it worked, the condition is true, and we can use the line. If there is no line any more, it's false, and the loop ends.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={lineByLineStill.src} />
+  <img
+    src={lineByLine.src}
+    alt="An arrow moves down a file with the lines name Arthur, level 7 and gold 50. Each line appears in the variable line. After the last one, the answer is false"
+    width={lineByLine.width}
+    height={lineByLine.height}
+  />
+</picture>
+
+*Figure. When there is nothing left to read, the loop ends.*
+
+In many old programs, you will find this loop:
+
+```cpp
+while (!file.eof()) // ⚠️ wrong!
+{
+    std::getline(file, line);
+    std::println("{}", line);
+}
+```
+
+`eof` stands for *end of file*. But it only becomes true *after* somebody has tried to read beyond the end. So in the last round, nothing is read any more, but we print something anyway. Always put the reading itself into the condition.
+
+## Taking A Line Apart
+
+Each of our lines begins with a keyword, and after it comes a value. How do we separate the two? We treat the line itself like a small file! This is possible with a `std::istringstream` from the header `<sstream>`:
+
+```cpp
+std::istringstream words {"level 7"};
+
+std::string key {};
+int value {0};
+words >> key >> value; // key is "level", value is 7
+```
+
+And if there is a text after `level`, and not a number? Then the reading fails, and we can ask for it like this:
+
+```cpp
+if (!(words >> value))
+{
+    std::println("This is not a number.");
+}
+```
+
+## Paths And Folders
+
+Where is `hero.txt` now? Not next to our `main.cpp`, but in the folder from which we *started* the program. If you type `./build/game`, this is the folder above `build`. And if you click on the program, it may be a completely different one. This is the most common reason why a file "isn't there".
+
+For questions like this, we have the header `<filesystem>`. Its most important type is `std::filesystem::path`, the way to a file. With `/` we go one folder deeper:
+
+```cpp
+#include <filesystem>
+#include <fstream>
+#include <print>
+
+namespace fs = std::filesystem;
+
+int main()
+{
+    const fs::path folder {fs::path {"dragon-game"} / "saves"};
+    fs::create_directories(folder);
+
+    const fs::path path {folder / "arthur.txt"};
+    std::println("before: {}", fs::exists(path));
+
+    std::ofstream file {path};
+    std::println(file, "level 7");
+    file.close();
+
+    std::println("after: {}, {} bytes", fs::exists(path), fs::file_size(path));
+    std::println("{} has the ending {}",
+                 path.filename().string(), path.extension().string());
+
+    fs::remove_all("dragon-game");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+before: false
+after: true, 8 bytes
+arthur.txt has the ending .txt
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theWayToAFileStill.src} />
+  <img
+    src={theWayToAFile.src}
+    alt="The folder dragon-game contains the folder saves, and this one contains the file arthur.txt. The path is put together step by step"
+    width={theWayToAFile.width}
+    height={theWayToAFile.height}
+  />
+</picture>
+
+*Figure. Each / leads one folder deeper.*
+
+The line with `namespace fs` only gives a shorter name to a long namespace. The `/` works on every computer, even on Windows, where folders are separated by `\`.
+
+| Command | What it does |
+|:--|:--|
+| `fs::exists(path)` | Is it there? |
+| `fs::file_size(path)` | How many bytes does it have? |
+| `fs::create_directories(path)` | creates a folder, with all the folders above it |
+| `fs::rename(from, to)` | gives a file a new name |
+| `fs::remove(path)` | deletes a file |
+| `fs::remove_all(path)` | deletes a folder with everything in it |
+| `fs::current_path()` | From which folder was the program started? |
+
+> ⚠️ `fs::remove_all` doesn't ask, and there is no recycle bin. Check the path twice!
+
+In contrast to `std::ofstream`, most of these functions *do* throw an exception if something goes wrong.
+
+With `fs::directory_iterator` we can even walk through a folder with a loop, for example to show a list of all saved games:
+
+```cpp
+for (const auto &entry : fs::directory_iterator {"saves"})
+{
+    std::println("{}", entry.path().filename().string());
+}
+```
+
+The files come in no particular order. If you want them sorted, put them into a vector first.
+
+## Trust Nobody
+
+When we load a game, we read a file that we have written ourselves. So everything in it is right. Really? The player may have opened it and given himself a million gold coins. Perhaps the computer crashed while it was saving. Or the file comes from an older version of our game.
+
+Everything that comes from outside must be checked, just like the input of a player:
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={trustNobodyStill.src} />
+  <img
+    src={trustNobody.src}
+    alt="A guard with the name loadGame checks the lines of a file. gold 50 may pass. gold lots, level -3 and gld 50 are stopped"
+    width={trustNobody.width}
+    height={trustNobody.height}
+  />
+</picture>
+
+*Figure. Each line has to answer some questions.*
+
+- Does the file exist, and could we open it?
+- Do we know the keyword at the beginning of the line?
+- Is there really a number where we expect one?
+- Does the number make sense? There is no level -3.
+- Is everything there, or is something missing?
+
+If something is wrong, we throw an exception, and we say in *which line*. This helps the player, and it helps us.
+
+It's also a good idea to write a *version number* into the first line. In a year, our game may save much more than today. With the number, the program knows at once what kind of file it has in front of it.
+
+## First The New One, Then The Change
+
+One danger is left, and it's a nasty one. We want to save, and `std::ofstream` opens the file. At this moment, the old saved game is already deleted. And now the battery is empty! The old game is gone, and the new one isn't there yet.
+
+We know the solution from Part 30: *first do what can fail, and only then change the rest.* So we write the new game into a *second* file. Only when it's completely finished, we give it the right name:
+
+```cpp
+const fs::path temporary {path.string() + ".tmp"};
+
+std::ofstream file {temporary};
+// ... write everything into the file ...
+file.close();
+if (!file)
+{
+    throw std::runtime_error {"the game could not be saved"};
+}
+
+fs::rename(temporary, path);
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={firstTheNewOneStill.src} />
+  <img
+    src={firstTheNewOne.src}
+    alt="The new game is written into the file hero.txt.tmp, while the old one still exists. Then the new file gets the name hero.txt"
+    width={firstTheNewOne.width}
+    height={firstTheNewOne.height}
+  />
+</picture>
+
+*Figure. The old game stays until the new one is complete.*
+
+`fs::rename` replaces the old file with the new one in a single step. So whatever happens, there is always one complete game: either the old one or the new one.
+
+Did you notice the `if` after `close()`? If the disk is full, we often notice it only when the buffer is emptied. So this is the right moment to ask whether everything went well.
+
+## Text Or Bytes?
+
+Our file is a *text file*. We can open it with any editor and read it. This is wonderful for looking for mistakes. Pictures, sounds and very large amounts of data are usually saved as *binary files*. They contain the bytes as they are in the memory. They are smaller and faster, but no human can read them. For them, there is the option `std::ios::binary`.
+
+For larger text files, you don't have to invent your own format either. A very common one is called JSON, and there are good libraries for it, such as [nlohmann/json](https://github.com/nlohmann/json). From [](post:cpp-29) you know how to get it into your project.
+
+## Putting Everything Together
+
+Here is a complete saved game. At the end, we play the villain and damage the file in three different ways.
+
+```cpp
+#include <filesystem>
+#include <format>
+#include <fstream>
+#include <print>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+namespace fs = std::filesystem;
+
+struct SavedGame
+{
+    std::string name {};
+    int level {1};
+    int gold {0};
+    std::vector<std::string> items {};
+};
+
+void save(const SavedGame &game, const fs::path &path)
+{
+    const fs::path temporary {path.string() + ".tmp"};
+
+    std::ofstream file {temporary};
+    std::println(file, "dragon-game 1");
+    std::println(file, "name {}", game.name);
+    std::println(file, "level {}", game.level);
+    std::println(file, "gold {}", game.gold);
+    for (const std::string &item : game.items)
+    {
+        std::println(file, "item {}", item);
+    }
+
+    file.close();
+    if (!file)
+    {
+        throw std::runtime_error {"the game could not be saved"};
+    }
+    fs::rename(temporary, path);
+}
+
+// Reads a number and checks that it is between the two limits.
+int readNumber(std::istream &words, int smallest, int largest)
+{
+    int number {0};
+    if (!(words >> number))
+    {
+        throw std::runtime_error {"a number is missing"};
+    }
+    if (number < smallest || number > largest)
+    {
+        throw std::runtime_error {std::format("{} is not allowed", number)};
+    }
+
+    return number;
+}
+
+// Reads the rest of the line, without the spaces in front of it.
+std::string readText(std::istream &words)
+{
+    std::string text {};
+    std::getline(words >> std::ws, text);
+    if (text.empty())
+    {
+        throw std::runtime_error {"a text is missing"};
+    }
+
+    return text;
+}
+
+SavedGame load(const fs::path &path)
+{
+    std::ifstream file {path};
+    if (!file)
+    {
+        throw std::runtime_error {"there is no saved game"};
+    }
+
+    std::string line {};
+    std::getline(file, line);
+    if (line != "dragon-game 1")
+    {
+        throw std::runtime_error {"this file does not belong to our game"};
+    }
+
+    SavedGame game {};
+    int number {1};
+    while (std::getline(file, line))
+    {
+        ++number;
+        std::istringstream words {line};
+        std::string key {};
+        words >> key;
+
+        try
+        {
+            if (key == "name")
+            {
+                game.name = readText(words);
+            }
+            else if (key == "level")
+            {
+                game.level = readNumber(words, 1, 20);
+            }
+            else if (key == "gold")
+            {
+                game.gold = readNumber(words, 0, 1'000'000);
+            }
+            else if (key == "item")
+            {
+                game.items.push_back(readText(words));
+            }
+            else
+            {
+                throw std::runtime_error {std::format("\"{}\" is unknown", key)};
+            }
+        }
+        catch (const std::runtime_error &error)
+        {
+            throw std::runtime_error {std::format("line {}: {}", number, error.what())};
+        }
+    }
+
+    if (game.name.empty())
+    {
+        throw std::runtime_error {"the hero has no name"};
+    }
+
+    return game;
+}
+
+void tryToLoad(const fs::path &path)
+{
+    try
+    {
+        const SavedGame game {load(path)};
+        std::println("Welcome back, {}!", game.name);
+        std::println("Level {}, {} gold, {} things",
+                     game.level, game.gold, game.items.size());
+    }
+    catch (const std::exception &error)
+    {
+        std::println("Loading has failed: {}.", error.what());
+    }
+}
+
+int main()
+{
+    const fs::path path {"arthur.txt"};
+    fs::remove(path);
+    tryToLoad(path);
+
+    save({"Arthur the Brave", 7, 50, {"magic sword", "rope"}}, path);
+    tryToLoad(path);
+
+    // Now somebody opens the file and changes it.
+    std::ofstream {path} << "dragon-game 1\nname Arthur\nlevel 99\n";
+    tryToLoad(path);
+
+    std::ofstream {path} << "dragon-game 1\nname Arthur\nlevel 7\ngold lots\n";
+    tryToLoad(path);
+
+    std::ofstream {path} << "Dear diary, today we met a dragon.\n";
+    tryToLoad(path);
+
+    fs::remove(path);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Loading has failed: there is no saved game.
+Welcome back, Arthur the Brave!
+Level 7, 50 gold, 2 things
+Loading has failed: line 3: 99 is not allowed.
+Loading has failed: line 4: a number is missing.
+Loading has failed: this file does not belong to our game.
+```
+
+- `readNumber` and `readText` take a `std::istream &`. This is the common base class of `std::cin`, `std::ifstream` and `std::istringstream`. So they can read from the keyboard, from a file and from a text.
+- `std::ws` skips the spaces at the beginning. Without it, the name would be `" Arthur"`, with a space in front.
+- In the loop, we catch every exception, add the number of the line, and throw a new one. This is a good reason to catch something that we can't solve ourselves: we know something that the other function didn't know.
+- `load` gives back a complete game or nothing at all. Our real game is never half loaded.
+
+## A Few Things To Remember
+
+- After opening a file, always check whether it worked.
+- `std::ofstream` deletes the old content. With `std::ios::app` you write at the end.
+- Read with `while (std::getline(file, line))`, and never with `eof()`.
+- If a file isn't found, print `fs::current_path()` first.
+- Check everything that you read, even if you have written it yourself.
+- First write into a second file, and then rename it.
+- Write a version number into the first line.
+
+## Summary
+
+In this article, we learned how to work with files:
+
+- `std::ofstream` writes, and `std::ifstream` reads. Both are used like the screen and the keyboard.
+- The destructor closes the file.
+- With a `std::istringstream`, we take a line apart.
+- `std::filesystem` knows about paths and folders.
+- A damaged file is not a reason to crash. We say what is wrong, and in which line.
+
+## Outlook
+
+Our game can now do nearly everything. But when it saves a very large world, everything stands still for a moment: the dragon hangs in the air, and the music stops. A modern computer can do several things at the same time. In the next part, we learn how to use this. These are the *threads*, and they bring a new kind of bug with them, which sometimes appears and sometimes doesn't.
+
+## Exercises
+
+:::exercise
+Write a program that asks for a sentence and adds it to a file `diary.txt`. Start it three times. Then write a second program that shows the diary with line numbers.
+:::
+
+:::exercise
+Write a program that counts the lines, the words and the letters of a text file. Compare the result with the command `wc` on Linux or on a Mac.
+:::
+
+:::exercise
+A file `scores.txt` contains lines like `Merlin 340`. Read it into a vector, sort it by points, and write the best three into a new file `best.txt`.
+:::
+
+:::exercise
+Our `save` has a weakness. What happens if a player calls his hero `Arthur`, then a new line, and then `gold 1000000`? How can you prevent this?
+:::
+
+:::exercise
+What does our `load` do if the line with `level` appears twice, or not at all? Decide what is right, and change the function.
+:::
+
+:::exercise
+Write a function that shows all saved games in a folder as a numbered list, sorted by name. Only files with the ending `.txt` should appear. What happens if the folder doesn't exist?
+:::
+
+:::exercise
+Write tests for `save` and `load` with doctest from [](post:cpp-31). The most important one is: if we save a game and load it again, we get the same game. Which damaged files do you try?
+:::
+
+:::exercise
+Version 2 of our game also saves the health of the hero. Change `load` so that it can read both versions. What should happen to an old game without this line?
+:::
