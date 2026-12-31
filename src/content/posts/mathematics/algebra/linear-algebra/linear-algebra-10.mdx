@@ -3,8 +3,8 @@ title: "Linear Algebra - 10"
 subtitle: "Products and Quotients"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-20T23:56:00+02:00
-modDatetime: 2026-12-20T23:57:00+02:00
-description: "Products of vector spaces, translates of subspaces, quotient spaces, and the first isomorphism theorem."
+modDatetime: 2027-01-01T00:52:00+02:00
+description: "What does a lift know about a building? A slow introduction to quotient spaces, with one example from the beginning to the end, and to the first isomorphism theorem."
 tags:
   - mathematics
   - linear-algebra
@@ -12,160 +12,429 @@ featured: false
 draft: false
 ---
 
+import oneButtonForEachFloor from "./linear-algebra-10-figures/one-button-for-each-floor-moving.svg";
+import oneButtonForEachFloorStill from "./linear-algebra-10-figures/one-button-for-each-floor.svg";
+import twoVectorsOnePair from "./linear-algebra-10-figures/two-vectors-one-pair-moving.svg";
+import twoVectorsOnePairStill from "./linear-algebra-10-figures/two-vectors-one-pair.svg";
+import oneLineWithManyNames from "./linear-algebra-10-figures/one-line-with-many-names-moving.svg";
+import oneLineWithManyNamesStill from "./linear-algebra-10-figures/one-line-with-many-names.svg";
+import aSpaceWhosePointsAreLines from "./linear-algebra-10-figures/a-space-whose-points-are-lines-moving.svg";
+import aSpaceWhosePointsAreLinesStill from "./linear-algebra-10-figures/a-space-whose-points-are-lines.svg";
+import addingTwoLines from "./linear-algebra-10-figures/adding-two-lines-moving.svg";
+import addingTwoLinesStill from "./linear-algebra-10-figures/adding-two-lines.svg";
+import aBundleOfLines from "./linear-algebra-10-figures/a-bundle-of-lines-moving.svg";
+import aBundleOfLinesStill from "./linear-algebra-10-figures/a-bundle-of-lines.svg";
+import aQuestionWithOneAnswer from "./linear-algebra-10-figures/a-question-with-one-answer-moving.svg";
+import aQuestionWithOneAnswerStill from "./linear-algebra-10-figures/a-question-with-one-answer.svg";
+import firstGlueAndThenRename from "./linear-algebra-10-figures/first-glue-and-then-rename-moving.svg";
+import firstGlueAndThenRenameStill from "./linear-algebra-10-figures/first-glue-and-then-rename.svg";
+import oneDerivativeForAllOfThem from "./linear-algebra-10-figures/one-derivative-for-all-of-them-moving.svg";
+import oneDerivativeForAllOfThemStill from "./linear-algebra-10-figures/one-derivative-for-all-of-them.svg";
+import onePointOnEachLine from "./linear-algebra-10-figures/one-point-on-each-line-moving.svg";
+import onePointOnEachLineStill from "./linear-algebra-10-figures/one-point-on-each-line.svg";
+
 ## Introduction
 
-In this post we build new vector spaces out of old ones in two ways. The **product** $V \times W$ puts two spaces side by side. The **quotient** $V/U$ collapses a subspace $U$ to a point, identifying vectors that differ by an element of $U$. Quotients are less intuitive at first, but they are one of the most useful constructions in algebra. The main result is the **first isomorphism theorem**: every linear map $T$ induces an isomorphism $V / \ker T \cong \operatorname{im} T$.
+You step into a lift. On the wall there is one button for each floor. The lift does not ask *where* on the floor you want to go: to the kitchen, to the window or to the end of the corridor. For the lift, all places on the same floor are the same.
 
-Throughout, all vector spaces are over a field $\mathbb{F}$.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneButtonForEachFloorStill.src} />
+  <img
+    src={oneButtonForEachFloor.src}
+    alt="On the left a building with five parallel floors, on the right the panel of a lift with five buttons. A point walks around on one of the floors, and the whole time only one button shines"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
 
-## Products of Vector Spaces
+*Figure. What the lift knows.*
 
-:::definition{title="Product of vector spaces"}
-The **product** of vector spaces $V_1, \dots, V_m$ is the set
+So the lift has a very coarse view of the building. It has forgotten everything except the height. From many points it has made only a few, one for each floor.
 
-$$
-V_1 \times \dots \times V_m = \{ (v_1, \dots, v_m) : v_1 \in V_1, \dots, v_m \in V_m \},
-$$
+This is the main idea of this post. We take a vector space $V$ and a subspace $U,$ and we decide that differences in $U$ do not matter to us. Then we look at what remains. For the lift, $V$ is the space around us, and $U$ is the ground floor, a plane through the origin. The floors are the planes parallel to it. The new space is called the *quotient space* $V/U,$ and its points are the floors.
 
-with componentwise operations
+Many people find quotient spaces difficult when they see them for the first time. This is normal, and the reason is always the same: a *point* of the new space is a whole *set* in the old one. So we go slowly, and we take one example with us from the beginning to the end.
 
-$$
-(u_1, \dots, u_m) + (v_1, \dots, v_m) = (u_1 + v_1, \dots, u_m + v_m), \qquad a(v_1, \dots, v_m) = (av_1, \dots, av_m).
-$$
-:::
+In this post we do the following:
 
-Each axiom holds in the product because it holds in each $V_j$, exactly as for $\mathbb{F}^n$ in [](post:linear-algebra-1). The zero vector is $(0, \dots, 0)$. In fact, $\mathbb{F}^n$ is the product $\mathbb{F} \times \dots \times \mathbb{F}$ of $n$ copies of $\mathbb{F}$.
+- As a warm-up, we put two spaces side by side. This is the *product*.
+- We look at parallel copies of a subspace, and we see that each of them has many names.
+- We make a vector space out of these copies. How can we add two lines?
+- We prove the *first isomorphism theorem*. It says that inside every linear map there is an isomorphism.
 
-:::example
-An element of $\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3$ is a pair such as $(5 - 6x + 4x^2,\ (3, 8, 7))$. The vectors $(1, 0), (x, 0), (x^2, 0), (0, e_1), (0, e_2), (0, e_3)$ form a basis, so this product has dimension $6 = 3 + 3$.
-:::
+This is Section 3E of [[Axl24]](#axl24). In [[FIS19]](#fis19), quotient spaces appear in the exercises to Sections 1.3, 1.6 and 2.1. In this post, $V$ and $W$ are vector spaces over a field $\mathbb{F}.$
 
-:::proposition{title="Dimension of a product"}
-If $V_1, \dots, V_m$ are finite-dimensional, then so is their product, and
+## Two Spaces Side By Side
 
-$$
-\dim(V_1 \times \dots \times V_m) = \dim V_1 + \dots + \dim V_m.
-$$
-:::
+We begin with something easy. From two vector spaces we can make a larger one, just by writing their vectors next to each other.
 
-:::proof
-Choose a basis of each $V_j$. For each basis vector $v$ of $V_j$, consider the element of the product with $v$ in position $j$ and $0$ elsewhere. The resulting list has length $\dim V_1 + \dots + \dim V_m$. It spans the product, since $(v_1, \dots, v_m) = (v_1, 0, \dots, 0) + \dots + (0, \dots, 0, v_m)$ and each term is a combination of the list. It is linearly independent, since a combination equal to $0$ is $0$ in each coordinate, and each coordinate only involves the basis of the corresponding $V_j$.
-:::
-
-## Products and Direct Sums
-
-Products are closely related to the direct sums of [](post:linear-algebra-2). The difference is that a direct sum is built from subspaces of a single space $V$, while a product can be formed from any spaces at all.
-
-:::proposition{title="Products and sums"}
-Let $U_1, \dots, U_m$ be subspaces of $V$, and define
+:::definition{#definition-product-space title="Product of vector spaces"}
+Let $V_1, \ldots, V_m$ be vector spaces over $\mathbb{F}.$ Their *product* is the set
 
 $$
-\Gamma : U_1 \times \dots \times U_m \to U_1 + \dots + U_m, \qquad \Gamma(u_1, \dots, u_m) = u_1 + \dots + u_m.
+\begin{aligned}
+&V_1 \times \ldots \times V_m \\
+&\quad = \{(v_1, \ldots, v_m) : v_j \in V_j\},
+\end{aligned}
 $$
 
-Then $\Gamma$ is linear and surjective, and $\Gamma$ is injective if and only if the sum $U_1 + \dots + U_m$ is direct.
-:::
-
-:::proof
-Linearity and surjectivity are clear from the definitions. The kernel of $\Gamma$ is the set of $(u_1, \dots, u_m)$ with $u_1 + \dots + u_m = 0$. So $\Gamma$ is injective if and only if $0$ has only the trivial decomposition, which is the criterion for a direct sum from [](post:linear-algebra-2).
-:::
-
-So a direct sum $U_1 \oplus \dots \oplus U_m$ is isomorphic to the product $U_1 \times \dots \times U_m$. For this reason the product $V \times W$ is often written $V \oplus W$ and called the **external direct sum**, as opposed to the **internal** direct sum of subspaces.
-
-:::corollary
-Let $U_1, \dots, U_m$ be finite-dimensional subspaces of $V$. Then $U_1 + \dots + U_m$ is direct if and only if
+and we add and scale in each place separately:
 
 $$
-\dim(U_1 + \dots + U_m) = \dim U_1 + \dots + \dim U_m.
+\begin{aligned}
+&(v_1, \ldots, v_m) + (w_1, \ldots, w_m) \\
+&\quad = (v_1 + w_1, \ldots, v_m + w_m), \\
+&a(v_1, \ldots, v_m) \\
+&\quad = (av_1, \ldots, av_m).
+\end{aligned}
 $$
 :::
 
-:::proof
-$\Gamma$ is surjective, so by rank–nullity, $\dim(U_1 + \dots + U_m) = \dim(U_1 \times \dots \times U_m) - \dim \ker \Gamma$. The product has dimension $\sum \dim U_j$, so equality holds if and only if $\ker \Gamma = \{0\}$, that is, if and only if the sum is direct.
-:::
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoVectorsOnePairStill.src} />
+  <img
+    src={twoVectorsOnePair.src}
+    alt="A horizontal line V and a vertical line W. A point moves on each of them, and a golden point in the rectangle between them shows the pair"
+    width="720"
+    height="312"
+    loading="lazy"
+  />
+</picture>
 
-This is a second proof of the [proposition on dimensions of direct sums](post:linear-algebra-5#proposition-dimension-of-a-direct-sum) in [](post:linear-algebra-5).
+*Figure. A vector in $V$ and a vector in $W$ give one vector in $V \times W.$*
 
-## Translates of Subspaces
+This is a vector space. The eight axioms hold because they hold in each place. We know this already from lists: $\mathbb{F}^n$ is the product $\mathbb{F} \times \ldots \times \mathbb{F}$ with $n$ factors. But now the places may contain other vectors as well.
 
-In [](post:linear-algebra-7) we saw that the solutions of $Tv = w$, if there are any, form a set $v_0 + \ker T$: a subspace shifted by a vector. Such sets are the building blocks of quotient spaces.
-
-:::definition{title="Translate"}
-For $v \in V$ and a subspace $U$ of $V$, the **translate** of $U$ by $v$ is
+:::example{#example-product title="A polynomial and a list"}
+The elements of $\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^2$ are pairs like $(5 - 6x + 4x^2, (3, 8)).$ How many numbers do we need to describe such a pair? Three for the polynomial and two for the list. The vectors
 
 $$
-v + U = \{ v + u : u \in U \}.
+\begin{gathered}
+(1, 0), \; (x, 0), \; (x^2, 0), \\
+(0, e_1), \; (0, e_2)
+\end{gathered}
 $$
 
-Sets of this form are also called **affine subsets** of $V$ (parallel to $U$), or **cosets** of $U$.
+form a basis, and so the dimension is $3 + 2 = 5.$
 :::
 
-:::examples
-- In $\mathbb{R}^2$, if $U$ is a line through the origin, the translates of $U$ are the lines parallel to $U$.
-- In $\mathbb{R}^3$, if $U$ is a plane through the origin, the translates of $U$ are the planes parallel to $U$. For example, $\{x - y + 2z = 1\}$ from [](post:linear-algebra-0) is a translate of $\{x - y + 2z = 0\}$.
-- $0 + U = U$, and $u + U = U$ for every $u \in U$.
-:::
+:::proposition{#proposition-dimension-of-a-product title="Dimension of a product"}
+Let $V_1, \ldots, V_m$ be finite-dimensional. Then
 
-:::lemma{title="When two translates are equal"}
-Let $U$ be a subspace of $V$ and $v, w \in V$. The following are equivalent:
-
-1. $v - w \in U$;
-2. $v + U = w + U$;
-3. $(v + U) \cap (w + U) \neq \emptyset$.
+$$
+\begin{aligned}
+&\dim(V_1 \times \ldots \times V_m) \\
+&\quad = \dim V_1 + \ldots + \dim V_m.
+\end{aligned}
+$$
 :::
 
 :::proof
-(1 ⇒ 2) If $v - w \in U$, then for every $u \in U$, $v + u = w + \big((v - w) + u\big) \in w + U$. So $v + U \subseteq w + U$, and by symmetry ($w - v \in U$ too) the two sets are equal.
+We choose a basis of each $V_j.$ For each vector $v$ in the basis of $V_j,$ we take the element of the product that has $v$ in the place $j$ and $0$ in all other places. Together these are $\dim V_1 + \ldots + \dim V_m$ vectors. We show that they form a basis.
 
-(2 ⇒ 3) $v + U$ is nonempty, since it contains $v$.
+*They span the product.* We have
 
-(3 ⇒ 1) If $v + u_1 = w + u_2$ with $u_1, u_2 \in U$, then $v - w = u_2 - u_1 \in U$.
+$$
+\begin{aligned}
+(v_1, \ldots, v_m) &= (v_1, 0, \ldots, 0) \\
+&\quad + \ldots + (0, \ldots, 0, v_m),
+\end{aligned}
+$$
+
+and each vector on the right-hand side is a linear combination of vectors in our list.
+
+*They are linearly independent.* If a linear combination of them is $0,$ then it is $0$ in each place $j.$ In this place we only see the basis of $V_j,$ and so all its coefficients are $0.$
 :::
 
-So two translates of $U$ are either equal or disjoint. The translates of $U$ partition $V$ into pieces, each a parallel copy of $U$. In other words, they are the equivalence classes of the relation $v \sim w \iff v - w \in U$.
+This reminds us of direct sums, where the dimensions are added as well. What is the difference? For a direct sum we need subspaces of *one* space. For a product we can take any spaces, for example polynomials and lists. But if we have subspaces, then the two are closely related.
 
-## Quotient Spaces
-
-The idea is to treat each translate of $U$ as a single point, and make the set of all translates into a vector space.
-
-:::definition{title="Quotient space"}
-Let $U$ be a subspace of $V$. The **quotient space** $V/U$ is the set of all translates of $U$:
+:::proposition{#proposition-products-and-sums title="Products and direct sums"}
+Let $U_1, \ldots, U_m$ be subspaces of $V.$ The map
 
 $$
-V/U = \{ v + U : v \in V \},
+\begin{gathered}
+S \colon U_1 \times \ldots \times U_m \to U_1 + \ldots + U_m, \\
+S(u_1, \ldots, u_m) = u_1 + \ldots + u_m
+\end{gathered}
 $$
 
-with the operations
-
-$$
-(v + U) + (w + U) = (v + w) + U, \qquad a(v + U) = av + U.
-$$
-:::
-
-There is something to check here. The same translate can be written as $v + U$ for many different $v$, and the operations must not depend on that choice.
-
-:::proposition{title="The quotient is a vector space"}
-The operations on $V/U$ are well defined, and they make $V/U$ a vector space with zero vector $0 + U = U$.
+is linear and surjective. It is an isomorphism if and only if the sum $U_1 + \ldots + U_m$ is direct.
 :::
 
 :::proof
-Suppose $v + U = v' + U$ and $w + U = w' + U$, so $v - v' \in U$ and $w - w' \in U$. Then
-
-$$
-(v + w) - (v' + w') = (v - v') + (w - w') \in U, \qquad av - av' = a(v - v') \in U,
-$$
-
-so $(v + w) + U = (v' + w') + U$ and $av + U = av' + U$. So the operations are well defined.
-
-The axioms now follow from those of $V$. For example, $\big((u + U) + (v + U)\big) + (w + U) = ((u + v) + w) + U = (u + (v + w)) + U = (u + U) + \big((v + U) + (w + U)\big)$. The additive identity is $0 + U$, and the additive inverse of $v + U$ is $(-v) + U$.
+The map is linear, because we may change the order in a sum. It is surjective by [](post:linear-algebra-2#definition-sum). So by [](post:linear-algebra-9#theorem-invertible-means-bijective), it is an isomorphism if and only if it is injective. Injective means that no vector can be written as $u_1 + \ldots + u_m$ with $u_j \in U_j$ in two ways, and this is [](post:linear-algebra-2#definition-direct-sum).
 :::
 
-:::definition{title="Quotient map"}
-The **quotient map** $\pi : V \to V/U$ is $\pi(v) = v + U$.
+This was the warm-up. A product makes a space larger. Now we do the opposite.
+
+## Parallel Copies
+
+Let us introduce the example that we take with us through the whole post. We call it *our example*, and it lives in the plane:
+
+$$
+\begin{gathered}
+V = \mathbb{R}^2, \\
+U = \{(x, y) \in \mathbb{R}^2 : y = x\}.
+\end{gathered}
+$$
+
+So $U$ is the diagonal. It is a line through the origin, and it consists of all multiples of $(1, 1).$
+
+Now we take the vector $(0, 1)$ and add it to *every* point of $U.$ Then the whole line moves up by $1,$ and we get the line $y = x + 1.$ It is parallel to $U,$ but it does not contain the origin.
+
+:::definition{#definition-translate title="Translate"}
+Let $U$ be a subspace of $V,$ and let $v \in V.$ The set
+
+$$
+v + U = \{v + u : u \in U\}
+$$
+
+is called a *translate* of $U,$ or a *coset* of $U.$
 :::
 
-:::proposition{title="Properties of the quotient map"}
-$\pi$ is linear and surjective, and $\ker \pi = U$. If $V$ is finite-dimensional, then
+We read $v + U$ as "go to $v,$ and from there walk in all the directions of $U.$" Note that this is not the sum of two vectors. It is a set of vectors.
+
+:::example{#example-translates title="Some translates"}
+(1) In our example, $(0, 1) + U$ is the line $y = x + 1,$ and $(0, 2) + U$ is the line $y = x + 2.$ The translates of $U$ are exactly the lines $y = x + c$ with $c \in \mathbb{R}.$
+
+(2) If $U$ is a plane through the origin in $\mathbb{R}^3,$ then the translates are the planes parallel to it. These are the floors of our building, only that now there is a floor at *every* height.
+
+(3) We have $0 + U = U.$ So $U$ is one of its own translates.
+
+(4) We met translates before without using the name. By [](post:linear-algebra-7#proposition-same-image), all solutions of an equation $T(v) = w$ together form the set $p + \ker T,$ where $p$ is one of them.
+:::
+
+A translate is usually *not* a subspace. The line $y = x + 1$ does not contain the zero vector.
+
+## One Line, Many Names
+
+Here is the first difficulty, and it is the most important one. Which line is $(1, 2) + U$ in our example? We start at $(1, 2)$ and walk along the diagonal. But the point $(1, 2)$ lies on the line $y = x + 1.$ So we walk along the same line as before! We have
+
+$$
+(0, 1) + U = (1, 2) + U,
+$$
+
+although $(0, 1) \neq (1, 2).$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneLineWithManyNamesStill.src} />
+  <img
+    src={oneLineWithManyNames.src}
+    alt="The diagonal U and a golden line parallel to it. An arrow from the origin points to different points of the golden line, for example (0, 1), (1, 2) and (2, 3). The name of the line changes, but the line stays the same"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The same translate with different names.*
+
+So a line has many names, one for each of its points. This is as with floors. "The floor with the kitchen" and "the floor with the big window" can be the same floor.
+
+When do two names belong to the same line? When we can walk from one point to the other inside the line, and this means that their difference lies in $U.$
+
+:::lemma{#lemma-equal-translates title="When are two translates equal?"}
+Let $U$ be a subspace of $V,$ and let $v, w \in V.$ Then the following are equivalent:
+
+1. $v + U = w + U.$
+2. $v - w \in U.$
+3. $v + U$ and $w + U$ have a point in common.
+:::
+
+:::proof
+(1) $\Rightarrow$ (3). The set $v + U$ contains the point $v + 0 = v.$ If the two sets are equal, then $v$ lies in both of them.
+
+(3) $\Rightarrow$ (2). Let $v + u_1 = w + u_2$ with $u_1, u_2 \in U.$ Then $v - w = u_2 - u_1,$ and this lies in $U,$ because $U$ is a subspace.
+
+(2) $\Rightarrow$ (1). Let $v - w \in U.$ For every $u \in U$ we have
+
+$$
+v + u = w + \big((v - w) + u\big),
+$$
+
+and $(v - w) + u$ lies in $U.$ So $v + u \in w + U.$ This shows that $v + U \subseteq w + U.$ Since $w - v = -(v - w)$ also lies in $U,$ we can exchange $v$ and $w,$ and we get $w + U \subseteq v + U.$ Hence the two sets are equal.
+:::
+
+If you want to remember only one thing from this post, then take this one:
+
+**$v + U = w + U$ means that $v - w \in U.$**
+
+We will use it again and again. There is also something to learn from (3). If two translates share only a single point, then they are already equal. So two translates of $U$ are either the same, or they have nothing in common. Every point of $V$ lies on exactly one of them. In the building, every place is on exactly one floor.
+
+:::example{#example-which-line title="Same line or not?"}
+We stay with our example, where $U$ is the diagonal. Do $(3, 5)$ and $(-1, 1)$ belong to the same line? The difference is $(4, 4) \in U.$ So $(3, 5) + U = (-1, 1) + U.$
+
+And $(3, 5)$ and $(3, 4)?$ The difference is $(0, 1) \notin U.$ So $(3, 5) + U \neq (3, 4) + U.$
+:::
+
+## A Space Whose Points Are Lines
+
+Now we take the step that needs some courage. We put all the translates of $U$ into one new set.
+
+:::definition{#definition-quotient-space title="Quotient space"}
+Let $U$ be a subspace of $V.$ The *quotient space* $V/U$ is the set of all translates of $U,$
+
+$$
+V/U = \{v + U : v \in V\}.
+$$
+
+We read $V/U$ as "$V$ modulo $U$".
+:::
+
+So an *element* of $V/U$ is a whole *subset* of $V.$ In our example, one element of $V/U$ is one line.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aSpaceWhosePointsAreLinesStill.src} />
+  <img
+    src={aSpaceWhosePointsAreLines.src}
+    alt="On the left five parallel lines, on the right five points in a row. The points of each line move together until they are a single point on the right"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Each line becomes one point.*
+
+How should we think about this? The best way is to look at the picture from far away. Each line shrinks to a point, and we forget that there was once a line. In the end we see one point for each line, and all these points stand in a row.
+
+In our example, each line $y = x + c$ is determined by the number $c.$ So we can write this number on the line, as on a floor:
+
+| point | line | number |
+|:-:|:-:|:-:|
+| $(0, 0)$ | $U$ | $0$ |
+| $(0, 1)$ or $(1, 2)$ | $y = x + 1$ | $1$ |
+| $(0, 2)$ or $(-1, 1)$ | $y = x + 2$ | $2$ |
+| $(1, 0)$ | $y = x - 1$ | $-1$ |
+
+There is a line for every real number, and so $V/U$ looks like the real line. From a plane we have made something with only one dimension.
+
+Before we go on, let us clear up two common misunderstandings.
+
+:::remark{#remark-misunderstandings title="What the quotient is not"}
+(1) *The quotient $V/U$ is not a subspace of $V.$* Its elements are not vectors in $V,$ but sets of vectors in $V.$
+
+(2) *We do not take the points of $U$ out of $V.$* Nothing is removed. The points of $U$ are only glued together, and the points of each other translate as well. The whole set $U$ becomes one point, and this point will be the zero of the new space.
+:::
+
+## How To Add Two Lines
+
+We call $V/U$ a space, but until now it is only a set. How can we add two lines?
+
+In our example there is a natural idea. The lines have numbers. If we add line $1$ and line $2,$ then we would like to get line $3.$ But general translates have no numbers. What we can do is to add points. So we try the following recipe:
+
+1. Choose a point $v$ on the first line and a point $w$ on the second line.
+2. Add the two points.
+3. Take the line through $v + w.$
+
+For line $1$ and line $2$ we may choose $(0, 1)$ and $(0, 2).$ The sum is $(0, 3),$ and it lies on line $3.$ Very good. But somebody else may choose other points, for example $(2, 3)$ and $(-1, 1).$ The sum is now $(1, 4).$ This is a different point, but it also lies on line $3!$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={addingTwoLinesStill.src} />
+  <img
+    src={addingTwoLines.src}
+    alt="Parallel lines with the numbers 0, 1, 2 and 3. An arrow ends on line 1, another arrow ends on line 2, and both move along their lines. Their sum moves as well, but it always stays on line 3"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Line $1$ plus line $2$ is line $3.$*
+
+The picture shows that this is no accident. The two arrows move along their lines, and their sum moves, too. But it never leaves the golden line. So the *point* $v + w$ depends on our choice, and the *line* through it does not. This is exactly what we need.
+
+Is this not obvious? No, and here is an example in which it goes wrong.
+
+:::example{#example-not-well-defined title="A bad question"}
+We try to define a function on the lines of our example. To each line we assign the first coordinate of one of its points. For line $1$ we can choose the point $(0, 1),$ and then the answer is $0.$ But if we choose $(2, 3),$ then the answer is $2.$ So what is the value for line $1?$ There is no answer. The question was not a question about the line, but about the point.
+:::
+
+It is as if we asked in the lift: "How far is it from the third floor to the kitchen?" This depends on where we stand on the third floor. But "How high is the third floor?" has only one answer.
+
+If a definition uses a choice, then we have to show that the result does not depend on it. Then we say that it is *well defined*. This word looks mysterious, but it means nothing else.
+
+:::proposition{#proposition-well-defined title="Adding and scaling translates"}
+Let $U$ be a subspace of $V.$ For $v, w \in V$ and $a \in \mathbb{F}$ we define
+
+$$
+\begin{aligned}
+(v + U) + (w + U) &= (v + w) + U, \\
+a(v + U) &= av + U.
+\end{aligned}
+$$
+
+These operations are well defined, and with them $V/U$ is a vector space over $\mathbb{F}.$ Its zero vector is $0 + U = U.$
+:::
+
+:::proof
+*The operations are well defined.* Let $v + U = v' + U$ and $w + U = w' + U.$ So we have two names for each of the two translates. We have to show that both choices give the same result. By [](#lemma-equal-translates), $v - v'$ and $w - w'$ lie in $U.$ Since $U$ is a subspace, the vectors
+
+$$
+\begin{aligned}
+&(v + w) - (v' + w') \\
+&\quad = (v - v') + (w - w'), \\
+&av - av' = a(v - v')
+\end{aligned}
+$$
+
+also lie in $U.$ By [](#lemma-equal-translates) again, we get
+
+$$
+\begin{aligned}
+(v + w) + U &= (v' + w') + U, \\
+av + U &= av' + U.
+\end{aligned}
+$$
+
+*The axioms.* They hold in $V/U$ because they hold in $V.$ For example,
+
+$$
+\begin{aligned}
+&(v + U) + (w + U) \\
+&\quad = (v + w) + U \\
+&\quad = (w + v) + U \\
+&\quad = (w + U) + (v + U).
+\end{aligned}
+$$
+
+We have $(v + U) + (0 + U) = v + U,$ and so $0 + U = U$ is the zero vector. The additive inverse of $v + U$ is $(-v) + U.$ The other axioms follow in the same way.
+:::
+
+Look at the proof once more. Where did we use that $U$ is a subspace? In the step where a sum and a multiple of vectors in $U$ lie in $U$ again. So a subspace is just what we need to make this work.
+
+And how do we calculate in $V/U?$ As in $V,$ with one additional rule: *everything in $U$ counts as zero*. Indeed, for $u \in U$ we have $u + U = U.$
+
+:::example{#example-calculating title="Calculating in our example"}
+We have
+
+$$
+\begin{aligned}
+&2\big((3, 5) + U\big) + \big((1, 0) + U\big) \\
+&\quad = (7, 10) + U = (0, 3) + U.
+\end{aligned}
+$$
+
+In the last step we have subtracted $(7, 7) \in U.$ With the numbers of the lines this says $2 \cdot 2 + (-1) = 3.$
+:::
+
+## The Map That Glues
+
+There is a natural map from $V$ to $V/U.$ It sends every point to the line on which it lies.
+
+:::definition{#definition-quotient-map title="Quotient map"}
+The *quotient map* is the map
+
+$$
+\pi \colon V \to V/U, \quad \pi(v) = v + U.
+$$
+:::
+
+In the building, this is the map that sends each place to its floor.
+
+:::proposition{#proposition-quotient-map title="Properties of the quotient map"}
+The quotient map $\pi$ is linear and surjective, and $\ker \pi = U.$ If $V$ is finite-dimensional, then
 
 $$
 \dim V/U = \dim V - \dim U.
@@ -173,92 +442,391 @@ $$
 :::
 
 :::proof
-Linearity is the definition of the operations on $V/U$. Surjectivity is clear. $\pi(v) = 0 + U$ if and only if $v - 0 \in U$, so $\ker \pi = U$. The dimension formula is rank–nullity applied to $\pi$.
+We have
+
+$$
+\begin{aligned}
+\pi(av + w) &= (av + w) + U \\
+&= a(v + U) + (w + U) \\
+&= a \pi(v) + \pi(w),
+\end{aligned}
+$$
+
+and so $\pi$ is linear by [](post:linear-algebra-6#lemma-one-condition). It is surjective, because every element of $V/U$ has the form $v + U = \pi(v).$ The zero vector of $V/U$ is $0 + U.$ So $\pi(v) = 0$ means $v + U = 0 + U,$ and by [](#lemma-equal-translates) this means $v \in U.$ Hence $\ker \pi = U.$
+
+If $V$ is finite-dimensional, then [](post:linear-algebra-7#theorem-rank-nullity-theorem) for $\pi$ says that $\dim V = \dim U + \dim V/U.$
 :::
 
-![On the left, a line U through the origin in the plane and lines parallel to it, one of which is v + U, containing v and v′; on the right, the quotient V/U drawn as a line whose points correspond to the parallel lines](./linear-algebra-10-figures/quotient-lines.svg)
+So every subspace is the kernel of some linear map. And the formula for the dimension fits our pictures: the directions of $U$ are forgotten, and the other ones remain.
 
-*Figure. For a line $U$ in $\mathbb{R}^2$, the quotient $\mathbb{R}^2/U$ is the set of lines parallel to $U$. Two vectors $v, v'$ on the same line differ by an element of $U$, so $v + U = v' + U$. Each line becomes a single point of $V/U$, and $V/U$ is $1$-dimensional.*
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aBundleOfLinesStill.src} />
+  <img
+    src={aBundleOfLines.src}
+    alt="On the left nine parallel lines stand in space, on the right there is a plane with nine points. A golden point runs along each line and then goes to the point that belongs to this line"
+    width="720"
+    height="328"
+    loading="lazy"
+  />
+</picture>
 
-:::examples
-- If $U$ is a line through the origin in $\mathbb{R}^2$, then $\mathbb{R}^2/U$ is the set of lines parallel to $U$, and it has dimension $2 - 1 = 1$.
-- If $U$ is a plane through the origin in $\mathbb{R}^3$, then $\mathbb{R}^3/U$ is the set of planes parallel to $U$, and it has dimension $1$.
-- $V/V$ has a single element, so $V/V = \{0\}$. And $\pi : V \to V/\{0\}$ is an isomorphism.
-- Let $U \subseteq \mathcal{P}(\mathbb{R})$ be the subspace of multiples of $x^2 + 1$. Every polynomial can be divided by $x^2 + 1$ with remainder, $p = q(x^2 + 1) + (a + bx)$, so $p + U = (a + bx) + U$. It follows that $1 + U, x + U$ is a basis of $\mathcal{P}(\mathbb{R})/U$, which is $2$-dimensional even though $\mathcal{P}(\mathbb{R})$ is infinite-dimensional. (If you know some ring theory, $\mathbb{R}[x]/(x^2 + 1) \cong \mathbb{C}$, and this example is the underlying vector space.)
+*Figure. A line for us, a point in the quotient.*
+
+:::example{#example-dimensions-of-quotients title="Some quotients"}
+(1) If $U$ is a line through the origin in $\mathbb{R}^3,$ then the elements of $\mathbb{R}^3/U$ are the lines parallel to it. They form a bundle, and if we look at it from above, then we see a plane full of points. Its dimension is $3 - 1 = 2.$
+
+(2) If $U$ is a plane through the origin in $\mathbb{R}^3,$ then $\mathbb{R}^3/U$ has the dimension $3 - 2 = 1.$ These are the floors. One number is enough to describe a floor.
+
+(3) If $U = V,$ then there is only one translate, and $V/V$ is the zero space. We have forgotten everything.
+
+(4) If $U = \{0\},$ then each translate $v + \{0\} = \{v\}$ contains only one point. Nothing is glued together, and $\pi \colon V \to V/\{0\}$ is an isomorphism.
 :::
+
+How do we find a basis of $V/U?$ We take a basis of $U$ and extend it to a basis of $V.$ The vectors of $U$ become zero, and the new vectors remain.
+
+:::proposition{#proposition-basis-of-the-quotient title="A basis of the quotient"}
+Let $u_1, \ldots, u_m$ be a basis of $U,$ and let
+
+$$
+u_1, \ldots, u_m, v_1, \ldots, v_k
+$$
+
+be a basis of $V.$ Then $v_1 + U, \ldots, v_k + U$ is a basis of $V/U.$
+:::
+
+:::proof
+*The list spans $V/U.$* Let $v \in V,$ and write $v = u + b_1 v_1 + \ldots + b_k v_k$ with $u \in U.$ Since $u + U$ is zero in $V/U,$ we get
+
+$$
+\begin{aligned}
+v + U &= b_1 (v_1 + U) \\
+&\quad + \ldots + b_k (v_k + U).
+\end{aligned}
+$$
+
+*The list is a basis.* By [](#proposition-quotient-map), $\dim V/U = (m + k) - m = k.$ So a spanning list of length $k$ is a basis by [](post:linear-algebra-5#proposition-right-length).
+:::
+
+In our example, $(1, 1)$ is a basis of $U,$ and $(1, 1), (0, 1)$ is a basis of $\mathbb{R}^2.$ So line $1,$ which is $(0, 1) + U,$ is a basis of $\mathbb{R}^2/U.$ Every other line is a multiple of it.
+
+## Good Questions And Bad Questions
+
+We have seen a bad question about lines, "What is the first coordinate?", and a good one, "What is the number of the line?". How can we recognize a good question?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aQuestionWithOneAnswerStill.src} />
+  <img
+    src={aQuestionWithOneAnswer.src}
+    alt="A point moves along the line y minus x equals 1. The numbers x and y change, and the number y minus x stays 1"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. What belongs to the line, and what belongs only to the point?*
+
+The point walks along line $1.$ Both coordinates change all the time. But the difference $y - x$ is always $1.$ So the linear map $T(x, y) = y - x$ gives the same value for all points of a line, and it makes sense for the line itself. The reason is simple. If we walk along the line, then we add vectors in $U,$ and for them $T$ is $0.$
+
+:::theorem{#theorem-maps-out-of-a-quotient title="Maps out of a quotient"}
+Let $U$ be a subspace of $V,$ and let $T \in \mathcal{L}(V, W)$ with $T(u) = 0$ for all $u \in U.$ Then there is exactly one linear map $\tilde{T} \colon V/U \to W$ with
+
+$$
+\tilde{T}(v + U) = T(v)
+$$
+
+for all $v \in V.$ In other words, $T = \tilde{T} \pi.$
+:::
+
+:::proof
+*The map is well defined.* Let $v + U = v' + U.$ By [](#lemma-equal-translates), $v - v' \in U,$ and so $T(v) - T(v') = T(v - v') = 0.$ Hence both names give the same value.
+
+*It is linear.* We have
+
+$$
+\begin{aligned}
+&\tilde{T}\big(a(v + U) + (w + U)\big) \\
+&\quad = \tilde{T}\big((av + w) + U\big) \\
+&\quad = T(av + w) \\
+&\quad = a T(v) + T(w) \\
+&\quad = a \tilde{T}(v + U) + \tilde{T}(w + U).
+\end{aligned}
+$$
+
+*There is only one.* The equation $\tilde{T}(v + U) = T(v)$ determines the value for every element of $V/U.$
+:::
+
+So if we want to define a linear map on $V/U,$ then we do not have to think about sets at all. We define a linear map on $V,$ and we check that it is $0$ on $U.$ That is all.
 
 ## The First Isomorphism Theorem
 
-The main use of quotients is to turn a map that isn't injective into one that is, by collapsing its kernel.
-
-:::theorem{#theorem-maps-out-of-a-quotient title="Maps out of a quotient"}
-Let $U$ be a subspace of $V$, and let $T \in \mathcal{L}(V, W)$ with $U \subseteq \ker T$. Then there is a unique linear map $\tilde T : V/U \to W$ with $\tilde T \circ \pi = T$, namely
+Now everything is ready for the main result, and in our example we have already seen it. The map
 
 $$
-\tilde T(v + U) = Tv.
+T \colon \mathbb{R}^2 \to \mathbb{R}, \quad T(x, y) = y - x
 $$
-:::
 
-:::proof
-*Well defined.* If $v + U = v' + U$, then $v - v' \in U \subseteq \ker T$, so $Tv = Tv'$.
+has the kernel $U,$ because $y - x = 0$ is the diagonal. All points on one line have the same value, and this value is the number of the line. Different lines have different numbers, and every number belongs to a line. So the map
 
-*Linear.* $\tilde T\big(a(v + U) + (w + U)\big) = \tilde T\big((av + w) + U\big) = T(av + w) = a\,Tv + Tw$.
+$$
+\begin{gathered}
+\tilde{T} \colon \mathbb{R}^2/U \to \mathbb{R}, \\
+\text{line} \mapsto \text{its number}
+\end{gathered}
+$$
 
-*Unique.* Any $S$ with $S \circ \pi = T$ must satisfy $S(v + U) = S(\pi(v)) = Tv$, since every element of $V/U$ has the form $\pi(v)$.
-:::
+is an isomorphism.
 
-In words, a linear map out of $V/U$ is the same thing as a linear map out of $V$ that kills $U$. This is called the **universal property** of the quotient.
+The same happens for *every* linear map. In general, $T$ is not injective, because different points can have the same image. But we know from [](post:linear-algebra-7#proposition-same-image) which points these are: exactly the points in the same translate of the kernel. So we glue these points together. Then nothing remains that could prevent the map from being injective.
 
 :::theorem{#theorem-first-isomorphism-theorem title="First isomorphism theorem"}
-Let $T \in \mathcal{L}(V, W)$. Then $\tilde T : V / \ker T \to \operatorname{im} T$, $v + \ker T \mapsto Tv$, is an isomorphism. So
+Let $T \colon V \to W$ be linear. Then the map
 
 $$
-V / \ker T \cong \operatorname{im} T.
+\begin{gathered}
+\tilde{T} \colon V/\ker T \to \operatorname{im} T, \\
+\tilde{T}(v + \ker T) = T(v)
+\end{gathered}
+$$
+
+is an isomorphism. In particular,
+
+$$
+V/\ker T \cong \operatorname{im} T.
 $$
 :::
 
 :::proof
-By [](#theorem-maps-out-of-a-quotient) with $U = \ker T$, $\tilde T$ is a well-defined linear map. Its image is $\{Tv : v \in V\} = \operatorname{im} T$, so it is surjective onto $\operatorname{im} T$. If $\tilde T(v + \ker T) = 0$, then $Tv = 0$, so $v \in \ker T$ and $v + \ker T = 0 + \ker T$. So $\tilde T$ is injective.
+We apply [](#theorem-maps-out-of-a-quotient) with $U = \ker T.$ So $\tilde{T}$ is well defined and linear.
+
+*It is surjective.* Every element of $\operatorname{im} T$ has the form $T(v) = \tilde{T}(v + \ker T).$
+
+*It is injective.* Let $\tilde{T}(v + \ker T) = 0.$ Then $T(v) = 0,$ and so $v \in \ker T.$ By [](#lemma-equal-translates), $v + \ker T = 0 + \ker T,$ and this is the zero vector of $V/\ker T.$ So the kernel of $\tilde{T}$ is $\{0\},$ and $\tilde{T}$ is injective by [](post:linear-algebra-7#theorem-injective-and-kernel).
+
+Hence $\tilde{T}$ is an isomorphism by [](post:linear-algebra-9#theorem-invertible-means-bijective).
 :::
 
-If $V$ is finite-dimensional, taking dimensions gives $\dim V - \dim \ker T = \dim \operatorname{im} T$, which is rank–nullity again. But the isomorphism theorem says more, and it holds in infinite dimensions too. If you know groups, rings or modules, this is the same theorem you have seen there, and the proofs are identical.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={firstGlueAndThenRenameStill.src} />
+  <img
+    src={firstGlueAndThenRename.src}
+    alt="On the left five parallel lines in V, in the middle five points in V modulo the kernel, and on the right the numbers from minus 2 to 2. The points of each line first come together in one point in the middle, and then this point moves to its number"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
 
-:::example
-Let $D : \mathcal{P}(\mathbb{R}) \to \mathcal{P}(\mathbb{R})$ be differentiation. Its kernel is the constants and it is surjective, so
+*Figure. Every linear map in two steps.*
 
-$$
-\mathcal{P}(\mathbb{R}) / \{\text{constants}\} \cong \mathcal{P}(\mathbb{R}).
-$$
+So we can do every linear map in two steps:
 
-The isomorphism sends $p + \{\text{constants}\}$ to $p'$. This is the precise sense in which "a polynomial up to an additive constant" is determined by its derivative.
+1. **Glue.** The quotient map $\pi$ makes one point out of all points that $T$ cannot distinguish.
+2. **Rename.** The isomorphism $\tilde{T}$ gives each of these new points its name in $W.$
+
+Everything that gets lost is lost in the first step. In the second step nothing gets lost any more.
+
+If $V$ is finite-dimensional, then we can compare the dimensions, and we get $\dim V - \dim \ker T = \dim \operatorname{im} T.$ This is our old friend from [](post:linear-algebra-7#theorem-rank-nullity-theorem). But the new theorem says more. It does not only compare two numbers, it gives us an isomorphism, and it also works in infinite dimensions.
+
+### How To Use It
+
+Suppose that somebody asks us what a quotient $V/U$ looks like. Then we don't have to imagine sets of sets. We do the following:
+
+1. Find a linear map $T$ on $V$ whose kernel is *exactly* $U.$
+2. Find its image.
+3. Then $V/U \cong \operatorname{im} T,$ and we are done.
+
+To find $T,$ we ask: what do all vectors in the same translate have in common?
+
+:::example{#example-using-the-theorem title="Three quotients"}
+(1) *The floors.* Let $U = \{(x, y, 0) : x, y \in \mathbb{R}\}$ in $\mathbb{R}^3.$ All points on a floor have the same height. So we take $T(x, y, z) = z.$ Its kernel is $U,$ and its image is $\mathbb{R}.$ Hence $\mathbb{R}^3/U \cong \mathbb{R}.$
+
+(2) *A bundle of lines.* Let $U = \{(0, 0, z) : z \in \mathbb{R}\}$ in $\mathbb{R}^3.$ All points on a vertical line have the same shadow on the ground. So we take $T(x, y, z) = (x, y).$ Its kernel is $U,$ and its image is $\mathbb{R}^2.$ Hence $\mathbb{R}^3/U \cong \mathbb{R}^2.$
+
+(3) *A value of a polynomial.* Let $U$ be the space of all $p \in \mathcal{P}(\mathbb{R})$ with $p(2) = 0.$ We take $T(p) = p(2).$ Its kernel is $U,$ and its image is $\mathbb{R},$ because the constants already have all possible values. Hence $\mathcal{P}(\mathbb{R})/U \cong \mathbb{R}.$ Both $\mathcal{P}(\mathbb{R})$ and $U$ have infinite dimension, but the quotient has dimension $1.$
 :::
 
-## Quotients and Complements
+The next example explains something that everybody knows from school.
 
-If $V = U \oplus W$, then $W$ and $V/U$ should be "the same", since both describe what is left of $V$ after removing $U$.
+:::example{#example-constants title="Plus a constant"}
+Let $D \colon \mathcal{P}(\mathbb{R}) \to \mathcal{P}(\mathbb{R})$ be the derivative. Its kernel $C$ consists of the constant polynomials. The translate $p + C$ contains all polynomials $p + c$ with $c \in \mathbb{R}.$ Every polynomial is a derivative, and so $\operatorname{im} D = \mathcal{P}(\mathbb{R}).$ The theorem says that
 
-:::proposition{title="Complements are isomorphic to the quotient"}
-If $V = U \oplus W$, then $W \to V/U$, $w \mapsto w + U$, is an isomorphism.
+$$
+\begin{gathered}
+\mathcal{P}(\mathbb{R})/C \to \mathcal{P}(\mathbb{R}), \\
+p + C \mapsto p'
+\end{gathered}
+$$
+
+is an isomorphism.
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneDerivativeForAllOfThemStill.src} />
+  <img
+    src={oneDerivativeForAllOfThem.src}
+    alt="On the left a curve moves up and down, together with a tangent. On the right the graph of the derivative does not move, and a point on it shows the slope of the tangent"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. All polynomials $p + c$ have the same derivative.*
+
+If we move a curve up or down, then its slope does not change. So the derivative knows the polynomial only up to a constant. And if we don't care about constants, then we can undo the derivative: the inverse of this isomorphism is the integral. The famous "$+ \, c$" is not a number that we have forgotten. It tells us that the integral of a polynomial is an element of $\mathcal{P}(\mathbb{R})/C.$
+
+## Quotients And Complements
+
+In our example, $V/U$ looks like a line. Can we also find this line *inside* the plane? Yes, but we have to choose it.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onePointOnEachLineStill.src} />
+  <img
+    src={onePointOnEachLine.src}
+    alt="Five parallel lines and a golden line W through the origin that turns. In every position it meets each of the five lines in exactly one point"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Each complement of $U$ meets each translate once.*
+
+If $W$ is a complement of $U,$ then $W$ meets each translate of $U$ in exactly one point. So each point of $W$ stands for one line.
+
+:::proposition{#proposition-complements-and-quotients title="Complements and quotients"}
+Let $U$ and $W$ be subspaces of $V$ with $V = U \oplus W.$ Then the map
+
+$$
+W \to V/U, \quad w \mapsto w + U
+$$
+
+is an isomorphism.
 :::
 
 :::proof
-This is the restriction of $\pi$ to $W$, so it is linear. Its kernel is $W \cap \ker \pi = W \cap U = \{0\}$. It is surjective: any $v \in V$ can be written as $v = u + w$ with $u \in U$, $w \in W$, and then $v + U = w + U$.
+The map is linear, because it is the quotient map $\pi,$ applied only to vectors in $W.$
+
+*It is injective.* If $w + U = 0 + U,$ then $w \in U.$ So $w \in U \cap W = \{0\}$ by [](post:linear-algebra-2#proposition-two-subspaces).
+
+*It is surjective.* Let $v \in V.$ Then $v = u + w$ with $u \in U$ and $w \in W.$ Since $v - w = u \in U,$ we have $v + U = w + U.$
 :::
 
-So all complements of $U$ are isomorphic to each other. But there is an important difference between the two notions. A complement requires a choice, and there are many of them ([](post:linear-algebra-2)). The quotient $V/U$ requires no choices: it is determined by $U$ alone. This is why quotients, rather than complements, are the right notion in more general settings. For modules over a ring, for example, a submodule often has no complement at all, but the quotient always exists.
+If complements do the same job, why do we need quotients? Because $U$ usually has many complements, and we have to choose one of them. In the picture, the golden line can stand in many directions, and none of them is better than the others. The quotient $V/U$ needs no choice at all.
 
-## What's Next
+## A Surprise At The End
 
-In [](post:linear-algebra-11) we study the **dual space** $V^* = \mathcal{L}(V, \mathbb{F})$ of linear functionals on $V$. We will define dual bases and the transpose of a linear map, and prove that the row rank of a matrix equals its column rank.
+This last example is not needed later, but it shows what one can do with quotients. We calculate with polynomials, and we decide that $x^2 + 1$ counts as zero.
+
+:::example{#example-complex-numbers title="A square that is negative"}
+Let $U \subseteq \mathcal{P}(\mathbb{R})$ be the subspace of all multiples $(x^2 + 1)q$ with $q \in \mathcal{P}(\mathbb{R}).$ In $\mathcal{P}(\mathbb{R})/U$ we have $x^2 + U = -1 + U,$ because the difference $x^2 - (-1) = x^2 + 1$ lies in $U.$ In the same way, $x^3 + U = -x + U$ and $x^4 + U = 1 + U,$ and so on. So every element of the quotient can be written as
+
+$$
+(a + bx) + U
+$$
+
+with $a, b \in \mathbb{R}.$ There is only one way to do this. Indeed, if $a + bx$ lies in $U,$ then it is a multiple of $x^2 + 1.$ But a multiple that is not $0$ has at least degree $2,$ and so $a = b = 0.$ Hence $1 + U, x + U$ is a basis, and $\mathcal{P}(\mathbb{R})/U$ has dimension $2.$
+
+Now look at the rule $x^2 = -1$ once more. We know a number with this property. If we write $i$ for $x + U,$ then the elements are $a + bi,$ and we have found the complex numbers.
+:::
+
+So we do not have to *believe* in a number whose square is $-1.$ We can build it. We take the polynomials and glue.
+
+## Summary
+
+- The product $V_1 \times \ldots \times V_m$ consists of lists with one vector from each space. The dimensions are added.
+- A translate $v + U$ is a parallel copy of $U.$ It has many names: $v + U = w + U$ if and only if $v - w \in U.$
+- The elements of the quotient space $V/U$ are the translates of $U.$ We calculate as in $V,$ but everything in $U$ counts as zero.
+- If a definition on $V/U$ uses a point of a translate, then we have to check that the choice does not matter. This is what "well defined" means.
+- The quotient map $\pi(v) = v + U$ is linear and surjective with the kernel $U.$ So $\dim V/U = \dim V - \dim U.$
+- A linear map $T$ on $V$ gives a linear map on $V/U$ if $T$ is $0$ on $U.$
+- *First isomorphism theorem:* $V/\ker T \cong \operatorname{im} T.$ First glue, and then rename.
+- Every complement of $U$ is isomorphic to $V/U.$ But a complement needs a choice, and the quotient does not.
+
+## Outlook
+
+The map $T(x, y) = y - x$ assigns a number to each vector. Such maps are like questions that we ask about a vector, and the answer is a number. In [](post:linear-algebra-11) we look at all these questions together. They form a vector space, the *dual space*, and it is a mirror image of the space that we started with.
 
 ## Exercises
 
-1. Show that $\mathcal{L}(V_1 \times V_2, W) \cong \mathcal{L}(V_1, W) \times \mathcal{L}(V_2, W)$.
-2. Show that $\mathcal{L}(V, W_1 \times W_2) \cong \mathcal{L}(V, W_1) \times \mathcal{L}(V, W_2)$.
-3. Show that $\mathbb{F}^\infty \times \mathbb{F}^\infty \cong \mathbb{F}^\infty$. So, in infinite dimensions, a space can be isomorphic to a proper part of itself.
-4. Show that $v + U$ is a subspace of $V$ if and only if $v \in U$.
-5. Let $V = \mathbb{F}^4$ and $U = \{x : x_1 = x_2,\ x_3 = x_4\}$. Find a basis of $V/U$.
-6. Suppose $\varphi \in \mathcal{L}(V, \mathbb{F})$ is nonzero. Show that $\dim V / \ker \varphi = 1$, even if $V$ is infinite-dimensional.
-7. Let $A \subseteq \mathbb{R}^n$ be nonempty. Show that $A$ is a translate of a subspace if and only if $\lambda v + (1 - \lambda) w \in A$ for all $v, w \in A$ and $\lambda \in \mathbb{R}$.
-8. **(Second isomorphism theorem.)** Let $U, W$ be subspaces of $V$. Show that $(U + W)/W \cong U/(U \cap W)$. Deduce the formula for $\dim(U + W)$ from [](post:linear-algebra-5).
-9. **(Third isomorphism theorem.)** Let $U \subseteq W$ be subspaces of $V$. Show that $W/U$ is a subspace of $V/U$, and that $(V/U)/(W/U) \cong V/W$.
+:::exercise
+Let $U = \{(x, y) \in \mathbb{R}^2 : y = 2x\}.$ Draw $U,$ $(1, 0) + U$ and $(0, 3) + U.$ Which of the following translates are equal?
+
+$$
+\begin{gathered}
+(1, 0) + U, \quad (2, 2) + U, \\
+(0, 3) + U, \quad (0, 0) + U, \\
+(-1, 1) + U, \quad (3, 6) + U
+\end{gathered}
+$$
+:::
+
+:::exercise
+With $U$ as in the first exercise, find a linear map $T \colon \mathbb{R}^2 \to \mathbb{R}$ with $\ker T = U.$ Which number does it give to each of the six translates? Calculate $\big((1, 0) + U\big) + \big((0, 3) + U\big)$ in two ways: with points and with numbers.
+:::
+
+:::exercise
+Show that $v + U$ is a subspace of $V$ if and only if $v \in U.$
+:::
+
+:::exercise
+Let $U$ be the diagonal in $\mathbb{R}^2.$ Which of these are well defined on $\mathbb{R}^2/U?$
+
+1. $(x, y) + U \mapsto x + y$
+2. $(x, y) + U \mapsto 3y - 3x$
+3. $(x, y) + U \mapsto (y - x)^2$
+4. $(x, y) + U \mapsto xy$
+:::
+
+:::exercise
+Let $U = \{x \in \mathbb{R}^4 : x_1 = x_2, \; x_3 = x_4\}.$ Find a linear map $T \colon \mathbb{R}^4 \to \mathbb{R}^2$ with $\ker T = U,$ and find a basis of $\mathbb{R}^4/U.$
+:::
+
+:::exercise
+Let $U \subseteq \mathcal{P}(\mathbb{R})$ be the space of all polynomials with $p(0) = p(1) = 0.$ To which space is $\mathcal{P}(\mathbb{R})/U$ isomorphic? What do all polynomials in one translate have in common?
+:::
+
+:::exercise
+Let $U \subseteq M_n(\mathbb{R})$ be the space of symmetric matrices. Show that $M_n(\mathbb{R})/U$ is isomorphic to the space of skew-symmetric matrices. (*Hint:* consider $T(A) = A - A^T.$)
+:::
+
+:::exercise
+Let $T \colon V \to \mathbb{F}$ be linear with $T \neq 0.$ Show that $\dim V/\ker T = 1,$ even if $V$ is infinite-dimensional.
+:::
+
+:::exercise
+Show that the maps $\mathcal{L}(V_1 \times V_2, W)$ correspond to pairs of maps, that is,
+
+$$
+\begin{aligned}
+&\mathcal{L}(V_1 \times V_2, W) \\
+&\quad \cong \mathcal{L}(V_1, W) \times \mathcal{L}(V_2, W).
+\end{aligned}
+$$
+:::
+
+:::exercise
+Let $U$ and $W$ be subspaces of $V.$ Show that
+
+$$
+(U + W)/W \cong U/(U \cap W).
+$$
+
+(*Hint:* consider the map $U \to (U + W)/W$ with $u \mapsto u + W,$ and use [](#theorem-first-isomorphism-theorem).) Which formula from [](post:linear-algebra-5) follows if you compare the dimensions?
+:::
+
+:::exercise
+Let $U \subseteq W$ be subspaces of $V.$ Show that
+
+$$
+(V/U)/(W/U) \cong V/W.
+$$
+
+(*Hint:* first find a linear map $V/U \to V/W.$)
+:::
+
+## References
+
+- <span id="axl24">[Axl24]</span> S. Axler, *Linear Algebra Done Right*, 4th edition, Springer, 2024.
+- <span id="fis19">[FIS19]</span> S. H. Friedberg, A. J. Insel and L. E. Spence, *Linear Algebra*, 5th edition, Pearson, 2019.
