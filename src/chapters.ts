@@ -122,6 +122,7 @@ export const chapters: Record<string, Chapter[]> = {
     {
       title: "What Is Conserved?",
       description: "Three quantities that never get lost.",
+      from: "classical-mechanics-6",
     },
     {
       title: "Oscillations and Planets",
