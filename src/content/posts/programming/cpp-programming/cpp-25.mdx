@@ -1,0 +1,759 @@
+---
+title: "C++ Programming - 25"
+subtitle: "Lambdas"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-31T17:20:00+02:00
+description: "Lambdas in C++: small functions right where we need them, how they take variables along, and a book full of spells."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import whoComesFirst from "./cpp-25-figures/who-comes-first-moving.svg";
+import whoComesFirstStill from "./cpp-25-figures/who-comes-first.svg";
+import rightWhereWeNeedIt from "./cpp-25-figures/right-where-we-need-it-moving.svg";
+import rightWhereWeNeedItStill from "./cpp-25-figures/right-where-we-need-it.svg";
+import threePairsOfBrackets from "./cpp-25-figures/three-pairs-of-brackets-moving.svg";
+import threePairsOfBracketsStill from "./cpp-25-figures/three-pairs-of-brackets.svg";
+import aCopyOrTheOriginal from "./cpp-25-figures/a-copy-or-the-original-moving.svg";
+import aCopyOrTheOriginalStill from "./cpp-25-figures/a-copy-or-the-original.svg";
+import theVariableIsGone from "./cpp-25-figures/the-variable-is-gone-moving.svg";
+import theVariableIsGoneStill from "./cpp-25-figures/the-variable-is-gone.svg";
+import aLambdaWithAMemory from "./cpp-25-figures/a-lambda-with-a-memory-moving.svg";
+import aLambdaWithAMemoryStill from "./cpp-25-figures/a-lambda-with-a-memory.svg";
+import theSpellBook from "./cpp-25-figures/the-spell-book-moving.svg";
+import theSpellBookStill from "./cpp-25-figures/the-spell-book.svg";
+
+## Introduction
+
+At the end of [](post:cpp-24), our hall of fame was in perfect order. Now we want to do the same with our enemies. The hero is tired, and so he wants to begin with the weakest one:
+
+```cpp
+struct Enemy
+{
+    std::string name {};
+    int health {0};
+};
+
+std::vector<Enemy> enemies {{"Dragon", 50}, {"Troll", 30}, {"Ghost", 12}};
+std::sort(enemies.begin(), enemies.end());
+```
+
+The compiler doesn't like it. It prints a very long error message, and in the middle of it we find this:
+
+```text
+error: no match for 'operator<' (operand types are 'Enemy' and 'Enemy')
+```
+
+It is right. Which of two enemies comes first? The weaker one? The one whose name comes first in the alphabet? Both answers make sense, and tomorrow we may want the other one. So it would be wrong to fix the order once and for all with an operator, as in [](post:cpp-18).
+
+We have to tell `std::sort` what we mean, each time when we call it. For this, we give it a small *function*.
+
+## A Function For std::sort
+
+`std::sort` takes a third argument: a function that gets two elements and answers one question. *Does the first one come before the second one?*
+
+```cpp
+#include <algorithm>
+#include <print>
+#include <string>
+#include <vector>
+
+struct Enemy
+{
+    std::string name {};
+    int health {0};
+};
+
+bool isWeaker(const Enemy &a, const Enemy &b)
+{
+    return a.health < b.health;
+}
+
+int main()
+{
+    std::vector<Enemy> enemies {{"Dragon", 50}, {"Troll", 30}, {"Ghost", 12}};
+
+    std::sort(enemies.begin(), enemies.end(), isWeaker);
+
+    for (const Enemy &enemy : enemies)
+    {
+        std::println("{:<8}{:>3}", enemy.name, enemy.health);
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Ghost    12
+Troll    30
+Dragon   50
+```
+
+Look closely at the third argument. We write `isWeaker` and not `isWeaker(...)`. We don't call the function here. We hand it over, and `std::sort` calls it whenever it has to compare two enemies.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whoComesFirstStill.src} />
+  <img
+    src={whoComesFirst.src}
+    alt="A dragon with 50 health, a troll with 30 and a ghost with 12 stand in a row. Two of them are compared at a time and change places, until the ghost comes first and the dragon last"
+    width={whoComesFirst.width}
+    height={whoComesFirst.height}
+  />
+</picture>
+
+*Figure. The algorithm asks, and our function answers.*
+
+This works, but it isn't very pleasant. The function has only one line, and we use it only once. Still, it needs a name, and it stands far away from the place where we need it. Whoever reads `main()` has to look for it first.
+
+## What Is A Lambda?
+
+A *lambda* is a function without a name that we write right where we need it:
+
+```cpp
+std::sort(enemies.begin(), enemies.end(),
+          [](const Enemy &a, const Enemy &b) { return a.health < b.health; });
+```
+
+It does exactly the same as `isWeaker`. But now everything that belongs together stands together.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={rightWhereWeNeedItStill.src} />
+  <img
+    src={rightWhereWeNeedIt.src}
+    alt="At the top is the function isWeaker, and below it the call of std::sort with this name. The function loses its name and moves into the call"
+    width={rightWhereWeNeedIt.width}
+    height={rightWhereWeNeedIt.height}
+  />
+</picture>
+
+*Figure. From a function with a name to a lambda.*
+
+A lambda has three pairs of brackets, and each of them answers one question:
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threePairsOfBracketsStill.src} />
+  <img
+    src={threePairsOfBrackets.src}
+    alt="The lambda with the capture in square brackets, the parameter int value in round brackets and the body in curly brackets. One after the other gets a frame and an explanation"
+    width={threePairsOfBrackets.width}
+    height={threePairsOfBrackets.height}
+  />
+</picture>
+
+*Figure. The three parts of a lambda.*
+
+- The *capture* `[]` says which variables from outside the lambda takes along. Here it is empty. We will fill it soon.
+- The *parameters* `()` are the same as for every other function.
+- The *body* `{}` is the code that runs when somebody calls the lambda.
+
+Where is the return type? The compiler finds it out by itself from the `return`. If you want to write it down, it comes after an arrow:
+
+```cpp
+[](int damage) -> double { return damage * 1.5; }
+```
+
+If you have several `return` in one lambda, all of them must give back the same type. Otherwise, you need the arrow.
+
+If a lambda has more than one line, we write it like this:
+
+```cpp
+std::sort(enemies.begin(), enemies.end(), [](const Enemy &a, const Enemy &b)
+{
+    if (a.health != b.health)
+    {
+        return a.health < b.health;
+    }
+    return a.name < b.name; // equally strong, so the alphabet decides
+});
+```
+
+Don't forget the round bracket at the end. It closes the call of `std::sort`.
+
+The name *lambda* is a Greek letter, $\lambda.$ It comes from mathematical logic. In the 1930s, Alonzo Church used it to write down functions without giving them a name.
+
+### A Lambda With A Name
+
+If we want to use a lambda more than once, we can put it into a variable. Then we call it like any other function:
+
+```cpp
+const auto isAlive {[](const Enemy &enemy) { return enemy.health > 0; }};
+
+if (isAlive(enemies[0]))
+{
+    std::println("{} is still standing.", enemies[0].name);
+}
+```
+
+Here we need `auto`, because every lambda has a type of its own, and only the compiler knows its name.
+
+## Asking For The First One
+
+With `std::find` we can look for a value. But how do we look for the first enemy that is *still alive*? For this, there is `std::find_if`. In place of the value, it takes a function that answers with yes or no:
+
+```cpp
+#include <algorithm>
+#include <print>
+#include <string>
+#include <vector>
+
+struct Enemy
+{
+    std::string name {};
+    int health {0};
+};
+
+int main()
+{
+    std::vector<Enemy> enemies {{"Ghost", 0}, {"Troll", 30}, {"Dragon", 50}};
+
+    auto it {std::find_if(enemies.begin(), enemies.end(),
+                          [](const Enemy &enemy) { return enemy.health > 0; })};
+
+    if (it != enemies.end())
+    {
+        std::println("The hero attacks: {}", it->name);
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+The hero attacks: Troll
+```
+
+It goes from one enemy to the next and asks our lambda each time. At the first *yes*, it stops. If nobody is alive any more, we get `end()`, just as with `std::find`.
+
+And do you remember the monster that was overlooked? In the last part, we needed a loop with ten lines to erase all the monsters with 0 health. With a lambda, one line is enough:
+
+```cpp
+std::erase_if(enemies, [](const Enemy &enemy) { return enemy.health == 0; });
+```
+
+`std::erase_if` takes the whole container, and it works for vectors, sets and maps. For a map, the lambda gets a pair, with `first` and `second`.
+
+A function that answers with yes or no is called a *predicate*. Many algorithms take one, and we will meet more of them in the next part.
+
+## Taking Something Along
+
+The hero has a fire spell that burns everybody with less than a certain amount of health. The player chooses this limit, and so it is in a variable:
+
+```cpp
+int limit {20};
+
+std::erase_if(enemies, [](const Enemy &enemy) { return enemy.health < limit; });
+```
+
+The compiler answers:
+
+```text
+error: 'limit' is not captured
+```
+
+A lambda is a function, and a function doesn't see the local variables of another one. This was the case in [](post:cpp-7), too. But a lambda can do something that an ordinary function can't: it can take variables along. We write their names into the square brackets:
+
+```cpp
+std::erase_if(enemies, [limit](const Enemy &enemy) { return enemy.health < limit; });
+```
+
+Now it works. We say that the lambda *captures* the variable `limit`.
+
+Why don't we simply make it a second parameter? Because `std::erase_if` calls our lambda with one enemy, and it doesn't know anything about a limit. What the lambda needs for its work, it must bring along itself.
+
+### A Copy Or The Original?
+
+As with parameters, there are two ways. With `[limit]`, the lambda gets a *copy*. With `[&limit]`, it gets a *reference* to the variable itself, as in [](post:cpp-11):
+
+```cpp
+#include <print>
+
+int main()
+{
+    int limit {20};
+
+    const auto copy {[limit]() { return limit; }};
+    const auto original {[&limit]() { return limit; }};
+
+    limit = 40;
+
+    std::println("copy: {}", copy());
+    std::println("original: {}", original());
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+copy: 20
+original: 40
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aCopyOrTheOriginalStill.src} />
+  <img
+    src={aCopyOrTheOriginal.src}
+    alt="Two lambdas and the variable limit with the value 20. The first lambda has its own copy, the second one an arrow to the variable. When limit becomes 40, the first one still sees 20 and the second one sees 40"
+    width={aCopyOrTheOriginal.width}
+    height={aCopyOrTheOriginal.height}
+  />
+</picture>
+
+*Figure. Only the reference notices the change.*
+
+The copy is made at the moment when we *create* the lambda, and not when we call it. This surprises many people. The first lambda has put the 20 into its bag, and it doesn't notice any more what happens outside.
+
+With a reference, a lambda can also change something outside. Here, a wave of fire hits all the enemies, and we count the total damage:
+
+```cpp
+#include <algorithm>
+#include <print>
+#include <string>
+#include <vector>
+
+struct Enemy
+{
+    std::string name {};
+    int health {0};
+};
+
+int main()
+{
+    std::vector<Enemy> enemies {{"Ghost", 12}, {"Troll", 30}, {"Dragon", 50}};
+    const int strength {15};
+    int total {0};
+
+    const auto burn {[strength, &total](Enemy &enemy)
+    {
+        const int damage {std::min(strength, enemy.health)};
+        enemy.health -= damage;
+        total += damage;
+    }};
+
+    for (Enemy &enemy : enemies)
+    {
+        burn(enemy);
+    }
+
+    std::println("The fire has done {} damage.", total);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+The fire has done 42 damage.
+```
+
+The ghost only had 12 health, and so we get $12 + 15 + 15 = 42.$
+
+These are the ways to capture:
+
+| Capture | What the lambda takes along |
+|:--|:--|
+| `[]` | nothing |
+| `[limit]` | a copy of `limit` |
+| `[&total]` | a reference to `total` |
+| `[limit, &total]` | a copy of the one, a reference to the other |
+| `[=]` | copies of everything that it uses |
+| `[&]` | references to everything that it uses |
+| `[this]` | the object in whose member function we are |
+
+`[=]` and `[&]` are short, and you will see them often. But I recommend that you write down the names. Then everybody sees at once what the lambda needs, and what it can change.
+
+The last line is for classes. In a member function, a lambda can't use `mHealth` just like that, because `mHealth` belongs to an object. With `[this]`, it takes the pointer to this object along, and then it can use all the members.
+
+## The Variable That Was Gone
+
+A reference is only good as long as its variable is alive. We learned this in [](post:cpp-11), and with lambdas it is easy to forget:
+
+```cpp
+auto makeCheck(int limit)
+{
+    return [&limit](int health) { return health < limit; }; // ⚠️ wrong!
+}
+
+int main()
+{
+    const auto isWeak {makeCheck(20)};
+    std::println("{}", isWeak(12)); // ⚠️ undefined behaviour
+
+    return 0;
+}
+```
+
+The function `makeCheck` gives back a lambda. This is allowed, and it is very useful. But the parameter `limit` dies when the function returns. The lambda still has its reference, and there is something else in this place now.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theVariableIsGoneStill.src} />
+  <img
+    src={theVariableIsGone.src}
+    alt="The function makeCheck has a variable limit, and a lambda points to it. The function returns, the variable disappears, and a chest with teeth now sits in its place"
+    width={theVariableIsGone.width}
+    height={theVariableIsGone.height}
+  />
+</picture>
+
+*Figure. The lambda points to a place where somebody else lives now.*
+
+With `[limit]` everything is fine, because then the lambda has its own copy. So here is a simple rule:
+
+- If the lambda is used *right here*, as in `std::sort` or `std::erase_if`, then a reference is safe.
+- If the lambda *lives longer*, because we return it or store it somewhere, then capture copies.
+
+The same is true for `[this]`: the object must live at least as long as the lambda.
+
+## What Is A Lambda Really?
+
+There is no magic in a lambda. For each one, the compiler writes a small class for us. From
+
+```cpp
+const auto isWeak {[limit](int health) { return health < limit; }};
+```
+
+it makes something like this:
+
+```cpp
+class SomeSecretName
+{
+public:
+    SomeSecretName(int limit)
+        : mLimit {limit}
+    {
+    }
+
+    bool operator()(int health) const
+    {
+        return health < mLimit;
+    }
+
+private:
+    int mLimit {0};
+};
+
+const SomeSecretName isWeak {limit};
+```
+
+We know everything in it from the third chapter. What the lambda captures becomes a *member*. The body becomes an operator, this time the one with the round brackets. So `isWeak(12)` means `isWeak.operator()(12)`, just as we have seen it for `[]` in [](post:cpp-18). An object that can be called like a function is also known as a *function object*. `std::greater {}` from the last part is one, too.
+
+This explains why every lambda has its own type. And it explains the size: a lambda that captures one `int` is as large as an `int`.
+
+### A Lambda With A Memory
+
+Do you see the `const` behind `operator()`? A lambda may not change its own copies. If we want to allow it, we write `mutable`. Here we also create a new variable directly in the capture:
+
+```cpp
+#include <print>
+
+int main()
+{
+    auto next {[count = 0]() mutable { return ++count; }};
+
+    std::println("{}", next());
+    std::println("{}", next());
+    std::println("{}", next());
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+1
+2
+3
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aLambdaWithAMemoryStill.src} />
+  <img
+    src={aLambdaWithAMemory.src}
+    alt="A lambda has its own variable count with the value 0. Three calls of next make it 1, 2 and 3"
+    width={aLambdaWithAMemory.width}
+    height={aLambdaWithAMemory.height}
+  />
+</picture>
+
+*Figure. Each call changes the variable inside of the lambda.*
+
+The variable `count` exists only in this lambda. Nobody outside can see it or change it. In [](post:cpp-10) we did something similar with `static`. But there, only one counter existed for the whole program. Here, each copy of the lambda has its own.
+
+With `count = 0` in the capture, we can also *move* something into a lambda, for example a `std::unique_ptr`, which can't be copied:
+
+```cpp
+auto guard {[dragon = std::move(dragon)]() { dragon->attack(); }};
+```
+
+Now the lambda owns the dragon.
+
+## A Book Full Of Spells
+
+A wizard knows many spells. For each word, something different should happen. We could write a long `if`-`else if`, but there is a better idea: a map from words to functions!
+
+But which type do the values have? Every lambda has its own type, and a map wants the same type for all its values. For this, there is `std::function` from the header `<functional>`. It is a box for everything that can be called in a certain way:
+
+- `std::function<void()>` gets nothing and gives nothing back.
+- `std::function<int(int, int)>` gets two `int` and gives back an `int`.
+
+```cpp
+#include <functional>
+#include <map>
+#include <print>
+#include <string>
+
+int main()
+{
+    int health {10};
+    bool isBright {false};
+
+    const std::map<std::string, std::function<void()>> spells {
+        {"heal", [&health]() { health += 5; }},
+        {"light", [&isBright]() { isBright = true; }},
+        {"nap", []() { std::println("The wizard falls asleep."); }},
+    };
+
+    spells.at("heal")();
+    spells.at("light")();
+    spells.at("nap")();
+
+    std::println("health {}, bright {}", health, isBright);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+The wizard falls asleep.
+health 15, bright true
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theSpellBookStill.src} />
+  <img
+    src={theSpellBook.src}
+    alt="A book with the words fire, heal and light. Each word leads to a function, and one after the other a flame, a potion and a torch appear"
+    width={theSpellBook.width}
+    height={theSpellBook.height}
+  />
+</picture>
+
+*Figure. A map from words to functions.*
+
+`spells.at("heal")` gives us the function, and the second pair of brackets calls it. A new spell is only one new line in the map, and the rest of the program doesn't change.
+
+Should we always use `std::function` then? No. It has to be prepared for everything, and so each call costs a little more. Usually `auto` is the right choice. Take `std::function` only if you want to *store* functions of different kinds, as in our book.
+
+> ⚠️ A `std::function` can be empty. If you call an empty one, the program throws an exception of the type `std::bad_function_call`.
+
+## The Rule For Comparing
+
+For `std::sort`, our lambda must follow an important rule. The question is: does `a` come *before* `b`? If both are equal, the answer must be *no*. So this is wrong:
+
+```cpp
+// ⚠️ wrong!
+std::sort(enemies.begin(), enemies.end(),
+          [](const Enemy &a, const Enemy &b) { return a.health <= b.health; });
+```
+
+For two enemies with the same health, this lambda says that the first one comes before the second one, and also that the second one comes before the first one. `std::sort` relies on our answers. If they contradict each other, it can run past the end of the vector, and we have undefined behaviour. The nasty thing is that it often seems to work with a few elements and crashes only with many.
+
+> ⚠️ Compare with `<` or `>`, and never with `<=` or `>=`.
+
+## Putting Everything Together
+
+A wizard stands in front of five monsters. He has a book with three spells, and each of them costs mana. After each spell, the defeated monsters disappear, and the weakest one of the others comes first.
+
+```cpp
+#include <algorithm>
+#include <functional>
+#include <map>
+#include <print>
+#include <string>
+#include <vector>
+
+struct Enemy
+{
+    std::string name {};
+    int health {0};
+};
+
+using Enemies = std::vector<Enemy>;
+
+struct Spell
+{
+    int cost {0};
+    std::function<void(Enemies &)> cast {};
+};
+
+// Makes a function that takes the same amount of health from everybody.
+std::function<void(Enemies &)> makeWave(int damage)
+{
+    return [damage](Enemies &enemies)
+    {
+        for (Enemy &enemy : enemies)
+        {
+            enemy.health = std::max(enemy.health - damage, 0);
+        }
+    };
+}
+
+int main()
+{
+    Enemies enemies {
+        {"Dragon", 50},
+        {"Troll", 30},
+        {"Ghost", 12},
+        {"Rat", 4},
+        {"Skeleton", 21},
+    };
+    int mana {20};
+
+    const std::map<std::string, Spell> book {
+        {"fire", {8, makeWave(10)}},
+        {"spark", {2, makeWave(3)}},
+        {"banish", {9, [](Enemies &all)
+        {
+            // The strongest enemy has to leave.
+            auto strongest {std::max_element(all.begin(), all.end(),
+                [](const Enemy &a, const Enemy &b) { return a.health < b.health; })};
+            if (strongest != all.end())
+            {
+                all.erase(strongest);
+            }
+        }}},
+    };
+
+    const std::vector<std::string> words {"fire", "banish", "fire", "dance", "spark"};
+
+    for (const std::string &word : words)
+    {
+        const auto it {book.find(word)};
+        if (it == book.end())
+        {
+            std::println("{}: nothing happens.", word);
+            continue;
+        }
+
+        const Spell &spell {it->second};
+        if (spell.cost > mana)
+        {
+            std::println("{}: not enough mana.", word);
+            continue;
+        }
+
+        mana -= spell.cost;
+        spell.cast(enemies);
+
+        std::erase_if(enemies, [](const Enemy &enemy) { return enemy.health == 0; });
+        std::sort(enemies.begin(), enemies.end(),
+                  [](const Enemy &a, const Enemy &b) { return a.health < b.health; });
+
+        std::print("{}:", word);
+        for (const Enemy &enemy : enemies)
+        {
+            std::print(" {} {}", enemy.name, enemy.health);
+        }
+        std::println("  (mana {})", mana);
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+fire: Ghost 2 Skeleton 11 Troll 20 Dragon 40  (mana 12)
+banish: Ghost 2 Skeleton 11 Troll 20  (mana 3)
+fire: not enough mana.
+dance: nothing happens.
+spark: Skeleton 8 Troll 17  (mana 1)
+```
+
+- `makeWave` is a function that gives us functions. With 10 we get a fire, and with 3 we get a spark. The lambda lives longer than `makeWave`, and so it captures a copy.
+- The third spell has a lambda inside a lambda. `std::max_element` gives us an iterator to the largest element, and our small lambda tells it what "large" means for an enemy.
+- The names of the spells are only words in a map. So we could also read them from the keyboard.
+
+## A Few Things To Remember
+
+- Hand over a function without round brackets. With them, you would call it.
+- Keep lambdas short. If one gets longer than about ten lines, give it a name or make it an ordinary function.
+- Write down what you capture, and avoid `[=]` and `[&]`.
+- If a lambda lives longer than the place where it was born, capture copies.
+- A copy is made when the lambda is created, and not when it is called.
+- For `std::sort`, compare with `<`, and never with `<=`.
+- Use `auto` for a single lambda, and `std::function` for a collection of different ones.
+
+## Summary
+
+In this article, we learned how to write functions right where we need them:
+
+- A lambda looks like `[capture](parameters) { body }`.
+- With a lambda, we tell `std::sort` how to compare, and `std::find_if` and `std::erase_if` what to look for.
+- `[x]` takes a copy along, and `[&x]` a reference.
+- The compiler turns each lambda into a small class with an `operator()`. What it captures becomes a member.
+- With `mutable`, a lambda can change its own copies and remember something.
+- `std::function` is a box for everything that can be called in the same way.
+
+## Outlook
+
+Now we can explain to an algorithm what we want. This opens a door, because the standard library has more than a hundred algorithms. Is *any* monster still alive? Are *all* the doors locked? How much gold do we have in total? In the next part, we go through this treasure chamber and see how many of our loops we never have to write again.
+
+## Exercises
+
+:::exercise
+Sort a `std::vector<std::string>` by the length of the words. Words with the same length should be in alphabetical order.
+:::
+
+:::exercise
+What does this program print? Think first, and then try it.
+
+```cpp
+int x {1};
+auto f {[x]() mutable { x += 10; return x; }};
+auto g {[&x]() { x += 100; return x; }};
+
+std::println("{}", f());
+std::println("{}", g());
+std::println("{}", f());
+std::println("{}", x);
+```
+:::
+
+:::exercise
+A backpack is a vector of things with a name, a weight and a price. Find the first thing that weighs more than 5 kilograms and costs less than 10 silver. Then throw away everything that is heavier than a limit that the player types in.
+:::
+
+:::exercise
+Write a function `makeCounter` that gets a number and gives back a lambda. This lambda should count up from this number, one step for each call. Make two counters. Do they disturb each other? What happens if you copy one of them?
+:::
+
+:::exercise
+Write a small calculator with a `std::map<std::string, std::function<double(double, double)>>` for `+`, `-`, `*` and `/`. What should it do for an unknown sign?
+:::
+
+:::exercise
+Write the class that the compiler makes from `[strength, &total](Enemy &enemy) { ... }` in our fire wave. Which type does the member for `total` have?
+:::
+
+:::exercise
+Give the class `Enemy` from [](post:cpp-22) a member `std::function<void()> mOnDefeat`, which is called when the health reaches 0. Let the troll drop some gold and the ghost open a door. What do these lambdas have to capture, and how long do the captured things have to live?
+:::
+
+:::exercise
+Our rule says that `<=` is forbidden in `std::sort`. Fill a vector with 100 equal numbers, sort it with `<=` and compile it with `-D_GLIBCXX_DEBUG`. What does g++ say?
+:::
