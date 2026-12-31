@@ -3,8 +3,8 @@ title: "Linear Algebra - 9"
 subtitle: "Isomorphisms and Change of Basis"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-20T23:55:00+02:00
-modDatetime: 2026-12-20T23:55:00+02:00
-description: "Invertible linear maps, isomorphisms, the classification of finite-dimensional vector spaces by dimension, change of basis, and similar matrices."
+modDatetime: 2027-01-01T00:33:00+02:00
+description: "When are two vector spaces the same, and what happens to a matrix if we choose another basis? With shoes and socks, two maps of one town, and the hundredth power of a matrix."
 tags:
   - mathematics
   - linear-algebra
@@ -12,289 +12,861 @@ featured: false
 draft: false
 ---
 
+import theSameSumTwice from "./linear-algebra-9-figures/the-same-sum-twice-moving.svg";
+import theSameSumTwiceStill from "./linear-algebra-9-figures/the-same-sum-twice.svg";
+import thereAndBackAgain from "./linear-algebra-9-figures/there-and-back-again-moving.svg";
+import thereAndBackAgainStill from "./linear-algebra-9-figures/there-and-back-again.svg";
+import theLastOneFirst from "./linear-algebra-9-figures/the-last-one-first-moving.svg";
+import theLastOneFirstStill from "./linear-algebra-9-figures/the-last-one-first.svg";
+import twoPointsMoveTogether from "./linear-algebra-9-figures/two-points-move-together-moving.svg";
+import twoPointsMoveTogetherStill from "./linear-algebra-9-figures/two-points-move-together.svg";
+import theFirstNumberIsLost from "./linear-algebra-9-figures/the-first-number-is-lost-moving.svg";
+import theFirstNumberIsLostStill from "./linear-algebra-9-figures/the-first-number-is-lost.svg";
+import oneNumberDecides from "./linear-algebra-9-figures/one-number-decides-moving.svg";
+import oneNumberDecidesStill from "./linear-algebra-9-figures/one-number-decides.svg";
+import eachNewStepIsMadeOfOldSteps from "./linear-algebra-9-figures/each-new-step-is-made-of-old-steps-moving.svg";
+import eachNewStepIsMadeOfOldStepsStill from "./linear-algebra-9-figures/each-new-step-is-made-of-old-steps.svg";
+import twoMapsOfOneTown from "./linear-algebra-9-figures/two-maps-of-one-town-moving.svg";
+import twoMapsOfOneTownStill from "./linear-algebra-9-figures/two-maps-of-one-town.svg";
+import upAcrossAndDownAgain from "./linear-algebra-9-figures/up-across-and-down-again-moving.svg";
+import upAcrossAndDownAgainStill from "./linear-algebra-9-figures/up-across-and-down-again.svg";
+import theSameMapInABetterBasis from "./linear-algebra-9-figures/the-same-map-in-a-better-basis-moving.svg";
+import theSameMapInABetterBasisStill from "./linear-algebra-9-figures/the-same-map-in-a-better-basis.svg";
+
 ## Introduction
 
-When are two vector spaces "the same"? When they are related by a linear map that has a linear inverse, called an **isomorphism**. In this post we show that finite-dimensional vector spaces are classified by a single number: two such spaces are isomorphic exactly when they have the same dimension. In particular, every $n$-dimensional space looks like $\mathbb{F}^n$, but only after choosing a basis. We then work out how the matrix of a linear map changes when the bases change, which leads to the notion of **similar** matrices.
+Take the two polynomials $2 + 3x + x^2$ and $1 - x + 4x^2,$ and take the two lists $(2, 3, 1)$ and $(1, -1, 4).$ We add the polynomials, and we add the lists.
 
-Throughout, $V$ and $W$ are vector spaces over a field $\mathbb{F}$.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theSameSumTwiceStill.src} />
+  <img
+    src={theSameSumTwice.src}
+    alt="On the left two polynomials are added, and on the right the lists of their coefficients. Arrows lead from each polynomial to its list, and also from the sum of the polynomials to the sum of the lists"
+    width="720"
+    height="288"
+    loading="lazy"
+  />
+</picture>
 
-## Invertible Linear Maps
+*Figure. Two sums, one calculation.*
 
-:::definition{title="Invertible linear map"}
-A linear map $T \in \mathcal{L}(V, W)$ is **invertible** if there is a linear map $S \in \mathcal{L}(W, V)$ with
+It is the same calculation. We can add the polynomials first and then write down the coefficients. Or we can write down the coefficients first and then add the lists. The result does not change. As sets, $\mathcal{P}_2(\mathbb{R})$ and $\mathbb{R}^3$ are different, but as vector spaces there is no difference between them.
+
+When are two vector spaces "the same" in this sense? How can we find out? For finite-dimensional spaces the answer is as short as it could be: we only have to compare the two dimensions.
+
+In this post we do the following:
+
+- We study linear maps that can be undone. They are called *isomorphisms*.
+- We show that two finite-dimensional spaces are isomorphic if and only if they have the same dimension.
+- We find out when a matrix has an inverse, and we calculate the inverse of a $2 \times 2$ matrix.
+- We change the basis. What happens to the coordinates of a vector, and what happens to the matrix of a linear map?
+
+This is Section 3D of [[Axl24]](#axl24) and Sections 2.4 and 2.5 of [[FIS19]](#fis19). In this post, $U,$ $V$ and $W$ are vector spaces over the same field $\mathbb{F}.$
+
+## Maps That Can Be Undone
+
+At the end of [](post:linear-algebra-6) we saw that some maps of the plane can be undone, and others cannot.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={thereAndBackAgainStill.src} />
+  <img
+    src={thereAndBackAgain.src}
+    alt="On the left a house is pushed to the right by a shear and then pushed back. On the right a house is projected onto the ground, becomes flat and stays flat"
+    width="720"
+    height="254"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. One map can be undone, and the other one cannot.*
+
+If we push the house to the right, then we can push it back to the left. But if we project it onto the ground, then all points on a vertical line become the same point. Nobody can tell afterwards how high they were.
+
+To undo a map means to find a second map that brings everything back. We denote by $I_V$ the identity map on $V,$ so $I_V(v) = v.$
+
+:::definition{#definition-invertible title="Invertible linear map"}
+A linear map $T \in \mathcal{L}(V, W)$ is called *invertible* if there is a linear map $S \in \mathcal{L}(W, V)$ with
 
 $$
-ST = I_V \qquad \text{and} \qquad TS = I_W.
+ST = I_V \quad \text{and} \quad TS = I_W.
 $$
 
-Such an $S$ is called an **inverse** of $T$.
+Such a map $S$ is called an *inverse* of $T.$
 :::
 
-:::lemma{title="Inverses are unique"}
+:::lemma{#lemma-unique-inverse title="Only one inverse"}
 An invertible linear map has exactly one inverse.
 :::
 
 :::proof
-If $S_1$ and $S_2$ are inverses of $T$, then
+Let $S_1$ and $S_2$ be inverses of $T.$ Then
 
 $$
-S_1 = S_1 I_W = S_1 (T S_2) = (S_1 T) S_2 = I_V S_2 = S_2.
+\begin{aligned}
+S_1 &= S_1 I_W = S_1 (T S_2) \\
+&= (S_1 T) S_2 = I_V S_2 = S_2.
+\end{aligned}
 $$
 :::
 
-So we can write $T^{-1}$ for the inverse of $T$.
+So we may speak about *the* inverse of $T,$ and we denote it by $T^{-1}.$
 
-:::proposition{title="Invertible means bijective"}
-A linear map is invertible if and only if it is injective and surjective.
+:::example{#example-inverses title="Some inverses"}
+(1) The shear $T(x, y) = (x + y, y)$ on $\mathbb{R}^2$ has the inverse $T^{-1}(x, y) = (x - y, y).$
+
+(2) The rotation of the plane by the angle $\theta$ has an inverse, namely the rotation by $-\theta.$
+
+(3) A reflection is its own inverse. If we do it twice, then nothing has changed.
+
+(4) The projection $P(x, y) = (x, 0)$ is not invertible. We have $P(0, 1) = (0, 0) = P(0, 0).$ An inverse would have to send $(0, 0)$ to $(0, 1)$ and to $(0, 0)$ at the same time.
 :::
 
-:::proof
-If $T$ is invertible, then $Tu = Tv$ implies $u = T^{-1}Tu = T^{-1}Tv = v$, so $T$ is injective. Every $w \in W$ equals $T(T^{-1}w)$, so $T$ is surjective.
+In [](post:linear-algebra-7) we asked two questions about a linear map: does it lose something, and does it reach everything? Now we see that these are exactly the two questions that we need.
 
-Conversely, suppose $T$ is bijective. Then $T$ has an inverse *function* $S : W \to V$, which sends each $w$ to the unique $v$ with $Tv = w$. We need to show that $S$ is linear. For $w_1, w_2 \in W$ and $a \in \mathbb{F}$,
-
-$$
-T\big(a\,Sw_1 + Sw_2\big) = a\,TSw_1 + TSw_2 = aw_1 + w_2,
-$$
-
-so $a\,Sw_1 + Sw_2$ is the vector that $T$ sends to $aw_1 + w_2$. That is, $S(aw_1 + w_2) = a\,Sw_1 + Sw_2$.
-:::
-
-So the inverse of a bijective linear map is automatically linear. (If you know some algebra, compare this with groups and rings, where a bijective homomorphism also has a homomorphism as inverse. It is not true for every structure: a continuous bijection need not have a continuous inverse.)
-
-:::proposition{title="Inverses of products"}
-If $T \in \mathcal{L}(U, V)$ and $S \in \mathcal{L}(V, W)$ are invertible, then $ST$ is invertible and $(ST)^{-1} = T^{-1} S^{-1}$.
+:::theorem{#theorem-invertible-means-bijective title="Invertible means injective and surjective"}
+A linear map $T \colon V \to W$ is invertible if and only if it is injective and surjective.
 :::
 
 :::proof
-$(T^{-1} S^{-1})(ST) = T^{-1}(S^{-1}S)T = T^{-1}T = I$, and similarly $(ST)(T^{-1}S^{-1}) = I$.
+$(\Rightarrow)$ Let $T$ be invertible. If $T(u) = T(v),$ then $u = T^{-1}(T(u)) = T^{-1}(T(v)) = v,$ and so $T$ is injective. Every $w \in W$ satisfies $w = T(T^{-1}(w)),$ and so $T$ is surjective.
+
+$(\Leftarrow)$ Let $T$ be injective and surjective. Then for every $w \in W$ there is exactly one $v \in V$ with $T(v) = w.$ We define $S(w) = v.$ Then $T(S(w)) = w$ for all $w \in W.$ Moreover, for $v \in V,$ the vector $S(T(v))$ is the only vector that $T$ sends to $T(v),$ and so $S(T(v)) = v.$ It remains to show that $S$ is linear. Let $w_1, w_2 \in W$ and $a \in \mathbb{F}.$ Since $T$ is linear,
+
+$$
+\begin{aligned}
+&T\big(a S(w_1) + S(w_2)\big) \\
+&\quad = a T(S(w_1)) + T(S(w_2)) \\
+&\quad = a w_1 + w_2.
+\end{aligned}
+$$
+
+So $a S(w_1) + S(w_2)$ is the vector that $T$ sends to $a w_1 + w_2.$ By the definition of $S,$ this means that $S(a w_1 + w_2) = a S(w_1) + S(w_2).$ Hence $S$ is linear by [](post:linear-algebra-6#lemma-one-condition).
 :::
 
-## Isomorphisms
+Note what we got for free: if a linear map can be undone at all, then the map that undoes it is linear as well.
 
-:::definition{title="Isomorphism"}
-An invertible linear map is called an **isomorphism**. If there is an isomorphism $V \to W$, then $V$ and $W$ are **isomorphic**, and we write $V \cong W$.
-:::
+What happens if we do two maps, one after the other, and then want to go back?
 
-An isomorphism is a perfect dictionary between two spaces. It matches their vectors one to one, and it translates sums to sums and scalar multiples to scalar multiples. So anything that can be stated using only the vector space structure (being a subspace, being independent, being a basis, dimension, and so on) is preserved by isomorphisms.
+:::proposition{#proposition-inverse-of-a-product title="The inverse of a product"}
+Let $T \in \mathcal{L}(U, V)$ and $S \in \mathcal{L}(V, W)$ be invertible. Then $ST$ is invertible, and
 
-:::theorem{title="Classification by dimension"}
-Two finite-dimensional vector spaces over $\mathbb{F}$ are isomorphic if and only if they have the same dimension.
+$$
+(ST)^{-1} = T^{-1} S^{-1}.
+$$
 :::
 
 :::proof
-Suppose $T : V \to W$ is an isomorphism. Then $\ker T = \{0\}$ and $\operatorname{im} T = W$, so by rank–nullity,
+We have
 
 $$
-\dim V = \dim \ker T + \dim \operatorname{im} T = 0 + \dim W.
+\begin{aligned}
+(T^{-1} S^{-1})(ST) &= T^{-1} (S^{-1} S) T \\
+&= T^{-1} T = I_U,
+\end{aligned}
 $$
 
-Conversely, suppose $\dim V = \dim W = n$. Choose bases $v_1, \dots, v_n$ of $V$ and $w_1, \dots, w_n$ of $W$. By [](post:linear-algebra-6) there is a linear map $T : V \to W$ with $Tv_k = w_k$, namely
-
-$$
-T(c_1 v_1 + \dots + c_n v_n) = c_1 w_1 + \dots + c_n w_n.
-$$
-
-It is surjective, since its image contains the basis $w_1, \dots, w_n$. Since $\dim V = \dim W$, it is also injective ([](post:linear-algebra-7)). So it is an isomorphism.
+and in the same way $(ST)(T^{-1} S^{-1}) = I_W.$
 :::
 
-:::corollary{title="Coordinates"}
-If $\dim V = n$, then $V \cong \mathbb{F}^n$. Explicitly, for any basis $v_1, \dots, v_n$ of $V$, the coordinate map
+The order changes! We know this from every morning. First we put on the socks and then the shoes. In the evening we first take off the *shoes*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theLastOneFirstStill.src} />
+  <img
+    src={theLastOneFirst.src}
+    alt="Two houses are turned and then stretched. On the left the stretch is undone first and then the turn, and the house is back again. On the right the turn is undone first, and in the end the house has another shape"
+    width="720"
+    height="324"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. How to undo two maps.*
+
+In the picture, the house is turned and then stretched. If we undo the stretch first and then the turn, then the house is back. In the wrong order, it is not.
+
+## Two Spaces, One Structure
+
+:::definition{#definition-isomorphism title="Isomorphism"}
+An invertible linear map is also called an *isomorphism*. If there is an isomorphism $V \to W,$ then $V$ and $W$ are called *isomorphic*, and we write $V \cong W.$
+:::
+
+The word comes from Greek and means "the same shape". We can think of an isomorphism as a dictionary between two languages. Every vector in $V$ has exactly one translation in $W,$ and sums and multiples are translated into sums and multiples. So whatever we can say about $V$ with only adding and scaling, we can also say about $W.$
+
+:::example{#example-isomorphisms title="Some isomorphisms"}
+(1) The map from the introduction,
 
 $$
-V \to \mathbb{F}^n, \qquad v \mapsto \mathcal{M}(v),
+\begin{gathered}
+\mathcal{P}_2(\mathbb{R}) \to \mathbb{R}^3, \\
+a_0 + a_1 x + a_2 x^2 \mapsto (a_0, a_1, a_2),
+\end{gathered}
 $$
 
 is an isomorphism.
+
+(2) If we write the four entries of a $2 \times 2$ matrix in one row, then we get an isomorphism $M_2(\mathbb{F}) \cong \mathbb{F}^4.$ So for adding and scaling it does not matter that a matrix is written as a square.
+
+(3) As a vector space over $\mathbb{R},$ $\mathbb{C}$ is isomorphic to $\mathbb{R}^2$ by $a + bi \mapsto (a, b).$ This is why we can draw complex numbers as points of a plane.
+
+(4) In [](post:linear-algebra-1#example-the-positive-reals) we met a strange vector space: the positive real numbers with $x \oplus y = xy$ and $a \odot x = x^a.$ The logarithm satisfies
+
+$$
+\begin{aligned}
+\log(x \oplus y) &= \log x + \log y, \\
+\log(a \odot x) &= a \log x,
+\end{aligned}
+$$
+
+and it is injective and surjective. So it is an isomorphism from this space to $\mathbb{R}.$ The space was not so strange after all. It was only the line $\mathbb{R}$ in another language.
 :::
 
-:::examples
-- $\mathcal{P}_m(\mathbb{F}) \cong \mathbb{F}^{m + 1}$, via $a_0 + a_1 x + \dots + a_m x^m \mapsto (a_0, \dots, a_m)$.
-- $M_{m \times n}(\mathbb{F}) \cong \mathbb{F}^{mn}$, by listing the entries.
-- $\mathbb{C} \cong \mathbb{R}^2$ as real vector spaces, via $a + bi \mapsto (a, b)$.
-- $\mathcal{L}(V, W) \cong M_{m \times n}(\mathbb{F})$ when $\dim V = n$ and $\dim W = m$, via $T \mapsto \mathcal{M}(T)$ ([](post:linear-algebra-8)).
+The next proposition says that the dictionary also translates our most important words.
+
+:::proposition{#proposition-isomorphisms-keep-bases title="Isomorphisms keep bases"}
+Let $T \colon V \to W$ be an isomorphism, and let $v_1, \ldots, v_n$ be a list in $V.$
+
+1. The list $v_1, \ldots, v_n$ is linearly independent if and only if $T(v_1), \ldots, T(v_n)$ is linearly independent.
+2. The list $v_1, \ldots, v_n$ spans $V$ if and only if $T(v_1), \ldots, T(v_n)$ spans $W.$
+3. The list $v_1, \ldots, v_n$ is a basis of $V$ if and only if $T(v_1), \ldots, T(v_n)$ is a basis of $W.$
 :::
 
-:::remark{title="Isomorphic is not the same as identical"}
-Every $n$-dimensional space is isomorphic to $\mathbb{F}^n$, but the isomorphism depends on a choice of basis, and in most spaces there is no preferred basis. For example, the plane $\{x + y + z = 0\}$ in $\mathbb{R}^3$ is isomorphic to $\mathbb{R}^2$, but there is no natural way to say which vector in the plane corresponds to $(1, 0)$. This is why we work with abstract vector spaces rather than only with $\mathbb{F}^n$: many constructions are cleaner without coordinates, and choosing coordinates can hide what is going on. Isomorphisms that don't depend on choices are called **natural** or **canonical**. We will meet one in [](post:linear-algebra-11), between a finite-dimensional space and its double dual.
+:::proof
+$(\Rightarrow)$ Since $T$ is injective, the first part is [](post:linear-algebra-7#proposition-injective-keeps-independence). If $v_1, \ldots, v_n$ spans $V,$ then $T(v_1), \ldots, T(v_n)$ spans $\operatorname{im} T$ by [](post:linear-algebra-7#proposition-image-is-a-subspace), and $\operatorname{im} T = W,$ since $T$ is surjective. The third part follows from the first two.
+
+$(\Leftarrow)$ The map $T^{-1} \colon W \to V$ is also an isomorphism, and it sends $T(v_j)$ to $v_j.$ So we can apply what we have just shown to $T^{-1}.$
 :::
 
-## Operators on Finite-Dimensional Spaces
+## Only The Dimension Counts
 
-For an operator on a finite-dimensional space, the three conditions injective, surjective and invertible coincide. This is [](post:linear-algebra-7#corollary-injective-is-equivalent-to-surjective-in-equal-dimensions), restated.
+Now we answer the question from the introduction.
 
-:::theorem{#theorem-invertibility-of-operators title="Invertibility of operators"}
-Suppose $V$ is finite-dimensional and $T \in \mathcal{L}(V)$. The following are equivalent:
+:::theorem{#theorem-same-dimension title="Isomorphic means the same dimension"}
+Let $V$ and $W$ be finite-dimensional. Then $V \cong W$ if and only if $\dim V = \dim W.$
+:::
 
-1. $T$ is invertible;
-2. $T$ is injective;
+:::proof
+$(\Rightarrow)$ Let $T \colon V \to W$ be an isomorphism, and let $v_1, \ldots, v_n$ be a basis of $V.$ By [](#proposition-isomorphisms-keep-bases), $T(v_1), \ldots, T(v_n)$ is a basis of $W,$ and so $\dim W = n = \dim V.$
+
+$(\Leftarrow)$ Let $v_1, \ldots, v_n$ be a basis of $V,$ and let $w_1, \ldots, w_n$ be a basis of $W.$ By [](post:linear-algebra-6#theorem-linear-maps-are-determined-by-a-basis), there is a linear map $T \colon V \to W$ with $T(v_j) = w_j$ for all $j.$ Its image contains the basis $w_1, \ldots, w_n,$ and so $T$ is surjective. Since $\dim V = \dim W,$ $T$ is also injective by [](post:linear-algebra-7#corollary-injective-is-equivalent-to-surjective-in-equal-dimensions). Hence $T$ is an isomorphism by [](#theorem-invertible-means-bijective).
+:::
+
+In particular, there is one space that we can always compare with.
+
+:::corollary{#corollary-coordinates title="Coordinates are an isomorphism"}
+Let $v_1, \ldots, v_n$ be a basis of $V.$ Then the map
+
+$$
+V \to \mathbb{F}^n, \quad v \mapsto \mathcal{M}(v)
+$$
+
+that sends each vector to its coordinates is an isomorphism. So every vector space of dimension $n$ over $\mathbb{F}$ is isomorphic to $\mathbb{F}^n.$
+:::
+
+:::proof
+The map is linear by [](post:linear-algebra-4#lemma-calculating-with-coordinates). By [](post:linear-algebra-4#proposition-unique-coordinates), every vector has coordinates, and they are unique. Two different vectors cannot have the same coordinates, and every list $(c_1, \ldots, c_n)$ belongs to the vector $c_1 v_1 + \ldots + c_n v_n.$ So the map is injective and surjective, and the claim follows from [](#theorem-invertible-means-bijective).
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoPointsMoveTogetherStill.src} />
+  <img
+    src={twoPointsMoveTogether.src}
+    alt="On the left a plane in space with two basis vectors, on the right the plane of all pairs of numbers. A point moves in each of them, and both points always have the same coordinates"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A plane in space and $\mathbb{R}^2.$*
+
+On the left-hand side there is a plane in space, and on the right-hand side there is $\mathbb{R}^2.$ The two points move together, because they always have the same coordinates.
+
+This is a strong result. The space around us, the real polynomials of degree at most two, the magic squares and the symmetric matrices in $M_2(\mathbb{R})$ are all real vector spaces of dimension $3.$ But up to isomorphism, there is only one.
+
+We have already used an isomorphism without the name. By [](post:linear-algebra-8#theorem-linear-maps-and-matrices), the map $T \mapsto \mathcal{M}(T)$ is an isomorphism
+
+$$
+\mathcal{L}(V, W) \cong M_{m \times n}(\mathbb{F})
+$$
+
+for $\dim V = n$ and $\dim W = m.$ And now $\dim \mathcal{L}(V, W) = mn$ follows immediately from [](#theorem-same-dimension).
+
+:::remark{#remark-why-not-only-lists title="Why do we not only work with lists?"}
+If every finite-dimensional space is isomorphic to $\mathbb{F}^n,$ why do we need abstract vector spaces? The reason is that the isomorphism depends on a basis, and usually no basis is better than the others. In the plane $x + y + z = 0,$ for example, there is no good reason why some vector should be the "first" one. In $\mathbb{R}^2$ we already have the standard basis, but in a general space we have a choice. And if we choose well, then problems become easy. This is what the rest of this post is about.
+:::
+
+## One Half Is Enough
+
+By [](#definition-invertible), we have to check *two* equations, $ST = I_V$ and $TS = I_W.$ If the dimensions are equal and finite, then one of them is enough.
+
+:::theorem{#theorem-invertibility-of-operators title="Invertibility in equal dimensions"}
+Let $V$ and $W$ be finite-dimensional with $\dim V = \dim W,$ and let $T \in \mathcal{L}(V, W).$ Then the following are equivalent:
+
+1. $T$ is invertible.
+2. $T$ is injective.
 3. $T$ is surjective.
-:::
 
-It follows that, for operators on a finite-dimensional space, a one-sided inverse is automatically a two-sided inverse.
-
-:::corollary{title="One-sided inverses"}
-Suppose $V$ is finite-dimensional and $S, T \in \mathcal{L}(V)$ satisfy $ST = I$. Then $TS = I$, so $S$ and $T$ are inverses of each other.
+In particular, this holds for every operator on a finite-dimensional space.
 :::
 
 :::proof
-If $Tv = 0$, then $v = STv = S0 = 0$, so $T$ is injective. So $T$ is invertible, and $S = S(TT^{-1}) = (ST)T^{-1} = T^{-1}$.
+By [](post:linear-algebra-7#corollary-injective-is-equivalent-to-surjective-in-equal-dimensions), $T$ is injective if and only if it is surjective. So if one of the two holds, then both hold, and this is equivalent to (1) by [](#theorem-invertible-means-bijective).
 :::
 
-This fails in infinite dimensions. On $\mathbb{F}^\infty$, let $B$ be the backward shift and $F$ the forward shift. Then $BF = I$, but $FB(x_1, x_2, \dots) = (0, x_2, x_3, \dots)$, so $FB \neq I$.
-
-## Invertible Matrices
-
-:::definition{title="Invertible matrix"}
-A square matrix $A \in M_n(\mathbb{F})$ is **invertible** if there is $C \in M_n(\mathbb{F})$ with $AC = CA = I_n$. Then $C$ is unique, and we write $C = A^{-1}$.
+:::corollary{#corollary-one-sided-inverse title="One equation is enough"}
+Let $V$ and $W$ be finite-dimensional with $\dim V = \dim W,$ and let $T \in \mathcal{L}(V, W)$ and $S \in \mathcal{L}(W, V).$ Then $ST = I_V$ if and only if $TS = I_W.$ In this case $S = T^{-1}.$
 :::
 
-Via the correspondence between operators and matrices from [](post:linear-algebra-8), everything above translates to matrices:
-
-- If $T \in \mathcal{L}(V)$ and a basis is fixed, $T$ is invertible if and only if $\mathcal{M}(T)$ is, and $\mathcal{M}(T^{-1}) = \mathcal{M}(T)^{-1}$.
-- $(AC)^{-1} = C^{-1} A^{-1}$ for invertible $A, C$.
-- For square matrices, $AC = I$ implies $CA = I$.
-- $A$ is invertible if and only if its columns form a basis of $\mathbb{F}^n$, if and only if $Ax = 0$ has only the solution $x = 0$.
-
-If you know groups: the invertible $n \times n$ matrices form a group under multiplication, the **general linear group** $\mathrm{GL}_n(\mathbb{F})$.
-
-:::example{title="The inverse of a 2 × 2 matrix"}
-If $ad - bc \neq 0$, then
+:::proof
+$(\Rightarrow)$ Let $ST = I_V.$ If $T(v) = 0,$ then $v = S(T(v)) = S(0) = 0,$ and so $T$ is injective by [](post:linear-algebra-7#theorem-injective-and-kernel). By [](#theorem-invertibility-of-operators), $T$ is invertible, and
 
 $$
-\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix},
+\begin{aligned}
+S &= S(T T^{-1}) = (ST) T^{-1} \\
+&= T^{-1}.
+\end{aligned}
 $$
 
-as you can check by multiplying. If $ad - bc = 0$, then $(d, -c)$ and $(-b, a)$ are solutions of $Ax = 0$, and at least one of them is nonzero unless $A = 0$. So $A$ is not invertible. The number $ad - bc$ is the **determinant** of $A$. Determinants of larger matrices come much later in the series.
+Hence $TS = T T^{-1} = I_W.$
+
+$(\Leftarrow)$ This is the same statement with $S$ and $T$ exchanged.
 :::
 
-## Change of Basis
+In infinite dimensions this is wrong.
 
-We now ask how the matrix of a linear map changes when we change the basis. Let $V$ have two bases
-
-$$
-\beta = (v_1, \dots, v_n), \qquad \beta' = (v_1', \dots, v_n').
-$$
-
-We write $\mathcal{M}_\beta(v)$ for the coordinate vector of $v$ with respect to $\beta$, and $\mathcal{M}_\beta(T)$ for the matrix of an operator $T$ with respect to $\beta$ (used for both domain and target).
-
-:::definition{title="Change-of-basis matrix"}
-The **change-of-basis matrix** from $\beta'$ to $\beta$ is the matrix of the identity operator, using $\beta'$ for the domain and $\beta$ for the target:
+:::example{#example-shifts title="The two shifts"}
+On the space $\mathbb{F}^\infty$ of all sequences, let
 
 $$
-Q = \mathcal{M}(I, \beta', \beta).
+\begin{aligned}
+R(x_1, x_2, x_3, \ldots) &= (0, x_1, x_2, \ldots), \\
+L(x_1, x_2, x_3, \ldots) &= (x_2, x_3, x_4, \ldots).
+\end{aligned}
 $$
 
-Its $k$-th column is the coordinate vector $\mathcal{M}_\beta(v_k')$ of the $k$-th new basis vector in terms of the old basis.
+If we first shift to the right and then to the left, then we get everything back, and so $LR = I.$ But if we first shift to the left, then the first number is gone:
+
+$$
+RL(x_1, x_2, x_3, \ldots) = (0, x_2, x_3, \ldots).
+$$
+
+So $RL \neq I.$ Neither of the two shifts is invertible: $L$ is not injective, and $R$ is not surjective.
 :::
 
-:::proposition{title="Changing coordinates"}
-$Q$ is invertible, with $Q^{-1} = \mathcal{M}(I, \beta, \beta')$, and for every $v \in V$,
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theFirstNumberIsLostStill.src} />
+  <img
+    src={theFirstNumberIsLost.src}
+    alt="Two rows of boxes with the numbers 5, 3, 8, 2, 7. The upper row is shifted to the right and then to the left, and nothing has changed. The lower row is shifted to the left first, the 5 disappears, and then a 0 comes in"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. First right and then left, and the other way round.*
+
+## Matrices With An Inverse
+
+Let us say the same with matrices. Only square matrices are interesting here, because isomorphic spaces have the same dimension.
+
+:::definition{#definition-invertible-matrix title="Invertible matrix"}
+A matrix $A \in M_n(\mathbb{F})$ is called *invertible* if there is a matrix $C \in M_n(\mathbb{F})$ with
 
 $$
-\mathcal{M}_\beta(v) = Q\,\mathcal{M}_{\beta'}(v), \qquad \mathcal{M}_{\beta'}(v) = Q^{-1}\,\mathcal{M}_\beta(v).
+AC = CA = I.
+$$
+
+Then $C$ is called the *inverse* of $A$ and is denoted by $A^{-1}.$
+:::
+
+There is only one such matrix $C,$ and $(AB)^{-1} = B^{-1} A^{-1}$ for invertible matrices $A$ and $B.$ The proofs are the same as for linear maps.
+
+:::proposition{#proposition-matrix-of-the-inverse title="The matrix of the inverse"}
+Let $V$ and $W$ have the same finite dimension, and let bases of $V$ and $W$ be fixed. Then $T \in \mathcal{L}(V, W)$ is invertible if and only if $\mathcal{M}(T)$ is invertible. In this case
+
+$$
+\mathcal{M}(T^{-1}) = \mathcal{M}(T)^{-1}.
 $$
 :::
 
 :::proof
-By the [theorem on compositions](post:linear-algebra-8#theorem-the-matrix-of-a-composition) in [](post:linear-algebra-8), $\mathcal{M}(I, \beta, \beta')\,\mathcal{M}(I, \beta', \beta) = \mathcal{M}(I \circ I, \beta', \beta') = I_n$, and similarly in the other order. The formula for coordinates is the [theorem](post:linear-algebra-8#theorem-matrices-act-on-coordinates) $\mathcal{M}(Tv) = \mathcal{M}(T)\mathcal{M}(v)$ of [](post:linear-algebra-8), applied to $T = I$.
-:::
-
-:::example
-In [](post:linear-algebra-4) we found that $v = (3, 1)$ has coordinates $(2, 1)$ with respect to $b_1 = (1, 1)$, $b_2 = (1, -1)$. Here
+$(\Rightarrow)$ By [](post:linear-algebra-8#theorem-the-matrix-of-a-composition) we have
 
 $$
-Q = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}, \qquad Q^{-1} = \frac12 \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix},
+\begin{aligned}
+\mathcal{M}(T^{-1}) \, \mathcal{M}(T) &= \mathcal{M}(T^{-1} T) \\
+&= \mathcal{M}(I_V) = I,
+\end{aligned}
 $$
 
-and indeed $Q^{-1} \begin{pmatrix} 3 \\ 1 \end{pmatrix} = \frac12 \begin{pmatrix} 4 \\ 2 \end{pmatrix} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}$.
+and in the same way $\mathcal{M}(T) \, \mathcal{M}(T^{-1}) = I.$
+
+$(\Leftarrow)$ Let $C$ be the inverse of $\mathcal{M}(T).$ By [](post:linear-algebra-8#theorem-linear-maps-and-matrices), there is a map $S \in \mathcal{L}(W, V)$ with $\mathcal{M}(S) = C.$ Then $\mathcal{M}(ST) = C \, \mathcal{M}(T) = I = \mathcal{M}(I_V),$ and so $ST = I_V,$ because a linear map is determined by its matrix. In the same way $TS = I_W.$
 :::
 
-Note the direction: $Q$ has the *new* basis vectors as its columns, but it converts *new* coordinates into *old* ones. To go from old coordinates to new ones, we need $Q^{-1}$.
+How can we see whether a matrix is invertible?
+
+:::theorem{#theorem-invertible-matrices title="When is a matrix invertible?"}
+Let $A \in M_n(\mathbb{F}).$ Then the following are equivalent:
+
+1. $A$ is invertible.
+2. The equation $Ax = 0$ has only the solution $x = 0.$
+3. The columns of $A$ form a basis of $\mathbb{F}^n.$
+4. There is a matrix $C \in M_n(\mathbb{F})$ with $CA = I.$
+5. There is a matrix $C \in M_n(\mathbb{F})$ with $AC = I.$
+:::
+
+:::proof
+Consider the operator $T_A(x) = Ax$ on $\mathbb{F}^n.$ With respect to the standard basis, its matrix is $A.$
+
+(1) $\Leftrightarrow$ (2). By [](#proposition-matrix-of-the-inverse), $A$ is invertible if and only if $T_A$ is invertible. By [](#theorem-invertibility-of-operators), this holds if and only if $T_A$ is injective, and by [](post:linear-algebra-7#theorem-injective-and-kernel) this is (2).
+
+(2) $\Leftrightarrow$ (3). Let $a_1, \ldots, a_n$ be the columns of $A.$ By [](post:linear-algebra-8#proposition-columns-and-rows) we have $Ax = x_1 a_1 + \ldots + x_n a_n.$ So (2) says that the columns are linearly independent. Since there are $n$ of them, this is equivalent to (3) by [](post:linear-algebra-5#proposition-right-length).
+
+(1) $\Leftrightarrow$ (4) $\Leftrightarrow$ (5). If (1) holds, then (4) and (5) hold with $C = A^{-1}.$ If $CA = I,$ then $T_C T_A = I,$ and by [](#corollary-one-sided-inverse) $T_A$ is invertible. If $AC = I,$ then $T_A T_C = I,$ and again $T_A$ is invertible. In both cases $A$ is invertible by [](#proposition-matrix-of-the-inverse).
+:::
+
+For $2 \times 2$ matrices, a single number tells us the answer.
+
+:::proposition{#proposition-two-by-two title="The inverse of a two by two matrix"}
+The matrix
+
+$$
+A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}
+$$
+
+is invertible if and only if $ad - bc \neq 0.$ In this case
+
+$$
+A^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.
+$$
+:::
+
+:::proof
+We calculate
+
+$$
+\begin{aligned}
+&\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}
+\begin{pmatrix} a & b \\ c & d \end{pmatrix} \\
+&\quad = \begin{pmatrix} ad - bc & 0 \\ 0 & ad - bc \end{pmatrix}.
+\end{aligned}
+$$
+
+$(\Leftarrow)$ If $ad - bc \neq 0,$ then we divide by this number and get a matrix $C$ with $CA = I.$ By [](#theorem-invertible-matrices), $A$ is invertible, and $A^{-1} = CAA^{-1} = C.$
+
+$(\Rightarrow)$ Assume that $ad - bc = 0.$ We show that $A$ is not invertible. Now the calculation says that $BA = 0$ for the matrix
+
+$$
+B = \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.
+$$
+
+If $A$ were invertible, then $B = BAA^{-1} = 0,$ and so $a = b = c = d = 0.$ But then $A = 0,$ and the zero matrix is not invertible.
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneNumberDecidesStill.src} />
+  <img
+    src={oneNumberDecides.src}
+    alt="The columns of a matrix are two arrows, and they span a parallelogram. One arrow moves towards the line of the other one, the number ad minus bc goes from 4 to 0, and the parallelogram becomes flat"
+    width="720"
+    height="318"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The parallelogram of the two columns.*
+
+The two columns of $A$ span a parallelogram, and over $\mathbb{R}$ the number $ad - bc$ is its area, up to the sign. If the area is $0,$ then the two columns lie on one line, and they are not a basis. This number is called the *determinant* of $A.$ There is a determinant for every square matrix, and it gets a chapter of its own at the end of the series.
+
+For example, for the shear we have
+
+$$
+\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}^{-1}
+= \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix}.
+$$
+
+For larger matrices, we will learn a method to calculate the inverse in [](post:linear-algebra-12).
+
+## From One Address To Another
+
+In [](post:linear-algebra-4#example-two-addresses) we saw that the same vector has different coordinates in different bases. How can we translate one address into the other one?
+
+Let $V$ be finite-dimensional, and let $\beta = (v_1, \ldots, v_n)$ and $\beta' = (v_1', \ldots, v_n')$ be two bases of $V.$ We think of $\beta$ as the *old* basis and of $\beta'$ as the *new* one. We write $\mathcal{M}_\beta(v)$ for the coordinates of $v$ with respect to $\beta,$ and $\mathcal{M}_{\beta'}(v)$ for the coordinates with respect to $\beta'.$
+
+The idea is simple. Each step in a new direction is made of steps in the old directions.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={eachNewStepIsMadeOfOldStepsStill.src} />
+  <img
+    src={eachNewStepIsMadeOfOldSteps.src}
+    alt="A path of two steps b1 and one step b2 leads to a golden point. Then each of these steps is replaced by steps to the right, up or down. Finally these steps are sorted: three to the right and one up"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. From new coordinates to old ones.*
+
+In the picture, the old basis is $e_1, e_2,$ and the new one is $b_1 = (1, 1),$ $b_2 = (1, -1).$ In the new basis, the golden point has the coordinates $2, 1.$ Now we replace $b_1$ by $e_1 + e_2$ and $b_2$ by $e_1 - e_2,$ and we collect:
+
+$$
+\begin{aligned}
+2b_1 + b_2 &= 2(e_1 + e_2) + (e_1 - e_2) \\
+&= 3e_1 + e_2.
+\end{aligned}
+$$
+
+So we need to know the old coordinates of the new basis vectors, and we write them into the columns of a matrix.
+
+:::definition{#definition-change-of-basis-matrix title="Change-of-basis matrix"}
+The *change-of-basis matrix* from $\beta'$ to $\beta$ is the $n \times n$ matrix $Q$ whose column $j$ is $\mathcal{M}_\beta(v_j').$
+:::
+
+:::proposition{#proposition-changing-coordinates title="Changing coordinates"}
+The matrix $Q$ is invertible, and for all $v \in V$ we have
+
+$$
+\begin{aligned}
+\mathcal{M}_\beta(v) &= Q \, \mathcal{M}_{\beta'}(v), \\
+\mathcal{M}_{\beta'}(v) &= Q^{-1} \, \mathcal{M}_\beta(v).
+\end{aligned}
+$$
+:::
+
+:::proof
+We look at the identity map $I_V \colon V \to V,$ but we take the basis $\beta'$ on the left-hand side and the basis $\beta$ on the right-hand side. By [](post:linear-algebra-8#definition-matrix-of-a-linear-map), the column $j$ of its matrix contains the coordinates of $I_V(v_j') = v_j'$ with respect to $\beta.$ So this matrix is $Q.$ Since $I_V$ is invertible, $Q$ is invertible by [](#proposition-matrix-of-the-inverse). The first equation is [](post:linear-algebra-8#theorem-matrices-act-on-coordinates) for the map $I_V.$ If we multiply it by $Q^{-1},$ then we get the second one.
+:::
+
+So the change-of-basis matrix is the matrix of the map that does *nothing*. The vector stays where it is, and only its address changes.
+
+:::example{#example-changing-coordinates title="From the old address to the new one"}
+For the bases in the picture we have
+
+$$
+\begin{aligned}
+Q &= \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}, \\
+Q^{-1} &= \frac{1}{2} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}
+\end{aligned}
+$$
+
+by [](#proposition-two-by-two). The vector $(3, 1)$ has the new coordinates
+
+$$
+\frac{1}{2} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}
+\begin{pmatrix} 3 \\ 1 \end{pmatrix}
+= \begin{pmatrix} 2 \\ 1 \end{pmatrix}.
+$$
+
+For a general vector $(x, y)$ we get $\frac{x + y}{2}$ and $\frac{x - y}{2},$ as in [](post:linear-algebra-4#example-two-addresses). But now we did not have to solve any equations.
+:::
+
+Be careful with the direction. The columns of $Q$ are the *new* basis vectors, but $Q$ turns new coordinates into *old* ones. For the other direction we need $Q^{-1}.$ Many people find this confusing, and there is a good picture for it on every phone.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoMapsOfOneTownStill.src} />
+  <img
+    src={twoMapsOfOneTown.src}
+    alt="Two round maps of the same town. On the left the town stands still and a golden arrow in the middle turns. On the right the arrow always points to the top and the town turns in the other direction"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The same town in two bases.*
+
+On the left-hand map, north is always at the top. If you turn to the left, then your arrow turns to the left. The right-hand map always shows your own direction at the top. If you turn to the left, then on this map the whole town turns to the *right*. So if the basis turns in one direction, then the coordinates turn in the other one.
+
+## One Map, Many Matrices
+
+Now let $T$ be an operator on $V.$ We write $\mathcal{M}_\beta(T)$ for its matrix if we take the basis $\beta$ on both sides. How do we get from $\mathcal{M}_\beta(T)$ to $\mathcal{M}_{\beta'}(T)?$
 
 :::theorem{#theorem-change-of-basis-for-operators title="Change of basis for operators"}
-Let $T \in \mathcal{L}(V)$, and let $Q$ be the change-of-basis matrix from $\beta'$ to $\beta$. Then
+Let $T \in \mathcal{L}(V),$ and let $Q$ be the change-of-basis matrix from $\beta'$ to $\beta.$ Then
 
 $$
-\mathcal{M}_{\beta'}(T) = Q^{-1}\,\mathcal{M}_\beta(T)\,Q.
+\mathcal{M}_{\beta'}(T) = Q^{-1} \, \mathcal{M}_\beta(T) \, Q.
 $$
 :::
 
 :::proof
-Write $T = I \circ T \circ I$ and apply the [theorem on compositions](post:linear-algebra-8#theorem-the-matrix-of-a-composition), with the bases $\beta', \beta, \beta, \beta'$:
+Let $v \in V.$ By [](#proposition-changing-coordinates) and [](post:linear-algebra-8#theorem-matrices-act-on-coordinates) we have
 
 $$
-\mathcal{M}(T, \beta', \beta') = \mathcal{M}(I, \beta, \beta')\,\mathcal{M}(T, \beta, \beta)\,\mathcal{M}(I, \beta', \beta) = Q^{-1}\,\mathcal{M}_\beta(T)\,Q.
+\begin{aligned}
+&Q^{-1} \, \mathcal{M}_\beta(T) \, Q \, \mathcal{M}_{\beta'}(v) \\
+&\quad = Q^{-1} \, \mathcal{M}_\beta(T) \, \mathcal{M}_\beta(v) \\
+&\quad = Q^{-1} \, \mathcal{M}_\beta(T(v)) \\
+&\quad = \mathcal{M}_{\beta'}(T(v)).
+\end{aligned}
 $$
+
+For $v = v_j',$ the column $\mathcal{M}_{\beta'}(v)$ is $e_j.$ So the left-hand side is the column $j$ of $Q^{-1} \, \mathcal{M}_\beta(T) \, Q.$ The right-hand side is the column $j$ of $\mathcal{M}_{\beta'}(T).$ Hence the two matrices have the same columns.
 :::
 
-Reading the right-hand side from right to left: convert new coordinates to old ones ($Q$), apply $T$ in old coordinates, then convert back ($Q^{-1}$).
+We read the formula from the right to the left. The matrix $Q$ translates the new coordinates into the old ones. Then we apply the map in the old language. In the end, $Q^{-1}$ translates the result back.
 
-![A reflection across the line y = x drawn twice: in the standard grid it swaps e1 and e2, and in the grid of b1 = (1, 1), b2 = (1, -1) it fixes b1 and flips b2](./linear-algebra-9-figures/change-of-basis-reflection.svg)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={upAcrossAndDownAgainStill.src} />
+  <img
+    src={upAcrossAndDownAgain.src}
+    alt="A square with four pairs of numbers. A golden point goes from the new coordinates up to the old ones, across with the matrix A, and down again. Then it goes directly along the bottom to the same corner"
+    width="720"
+    height="310"
+    loading="lazy"
+  />
+</picture>
 
-*Figure. The reflection $T$ across the line $y = x$. In the standard basis it swaps $e_1$ and $e_2$, so its matrix is $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. In the basis $b_1, b_2$ it fixes $b_1$ and sends $b_2$ to $-b_2$, so its matrix is $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$.*
+*Figure. The formula $Q^{-1} A Q$ as a way.*
 
-:::example
-For the reflection in [](#figure-change-of-basis-reflection) (the operator from [](post:linear-algebra-8)), with $A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and $Q$ as above,
+:::example{#example-reflection title="The reflection once more"}
+In [](post:linear-algebra-8#example-two-matrices) we found two matrices for the reflection $T(x, y) = (y, x).$ With the matrix $Q$ from [](#example-changing-coordinates) we get
 
 $$
-Q^{-1} A Q = \frac12 \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix} = \frac12 \begin{pmatrix} 2 & 0 \\ 0 & -2 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix},
+\begin{aligned}
+Q^{-1} A Q
+&= Q^{-1}
+\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}
+\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \\
+&= \frac{1}{2}
+\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}
+\begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix} \\
+&= \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+\end{aligned}
 $$
 
-which is the matrix we found directly in [](post:linear-algebra-8). (Over $\mathbb{F}_2$ this computation fails, since $Q$ is not invertible there.)
+This is the second matrix, as it should be. The numbers in the picture belong to this example.
 :::
 
-The same argument handles maps between two different spaces.
+For a map between two spaces, we can change both bases.
 
-:::theorem{title="Change of basis for linear maps"}
-Let $T \in \mathcal{L}(V, W)$. Let $\beta, \beta'$ be bases of $V$ with change-of-basis matrix $Q$ (from $\beta'$ to $\beta$), and $\gamma, \gamma'$ bases of $W$ with change-of-basis matrix $R$ (from $\gamma'$ to $\gamma$). Then
+:::theorem{#theorem-change-of-basis-for-linear-maps title="Change of basis for linear maps"}
+Let $T \in \mathcal{L}(V, W).$ Let $Q$ be the change-of-basis matrix from $\beta'$ to $\beta$ in $V,$ and let $P$ be the change-of-basis matrix from $\gamma'$ to $\gamma$ in $W.$ If $A$ is the matrix of $T$ with respect to $\beta$ and $\gamma,$ then
 
 $$
-\mathcal{M}(T, \beta', \gamma') = R^{-1}\,\mathcal{M}(T, \beta, \gamma)\,Q.
+P^{-1} A Q
 $$
+
+is the matrix of $T$ with respect to $\beta'$ and $\gamma'.$
+:::
+
+:::proof
+As in the proof of [](#theorem-change-of-basis-for-operators), we have for all $v \in V$
+
+$$
+\begin{aligned}
+P^{-1} A Q \, \mathcal{M}_{\beta'}(v)
+&= P^{-1} A \, \mathcal{M}_\beta(v) \\
+&= P^{-1} \, \mathcal{M}_\gamma(T(v)) \\
+&= \mathcal{M}_{\gamma'}(T(v)),
+\end{aligned}
+$$
+
+and for $v = v_j'$ this is the equation for the columns $j.$
 :::
 
 ## Similar Matrices
 
-:::definition{title="Similar matrices"}
-Two matrices $A, B \in M_n(\mathbb{F})$ are **similar** if there is an invertible $Q \in M_n(\mathbb{F})$ with $B = Q^{-1} A Q$.
+:::definition{#definition-similar title="Similar matrices"}
+Two matrices $A, B \in M_n(\mathbb{F})$ are called *similar* if there is an invertible matrix $Q \in M_n(\mathbb{F})$ with
+
+$$
+B = Q^{-1} A Q.
+$$
 :::
 
-Similarity is an equivalence relation (Exercise 5). The [change-of-basis theorem](#theorem-change-of-basis-for-operators) says that the matrices of one operator with respect to different bases are similar. The converse holds too.
+By [](#theorem-change-of-basis-for-operators), two matrices of the same operator are similar. The converse is also true.
 
-:::proposition{title="Similar matrices represent the same operator"}
-$A, B \in M_n(\mathbb{F})$ are similar if and only if there is an operator $T$ on an $n$-dimensional space and two bases $\beta, \beta'$ with $\mathcal{M}_\beta(T) = A$ and $\mathcal{M}_{\beta'}(T) = B$.
+:::proposition{#proposition-similar-matrices title="Similar means the same operator"}
+Two matrices $A, B \in M_n(\mathbb{F})$ are similar if and only if they are matrices of the same operator with respect to two bases.
 :::
 
 :::proof
-One direction is the [change-of-basis theorem](#theorem-change-of-basis-for-operators). Conversely, suppose $B = Q^{-1}AQ$. Let $T$ be the operator $x \mapsto Ax$ on $\mathbb{F}^n$, let $\beta$ be the standard basis, and let $\beta'$ be the columns of $Q$. These form a basis since $Q$ is invertible. Then $Q$ is the change-of-basis matrix from $\beta'$ to $\beta$, so $\mathcal{M}_{\beta'}(T) = Q^{-1}AQ = B$.
+$(\Leftarrow)$ This is [](#theorem-change-of-basis-for-operators).
+
+$(\Rightarrow)$ Let $B = Q^{-1} A Q.$ We consider the operator $T_A(x) = Ax$ on $\mathbb{F}^n.$ With respect to the standard basis $\beta,$ its matrix is $A.$ Since $Q$ is invertible, its columns form a basis $\beta'$ of $\mathbb{F}^n$ by [](#theorem-invertible-matrices). Then $Q$ is the change-of-basis matrix from $\beta'$ to $\beta,$ and so the matrix of $T_A$ with respect to $\beta'$ is $Q^{-1} A Q = B.$
 :::
 
-So a similarity class of matrices is the same thing as an operator, viewed through all possible bases. A property of matrices that is the same for similar matrices is called a **similarity invariant**. Such properties are really properties of the operator. Two examples:
+So similar matrices are different descriptions of one and the same operator. Some descriptions are much better than others.
 
-- **Rank.** $\operatorname{rank}(Q^{-1}AQ) = \operatorname{rank} A$, since both are the rank of the same operator.
-- **Trace.** The trace $\operatorname{tr} A = A_{11} + \dots + A_{nn}$ satisfies $\operatorname{tr}(AC) = \operatorname{tr}(CA)$, since both equal $\sum_{j, k} A_{jk} C_{kj}$. Hence
+:::example{#example-powers title="A high power of a matrix"}
+Let
 
-  $$
-  \operatorname{tr}(Q^{-1}AQ) = \operatorname{tr}(AQQ^{-1}) = \operatorname{tr} A.
-  $$
+$$
+A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}.
+$$
 
-  So the **trace of an operator**, defined as the trace of its matrix in any basis, makes sense.
+What is $A^{100}?$ To multiply a hundred matrices is no fun. But look at what $A$ does with the vectors $b_1 = (1, 1)$ and $b_2 = (1, -1)$ from above.
 
-One of the main goals of the rest of the series is to find, for each operator, a basis in which its matrix is as simple as possible. In the language of matrices: to find a simple representative of each similarity class. Diagonal matrices are the simplest, but not every matrix is similar to one (Exercise 6). The full answer is the Jordan normal form, in Part 24.
+$$
+\begin{aligned}
+Ab_1 &= (3, 3) = 3b_1, \\
+Ab_2 &= (1, -1) = b_2.
+\end{aligned}
+$$
 
-## What's Next
+So in the basis $b_1, b_2,$ the map only stretches by $3$ in the first direction. With $Q$ from [](#example-changing-coordinates) we have
 
-In [](post:linear-algebra-10) we build new vector spaces out of old ones: **products** $V \times W$ and **quotients** $V/U$. We will prove the [first isomorphism theorem](post:linear-algebra-10#theorem-first-isomorphism-theorem), $V / \ker T \cong \operatorname{im} T$.
+$$
+Q^{-1} A Q = D = \begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix},
+$$
+
+and so $A = Q D Q^{-1}.$ In the product
+
+$$
+A^n = Q D Q^{-1} \, Q D Q^{-1} \cdots Q D Q^{-1}
+$$
+
+all the pairs $Q^{-1} Q$ in the middle disappear, and we get
+
+$$
+\begin{aligned}
+A^n &= Q D^n Q^{-1}
+= Q \begin{pmatrix} 3^n & 0 \\ 0 & 1 \end{pmatrix} Q^{-1} \\
+&= \frac{1}{2} \begin{pmatrix} 3^n + 1 & 3^n - 1 \\ 3^n - 1 & 3^n + 1 \end{pmatrix}.
+\end{aligned}
+$$
+
+For $n = 1$ this is indeed the matrix $A,$ and for $n = 100$ we have our answer without any work.
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theSameMapInABetterBasisStill.src} />
+  <img
+    src={theSameMapInABetterBasis.src}
+    alt="The same map in two grids. On the left the two standard arrows both turn, and a square becomes a slanted parallelogram. On the right a square becomes a rectangle: one arrow becomes three times as long, and the other one stays"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The matrix $A$ in two bases.*
+
+How did we find $b_1$ and $b_2?$ This is the big question of the third chapter, and there we will learn how to find such directions.
+
+What do similar matrices have in common? Everything that belongs to the operator and not to the basis. The rank is an example, because it is the dimension of the image. Here is another one, which we know from an exercise in [](post:linear-algebra-6).
+
+:::definition{#definition-trace title="Trace of a matrix"}
+The *trace* of a matrix $A = (a_{ij}) \in M_n(\mathbb{F})$ is the sum of the numbers on its diagonal,
+
+$$
+\operatorname{tr} A = a_{11} + a_{22} + \ldots + a_{nn}.
+$$
+:::
+
+:::proposition{#proposition-trace title="Similar matrices have the same trace"}
+1. For all $A, B \in M_n(\mathbb{F})$ we have $\operatorname{tr}(AB) = \operatorname{tr}(BA).$
+2. If $A$ and $B$ are similar, then $\operatorname{tr} A = \operatorname{tr} B.$
+:::
+
+:::proof
+1. We have
+
+$$
+\begin{aligned}
+\operatorname{tr}(AB) &= \sum_{i=1}^n \sum_{j=1}^n a_{ij} b_{ji} \\
+&= \sum_{j=1}^n \sum_{i=1}^n b_{ji} a_{ij} = \operatorname{tr}(BA).
+\end{aligned}
+$$
+
+2. Let $B = Q^{-1} A Q.$ By the first part, applied to $Q^{-1}$ and $AQ,$
+
+$$
+\begin{aligned}
+\operatorname{tr} B &= \operatorname{tr}(Q^{-1} (AQ)) \\
+&= \operatorname{tr}((AQ) Q^{-1}) = \operatorname{tr} A.
+\end{aligned}
+$$
+:::
+
+So we can speak about the *trace of an operator* on a finite-dimensional space: we take its matrix in any basis, and the result is always the same. In [](#example-powers) we have $2 + 2 = 3 + 1,$ and for the reflection we have $0 + 0 = 1 + (-1).$
+
+## Summary
+
+- A linear map is invertible if and only if it is injective and surjective. Its inverse is again linear, and $(ST)^{-1} = T^{-1} S^{-1}.$
+- An invertible linear map is also called an isomorphism. It keeps everything that can be said with adding and scaling.
+- Two finite-dimensional spaces are isomorphic if and only if they have the same dimension. Each basis of a space of dimension $n$ gives an isomorphism to $\mathbb{F}^n.$
+- If the dimensions are equal and finite, then injective, surjective and invertible are the same, and $ST = I$ implies $TS = I.$
+- A square matrix is invertible if and only if its columns form a basis. For a $2 \times 2$ matrix this means $ad - bc \neq 0.$
+- The change-of-basis matrix $Q$ contains the new basis vectors in its columns. It turns new coordinates into old ones, and the matrix of an operator becomes $Q^{-1} A Q.$
+- Similar matrices describe the same operator. They have the same rank and the same trace.
+
+## Outlook
+
+In this post we compared spaces. In [](post:linear-algebra-10) we build new ones: we put two spaces together to a product, and we look at a space so coarsely that a whole subspace becomes a single point. This is the quotient space, and with it we will see that every linear map has an isomorphism inside.
 
 ## Exercises
 
-1. Show that $T(x, y, z) = (x + y,\ y + z,\ z)$ is an invertible operator on $\mathbb{F}^3$, and find $T^{-1}$.
-2. Suppose $V$ is finite-dimensional and $S, T \in \mathcal{L}(V)$. Show that $ST$ is invertible if and only if both $S$ and $T$ are invertible. Show that this fails on $\mathbb{F}^\infty$.
-3. Show that $T : \mathcal{P}_m(\mathbb{R}) \to \mathcal{P}_m(\mathbb{R})$, $(Tp)(x) = p(x + 1)$, is invertible, and find its inverse.
-4. Find the change-of-basis matrix from $1, x - 1, (x - 1)^2$ to $1, x, x^2$ in $\mathcal{P}_2(\mathbb{R})$, and use it to write $3 + 2x + x^2$ in terms of $1, x - 1, (x - 1)^2$.
-5. Show that similarity is an equivalence relation on $M_n(\mathbb{F})$.
-6. Show that $I_2$ and $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ have the same rank and trace but are not similar. Show that $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ is not similar to any diagonal matrix. *Hint:* first show that the only matrix similar to $I_2$ is $I_2$.
-7. Show that $\mathcal{L}(\mathbb{F}, V) \cong V$ for every vector space $V$, using a map that doesn't depend on any choices.
-8. Show that $\mathbb{C}^n \cong \mathbb{R}^{2n}$ as real vector spaces.
-9. Show that there is no $A, B \in M_n(\mathbb{R})$ with $AB - BA = I_n$. Compare with $DM - MD = I$ on $\mathcal{P}(\mathbb{R})$ from [](post:linear-algebra-6).
+:::exercise
+Show that $T(x, y, z) = (x + y, y + z, z)$ is an invertible operator on $\mathbb{R}^3,$ and find $T^{-1}.$
+:::
+
+:::exercise
+Which of these spaces are isomorphic to each other? The space $\mathbb{R}^6,$ the space $\mathcal{P}_6(\mathbb{R}),$ the space $M_{2 \times 3}(\mathbb{R}),$ the space $\mathcal{L}(\mathbb{R}^2, \mathbb{R}^3),$ the space of symmetric matrices in $M_3(\mathbb{R}),$ and $\mathbb{C}^3$ as a vector space over $\mathbb{R}.$
+:::
+
+:::exercise
+Show that the map $T(p)(x) = p(x + 1)$ on $\mathcal{P}_m(\mathbb{R})$ is invertible, and find its inverse. Then find the matrices of $T$ and $T^{-1}$ for $m = 2$ with respect to $1, x, x^2,$ and multiply them.
+:::
+
+:::exercise
+Let $V$ be finite-dimensional, and let $S, T \in \mathcal{L}(V).$ Show that $ST$ is invertible if and only if $S$ and $T$ are both invertible. Is this also true on $\mathbb{F}^\infty?$
+:::
+
+:::exercise
+For which $t \in \mathbb{R}$ is the matrix
+
+$$
+\begin{pmatrix} t & 2 \\ 2 & t \end{pmatrix}
+$$
+
+invertible? Find the inverse in these cases.
+:::
+
+:::exercise
+Find the change-of-basis matrix from $1, x - 1, (x - 1)^2$ to $1, x, x^2$ in $\mathcal{P}_2(\mathbb{R}).$ Use its inverse to write $3 + 2x + x^2$ as a linear combination of $1, x - 1, (x - 1)^2.$
+:::
+
+:::exercise
+Find the matrix of the reflection in the line $y = 2x$ with respect to the standard basis. (*Hint:* begin with the basis $(1, 2), (-2, 1).$)
+:::
+
+:::exercise
+Show that every matrix in $M_n(\mathbb{F})$ is similar to itself. Show that if $A$ is similar to $B,$ then $B$ is similar to $A.$ Show that if $A$ is similar to $B$ and $B$ is similar to $C,$ then $A$ is similar to $C.$
+:::
+
+:::exercise
+Show that the matrices
+
+$$
+\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}
+\quad \text{and} \quad
+\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}
+$$
+
+have the same rank and the same trace, but are not similar.
+:::
+
+:::exercise
+Are there matrices $A, B \in M_n(\mathbb{R})$ with $AB - BA = I?$ (*Hint:* use the trace.) Compare this with [](post:linear-algebra-6#example-not-commutative).
+:::
+
+:::exercise
+Let $\varphi = \frac{1 + \sqrt{5}}{2}$ and $\psi = \frac{1 - \sqrt{5}}{2},$ and let
+
+$$
+A = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}.
+$$
+
+Show that $A(1, \varphi) = \varphi \cdot (1, \varphi)$ and $A(1, \psi) = \psi \cdot (1, \psi).$ Then find a formula for $A^n$ as in [](#example-powers), and use it to prove the formula for the Fibonacci numbers from [](post:linear-algebra-0).
+:::
+
+## References
+
+- <span id="axl24">[Axl24]</span> S. Axler, *Linear Algebra Done Right*, 4th edition, Springer, 2024.
+- <span id="fis19">[FIS19]</span> S. H. Friedberg, A. J. Insel and L. E. Spence, *Linear Algebra*, 5th edition, Pearson, 2019.
