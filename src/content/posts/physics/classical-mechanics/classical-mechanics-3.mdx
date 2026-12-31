@@ -1,0 +1,480 @@
+---
+title: "Classical Mechanics - 3"
+subtitle: "The Second Law"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-31T15:20:00+02:00
+description: "Force and mass: what F = ma says, what it does not say, and why it can predict the future."
+tags:
+  - physics
+  - classical-mechanics
+featured: false
+draft: false
+---
+
+import moreAndMoreSprings from "./classical-mechanics-3-figures/more-and-more-springs-moving.svg";
+import moreAndMoreSpringsStill from "./classical-mechanics-3-figures/more-and-more-springs.svg";
+import moreAndMoreMass from "./classical-mechanics-3-figures/more-and-more-mass-moving.svg";
+import moreAndMoreMassStill from "./classical-mechanics-3-figures/more-and-more-mass.svg";
+import twoForcesOneEffect from "./classical-mechanics-3-figures/two-forces-one-effect-moving.svg";
+import twoForcesOneEffectStill from "./classical-mechanics-3-figures/two-forces-one-effect.svg";
+import theForceOfASpring from "./classical-mechanics-3-figures/the-force-of-a-spring-moving.svg";
+import theForceOfASpringStill from "./classical-mechanics-3-figures/the-force-of-a-spring.svg";
+import heavyAndLight from "./classical-mechanics-3-figures/heavy-and-light-moving.svg";
+import heavyAndLightStill from "./classical-mechanics-3-figures/heavy-and-light.svg";
+import theFutureInSmallSteps from "./classical-mechanics-3-figures/the-future-in-small-steps-moving.svg";
+import theFutureInSmallStepsStill from "./classical-mechanics-3-figures/the-future-in-small-steps.svg";
+import twoFutures from "./classical-mechanics-3-figures/two-futures-moving.svg";
+import twoFuturesStill from "./classical-mechanics-3-figures/two-futures.svg";
+import inAnElevator from "./classical-mechanics-3-figures/in-an-elevator-moving.svg";
+import inAnElevatorStill from "./classical-mechanics-3-figures/in-an-elevator.svg";
+import downASmoothRamp from "./classical-mechanics-3-figures/down-a-smooth-ramp-moving.svg";
+import downASmoothRampStill from "./classical-mechanics-3-figures/down-a-smooth-ramp.svg";
+
+## Introduction
+
+You push a bicycle, and it starts to roll at once. You push a car with the same strength, and it hardly moves. What is the difference? And what exactly is a "push"?
+
+The first law tells us what happens if nothing influences a body: its velocity stays the same. So if the velocity changes, then something is the reason. We call it a *force*. The second law tells us how large this change is. It is the most famous equation of mechanics, and almost everything in this series follows from it. In this post we do the following:
+
+- We do experiments with carts and springs, and they lead us to force and mass.
+- We state the second law of Newton, and we ask what it really says. Is it only a definition of the word "force"?
+- We find out why all bodies fall in the same way.
+- We show that the forces, together with the position and the velocity now, determine the future.
+- We ride in an elevator and slide down a ramp.
+
+This is covered in Chapter 1 of [[Tay05]](#tay05) and at the beginning of [[Sha19]](#sha19). As always from now on, the observer is inertial (see [](post:classical-mechanics-2#definition-inertial-observer)), if we do not say something else.
+
+## Pulling Carts
+
+We can feel a force in our muscles, but this is not a good way to measure it. A spring is better. If we stretch the same spring by the same length, then we can be quite sure that it pulls in the same way each time. So let a stretched spring pull a cart on a smooth horizontal track, and let us measure the acceleration.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={moreAndMoreSpringsStill.src} />
+  <img
+    src={moreAndMoreSprings.src}
+    alt="Three equal carts are pulled by one, two and three springs. The cart with three springs is the fastest"
+    width="720"
+    height="286"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The more springs, the larger the acceleration.*
+
+:::experiment{#experiment-carts title="Carts and springs"}
+This experiment is done in many schools.
+
+1. A cart is pulled by a spring that always has the same length. Then its acceleration is constant and points in the direction of the pull.
+2. If two or three equal springs pull next to each other, then the acceleration is two or three times as large.
+3. If we put two or three equal carts on top of each other and use one spring, then the acceleration is only a half or a third.
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={moreAndMoreMassStill.src} />
+  <img
+    src={moreAndMoreMass.src}
+    alt="Three carts with one, two and three blocks are pulled by equal springs. The cart with three blocks is the slowest"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The larger the mass, the smaller the acceleration.*
+
+The third part tells us what is different between the bicycle and the car. Every body *resists* a change of its velocity, some of them more and some of them less. We can measure this resistance: we pull two bodies in the same way and compare their accelerations.
+
+Now comes something that is not obvious at all. Let a cart $A$ get twice the acceleration of a cart $B$ from a certain spring. If we take another spring, or a rubber band, or a magnet that pulls at the same iron hook, then both accelerations change. But $A$ still gets twice the acceleration of $B.$ So the number $2$ says something about the carts, and not about the pull. This allows us to make the following definition.
+
+:::definition{#definition-mass title="Mass"}
+We choose one body and call its mass *one kilogram* (kg). If the same pull gives the acceleration $a_0$ to this body and the acceleration $a$ to another one, then the *mass* of the other body is
+
+$$
+m = \frac{|a_0|}{|a|}
+$$
+
+kilograms.
+:::
+
+So a large mass means a small acceleration. If we join two bodies, then their masses add up. This is again an experiment and not a theorem, and it is the reason why two equal carts have twice the mass of one.
+
+From 1889 until 2019, the kilogram was really one special body: a small cylinder of platinum and iridium that is kept near Paris. Today, it is defined with the help of a constant of nature, so that nobody has to travel to Paris any more.
+
+## The Second Law
+
+A pull has a strength and a direction, and so we describe a force by a vector $F \in \mathbb{R}^3.$ What if two forces act on the same body? Two people can pull a sledge with two ropes.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoForcesOneEffectStill.src} />
+  <img
+    src={twoForcesOneEffect.src}
+    alt="Two arrows of equal length start at a body, and the angle between them changes. The diagonal of their parallelogram is the total force, and it becomes longer and shorter"
+    width="720"
+    height="288"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Forces are added like vectors.*
+
+:::law{#law-second-law title="The second law of Newton"}
+Every body has a mass $m > 0,$ and every influence on it is described by a force, a vector in $\mathbb{R}^3.$ If the forces $F_1, \ldots, F_n$ act on the body at the time $t,$ then for an inertial observer we have
+
+$$
+m x''(t) = F_1 + \ldots + F_n.
+$$
+:::
+
+The sum $F = F_1 + \ldots + F_n$ is called the *total force*. So for short, the law is
+
+$$
+F = mx'',
+$$
+
+or in words: *force is mass times acceleration*. If we write it out, then we get three equations:
+
+$$
+\begin{pmatrix} f_1 \\ f_2 \\ f_3 \end{pmatrix}
+= \begin{pmatrix} m x_1'' \\ m x_2'' \\ m x_3'' \end{pmatrix},
+$$
+
+where $f_1, f_2$ and $f_3$ are the three coordinates of $F.$
+
+A force is measured in kilograms times metres per second, per second. This unit is called *newton*, $1 \, \mathrm{N} = 1 \, \mathrm{kg} \, \mathrm{m}/\mathrm{s}^2.$ One newton is about the weight of a bar of chocolate with $100$ grams.
+
+:::example{#example-ball-on-string title="A ball on a string"}
+A ball with a mass of $0.2$ kilograms runs around a circle with a radius of $1$ metre, twice in every second. By [](post:classical-mechanics-1#theorem-circle), its acceleration points to the centre and has the length $4\pi^2 r / T^2$ with $r = 1$ and $T = 0.5.$ This is about $158 \, \mathrm{m}/\mathrm{s}^2.$ So the string has to pull it inwards with the force
+
+$$
+0.2 \cdot 158 \approx 32 \, \mathrm{N}.
+$$
+
+This is as much as if a body with more than $3$ kilograms hung on the string. If the string is too weak, then it breaks.
+:::
+
+Newton himself wrote the law in words and not as a formula. He said that the change of motion is proportional to the force and happens in the direction of the force. The equation in the form that we use today became common in the time of Euler.
+
+## Law or Definition?
+
+Here is a question that many people ask, and it is a good one. How do we know the force on a body? We look at its acceleration and multiply by $m.$ But then $F = mx''$ is always true! Is it only a definition of the letter $F?$
+
+If this were everything, then the law would be empty. But it says much more than that.
+
+- **It is about the *second* derivative.** Aristotle would have said that a force causes a velocity. The law says that it causes a change of the velocity.
+- **The mass belongs to the body.** The same number $m$ works for springs, for magnets and for gravity. This could be wrong, and we can test it.
+- **Forces add up like vectors.** If we know what each spring does alone, then we can calculate what both do together. This could be wrong, too.
+- **Forces have reasons, and these reasons follow simple rules.** This is the most important point.
+
+What does the last point mean? If a body accelerates, then we do not simply say "there is a force". We look for the thing that causes it: a rope, the Earth, a magnet, the air. For each kind of force, there is a law that tells us how large it is, and we can find it with one experiment and use it in a thousand others. So the second law is a *program*: find the forces, and you will know the motion. It has been successful for more than three hundred years.
+
+In this post we need two such laws.
+
+:::law{#law-weight title="Weight"}
+Close to the ground, the Earth pulls every body with mass $m$ straight down with a force of the size $mg.$ Here $g$ is about $9.8 \, \mathrm{m}/\mathrm{s}^2,$ and it is the same for all bodies.
+:::
+
+:::law{#law-hooke title="Hooke's law"}
+If we stretch or compress a spring by a small distance $x$ from its natural length, then it pulls or pushes back with a force of the size $kx.$ The number $k > 0$ belongs to the spring and is called the *spring constant*.
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theForceOfASpringStill.src} />
+  <img
+    src={theForceOfASpring.src}
+    alt="A block on a spring moves to and fro. The arrow of the force always points to the middle, and it is longer if the block is further away"
+    width="720"
+    height="242"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The force of a spring points back to the middle.*
+
+Hooke's law is only true if we do not stretch the spring too much. If we pull too strongly, then it does not come back to its old length. The motion of a body on a spring is so important that it gets its own post in Chapter III.
+
+## Why Everything Falls in the Same Way
+
+In everyday life, mass and weight are almost the same word. In physics, they are very different. The *mass* tells us how much a body resists a change of its velocity. The *weight* is the force with which the Earth pulls it. On the Moon, an astronaut has the same mass as on the Earth, but only about a sixth of the weight.
+
+Now we can finally explain how things fall.
+
+:::theorem{#theorem-free-fall title="Free fall"}
+If only its weight acts on a body close to the ground, then it has the constant acceleration $(0, 0, -g),$ where the third coordinate points up. If it starts at the time $0$ at $p$ with the velocity $v,$ then
+
+$$
+x(t) = p + tv - \frac{1}{2} t^2 (0, 0, g).
+$$
+
+The mass of the body does not matter.
+:::
+
+:::proof
+By [](#law-second-law) and [](#law-weight), we have $mx'' = (0, 0, -mg).$ We divide by $m$ and get $x'' = (0, 0, -g).$ The formula for $x(t)$ is [](post:classical-mechanics-1#corollary-constant-acceleration).
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={heavyAndLightStill.src} />
+  <img
+    src={heavyAndLight.src}
+    alt="A small ball and a large ball fall next to each other and reach the ground together. The arrow of the weight is three times as long for the large ball"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Three times the pull, three times the mass.*
+
+So this is the reason for the parabola of a thrown ball, which we assumed in the post about motion. If we drop a body from the height $h,$ then its height is $h - \frac{1}{2} g t^2,$ and it reaches the ground after the time $\sqrt{2h/g}.$
+
+Look at the moment when $m$ disappears from the equation. A body with three times the mass is pulled three times as strongly. But it also resists three times as much. So both fall together. (In reality, the air also acts on a falling body, and this is why a feather is slower. We will come to the air in a later post.)
+
+Is this a trivial calculation? The calculation is trivial, but the reason is a great mystery. In [](#definition-mass), we have measured the mass with springs, and gravity did not play any role. In [](#law-weight), the same number tells us how strongly the Earth pulls. Why should these two things have anything to do with each other? A magnet also pulls some bodies, but its pull has nothing to do with their mass. For gravity, the two agree, and this has been tested very carefully.
+
+:::experiment{#experiment-newton-pendulums title="Newton's pendulums, 1687"}
+Newton built two equal pendulums with hollow boxes. Into the boxes he put equal weights of different materials: gold, silver, lead, glass, sand, salt, wood, water and wheat. If gravity pulled one of them more strongly for its mass, then its pendulum would swing faster. But they swung together for a long time. He would have seen a difference of one part in a thousand.
+:::
+
+Today, we can do much better. In a satellite called MICROSCOPE, two pieces of metal, one made of a titanium alloy and one of a platinum alloy, fell around the Earth together. The result was published in 2022: their accelerations agree up to about $3$ parts in $10^{15},$ see [[Tou22]](#tou22). Newton's mechanics gives no reason for this. Einstein thought about it for a long time, and it led him to a new theory of gravity.
+
+## The Future Is Already There
+
+Often, the force on a body depends on where it is, on how fast it moves, and on the time. For example, the force of a spring depends on the position. Then the second law becomes an equation for the unknown motion $x,$
+
+$$
+m x''(t) = F(t, x(t), x'(t)).
+$$
+
+This is called a *differential equation*, because the unknown is a function and its derivatives appear. How can we find the motion? Here is a simple idea. We know the position $x$ and the velocity $x'$ now. So we also know the force, and then we know the acceleration $F/m.$ Now we take a small step of time $h$:
+
+$$
+\begin{aligned}
+\text{new position} &= x + h \, x', \\
+\text{new velocity} &= x' + h \, \frac{F}{m}.
+\end{aligned}
+$$
+
+From the new position and the new velocity, we take the next step, and so on.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theFutureInSmallStepsStill.src} />
+  <img
+    src={theFutureInSmallSteps.src}
+    alt="A dashed parabola and a path of straight pieces with 4, 8, 16 and 32 steps. With more steps the path comes closer to the parabola"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A thrown ball, calculated in small steps.*
+
+This is only approximately right, because the velocity and the force also change during the step. But the smaller the steps, the better it becomes. In the picture, we see it for a thrown ball, where we know the exact path. Computers use better versions of this idea to calculate the way of a space probe or the weather of tomorrow.
+
+The idea also shows why position and velocity *now* are enough to find the whole future. This is a theorem, and it is one of the deepest statements in mechanics.
+
+:::theorem{#theorem-determinism title="The forces determine the motion"}
+Let $F(t, x, v)$ be defined for all $t \in \mathbb{R}$ and $x, v \in \mathbb{R}^3$ and continuously differentiable. Then for every time $t_0$ and all $p, u \in \mathbb{R}^3,$ there is a motion $x$ on an interval around $t_0$ with
+
+$$
+\begin{aligned}
+m x''(t) &= F(t, x(t), x'(t)), \\
+x(t_0) &= p, \quad x'(t_0) = u.
+\end{aligned}
+$$
+
+Any two such motions agree at all times where both are defined.
+:::
+
+:::proof
+We use a theorem from analysis, the theorem of Picard and Lindelöf (see [[Arn92]](#arn92)). It says that an equation $z'(t) = G(t, z(t))$ in $\mathbb{R}^n$ with $z(t_0) = z_0$ has exactly one solution in the sense of our theorem if $G$ is continuously differentiable.
+
+Our equation contains a second derivative. We get rid of it with a trick: we treat the velocity as a new unknown $w.$ Let $z = (x, w) \in \mathbb{R}^6$ and
+
+$$
+G(t, x, w) = \left(w, \, \frac{1}{m} F(t, x, w)\right).
+$$
+
+Then $z' = G(t, z)$ means that $x' = w$ and $w' = \frac{1}{m} F(t, x, w).$ So if $z = (x, w)$ is a solution with $z(t_0) = (p, u),$ then $x'' = w' = \frac{1}{m} F(t, x, x'),$ and $x$ is a motion as in the theorem. Conversely, if $x$ is such a motion, then $(x, x')$ is a solution of $z' = G(t, z)$ with the value $(p, u)$ at the time $t_0.$ So the statement follows from the theorem of Picard and Lindelöf.
+:::
+
+The pair $(x, x')$ of position and velocity is called the *state* of the body. It consists of six numbers. If we know the state now and the forces, then we know the state at any other time, in the future and in the past. This property is called *determinism*.
+
+Do we really need that $F$ is differentiable? Here is a surprising example, which was found by the philosopher John Norton, see [[Nor08]](#nor08).
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoFuturesStill.src} />
+  <img
+    src={twoFutures.src}
+    alt="Two equal hills with a ball at rest on the top. On the left the ball stays there. On the right it begins to roll down after some time"
+    width="720"
+    height="248"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two futures with the same beginning.*
+
+:::example{#example-dome title="The dome of Norton"}
+There is a round hill with a special shape such that a ball with mass $1$ feels the force $F(x) = \sqrt{x}$ along the ground, where $x \geq 0$ is its distance from the top. At the time $0,$ the ball rests exactly at the top. So we look for a function with
+
+$$
+x'' = \sqrt{x}, \quad x(0) = 0, \quad x'(0) = 0.
+$$
+
+One solution is $x(t) = 0$: the ball stays there forever. But $x(t) = \frac{t^4}{144}$ is a solution, too, because
+
+$$
+x''(t) = \frac{12t^2}{144} = \frac{t^2}{12} = \sqrt{\frac{t^4}{144}}
+$$
+
+for $t \geq 0.$ The ball can even wait for a time $s,$ as long as it wants, and then start with $x(t) = \frac{(t - s)^4}{144}.$ The law of Newton does not tell us what happens!
+:::
+
+This does not contradict [](#theorem-determinism), because $\sqrt{x}$ is not differentiable at $0.$ No real hill has exactly this shape. But the example shows that determinism is not a matter of course. It is a theorem, and theorems have assumptions.
+
+## How to Use the Law
+
+Whenever we want to know how a body moves, we do the same four steps.
+
+1. Choose *one* body.
+2. Find all forces that act on this body. Each of them must have a reason: something that pulls or pushes.
+3. Add them up as vectors and write down $mx'' = F.$
+4. Solve the equation.
+
+:::example{#example-elevator title="In an elevator"}
+You stand on a scale in an elevator. Your mass is $m = 70$ kilograms. Two forces act on you: your weight $mg$ pulls you down, and the scale pushes you up with a force of the size $N.$ The scale shows this force $N,$ and not your weight. If the elevator has the acceleration $a$ upwards, then so do you, and so
+
+$$
+ma = N - mg, \quad N = m(g + a).
+$$
+
+If the elevator rests or moves steadily, then $a = 0$ and $N = mg \approx 686 \, \mathrm{N}.$ If it starts to go up with $a = 1 \, \mathrm{m}/\mathrm{s}^2,$ then $N = 756 \, \mathrm{N},$ and the scale says that you have $77$ kilograms. And if the cable breaks and the elevator falls freely, then $a = -g$ and $N = 0.$ You float!
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={inAnElevatorStill.src} />
+  <img
+    src={inAnElevator.src}
+    alt="A person stands on a scale in an elevator that moves up and down. The arrow of the weight always has the same length. The arrow of the scale becomes longer and shorter when the elevator starts and stops"
+    width="720"
+    height="308"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The scale shows how strongly it pushes.*
+
+This is also why astronauts float in a space station. The Earth still pulls them, and quite strongly. But they fall together with their station.
+
+:::example{#example-ramp title="Down a smooth ramp"}
+A block slides down a smooth ramp with the angle $\alpha$ against the ground. Two forces act on it: its weight, and a push from the ramp. A smooth ramp can only push perpendicularly to its surface.
+
+We split the weight into two parts. One part has the size $mg\sin\alpha$ and points down along the ramp. The other part has the size $mg\cos\alpha$ and points into the ramp. The block does not sink into the ramp and does not fly away from it, and so it has no acceleration in this second direction. So the push of the ramp must be exactly as large as the second part, and these two cancel. What remains is
+
+$$
+mx'' = mg\sin\alpha
+$$
+
+along the ramp. So the block has the constant acceleration $g\sin\alpha,$ and again its mass does not matter.
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={downASmoothRampStill.src} />
+  <img
+    src={downASmoothRamp.src}
+    alt="A block slides down a ramp. One arrow points straight down, one points away from the ramp, and their sum points along the ramp"
+    width="720"
+    height="320"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The weight and the push of the ramp, and their sum.*
+
+For $\alpha = 30°$ this is $g/2.$ With a flat ramp, we can make the fall as slow as we like.
+
+## What Other Observers See
+
+The second law holds for inertial observers. What happens if somebody else wants to use it? Let the second observer have the position $q(t)$ for an inertial one, and let their axes point in the same directions.
+
+:::proposition{#proposition-apparent-force title="Apparent forces"}
+Let $F$ be the total force on a body with mass $m,$ and let $y = x - q$ be its position for the second observer. Then
+
+$$
+m y'' = F - m q''.
+$$
+:::
+
+:::proof
+By [](post:classical-mechanics-1#proposition-two-observers), $y'' = x'' - q''.$ We multiply by $m$ and use $mx'' = F.$
+:::
+
+If the second observer is inertial, too, then $q'' = 0$ and he finds the same law, as the principle of relativity demands. If he accelerates, then he can still calculate as before. But he has to add the term $-mq'',$ as if there were one more force. This is called an *apparent force*. It has no reason like a rope or a magnet. You feel it when a train brakes and "something" pulls you to the front. And it is always proportional to the mass $m,$ exactly like the weight.
+
+## Summary
+
+- A force is a vector. The mass tells us how much a body resists a change of its velocity.
+- The second law says $F = mx'',$ where $F$ is the sum of all forces on the body.
+- It is more than a definition, because forces have reasons, and there are simple laws for them.
+- The weight of a body is $mg.$ In free fall, the mass cancels, and so all bodies fall in the same way.
+- If we know the forces, then the position and the velocity now determine the whole motion, as long as the force is a nice function.
+- An observer who accelerates has to add an apparent force $-mq''.$
+
+## Outlook
+
+The Earth pulls an apple, and the apple falls. Does the apple also pull the Earth? If you push a wall, does the wall push you? And if so, why does anything move at all, if every force comes with an opposite one? In the next post we meet the third law of Newton, and we find out how a rocket can fly in empty space, where there is nothing to push against.
+
+## Exercises
+
+:::exercise
+A car with a mass of $1200$ kilograms drives with $100$ kilometres per hour and stops with constant acceleration on a way of $40$ metres. How large is the force on the car? Compare it with its weight.
+:::
+
+:::exercise
+Two people pull a sledge with ropes, each with a force of $100 \, \mathrm{N}.$ The ropes form an angle of $60°.$ How large is the total force? For which angle is it $100 \, \mathrm{N}?$
+:::
+
+:::exercise
+A body with mass $m$ hangs at rest on a spring with spring constant $k.$ By how much is the spring longer than its natural length?
+:::
+
+:::exercise
+You weigh yourself on a scale at the equator. Because the Earth turns, you move around a circle. By how many percent does the scale show less than your weight?
+:::
+
+:::exercise
+A block starts at rest at the top of a smooth ramp with height $h$ and angle $\alpha.$ Show that its speed at the bottom is $\sqrt{2gh}.$ It does not depend on the angle! Compare it with a body that falls freely from the height $h.$
+:::
+
+:::exercise
+A small ball hangs on a string in a car. The car drives on a straight road with the constant acceleration $a.$ Show that the string can hang at rest for the driver, and find its angle against the vertical direction. Do it twice: for an observer on the road, and for the driver with an apparent force.
+:::
+
+:::exercise
+Take $m = 1$ and the force $F(x) = -x$ in one dimension, and start with $x = 1$ and $x' = 0.$ Calculate five steps of the method of small steps with $h = 0.2$ by hand or with a computer. Compare them with $\cos t.$
+:::
+
+:::exercise
+Show that $\cos t$ is the only motion with $x'' = -x,$ $x(0) = 1$ and $x'(0) = 0.$
+:::
+
+:::exercise
+In [](#example-dome), let $s \geq 0,$ and let $x(t) = 0$ for $t \leq s$ and $x(t) = \frac{(t - s)^4}{144}$ for $t > s.$ Show that $x$ is twice continuously differentiable and satisfies $x'' = \sqrt{x}$ at every time.
+:::
+
+:::exercise
+Assume that in another world, the law is $F = mx'$ instead of $F = mx''.$ What does a body do there if no force acts on it? How many numbers do we need to know to predict its future? Does the principle of relativity hold in this world?
+:::
+
+:::exercise
+A bird sits in a closed box on a scale. It starts to fly and hovers in the middle of the box. What does the scale show?
+:::
+
+## References
+
+- <span id="arn92">[Arn92]</span> V. I. Arnold, *Ordinary Differential Equations*, Springer, 1992.
+- <span id="nor08">[Nor08]</span> J. D. Norton, *The Dome: An Unexpectedly Simple Failure of Determinism*, Philosophy of Science 75, 786–798, 2008.
+- <span id="sha19">[Sha19]</span> R. Shankar, *Fundamentals of Physics I: Mechanics, Relativity, and Thermodynamics*, expanded edition, Yale University Press, 2019.
+- <span id="tay05">[Tay05]</span> J. R. Taylor, *Classical Mechanics*, University Science Books, 2005.
+- <span id="tou22">[Tou22]</span> P. Touboul et al., *MICROSCOPE Mission: Final Results of the Test of the Equivalence Principle*, Physical Review Letters 129, 121102, 2022.
