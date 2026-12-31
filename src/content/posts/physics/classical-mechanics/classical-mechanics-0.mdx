@@ -1,0 +1,474 @@
+---
+title: "Classical Mechanics - 0"
+subtitle: "What Is a Law of Physics?"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-31T05:50:00+02:00
+description: "What we choose, what we measure, what we guess and what we prove: from a ball on a ramp to stones that fall around the Earth."
+tags:
+  - physics
+  - classical-mechanics
+featured: false
+draft: false
+---
+
+import aStoneAndAFeather from "./classical-mechanics-0-figures/a-stone-and-a-feather-moving.svg";
+import aStoneAndAFeatherStill from "./classical-mechanics-0-figures/a-stone-and-a-feather.svg";
+import aBallOnARamp from "./classical-mechanics-0-figures/a-ball-on-a-ramp-moving.svg";
+import aBallOnARampStill from "./classical-mechanics-0-figures/a-ball-on-a-ramp.svg";
+import oddNumbersMakeSquares from "./classical-mechanics-0-figures/odd-numbers-make-squares-moving.svg";
+import oddNumbersMakeSquaresStill from "./classical-mechanics-0-figures/odd-numbers-make-squares.svg";
+import fourMeasurementsManyCurves from "./classical-mechanics-0-figures/four-measurements-many-curves-moving.svg";
+import fourMeasurementsManyCurvesStill from "./classical-mechanics-0-figures/four-measurements-many-curves.svg";
+import aParabolaAndALine from "./classical-mechanics-0-figures/a-parabola-and-a-line-moving.svg";
+import aParabolaAndALineStill from "./classical-mechanics-0-figures/a-parabola-and-a-line.svg";
+import twoStonesAndARope from "./classical-mechanics-0-figures/two-stones-and-a-rope-moving.svg";
+import twoStonesAndARopeStill from "./classical-mechanics-0-figures/two-stones-and-a-rope.svg";
+import onTheEarthAndOnTheMoon from "./classical-mechanics-0-figures/on-the-earth-and-on-the-moon-moving.svg";
+import onTheEarthAndOnTheMoonStill from "./classical-mechanics-0-figures/on-the-earth-and-on-the-moon.svg";
+import theLoopOfPhysics from "./classical-mechanics-0-figures/the-loop-of-physics-moving.svg";
+import theLoopOfPhysicsStill from "./classical-mechanics-0-figures/the-loop-of-physics.svg";
+import twoPlanetsTwoEndings from "./classical-mechanics-0-figures/two-planets-two-endings-moving.svg";
+import twoPlanetsTwoEndingsStill from "./classical-mechanics-0-figures/two-planets-two-endings.svg";
+import fallingAroundTheEarth from "./classical-mechanics-0-figures/falling-around-the-earth-moving.svg";
+import fallingAroundTheEarthStill from "./classical-mechanics-0-figures/falling-around-the-earth.svg";
+
+## Introduction
+
+Hold a stone in one hand and a feather in the other, and let go. The stone arrives first. So heavy things fall faster than light things? Aristotle taught something like this, and for many centuries it sounded convincing. But it is wrong. The feather is late because of the air. Without air, both arrive at the same time.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aStoneAndAFeatherStill.src} />
+  <img
+    src={aStoneAndAFeather.src}
+    alt="A stone and a feather fall. On the left there is air, and the feather swings from side to side and arrives much later. On the right there is no air, and both arrive together"
+    width="720"
+    height="296"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A stone and a feather, with air and without air.*
+
+But how do we *know* this? In mathematics, we know something because we have a proof. A proof starts from axioms, and the axioms are chosen by us. In physics, we cannot simply choose. Nature has already decided, and we have to find out how. In this post we do the following:
+
+- We ask what plays the role of the axioms in physics, and where they come from.
+- We follow one example all the way: from an experiment to a law, and from the law to a theorem.
+- We find out how sure we can be, and what happens if a law and an experiment do not agree.
+
+You do not need to know any physics for this. We only need derivatives and integrals. More about these questions can be found in Chapter 1 of [[Fey63]](#fey63) and Chapter 1 of [[Arn89]](#arn89). A very readable introduction to mechanics is [[Tay05]](#tay05).
+
+## Four Kinds of Statements
+
+In this series, every important statement stands in a box, and the name of the box tells us *why we believe it*.
+
+| Box | Why do we believe it? |
+|---|---|
+| Definition | We have chosen it. |
+| Experiment | Somebody has measured it. |
+| Law | It is a guess that has passed many tests. |
+| Theorem | We can prove it. |
+
+So the laws are the axioms of physics. But there is a big difference to mathematics. Nobody can go into a laboratory and measure that an axiom of a vector space is wrong. A law of physics can fail there, and this has really happened.
+
+Let us now see all four boxes at work.
+
+## An Experiment
+
+How does a stone fall? It is too fast for our eyes, and it was much too fast for the clocks in the time of Galileo. But he had a wonderful idea: he let a ball roll down a ramp. It still goes down, but slowly enough that we can follow it.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aBallOnARampStill.src} />
+  <img
+    src={aBallOnARamp.src}
+    alt="A ball rolls down a ramp. Marks show its places after equal intervals of time. The distances between them grow like 1, 3, 5 and 7"
+    width="720"
+    height="278"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. In each interval, the ball covers a longer distance.*
+
+:::experiment{#experiment-ramp title="Galileo's ramp, published in 1638"}
+Galileo took a wooden beam with a smooth and straight channel. It was about $12$ cubits long, and this is several metres. One end was lifted a little, and a round bronze ball rolled down the channel. He measured the time with water: during each run, water flowed through a thin pipe into a glass, and then he weighed it. He compared different distances, and he writes that he repeated this a full hundred times. The result was the following.
+
+- The distances are in the same ratio as the squares of the times.
+- So in equal intervals of time, one after the other, the ball covers distances in the ratio $1 : 3 : 5 : 7 : \ldots$
+- This is true for all slopes that he tried.
+:::
+
+Galileo describes this experiment in [[Gal38]](#gal38). This is not a theorem. He measured it, and every measurement has a small error. He was honest about this and wrote how large his error was: at most a tenth of a pulse-beat.
+
+## What the Numbers Tell Us
+
+Why do the numbers $1, 3, 5, 7$ belong to the squares? Here is the reason in one picture.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oddNumbersMakeSquaresStill.src} />
+  <img
+    src={oddNumbersMakeSquares.src}
+    alt="A square of four times four tiles that is built in layers around one corner. The layers have 1, 3, 5 and 7 tiles"
+    width="720"
+    height="294"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The first $n$ odd numbers have the sum $n^2.$*
+
+So after $n$ intervals the ball has covered $1 + 3 + \ldots + (2n - 1) = n^2$ times the first distance. Is the distance then given by a formula $s(t) = ct^2$ at *all* times? The next picture shows that we have to be careful.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fourMeasurementsManyCurvesStill.src} />
+  <img
+    src={fourMeasurementsManyCurves.src}
+    alt="A parabola through four measured points with error bars. A dashed curve goes through the same points, but between them it moves up and down"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Different curves through the same measurements.*
+
+Between two measurements, the ball could do many strange things. The curves $s(t) = ct^2 + b\sin^2(\pi t)$ go through the same points at $t = 1, 2, 3, 4$ for every number $b.$ No experiment can look at infinitely many moments.
+
+But Galileo claims more. The odd numbers appear for *every* length of the interval, and not only for one of them. If we take this seriously, then only one kind of formula is left.
+
+:::proposition{#proposition-odd-numbers title="Only squares have this property"}
+Let $s \colon [0, \infty) \to \mathbb{R}$ be continuous with $s(0) = 0.$ Assume that for every $\tau > 0$ and every $k \geq 1$ we have
+
+$$
+s(k\tau) - s((k - 1)\tau) = (2k - 1) \, s(\tau).
+$$
+
+Then $s(t) = ct^2$ for all $t \geq 0,$ where $c = s(1).$
+:::
+
+:::proof
+We add up the equations for $k = 1, \ldots, n.$ On the left-hand side, almost everything cancels, and on the right-hand side we use $1 + 3 + \ldots + (2n - 1) = n^2.$ So
+
+$$
+s(n\tau) = n^2 s(\tau)
+$$
+
+for all $n \geq 1$ and all $\tau > 0.$ Let $t = p/q$ with positive integers $p$ and $q.$ With $\tau = 1/q$ we get $s(p/q) = p^2 s(1/q)$ and $s(1) = q^2 s(1/q).$ So
+
+$$
+s\left(\frac{p}{q}\right) = \left(\frac{p}{q}\right)^2 s(1).
+$$
+
+So the continuous functions $s(t)$ and $ct^2$ are equal at all positive rational numbers $t.$ Every $t \geq 0$ is a limit of such numbers, and so they are equal everywhere.
+:::
+
+Look at what has happened here. The proof is pure mathematics. But its assumption speaks about *every* $\tau$ and *every* $k,$ and nobody has measured this. We have gone from a few measurements to a general statement, and no logic in the world allows this step. It is a guess. This is the moment when a law is born.
+
+## A Law
+
+For the formula $s(t) = ct^2$ the second derivative is constant. This is a much simpler way to say it, and so we use it for the law. First we need some words. In general, a body moves in space, and its place at the time $t$ is a vector in $\mathbb{R}^3.$ We study this in the next post. A stone that falls straight down needs only one number: its height.
+
+:::definition{#definition-falling-body title="Height, velocity and acceleration"}
+The *height* of a falling body is a twice differentiable function $x \colon [0, T] \to \mathbb{R}$ of time. Its *velocity* is $x',$ and its *acceleration* is $x''.$
+:::
+
+Already this definition contains some choices. We treat time as a real number. We treat a stone as a single point, although it has a size and may even spin. And we assume that the height is a smooth enough function. No experiment can check this completely. We choose this model because it is simple and works very well.
+
+:::law{#law-free-fall title="Free fall"}
+Close to the ground and without air, all bodies fall with the same constant acceleration. So there is a number $g > 0$ with
+
+$$
+x'' = -g,
+$$
+
+and $g$ does not depend on the body.
+:::
+
+The minus sign is there because the height becomes smaller. On the Earth, $g$ is about $9.8 \, \mathrm{m}/\mathrm{s}^2,$ and so the stone becomes faster by $9.8$ metres per second in each second. On the Moon, $g$ is only about $1.6 \, \mathrm{m}/\mathrm{s}^2.$
+
+The law says more than the experiment in three ways. It speaks about *all* bodies, also about those that nobody has ever dropped. It speaks about *all* times. And it speaks about a stone that falls, and not about a ball on a ramp. For Galileo, the free fall was the case of a ramp that is as steep as possible. (A rolling ball also has to turn, and so its acceleration is smaller than that of a sliding one. But it is still constant. We will calculate it in Chapter IV.)
+
+## A Theorem
+
+As soon as we have the law, we are back in mathematics.
+
+:::theorem{#theorem-falling-stone title="The falling stone"}
+Assume that [](#law-free-fall) holds, and let a body have the height $h$ and the velocity $v$ at the time $0.$ Then
+
+$$
+x(t) = h + vt - \frac{1}{2} g t^2
+$$
+
+as long as it falls freely. If $v = 0$ and $h > 0,$ then it reaches the ground at the time
+
+$$
+t = \sqrt{\frac{2h}{g}}.
+$$
+:::
+
+:::proof
+By [](#law-free-fall), the derivative of $x'(t) + gt$ is $x''(t) + g = 0.$ So this function is constant, and at $t = 0$ it is equal to $v.$ We get $x'(t) = v - gt.$ Now the derivative of
+
+$$
+x(t) - vt + \frac{1}{2} g t^2
+$$
+
+is $x'(t) - v + gt = 0.$ So this function is constant, too, and at $t = 0$ it is equal to $h.$ This is the first formula. If $v = 0,$ then $x(t) = 0$ means $t^2 = 2h/g,$ and there is exactly one solution $t > 0.$
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aParabolaAndALineStill.src} />
+  <img
+    src={aParabolaAndALine.src}
+    alt="On the left a stone falls, and an arrow shows how its velocity grows. In the middle the height as a function of time, a parabola. On the right the velocity, a straight line"
+    width="720"
+    height="292"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The height and the velocity of a falling stone.*
+
+The proof is very short, but look at what we have won. We can now predict what happens for *every* height and *every* velocity, without a new experiment.
+
+:::example{#example-tower title="A prediction"}
+We drop a stone from a tower of $20$ metres. By [](#theorem-falling-stone), it needs
+
+$$
+\sqrt{\frac{2 \cdot 20}{9.8}} \approx 2.0
+$$
+
+seconds. At this moment, its velocity is $-9.8 \cdot 2.0 \approx -20$ metres per second. This is about $70$ kilometres per hour, and so we should not stand below the tower. The mass of the stone does not appear anywhere.
+:::
+
+We can also use the theorem in the other direction, and measure $g.$
+
+:::example{#example-measure-g title="How to measure g at home"}
+A ball falls from the height $h = 2$ metres, and we measure the time $t = 0.64$ seconds. By [](#theorem-falling-stone),
+
+$$
+g = \frac{2h}{t^2} = \frac{4}{0.64^2} \approx 9.8.
+$$
+
+But how good is our clock? If the true time is between $0.63$ and $0.65$ seconds, then $g$ can be anything between $9.5$ and $10.1.$ So the honest answer is $g = 9.8 \pm 0.3$ in $\mathrm{m}/\mathrm{s}^2.$ A measurement without its error says very little.
+:::
+
+## Numbers With Units
+
+There is another difference to mathematics. In physics, most numbers have a *unit*. The height of a tower is not $20.$ It is $20$ metres, or about $66$ feet. The unit is our choice, and nature does not know it. This sounds harmless, but it is surprisingly strong.
+
+:::proposition{#proposition-units title="A formula from the units alone"}
+Assume that the time of a fall from rest depends only on $h > 0$ and $g > 0,$ so that $t = f(h, g)$ with some function $f,$ and that this formula is the same in all units of length and time. Then there is a constant $C$ with
+
+$$
+t = C\sqrt{\frac{h}{g}}.
+$$
+:::
+
+:::proof
+We choose new units, so that all numbers for lengths are multiplied by $\lambda > 0$ and all numbers for times by $\mu > 0.$ An acceleration is a length divided by the square of a time. So $h,$ $g$ and $t$ become $\lambda h,$ $\lambda \mu^{-2} g$ and $\mu t.$ The formula is the same in the new units, and so
+
+$$
+\mu f(h, g) = f(\lambda h, \lambda \mu^{-2} g).
+$$
+
+We take $\lambda = 1/h$ and $\mu = \sqrt{g/h}.$ Then $\lambda h = 1$ and $\lambda \mu^{-2} g = 1.$ So $f(h, g) = f(1, 1) \sqrt{h/g},$ and $C = f(1, 1).$
+:::
+
+Without any law of motion, we see that a stone needs twice as long from four times the height. Only the constant $C = \sqrt{2}$ is missing. This method is called *dimensional analysis*, and physicists use it every day to check their formulas.
+
+## Can We Do Without Experiments?
+
+Galileo also gave an argument that needs no ramp and no clock. Assume that heavy stones fall faster than light ones. What happens if we tie a light stone to a heavy one?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoStonesAndARopeStill.src} />
+  <img
+    src={twoStonesAndARope.src}
+    alt="A light stone with a short arrow, a heavy stone with a long arrow, and both stones tied together with a rope. The arrow of the tied stones is sometimes shorter and sometimes longer than that of the heavy stone"
+    width="720"
+    height="294"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The puzzle of Galileo.*
+
+On the one hand, the light stone wants to fall slowly and holds the heavy one back. So both together are *slower* than the heavy stone alone. On the other hand, both together are heavier than the heavy stone alone. So they are *faster*. This is a contradiction!
+
+This is beautiful, and it almost looks like a proof. But it is not a proof of [](#law-free-fall). It uses that a slow stone holds a fast one back, and this is again a statement about nature. If we could find the laws by thinking alone, then nobody would need a laboratory. An argument like this can show us that an idea is suspicious. Whether it is wrong is decided by the experiment.
+
+## How Sure Can We Be?
+
+An experiment can never prove a law. After a thousand stones, the next one could behave differently. But we can test a law in more and more places, and more and more precisely. Here are two famous tests of the claim that all bodies fall in the same way.
+
+:::experiment{#experiment-moon title="A hammer and a feather, 1971"}
+At the end of the Apollo 15 mission, the astronaut David Scott stood on the Moon, where there is practically no air. In front of a television camera, he dropped a hammer and a falcon feather at the same time from a height of about $1.6$ metres. They reached the ground together.
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onTheEarthAndOnTheMoonStill.src} />
+  <img
+    src={onTheEarthAndOnTheMoon.src}
+    alt="On the left a hammer falls on the Earth and lands after 0.6 seconds. On the right a hammer and a feather fall on the Moon and land together after 1.4 seconds"
+    width="720"
+    height="306"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A fall from $1.6$ metres, as fast as in reality.*
+
+:::experiment{#experiment-microscope title="The MICROSCOPE satellite, 2022"}
+A satellite falls around the Earth all the time. Inside of this one, two pieces of metal fell together, one made of a titanium alloy and one of a platinum alloy. Their accelerations were compared, and this gave about five months of data. No difference was found, up to an error of about $3$ parts in $10^{15}.$
+:::
+
+The number $10^{15}$ has $15$ zeros. If two stones fell through the whole distance from the Earth to the Sun, then a difference of this size would be less than a millimetre. This result is published in [[Tou22]](#tou22). So we do not have a proof, but we have very good reasons.
+
+## What If They Disagree?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theLoopOfPhysicsStill.src} />
+  <img
+    src={theLoopOfPhysics.src}
+    alt="Three boxes in a row: law, prediction and experiment. An arrow leads from the experiment back to the law. Sometimes the experiment agrees, and sometimes it does not"
+    width="720"
+    height="278"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. From the law to the experiment and back.*
+
+A theorem remains true forever. A law has to pass the next test, too. If a prediction is wrong, then the proof can still be perfect. But then at least one of our assumptions does not fit our world. The difficult question is: which one?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoPlanetsTwoEndingsStill.src} />
+  <img
+    src={twoPlanetsTwoEndings.src}
+    alt="On the left Uranus moves on its circle, and an arrow points to an unknown planet further outside. On the right Mercury moves on an ellipse that slowly turns around the Sun"
+    width="720"
+    height="314"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two problems with planets. The turning of the orbit of Mercury is drawn much too large.*
+
+:::example{#example-two-planets title="Two planets, two endings"}
+In the 19th century, two planets did not move exactly as Newton's laws predicted.
+
+1. *Uranus* was not in the right place. Was the law of gravity wrong? Or was there another planet that nobody knew, and it pulled on Uranus? Le Verrier calculated where this planet had to be. In September 1846, Galle looked there with his telescope in Berlin, and he found Neptune in the first night, less than one degree away. The law was right, but a planet was missing.
+2. The orbit of *Mercury* turned a little more than it should. The difference is tiny: $43$ seconds of arc in a century, and one second of arc is $1/3600$ of a degree. Le Verrier tried the same idea again, and people looked for a new planet close to the Sun. They never found one. In 1915, Einstein explained the difference with a completely new theory of gravity. This time, the law had to change.
+:::
+
+So are Newton's laws wrong? It is better to say that they have *limits*, and today we know them quite well.
+
+| Where they fail | What we use instead |
+|---|---|
+| Close to the speed of light | Special relativity |
+| Very strong gravity | General relativity |
+| Inside of atoms | Quantum mechanics |
+
+For stones, bridges, cars and almost everything that we see, the differences are much too small to notice. The new theories also have to give us the old laws back in all these cases, because there the old laws have passed every test.
+
+Even our small [](#law-free-fall) has limits, and we have written them into it: close to the ground and without air. At a height of $10$ kilometres, $g$ is already smaller by about $0.3$ percent. And it is not exactly the same everywhere on the ground: it is about $9.78 \, \mathrm{m}/\mathrm{s}^2$ at the equator and $9.83 \, \mathrm{m}/\mathrm{s}^2$ at the poles. A good law tells us where we can trust it.
+
+## Falling Around the Earth
+
+Let us end with a thought of Newton. We stand on a very high mountain and throw a stone. It lands somewhere. We throw it faster, and it lands further away. But the Earth is round. What happens if we throw it faster and faster?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fallingAroundTheEarthStill.src} />
+  <img
+    src={fallingAroundTheEarth.src}
+    alt="The Earth with a very high mountain. Two stones are thrown and land on the ground, a third one flies around the Earth in a circle, and a fourth one flies on an ellipse"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Four stones that are thrown with different velocities.*
+
+If the stone is fast enough, then the ground bends away just as quickly as the stone falls. So it falls forever and never lands.
+
+:::example{#example-how-fast title="How fast must it be?"}
+We ignore the air and throw the stone horizontally with the velocity $v,$ close to the ground. In one second, it falls about $\frac{1}{2} \cdot 9.8 \cdot 1^2 \approx 5$ metres by [](#theorem-falling-stone). (Here we use that the motion to the side does not disturb the fall. We will come back to this in the next post.)
+
+How far must we go until the ground of a ball with radius $R$ lies $5$ metres below the horizontal line? By the theorem of Pythagoras, after the distance $d$ it is lower by
+
+$$
+\sqrt{R^2 + d^2} - R \approx \frac{d^2}{2R}.
+$$
+
+With $R = 6371$ kilometres, this is $5$ metres for $d \approx 8$ kilometres. So the stone needs a velocity of about $8$ kilometres per second. This is really the velocity of satellites that fly low around the Earth.
+:::
+
+So the Moon is falling all the time, just like the stone, and it never arrives. This was one of the greatest ideas in the history of science: the same laws hold on the ground and in the sky. In this series, we will turn it into a theorem.
+
+## Summary
+
+- The laws are the axioms of physics. They are guesses that are inspired by experiments, and they can fail.
+- An experiment cannot prove a law. It can only agree with it, up to a small error.
+- Everything that follows from the laws is a theorem and has a proof.
+- Without air and close to the ground, all bodies fall with the same acceleration $g.$ From rest, they need the time $\sqrt{2h/g}.$
+- Every law has limits. A good theory tells us where they are.
+
+## Outlook
+
+Free fall is only one special motion. In the next post, a body can move wherever it wants in space. Its place, its velocity and its acceleration become vectors, and we ask how to describe a motion before we ask for its reason. After this come the three laws of Newton, and from them we will derive almost everything else in this series, from springs to planets.
+
+## Exercises
+
+:::exercise
+In which of the four boxes does each statement belong?
+
+1. A day has $24$ hours.
+2. In Helsinki, a stone falls with an acceleration of about $9.82 \, \mathrm{m}/\mathrm{s}^2.$
+3. If $x'' = 0,$ then $x(t) = h + vt.$
+4. The total electric charge in the universe never changes.
+:::
+
+:::exercise
+A hammer falls from a height of $1.6$ metres. How long does it take on the Earth, and how long on the Moon? Compare your result with the picture above.
+:::
+
+:::exercise
+You drop a stone into a deep well and hear it after $3$ seconds. How deep is the well? Sound travels about $340$ metres in a second. Is this important here?
+:::
+
+:::exercise
+A ball is thrown straight up with the velocity $v > 0$ from the height $0.$ Show that its highest point is $v^2 / (2g),$ and that it needs the same time for the way up and for the way down.
+:::
+
+:::exercise
+Let $s(t) = \frac{1}{2} a t^2$ with a constant $a.$ Show that in equal intervals of time, one after the other, the distances are in the ratio $1 : 3 : 5 : 7 : \ldots$
+:::
+
+:::exercise
+Where does the proof of [](#proposition-odd-numbers) break down if the assumption holds only for $\tau = 1?$ Give a continuous function that satisfies this weaker assumption but is not of the form $ct^2.$
+:::
+
+:::exercise
+In [](#example-measure-g), assume that the time is exactly $0.64$ seconds, but that the height is only known up to $1$ centimetre. How large is the error of $g$ now? Which of the two measurements should we improve first?
+:::
+
+:::exercise
+A stone hangs on a string of length $\ell$ and swings a little from side to side. Assume that the time $t$ of one swing depends only on $\ell$ and $g.$ Show as in [](#proposition-units) that $t = C\sqrt{\ell / g}.$ How much longer must the string be if the pendulum should need twice as long?
+:::
+
+:::exercise
+Someone says: "My theory can explain every possible result of every experiment." Why is this not a good sign for the theory?
+:::
+
+:::exercise
+Drop a sheet of paper and a book at the same time. Then put the paper on top of the book and drop both together. (The paper must not be larger than the book.) What do you see, and what does it tell you? What does it *not* tell you?
+:::
+
+## References
+
+- <span id="arn89">[Arn89]</span> V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd edition, Springer, 1989.
+- <span id="fey63">[Fey63]</span> R. P. Feynman, R. B. Leighton and M. Sands, *The Feynman Lectures on Physics*, Volume I, Addison-Wesley, 1963.
+- <span id="gal38">[Gal38]</span> G. Galilei, *Dialogues Concerning Two New Sciences*, 1638. Translated by H. Crew and A. de Salvio, Macmillan, 1914.
+- <span id="tay05">[Tay05]</span> J. R. Taylor, *Classical Mechanics*, University Science Books, 2005.
+- <span id="tou22">[Tou22]</span> P. Touboul et al., *MICROSCOPE Mission: Final Results of the Test of the Equivalence Principle*, Physical Review Letters 129, 121102, 2022.
