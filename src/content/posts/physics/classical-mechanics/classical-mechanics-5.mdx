@@ -27,6 +27,10 @@ import theParachuteOpens from "./classical-mechanics-5-figures/the-parachute-ope
 import theParachuteOpensStill from "./classical-mechanics-5-figures/the-parachute-opens.svg";
 import withAirAndWithoutAir from "./classical-mechanics-5-figures/with-air-and-without-air-moving.svg";
 import withAirAndWithoutAirStill from "./classical-mechanics-5-figures/with-air-and-without-air.svg";
+import loadCountsAreaDoesNot from "./classical-mechanics-5-figures/load-counts-area-does-not-moving.svg";
+import loadCountsAreaDoesNotStill from "./classical-mechanics-5-figures/load-counts-area-does-not.svg";
+import aJumpFrom39Kilometres from "./classical-mechanics-5-figures/a-jump-from-39-kilometres-moving.svg";
+import aJumpFrom39KilometresStill from "./classical-mechanics-5-figures/a-jump-from-39-kilometres.svg";
 
 ## Introduction
 
@@ -69,13 +73,26 @@ A block is pulled over a flat surface.
 3. When it slides, the friction hardly depends on the speed.
 :::
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={loadCountsAreaDoesNotStill.src} />
+  <img
+    src={loadCountsAreaDoesNot.src}
+    alt="Three springs pull blocks over a floor. A block on its large side and the same block on its small side need the same pull. Two blocks on top of each other need twice the pull"
+    width="720"
+    height="336"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The same block on two sides, and two blocks on top of each other.*
+
 The second point is surprising. Should there not be more friction if more of the block touches the ground? The explanation is that even smooth surfaces are rough if we look closely. They only touch at a few tiny peaks. If we put the block on its small side, then there are fewer peaks, but they are pressed together more strongly, and the total area where the bodies *really* touch remains the same. The history of these experiments is described in [[PP15]](#pp15).
 
 :::law{#law-friction title="Friction"}
 A body is pressed to a surface with a force of the size $N$ perpendicular to the surface.
 
-1. If it slides, then the friction has the size $\mu N$ and points against the velocity.
-2. If it rests, then the friction cancels all forces along the surface, as long as their sum is not larger than $\mu_0 N.$
+1. If it slides, then the friction has the size $\mu N$ and points against the velocity. Here we mean the velocity relative to the surface.
+2. If it does not slide, then the friction is exactly as large as it must be to prevent the sliding. But it can never be larger than $\mu_0 N.$ If this is not enough, then the body starts to slide.
 
 The numbers $\mu$ and $\mu_0$ depend on the two materials, and usually $\mu$ is a little smaller than $\mu_0.$
 :::
@@ -134,7 +151,7 @@ What happens when the body has stopped? The formula $c - \mu g t$ would become n
 Friction does not only stop things. Without it, nothing would *start* to move, either. When you walk, your foot pushes the ground backwards, and friction is the reason why it does not slip. The same is true for the wheels of a car.
 
 :::example{#example-curve title="How fast through the curve?"}
-A car drives with the speed $c$ through a flat curve with the radius $r.$ By [](post:classical-mechanics-1#theorem-circle), its acceleration is $c^2 / r$ and points to the inner side. Only friction can push it there, and so $mc^2 / r \leq \mu_0 mg.$ This means that
+A car drives with the speed $c$ through a flat curve with the radius $r.$ By [](post:classical-mechanics-1#theorem-circle), its acceleration is $c^2 / r$ and points to the inner side. Only friction can push it there. The wheels roll and do not slide, and so the second part of [](#law-friction) says that $mc^2 / r \leq \mu_0 mg.$ This means that
 
 $$
 c \leq \sqrt{\mu_0 g r}.
@@ -234,13 +251,15 @@ Put your hand out of the window of a car. The air pushes it back, and the faster
 A body moves with the velocity $v$ through air that is at rest. Then the air acts on it with a force that points against the velocity.
 
 1. If the body is very small and slow, then the force is $-bv$ with a number $b > 0.$
-2. If it is large or fast, then the force is $-c|v|v$ with a number $c > 0.$ So its size is $c|v|^2.$
+2. If it is large or fast, then the force is $-d|v|v$ with a number $d > 0.$ So its size is $d|v|^2.$
 :::
 
-Like the law of friction, this is a rule and not an exact law. Between the two cases, there is a region where neither of them is really good. The first case describes the tiny drops in a fog, or a small ball in honey. For such balls with radius $r,$ the number $b$ is proportional to $r.$ The second case describes almost everything that we see: balls, cars, birds and people. We can even understand the square. If you are twice as fast, then you hit twice as much air in each second, and you have to make this air twice as fast. The number $c$ is
+The velocity in this law is the velocity *relative to the air*. This is important, because by [](post:classical-mechanics-2#law-principle-of-relativity), all inertial observers are equal, and the velocity of a single body depends on who is watching. But the difference of two velocities does not: all inertial observers with the same axes agree on it. So if there is wind, then we have to subtract its velocity first. The same is true for friction and the velocity of the floor.
+
+Like the law of friction, this is a rule and not an exact law. Between the two cases, there is a region where neither of them is really good. The first case describes the tiny drops in a fog, or a small ball in honey. For such balls with radius $r,$ the number $b$ is proportional to $r.$ The second case describes almost everything that we see: balls, cars, birds and people. We can even understand the square. If you are twice as fast, then you hit twice as much air in each second, and you have to make this air twice as fast. The number $d$ is
 
 $$
-c = \frac{1}{2} \, \varrho \, A \, k.
+d = \frac{1}{2} \, \varrho \, A \, k.
 $$
 
 Here $\varrho \approx 1.2 \, \mathrm{kg}/\mathrm{m}^3$ is the density of the air, $A$ is the area of the body as seen from the front, and $k$ is a number that depends on the shape. For a ball, $k$ is about $0.5.$
@@ -260,10 +279,10 @@ What does this mean for a falling body? At the beginning, it is slow, and only i
 
 *Figure. The speed grows until the air is as strong as the weight.*
 
-For $c w^2 = mg$ we get $w = \sqrt{mg/c}.$ This is called the *terminal speed*. Let us see how the body gets there.
+For $d w^2 = mg$ we get $w = \sqrt{mg/d}.$ This is called the *terminal speed*. Let us see how the body gets there.
 
 :::theorem{#theorem-falling-with-air title="Falling through the air"}
-A body with mass $m$ starts at rest and falls straight down. The air acts on it with a force of the size $c|v|^2.$ Let $w = \sqrt{mg/c}.$ Then its speed at the time $t \geq 0$ is
+A body with mass $m$ starts at rest and falls straight down. The air acts on it with a force of the size $d|v|^2.$ Let $w = \sqrt{mg/d}.$ Then its speed at the time $t \geq 0$ is
 
 $$
 v(t) = w \, \frac{e^{gt/w} - e^{-gt/w}}{e^{gt/w} + e^{-gt/w}}.
@@ -273,13 +292,13 @@ It grows all the time, it is always smaller than $w,$ and it converges to $w$ fo
 :::
 
 :::proof
-We measure the way downwards. Then the second law is
+We count downwards as positive. Then the second law is
 
 $$
-mv' = mg - c|v|v,
+mv' = mg - d|v|v,
 $$
 
-and because of $c = mg / w^2,$ this means $v' = g\left(1 - \frac{|v|v}{w^2}\right).$ The function $|v|v$ is continuously differentiable. So by [](post:classical-mechanics-3#theorem-determinism), there is only one motion that starts at rest at a given place, and it is enough to check that the function in the theorem satisfies the equation.
+and because of $d = mg / w^2,$ this means $v' = g\left(1 - \frac{|v|v}{w^2}\right).$ The function $|v|v$ is continuously differentiable. So by [](post:classical-mechanics-3#theorem-determinism), there is only one motion that starts at rest at a given place, and it is enough to check that the function in the theorem satisfies the equation.
 
 Let $p = e^{gt/w} - e^{-gt/w}$ and $q = e^{gt/w} + e^{-gt/w}.$ Then $p' = \frac{g}{w} q$ and $q' = \frac{g}{w} p.$ For $v = w\frac{p}{q}$ we get $v(0) = 0$ and
 
@@ -307,10 +326,10 @@ and this converges to $w.$
 :::example{#example-raindrop title="Why rain does not hurt"}
 A drop falls from a cloud at a height of $2$ kilometres. Without air, it would reach the ground with the speed $\sqrt{2gh} \approx 198$ metres per second. This is more than $700$ kilometres per hour, and nobody would survive a shower.
 
-With air, we calculate the terminal speed. A large drop has a radius of $2.5$ millimetres, and so its mass is about $6.5 \cdot 10^{-5}$ kilograms. With $A = \pi r^2$ and $k = 0.5,$ we get $c \approx 5.9 \cdot 10^{-6} \, \mathrm{kg}/\mathrm{m}$ and
+With air, we calculate the terminal speed. A large drop has a radius of $2.5$ millimetres, and so its mass is about $6.5 \cdot 10^{-5}$ kilograms. With $A = \pi r^2$ and $k = 0.5,$ we get $d \approx 5.9 \cdot 10^{-6} \, \mathrm{kg}/\mathrm{m}$ and
 
 $$
-w = \sqrt{\frac{mg}{c}} \approx 10 \, \mathrm{m}/\mathrm{s}.
+w = \sqrt{\frac{mg}{d}} \approx 10 \, \mathrm{m}/\mathrm{s}.
 $$
 
 If we measure it, then we find about $9$ metres per second. (The drop is not a perfect ball. The air presses it flat.)
@@ -329,9 +348,9 @@ If we measure it, then we find about $9$ metres per second. (The drop is not a p
 
 *Figure. The larger the drop, the faster it falls.*
 
-Small drops are slower than large ones. Let us look at balls of the same material with different radius $r.$ The mass grows with $r^3,$ but the area $A$ grows only with $r^2.$ So $w = \sqrt{mg/c}$ grows with $\sqrt{r}.$ This is why a mouse can fall from a high tower and run away, while a horse cannot. The tiny drops in a fog fall so slowly that they seem to float.
+Small drops are slower than large ones. Let us look at balls of the same material with different radius $r.$ The mass grows with $r^3,$ but the area $A$ grows only with $r^2.$ So $w = \sqrt{mg/d}$ grows with $\sqrt{r}.$ This is why a mouse can fall from a high tower and run away, while a horse cannot. The tiny drops in a fog fall so slowly that they seem to float.
 
-Now we can also say what is right in the old idea that heavy bodies fall faster. If two balls have the same size and shape, then $c$ is the same for both, and the heavier one has the larger terminal speed. So *in the air*, heavy bodies really fall faster. Without air, all bodies fall in the same way, as we have seen in [](post:classical-mechanics-3#theorem-free-fall).
+Now we can also say what is right in the old idea that heavy bodies fall faster. If two balls have the same size and shape, then $d$ is the same for both, and the heavier one has the larger terminal speed. So *in the air*, heavy bodies really fall faster. Without air, all bodies fall in the same way, as we have seen in [](post:classical-mechanics-3#theorem-free-fall).
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={theParachuteOpensStill.src} />
@@ -347,7 +366,7 @@ Now we can also say what is right in the old idea that heavy bodies fall faster.
 *Figure. The parachute changes the terminal speed.*
 
 :::example{#example-parachute title="A jump"}
-A parachutist has a mass of $80$ kilograms with his equipment. If he lies flat in the air, then $A$ is about $0.5 \, \mathrm{m}^2$ and $k$ is about $1,$ and so $c \approx 0.3.$ His terminal speed is $\sqrt{80 \cdot 9.8 / 0.3} \approx 51 \, \mathrm{m}/\mathrm{s},$ or $184$ kilometres per hour. The open parachute has an area of about $45$ square metres. So $c \approx 27,$ and the terminal speed is only $5.4 \, \mathrm{m}/\mathrm{s}.$ This is as if he jumped from a wall of $1.5$ metres.
+A parachutist has a mass of $80$ kilograms with his equipment. If he lies flat in the air, then $A$ is about $0.5 \, \mathrm{m}^2$ and $k$ is about $1,$ and so $d \approx 0.3.$ His terminal speed is $\sqrt{80 \cdot 9.8 / 0.3} \approx 51 \, \mathrm{m}/\mathrm{s},$ or $184$ kilometres per hour. The open parachute has an area of about $45$ square metres. So $d \approx 27,$ and the terminal speed is only $5.4 \, \mathrm{m}/\mathrm{s}.$ This is as if he jumped from a wall of $1.5$ metres.
 
 When the parachute opens at full speed, the force $cv^2$ suddenly becomes much larger than the weight. This is why he feels a strong pull upwards.
 :::
@@ -358,14 +377,27 @@ And what happens if there is almost no air?
 On 14 October 2012, Felix Baumgartner jumped from a balloon at a height of almost $39$ kilometres. The air there is so thin that it hardly held him back, and after $50$ seconds he fell with $1357.6$ kilometres per hour, faster than sound. Then he came into thicker air, and although he was still falling, he became *slower*.
 :::
 
-This fits our formula. If the density $\varrho$ is small, then $c$ is small, and the terminal speed $\sqrt{mg/c}$ is large. On the way down, $\varrho$ grows, and the terminal speed becomes smaller and smaller.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aJumpFrom39KilometresStill.src} />
+  <img
+    src={aJumpFrom39Kilometres.src}
+    alt="A point falls from a height of 39 kilometres into thicker and thicker air. The graph of its speed grows above the speed of sound and then becomes smaller"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The jump, calculated with our law and with air that is thinner higher up.*
+
+This fits our formula. If the density $\varrho$ is small, then $d$ is small, and the terminal speed $\sqrt{mg/d}$ is large. On the way down, $\varrho$ grows, and the terminal speed becomes smaller and smaller. For the picture, we have chosen the area and the shape of the jumper such that the largest speed is right. Then the calculation says that he reaches it after $51$ seconds, almost exactly as in reality.
 
 ## The Thrown Ball Again
 
 Without air, a thrown ball flies along a parabola. With air, the second law becomes
 
 $$
-mx'' = (0, 0, -mg) - c|x'|x'.
+mx'' = (0, 0, -mg) - d|x'|x'.
 $$
 
 <picture>
@@ -400,11 +432,11 @@ These four laws are the foundation. For the single forces, we have the weight, t
 
 ## Summary
 
-- If a body slides, then the friction has the size $\mu N$ and points against the velocity. If it rests, then friction holds it up to the size $\mu_0 N.$
+- If a body slides, then the friction has the size $\mu N$ and points against the velocity. If it does not slide, then the friction can have every size up to $\mu_0 N.$
 - A body that slides with the speed $c$ stops after the distance $c^2 / (2\mu g).$
 - A block stays at rest on a ramp if and only if $\tan\alpha \leq \mu_0.$
 - Around a post, the force that a rope can hold grows exponentially with the angle.
-- The resistance of the air grows with the speed. So a falling body reaches a terminal speed. In the second case of the law, it is $\sqrt{mg/c}.$
+- The resistance of the air grows with the speed. So a falling body reaches a terminal speed. In the second case of the law, it is $\sqrt{mg/d}.$
 
 ## Outlook
 
@@ -441,7 +473,7 @@ For a tiny drop of radius $r,$ we have $b = 6\pi\eta r$ with $\eta \approx 1.8 \
 :::
 
 :::exercise
-Show that the way that the body in [](#theorem-falling-with-air) has fallen until the time $t$ is
+Show that until the time $t,$ the body in [](#theorem-falling-with-air) has fallen by the distance
 
 $$
 \frac{w^2}{g} \ln\left(\frac{e^{gt/w} + e^{-gt/w}}{2}\right).
@@ -453,7 +485,7 @@ A ball is thrown straight up in the air and comes back. Does it need longer for 
 :::
 
 :::exercise
-A cyclist on a flat road works against the resistance of the air $cv^2.$ How much more force does he need for $40$ than for $20$ kilometres per hour? What changes if he rides against a wind of $20$ kilometres per hour?
+A cyclist on a flat road works against the resistance of the air $dv^2.$ How much more force does he need for $40$ than for $20$ kilometres per hour? What changes if he rides against a wind of $20$ kilometres per hour?
 :::
 
 :::exercise
