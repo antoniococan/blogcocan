@@ -3,8 +3,8 @@ title: "Linear Algebra - 7"
 subtitle: "Kernel and Image"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-20T23:35:00+02:00
-modDatetime: 2026-12-20T23:35:00+02:00
-description: "The kernel and image of a linear map, injectivity and surjectivity, the rank–nullity theorem, and applications to linear equations and interpolation."
+modDatetime: 2026-12-31T22:56:00+02:00
+description: "What a linear map loses and what it reaches, why the two dimensions always add up, and what this says about equations, lamps and sums of powers."
 tags:
   - mathematics
   - linear-algebra
@@ -12,87 +12,347 @@ featured: false
 draft: false
 ---
 
+import aShadowOnTheGround from "./linear-algebra-7-figures/a-shadow-on-the-ground-moving.svg";
+import aShadowOnTheGroundStill from "./linear-algebra-7-figures/a-shadow-on-the-ground.svg";
+import aWholeLineDisappears from "./linear-algebra-7-figures/a-whole-line-disappears-moving.svg";
+import aWholeLineDisappearsStill from "./linear-algebra-7-figures/a-whole-line-disappears.svg";
+import eachLineBecomesAPoint from "./linear-algebra-7-figures/each-line-becomes-a-point-moving.svg";
+import eachLineBecomesAPointStill from "./linear-algebra-7-figures/each-line-becomes-a-point.svg";
+import theColumnsSpanTheImage from "./linear-algebra-7-figures/the-columns-span-the-image-moving.svg";
+import theColumnsSpanTheImageStill from "./linear-algebra-7-figures/the-columns-span-the-image.svg";
+import anAccountThatIsBalanced from "./linear-algebra-7-figures/an-account-that-is-balanced-moving.svg";
+import anAccountThatIsBalancedStill from "./linear-algebra-7-figures/an-account-that-is-balanced.svg";
+import buttonsThatDoNothing from "./linear-algebra-7-figures/buttons-that-do-nothing-moving.svg";
+import buttonsThatDoNothingStill from "./linear-algebra-7-figures/buttons-that-do-nothing.svg";
+import tooSmallOrTooLarge from "./linear-algebra-7-figures/too-small-or-too-large-moving.svg";
+import tooSmallOrTooLargeStill from "./linear-algebra-7-figures/too-small-or-too-large.svg";
+import alwaysOneOrAllOrNothing from "./linear-algebra-7-figures/always-one-or-all-or-nothing-moving.svg";
+import alwaysOneOrAllOrNothingStill from "./linear-algebra-7-figures/always-one-or-all-or-nothing.svg";
+import onlyTheLastHeightAndTheFirst from "./linear-algebra-7-figures/only-the-last-height-and-the-first-moving.svg";
+import onlyTheLastHeightAndTheFirstStill from "./linear-algebra-7-figures/only-the-last-height-and-the-first.svg";
+
 ## Introduction
 
-Every linear map $T : V \to W$ comes with two subspaces: its **kernel**, the vectors $T$ sends to $0$, which lives in $V$, and its **image**, the vectors $T$ actually reaches, which lives in $W$. The kernel measures how far $T$ is from being injective, and the image how far it is from being surjective. The main result of this post, the [rank–nullity theorem](#theorem-rank-nullity-theorem), says that their dimensions always add up to $\dim V$.
+The sun shines on a table and a chair, and we look at their shadows. What can we still find out about the furniture? The shadow of the chair tells us something about its shape, but not everything. The tip of a stick and a point in the middle of another one can have the same shadow.
 
-Throughout, $V$ and $W$ are vector spaces over a field $\mathbb{F}$, and $T \in \mathcal{L}(V, W)$.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aShadowOnTheGroundStill.src} />
+  <img
+    src={aShadowOnTheGround.src}
+    alt="A cube made of wire stands in the sunlight. Its corners move along the rays to the ground and form its shadow. Three brown points on one ray fall onto the same place. Space has dimension 3, one ray has dimension 1, and the ground has dimension 2"
+    width="720"
+    height="328"
+    loading="lazy"
+  />
+</picture>
 
-## The Kernel
+*Figure. The shadow of a cube.*
 
-:::definition{title="Kernel"}
-The **kernel** (or **null space**) of $T$ is
+Which points fall onto the same place? Exactly those that lie on one ray of sunlight. So a shadow loses a whole line, and what remains is a plane. If we count dimensions, then space has $3,$ the ray has $1$ and the ground has $2,$ and
 
 $$
-\ker T = \{ v \in V : Tv = 0 \}.
+3 = 1 + 2.
+$$
+
+This is no accident. In this post we show that *every* linear map keeps such an account. What it loses and what it keeps always add up to what was there. We do the following:
+
+- We define the *kernel* of a linear map, which contains everything that gets lost.
+- We define the *image*, which contains everything that can be reached.
+- We prove that their dimensions add up to the dimension of the whole space. This is the *rank–nullity theorem*.
+- We use it for linear equations, for a game with lamps, and for a formula for $1^2 + 2^2 + \ldots + n^2.$
+
+This is Section 3B of [[Axl24]](#axl24) and a part of Section 2.1 of [[FIS19]](#fis19). In this post, $V$ and $W$ are vector spaces over the same field $\mathbb{F},$ and $T \colon V \to W$ is a linear map.
+
+## What Gets Lost
+
+Let us put the origin on the ground, and let the sunlight fall in the direction $(1, 0, -1).$ A point at the height $z$ moves $z$ steps to the side until it reaches the ground. So its shadow is given by
+
+$$
+T(x, y, z) = (x + z, \, y).
+$$
+
+This is a linear map $\mathbb{R}^3 \to \mathbb{R}^2.$ Which points have their shadow at the origin? For them, $x + z = 0$ and $y = 0,$ and so they have the form $(-t, 0, t).$ This is the ray that goes through the origin.
+
+:::definition{#definition-kernel title="Kernel"}
+The *kernel* of $T$ is the set
+
+$$
+\ker T = \{v \in V : T(v) = 0\}.
 $$
 :::
 
-:::proposition{title="The kernel is a subspace"}
-$\ker T$ is a subspace of $V$.
+In some books it is called the *null space*. The kernel lies in $V,$ so it is a part of the space where the map *begins*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aWholeLineDisappearsStill.src} />
+  <img
+    src={aWholeLineDisappears.src}
+    alt="A grid is pressed flat onto a line. The brown arrows, which lie on one line through the origin, shrink to the origin. The green arrows are still there at the end"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A map of the plane whose kernel is a line.*
+
+:::proposition{#proposition-kernel-is-a-subspace title="The kernel is a subspace"}
+The kernel of $T$ is a subspace of $V.$
 :::
 
 :::proof
-$T0 = 0$, so $0 \in \ker T$. If $u, v \in \ker T$ and $a \in \mathbb{F}$, then $T(au + v) = a\,Tu + Tv = 0$, so $au + v \in \ker T$. By the one-step subspace test of [](post:linear-algebra-2), $\ker T$ is a subspace.
+We have $T(0) = 0$ by [](post:linear-algebra-6#proposition-first-properties), and so $0 \in \ker T.$ Let $u, v \in \ker T$ and $a \in \mathbb{F}.$ Then
+
+$$
+T(au + v) = aT(u) + T(v) = 0,
+$$
+
+and so $au + v \in \ker T.$ By [](post:linear-algebra-2#corollary-one-step-test), $\ker T$ is a subspace.
 :::
 
-:::examples
-- The kernel of the zero map $V \to W$ is $V$, and the kernel of the identity is $\{0\}$.
-- The kernel of differentiation $D : \mathcal{P}(\mathbb{R}) \to \mathcal{P}(\mathbb{R})$ is the set of constant polynomials.
-- The kernel of multiplication by $x^2$ on $\mathcal{P}(\mathbb{F})$ is $\{0\}$.
-- The kernel of the backward shift on $\mathbb{F}^\infty$ is $\{(a, 0, 0, \dots) : a \in \mathbb{F}\}$.
-- The kernel of $T : \mathbb{F}^3 \to \mathbb{F}^2$, $T(x, y, z) = (x + y,\ y + z)$, is $\operatorname{span}((1, -1, 1))$. Indeed, $Tv = 0$ means $x = -y$ and $z = -y$.
-- The kernel of evaluation $p \mapsto p(c)$ on $\mathcal{P}(\mathbb{F})$ is the set of polynomials with a root at $c$, which are exactly the multiples of $x - c$.
-- The kernel of a map $\mathbb{F}^n \to \mathbb{F}^m$ given by scalars $A_{ij}$ is the solution set of the homogeneous system $\sum_j A_{ij} x_j = 0$ for $i = 1, \dots, m$.
+:::example{#example-kernels title="Some kernels"}
+(1) The zero map $V \to W$ loses everything, and its kernel is $V.$ The identity loses nothing, and its kernel is $\{0\}.$
+
+(2) The projection $T(x, y) = (x, 0)$ of the plane has the kernel $\{(0, y) : y \in \mathbb{R}\},$ and this is the second axis. A rotation around the origin has the kernel $\{0\}.$
+
+(3) The derivative $D \colon \mathcal{P}(\mathbb{R}) \to \mathcal{P}(\mathbb{R})$ has the constant polynomials as its kernel. This is what a derivative loses: we cannot see any more at which height the graph was.
+
+(4) Let $T \colon \mathbb{F}^3 \to \mathbb{F}^2$ with $T(x, y, z) = (x + y, \, y + z).$ Then $T(x, y, z) = 0$ means that $x = -y$ and $z = -y.$ So the kernel consists of all multiples of $(1, -1, 1).$
+
+(5) Let $A = (a_{ij})$ be an $m \times n$ matrix. The kernel of the map $T_A$ from [](post:linear-algebra-6#example-maps-between-coordinate-spaces) consists of all solutions of the $m$ equations
+
+$$
+\begin{aligned}
+a_{11} x_1 + \ldots + a_{1n} x_n &= 0, \\
+&\;\;\vdots \\
+a_{m1} x_1 + \ldots + a_{mn} x_n &= 0.
+\end{aligned}
+$$
+
+So the solutions of linear equations with right-hand side $0$ are nothing else than kernels.
 :::
 
-:::proposition{title="Injectivity and the kernel"}
-$T$ is injective if and only if $\ker T = \{0\}$.
+:::example{#example-kernel-of-evaluation title="Roots of polynomials"}
+Let $c \in \mathbb{F}.$ The kernel of the evaluation $\mathcal{P}(\mathbb{F}) \to \mathbb{F}$ with $p \mapsto p(c)$ consists of all polynomials that have $c$ as a root. These are exactly the multiples of $x - c.$
+
+Clearly $(x - c)q$ has the root $c.$ Conversely, let $p = a_0 + a_1 x + \ldots + a_m x^m$ with $p(c) = 0.$ Then
+
+$$
+\begin{aligned}
+p &= p - p(c) \\
+&= a_1(x - c) + a_2(x^2 - c^2) \\
+&\quad + \ldots + a_m(x^m - c^m).
+\end{aligned}
+$$
+
+Here $p(c)$ stands for the constant polynomial with this value. Each term is a multiple of $x - c,$ because
+
+$$
+\begin{aligned}
+x^k - c^k &= (x - c)(x^{k-1} + x^{k-2} c \\
+&\quad + \ldots + x c^{k-2} + c^{k-1}).
+\end{aligned}
+$$
+:::
+
+## When Nothing Gets Lost
+
+If two different points have the same shadow, then the shadow has lost something. A map for which this never happens has a name.
+
+:::definition{#definition-injective title="Injective"}
+The map $T$ is called *injective* if for all $u, v \in V$ with $T(u) = T(v)$ we have $u = v.$
+:::
+
+To check this, it seems that we have to compare all pairs of vectors. But for a linear map, it is enough to look at a single point, the origin.
+
+:::theorem{#theorem-injective-and-kernel title="The kernel decides"}
+The linear map $T$ is injective if and only if $\ker T = \{0\}.$
 :::
 
 :::proof
-Suppose $T$ is injective and $v \in \ker T$. Then $Tv = 0 = T0$, so $v = 0$.
+$(\Rightarrow)$ Assume that $T$ is injective, and let $v \in \ker T.$ Then $T(v) = 0 = T(0),$ and so $v = 0.$
 
-Conversely, suppose $\ker T = \{0\}$ and $Tu = Tv$. Then $T(u - v) = Tu - Tv = 0$, so $u - v \in \ker T = \{0\}$, so $u = v$.
-:::
-
-So to check injectivity, it's enough to check that only $0$ maps to $0$. The proof shows more: $Tu = Tv$ exactly when $u - v \in \ker T$. We return to this below.
-
-## The Image
-
-:::definition{title="Image"}
-The **image** (or **range**) of $T$ is
+$(\Leftarrow)$ Assume that $\ker T = \{0\},$ and let $T(u) = T(v).$ Then
 
 $$
-\operatorname{im} T = \{ Tv : v \in V \}.
+T(u - v) = T(u) - T(v) = 0,
 $$
+
+and so $u - v \in \ker T = \{0\}.$ Hence $u = v.$
 :::
 
-:::proposition{title="The image is a subspace"}
-$\operatorname{im} T$ is a subspace of $W$.
+For other maps, this is completely wrong. The function $f(x) = x^2$ on the real numbers takes the value $0$ only at $0,$ but still $f(1) = f(-1).$ A linear map behaves at every point as it does at the origin, and this is why one point is enough.
+
+An injective linear map also keeps lists linearly independent.
+
+:::proposition{#proposition-injective-keeps-independence title="Independent lists stay independent"}
+Let $T$ be injective, and let $v_1, \ldots, v_m$ be linearly independent in $V.$ Then $T(v_1), \ldots, T(v_m)$ is linearly independent in $W.$
 :::
 
 :::proof
-$0 = T0 \in \operatorname{im} T$. If $Tu, Tv \in \operatorname{im} T$ and $a \in \mathbb{F}$, then $a\,Tu + Tv = T(au + v) \in \operatorname{im} T$.
+Let $a_1 T(v_1) + \ldots + a_m T(v_m) = 0.$ Then $T(a_1 v_1 + \ldots + a_m v_m) = 0.$ By [](#theorem-injective-and-kernel), $a_1 v_1 + \ldots + a_m v_m = 0,$ and since $v_1, \ldots, v_m$ is linearly independent, all coefficients are $0.$
 :::
 
-:::examples
-- The image of the zero map is $\{0\}$, and the image of the identity on $V$ is $V$.
-- The image of $D : \mathcal{P}(\mathbb{R}) \to \mathcal{P}(\mathbb{R})$ is all of $\mathcal{P}(\mathbb{R})$, since every polynomial has an antiderivative. As a map $\mathcal{P}_m(\mathbb{R}) \to \mathcal{P}_m(\mathbb{R})$, its image is $\mathcal{P}_{m - 1}(\mathbb{R})$.
-- The image of $T : \mathbb{R}^2 \to \mathbb{R}^3$, $T(x, y) = (2x,\ 5y,\ x + y)$, is the plane spanned by $T e_1 = (2, 0, 1)$ and $T e_2 = (0, 5, 1)$.
-- More generally, if $v_1, \dots, v_n$ spans $V$, then $\operatorname{im} T = \operatorname{span}(Tv_1, \dots, Tv_n)$. In particular, the image of a map $\mathbb{F}^n \to \mathbb{F}^m$ is the span of the columns $T e_1, \dots, T e_n$.
+## Everything With The Same Shadow
+
+The proof of [](#theorem-injective-and-kernel) shows even more. Two vectors have the same image if and only if their difference lies in the kernel. So the kernel does not only tell us what is mapped to $0.$ It tells us what is mapped to *any* point.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={eachLineBecomesAPointStill.src} />
+  <img
+    src={eachLineBecomesAPoint.src}
+    alt="On the left, five parallel lines, and the one through the origin is the kernel. On the right, five points on a line in the same colours. A point moves along one of the lines on the left, and its image on the right does not move"
+    width="720"
+    height="340"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Every line becomes a single point.*
+
+:::proposition{#proposition-same-image title="All vectors with the same image"}
+Let $w \in W,$ and let $p \in V$ be a vector with $T(p) = w.$ Then
+
+$$
+\begin{aligned}
+&\{v \in V : T(v) = w\} \\
+&\quad = \{p + u : u \in \ker T\}.
+\end{aligned}
+$$
 :::
 
-By definition, $T$ is surjective if and only if $\operatorname{im} T = W$.
-
-## The Rank–Nullity Theorem
-
-:::definition{title="Rank and nullity"}
-If $\operatorname{im} T$ is finite-dimensional, its dimension is the **rank** of $T$. If $\ker T$ is finite-dimensional, its dimension is the **nullity** of $T$.
+:::proof
+We have $T(v) = w$ if and only if $T(v) = T(p),$ and this holds if and only if $T(v - p) = 0.$ This means that $u = v - p$ lies in $\ker T,$ and $v = p + u.$
 :::
+
+In the picture, the set $\{p + u : u \in \ker T\}$ is the kernel, moved to the point $p.$ So all these sets are parallel, and all of them are equally large.
+
+We have met this before. In [](post:linear-algebra-2#proposition-solutions) we saw it for a single linear equation. Now we have it for all linear maps at the same time, for example for systems of equations:
+
+**one solution of $T(v) = w,$ plus all solutions of $T(v) = 0,$ gives all solutions of $T(v) = w.$**
+
+:::example{#example-constant-of-integration title="The constant of integration"}
+Which polynomials have the derivative $6x^2 + 1?$ One of them is $2x^3 + x.$ The kernel of $D$ consists of the constants. So all solutions are $2x^3 + x + c$ with $c \in \mathbb{R}.$
+
+At school, one learns not to forget the "$+ \, c$" after an integral. This $c$ is the kernel of the derivative.
+:::
+
+## What Can Be Reached
+
+Now we look at the other side, at the space $W$ where the map *ends*.
+
+:::definition{#definition-image title="Image"}
+The *image* of $T$ is the set
+
+$$
+\operatorname{im} T = \{T(v) : v \in V\}.
+$$
+
+The map $T$ is called *surjective* if $\operatorname{im} T = W.$
+:::
+
+The image is also called the *range*. So a map is surjective if every vector of $W$ is reached.
+
+:::proposition{#proposition-image-is-a-subspace title="The image is a subspace"}
+The image of $T$ is a subspace of $W.$ If $v_1, \ldots, v_n$ spans $V,$ then
+
+$$
+\operatorname{im} T = \operatorname{span}(T(v_1), \ldots, T(v_n)).
+$$
+:::
+
+:::proof
+*It is a subspace.* We have $0 = T(0) \in \operatorname{im} T.$ Let $w_1 = T(u)$ and $w_2 = T(v)$ be two vectors of the image, and let $a \in \mathbb{F}.$ Then
+
+$$
+aw_1 + w_2 = T(au + v) \in \operatorname{im} T.
+$$
+
+By [](post:linear-algebra-2#corollary-one-step-test), $\operatorname{im} T$ is a subspace.
+
+*The span.* Every $v \in V$ can be written as $v = a_1 v_1 + \ldots + a_n v_n,$ and then
+
+$$
+T(v) = a_1 T(v_1) + \ldots + a_n T(v_n).
+$$
+
+If $v$ runs through $V,$ then the right-hand side runs through all linear combinations of $T(v_1), \ldots, T(v_n).$
+:::
+
+For a map between lists, we can take the vectors $e_1, \ldots, e_n.$ Their images are the columns of the matrix by [](post:linear-algebra-6#corollary-all-maps-between-lists). So the image of $T_A$ is **the span of the columns of $A.$**
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theColumnsSpanTheImageStill.src} />
+  <img
+    src={theColumnsSpanTheImage.src}
+    alt="On the left the plane with two arrows. On the right their images in space, which span a plane. A golden arrow moves on the left, and its image on the right never leaves this plane"
+    width="720"
+    height="336"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The image is the span of the two columns.*
+
+:::example{#example-images title="Some images"}
+(1) The image of the zero map is $\{0\},$ and the image of the identity on $V$ is $V.$
+
+(2) Let $T \colon \mathbb{R}^2 \to \mathbb{R}^3$ with $T(x, y) = (2x, \, 2y, \, x + y).$ Its image is spanned by $T(e_1) = (2, 0, 1)$ and $T(e_2) = (0, 2, 1).$ These two vectors are linearly independent, and so the image is a plane. This is the map in the picture.
+
+(3) The derivative $D \colon \mathcal{P}(\mathbb{R}) \to \mathcal{P}(\mathbb{R})$ is surjective, because every polynomial is the derivative of some polynomial. If we only allow polynomials of degree at most $m,$ then this changes. The image of $D \colon \mathcal{P}_m(\mathbb{R}) \to \mathcal{P}_m(\mathbb{R})$ is $\mathcal{P}_{m-1}(\mathbb{R})$ for $m \geq 1,$ because no derivative can contain $x^m$ any more.
+
+(4) On the space $\mathbb{F}^\infty$ of all sequences, the shift
+
+$$
+R(x_1, x_2, \ldots) = (0, x_1, x_2, \ldots)
+$$
+
+is injective, but not surjective. We only reach the sequences that begin with $0.$ The other shift
+
+$$
+L(x_1, x_2, x_3, \ldots) = (x_2, x_3, \ldots)
+$$
+
+is surjective, but not injective. Its kernel consists of all sequences $(a, 0, 0, \ldots).$
+:::
+
+## Lost And Kept
+
+In the example of the shadow, the kernel has dimension $1$ and the image has dimension $2.$ Let us look at some more examples.
+
+| Map | $\dim V$ | $\dim \ker T$ | $\dim \operatorname{im} T$ |
+|:--|:-:|:-:|:-:|
+| shadow $\mathbb{R}^3 \to \mathbb{R}^2$ | $3$ | $1$ | $2$ |
+| projection of the plane | $2$ | $1$ | $1$ |
+| rotation of the plane | $2$ | $0$ | $2$ |
+| $D$ on $\mathcal{P}_5(\mathbb{R})$ | $6$ | $1$ | $5$ |
+| zero map on $V$ with $\dim V = n$ | $n$ | $n$ | $0$ |
+
+In each row, the last two numbers add up to the first one. These two numbers have names of their own.
+
+:::definition{#definition-rank title="Rank and nullity"}
+If $\operatorname{im} T$ is finite-dimensional, then its dimension is called the *rank* of $T.$ If $\ker T$ is finite-dimensional, then its dimension is called the *nullity* of $T.$
+:::
+
+Why must the account always be balanced? We choose a basis that begins in the kernel.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={anAccountThatIsBalancedStill.src} />
+  <img
+    src={anAccountThatIsBalanced.src}
+    alt="Five basis vectors of V. The two vectors u go to the origin of W and disappear. The three vectors v go to three vectors Tv in W. Five minus two is three"
+    width="720"
+    height="314"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. What happens to a basis of $V.$*
+
+The vectors of the first kind all go to $0,$ and nothing is left of them. The other ones survive, and we will see that their images are even linearly independent. So each vector of the basis is counted exactly once, either as lost or as kept.
 
 :::theorem{#theorem-rank-nullity-theorem title="Rank–nullity theorem"}
-Suppose $V$ is finite-dimensional. Then $\operatorname{im} T$ is finite-dimensional, and
+Let $V$ be finite-dimensional, and let $T \colon V \to W$ be linear. Then $\operatorname{im} T$ is finite-dimensional, and
 
 $$
 \dim V = \dim \ker T + \dim \operatorname{im} T.
@@ -100,153 +360,374 @@ $$
 :::
 
 :::proof
-$\ker T$ is a subspace of the finite-dimensional space $V$, so it has a basis $u_1, \dots, u_k$. Extend it to a basis
+By [](post:linear-algebra-5#proposition-dimension-of-a-subspace), $\ker T$ is finite-dimensional. Let $u_1, \ldots, u_k$ be a basis of $\ker T.$ By [](post:linear-algebra-4#theorem-extension), we can extend it to a basis
 
 $$
-u_1, \dots, u_k, v_1, \dots, v_n
+u_1, \ldots, u_k, \; v_1, \ldots, v_r
 $$
 
-of $V$, so $\dim V = k + n$ and $\dim \ker T = k$. We show that $Tv_1, \dots, Tv_n$ is a basis of $\operatorname{im} T$. This proves both claims, since then $\dim \operatorname{im} T = n$.
+of $V.$ So $\dim \ker T = k$ and $\dim V = k + r.$ We show that $T(v_1), \ldots, T(v_r)$ is a basis of $\operatorname{im} T.$ Then $\dim \operatorname{im} T = r,$ and we are done.
 
-*Spanning.* Every $v \in V$ can be written as $v = \sum_i a_i u_i + \sum_j b_j v_j$. Since $T u_i = 0$,
+*The list spans the image.* By [](#proposition-image-is-a-subspace), the image is spanned by $T(u_1), \ldots, T(u_k), T(v_1), \ldots, T(v_r).$ But $T(u_1) = \ldots = T(u_k) = 0,$ and so we can leave these vectors out.
 
-$$
-Tv = \sum_j b_j\,T v_j.
-$$
-
-So every vector of $\operatorname{im} T$ is a linear combination of $Tv_1, \dots, Tv_n$.
-
-*Independence.* Suppose $\sum_j c_j\,T v_j = 0$. Then $T\big(\sum_j c_j v_j\big) = 0$, so $\sum_j c_j v_j \in \ker T$, and we can write
+*The list is linearly independent.* Let
 
 $$
-\sum_j c_j v_j = \sum_i d_i u_i
+b_1 T(v_1) + \ldots + b_r T(v_r) = 0.
 $$
 
-for some scalars $d_i$. Moving everything to one side gives a linear combination of $u_1, \dots, u_k, v_1, \dots, v_n$ equal to $0$. Since this list is a basis, all the coefficients vanish, and in particular every $c_j = 0$.
+Then $T(b_1 v_1 + \ldots + b_r v_r) = 0,$ and so $b_1 v_1 + \ldots + b_r v_r$ lies in $\ker T.$ Hence there are $a_1, \ldots, a_k \in \mathbb{F}$ with
+
+$$
+\begin{aligned}
+&b_1 v_1 + \ldots + b_r v_r \\
+&\quad = a_1 u_1 + \ldots + a_k u_k.
+\end{aligned}
+$$
+
+If we bring everything to one side, then we have a linear combination of the basis $u_1, \ldots, u_k, v_1, \ldots, v_r$ that is $0.$ So all coefficients are $0,$ and in particular $b_1 = \ldots = b_r = 0.$
 :::
 
-This theorem is also called the **fundamental theorem of linear maps**. Note that $W$ doesn't need to be finite-dimensional.
+This theorem is also called the *fundamental theorem of linear maps*. Look at what it does not say: nothing is assumed about $W.$ The space $W$ may be as large as it likes, even infinite-dimensional. The map cannot make more out of $V$ than what is there.
 
-:::example
-For $D : \mathcal{P}_m(\mathbb{R}) \to \mathcal{P}_m(\mathbb{R})$, the kernel is the constants (dimension $1$) and the image is $\mathcal{P}_{m - 1}(\mathbb{R})$ (dimension $m$). Indeed, $1 + m = m + 1 = \dim \mathcal{P}_m(\mathbb{R})$.
+:::example{#example-quiet-buttons title="Buttons that do nothing"}
+In [](post:linear-algebra-1#example-lamps) each button switches its own lamp and the lamps next to it. Now we take a larger board with $5 \times 5$ lamps. A choice of buttons is a vector in $\mathbb{F}_2^{25},$ and so is a pattern of lamps. The map
+
+$$
+T \colon \mathbb{F}_2^{25} \to \mathbb{F}_2^{25}
+$$
+
+that sends a choice of buttons to the lamps that are on afterwards is linear. (We begin with all lamps off.)
+
+What is its kernel? These are the choices of buttons after which *all lamps are off again*. Do such choices exist, apart from pressing nothing at all? Yes!
 :::
 
-:::remark
-If you know the first isomorphism theorem for groups or modules, rank–nullity is its dimension-count. We will prove in [](post:linear-algebra-10) that $V / \ker T \cong \operatorname{im} T$, and that $\dim V / U = \dim V - \dim U$.
-:::
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={buttonsThatDoNothingStill.src} />
+  <img
+    src={buttonsThatDoNothing.src}
+    alt="On the right, twelve buttons on a board with 25 places are pressed one after the other. On the left, lamps go on and off, and after the last button all of them are off again"
+    width="720"
+    height="318"
+    loading="lazy"
+  />
+</picture>
 
-## Consequences
+*Figure. Twelve buttons that do nothing together.*
 
-:::corollary{title="Maps to smaller spaces are not injective"}
-Suppose $V$ and $W$ are finite-dimensional with $\dim V > \dim W$. Then no linear map $V \to W$ is injective.
+So there are buttons that do nothing together, and somebody who presses them has wasted his time. One can calculate that the kernel has dimension $2,$ and with [](post:linear-algebra-12) this is easy. So by [](#theorem-rank-nullity-theorem),
+
+$$
+\dim \operatorname{im} T = 25 - 2 = 23.
+$$
+
+By [](post:linear-algebra-5#proposition-counting-vectors), the image has $2^{23}$ elements, but there are $2^{25}$ patterns. So only one pattern out of four can be reached! If somebody switches on some lamps at random and asks you to switch them all off, then in three out of four cases this is impossible, no matter how long you try. And if it is possible, then by [](#proposition-same-image) there are exactly four solutions.
+
+## Too Large Or Too Small
+
+With this account, we can say something about a map before we have calculated anything.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={tooSmallOrTooLargeStill.src} />
+  <img
+    src={tooSmallOrTooLarge.src}
+    alt="On the left a cube is pressed flat onto the ground, and three points on top of each other become one. On the right a plane turns inside of a cube, and three points outside of it are never reached"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Too little space, and too much space.*
+
+:::corollary{#corollary-different-dimensions title="Maps between spaces of different size"}
+Let $V$ and $W$ be finite-dimensional.
+
+1. If $\dim V > \dim W,$ then no linear map $V \to W$ is injective.
+2. If $\dim V < \dim W,$ then no linear map $V \to W$ is surjective.
 :::
 
 :::proof
-$\dim \ker T = \dim V - \dim \operatorname{im} T \geq \dim V - \dim W > 0$, so $\ker T \neq \{0\}$.
+Let $T \colon V \to W$ be linear.
+
+1. The image is a subspace of $W,$ and so $\dim \operatorname{im} T \leq \dim W$ by [](post:linear-algebra-5#proposition-dimension-of-a-subspace). With [](#theorem-rank-nullity-theorem) we get
+
+$$
+\begin{aligned}
+\dim \ker T &= \dim V - \dim \operatorname{im} T \\
+&\geq \dim V - \dim W > 0.
+\end{aligned}
+$$
+
+So $\ker T \neq \{0\},$ and by [](#theorem-injective-and-kernel), $T$ is not injective.
+
+2. By [](#theorem-rank-nullity-theorem) we have
+
+$$
+\dim \operatorname{im} T \leq \dim V < \dim W,
+$$
+
+and so $\operatorname{im} T \neq W.$
 :::
 
-:::corollary{title="Maps to larger spaces are not surjective"}
-Suppose $V$ and $W$ are finite-dimensional with $\dim V < \dim W$. Then no linear map $V \to W$ is surjective.
+So there is no way to draw space on a sheet of paper *linearly* without losing something. Every drawing of a cube shows this.
+
+If both spaces are equally large, then something very useful happens.
+
+:::corollary{#corollary-injective-is-equivalent-to-surjective-in-equal-dimensions title="Equal dimensions"}
+Let $V$ and $W$ be finite-dimensional with $\dim V = \dim W,$ and let $T \colon V \to W$ be linear. Then $T$ is injective if and only if $T$ is surjective.
 :::
 
 :::proof
-$\dim \operatorname{im} T = \dim V - \dim \ker T \leq \dim V < \dim W$, so $\operatorname{im} T \neq W$.
+$(\Rightarrow)$ If $T$ is injective, then $\dim \ker T = 0$ by [](#theorem-injective-and-kernel). So by [](#theorem-rank-nullity-theorem), $\dim \operatorname{im} T = \dim V = \dim W.$ By [](post:linear-algebra-5#proposition-dimension-of-a-subspace), $\operatorname{im} T = W.$
+
+$(\Leftarrow)$ If $T$ is surjective, then $\dim \operatorname{im} T = \dim W = \dim V.$ So $\dim \ker T = 0$ by [](#theorem-rank-nullity-theorem), and $T$ is injective by [](#theorem-injective-and-kernel).
 :::
 
-:::corollary{#corollary-injective-is-equivalent-to-surjective-in-equal-dimensions title="Injective is equivalent to surjective in equal dimensions"}
-Suppose $\dim V = \dim W < \infty$. Then $T$ is injective if and only if it is surjective.
-:::
-
-:::proof
-$T$ is injective $\iff \dim \ker T = 0 \iff \dim \operatorname{im} T = \dim V = \dim W \iff \operatorname{im} T = W$. The last step uses that a subspace of $W$ with the same dimension as $W$ is all of $W$ ([](post:linear-algebra-5)).
-:::
-
-[](#corollary-injective-is-equivalent-to-surjective-in-equal-dimensions) is the linear-algebra version of the fact that a map between finite sets of the same size is injective if and only if it is surjective. It fails in infinite dimensions: the forward shift on $\mathbb{F}^\infty$ is injective but not surjective, and the backward shift is surjective but not injective.
+It is the same as with guests and chairs. If there are as many chairs as guests, and nobody has to share a chair, then no chair stays empty, and the other way round. With infinitely many guests this is wrong, and it is also wrong for infinite-dimensional spaces. The two shifts in [](#example-images) are maps from a space to itself, and each of them has only one of the two properties.
 
 ## Linear Equations
 
-Translating the corollaries for maps $\mathbb{F}^n \to \mathbb{F}^m$ gives two classical facts about systems of linear equations. Consider the system
+Let us translate this into the language of equations. A system of $m$ equations with $n$ unknowns
 
 $$
-\sum_{j = 1}^n A_{ij} x_j = b_i, \qquad i = 1, \dots, m,
+\begin{aligned}
+a_{11} x_1 + \ldots + a_{1n} x_n &= b_1, \\
+&\;\;\vdots \\
+a_{m1} x_1 + \ldots + a_{mn} x_n &= b_m
+\end{aligned}
 $$
 
-of $m$ equations in $n$ unknowns. It says $Tx = b$, where $T : \mathbb{F}^n \to \mathbb{F}^m$ is the linear map given by the $A_{ij}$ and $b = (b_1, \dots, b_m)$.
+says that $T_A(x) = b.$ There is a solution if and only if $b$ lies in the image of $T_A,$ and the kernel tells us how many there are.
 
-:::corollary{title="More unknowns than equations"}
-If $n > m$, the homogeneous system ($b = 0$) has a nonzero solution.
+:::corollary{#corollary-linear-equations title="Systems of linear equations"}
+Consider the system $T_A(x) = b$ with $m$ equations and $n$ unknowns.
+
+1. If $n > m,$ then for $b = 0$ there is a solution $x \neq 0.$
+2. If $n < m,$ then there is some $b \in \mathbb{F}^m$ for which there is no solution.
+3. If $n = m,$ then exactly one of the following is true. Either there is exactly one solution for *every* $b \in \mathbb{F}^n,$ or there is a solution $x \neq 0$ for $b = 0.$
 :::
 
 :::proof
-The solutions of the homogeneous system are the kernel of $T$, and $T$ is not injective since $n > m$.
+The first two parts are [](#corollary-different-dimensions) for $T_A \colon \mathbb{F}^n \to \mathbb{F}^m.$
+
+Let $n = m.$ If there is no solution $x \neq 0$ for $b = 0,$ then $T_A$ is injective by [](#theorem-injective-and-kernel), and so it is surjective by [](#corollary-injective-is-equivalent-to-surjective-in-equal-dimensions). Hence there is exactly one solution for every $b.$ If there is a solution $x \neq 0$ for $b = 0,$ then the first case is not true, because for $b = 0$ there are at least two solutions, $0$ and $x.$
 :::
 
-:::corollary{title="More equations than unknowns"}
-If $m > n$, there is some $b \in \mathbb{F}^m$ for which the system has no solution.
+We know the first part already from [](post:linear-algebra-5#theorem-several-equations). The third part is the most surprising one. To know whether *all* the equations $T_A(x) = b$ can be solved, we only have to look at a single one, $T_A(x) = 0.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={alwaysOneOrAllOrNothingStill.src} />
+  <img
+    src={alwaysOneOrAllOrNothing.src}
+    alt="On the left two lines with different directions move, and they always meet in exactly one point. On the right two parallel lines. For a moment they are the same line, and otherwise they never meet"
+    width="720"
+    height="336"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two systems with two equations.*
+
+:::example{#example-two-equations title="Two equations"}
+The system
+
+$$
+\begin{aligned}
+x + 2y &= b_1, \\
+x - y &= b_2
+\end{aligned}
+$$
+
+has only the solution $(0, 0)$ for $b_1 = b_2 = 0,$ because the second equation gives $x = y,$ and then $3x = 0.$ So without any further calculation we know that there is exactly one solution for all $b_1, b_2 \in \mathbb{R}.$ In the plane, these are two lines that meet in one point.
+
+The system
+
+$$
+\begin{aligned}
+x + 2y &= b_1, \\
+2x + 4y &= b_2
+\end{aligned}
+$$
+
+has the solution $(2, -1)$ for $b_1 = b_2 = 0.$ So it does not have exactly one solution for every $b.$ The two lines are parallel. If $b_2 = 2b_1,$ then they are the same line, and there are infinitely many solutions. Otherwise there is none.
+:::
+
+## Existence For Free
+
+[](#corollary-injective-is-equivalent-to-surjective-in-equal-dimensions) has a wonderful use. Often it is hard to *find* a solution, but easy to see that there cannot be two. Then the theorem gives us the solution as a gift.
+
+:::example{#example-interpolation title="Interpolation once more"}
+Let $c_0, \ldots, c_m \in \mathbb{F}$ be different, and let $b_0, \ldots, b_m \in \mathbb{F}.$ We look for a polynomial $p \in \mathcal{P}_m(\mathbb{F})$ with $p(c_i) = b_i$ for all $i.$ In [](post:linear-algebra-4#proposition-interpolation) we had to write down clever polynomials for this. Now we consider the linear map $T \colon \mathcal{P}_m(\mathbb{F}) \to \mathbb{F}^{m+1}$ with
+
+$$
+T(p) = (p(c_0), \ldots, p(c_m)).
+$$
+
+If $T(p) = 0,$ then $p$ has $m + 1$ roots. By [](#example-kernel-of-evaluation), each root splits off a factor, and so a polynomial $p \neq 0$ of degree at most $m$ has at most $m$ roots. So $p = 0.$ Hence $T$ is injective. Both spaces have dimension $m + 1,$ and so $T$ is surjective as well. This says that there is exactly one such polynomial.
+:::
+
+:::example{#example-differential-equation title="A differential equation"}
+Is there a polynomial $p$ with
+
+$$
+\big((x^2 + 5x + 7)p\big)'' = q
+$$
+
+for every given polynomial $q \in \mathcal{P}(\mathbb{R})?$ To find one is tiresome. But let $m \geq 0$ be a number with $q \in \mathcal{P}_m(\mathbb{R}),$ and consider $T(p) = \big((x^2 + 5x + 7)p\big)''$ for $p \in \mathcal{P}_m(\mathbb{R}).$ The product has degree at most $m + 2,$ and after two derivatives it has degree at most $m.$ So $T$ is an operator on $\mathcal{P}_m(\mathbb{R}).$
+
+If $p \neq 0,$ then the product has degree at least $2,$ and its second derivative is not $0.$ So $\ker T = \{0\}.$ Hence $T$ is surjective, and there is exactly one such $p$ in $\mathcal{P}_m(\mathbb{R}).$
+:::
+
+The last application is an old question. You may know the formula
+
+$$
+1 + 2 + \ldots + n = \frac{n(n+1)}{2}.
+$$
+
+Is there also a formula for $1^2 + 2^2 + \ldots + n^2,$ or for the sum of the first $n$ fifth powers? The idea is to look for a polynomial $p$ that climbs exactly by $k^m$ from $k$ to $k + 1.$ Then the sum is only the difference between the last height and the first one.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onlyTheLastHeightAndTheFirstStill.src} />
+  <img
+    src={onlyTheLastHeightAndTheFirst.src}
+    alt="A staircase with the heights p(1) to p(5). The steps have the heights 1, 4, 9 and 16. They are put on top of each other, and together they are p(5) minus p(1)"
+    width="720"
+    height="310"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Why nearly everything cancels.*
+
+:::proposition{#proposition-sums-of-powers title="Sums of powers"}
+For every $m \geq 0$ there is a polynomial $s \in \mathcal{P}_{m+1}(\mathbb{R})$ with
+
+$$
+1^m + 2^m + \ldots + n^m = s(n)
+$$
+
+for all $n \geq 1.$
 :::
 
 :::proof
-The system has a solution exactly when $b \in \operatorname{im} T$, and $T$ is not surjective since $n < m$.
+We consider the map $\Delta \colon \mathcal{P}_{m+1}(\mathbb{R}) \to \mathcal{P}_m(\mathbb{R})$ with
+
+$$
+(\Delta p)(x) = p(x + 1) - p(x).
+$$
+
+If $p$ has the term $a x^{m+1},$ then this term cancels in $p(x + 1) - p(x),$ and so $\Delta p$ really has degree at most $m.$ Clearly $\Delta$ is linear.
+
+*The kernel.* Let $\Delta p = 0.$ Then $p(0) = p(1) = p(2) = \ldots,$ and so the polynomial $p - p(0)$ has infinitely many roots. Hence it is $0,$ and $p$ is constant. Conversely, all constant polynomials lie in the kernel. So $\dim \ker \Delta = 1.$
+
+*The image.* By [](#theorem-rank-nullity-theorem),
+
+$$
+\begin{aligned}
+\dim \operatorname{im} \Delta &= (m + 2) - 1 \\
+&= \dim \mathcal{P}_m(\mathbb{R}).
+\end{aligned}
+$$
+
+So $\Delta$ is surjective by [](post:linear-algebra-5#proposition-dimension-of-a-subspace), and there is a $p$ with $\Delta p = x^m.$
+
+*The sum.* We have $k^m = p(k + 1) - p(k)$ for all $k.$ If we add this up for $k = 1, \ldots, n,$ then nearly everything cancels, and we get
+
+$$
+1^m + \ldots + n^m = p(n + 1) - p(1).
+$$
+
+So $s(x) = p(x + 1) - p(1)$ is the polynomial that we were looking for.
 :::
 
-When a solution does exist, the kernel describes all of them.
-
-![On the left, the kernel of a linear map from the plane to the plane, which is a line, and parallel lines that are the preimages of points; on the right, the image line, with each point coloured like its preimage](./linear-algebra-7-figures/kernel-fibers.svg)
-
-*Figure. The map $T(x, y) = (x + y,\ \tfrac12(x + y))$ collapses the plane onto a line. Its kernel is the line $x + y = 0$. Every other point $w$ of the image has as preimage a line parallel to the kernel, namely a translate of $\ker T$.*
-
-:::proposition{title="Solutions are a translate of the kernel"}
-Let $w \in W$ and suppose $v_0 \in V$ satisfies $Tv_0 = w$. Then
+:::example{#example-sum-of-squares title="The sum of the squares"}
+Now we know that $1^2 + 2^2 + \ldots + n^2 = s(n)$ with a polynomial $s$ of degree at most $3.$ The equation $s(n) - s(n - 1) = n^2$ holds for all $n \geq 2,$ and so it holds for all $x,$ because a polynomial with infinitely many roots is $0.$ For $x = 1$ we get $s(0) = s(1) - 1 = 0.$ So four values are enough:
 
 $$
-\{ v \in V : Tv = w \} = v_0 + \ker T = \{ v_0 + u : u \in \ker T \}.
+\begin{gathered}
+s(0) = 0, \quad s(1) = 1, \\
+s(2) = 5, \quad s(3) = 14.
+\end{gathered}
 $$
+
+By [](#example-interpolation), there is exactly one polynomial in $\mathcal{P}_3(\mathbb{R})$ with these values. And
+
+$$
+s(x) = \frac{x(x + 1)(2x + 1)}{6}
+$$
+
+has them, as one can check easily. So this is the formula, and no induction was needed.
 :::
 
-:::proof
-$Tv = w = Tv_0$ if and only if $T(v - v_0) = 0$, that is, if and only if $v - v_0 \in \ker T$.
-:::
+## Summary
 
-In words: *the general solution is a particular solution plus the general solution of the homogeneous equation.* This is the precise version of what we saw in [](post:linear-algebra-0), where the solutions of $x - y + 2z = 1$ form a plane parallel to the subspace $x - y + 2z = 0$. The same principle governs linear differential equations, where it is often learned first.
+- The kernel of $T$ contains all vectors that are mapped to $0.$ It is a subspace of $V.$
+- The image of $T$ contains all vectors that are reached. It is a subspace of $W,$ and it is spanned by the images of a basis. For a matrix, it is the span of the columns.
+- $T$ is injective if and only if $\ker T = \{0\}.$
+- If $T(p) = w,$ then all vectors with the image $w$ are $p + u$ with $u \in \ker T.$
+- Rank–nullity theorem: $\dim V = \dim \ker T + \dim \operatorname{im} T.$
+- If $\dim V = \dim W < \infty,$ then injective and surjective mean the same. So if there are never two solutions, then there is always one.
 
-## Two Applications
+## Outlook
 
-:::example{title="Lagrange interpolation"}
-Let $c_0, \dots, c_m \in \mathbb{F}$ be distinct, and let $b_0, \dots, b_m \in \mathbb{F}$ be arbitrary. Then there is a unique $p \in \mathcal{P}_m(\mathbb{F})$ with $p(c_i) = b_i$ for all $i$.
-
-To see this, consider
-
-$$
-T : \mathcal{P}_m(\mathbb{F}) \to \mathbb{F}^{m + 1}, \qquad Tp = (p(c_0), \dots, p(c_m)).
-$$
-
-It is linear. Its kernel consists of polynomials of degree at most $m$ with $m + 1$ distinct roots. A nonzero polynomial of degree at most $m$ has at most $m$ roots, so $\ker T = \{0\}$. Both spaces have dimension $m + 1$, so $T$ is also surjective, and hence bijective. That is exactly the claim.
-
-Notice that we proved existence without constructing anything: uniqueness plus a dimension count gave it for free. (The explicit formula, $p = \sum_i b_i \prod_{j \neq i} \frac{x - c_j}{c_i - c_j}$, can be checked directly.)
-:::
-
-:::example{title="A differential equation with polynomial solutions"}
-For every $q \in \mathcal{P}(\mathbb{R})$, there is $p \in \mathcal{P}(\mathbb{R})$ with
-
-$$
-\big( (x^2 + 5x + 7)\,p \big)'' = q.
-$$
-
-Let $m = \deg q$ and define $T : \mathcal{P}_m(\mathbb{R}) \to \mathcal{P}_m(\mathbb{R})$ by $Tp = ((x^2 + 5x + 7)p)''$. Multiplying by a quadratic raises the degree by $2$, and differentiating twice lowers it by $2$, so $T$ does map $\mathcal{P}_m(\mathbb{R})$ to itself. If $Tp = 0$, then $(x^2 + 5x + 7)p$ has degree at most $1$, which forces $p = 0$. So $T$ is injective, hence surjective, and in particular $q \in \operatorname{im} T$.
-:::
-
-## What's Next
-
-In [](post:linear-algebra-8) we attach a **matrix** to a linear map between finite-dimensional spaces, once bases are chosen. We will see that matrix multiplication is exactly composition of linear maps, and prove that $\dim \mathcal{L}(V, W) = \dim V \cdot \dim W$.
+We know now that every linear map between lists is given by a matrix. But what about the derivative on $\mathcal{P}_3(\mathbb{R}),$ or a map from a space of magic squares to another one? In [](post:linear-algebra-8) we choose a basis in each of the two spaces, and then *every* linear map between finite-dimensional spaces becomes a matrix. We will also find out why matrices are multiplied in such a strange way.
 
 ## Exercises
 
-1. Show that there is no linear map $T : \mathbb{R}^5 \to \mathbb{R}^2$ with $\ker T = \{x : x_1 = 3x_2,\ x_3 = x_4 = x_5\}$.
-2. Suppose $T \in \mathcal{L}(\mathbb{F}^4, \mathbb{F}^2)$ and $\ker T = \{x : x_1 = 5x_2,\ x_3 = 7x_4\}$. Show that $T$ is surjective.
-3. Find an operator $T$ on $\mathbb{R}^4$ with $\ker T = \operatorname{im} T$. Show that no such operator exists on $\mathbb{R}^5$.
-4. Find the kernel and image of the difference operator $\Delta : \mathcal{P}_3(\mathbb{R}) \to \mathcal{P}_3(\mathbb{R})$, $(\Delta p)(x) = p(x + 1) - p(x)$, and check rank–nullity.
-5. Let $p$ be a prime. Find the kernel and image of the formal derivative $D : \mathcal{P}_p(\mathbb{F}_p) \to \mathcal{P}_p(\mathbb{F}_p)$, and check rank–nullity. How is this different from $\mathbb{R}$?
-6. Suppose $V$ is finite-dimensional. Show that there is a subspace $U$ of $V$ with $U \cap \ker T = \{0\}$ and $\operatorname{im} T = \{Tu : u \in U\}$.
-7. Suppose $T \in \mathcal{L}(U, V)$ and $S \in \mathcal{L}(V, W)$, with all spaces finite-dimensional. Show that $\operatorname{rank}(ST) \leq \min(\operatorname{rank} S, \operatorname{rank} T)$.
-8. Suppose $T \in \mathcal{L}(\mathcal{P}(\mathbb{R}))$ satisfies $\deg Tp = \deg p - 1$ for every nonconstant $p$. Show that $T$ is surjective.
-9. Suppose $V$ is finite-dimensional and $T \in \mathcal{L}(V, W)$ is surjective. Show that $\dim W \leq \dim V$, and that $\dim \ker T = \dim V - \dim W$.
+:::exercise
+Find the kernel and the image of the reflection, the projection and the shear in [](post:linear-algebra-6#example-maps-of-the-plane), and check the rank–nullity theorem.
+:::
+
+:::exercise
+Find a basis of the kernel and a basis of the image of $T \colon \mathbb{R}^4 \to \mathbb{R}^3$ with
+
+$$
+\begin{aligned}
+&T(x_1, x_2, x_3, x_4) \\
+&\quad = (x_1 + x_2, \, x_3 + x_4, \\
+&\qquad\; x_1 + x_2 + x_3 + x_4).
+\end{aligned}
+$$
+:::
+
+:::exercise
+Show that there is no linear map $T \colon \mathbb{R}^5 \to \mathbb{R}^2$ whose kernel is the set of all $x \in \mathbb{R}^5$ with $x_1 = 3x_2$ and $x_3 = x_4 = x_5.$
+:::
+
+:::exercise
+Let $T \colon \mathbb{F}^4 \to \mathbb{F}^2$ be linear, and assume that its kernel is the set of all $x \in \mathbb{F}^4$ with $x_1 = 5x_2$ and $x_3 = 7x_4.$ Show that $T$ is surjective.
+:::
+
+:::exercise
+Find an operator $T$ on $\mathbb{R}^4$ with $\ker T = \operatorname{im} T.$ Show that there is no such operator on $\mathbb{R}^5.$
+:::
+
+:::exercise
+Let $U$ and $W$ be finite-dimensional subspaces of $V.$ Then $U \times W,$ the set of all pairs $(u, w)$ with $u \in U$ and $w \in W,$ is a vector space of dimension $\dim U + \dim W.$ Use the linear map $T(u, w) = u + w$ to give a new proof of [](post:linear-algebra-5#theorem-dimension-of-a-sum).
+:::
+
+:::exercise
+The trace is a linear map $M_n(\mathbb{F}) \to \mathbb{F}.$ What is the dimension of the space of all $n \times n$ matrices with trace $0?$
+:::
+
+:::exercise
+Let $p$ be a prime number. Find the kernel and the image of the derivative $D \colon \mathcal{P}_p(\mathbb{F}_p) \to \mathcal{P}_p(\mathbb{F}_p),$ and check the rank–nullity theorem. What is different from $\mathbb{R}?$
+:::
+
+:::exercise
+Let $U,$ $V$ and $W$ be finite-dimensional, $T \in \mathcal{L}(U, V)$ and $S \in \mathcal{L}(V, W).$ Show that the rank of $ST$ is not larger than the rank of $S$ and not larger than the rank of $T.$ When does $S$ lose nothing of the image of $T?$
+:::
+
+:::exercise
+Let $V$ be finite-dimensional, and let $T \in \mathcal{L}(V)$ with $T^2 = T.$ Show that $V = \ker T \oplus \operatorname{im} T.$ (*Hint:* write $v = (v - T(v)) + T(v).$) Which maps of the plane have this property?
+:::
+
+:::exercise
+Find a formula for $1^3 + 2^3 + \ldots + n^3$ in the same way as in [](#example-sum-of-squares). Do you see something surprising if you compare it with $1 + 2 + \ldots + n?$
+:::
+
+## References
+
+- <span id="axl24">[Axl24]</span> S. Axler, *Linear Algebra Done Right*, 4th edition, Springer, 2024.
+- <span id="fis19">[FIS19]</span> S. H. Friedberg, A. J. Insel and L. E. Spence, *Linear Algebra*, 5th edition, Pearson, 2019.
