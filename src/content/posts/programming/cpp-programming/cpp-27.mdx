@@ -1,0 +1,656 @@
+---
+title: "C++ Programming - 27"
+subtitle: "Ranges"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-31T18:10:00+02:00
+description: "Ranges in C++: algorithms for whole containers, pipelines of views, and why nothing happens until somebody looks."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import onlyTheHealth from "./cpp-27-figures/only-the-health-moving.svg";
+import onlyTheHealthStill from "./cpp-27-figures/only-the-health.svg";
+import aPipeline from "./cpp-27-figures/a-pipeline-moving.svg";
+import aPipelineStill from "./cpp-27-figures/a-pipeline.svg";
+import nobodyAsksTheLastOne from "./cpp-27-figures/nobody-asks-the-last-one-moving.svg";
+import nobodyAsksTheLastOneStill from "./cpp-27-figures/nobody-asks-the-last-one.svg";
+import likeAZipper from "./cpp-27-figures/like-a-zipper-moving.svg";
+import likeAZipperStill from "./cpp-27-figures/like-a-zipper.svg";
+import allTheNumbers from "./cpp-27-figures/all-the-numbers-moving.svg";
+import allTheNumbersStill from "./cpp-27-figures/all-the-numbers.svg";
+import aViewIsAWindow from "./cpp-27-figures/a-view-is-a-window-moving.svg";
+import aViewIsAWindowStill from "./cpp-27-figures/a-view-is-a-window.svg";
+import aWindowToNothing from "./cpp-27-figures/a-window-to-nothing-moving.svg";
+import aWindowToNothingStill from "./cpp-27-figures/a-window-to-nothing.svg";
+
+## Introduction
+
+At the end of [](post:cpp-26), the heroes wanted something very simple: *take the loot, keep what is valuable, and give me the names*. This is one sentence. But we needed an additional vector, two algorithms, two `std::back_inserter`, and we wrote `begin()` and `end()` again and again.
+
+```cpp
+std::vector<Item> toSell {};
+std::copy_if(loot.begin(), loot.end(), std::back_inserter(toSell), isValuable);
+
+std::vector<std::string> names {};
+std::transform(toSell.begin(), toSell.end(), std::back_inserter(names),
+               [](const Item &item) { return item.name; });
+```
+
+In modern C++, it can look like this:
+
+```cpp
+auto names {loot | std::views::filter(isValuable) | std::views::transform(&Item::name)};
+```
+
+Now the program reads like the sentence. In this article, we see how this works.
+
+## What Is A Range?
+
+A *range* is everything that has a beginning and an end. All our containers are ranges: vectors, maps, sets, arrays and texts. If we can walk through something with a range-based `for` loop, then it is a range.
+
+So far, we have always taken a container apart into two iterators and handed over both of them. This is long, and it can go wrong:
+
+```cpp
+std::sort(gold.begin(), silver.end()); // ⚠️ two different vectors!
+```
+
+The compiler doesn't notice anything, because both iterators have the same type. The program walks out of `gold`, looks for the end of `silver`, and never finds it.
+
+Nearly every algorithm from the last part has a younger brother in `std::ranges`. It takes the whole range, and so this mistake can't happen any more:
+
+```cpp
+std::ranges::sort(gold);
+```
+
+| Before | With ranges |
+|:--|:--|
+| `std::sort(v.begin(), v.end())` | `std::ranges::sort(v)` |
+| `std::find(v.begin(), v.end(), 5)` | `std::ranges::find(v, 5)` |
+| `std::any_of(v.begin(), v.end(), f)` | `std::ranges::any_of(v, f)` |
+| `std::max_element(v.begin(), v.end())` | `std::ranges::max_element(v)` |
+| `std::reverse(v.begin(), v.end())` | `std::ranges::reverse(v)` |
+
+They live in the same header `<algorithm>`. Only `std::accumulate` has no brother with the same name. In C++23, it is called `std::ranges::fold_left`. The starting value comes before the function here, and we always have to say what should happen, for example with `std::plus {}` from the header `<functional>`:
+
+```cpp
+const int total {std::ranges::fold_left(chests, 0, std::plus {})};
+```
+
+### Only The Health, Please
+
+The new algorithms can do something else. Do you remember how we sorted the enemies?
+
+```cpp
+std::sort(enemies.begin(), enemies.end(),
+          [](const Enemy &a, const Enemy &b) { return a.health < b.health; });
+```
+
+What we really want to say is only: *by their health*. And this is all that we have to write now:
+
+```cpp
+std::ranges::sort(enemies, {}, &Enemy::health);
+```
+
+The last argument is called a *projection*. It says what the algorithm should look at. `&Enemy::health` means "the member `health` of an `Enemy`". The `{}` in the middle stands for the usual comparison with `<`. If you want the strongest one first, write `std::ranges::greater {}` in its place.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onlyTheHealthStill.src} />
+  <img
+    src={onlyTheHealth.src}
+    alt="A dragon with 50, a ghost with 12, a troll with 30 and a skeleton with 21 health. A frame shows only the numbers, and then the enemies are sorted by them"
+    width={onlyTheHealth.width}
+    height={onlyTheHealth.height}
+  />
+</picture>
+
+*Figure. The algorithm compares the numbers and moves the enemies.*
+
+Here is a complete example:
+
+```cpp
+#include <algorithm>
+#include <print>
+#include <string>
+#include <vector>
+
+struct Enemy
+{
+    std::string name {};
+    int health {0};
+};
+
+int main()
+{
+    std::vector<Enemy> enemies {{"Dragon", 50}, {"Ghost", 12}, {"Troll", 30}};
+
+    std::ranges::sort(enemies, {}, &Enemy::health);
+    for (const Enemy &enemy : enemies)
+    {
+        std::println("{:<8}{:>3}", enemy.name, enemy.health);
+    }
+
+    const auto it {std::ranges::find(enemies, "Troll", &Enemy::name)};
+    if (it != enemies.end())
+    {
+        std::println("The troll has {} health.", it->health);
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Ghost    12
+Troll    30
+Dragon   50
+The troll has 30 health.
+```
+
+Look at the second call. We search for an enemy *by its name*, and we don't need a lambda for it. A projection can also be a lambda, for example if you want to sort words by their length.
+
+## Pipes
+
+Now we come to the most beautiful part. A *view* is a range that looks at another range and shows it to us in a different way. The views live in the header `<ranges>`, in the namespace `std::views`. We connect them with a vertical line, the *pipe*:
+
+```cpp
+#include <print>
+#include <ranges>
+#include <string>
+#include <vector>
+
+struct Item
+{
+    std::string name {};
+    int price {0};
+};
+
+int main()
+{
+    const std::vector<Item> loot {
+        {"sword", 45},
+        {"boots", 2},
+        {"spoon", 15},
+        {"cup", 120},
+    };
+
+    const auto isValuable {[](const Item &item) { return item.price >= 10; }};
+
+    auto names {loot
+        | std::views::filter(isValuable)
+        | std::views::transform(&Item::name)};
+
+    for (const std::string &name : names)
+    {
+        std::println("{}", name);
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+sword
+spoon
+cup
+```
+
+We read it from left to right:
+
+1. Take the `loot`.
+2. `filter` lets only those things through for which the predicate says yes.
+3. `transform` turns each thing into something else, here into its name.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aPipelineStill.src} />
+  <img
+    src={aPipeline.src}
+    alt="A sword, boots, a spoon and a cup move through a pipe with two stations. The filter throws the cheap boots out, and transform turns the others into their names"
+    width={aPipeline.width}
+    height={aPipeline.height}
+  />
+</picture>
+
+*Figure. Each thing goes through the pipe on its own.*
+
+This is like a stream of water that flows through several pipes. Each step does only one thing, and we can add another one at any place.
+
+If a pipeline gets long, we write each step on its own line, as we did here. It is easy to add one more:
+
+```cpp
+auto names {loot
+    | std::views::filter(isValuable)
+    | std::views::transform(&Item::name)
+    | std::views::take(3)};
+```
+
+## Nothing Happens
+
+Here is a riddle. What does this program print?
+
+```cpp
+#include <print>
+#include <ranges>
+#include <vector>
+
+int main()
+{
+    const std::vector<int> numbers {7, 12, 9, 40, 25, 18};
+
+    auto large {numbers | std::views::filter([](int n)
+    {
+        std::println("Is {} large?", n);
+        return n > 10;
+    }) | std::views::take(2)};
+
+    std::println("The pipeline is ready.");
+
+    for (int n : large)
+    {
+        std::println("  -> {}", n);
+    }
+
+    return 0;
+}
+```
+
+One would expect that it first checks all the numbers. But look:
+
+Output:
+
+```text
+The pipeline is ready.
+Is 7 large?
+Is 12 large?
+  -> 12
+Is 9 large?
+Is 40 large?
+  -> 40
+Is 25 large?
+```
+
+First, *nothing* happens when we build the pipeline. The views only write down what should be done later. The work begins when somebody asks for the result, in our case the loop. We say that views are *lazy*.
+
+Second, not all the numbers go through the first pipe and then all of them through the second one. They come one after the other. The loop asks for a number, the filter looks for the next one, and then it waits again.
+
+And third, nobody ever asks about the 18. After two numbers, `take(2)` says that this is enough. (But why do we see the 25? After the 40, the loop first moves on, as always, and so the filter already looks for the next large number. Only then does `take` say stop.)
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={nobodyAsksTheLastOneStill.src} />
+  <img
+    src={nobodyAsksTheLastOne.src}
+    alt="The numbers 7, 12, 9, 40, 25 and 18. The filter is asked about the first four of them, and 12 and 40 are large. Then it looks at the 25, and the 18 stays pale"
+    width={nobodyAsksTheLastOne.width}
+    height={nobodyAsksTheLastOne.height}
+  />
+</picture>
+
+*Figure. After the second large number, the work is nearly over.*
+
+So being lazy is a good thing here. If you are looking for three large numbers in a list with a million, the program doesn't go through the whole list. It stops soon after it has found them.
+
+## A Few Useful Views
+
+| View | What we see |
+|:--|:--|
+| `filter(f)` | only the elements for which `f` says yes |
+| `transform(f)` | what `f` makes out of each element |
+| `take(n)` | only the first `n` |
+| `drop(n)` | everything except the first `n` |
+| `reverse` | from the back to the front |
+| `keys`, `values` | the keys or the values of a map |
+| `enumerate` | each element together with its index |
+| `zip(a, b)` | two ranges side by side |
+
+`reverse`, `keys`, `values` and `enumerate` need no arguments, and so we write them without brackets, as in `scores | std::views::reverse`.
+
+### Numbers For Our Elements
+
+Since [](post:cpp-8) we have had to choose: a range-based loop without an index, or a loop with an index that is longer. With `enumerate` we get both:
+
+```cpp
+for (const auto &[index, name] : names | std::views::enumerate)
+{
+    std::println("{}. {}", index + 1, name);
+}
+```
+
+### Two Rows At Once
+
+`zip` takes several ranges and walks through all of them at the same time:
+
+```cpp
+#include <print>
+#include <ranges>
+#include <string>
+#include <vector>
+
+int main()
+{
+    const std::vector<std::string> guards {"Ana", "Ben", "Cleo", "Dora"};
+    const std::vector<std::string> rooms {"Tower", "Cellar", "Library", "Garden"};
+
+    for (const auto &[guard, room] : std::views::zip(guards, rooms))
+    {
+        std::println("{:<5} -> {}", guard, room);
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Ana   -> Tower
+Ben   -> Cellar
+Cleo  -> Library
+Dora  -> Garden
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={likeAZipperStill.src} />
+  <img
+    src={likeAZipper.src}
+    alt="Above are the names Ana, Ben, Cleo and Dora, below the rooms Tower, Cellar, Library and Garden. One after the other, a name and a room come together"
+    width={likeAZipper.width}
+    height={likeAZipper.height}
+  />
+</picture>
+
+*Figure. Two rows become one row of pairs.*
+
+If one row is shorter than the other one, `zip` stops at its end.
+
+### All The Numbers In The World
+
+`std::views::iota(1)` gives us the numbers 1, 2, 3, and so on, without an end! This only works because views are lazy. Nobody calculates all of them. We must only make sure that somebody stops, and that there is always a next one to find:
+
+```cpp
+#include <print>
+#include <ranges>
+
+int main()
+{
+    auto numbers {std::views::iota(1)
+        | std::views::filter([](int n) { return n % 3 == 0; })
+        | std::views::take(3)};
+
+    for (int n : numbers)
+    {
+        std::print("{} ", n);
+    }
+    std::println("");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+3 6 9
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={allTheNumbersStill.src} />
+  <img
+    src={allTheNumbers.src}
+    alt="The numbers 1, 2, 3 and so on appear one after the other, and the multiples of 3 are marked. After 9, a barrier closes"
+    width={allTheNumbers.width}
+    height={allTheNumbers.height}
+  />
+</picture>
+
+*Figure. An endless row, and we take three numbers from it.*
+
+With two arguments, `std::views::iota(1, 5)` gives us 1, 2, 3 and 4. As always, the end doesn't belong to it.
+
+## A Window And Not A Copy
+
+A view has no elements of its own. It is a *window* through which we look at the original. So if the original changes, we see it at once:
+
+```cpp
+std::vector<int> scores {10, 20, 30};
+auto doubled {scores | std::views::transform([](int n) { return n * 2; })};
+
+scores[1] = 50;
+
+for (int n : doubled)
+{
+    std::print("{} ", n); // 20 100 60
+}
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aViewIsAWindowStill.src} />
+  <img
+    src={aViewIsAWindow.src}
+    alt="Above is a vector with 10, 20 and 30, below a view that shows the doubled numbers 20, 40 and 60. When 20 becomes 50, the view shows 100"
+    width={aViewIsAWindow.width}
+    height={aViewIsAWindow.height}
+  />
+</picture>
+
+*Figure. The view always shows what is in the vector right now.*
+
+This has a great advantage: views are cheap. It doesn't matter if the vector has ten elements or ten million. Creating a view or copying it costs almost nothing.
+
+But a view can't be used like a vector. We can't add anything to it, and we can't sort what a `filter` gives us. If we need a real container, we make one at the end of the pipeline:
+
+```cpp
+auto names {loot
+    | std::views::filter(isValuable)
+    | std::views::transform(&Item::name)
+    | std::ranges::to<std::vector>()};
+
+std::ranges::sort(names);
+```
+
+`std::ranges::to` pours everything that comes out of the pipeline into a container. Now `names` is an ordinary `std::vector<std::string>`, and it belongs to us.
+
+### A Window To Nothing
+
+If the house is gone, then the window doesn't help any more. So a view must never live longer than its container:
+
+```cpp
+auto findStrong()
+{
+    std::vector<int> health {30, 50, 42, 5};
+    return health | std::views::filter([](int h) { return h > 20; }); // ⚠️ wrong!
+}
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aWindowToNothingStill.src} />
+  <img
+    src={aWindowToNothing.src}
+    alt="A view points into the function findStrong with the numbers 30, 50 and 42. The function returns, the numbers disappear, and a chest with teeth sits in their place"
+    width={aWindowToNothing.width}
+    height={aWindowToNothing.height}
+  />
+</picture>
+
+*Figure. The view has outlived its vector.*
+
+We know this mistake from references, iterators and lambdas, and it is always the same one. Here, too, `std::ranges::to<std::vector>()` helps, because then we return something real.
+
+> ⚠️ A view is for right now. If you want to keep something, put it into a container.
+
+### Don't Make It const
+
+There is one more trap, and it surprises even experienced programmers. In this article, we have always written `auto names` and never `const auto names`. With `const`, a view with a `filter` can't be used in a loop, and the error message is long and not very helpful. The reason is that `filter` remembers the first matching element while we are walking. So it changes, and this is not allowed for something that is `const`.
+
+## Putting Everything Together
+
+Once again, the heroes come home with their loot. This time, there are more things, and the merchant wants a proper list. Compare this program with the one from the last part:
+
+```cpp
+#include <algorithm>
+#include <functional>
+#include <map>
+#include <print>
+#include <ranges>
+#include <string>
+#include <vector>
+
+struct Item
+{
+    std::string name {};
+    std::string kind {};
+    int price {0};
+    bool isCursed {false};
+};
+
+int main()
+{
+    std::vector<Item> loot {
+        {"sword", "weapon", 45},
+        {"golden cup", "treasure", 120},
+        {"black ring", "treasure", 300, true},
+        {"old boots", "clothes", 2},
+        {"silver spoon", "treasure", 15},
+        {"dagger", "weapon", 20},
+        {"warm cloak", "clothes", 18},
+    };
+
+    std::erase_if(loot, &Item::isCursed);
+
+    // The three most expensive things
+    std::ranges::sort(loot, std::ranges::greater {}, &Item::price);
+    std::println("The best three:");
+    for (const auto &[index, item] : loot | std::views::take(3) | std::views::enumerate)
+    {
+        std::println("  {}. {:<12}{:>4}", index + 1, item.name, item.price);
+    }
+
+    // How much do we get for each kind?
+    std::map<std::string, int> sums {};
+    for (const Item &item : loot)
+    {
+        sums[item.kind] += item.price;
+    }
+    for (const auto &[kind, sum] : sums)
+    {
+        std::println("{:<9}{:>4}", kind, sum);
+    }
+    auto values {sums | std::views::values};
+    const int total {std::ranges::fold_left(values, 0, std::plus {})};
+    std::println("{:<9}{:>4}", "total", total);
+
+    // The valuable things in alphabetical order
+    auto names {loot
+        | std::views::filter([](const Item &item) { return item.price >= 10; })
+        | std::views::transform(&Item::name)
+        | std::ranges::to<std::vector>()};
+    std::ranges::sort(names);
+
+    std::print("For the merchant: {}", names.front());
+    for (const std::string &name : names | std::views::drop(1))
+    {
+        std::print(", {}", name);
+    }
+    std::println("");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+The best three:
+  1. golden cup   120
+  2. sword         45
+  3. dagger        20
+clothes    20
+treasure  135
+weapon     65
+total     220
+For the merchant: dagger, golden cup, silver spoon, sword, warm cloak
+```
+
+- `std::erase_if` doesn't have a projection, but it can use `&Item::isCursed` as a predicate: this member already says yes or no.
+- For the sums, we wrote an ordinary loop. It is short and clear, and no view would make it better.
+- `drop(1)` solves an old problem in an elegant way: the comma stands *between* the names. So we print the first one alone, and all the others with a comma in front of them.
+
+## A Few Things To Remember
+
+- Use `std::ranges::sort(v)` and its brothers for whole containers.
+- With a projection like `&Enemy::health`, you often don't need a lambda.
+- A view is lazy. It works only when somebody looks.
+- A view doesn't own anything. Don't return it from a function, and don't store it for later.
+- After you have inserted or erased something in the original, build the view again.
+- If you need a real container, end with `std::ranges::to<std::vector>()`.
+- Don't write `const` in front of a view with a `filter`.
+
+## Summary
+
+In this article, we learned how to work with whole ranges:
+
+- A range is everything with a beginning and an end.
+- The algorithms in `std::ranges` take a whole container, and a projection says what they should look at.
+- With `|` we connect views to a pipeline, and we read it from left to right.
+- Views do their work one element at a time, and only if somebody asks for it.
+- `filter`, `transform`, `take`, `drop`, `enumerate` and `zip` are the most important ones.
+- A view is a window, and `std::ranges::to` turns it into a container.
+
+## Outlook
+
+For two chapters, one question has been waiting for an answer. `std::vector<int>`, `std::vector<std::string>`, `std::vector<Enemy>`: how can one vector contain everything? And how can `std::ranges::sort` sort things that nobody knew when it was written? The answer is a kind of stencil for functions and classes. In the next part, we write our own *templates*, and with them, we finish the chapter about the standard library.
+
+## Exercises
+
+:::exercise
+Rewrite these lines with `std::ranges`:
+
+```cpp
+std::reverse(words.begin(), words.end());
+const auto count {std::count_if(rolls.begin(), rolls.end(),
+                                [](int r) { return r == 20; })};
+std::sort(items.begin(), items.end(),
+          [](const Item &a, const Item &b) { return a.price > b.price; });
+```
+:::
+
+:::exercise
+Print the first five square numbers that are larger than 200. Use `iota`, `transform`, `filter` and `take`. Does the order of the steps matter?
+:::
+
+:::exercise
+What happens if you leave out `take` in our program with the multiples of 3? Think first, and then try it. (You can stop a program with Ctrl and C.)
+:::
+
+:::exercise
+A `std::map<std::string, int>` contains the points of the players. Print the names of all players with more than 1000 points, first with `filter` and `keys`, and then sorted by their points.
+:::
+
+:::exercise
+Put a `std::println` into the lambda of a `filter` and into the lambda of a `transform` behind it. In which order do the messages appear? Draw the way of a single element.
+:::
+
+:::exercise
+Two adventurers compare their backpacks. Use `std::views::zip` to find out at how many places both have the same thing.
+:::
+
+:::exercise
+Is a year a leap year? Write a pipeline that gives you the next five leap years after a year that the user types in.
+:::
+
+:::exercise
+Look at this function. What is wrong with it, and what are two ways to repair it?
+
+```cpp
+auto shortNames(const std::vector<std::string> names)
+{
+    return names
+        | std::views::filter([](const std::string &n) { return n.size() < 5; });
+}
+```
+:::
