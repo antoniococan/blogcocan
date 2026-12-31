@@ -1,0 +1,467 @@
+---
+title: "Classical Mechanics - 4"
+subtitle: "The Third Law"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-31T16:20:00+02:00
+description: "Action and reaction: why anything moves at all, and how a rocket can fly in empty space."
+tags:
+  - physics
+  - classical-mechanics
+featured: false
+draft: false
+---
+
+import onePushesBothMove from "./classical-mechanics-4-figures/one-pushes-both-move-moving.svg";
+import onePushesBothMoveStill from "./classical-mechanics-4-figures/one-pushes-both-move.svg";
+import aMagnetAndIronOnTheWater from "./classical-mechanics-4-figures/a-magnet-and-iron-on-the-water-moving.svg";
+import aMagnetAndIronOnTheWaterStill from "./classical-mechanics-4-figures/a-magnet-and-iron-on-the-water.svg";
+import twoPairsOfForces from "./classical-mechanics-4-figures/two-pairs-of-forces-moving.svg";
+import twoPairsOfForcesStill from "./classical-mechanics-4-figures/two-pairs-of-forces.svg";
+import pullingASledge from "./classical-mechanics-4-figures/pulling-a-sledge-moving.svg";
+import pullingASledgeStill from "./classical-mechanics-4-figures/pulling-a-sledge.svg";
+import innerForcesCancel from "./classical-mechanics-4-figures/inner-forces-cancel-moving.svg";
+import innerForcesCancelStill from "./classical-mechanics-4-figures/inner-forces-cancel.svg";
+import aRocketForBeginners from "./classical-mechanics-4-figures/a-rocket-for-beginners-moving.svg";
+import aRocketForBeginnersStill from "./classical-mechanics-4-figures/a-rocket-for-beginners.svg";
+import theLastDropsCountMost from "./classical-mechanics-4-figures/the-last-drops-count-most-moving.svg";
+import theLastDropsCountMostStill from "./classical-mechanics-4-figures/the-last-drops-count-most.svg";
+import twoBodiesOnOneRope from "./classical-mechanics-4-figures/two-bodies-on-one-rope-moving.svg";
+import twoBodiesOnOneRopeStill from "./classical-mechanics-4-figures/two-bodies-on-one-rope.svg";
+
+## Introduction
+
+Stand on ice with skates and push your friend. He glides away, but so do you, in the opposite direction. You have not pushed yourself. So who has pushed you?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onePushesBothMoveStill.src} />
+  <img
+    src={onePushesBothMove.src}
+    alt="Two pairs of skaters push each other. In the first pair both have the same mass and glide away with the same speed. In the second pair the heavier one is slower"
+    width="720"
+    height="286"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two skaters with equal masses, and two with different masses.*
+
+The answer is: your friend. Nobody can push without being pushed. This is the third law of Newton. It is short and easy to remember, and it is probably the law that is misunderstood most often. In this post we do the following:
+
+- We state the third law, and we learn to find the partner of a force.
+- We answer an old question: if every force has an opposite one, why does anything move at all?
+- We show that the inner forces of a system always cancel.
+- We find out how a rocket can fly in empty space, where there is nothing to push against, and we calculate how fast it becomes.
+- We look at ropes and pulleys.
+
+This is Section 1.5 of [[Tay05]](#tay05), and the rocket is in Section 3.2. The observer is always inertial, see [](post:classical-mechanics-2#definition-inertial-observer).
+
+## Action and Reaction
+
+When two people push each other, we can feel it. But what about a magnet and a piece of iron? It looks as if only the magnet pulls, and the iron is pulled. Newton wanted to know this.
+
+:::experiment{#experiment-magnet-and-iron title="A magnet and a piece of iron, 1687"}
+Newton put a magnet and a piece of iron into two small vessels and let them float next to each other on still water. They pulled each other equally strongly. When they had touched, each one held the other one, and in the end both stayed at rest.
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aMagnetAndIronOnTheWaterStill.src} />
+  <img
+    src={aMagnetAndIronOnTheWater.src}
+    alt="A magnet and a piece of iron float on the water in two small boats. They move towards each other, touch and then stay at rest"
+    width="720"
+    height="242"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The experiment of Newton.*
+
+Why is this interesting? Imagine that the magnet pulled the iron more strongly than the iron pulled the magnet. After they have touched, they are like one body. Then the two forces on this body would not cancel, and the two boats would start to swim across the lake, faster and faster, all by themselves. Nobody has ever seen this.
+
+:::law{#law-third-law title="The third law of Newton"}
+If a body $A$ acts on a body $B$ with the force $F,$ then at the same time $B$ acts on $A$ with the force $-F.$
+:::
+
+Both forces have the same size and opposite directions. They are often called *action* and *reaction*. But this is a little misleading. It sounds as if one came first and the other one were an answer. In fact, both are there at the same time, and nobody can say which one is the "real" one. A force is always something *between two bodies*.
+
+The partner of a force is easy to find. We only have to say the sentence *A pulls B* and then exchange the two names.
+
+| Force | Its partner |
+|---|---|
+| I push the wall. | The wall pushes me. |
+| The Earth pulls the apple. | The apple pulls the Earth. |
+| The foot pushes the ground backwards. | The ground pushes the foot forwards. |
+
+:::example{#example-book title="A book on a table"}
+A book lies on a table. The Earth pulls it down with its weight, and the table pushes it up. These two forces are equal and opposite. Are they partners? No! Both act on the *same* body. The partner of "the table pushes the book up" is "the book pushes the table down". And the partner of "the Earth pulls the book down" is "the book pulls the Earth up".
+
+So why are weight and push equal here? This follows from the *second* law: the book rests, and so the sum of all forces on it is $0.$ In an elevator that starts to move, they are not equal, as we have seen in [](post:classical-mechanics-3#example-elevator).
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoPairsOfForcesStill.src} />
+  <img
+    src={twoPairsOfForces.src}
+    alt="On the left a book on a table with an arrow up on the book and an arrow down on the table. On the right a book above the Earth with an arrow down on the book and an arrow up on the Earth"
+    width="720"
+    height="280"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two pairs of partners. In each pair, the arrows have the same length.*
+
+:::example{#example-earth-moves title="Does the Earth fall to the apple?"}
+Yes, it does. An apple with a mass of $0.1$ kilograms is pulled down with about $1 \, \mathrm{N},$ and it pulls the Earth up with $1 \, \mathrm{N}.$ But the mass of the Earth is about $6 \cdot 10^{24}$ kilograms. By the second law, its acceleration is
+
+$$
+\frac{1}{6 \cdot 10^{24}} \approx 1.7 \cdot 10^{-25} \, \mathrm{m}/\mathrm{s}^2.
+$$
+
+The forces are equal, but the effects are not.
+:::
+
+## Why Does Anything Move?
+
+Here is an old puzzle. You want to pull a sledge. By the third law, the sledge pulls you back with exactly the same force. So the two forces cancel, and nothing will ever move. Where is the mistake?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={pullingASledgeStill.src} />
+  <img
+    src={pullingASledge.src}
+    alt="A person pulls a sledge with a rope. Two equal arrows show the pulls of the rope, and a longer arrow shows how the ground pushes the feet forwards"
+    width="720"
+    height="276"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The push of the ground makes the difference.*
+
+The two forces act on *different* bodies. To find out how the sledge moves, we have to look only at the forces *on the sledge*. The rope pulls it forwards, and the snow holds it back a little. If the pull is stronger, then the sledge starts to move. The force with which the sledge pulls *you* does not appear in this calculation.
+
+And why do you move? The sledge pulls you back. But your feet push the ground backwards, and so the ground pushes you forwards. If this push is larger than the pull of the sledge, then you start to move, too. On smooth ice, your feet cannot push the ground, and then you do not get anywhere, no matter how strong you are.
+
+So the rule is: **partners never cancel in the equation of one body, because they never act on the same body.**
+
+## Inner Forces Cancel
+
+But there is a situation where the partners do cancel. This happens if we look at both bodies together.
+
+Let us take $n$ bodies with masses $m_1, \ldots, m_n$ and positions $x_1(t), \ldots, x_n(t).$ (Here $x_i$ is a vector in $\mathbb{R}^3,$ and not a coordinate.) They act on each other, and other bodies may act on them from outside.
+
+:::theorem{#theorem-inner-forces title="Inner forces cancel"}
+Let $G_i$ be the sum of all forces on the body $i$ that come from outside of the system. Then
+
+$$
+\begin{aligned}
+&m_1 x_1'' + \ldots + m_n x_n'' \\
+&\quad = G_1 + \ldots + G_n.
+\end{aligned}
+$$
+:::
+
+:::proof
+For $i \neq j,$ let $F_{ij}$ be the force with which the body $j$ acts on the body $i.$ By [](post:classical-mechanics-3#law-second-law),
+
+$$
+m_i x_i'' = G_i + \sum_{j \neq i} F_{ij}
+$$
+
+for every $i.$ We add these $n$ equations. On the right-hand side, we get $G_1 + \ldots + G_n$ and the sum of all $F_{ij}$ with $i \neq j.$ In this sum, we put together $F_{ij}$ and $F_{ji}.$ By [](#law-third-law), $F_{ij} + F_{ji} = 0.$ So this sum is $0.$
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={innerForcesCancelStill.src} />
+  <img
+    src={innerForcesCancel.src}
+    alt="Three bodies pull each other. For each pair there are two arrows of the same colour and length in opposite directions"
+    width="720"
+    height="292"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Three bodies and three pairs of forces.*
+
+This theorem is the reason why nobody can pull himself out of a swamp by his own hair. Your hand pulls your hair up, and your hair pulls your hand down, and for you as a whole nothing has happened.
+
+:::corollary{#corollary-no-outer-forces title="No forces from outside"}
+If no forces act on the system from outside, then
+
+$$
+m_1 x_1' + \ldots + m_n x_n'
+$$
+
+is constant.
+:::
+
+:::proof
+By [](#theorem-inner-forces), the derivative of this function is $0.$
+:::
+
+This quantity, the sum of mass times velocity, does not change, whatever the bodies do with each other. It is so important that it will get a name and its own post in Chapter II. Here we use it to understand skaters and rockets.
+
+:::example{#example-skaters title="Two skaters"}
+Two skaters with the masses $m_1$ and $m_2$ rest on smooth ice. One of them pushes the other one. Before the push, the sum in [](#corollary-no-outer-forces) is $0.$ (Their weights and the pushes of the ice cancel.) So after the push, their velocities $v_1$ and $v_2$ satisfy
+
+$$
+m_1 v_1 + m_2 v_2 = 0, \quad v_1 = -\frac{m_2}{m_1} v_2.
+$$
+
+They move in opposite directions. If the second one has three times the mass, then he gets a third of the speed. It does not matter who has pushed, and how.
+:::
+
+## A Rocket for Beginners
+
+You sit on a cart that can roll without friction, and you have a heap of stones. There is nothing to push against. Can you start to move? Of course: throw a stone backwards! You push the stone, and the stone pushes you.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aRocketForBeginnersStill.src} />
+  <img
+    src={aRocketForBeginners.src}
+    alt="A person on a cart throws five stones to the left, one after the other. After each stone the cart rolls faster to the right"
+    width="720"
+    height="260"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Throwing stones instead of gas.*
+
+:::proposition{#proposition-one-stone title="One stone"}
+A cart moves without forces from outside along a line with the velocity $v.$ Together with everything on it, it has the mass $M.$ Somebody on the cart throws a stone of mass $s < M$ backwards, such that afterwards, the stone moves away from the cart with the speed $u.$ Then the new velocity of the cart is
+
+$$
+v + \frac{s}{M} u.
+$$
+:::
+
+:::proof
+Let $w$ be the new velocity of the cart. The cart now has the mass $M - s,$ and the stone has the velocity $w - u.$ By [](#corollary-no-outer-forces),
+
+$$
+\begin{aligned}
+Mv &= (M - s)w + s(w - u) \\
+&= Mw - su.
+\end{aligned}
+$$
+
+So $w = v + \frac{s}{M} u.$
+:::
+
+Look at the fraction $\frac{s}{M}.$ When you throw the second stone, then the cart is already lighter, because the first stone is gone. So the second stone gives you a little more speed than the first one, and the last one helps the most.
+
+A rocket does exactly the same. Its stones are the molecules of hot gas that leave the engine at the back. They do not have to push against the air or the ground. The rocket pushes the gas, and the gas pushes the rocket. In empty space, this even works better, because there is no air in the way.
+
+This was not clear to everybody. In 1920, an article in the New York Times laughed at the rocket pioneer Robert Goddard. It claimed that a rocket cannot work in a vacuum, because there is nothing to push against. On 17 July 1969, when three astronauts were on their way to the Moon, the newspaper printed a correction.
+
+## How Fast Does a Rocket Become?
+
+A real rocket throws out gas all the time. So its mass $m(t)$ is a function that becomes smaller and smaller.
+
+:::theorem{#theorem-rocket title="The rocket equation"}
+A rocket flies along a line, and no forces act on it from outside. Let $m(t) > 0$ be its mass together with the remaining fuel, a continuously differentiable function. The gas leaves the rocket backwards, always with the same speed $u$ for an observer on the rocket. Then the velocity $v(t)$ of the rocket satisfies
+
+$$
+m v' = -u m'
+$$
+
+and
+
+$$
+v(t) = v(0) + u \ln\left(\frac{m(0)}{m(t)}\right).
+$$
+:::
+
+:::proof
+The gas that leaves the rocket at the time $s$ has the velocity $v(s) - u,$ and it keeps it. Between $s$ and $s + ds,$ the rocket loses the mass $-m'(s) \, ds.$ So by [](#corollary-no-outer-forces), applied to the rocket and all its gas, the function
+
+$$
+\begin{aligned}
+&m(t)v(t) \\
+&\quad + \int_0^t (-m'(s))(v(s) - u) \, ds
+\end{aligned}
+$$
+
+is constant. Its derivative is
+
+$$
+\begin{aligned}
+0 &= m'v + mv' - m'(v - u) \\
+&= mv' + um'.
+\end{aligned}
+$$
+
+This is the first equation. We divide by $m$ and get $v' = -u \frac{m'}{m} = -u (\ln m)'.$ So $v + u \ln m$ is constant, and
+
+$$
+v(t) + u \ln m(t) = v(0) + u \ln m(0).
+$$
+
+This is the second equation.
+:::
+
+The formula was published by Konstantin Tsiolkovsky in 1903, more than fifty years before the first satellite. The product $-um'$ is called the *thrust*. It is large if the gas is fast and if a lot of it leaves the rocket in each second.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theLastDropsCountMostStill.src} />
+  <img
+    src={theLastDropsCountMost.src}
+    alt="A rocket burns its fuel, and an arrow shows how its velocity grows. A graph shows the velocity against the burnt fuel, and it becomes steeper and steeper"
+    width="720"
+    height="310"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. At the end, the rocket is light, and every drop helps more.*
+
+The formula does not tell us when or how quickly the fuel is burnt. Only two things matter: the speed $u$ of the gas, and the ratio of the masses at the beginning and at the end. And there is a logarithm, and this is bad news.
+
+:::example{#example-into-orbit title="The way to space"}
+To stay in space close to the Earth, a satellite needs about $8$ kilometres per second. A rocket needs even more, about $9.4,$ because gravity and air hold it back on its way up. The best usual fuel is hydrogen with oxygen, and its gas has a speed of about $u = 4.4$ kilometres per second. By [](#theorem-rocket), we need
+
+$$
+\frac{m(0)}{m(t)} = e^{9.4 / 4.4} \approx 8.5.
+$$
+
+So almost $90$ percent of the rocket must be fuel, and only the small rest is left for the tanks, the engines and the astronauts. For a gas with $u = 3,$ the ratio is already $e^{9.4/3} \approx 23.$
+
+This is why large rockets have several *stages*. When the first tank is empty, then the rocket throws it away, together with its engines. So it does not have to accelerate this dead mass any more.
+:::
+
+## Ropes and Pulleys
+
+The third law also helps us with things that are tied together. What does a rope do? If I pull at one end, then something at the other end is pulled. Is it the same force?
+
+:::proposition{#proposition-rope title="Light ropes"}
+A straight rope with mass $m$ is pulled at one end with the force $S_1$ and at the other end with the force $S_2$ in the opposite direction. If $a$ is its acceleration in the direction of $S_1,$ then
+
+$$
+S_1 - S_2 = ma.
+$$
+
+So if the mass of the rope is so small that we can ignore it, then both forces are equal.
+:::
+
+:::proof
+This is the second law for the rope. For $m = 0$ we get $S_1 = S_2.$
+:::
+
+The common size of the two forces is called the *tension* of the rope. By the third law, the rope pulls with this force at the bodies on both ends. If the rope runs over a light pulley that turns without friction, then this is still true, and only the direction changes. (We will prove this in Chapter IV.)
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoBodiesOnOneRopeStill.src} />
+  <img
+    src={twoBodiesOnOneRope.src}
+    alt="A light and a heavy body hang on a rope over a pulley. The heavy one goes down, the light one goes up. The rope pulls both with arrows of the same length"
+    width="720"
+    height="310"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Brown is the pull of the rope, and grey is the weight.*
+
+:::example{#example-atwood title="Two bodies on one rope"}
+Two bodies with masses $m_1 < m_2$ hang on a light rope that runs over a light pulley. How do they move? Let $S$ be the tension, and let $a$ be the acceleration of the first body upwards. The rope does not become longer, and so the second body has the acceleration $a$ downwards. The second law for each body says
+
+$$
+\begin{aligned}
+m_1 a &= S - m_1 g, \\
+m_2 a &= m_2 g - S.
+\end{aligned}
+$$
+
+We add both equations, and the unknown tension disappears:
+
+$$
+a = \frac{m_2 - m_1}{m_1 + m_2} \, g.
+$$
+
+If we put this into the first equation, then we get
+
+$$
+S = \frac{2 m_1 m_2}{m_1 + m_2} \, g.
+$$
+
+For equal masses, we have $a = 0.$ If they are almost equal, then $a$ is very small, and we can measure $g$ with a simple clock. George Atwood built such a machine in the 18th century for exactly this reason.
+:::
+
+Compare this with the four steps from the last post. We have looked at each body *separately* and written down only the forces on it. The third law then told us that the same number $S$ appears in both equations.
+
+## How Well Do We Know This?
+
+In the experiment with the magnet, Newton would have seen that something is wrong because the boats start to swim by themselves. Today, we can do the same test with a much larger boat: the Moon.
+
+:::experiment{#experiment-moon-third-law title="The Moon does not push itself, 2023"}
+The Moon contains a lot of iron and aluminium, but they are not distributed evenly. If iron pulled aluminium more strongly than aluminium pulls iron, then the Moon would accelerate itself. Since 1969, we measure its distance with laser light, and nothing of this kind has been seen. So the two pulls are equal up to about $4$ parts in $10^{14}.$
+:::
+
+This is described in [[Sin23]](#sin23). So for gravity, the third law has been tested very well.
+
+But it also has its limits. The law says that both forces are opposite *at the same time*, even if the two bodies are far away from each other. How can the Moon know in this very moment where the Earth is? In electricity and magnetism, one finds that every effect needs some time to travel, and then the forces between two moving charges are not always exactly opposite. What remains true in all known theories is the conclusion in [](#corollary-no-outer-forces), if we also count what is on its way between the bodies. For the bodies in this series, the third law is completely sufficient.
+
+## Summary
+
+- Forces always come in pairs. If $A$ acts on $B$ with the force $F,$ then $B$ acts on $A$ with the force $-F.$
+- The two partners act on different bodies. So they never cancel in the equation of one body.
+- If we add up the equations of all bodies in a system, then the inner forces cancel, and only the forces from outside remain.
+- A rocket pushes its gas backwards, and the gas pushes the rocket forwards. Its velocity grows by $u \ln \frac{m(0)}{m(t)}.$
+- A light rope pulls at both ends with the same force.
+
+## Outlook
+
+Now we have all three laws of Newton. So far, we have always assumed that roads are smooth and that there is no air. This is good for understanding the laws, but it is not our world. Why does a book stop on the table? Why does a raindrop not hit us like a bullet? In the next post we look at friction and air resistance, and with this, the first chapter is complete.
+
+## Exercises
+
+:::exercise
+Find the partner of each force: a tennis racket hits a ball; the Sun pulls the Earth; a swimmer pushes the water backwards; the air pushes a sail.
+:::
+
+:::exercise
+A small car and a heavy truck crash into each other. Which of them feels the larger force? Which of them has the larger acceleration? Why is the crash more dangerous for the people in the car?
+:::
+
+:::exercise
+Two people pull at the two ends of a rope, each with $300 \, \mathrm{N}.$ What does a scale in the middle of the rope show? What does it show if one end is tied to a tree and one person pulls with $300 \, \mathrm{N}?$
+:::
+
+:::exercise
+Three blocks with the masses $m_1, m_2, m_3$ stand next to each other on smooth ice, and we push the first one with the force $F.$ Find the acceleration, and find the force with which the second block pushes the third one.
+:::
+
+:::exercise
+A person with a mass of $70$ kilograms stands at one end of a boat with a mass of $140$ kilograms, and the boat rests on still water. He walks $3$ metres to the other end. How far does the boat move? (Ignore the resistance of the water.)
+:::
+
+:::exercise
+You stand on a cart with $100$ kilograms in total, including $20$ stones of $1$ kilogram. You throw them backwards, one after the other, each with $10 \, \mathrm{m}/\mathrm{s}$ relative to the cart. Write your final speed as a sum. Compare it with the speed that you get if you throw all of them at once, and with the formula in [](#theorem-rocket).
+:::
+
+:::exercise
+Which part of its total mass must a rocket burn so that it becomes as fast as its own gas? How much more does it need to become twice as fast as its gas?
+:::
+
+:::exercise
+A rocket flies straight up, and its weight acts on it, too. Show that $mv' = -um' - mg,$ and conclude that $v(t) = v(0) + u \ln \frac{m(0)}{m(t)} - gt.$ Is it better to burn the fuel quickly or slowly?
+:::
+
+:::exercise
+A rocket has two stages. Each stage has $10$ tons of fuel and $1$ ton of tank and engine, and on top there is a satellite of $1$ ton. The speed of the gas is $u.$ Compare the final velocity with that of a rocket that has $20$ tons of fuel and throws away its $2$ tons of tanks and engines only at the end.
+:::
+
+:::exercise
+In [](#example-atwood), with which force does the rope pull at the pulley? Compare it with the weight of both bodies together, and explain the difference.
+:::
+
+:::exercise
+You sit on a chair that hangs on a rope. The rope runs over a pulley on the ceiling and back to your hands. With which force do you have to pull to lift yourself up? Why does this not contradict [](#theorem-inner-forces)?
+:::
+
+## References
+
+- <span id="sin23">[Sin23]</span> V. V. Singh, J. Müller, L. Biskupek, E. Hackmann and C. Lämmerzahl, *Equivalence of Active and Passive Gravitational Mass Tested with Lunar Laser Ranging*, Physical Review Letters 131, 021401, 2023.
+- <span id="tay05">[Tay05]</span> J. R. Taylor, *Classical Mechanics*, University Science Books, 2005.
