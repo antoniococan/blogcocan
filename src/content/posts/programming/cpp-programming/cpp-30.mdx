@@ -117,6 +117,16 @@ Look at the output. "Good night!" was never printed. As soon as something is thr
 
 We catch the exception as `const ... &`. As always, this avoids a copy. For exceptions there is a second reason: if we caught them by value, they could be *sliced*, as in [](post:cpp-21).
 
+### A Way Out Only For Bad News
+
+Every program has a second way to the console, only for errors. It is called `stderr`, and we write its name in front of the text. We need the header `<cstdio>` for it:
+
+```cpp
+std::println(stderr, "Problem: {}", error.what());
+```
+
+On the screen, we don't see any difference. But if somebody writes the output into a file with `./main > story.txt`, then the story goes into the file, and the errors still appear on the screen. In programs with `std::cout`, you will see `std::cerr` for the same thing.
+
 ### From Floor To Floor
 
 The place where a problem appears is often not the place where we can solve it. The function that reads a number has no idea if it should ask again, load an old game, or give up.

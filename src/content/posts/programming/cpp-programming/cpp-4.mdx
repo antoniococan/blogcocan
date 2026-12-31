@@ -3,7 +3,7 @@ title: "C++ Programming - 4"
 subtitle: "Operators"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-08T21:51:00+02:00
-modDatetime: 2026-12-31T21:23:00+02:00
+modDatetime: 2026-12-31T22:22:00+02:00
 description: "Introducing operators and arithmetic expressions in modern C++."
 tags:
   - programming
@@ -113,6 +113,8 @@ double result {static_cast<double>(a) / b};
 ```
 
 Now the result is `3.3333333333333335`. The expression `static_cast<double>(a)` means "the value of `a` as a `double`". The variable `a` itself doesn't change. The name is long on purpose: everybody should see that we convert something here.
+
+In older programs you will see a shorter way, `(double)a / b`, with the type in parentheses. It comes from the language C and gives the same result here. But it is easy to overlook, and it also converts things that don't fit together at all, without a warning. So we always write `static_cast`.
 
 If all our values are decimal numbers anyway, then the best solution is simpler: we make them `double` from the beginning.
 
@@ -408,6 +410,7 @@ In this article, we learned how to calculate in C++:
 
 - The arithmetic operators are `+`, `-`, `*`, `/` and `%`.
 - If we divide two integers, the result is an integer. To keep the fraction, we convert one of them with `static_cast<double>`.
+- We write `static_cast` and not the old form `(double)a`.
 - `%` gives us the remainder, for example to find out whether a number is even.
 - For powers and roots, there are `std::pow` and `std::sqrt` in the header `<cmath>`.
 - `*`, `/` and `%` come before `+` and `-`, and parentheses change the grouping.

@@ -11,6 +11,8 @@ featured: false
 draft: false
 ---
 
+import twoLooksAtTheClock from "./cpp-29-figures/two-looks-at-the-clock-moving.svg";
+import twoLooksAtTheClockStill from "./cpp-29-figures/two-looks-at-the-clock.svg";
 import oneRecipeForEverybody from "./cpp-29-figures/one-recipe-for-everybody-moving.svg";
 import oneRecipeForEverybodyStill from "./cpp-29-figures/one-recipe-for-everybody.svg";
 import firstPrepareThenBuild from "./cpp-29-figures/first-prepare-then-build-moving.svg";
@@ -273,6 +275,52 @@ How large is the difference? At the end of this article, we play a million battl
 
 (In Visual Studio and Xcode, it's a little different. There, one folder contains both, and we choose when we build: `cmake --build build --config Release`.)
 
+### Measuring With A Clock
+
+How do we measure something like this? The header `<chrono>` has clocks for it. We look at the clock before and after the work, and the difference is the time that has gone by:
+
+```cpp
+#include <algorithm>
+#include <chrono>
+#include <print>
+#include <vector>
+
+int main()
+{
+    std::vector<int> numbers {};
+    for (int i {5'000'000}; i > 0; --i)
+    {
+        numbers.push_back(i);
+    }
+
+    const auto start {std::chrono::steady_clock::now()};
+    std::sort(numbers.begin(), numbers.end());
+    const auto end {std::chrono::steady_clock::now()};
+
+    const std::chrono::duration<double, std::milli> time {end - start};
+    std::println("{:.1f} milliseconds", time.count());
+
+    return 0;
+}
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoLooksAtTheClockStill.src} />
+  <img
+    src={twoLooksAtTheClock.src}
+    alt="A knight rides from start to end. At both places somebody looks at an hourglass, and end minus start is 12.5 milliseconds"
+    width={twoLooksAtTheClock.width}
+    height={twoLooksAtTheClock.height}
+  />
+</picture>
+
+*Figure. Only the difference is important.*
+
+- `steady_clock` is a clock that nobody can adjust. For measuring, always take this one. The other one, `system_clock`, knows the date, but somebody could change it in the middle of our measurement.
+- `duration<double, std::milli>` says that we want milliseconds with decimal places, and `count()` gives us the number.
+
+Measure several times, and always with `Release`. The computer has other things to do as well, so the numbers are a little different each time.
+
 ## A Library Of Our Own
 
 Is our battle fair? To find out, we want to write a second program. It should play very many battles and count how often the hero wins. It needs the same rules as the game, but it shouldn't be a part of the game.
@@ -511,6 +559,7 @@ In this article, we learned how to build a program with CMake:
 - `target_link_libraries` connects them, and with `PUBLIC` a library passes on what its users need.
 - Only those files are compiled again that are affected by a change.
 - `Debug` and `Release` are two ways to build the same program.
+- With `std::chrono::steady_clock`, we measure how long something takes.
 - With `FetchContent`, we can use the libraries of other people.
 
 ## Outlook

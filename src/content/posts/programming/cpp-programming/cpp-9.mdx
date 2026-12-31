@@ -232,6 +232,18 @@ It means: if the name `RULES_HPP` is not defined yet, define it, and take everyt
 
 This is called an *include guard*, and it does the same. It belongs to the C++ standard, and `#pragma once` strictly speaking does not. But all large compilers understand `#pragma once`, it is shorter, and we can't choose the same name for two files by accident.
 
+Lines such as `#ifndef` are useful for something else, too. The preprocessor can leave out a part of our code. This is how one program can work on several systems:
+
+```cpp
+#ifdef _WIN32
+const std::string home {"C:\\Games"};
+#else
+const std::string home {"/opt/games"};
+#endif
+```
+
+On Windows, the compiler defines the name `_WIN32` by itself, and so the first line is used. On all other systems, it's the second one. The compiler never sees the line that was left out.
+
 ## What Belongs In A Header?
 
 A function must be defined only *once* in the whole program. So what happens if we write the whole function into the header?
