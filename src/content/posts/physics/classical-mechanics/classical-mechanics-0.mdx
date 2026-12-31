@@ -3,7 +3,8 @@ title: "Classical Mechanics - 0"
 subtitle: "What Is a Law of Physics?"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-31T05:50:00+02:00
-description: "What we choose, what we measure, what we guess and what we prove: from a ball on a ramp to stones that fall around the Earth."
+modDatetime: 2026-12-31T14:10:00+02:00
+description: "What we choose, what we measure, what we conjecture and what we prove: from a ball on a ramp to stones that fall around the Earth."
 tags:
   - physics
   - classical-mechanics
@@ -13,6 +14,8 @@ draft: false
 
 import aStoneAndAFeather from "./classical-mechanics-0-figures/a-stone-and-a-feather-moving.svg";
 import aStoneAndAFeatherStill from "./classical-mechanics-0-figures/a-stone-and-a-feather.svg";
+import threeGeometries from "./classical-mechanics-0-figures/three-geometries-moving.svg";
+import threeGeometriesStill from "./classical-mechanics-0-figures/three-geometries.svg";
 import aBallOnARamp from "./classical-mechanics-0-figures/a-ball-on-a-ramp-moving.svg";
 import aBallOnARampStill from "./classical-mechanics-0-figures/a-ball-on-a-ramp.svg";
 import oddNumbersMakeSquares from "./classical-mechanics-0-figures/odd-numbers-make-squares-moving.svg";
@@ -49,13 +52,15 @@ Hold a stone in one hand and a feather in the other, and let go. The stone arriv
 
 *Figure. A stone and a feather, with air and without air.*
 
-But how do we *know* this? In mathematics, we know something because we have a proof. A proof starts from axioms, and the axioms are chosen by us. In physics, we cannot simply choose. Nature has already decided, and we have to find out how. In this post we do the following:
+But how do we *know* this? In mathematics, we know something because we have a proof, and a proof starts from axioms. These axioms are not arbitrary. We want to count, to take limits or to describe symmetry, and this almost forces the axioms on us. But *we* decide what we want to describe. In physics, there is only one thing to describe, and it is already there: nature. In this post we do the following:
 
 - We ask what plays the role of the axioms in physics, and where they come from.
 - We follow one example all the way: from an experiment to a law, and from the law to a theorem.
 - We find out how sure we can be, and what happens if a law and an experiment do not agree.
 
-You do not need to know any physics for this. We only need derivatives and integrals. More about these questions can be found in Chapter 1 of [[Fey63]](#fey63) and Chapter 1 of [[Arn89]](#arn89). A very readable introduction to mechanics is [[Tay05]](#tay05).
+You do not need to know any physics for this. We only need derivatives. This part is the motivation for the series. The next posts start from the beginning, and they do not use anything from here.
+
+More about these questions can be found in Chapter 1 of [[Fey63]](#fey63) and Chapter 1 of [[Arn89]](#arn89). A friendly first book about mechanics is [[Sha19]](#sha19), which grew out of lectures at Yale University. A more detailed one is [[Tay05]](#tay05).
 
 ## Four Kinds of Statements
 
@@ -63,12 +68,31 @@ In this series, every important statement stands in a box, and the name of the b
 
 | Box | Why do we believe it? |
 |---|---|
-| Definition | We have chosen it. |
+| Definition | It says what we mean by a word. |
 | Experiment | Somebody has measured it. |
-| Law | It is a guess that has passed many tests. |
+| Law | It is a conjecture about nature that explains many experiments and has passed many tests. |
 | Theorem | We can prove it. |
 
-So the laws are the axioms of physics. But there is a big difference to mathematics. Nobody can go into a laboratory and measure that an axiom of a vector space is wrong. A law of physics can fail there, and this has really happened.
+So the laws play the role of the axioms: we prove theorems from them. But who decides whether they are good? In mathematics, axioms are bad if they contradict each other, or if they do not describe what we had in mind. No measurement can refute them. A law of physics can be free of contradictions, beautiful and exactly what we wanted, and still be wrong. The best example for this difference is geometry.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeGeometriesStill.src} />
+  <img
+    src={threeGeometries.src}
+    alt="Three triangles that slowly change. The sides of the first one are straight. The sides of the second one lie on a sphere and bend outwards. The sides of the third one bend inwards"
+    width="720"
+    height="290"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The angles of a triangle in three geometries.*
+
+:::example{#example-geometry title="Three geometries and one world"}
+In the geometry of Euclid, the angles of a triangle add up to $180$ degrees. On a sphere, we get more. In hyperbolic geometry, we get less. All three are good mathematics, and they stand peacefully next to each other.
+
+But which one describes the space that we live in? No proof can answer this. We have to measure. For a long time, everybody was sure that it had to be the geometry of Euclid. Today we know that close to heavy bodies it is not exactly right.
+:::
 
 Let us now see all four boxes at work.
 
@@ -161,7 +185,7 @@ $$
 So the continuous functions $s(t)$ and $ct^2$ are equal at all positive rational numbers $t.$ Every $t \geq 0$ is a limit of such numbers, and so they are equal everywhere.
 :::
 
-Look at what has happened here. The proof is pure mathematics. But its assumption speaks about *every* $\tau$ and *every* $k,$ and nobody has measured this. We have gone from a few measurements to a general statement, and no logic in the world allows this step. It is a guess. This is the moment when a law is born.
+Look at what has happened here. The proof is pure mathematics. But its assumption speaks about *every* $\tau$ and *every* $k,$ and nobody has measured this. We have gone from finitely many measurements to a statement about infinitely many cases. This step is not a logical conclusion. It is a *conjecture*, just as in mathematics: not a random guess, but a statement that is based on examples, on patterns and on a lot of thinking. This is the moment when a law is born.
 
 ## A Law
 
@@ -186,6 +210,14 @@ and $g$ does not depend on the body.
 The minus sign is there because the height becomes smaller. On the Earth, $g$ is about $9.8 \, \mathrm{m}/\mathrm{s}^2,$ and so the stone becomes faster by $9.8$ metres per second in each second. On the Moon, $g$ is only about $1.6 \, \mathrm{m}/\mathrm{s}^2.$
 
 The law says more than the experiment in three ways. It speaks about *all* bodies, also about those that nobody has ever dropped. It speaks about *all* times. And it speaks about a stone that falls, and not about a ball on a ramp. For Galileo, the free fall was the case of a ramp that is as steep as possible. (A rolling ball also has to turn, and so its acceleration is smaller than that of a sliding one. But it is still constant. We will calculate it in Chapter IV.)
+
+This sounds dangerous. Why should we believe such a bold statement? A good law has three properties:
+
+- It is *simple*. A single equation describes all falling bodies.
+- It *explains* what we have already measured, and the more different things it explains, the better.
+- It *predicts* something new that we can test. So it takes a risk.
+
+A conjecture in mathematics can become a theorem one day. A law of physics cannot. It can only pass more and more tests.
 
 ## A Theorem
 
@@ -366,7 +398,7 @@ So are Newton's laws wrong? It is better to say that they have *limits*, and tod
 | Where they fail | What we use instead |
 |---|---|
 | Close to the speed of light | Special relativity |
-| Very strong gravity | General relativity |
+| Strong gravity, or very precise measurements | General relativity |
 | Inside of atoms | Quantum mechanics |
 
 For stones, bridges, cars and almost everything that we see, the differences are much too small to notice. The new theories also have to give us the old laws back in all these cases, because there the old laws have passed every test.
@@ -404,11 +436,30 @@ $$
 With $R = 6371$ kilometres, this is $5$ metres for $d \approx 8$ kilometres. So the stone needs a velocity of about $8$ kilometres per second. This is really the velocity of satellites that fly low around the Earth.
 :::
 
-So the Moon is falling all the time, just like the stone, and it never arrives. This was one of the greatest ideas in the history of science: the same laws hold on the ground and in the sky. In this series, we will turn it into a theorem.
+So the Moon is falling all the time, just like the stone, and it never arrives. Newton did not only say this. He checked it with numbers.
+
+:::example{#example-moon-test title="The Moon and the stone"}
+The Moon is about $60$ times as far away from the centre of the Earth as we are. Newton conjectured that gravity becomes weaker with the square of the distance. Then the Moon must fall with the acceleration
+
+$$
+\frac{9.8}{60^2} \approx 0.0027
+$$
+
+in $\mathrm{m}/\mathrm{s}^2.$ On the other hand, we can calculate the acceleration from its orbit. A body that moves with constant speed on a circle of radius $r$ and needs the time $T$ for one round has the acceleration $4\pi^2 r / T^2$ towards the centre. For the Moon, $r$ is about $3.84 \cdot 10^8$ metres and $T$ is about $27.3$ days, or $2.36 \cdot 10^6$ seconds. This gives
+
+$$
+\frac{4\pi^2 \cdot 3.84 \cdot 10^8}{(2.36 \cdot 10^6)^2} \approx 0.0027.
+$$
+
+The two numbers agree!
+:::
+
+We have not yet proved the formula for the circle, and we will do this in the next post. But look at the result. One number comes from stones that fall on the ground, and the other one comes from the Moon in the sky. One law explains both. This is what a good law looks like, and it was one of the greatest ideas in the history of science. In this series, we will turn it into theorems.
 
 ## Summary
 
-- The laws are the axioms of physics. They are guesses that are inspired by experiments, and they can fail.
+- The laws play the role of the axioms in physics. They are conjectures that are based on experiments, and they can fail.
+- A good law is simple, explains many different things and predicts something new.
 - An experiment cannot prove a law. It can only agree with it, up to a small error.
 - Everything that follows from the laws is a theorem and has a proof.
 - Without air and close to the ground, all bodies fall with the same acceleration $g.$ From rest, they need the time $\sqrt{2h/g}.$
@@ -416,7 +467,7 @@ So the Moon is falling all the time, just like the stone, and it never arrives. 
 
 ## Outlook
 
-Free fall is only one special motion. In the next post, a body can move wherever it wants in space. Its place, its velocity and its acceleration become vectors, and we ask how to describe a motion before we ask for its reason. After this come the three laws of Newton, and from them we will derive almost everything else in this series, from springs to planets.
+This was only the motivation, and now we start from the beginning. In the next post, a body can move wherever it wants in space. Its place, its velocity and its acceleration become vectors, and we ask how to describe a motion before we ask for its reason. After this come the three laws of Newton, and from them we will derive almost everything else in this series, from springs to planets.
 
 ## Exercises
 
@@ -465,10 +516,15 @@ Someone says: "My theory can explain every possible result of every experiment."
 Drop a sheet of paper and a book at the same time. Then put the paper on top of the book and drop both together. (The paper must not be larger than the book.) What do you see, and what does it tell you? What does it *not* tell you?
 :::
 
+:::exercise
+Conjecture: all odd numbers greater than $1$ are prime. The numbers $3, 5$ and $7$ agree with it. A physicist and a mathematician both want to test it. What would they do? Which of the three properties of a good law does the conjecture have?
+:::
+
 ## References
 
 - <span id="arn89">[Arn89]</span> V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd edition, Springer, 1989.
 - <span id="fey63">[Fey63]</span> R. P. Feynman, R. B. Leighton and M. Sands, *The Feynman Lectures on Physics*, Volume I, Addison-Wesley, 1963.
 - <span id="gal38">[Gal38]</span> G. Galilei, *Dialogues Concerning Two New Sciences*, 1638. Translated by H. Crew and A. de Salvio, Macmillan, 1914.
+- <span id="sha19">[Sha19]</span> R. Shankar, *Fundamentals of Physics I: Mechanics, Relativity, and Thermodynamics*, expanded edition, Yale University Press, 2019.
 - <span id="tay05">[Tay05]</span> J. R. Taylor, *Classical Mechanics*, University Science Books, 2005.
 - <span id="tou22">[Tou22]</span> P. Touboul et al., *MICROSCOPE Mission: Final Results of the Test of the Equivalence Principle*, Physical Review Letters 129, 121102, 2022.
