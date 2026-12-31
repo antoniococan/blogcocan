@@ -1,0 +1,927 @@
+---
+title: "C++ Programming - 30"
+subtitle: "Errors and Exceptions"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-31T20:10:00+02:00
+description: "Errors in C++: how an alarm goes up from floor to floor, why everybody tidies up, and boxes that may be empty."
+tags:
+  - programming
+  - cpp-programming
+featured: false
+draft: false
+---
+
+import theAlarmGoesUp from "./cpp-30-figures/the-alarm-goes-up-moving.svg";
+import theAlarmGoesUpStill from "./cpp-30-figures/the-alarm-goes-up.svg";
+import everybodyTidiesUp from "./cpp-30-figures/everybody-tidies-up-moving.svg";
+import everybodyTidiesUpStill from "./cpp-30-figures/everybody-tidies-up.svg";
+import aFamilyOfExceptions from "./cpp-30-figures/a-family-of-exceptions-moving.svg";
+import aFamilyOfExceptionsStill from "./cpp-30-figures/a-family-of-exceptions.svg";
+import onlyARealNumber from "./cpp-30-figures/only-a-real-number-moving.svg";
+import onlyARealNumberStill from "./cpp-30-figures/only-a-real-number.svg";
+import oneThingOrNothing from "./cpp-30-figures/one-thing-or-nothing-moving.svg";
+import oneThingOrNothingStill from "./cpp-30-figures/one-thing-or-nothing.svg";
+import aResultOrAReason from "./cpp-30-figures/a-result-or-a-reason-moving.svg";
+import aResultOrAReasonStill from "./cpp-30-figures/a-result-or-a-reason.svg";
+import theOrderDecides from "./cpp-30-figures/the-order-decides-moving.svg";
+import theOrderDecidesStill from "./cpp-30-figures/the-order-decides.svg";
+
+## Introduction
+
+In [](post:cpp-8) we turned a text into a number:
+
+```cpp
+const std::string typed {"dragon"};
+const int health {std::stoi(typed)};
+```
+
+But "dragon" isn't a number! If we start this program, it stops at once, and we read:
+
+```text
+terminate called after throwing an instance of 'std::invalid_argument'
+  what():  stoi
+```
+
+We promised to come back to this. A player types nonsense, a file doesn't exist, a backpack is full. Such things happen all the time, and they aren't mistakes in our program. A good game doesn't crash because of them. It says "please try again".
+
+In this article, we learn how one part of a program can tell another one that something went wrong, and how we deal with it.
+
+## Why Not Just Return Something Special?
+
+The simplest idea is a special value. Let's say that our function gives back `-1` if it can't read the number:
+
+```cpp
+int readHealth(const std::string &typed); // -1 means: this wasn't a number
+```
+
+This has been done for many years, and it causes trouble again and again:
+
+- **We can forget it.** Nobody forces us to check for `-1`. Then the hero has a health of -1, and the program fails much later, in a completely different place.
+- **There isn't always a special value.** What if we read a temperature? There, -1 is quite normal.
+- **It doesn't say why.** Was it not a number, or was it too large?
+
+So we need something that can't be overlooked.
+
+## Throw And Catch
+
+In C++, a function that doesn't know what to do can *throw* an exception. And somebody else can *catch* it:
+
+```cpp
+#include <print>
+#include <stdexcept>
+
+int divideLoot(int gold, int heroes)
+{
+    if (heroes == 0)
+    {
+        throw std::invalid_argument {"There is nobody to share with."};
+    }
+
+    return gold / heroes;
+}
+
+int main()
+{
+    try
+    {
+        std::println("Everybody gets {}.", divideLoot(100, 4));
+        std::println("Everybody gets {}.", divideLoot(100, 0));
+        std::println("Good night!");
+    }
+    catch (const std::invalid_argument &error)
+    {
+        std::println("Problem: {}", error.what());
+    }
+
+    std::println("The game goes on.");
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Everybody gets 25.
+Problem: There is nobody to share with.
+The game goes on.
+```
+
+There are three new words:
+
+- `throw` stops the function immediately. There is no return value. In its place, an object flies out of the function, and this object is the *exception*. Ours is a `std::invalid_argument` from the header `<stdexcept>`, and it carries a message.
+- `try` marks a block in which something might go wrong.
+- `catch` comes right after it and says what to do in this case. With `error.what()` we get the message.
+
+Look at the output. "Good night!" was never printed. As soon as something is thrown, the rest of the `try` block is skipped, and the program continues in the `catch` block. After that, everything goes on as usual.
+
+We catch the exception as `const ... &`. As always, this avoids a copy. For exceptions there is a second reason: if we caught them by value, they could be *sliced*, as in [](post:cpp-21).
+
+### From Floor To Floor
+
+The place where a problem appears is often not the place where we can solve it. The function that reads a number has no idea if it should ask again, load an old game, or give up.
+
+This is the great strength of exceptions. If a function doesn't catch the exception, it leaves this function too, and then the next one. It goes up from floor to floor, until somebody has a fitting `catch`.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theAlarmGoesUpStill.src} />
+  <img
+    src={theAlarmGoesUp.src}
+    alt="Four functions call each other: main, playGame, fight and readNumber. An alarm starts in readNumber, passes fight and playGame, and is caught in main"
+    width={theAlarmGoesUp.width}
+    height={theAlarmGoesUp.height}
+  />
+</picture>
+
+*Figure. The exception goes up until somebody catches it.*
+
+The functions in between don't have to do anything. We don't write a single line for this in `playGame()` or `fight()`.
+
+And if nobody catches it, not even `main()`? Then the program is stopped, with the message that we saw at the beginning.
+
+## Everybody Tidies Up
+
+Wait a moment! If a function is left in the middle, what happens to its variables? And to everything that it has borrowed? Let's look at it with torches that say when they go out:
+
+```cpp
+#include <print>
+#include <stdexcept>
+#include <string>
+#include <utility>
+
+class Torch
+{
+public:
+    Torch(std::string place)
+        : mPlace {std::move(place)}
+    {
+        std::println("A torch burns in the {}.", mPlace);
+    }
+
+    ~Torch()
+    {
+        std::println("The torch in the {} goes out.", mPlace);
+    }
+
+private:
+    std::string mPlace {};
+};
+
+void enterCrypt()
+{
+    const Torch torch {"crypt"};
+    throw std::runtime_error {"A dragon!"};
+}
+
+void enterCellar()
+{
+    const Torch torch {"cellar"};
+    enterCrypt();
+    std::println("The cellar has been explored.");
+}
+
+int main()
+{
+    try
+    {
+        enterCellar();
+    }
+    catch (const std::runtime_error &error)
+    {
+        std::println("We run away: {}", error.what());
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+A torch burns in the cellar.
+A torch burns in the crypt.
+The torch in the crypt goes out.
+The torch in the cellar goes out.
+We run away: A dragon!
+```
+
+The exception leaves both functions, but not without tidying up. For every local variable on the way, the destructor is called, in the reverse order. This is called *stack unwinding*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={everybodyTidiesUpStill.src} />
+  <img
+    src={everybodyTidiesUp.src}
+    alt="Three rooms with torches are entered one after the other. Then an exception flies back through them, and the torches go out in the reverse order"
+    width={everybodyTidiesUp.width}
+    height={everybodyTidiesUp.height}
+  />
+</picture>
+
+*Figure. The destructors are called on the way out.*
+
+Now we see how important destructors really are. A `std::vector` gives back its memory, and a `std::unique_ptr` deletes its object, no matter how we leave the function. But with a naked `new`, something bad would happen:
+
+```cpp
+void explore()
+{
+    Dragon *dragon {new Dragon {}};
+    enterCrypt(); // throws an exception
+    delete dragon; // ⚠️ we never get here!
+}
+```
+
+This is one more reason for the smart pointers from [](post:cpp-20).
+
+## A Family Of Exceptions
+
+We could throw anything, even an `int`. But it's better to use the types of the standard library. They all belong to one large family, and `std::exception` is the parent of all of them:
+
+| Exception | When? |
+|:--|:--|
+| `std::invalid_argument` | A function has got something that makes no sense. |
+| `std::out_of_range` | An index or a number is too large or too small. |
+| `std::runtime_error` | Something went wrong while the program was running. |
+| `std::bad_alloc` | There is no more memory. |
+
+Some of these have been thrown for us all the time. If the index is wrong, `scores.at(99)` throws a `std::out_of_range`, and so does `at()` of a map if the key doesn't exist.
+
+Because of the inheritance, a `catch` for the parent catches all the children, too:
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aFamilyOfExceptionsStill.src} />
+  <img
+    src={aFamilyOfExceptions.src}
+    alt="A family tree: below std::exception are std::logic_error and std::runtime_error, and below them out_of_range, invalid_argument and NotEnoughGold. A frame shows which ones are caught"
+    width={aFamilyOfExceptions.width}
+    height={aFamilyOfExceptions.height}
+  />
+</picture>
+
+*Figure. A catch for the parent also catches the children.*
+
+A `try` can have several `catch` blocks. C++ goes through them from top to bottom and takes the *first* one that fits:
+
+```cpp
+try
+{
+    const int index {std::stoi(typed)};
+    std::println("{}", scores.at(index));
+}
+catch (const std::invalid_argument &)
+{
+    std::println("Please type in a number.");
+}
+catch (const std::exception &error)
+{
+    std::println("Something else went wrong: {}", error.what());
+}
+```
+
+> ⚠️ Put the special ones first, and the general one last. In the other order, `std::exception` would catch everything, and the special block would never have a chance. The compiler warns you about this.
+
+### An Exception Of Our Own
+
+A merchant should not only say that we have too little gold, but also how much is missing. For this, we make our own class. It inherits from `std::runtime_error`, and so it already has a message:
+
+```cpp
+#include <format>
+#include <print>
+#include <stdexcept>
+
+class NotEnoughGold : public std::runtime_error
+{
+public:
+    NotEnoughGold(int missing)
+        : std::runtime_error {std::format("{} gold coins are missing", missing)},
+          mMissing {missing}
+    {
+    }
+
+    int missing() const
+    {
+        return mMissing;
+    }
+
+private:
+    int mMissing {0};
+};
+
+void pay(int &gold, int price)
+{
+    if (gold < price)
+    {
+        throw NotEnoughGold {price - gold};
+    }
+    gold -= price;
+}
+
+int main()
+{
+    int gold {50};
+
+    try
+    {
+        pay(gold, 30);
+        pay(gold, 45);
+    }
+    catch (const NotEnoughGold &error)
+    {
+        std::println("Sorry, {}.", error.what());
+        if (error.missing() < 30)
+        {
+            std::println("But for you, I'll make an exception!");
+        }
+    }
+
+    std::println("{} gold coins left", gold);
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+Sorry, 25 gold coins are missing.
+But for you, I'll make an exception!
+20 gold coins left
+```
+
+## Again, Please
+
+Now we can solve the problem from the beginning. We ask the player for a number between two limits, and we don't stop until we have got one.
+
+There is one more trap. `std::stoi("12 trolls")` gives us 12, without any complaint! It reads as far as it can and ignores the rest. But as a second argument, we can give it the address of a variable, and there it writes how many characters it has read. If this isn't the whole text, then something is left over.
+
+```cpp
+#include <cstddef>
+#include <iostream>
+#include <print>
+#include <stdexcept>
+#include <string>
+
+int toNumber(const std::string &typed, int smallest, int largest)
+{
+    std::size_t length {0};
+    const int number {std::stoi(typed, &length)};
+
+    if (length != typed.size())
+    {
+        throw std::invalid_argument {"there is something behind the number"};
+    }
+    if (number < smallest || number > largest)
+    {
+        throw std::out_of_range {"the number is too small or too large"};
+    }
+
+    return number;
+}
+
+int readNumber(const std::string &question, int smallest, int largest)
+{
+    while (true)
+    {
+        std::print("{} ({} to {}) ", question, smallest, largest);
+
+        std::string typed {};
+        if (!std::getline(std::cin, typed))
+        {
+            throw std::runtime_error {"nobody is typing any more"};
+        }
+
+        try
+        {
+            return toNumber(typed, smallest, largest);
+        }
+        catch (const std::invalid_argument &)
+        {
+            std::println("That is not a number.");
+        }
+        catch (const std::out_of_range &)
+        {
+            std::println("That is too small or too large.");
+        }
+    }
+}
+
+int main()
+{
+    const int health {readNumber("How much health?", 1, 100)};
+    std::println("The hero starts with {}.", health);
+
+    return 0;
+}
+```
+
+This is what it looks like:
+
+```text
+How much health? (1 to 100) dragon
+That is not a number.
+How much health? (1 to 100) 12 trolls
+That is not a number.
+How much health? (1 to 100) 500
+That is too small or too large.
+How much health? (1 to 100) 42
+The hero starts with 42.
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onlyARealNumberStill.src} />
+  <img
+    src={onlyARealNumber.src}
+    alt="A guard with the name readNumber looks at dragon, 12 trolls and 500 and sends them back. 42 may pass"
+    width={onlyARealNumber.width}
+    height={onlyARealNumber.height}
+  />
+</picture>
+
+*Figure. The question is repeated until the answer is right.*
+
+`toNumber` knows how to recognise a number, and `readNumber` knows what to do if there isn't one. Each of them does only its own job.
+
+What if a number has 20 digits? Then it doesn't fit into an `int`, and `std::stoi` itself throws a `std::out_of_range`. So our second `catch` deals with it at no extra cost.
+
+And if there is no more input at all, `std::getline` fails, and asking again would never end. This is a different kind of problem, and so we throw a `std::runtime_error` and let it leave the loop.
+
+## Constructors Can Say No
+
+In [](post:cpp-16) we learned that a class should protect its rules. But what should a constructor do if somebody wants a hero with -5 health? It can't give anything back. But it can throw:
+
+```cpp
+Hero::Hero(std::string name, int health)
+    : mName {std::move(name)}, mHealth {health}
+{
+    if (mHealth <= 0)
+    {
+        throw std::invalid_argument {"A hero needs health."};
+    }
+}
+```
+
+Then the object never comes into being. This is a wonderful guarantee: if we have a `Hero`, then it's a valid one. We never have to check it again.
+
+## When Nothing Is Not An Error
+
+Is there a potion in the backpack? If not, this isn't a catastrophe. It's a perfectly normal answer, and an exception would be too much. For this, there is `std::optional`. It's a box that contains *one thing or nothing*:
+
+```cpp
+#include <algorithm>
+#include <optional>
+#include <print>
+#include <string>
+#include <vector>
+
+struct Item
+{
+    std::string name {};
+    int price {0};
+};
+
+std::optional<int> priceOf(const std::vector<Item> &shop, const std::string &name)
+{
+    const auto it {std::ranges::find(shop, name, &Item::name)};
+    if (it == shop.end())
+    {
+        return std::nullopt;
+    }
+
+    return it->price;
+}
+
+int main()
+{
+    const std::vector<Item> shop {{"potion", 25}, {"rope", 4}};
+
+    if (const auto price {priceOf(shop, "potion")})
+    {
+        std::println("A potion costs {}.", *price);
+    }
+
+    if (!priceOf(shop, "crown"))
+    {
+        std::println("There is no crown here.");
+    }
+
+    std::println("{}", priceOf(shop, "crown").value_or(0));
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+A potion costs 25.
+There is no crown here.
+0
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneThingOrNothingStill.src} />
+  <img
+    src={oneThingOrNothing.src}
+    alt="Two chests are opened. In the first one there is a potion, and the second one is empty"
+    width={oneThingOrNothing.width}
+    height={oneThingOrNothing.height}
+  />
+</picture>
+
+*Figure. A box with one thing, and an empty box.*
+
+- `std::nullopt` stands for the empty box.
+- In an `if`, the box is `true` if there is something in it.
+- With `*price` we take the thing out. This is only allowed if there is something in the box.
+- `value_or(0)` gives us the thing, or 0 if the box is empty.
+
+The type already says that there may be nothing. `std::optional<int>` isn't an `int`, and this reminds us to look into the box first.
+
+## A Result Or A Reason
+
+Sometimes we want to know *why* there is nothing. Since C++23, we have `std::expected` for this. It contains either the result or a reason why there is none:
+
+```cpp
+#include <expected>
+#include <print>
+#include <string>
+
+std::expected<int, std::string> openDoor(int lockLevel, int skill)
+{
+    if (skill < lockLevel / 2)
+    {
+        return std::unexpected {"the lock is far too difficult"};
+    }
+    if (skill < lockLevel)
+    {
+        return std::unexpected {"the lockpick has broken"};
+    }
+
+    return skill - lockLevel;
+}
+
+int main()
+{
+    for (int skill : {3, 9, 14})
+    {
+        const auto result {openDoor(12, skill)};
+        if (result)
+        {
+            std::println("The door opens, with {} points to spare.", *result);
+        }
+        else
+        {
+            std::println("It stays closed: {}.", result.error());
+        }
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+It stays closed: the lock is far too difficult.
+It stays closed: the lockpick has broken.
+The door opens, with 2 points to spare.
+```
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aResultOrAReasonStill.src} />
+  <img
+    src={aResultOrAReason.src}
+    alt="For the text 42, the number 42 comes out of the box. For the text troll, the reason not a number comes out"
+    width={aResultOrAReason.width}
+    height={aResultOrAReason.height}
+  />
+</picture>
+
+*Figure. The box contains one of the two.*
+
+It works like `std::optional`, but in the bad case, we find the reason in `error()`. With `std::unexpected` we put it in.
+
+## Which One Do I Take?
+
+Now we have several tools. How do we choose?
+
+| Situation | What we use |
+|:--|:--|
+| Not finding something is quite normal. | `std::optional` |
+| It often fails, and the caller wants to know why. | `std::expected` |
+| It rarely fails, or somebody far away has to deal with it. | an exception |
+| A constructor can't make a valid object. | an exception |
+| It's a mistake in our own program. | repair the program! |
+
+Exceptions are for what is *exceptional*. If nothing is thrown, they cost almost nothing. But throwing one is slow, and for the reader it's a jump to a place that he doesn't see. So we don't use them for things that happen in every round of the game.
+
+And the last line? If we use an index that can never be right, no `catch` in the world will help us. How we find such mistakes is the topic of the next part.
+
+## First What Can Fail
+
+Look at this function. The hero buys something and puts it into his backpack, which only has a limited amount of space:
+
+```cpp
+void buy(Hero &hero, const Item &item)
+{
+    hero.pay(item.price);
+    hero.backpack().add(item); // throws if the backpack is full
+}
+```
+
+What happens if the backpack is full? The gold has already been paid, but the hero has nothing! The exception was thrown and caught correctly, and still our game is now wrong.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theOrderDecidesStill.src} />
+  <img
+    src={theOrderDecides.src}
+    alt="On the left, the hero pays first, and then the backpack is full, so he has neither the sword nor the gold. On the right, the full backpack is noticed first, and nothing is paid"
+    width={theOrderDecides.width}
+    height={theOrderDecides.height}
+  />
+</picture>
+
+*Figure. Only the order is different.*
+
+The solution is simple: *first do everything that can fail, and only then change the rest.* So we check before we pay:
+
+```cpp
+void buy(Hero &hero, const Item &item)
+{
+    if (hero.backpack().isFull())
+    {
+        throw std::runtime_error {"the backpack is full"};
+    }
+    hero.pay(item.price); // if there isn't enough gold, it throws and takes nothing
+    hero.backpack().add(item);
+}
+```
+
+Now either everything happens or nothing at all. Whenever you write a `throw`, ask yourself: *in which state do I leave the world behind?*
+
+## Promises And Bad Habits
+
+With `noexcept` behind a function, we promise that nothing will ever fly out of it. We have used this in [](post:cpp-19) for moving. The compiler relies on it. If something is thrown nevertheless, the program is stopped at once, and no `catch` can save it. Destructors make this promise automatically. So never let an exception leave a destructor.
+
+And then there is a bad habit:
+
+```cpp
+try
+{
+    saveGame();
+}
+catch (...)
+{
+    // ⚠️ it will be fine
+}
+```
+
+The three dots catch *everything*, whatever it is. And then nothing happens. The game wasn't saved, and nobody will ever know. This is like taking the battery out of the smoke alarm.
+
+If you can't solve a problem, don't catch it. And if you only want to write something down, pass the exception on with a single `throw;`:
+
+```cpp
+catch (const std::exception &error)
+{
+    std::println("Saving has failed: {}", error.what());
+    throw;
+}
+```
+
+## Putting Everything Together
+
+A shop in which very much can go wrong. The customer wants things that don't exist, he doesn't have enough gold, and his backpack is small. In a real game, his wishes would come from the keyboard. Here they are in a vector, so that everybody gets the same output.
+
+```cpp
+#include <algorithm>
+#include <format>
+#include <optional>
+#include <print>
+#include <stdexcept>
+#include <string>
+#include <utility>
+#include <vector>
+
+class NotEnoughGold : public std::runtime_error
+{
+public:
+    NotEnoughGold(int missing)
+        : std::runtime_error {std::format("{} gold coins are missing", missing)}
+    {
+    }
+};
+
+struct Item
+{
+    std::string name {};
+    int price {0};
+};
+
+class Hero
+{
+public:
+    Hero(std::string name, int gold, int space)
+        : mName {std::move(name)}, mGold {gold}, mSpace {space}
+    {
+        if (mGold < 0 || mSpace < 0)
+        {
+            throw std::invalid_argument {"gold and space can't be negative"};
+        }
+    }
+
+    // Either everything happens, or nothing at all.
+    void buy(const Item &item)
+    {
+        if (std::ssize(mBackpack) >= mSpace)
+        {
+            throw std::runtime_error {"the backpack is full"};
+        }
+        if (mGold < item.price)
+        {
+            throw NotEnoughGold {item.price - mGold};
+        }
+        mBackpack.push_back(item);
+        mGold -= item.price;
+    }
+
+    void print() const
+    {
+        std::println("{} has {} gold and {} things.", mName, mGold, mBackpack.size());
+    }
+
+private:
+    std::string mName {};
+    int mGold {0};
+    int mSpace {0};
+    std::vector<Item> mBackpack {};
+};
+
+std::optional<Item> findItem(const std::vector<Item> &shop, const std::string &name)
+{
+    const auto it {std::ranges::find(shop, name, &Item::name)};
+    if (it == shop.end())
+    {
+        return std::nullopt;
+    }
+
+    return *it;
+}
+
+void visitShop(Hero &hero, const std::vector<Item> &shop,
+               const std::vector<std::string> &wishes)
+{
+    for (const std::string &wish : wishes)
+    {
+        const auto item {findItem(shop, wish)};
+        if (!item)
+        {
+            std::println("{}: we don't have this.", wish);
+            continue;
+        }
+
+        try
+        {
+            hero.buy(*item);
+            std::println("{}: here you are!", wish);
+        }
+        catch (const NotEnoughGold &error)
+        {
+            std::println("{}: come back later, {}.", wish, error.what());
+        }
+    }
+}
+
+int main()
+{
+    const std::vector<Item> shop {
+        {"sword", 45},
+        {"rope", 4},
+        {"potion", 25},
+        {"map", 5},
+    };
+
+    try
+    {
+        Hero arthur {"Arthur", 60, 2};
+        visitShop(arthur, shop, {"unicorn", "sword", "potion", "rope"});
+        arthur.print();
+
+        visitShop(arthur, shop, {"map", "potion"});
+        std::println("Good bye!");
+    }
+    catch (const std::exception &error)
+    {
+        std::println("The visit ends here: {}.", error.what());
+    }
+
+    try
+    {
+        const Hero nobody {"Nobody", -10, 2};
+        nobody.print();
+    }
+    catch (const std::exception &error)
+    {
+        std::println("No hero today: {}.", error.what());
+    }
+
+    return 0;
+}
+```
+
+Output:
+
+```text
+unicorn: we don't have this.
+sword: here you are!
+potion: come back later, 10 gold coins are missing.
+rope: here you are!
+Arthur has 11 gold and 2 things.
+The visit ends here: the backpack is full.
+No hero today: gold and space can't be negative.
+```
+
+- That a thing doesn't exist is normal. So `findItem` gives back a `std::optional`.
+- `visitShop` catches `NotEnoughGold` and nothing else, because this is the only problem that it can deal with. The next wish may be cheaper.
+- A full backpack ends the visit. This exception flies through `visitShop` and is caught in `main`.
+- In `buy`, everything is checked first. Only then do the backpack and the gold change.
+
+## A Few Things To Remember
+
+- Throw objects from the family of `std::exception`, and catch them as `const ... &`.
+- Put the special `catch` blocks before the general ones.
+- Catch an exception only where you can do something about it.
+- Never write an empty `catch (...)`.
+- First do what can fail, and only then change something.
+- Use `std::vector` and smart pointers, and then everything is tidied up by itself.
+- For things that are quite normal, take `std::optional` or `std::expected`.
+
+## Summary
+
+In this article, we learned how to deal with errors:
+
+- `throw` stops a function, and the exception goes up until a `catch` fits.
+- On the way, the destructors of all local variables are called.
+- The exceptions of the standard library form a family, and we can add our own children to it.
+- `std::optional` contains one thing or nothing.
+- `std::expected` contains a result or a reason.
+- A constructor that throws makes sure that no invalid object exists.
+
+## Outlook
+
+Now our program can deal with everything that comes from outside. But what about the mistakes that we make ourselves? A loop that runs once too often, a wrong sign, a forgotten case? In the next part, we learn how to stop a program in the middle and look at its variables. And we write small programs that test our program, so that a mistake that we have repaired once never comes back.
+
+## Exercises
+
+:::exercise
+What does this program print, and in which order? Think first, and then try it.
+
+```cpp
+void inner()
+{
+    std::println("A");
+    throw std::runtime_error {"B"};
+    std::println("C");
+}
+
+int main()
+{
+    try
+    {
+        inner();
+        std::println("D");
+    }
+    catch (const std::exception &error)
+    {
+        std::println("{}", error.what());
+    }
+    std::println("E");
+}
+```
+:::
+
+:::exercise
+Exception, `std::optional`, `std::expected`, or something else? (a) A player looks for a friend by name. (b) The file with the pictures of the game doesn't exist. (c) A password is too short, has no digit, or was used before. (d) A function gets an index that is larger than the vector.
+:::
+
+:::exercise
+Write a function `readYesNo` that asks a question and gives back a `bool`. It should accept "yes", "y", "no" and "n", and ask again for everything else.
+:::
+
+:::exercise
+Write a small calculator that reads lines like `12 / 4`. It should deal with a division by 0, an unknown sign, and things that aren't numbers, and it should never crash.
+:::
+
+:::exercise
+Give the class `NotEnoughGold` a sister `BackpackFull`, and let both inherit from a common class `ShoppingError`. How does the last program change if `visitShop` catches a `ShoppingError`?
+:::
+
+:::exercise
+Let a function `enterCrypt` own a dragon, once with `new` and once with `std::make_unique`, and throw an exception afterwards. Compile both with `-fsanitize=address`. What do you see?
+:::
+
+:::exercise
+A hero gives 10 gold coins to another hero. Write a function `transfer(from, to, amount)` that either does everything or nothing. In which order do you do things?
+:::
+
+:::exercise
+Rewrite `toNumber` so that it gives back a `std::expected<int, std::string>` and doesn't throw anything. Then change `readNumber` accordingly. Which version do you like better, and why?
+:::
