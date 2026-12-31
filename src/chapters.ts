@@ -7,7 +7,8 @@
  * - `from` is the file name of the first post of the chapter, without ".mdx".
  *   The chapter goes on until the next one begins, so a new post at the end of
  *   the series needs no change here.
- * - A chapter without `from` is shown as "In preparation".
+ * - A chapter without `from` is shown as "In preparation". The same holds for a
+ *   series without posts, so a series can stand on the blog before it begins.
  * - `description` can be left out.
  * - The numbers I, II, III, ... are written automatically.
  *
@@ -110,6 +111,75 @@ export const chapters: Record<string, Chapter[]> = {
       title: "Further Topics",
       from: "schemes-short-version",
     },
+  ],
+
+  "physics/classical-mechanics": [
+    {
+      title: "Newton’s Laws",
+      description: "What is a force, and what does it do?",
+    },
+    {
+      title: "What Is Conserved?",
+      description: "Three quantities that never get lost.",
+    },
+    {
+      title: "Oscillations and Planets",
+      description: "Springs and gravity, the two most important forces.",
+    },
+    {
+      title: "Rigid Bodies",
+      description: "Why does a spinning top not fall over?",
+    },
+    {
+      title: "Lagrange and Hamilton",
+      description: "The same laws, written in a more beautiful way.",
+    },
+  ],
+
+  "physics/electromagnetism": [
+    {
+      title: "Charges at Rest",
+      description: "The electric field and its potential.",
+    },
+    {
+      title: "Currents and Magnets",
+      description: "What do moving charges do?",
+    },
+    {
+      title: "Maxwell’s Equations",
+      description: "Four laws for everything electric and magnetic.",
+    },
+    { title: "Light", description: "A wave that the equations predicted." },
+  ],
+
+  "physics/special-relativity": [
+    { title: "Two Principles", description: "What do all observers agree on?" },
+    { title: "Space and Time", description: "Moving clocks and moving rods." },
+    { title: "Spacetime", description: "One space with four dimensions." },
+    {
+      title: "Energy and Matter",
+      description: "What does the new geometry change?",
+    },
+  ],
+
+  "physics/general-relativity": [
+    {
+      title: "Gravity Is Geometry",
+      description: "Why does a falling person feel no weight?",
+    },
+    {
+      title: "The Mathematics of Curvature",
+      description: "What do we need, and what does it mean?",
+    },
+    {
+      title: "Einstein’s Equation",
+      description: "Matter tells space how to curve.",
+    },
+    {
+      title: "Around a Star",
+      description: "The first solution, and its famous tests.",
+    },
+    { title: "The Universe", description: "Waves in space, and space itself." },
   ],
 
   "programming/cpp-programming": [
