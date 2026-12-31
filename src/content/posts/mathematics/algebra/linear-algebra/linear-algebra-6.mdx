@@ -3,8 +3,8 @@ title: "Linear Algebra - 6"
 subtitle: "Linear Maps"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-20T23:25:00+02:00
-modDatetime: 2026-12-20T23:25:00+02:00
-description: "Definition and examples, linear maps are determined by a basis, the vector space of linear maps, and composition."
+modDatetime: 2026-12-31T03:45:00+02:00
+description: "Maps that respect addition and scaling: rotations, projections and derivatives, why a basis is enough, and why the order matters."
 tags:
   - mathematics
   - linear-algebra
@@ -12,249 +12,662 @@ featured: false
 draft: false
 ---
 
+import atTheCashDesk from "./linear-algebra-6-figures/at-the-cash-desk-moving.svg";
+import atTheCashDeskStill from "./linear-algebra-6-figures/at-the-cash-desk.svg";
+import theParallelogramMovesAlong from "./linear-algebra-6-figures/the-parallelogram-moves-along-moving.svg";
+import theParallelogramMovesAlongStill from "./linear-algebra-6-figures/the-parallelogram-moves-along.svg";
+import fourWaysToMoveThePlane from "./linear-algebra-6-figures/four-ways-to-move-the-plane-moving.svg";
+import fourWaysToMoveThePlaneStill from "./linear-algebra-6-figures/four-ways-to-move-the-plane.svg";
+import twoMapsThatAreNotLinear from "./linear-algebra-6-figures/two-maps-that-are-not-linear-moving.svg";
+import twoMapsThatAreNotLinearStill from "./linear-algebra-6-figures/two-maps-that-are-not-linear.svg";
+import whatTheDerivativeDoes from "./linear-algebra-6-figures/what-the-derivative-does-moving.svg";
+import whatTheDerivativeDoesStill from "./linear-algebra-6-figures/what-the-derivative-does.svg";
+import everythingFollowsTwoArrows from "./linear-algebra-6-figures/everything-follows-two-arrows-moving.svg";
+import everythingFollowsTwoArrowsStill from "./linear-algebra-6-figures/everything-follows-two-arrows.svg";
+import whereDoTheTwoArrowsGo from "./linear-algebra-6-figures/where-do-the-two-arrows-go-moving.svg";
+import whereDoTheTwoArrowsGoStill from "./linear-algebra-6-figures/where-do-the-two-arrows-go.svg";
+import theOrderMatters from "./linear-algebra-6-figures/the-order-matters-moving.svg";
+import theOrderMattersStill from "./linear-algebra-6-figures/the-order-matters.svg";
+
 ## Introduction
 
-So far we have studied vector spaces one at a time. From now on, the main objects of the series are the maps between them that respect their structure: the **linear maps**. Most of linear algebra is about understanding these maps. In this post we define them, look at many examples, and prove the most important basic fact about them: a linear map is completely determined by what it does to a basis, and on a basis it can do anything.
+You put bread, milk and apples into a basket and go to the cash desk. Your friend stands behind you with a basket of his own. Do you pay together or one after the other?
 
-Throughout, $V$, $W$ and $U$ are vector spaces over the same field $\mathbb{F}$.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={atTheCashDeskStill.src} />
+  <img
+    src={atTheCashDesk.src}
+    alt="A table with two baskets of bread, milk and apples and their prices, 8 euros and 6 euros. In the last row both baskets are put together, and the price is 14 euros"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
 
-## Linear Maps
+*Figure. Two baskets and their prices.*
 
-:::definition{title="Linear map"}
-A function $T : V \to W$ is a **linear map** (or **linear transformation**) if
+It makes no difference. The price of both baskets together is the sum of the two prices. And if you buy three times as much of everything, then you pay three times as much. The cash desk takes a vector, the basket, and gives us a number, the price. It *respects* adding and scaling.
 
-1. **(Additivity)** $T(u + v) = Tu + Tv$ for all $u, v \in V$;
-2. **(Homogeneity)** $T(av) = a\,Tv$ for all $a \in \mathbb{F}$ and $v \in V$.
+In the first chapter we studied vector spaces one at a time, and nothing moved. Now we look at maps between them, and we want them to behave like the cash desk. These are the *linear maps*. In this post we do the following:
 
-The set of linear maps $V \to W$ is written $\mathcal{L}(V, W)$. A linear map from $V$ to itself is called an **operator** on $V$, and we write $\mathcal{L}(V) = \mathcal{L}(V, V)$.
+- We define linear maps, and we see many examples: rotations, reflections, projections, but also derivatives and integrals.
+- We see that a linear map is known completely as soon as we know what it does with a basis.
+- We find all linear maps $\mathbb{F}^n \to \mathbb{F}^m.$ Each of them is given by a matrix.
+- We do one linear map after another, and we find out that the order matters.
+
+This is Section 3A of [[Axl24]](#axl24) and Section 2.1 of [[FIS19]](#fis19). In this post, $U,$ $V$ and $W$ are vector spaces over the same field $\mathbb{F}.$
+
+## Respecting The Rules
+
+:::definition{#definition-linear-map title="Linear map"}
+A map $T \colon V \to W$ is called *linear* if for all $u, v \in V$ and all $a \in \mathbb{F}$ the following holds.
+
+1. $T(u + v) = T(u) + T(v)$
+2. $T(av) = aT(v)$
+
+The set of all linear maps from $V$ to $W$ is denoted by $\mathcal{L}(V, W).$ A linear map from $V$ to itself is called an *operator* on $V,$ and we write $\mathcal{L}(V)$ instead of $\mathcal{L}(V, V).$
 :::
 
-It is customary to write $Tv$ instead of $T(v)$ for linear maps.
+Look carefully at the first condition. On the left-hand side, we add in $V$ and then apply $T.$ On the right-hand side, we apply $T$ first and then add in $W.$ Both ways lead to the same vector.
 
-:::lemma{title="Basic properties"}
-Let $T \in \mathcal{L}(V, W)$. Then
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theParallelogramMovesAlongStill.src} />
+  <img
+    src={theParallelogramMovesAlong.src}
+    alt="On the left two arrows and their sum, the diagonal of a parallelogram. On the right the images of all three arrows. The image of the sum is still the diagonal"
+    width="720"
+    height="292"
+    loading="lazy"
+  />
+</picture>
 
-1. $T0 = 0$;
-2. $T(-v) = -Tv$ for all $v \in V$;
-3. $T(a_1 v_1 + \dots + a_m v_m) = a_1 T v_1 + \dots + a_m T v_m$ for all $a_j \in \mathbb{F}$ and $v_j \in V$.
-:::
+*Figure. The image of a sum is the sum of the images.*
 
-:::proof
-For (1), $T0 = T(0 + 0) = T0 + T0$, and cancellation gives $T0 = 0$. For (2), $T(-v) = T((-1)v) = (-1)Tv = -Tv$. Part (3) follows from additivity and homogeneity by induction on $m$.
-:::
+For linear maps, it is common to leave out the parentheses and to write $Tv$ instead of $T(v).$
 
-So linear maps are exactly the maps that send linear combinations to linear combinations with the same coefficients. In particular, they send lines through the origin to lines through the origin (or to $\{0\}$), and subspaces to subspaces.
+:::proposition{#proposition-first-properties title="First properties"}
+Let $T \colon V \to W$ be linear. Then the following holds.
 
-:::remark
-Additivity and homogeneity can be checked together: $T$ is linear if and only if $T(au + v) = a\,Tu + Tv$ for all $a \in \mathbb{F}$ and $u, v \in V$. If you know modules, a linear map is exactly a homomorphism of $\mathbb{F}$-modules.
-:::
-
-## Examples
-
-:::example{title="Zero and identity"}
-The **zero map** $0 : V \to W$, $v \mapsto 0$, and the **identity operator** $I : V \to V$, $v \mapsto v$, are linear.
-:::
-
-:::example{#example-maps-between-coordinate-spaces title="Maps between coordinate spaces"}
-The map $T : \mathbb{R}^3 \to \mathbb{R}^2$,
+1. $T(0) = 0$
+2. $T(-v) = -T(v)$ for all $v \in V$
+3. For all $a_1, \ldots, a_m \in \mathbb{F}$ and all $v_1, \ldots, v_m \in V$ we have
 
 $$
-T(x, y, z) = (2x - y + 3z,\ 7x + 5y - 6z),
-$$
-
-is linear. More generally, for any scalars $A_{ij} \in \mathbb{F}$, with $1 \leq i \leq m$ and $1 \leq j \leq n$, the map $T : \mathbb{F}^n \to \mathbb{F}^m$,
-
-$$
-T(x_1, \dots, x_n) = \Big( \sum_{j = 1}^n A_{1j} x_j,\ \dots,\ \sum_{j = 1}^n A_{mj} x_j \Big),
-$$
-
-is linear. We will see at the end of the post that every linear map $\mathbb{F}^n \to \mathbb{F}^m$ has this form.
-:::
-
-:::example{title="Geometric maps of the plane"}
-The following maps $\mathbb{R}^2 \to \mathbb{R}^2$ are linear:
-
-- rotation about the origin by an angle $\theta$, $(x, y) \mapsto (x\cos\theta - y\sin\theta,\ x\sin\theta + y\cos\theta)$;
-- reflection in the $x$-axis, $(x, y) \mapsto (x, -y)$;
-- projection onto the $x$-axis, $(x, y) \mapsto (x, 0)$;
-- the shear $(x, y) \mapsto (x + y, y)$;
-- scaling by $c$, $(x, y) \mapsto (cx, cy)$.
-:::
-
-:::example{title="Differentiation and integration"}
-Differentiation $D : \mathcal{P}(\mathbb{R}) \to \mathcal{P}(\mathbb{R})$, $Dp = p'$, is linear, since $(p + q)' = p' + q'$ and $(ap)' = ap'$. Integration $p \mapsto \int_0^1 p(x)\,dx$ is a linear map $\mathcal{P}(\mathbb{R}) \to \mathbb{R}$. These are the reason linear algebra shows up all over analysis.
-
-Over an arbitrary field, $D$ still makes sense as the formal derivative, $D(a_0 + a_1 x + \dots + a_m x^m) = a_1 + 2a_2 x + \dots + m a_m x^{m - 1}$, and it is linear.
-:::
-
-:::example{title="More maps on polynomials"}
-- Multiplication by $x^2$: $p \mapsto x^2 p$.
-- Evaluation at a point $c \in \mathbb{F}$: $p \mapsto p(c)$, from $\mathcal{P}(\mathbb{F})$ to $\mathbb{F}$.
-- Substitution: $p(x) \mapsto p(x^2)$, or $p(x) \mapsto p(3x + 1)$.
-
-All three are linear. For substitution, $(p + q)(x^2) = p(x^2) + q(x^2)$ and $(ap)(x^2) = a\,p(x^2)$.
-:::
-
-:::example{title="Shifts"}
-On $\mathbb{F}^\infty$, the **backward shift** $(x_1, x_2, x_3, \dots) \mapsto (x_2, x_3, \dots)$ and the **forward shift** $(x_1, x_2, \dots) \mapsto (0, x_1, x_2, \dots)$ are linear.
-:::
-
-:::examples{title="Non-examples"}
-- $T : \mathbb{R} \to \mathbb{R}$, $Tx = x + 1$. It doesn't send $0$ to $0$. Translations are never linear (except translation by $0$).
-- $T(x, y) = (x^2, y)$. Then $T(2, 0) = (4, 0) \neq 2\,T(1, 0)$.
-- $T(x, y) = xy$. Then $T((1, 0) + (0, 1)) = 1 \neq 0 + 0$.
-:::
-
-:::example{title="Linearity depends on the field"}
-Complex conjugation $z \mapsto \bar z$ is additive, and $\overline{az} = a \bar z$ for real $a$. So it is linear as a map of *real* vector spaces $\mathbb{C} \to \mathbb{C}$. It is not linear over $\mathbb{C}$, since $\overline{i \cdot 1} = -i \neq i \cdot \bar 1$.
-:::
-
-:::remark
-Additivity alone doesn't imply homogeneity in general, as complex conjugation shows. Over $\mathbb{Q}$, it does: an additive map satisfies $T(nv) = nTv$ for integers $n$, and hence $T(\tfrac{p}{q} v) = \tfrac{p}{q} Tv$. Over $\mathbb{R}$, every *continuous* additive map $\mathbb{R} \to \mathbb{R}$ is linear. But there exist discontinuous additive maps $\mathbb{R} \to \mathbb{R}$ that are not $\mathbb{R}$-linear. They are built from a basis of $\mathbb{R}$ over $\mathbb{Q}$, using the [theorem](post:linear-algebra-4#theorem-every-vector-space-has-a-basis) from [](post:linear-algebra-4) that every vector space has a basis.
-:::
-
-## Linear Maps and Bases
-
-The following theorem says that a linear map can send a basis anywhere, and that once we know where it sends a basis, we know the whole map.
-
-![The standard grid of the plane with e1, e2 and v = 2e1 + e2, and the image grid under a linear map T, with Te1, Te2 and Tv = 2Te1 + Te2](./linear-algebra-6-figures/linear-map-grid.svg)
-
-*Figure. The linear map $T(x, y) = (x + 0.6y,\ 0.35x + y)$. It sends the square grid to a grid of parallelograms spanned by $Te_1$ and $Te_2$. Since $v = 2e_1 + e_2$, linearity forces $Tv = 2Te_1 + Te_2$: the images of $e_1$ and $e_2$ determine $T$.*
-
-:::theorem{#theorem-linear-maps-are-determined-by-a-basis title="Linear maps are determined by a basis"}
-Let $v_1, \dots, v_n$ be a basis of $V$, and let $w_1, \dots, w_n \in W$ be arbitrary. Then there is a unique linear map $T : V \to W$ with
-
-$$
-T v_j = w_j \qquad \text{for } j = 1, \dots, n.
+\begin{aligned}
+&T(a_1 v_1 + \ldots + a_m v_m) \\
+&\quad = a_1 T(v_1) + \ldots + a_m T(v_m).
+\end{aligned}
 $$
 :::
 
 :::proof
-*Existence.* Every $v \in V$ can be written uniquely as $v = c_1 v_1 + \dots + c_n v_n$, by [](post:linear-algebra-4). So we can define
+1. We have $T(0) = T(0 \cdot 0) = 0 \cdot T(0) = 0$ by [](post:linear-algebra-1#lemma-calculating-with-zero).
+2. We have $T(-v) = T((-1)v) = (-1)T(v) = -T(v),$ again by [](post:linear-algebra-1#lemma-calculating-with-zero).
+3. We use induction on $m.$ For $m = 1$ this is the second condition in [](#definition-linear-map). Assume that it holds for $m,$ and let $u = a_1 v_1 + \ldots + a_m v_m.$ Then
 
 $$
-T(c_1 v_1 + \dots + c_n v_n) = c_1 w_1 + \dots + c_n w_n.
+\begin{aligned}
+&T(u + a_{m+1} v_{m+1}) \\
+&\quad = T(u) + a_{m+1} T(v_{m+1}),
+\end{aligned}
 $$
 
-Taking $c_j = 1$ and all other coefficients $0$ gives $T v_j = w_j$. For linearity, if $u = \sum b_j v_j$ and $v = \sum c_j v_j$, then $au + v = \sum (a b_j + c_j) v_j$, so
-
-$$
-T(au + v) = \sum_j (a b_j + c_j) w_j = a \sum_j b_j w_j + \sum_j c_j w_j = a\,Tu + Tv.
-$$
-
-*Uniqueness.* If $S$ is linear with $S v_j = w_j$ for all $j$, then for any $v = \sum c_j v_j$, linearity gives $Sv = \sum c_j S v_j = \sum c_j w_j = Tv$. So $S = T$.
+and by assumption $T(u) = a_1 T(v_1) + \ldots + a_m T(v_m).$
 :::
 
-:::example
-There is a unique linear map $T : \mathbb{R}^2 \to \mathbb{R}^3$ with $T(1, 1) = (1, 0, 2)$ and $T(1, -1) = (3, 4, 0)$, since $(1, 1), (1, -1)$ is a basis of $\mathbb{R}^2$. To compute $T(x, y)$, write
+So a linear map turns a linear combination into a linear combination *with the same coefficients*. This is the most important sentence of this post.
 
-$$
-(x, y) = \tfrac{x + y}{2}(1, 1) + \tfrac{x - y}{2}(1, -1),
-$$
+To check that a map is linear, we can put both conditions into one.
 
-so
-
-$$
-T(x, y) = \tfrac{x + y}{2}(1, 0, 2) + \tfrac{x - y}{2}(3, 4, 0) = (2x - y,\ 2x - 2y,\ x + y).
-$$
-:::
-
-:::remark
-The same proof works for infinite bases: if $B$ is a basis of $V$ and $f : B \to W$ is any function, there is a unique linear map $T : V \to W$ that agrees with $f$ on $B$. If you know category theory, this says that $V$ is the *free* vector space on the set $B$.
-:::
-
-## The Vector Space of Linear Maps
-
-Linear maps $V \to W$ can be added and scaled pointwise, just like functions in [](post:linear-algebra-1).
-
-:::proposition{title="$\mathcal{L}(V, W)$ is a vector space"}
-For $S, T \in \mathcal{L}(V, W)$ and $a \in \mathbb{F}$, define
-
-$$
-(S + T)v = Sv + Tv, \qquad (aT)v = a(Tv).
-$$
-
-Then $S + T$ and $aT$ are linear, and with these operations $\mathcal{L}(V, W)$ is a vector space over $\mathbb{F}$.
+:::lemma{#lemma-one-condition title="One condition"}
+A map $T \colon V \to W$ is linear if and only if $T(au + v) = aT(u) + T(v)$ for all $u, v \in V$ and all $a \in \mathbb{F}.$
 :::
 
 :::proof
-For $u, v \in V$ and $b \in \mathbb{F}$,
+$(\Rightarrow)$ If $T$ is linear, then $T(au + v) = T(au) + T(v) = aT(u) + T(v).$
 
-$$
-(S + T)(bu + v) = S(bu + v) + T(bu + v) = bSu + Sv + bTu + Tv = b(S + T)u + (S + T)v,
-$$
-
-so $S + T$ is linear, and similarly for $aT$. So $\mathcal{L}(V, W)$ is a subset of the vector space $W^V$ of all functions $V \to W$ (with pointwise operations), it contains the zero map, and it is closed under addition and scalar multiplication. By the subspace test of [](post:linear-algebra-2), it is a subspace of $W^V$, and in particular a vector space.
+$(\Leftarrow)$ With $a = 1$ we get the first condition in [](#definition-linear-map). With $a = 1$ and $u = v = 0$ we get $T(0) = T(0) + T(0),$ and so $T(0) = 0.$ With $v = 0$ we now get $T(au) = aT(u) + T(0) = aT(u),$ and this is the second condition.
 :::
 
-We will show in [](post:linear-algebra-8) that if $V$ and $W$ are finite-dimensional, then $\dim \mathcal{L}(V, W) = (\dim V)(\dim W)$.
+## Moving The Plane
 
-## Composition
+For maps of the plane, we can really see what they do. Here are four of them, and they all act on the same house.
 
-:::proposition{title="Composition of linear maps"}
-If $T \in \mathcal{L}(U, V)$ and $S \in \mathcal{L}(V, W)$, then the composition $ST = S \circ T$, defined by $(ST)u = S(Tu)$, is a linear map $U \to W$.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fourWaysToMoveThePlaneStill.src} />
+  <img
+    src={fourWaysToMoveThePlane.src}
+    alt="Four copies of a house on an axis. The first one is turned, the second one is reflected, the third one is pressed flat onto the axis, and the fourth one is pushed sideways"
+    width="720"
+    height="296"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Four linear maps of the plane.*
+
+:::example{#example-maps-of-the-plane title="Maps of the plane"}
+The following maps $\mathbb{R}^2 \to \mathbb{R}^2$ are linear.
+
+- The *reflection* in the first axis, $T(x, y) = (x, -y).$
+- The *projection* onto the first axis, $T(x, y) = (x, 0).$
+- The *shear* $T(x, y) = (x + cy, y)$ with a number $c \in \mathbb{R}.$ The higher a point lies, the further it is pushed sideways.
+- The *scaling* $T(x, y) = (cx, cy).$
+
+Let us check this for the shear. For $u = (x, y),$ $v = (x', y')$ and $a \in \mathbb{R}$ we have
+
+$$
+\begin{aligned}
+&T(au + v) \\
+&\quad = T(ax + x', ay + y') \\
+&\quad = (ax + x' + c(ay + y'), \, ay + y') \\
+&\quad = a(x + cy, y) + (x' + cy', y') \\
+&\quad = aT(u) + T(v).
+\end{aligned}
+$$
+
+The other ones are checked in the same way.
+:::
+
+The *rotation* around the origin is linear, too. If we turn a parallelogram, then it remains a parallelogram, and its diagonal remains its diagonal. So $T(u + v) = T(u) + T(v),$ and we see $T(av) = aT(v)$ in the same way. But what is its formula? We will find it below, and it will be surprisingly easy.
+
+In the picture, straight lines stay straight. This holds for every linear map. A line consists of the points $p + tv$ with $t \in \mathbb{F},$ and
+
+$$
+T(p + tv) = T(p) + tT(v).
+$$
+
+This is again a line, or a single point if $T(v) = 0.$ Moreover, parallel lines have the same direction $v,$ and so their images have the same direction $T(v).$
+
+## What Is Not Linear
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoMapsThatAreNotLinearStill.src} />
+  <img
+    src={twoMapsThatAreNotLinear.src}
+    alt="Two grids. The left one is moved away, and the origin leaves its place. The right one is bent, and its horizontal lines become curves"
+    width="720"
+    height="318"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. What a linear map cannot do.*
+
+:::example{#example-not-linear title="Three maps that are not linear"}
+(1) The translation $T(v) = v + p$ with a fixed vector $p \neq 0$ is not linear, because $T(0) = p \neq 0.$ This is always the first thing to check: a linear map cannot move the origin.
+
+(2) The map $T(x, y) = (x, y + x^2)$ satisfies $T(0) = 0,$ but it bends straight lines. We have $T(1, 0) = (1, 1)$ and $T(2, 0) = (2, 4),$ and this is not $2T(1, 0).$
+
+(3) The map $T \colon \mathbb{R}^2 \to \mathbb{R}$ with $T(x, y) = xy$ is not linear, because $T(1, 0) + T(0, 1) = 0,$ but $T(1, 1) = 1.$
+:::
+
+At school, the functions $f(x) = ax + b$ are often called linear, because their graphs are straight lines. In linear algebra, such a function is only linear if $b = 0.$ If there is a fee at the cash desk that everybody has to pay, then it does matter whether you pay together or separately.
+
+:::example{#example-conjugation title="The field matters"}
+The complex conjugation $T(z) = \overline{z}$ on $\mathbb{C}$ satisfies $\overline{z + w} = \overline{z} + \overline{w},$ and $\overline{az} = a\overline{z}$ for every *real* number $a.$ So it is linear if $\mathbb{C}$ is a vector space over $\mathbb{R}.$ But over $\mathbb{C}$ it is not linear, because $T(i \cdot 1) = -i,$ and this is not $i \cdot T(1) = i.$
+:::
+
+## Maps Between Lists
+
+Back to the shop. If bread costs $3,$ milk costs $2$ and an apple costs $1,$ then the price of a basket $(x_1, x_2, x_3)$ is $3x_1 + 2x_2 + x_3.$ Now there is a second shop with other prices, and we want to compare. Then the result consists of two numbers. For such maps, it is useful to write the vectors as *columns*:
+
+$$
+T\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix}
+= \begin{pmatrix} 3x_1 + 2x_2 + x_3 \\ 4x_1 + x_2 + 2x_3 \end{pmatrix}.
+$$
+
+A column is only another way to write a list. The coefficients form a matrix with $2$ rows, one for each shop, and $3$ columns, one for each thing that we can buy. In general it looks like this.
+
+:::example{#example-maps-between-coordinate-spaces title="The map of a matrix"}
+Let $A = (a_{ij})$ be an $m \times n$ matrix with entries in $\mathbb{F}.$ We define a map $T_A \colon \mathbb{F}^n \to \mathbb{F}^m$ by
+
+$$
+\begin{aligned}
+&T_A\begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix} \\
+&\quad = \begin{pmatrix}
+a_{11} x_1 + \ldots + a_{1n} x_n \\
+\vdots \\
+a_{m1} x_1 + \ldots + a_{mn} x_n
+\end{pmatrix}.
+\end{aligned}
+$$
+
+For short, the entry of $T_A(x)$ in the place $i$ is
+
+$$
+\big(T_A(x)\big)_i = \sum_{j=1}^n a_{ij} x_j.
+$$
+
+This map is linear, because for $x, y \in \mathbb{F}^n$ and $c \in \mathbb{F}$ we have
+
+$$
+\begin{aligned}
+&\sum_{j=1}^n a_{ij}(cx_j + y_j) \\
+&\quad = c\sum_{j=1}^n a_{ij} x_j + \sum_{j=1}^n a_{ij} y_j
+\end{aligned}
+$$
+
+for every $i.$
+:::
+
+(The sign $\sum$ stands for a sum. We put in $j = 1, 2, \ldots, n$ one after the other and add up the results. So $\sum_{j=1}^n a_{ij} x_j = a_{i1} x_1 + a_{i2} x_2 + \ldots + a_{in} x_n.$)
+
+Are there other linear maps from $\mathbb{F}^n$ to $\mathbb{F}^m?$ No! We will prove this soon.
+
+## Maps Between Functions
+
+Not only arrows and lists can be mapped. The derivative takes a function and gives us a function.
+
+:::example{#example-derivative title="The derivative"}
+The map $D \colon \mathcal{P}(\mathbb{R}) \to \mathcal{P}(\mathbb{R})$ with $D(p) = p'$ is linear, because we know from analysis that $(p + q)' = p' + q'$ and $(ap)' = ap'.$ Written out, it is
+
+$$
+\begin{aligned}
+&D(a_0 + a_1 x + a_2 x^2 + \ldots + a_m x^m) \\
+&\quad = a_1 + 2a_2 x + \ldots + m a_m x^{m-1}.
+\end{aligned}
+$$
+
+For example, $D(5 + x + 3x^2 + 2x^3) = 1 + 6x + 6x^2.$ This formula makes sense over every field, even if there are no limits.
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whatTheDerivativeDoesStill.src} />
+  <img
+    src={whatTheDerivativeDoes.src}
+    alt="A row with the coefficients 5, 1, 3 and 2 of a polynomial. The coefficients of x, x squared and x cubed move one place to the left and are multiplied by 1, 2 and 3. The result is 1, 6, 6 and 0"
+    width="720"
+    height="290"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The derivative of $5 + x + 3x^2 + 2x^3.$*
+
+:::example{#example-more-maps title="More maps"}
+(1) The *integral* $T \colon \mathcal{P}(\mathbb{R}) \to \mathbb{R}$ with $T(p) = \int_0^1 p(x) \, dx$ is linear. It takes a polynomial and gives us a number.
+
+(2) The *evaluation* at a point $c \in \mathbb{F}$ is the map $\mathcal{P}(\mathbb{F}) \to \mathbb{F}$ with $p \mapsto p(c).$ It is linear, because $(p + q)(c) = p(c) + q(c)$ and $(ap)(c) = ap(c).$
+
+(3) The multiplication by $x$ is the map $M \colon \mathcal{P}(\mathbb{F}) \to \mathcal{P}(\mathbb{F})$ with $M(p) = xp.$
+
+(4) On the space $\mathbb{F}^\infty$ of all sequences, there are the two *shifts*
+
+$$
+\begin{aligned}
+L(x_1, x_2, x_3, \ldots) &= (x_2, x_3, x_4, \ldots), \\
+R(x_1, x_2, x_3, \ldots) &= (0, x_1, x_2, \ldots).
+\end{aligned}
+$$
+
+(5) For all vector spaces $V$ and $W$ there is the *zero map* $V \to W$ with $v \mapsto 0,$ and on every $V$ there is the *identity* $I$ with $I(v) = v.$
+:::
+
+So the same theory works for rotations and for derivatives. This is why linear algebra appears everywhere in analysis.
+
+## A Basis Is Enough
+
+A linear map must move infinitely many vectors. How much do we have to say to describe it?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={everythingFollowsTwoArrowsStill.src} />
+  <img
+    src={everythingFollowsTwoArrows.src}
+    alt="A green and a brown arrow move to new places. The whole grid, a small house and a golden point move along with them"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two arrows decide about the whole plane.*
+
+In the picture, we only decide where the two arrows $e_1$ and $e_2$ go. Everything else has no choice. The golden point is $2e_1 + e_2,$ and so it must go to $2T(e_1) + T(e_2).$ This is true for all vectors, because each one is a linear combination of $e_1$ and $e_2.$ And there is a second half: we may choose *any* two places for $T(e_1)$ and $T(e_2).$
+
+:::theorem{#theorem-linear-maps-are-determined-by-a-basis title="A basis is enough"}
+Let $v_1, \ldots, v_n$ be a basis of $V,$ and let $w_1, \ldots, w_n$ be any vectors in $W.$ Then there is exactly one linear map $T \colon V \to W$ with
+
+$$
+T(v_1) = w_1, \; \ldots, \; T(v_n) = w_n.
+$$
 :::
 
 :::proof
-$(ST)(au + v) = S(a\,Tu + Tv) = a\,S(Tu) + S(Tv) = a\,(ST)u + (ST)v$.
+*There is at most one.* Let $S$ and $T$ be two such maps, and let $v \in V.$ We write $v = a_1 v_1 + \ldots + a_n v_n.$ By [](#proposition-first-properties),
+
+$$
+\begin{aligned}
+S(v) &= a_1 w_1 + \ldots + a_n w_n \\
+&= T(v).
+\end{aligned}
+$$
+
+So $S = T.$
+
+*There is one.* By [](post:linear-algebra-4#proposition-unique-coordinates), every $v \in V$ can be written as $a_1 v_1 + \ldots + a_n v_n$ in exactly one way. So we can define
+
+$$
+T(v) = a_1 w_1 + \ldots + a_n w_n.
+$$
+
+The vector $v_j$ has the coordinate $1$ in the place $j$ and $0$ in all other places, and so $T(v_j) = w_j.$ It remains to show that $T$ is linear. Let $u$ and $v$ have the coordinates $a_1, \ldots, a_n$ and $b_1, \ldots, b_n,$ and let $c \in \mathbb{F}.$ By [](post:linear-algebra-4#lemma-calculating-with-coordinates), $cu + v$ has the coordinates $ca_1 + b_1, \ldots, ca_n + b_n.$ So
+
+$$
+\begin{aligned}
+&T(cu + v) \\
+&\quad = (ca_1 + b_1) w_1 + \ldots \\
+&\qquad + (ca_n + b_n) w_n \\
+&\quad = cT(u) + T(v).
+\end{aligned}
+$$
+
+By [](#lemma-one-condition), $T$ is linear.
 :::
 
-We call $ST$ the **product** of $S$ and $T$. It has the properties you would expect, whenever the products make sense:
-
-- **associativity:** $(T_1 T_2) T_3 = T_1 (T_2 T_3)$;
-- **identity:** $TI = IT = T$, with the identity on the appropriate space;
-- **distributivity:** $(S_1 + S_2)T = S_1 T + S_2 T$ and $S(T_1 + T_2) = S T_1 + S T_2$.
-
-Associativity holds for any composition of functions. The distributive laws follow from the definitions: for example, $(S(T_1 + T_2))v = S(T_1 v + T_2 v) = S T_1 v + S T_2 v$, using that $S$ is linear.
-
-What the product does *not* have is commutativity, even when both $ST$ and $TS$ are defined.
-
-:::example{title="Differentiation and multiplication by x do not commute"}
-On $\mathcal{P}(\mathbb{R})$, let $D$ be differentiation and $M$ multiplication by $x$. Then
+:::example{#example-find-the-map title="Find the map"}
+There is exactly one linear map $T \colon \mathbb{R}^2 \to \mathbb{R}^3$ with
 
 $$
-(DM)p = (xp)' = p + xp', \qquad (MD)p = xp'.
+\begin{aligned}
+T(1, 1) &= (1, 0, 2), \\
+T(1, -1) &= (3, 4, 0),
+\end{aligned}
 $$
 
-So $DM - MD = I$, and in particular $DM \neq MD$. (This identity is the algebraic form of the canonical commutation relation in quantum mechanics.)
+because $(1, 1), (1, -1)$ is a basis of $\mathbb{R}^2.$ What is $T(x, y)?$ By [](post:linear-algebra-4#example-two-addresses), the coordinates of $(x, y)$ in this basis are $\frac{x + y}{2}$ and $\frac{x - y}{2}.$ So
+
+$$
+\begin{aligned}
+T(x, y) &= \frac{x + y}{2}(1, 0, 2) \\
+&\quad + \frac{x - y}{2}(3, 4, 0) \\
+&= (2x - y, \, 2x - 2y, \, x + y).
+\end{aligned}
+$$
 :::
 
-:::remark
-The distributive laws and associativity say that $\mathcal{L}(V)$, with addition and composition, is a ring with identity $I$. It is also a vector space, and composition is compatible with scalars: $(aS)T = a(ST) = S(aT)$. If you know the term, $\mathcal{L}(V)$ is an **$\mathbb{F}$-algebra**. It is noncommutative as soon as $\dim V \geq 2$ (Exercise 4).
-:::
+Now we can find all linear maps between lists.
 
-## Linear Maps Between Coordinate Spaces
-
-We can now show that the maps $\mathbb{F}^n \to \mathbb{F}^m$ from [](#example-maps-between-coordinate-spaces) are all of them.
-
-:::proposition{title="Linear maps from $\mathbb{F}^n$ to $\mathbb{F}^m$"}
-Every linear map $T : \mathbb{F}^n \to \mathbb{F}^m$ has the form
-
-$$
-T(x_1, \dots, x_n) = \Big( \sum_{j = 1}^n A_{1j} x_j,\ \dots,\ \sum_{j = 1}^n A_{mj} x_j \Big)
-$$
-
-for unique scalars $A_{ij} \in \mathbb{F}$. Specifically, $A_{ij}$ is the $i$-th coordinate of $T e_j$.
+:::corollary{#corollary-all-maps-between-lists title="All linear maps between lists"}
+Let $T \colon \mathbb{F}^n \to \mathbb{F}^m$ be linear. Then there is exactly one $m \times n$ matrix $A$ with $T = T_A.$ Its columns are the vectors $T(e_1), \ldots, T(e_n).$
 :::
 
 :::proof
-Write $T e_j = (A_{1j}, \dots, A_{mj})$. The map defined by the formula is linear and sends $e_j$ to $(A_{1j}, \dots, A_{mj})$, so it agrees with $T$ on the standard basis. By the uniqueness part of the [theorem on bases](#theorem-linear-maps-are-determined-by-a-basis), it equals $T$. The $A_{ij}$ are unique since they are determined by the vectors $T e_j$.
+Let $A = (a_{ij})$ be any $m \times n$ matrix. If we put $x = e_j$ into [](#example-maps-between-coordinate-spaces), then only the terms with $x_j = 1$ are left, and we get
+
+$$
+T_A(e_j) = \begin{pmatrix} a_{1j} \\ \vdots \\ a_{mj} \end{pmatrix}.
+$$
+
+This is the column $j$ of $A.$ By [](#theorem-linear-maps-are-determined-by-a-basis), we have $T = T_A$ if and only if $T(e_j) = T_A(e_j)$ for all $j.$ So $T = T_A$ holds if and only if the columns of $A$ are $T(e_1), \ldots, T(e_n),$ and there is exactly one such matrix.
 :::
 
-The scalars $A_{ij}$ form an $m \times n$ matrix, whose $j$-th column is $T e_j$. In [](post:linear-algebra-8) we will do the same for linear maps between arbitrary finite-dimensional spaces, using bases instead of the standard basis.
+Remember this rule: **the columns of the matrix are the images of the vectors $e_1, \ldots, e_n.$** With it, we can write down a matrix without any calculation.
 
-## What's Next
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whereDoTheTwoArrowsGoStill.src} />
+  <img
+    src={whereDoTheTwoArrowsGo.src}
+    alt="A circle with a green arrow and a brown arrow that are perpendicular to each other. Both turn by the same angle. Dashed lines show their coordinates, cosine and sine for the green one, and minus sine and cosine for the brown one"
+    width="720"
+    height="328"
+    loading="lazy"
+  />
+</picture>
 
-In [](post:linear-algebra-7) we study the two subspaces attached to every linear map: its **kernel** (the vectors sent to $0$) and its **image**. The main result is the [rank–nullity theorem](post:linear-algebra-7#theorem-rank-nullity-theorem), $\dim V = \dim \ker T + \dim \operatorname{im} T$, the most useful formula in finite-dimensional linear algebra.
+*Figure. The images of $e_1$ and $e_2$ under a rotation.*
+
+:::example{#example-rotation title="The formula for a rotation"}
+Let $R_\theta \colon \mathbb{R}^2 \to \mathbb{R}^2$ be the rotation around the origin by the angle $\theta.$ Where do $e_1$ and $e_2$ go? By the definition of sine and cosine, $e_1 = (1, 0)$ goes to $(\cos\theta, \sin\theta).$ The vector $e_2 = (0, 1)$ is a quarter turn ahead of $e_1,$ and it goes to $(-\sin\theta, \cos\theta).$ These are the two columns, and so $R_\theta$ is given by the matrix
+
+$$
+\begin{pmatrix}
+\cos\theta & -\sin\theta \\
+\sin\theta & \cos\theta
+\end{pmatrix}.
+$$
+
+Written out, this is
+
+$$
+R_\theta\begin{pmatrix} x \\ y \end{pmatrix}
+= \begin{pmatrix} x\cos\theta - y\sin\theta \\ x\sin\theta + y\cos\theta \end{pmatrix}.
+$$
+:::
+
+In the same way, we find the matrices of the reflection, the projection and the shear from [](#example-maps-of-the-plane):
+
+$$
+\begin{gathered}
+\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \quad
+\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \quad
+\begin{pmatrix} 1 & c \\ 0 & 1 \end{pmatrix}.
+\end{gathered}
+$$
+
+## Adding Maps
+
+We can add two linear maps and scale them, as with functions. Then the maps themselves become vectors.
+
+:::proposition{#proposition-space-of-linear-maps title="The space of linear maps"}
+For $S, T \in \mathcal{L}(V, W)$ and $c \in \mathbb{F}$ let
+
+$$
+\begin{aligned}
+(S + T)(v) &= S(v) + T(v), \\
+(cT)(v) &= cT(v)
+\end{aligned}
+$$
+
+for all $v \in V.$ Then $S + T$ and $cT$ are linear, and with these operations $\mathcal{L}(V, W)$ is a vector space over $\mathbb{F}.$
+:::
+
+:::proof
+Let $u, v \in V$ and $a \in \mathbb{F}.$ Then
+
+$$
+\begin{aligned}
+&(S + T)(au + v) \\
+&\quad = aS(u) + S(v) + aT(u) + T(v) \\
+&\quad = a(S + T)(u) + (S + T)(v), \\
+&(cT)(au + v) \\
+&\quad = c(aT(u) + T(v)) \\
+&\quad = a(cT)(u) + (cT)(v).
+\end{aligned}
+$$
+
+By [](#lemma-one-condition), $S + T$ and $cT$ are linear. So we have two operations on $\mathcal{L}(V, W).$ The axioms in [](post:linear-algebra-1#definition-vector-space) are checked at every $v \in V$ as in [](post:linear-algebra-1#proposition-functions), where the rules for scalars are replaced by the axioms for the vector space $W.$ The zero vector is the zero map.
+:::
+
+In [](post:linear-algebra-8) we will see that adding two maps between lists means to add their matrices.
+
+## One After The Other
+
+Two maps can also be done one after the other. For this, the first one must end where the second one begins.
+
+:::definition{#definition-product title="Product of linear maps"}
+Let $T \in \mathcal{L}(U, V)$ and $S \in \mathcal{L}(V, W).$ Their *product* $ST \colon U \to W$ is the composition
+
+$$
+(ST)(u) = S(T(u)).
+$$
+:::
+
+Be careful: in $ST,$ the map $T$ comes *first*. We read the product from right to left, because $T$ stands next to the vector.
+
+:::proposition{#proposition-product title="Rules for products"}
+1. If $T \in \mathcal{L}(U, V)$ and $S \in \mathcal{L}(V, W),$ then $ST$ is linear.
+2. Whenever the products are defined, we have
+
+$$
+\begin{aligned}
+(T_1 T_2) T_3 &= T_1 (T_2 T_3), \\
+(S_1 + S_2) T &= S_1 T + S_2 T, \\
+S (T_1 + T_2) &= S T_1 + S T_2, \\
+TI &= IT = T.
+\end{aligned}
+$$
+:::
+
+:::proof
+1. For $u, v \in U$ and $a \in \mathbb{F}$ we have
+
+$$
+\begin{aligned}
+&S(T(au + v)) \\
+&\quad = S(aT(u) + T(v)) \\
+&\quad = aS(T(u)) + S(T(v)).
+\end{aligned}
+$$
+
+2. We put in a vector $v.$ Both sides of the first equation give $T_1(T_2(T_3(v))).$ Both sides of the second one give $S_1(T(v)) + S_2(T(v)).$ For the third one, we use that $S$ is linear: $S(T_1(v) + T_2(v)) = S(T_1(v)) + S(T_2(v)).$ The last line is clear.
+:::
+
+These rules look like the rules for numbers. But one of them is missing.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theOrderMattersStill.src} />
+  <img
+    src={theOrderMatters.src}
+    alt="Two copies of a house. The left one is turned and then pushed sideways, the right one is pushed sideways and then turned. In the end they look different"
+    width="720"
+    height="298"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two maps in different orders.*
+
+If we turn the house first and then push it, then we do not get the same as if we push it first and then turn it. So in general
+
+$$
+ST \neq TS.
+$$
+
+:::example{#example-not-commutative title="Derivative and multiplication"}
+On $\mathcal{P}(\mathbb{R})$ we have the derivative $D$ and the multiplication $M$ by $x.$ By the product rule,
+
+$$
+\begin{aligned}
+(DM)(p) &= (xp)' = p + xp', \\
+(MD)(p) &= xp'.
+\end{aligned}
+$$
+
+So $DM \neq MD.$ The difference is $DM - MD = I.$ In quantum mechanics, the position and the momentum of a particle are described by two operators of this kind, and this equation is the reason why one cannot measure both of them exactly at the same time.
+:::
+
+Sometimes the order does not matter. If we rotate by $\beta$ and then by $\alpha,$ then together we have rotated by $\alpha + \beta.$
+
+:::example{#example-addition-formulas title="A gift: the addition formulas"}
+We have $R_\alpha R_\beta = R_{\alpha + \beta}.$ Let us put in $e_1.$ By [](#example-rotation),
+
+$$
+\begin{aligned}
+&R_\alpha\begin{pmatrix} \cos\beta \\ \sin\beta \end{pmatrix} \\
+&\quad = \begin{pmatrix}
+\cos\alpha \cos\beta - \sin\alpha \sin\beta \\
+\sin\alpha \cos\beta + \cos\alpha \sin\beta
+\end{pmatrix}.
+\end{aligned}
+$$
+
+On the other hand, $R_{\alpha + \beta}(e_1)$ is the vector with the entries $\cos(\alpha + \beta)$ and $\sin(\alpha + \beta).$ So we have found the formulas
+
+$$
+\begin{aligned}
+\cos(\alpha + \beta) &= \cos\alpha \cos\beta \\
+&\quad - \sin\alpha \sin\beta, \\
+\sin(\alpha + \beta) &= \sin\alpha \cos\beta \\
+&\quad + \cos\alpha \sin\beta.
+\end{aligned}
+$$
+:::
+
+Nobody has to learn these formulas by heart any more.
+
+For an operator $T \in \mathcal{L}(V)$ we can form the powers
+
+$$
+T^0 = I, \quad T^1 = T, \quad T^2 = TT
+$$
+
+and so on. For example, $T^3 = TTT$ and $D^2(p) = p''.$ In the third chapter, these powers will tell us a lot about $T.$
+
+## Summary
+
+- A linear map respects addition and scaling. So it turns linear combinations into linear combinations with the same coefficients. In particular, $T(0) = 0.$
+- Rotations around the origin, reflections, projections and shears are linear, and so are derivatives, integrals and evaluations. Translations are not linear.
+- For each choice of the images of a basis, there is exactly one linear map.
+- Every linear map $\mathbb{F}^n \to \mathbb{F}^m$ is given by an $m \times n$ matrix. Its columns are $T(e_1), \ldots, T(e_n).$
+- The linear maps from $V$ to $W$ form a vector space.
+- The product $ST$ means that we do $T$ first and then $S.$ In general $ST \neq TS.$
+
+## Outlook
+
+The projection onto an axis is different from the other three maps. It destroys the house, and nobody can bring it back. The rotation, the reflection and the shear can all be undone. How can we see from a linear map how much gets lost? In [](post:linear-algebra-7) we look at the vectors that are mapped to $0,$ and at the vectors that can be reached. These are two subspaces, the *kernel* and the *image*, and their dimensions are connected by the most useful formula of this chapter.
 
 ## Exercises
 
-1. For which $b, c \in \mathbb{R}$ is $T : \mathbb{R}^3 \to \mathbb{R}^2$, $T(x, y, z) = (2x - 4y + 3z + b,\ 6x + cxyz)$, linear?
-2. Show that $T : \mathcal{P}(\mathbb{R}) \to \mathbb{R}^2$, $T(p) = \big(3p(4) + 5p'(6),\ \int_{-1}^{2} x^3 p(x)\,dx\big)$, is linear.
-3. Show that every linear map $\mathbb{F} \to \mathbb{F}$ is multiplication by a scalar. More generally, show that $T \mapsto T(1)$ is a bijection $\mathcal{L}(\mathbb{F}, W) \to W$.
-4. Find $S, T \in \mathcal{L}(\mathbb{F}^2)$ with $ST \neq TS$. Then do the same in $\mathcal{L}(V)$ for any $V$ with $\dim V \geq 2$.
-5. Suppose $V$ is finite-dimensional, $U$ is a subspace of $V$, and $S \in \mathcal{L}(U, W)$. Show that there is $T \in \mathcal{L}(V, W)$ with $Tu = Su$ for all $u \in U$. *Hint:* use a complement of $U$.
-6. Suppose $T \in \mathcal{L}(V, W)$ and $v_1, \dots, v_m \in V$ are such that $Tv_1, \dots, Tv_m$ is linearly independent. Show that $v_1, \dots, v_m$ is linearly independent. Is the converse true?
-7. Show that the trace $M_{n \times n}(\mathbb{F}) \to \mathbb{F}$, $A \mapsto A_{11} + \dots + A_{nn}$, is linear.
-8. Show that $f : \mathbb{R}^2 \to \mathbb{R}$, $f(x, y) = (x^3 + y^3)^{1/3}$, satisfies $f(av) = a f(v)$ for all $a \in \mathbb{R}$, but is not linear.
-9. Find the unique linear map $T : \mathcal{P}_2(\mathbb{R}) \to \mathbb{R}$ with $T(1) = 1$, $T(x) = 0$ and $T(x^2) = \tfrac13$. Show that it equals $p \mapsto \tfrac12 \int_{-1}^1 p(x)\,dx$.
+:::exercise
+Which of these maps $\mathbb{R}^2 \to \mathbb{R}^2$ are linear?
+
+1. $T(x, y) = (3x - y, 0)$
+2. $T(x, y) = (x + 1, y)$
+3. $T(x, y) = (|x|, y)$
+4. $T(x, y) = (y, x)$
+:::
+
+:::exercise
+Find the matrices of the following maps of the plane: the rotation by a quarter turn, the reflection in the line $y = x,$ and the projection onto the line $y = x.$ (*Hint:* where do $e_1$ and $e_2$ go?)
+:::
+
+:::exercise
+Find the linear map $T \colon \mathbb{R}^2 \to \mathbb{R}^2$ with $T(1, 2) = (1, 0)$ and $T(2, 3) = (0, 1).$
+:::
+
+:::exercise
+Is there a linear map $T \colon \mathbb{R}^2 \to \mathbb{R}$ with $T(1, 1) = 1,$ $T(1, 2) = 2$ and $T(2, 3) = 4?$ Why does this not contradict [](#theorem-linear-maps-are-determined-by-a-basis)?
+:::
+
+:::exercise
+Show that every linear map $T \colon \mathbb{F} \to \mathbb{F}$ has the form $T(x) = cx$ with some $c \in \mathbb{F}.$
+:::
+
+:::exercise
+Let $T \in \mathcal{L}(V, W),$ and let $v_1, \ldots, v_m \in V.$ Show that if $T(v_1), \ldots, T(v_m)$ is linearly independent, then $v_1, \ldots, v_m$ is linearly independent. Is the converse true?
+:::
+
+:::exercise
+Let $V$ be finite-dimensional, let $U$ be a subspace of $V,$ and let $S \in \mathcal{L}(U, W).$ Show that there is a $T \in \mathcal{L}(V, W)$ with $T(u) = S(u)$ for all $u \in U.$
+:::
+
+:::exercise
+The *trace* of a matrix $A = (a_{ij})$ in $M_n(\mathbb{F})$ is the sum of its diagonal, $a_{11} + a_{22} + \ldots + a_{nn}.$ Show that the trace is a linear map $M_n(\mathbb{F}) \to \mathbb{F}.$
+:::
+
+:::exercise
+Let $L$ and $R$ be the two shifts from [](#example-more-maps). Calculate $LR$ and $RL.$
+:::
+
+:::exercise
+Find two maps $S, T \in \mathcal{L}(\mathbb{R}^2)$ with $ST = 0$ and $TS \neq 0.$
+:::
+
+:::exercise
+Simpson's rule says that
+
+$$
+\begin{aligned}
+&\int_0^1 p(x) \, dx \\
+&\quad = \frac{1}{6}\left(p(0) + 4p\left(\tfrac{1}{2}\right) + p(1)\right)
+\end{aligned}
+$$
+
+for all $p \in \mathcal{P}_2(\mathbb{R}).$ Prove this by checking only three polynomials. Then show that it even holds on $\mathcal{P}_3(\mathbb{R}).$
+:::
+
+## References
+
+- <span id="axl24">[Axl24]</span> S. Axler, *Linear Algebra Done Right*, 4th edition, Springer, 2024.
+- <span id="fis19">[FIS19]</span> S. H. Friedberg, A. J. Insel and L. E. Spence, *Linear Algebra*, 5th edition, Pearson, 2019.
