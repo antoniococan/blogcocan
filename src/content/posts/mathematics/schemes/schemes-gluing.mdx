@@ -1,0 +1,415 @@
+---
+title: "Schemes - 10"
+subtitle: "Gluing Schemes"
+author: "Antonio Cocan"
+pubDatetime: 2027-01-01T21:10:00+02:00
+modDatetime: 2027-01-01T21:10:00+02:00
+description: "We learn how to build schemes from pieces. Two lines give the line with two origins or the projective line, and it only depends on the rule for gluing."
+tags:
+  - mathematics
+  - algebraic-geometry
+featured: false
+draft: false
+---
+
+import aRingOrAMoebiusStrip from "./schemes-gluing-figures/a-ring-or-a-moebius-strip-moving.svg";
+import aRingOrAMoebiusStripStill from "./schemes-gluing-figures/a-ring-or-a-moebius-strip.svg";
+import twoPiecesAndACommonPart from "./schemes-gluing-figures/two-pieces-and-a-common-part-moving.svg";
+import twoPiecesAndACommonPartStill from "./schemes-gluing-figures/two-pieces-and-a-common-part.svg";
+import oneOverXAsAPartner from "./schemes-gluing-figures/one-over-x-as-a-partner-moving.svg";
+import oneOverXAsAPartnerStill from "./schemes-gluing-figures/one-over-x-as-a-partner.svg";
+import theLineAndOneMorePoint from "./schemes-gluing-figures/the-line-and-one-more-point-moving.svg";
+import theLineAndOneMorePointStill from "./schemes-gluing-figures/the-line-and-one-more-point.svg";
+import theSameFunctionTwice from "./schemes-gluing-figures/the-same-function-twice-moving.svg";
+import theSameFunctionTwiceStill from "./schemes-gluing-figures/the-same-function-twice.svg";
+import threePiecesAndTwoWays from "./schemes-gluing-figures/three-pieces-and-two-ways-moving.svg";
+import threePiecesAndTwoWaysStill from "./schemes-gluing-figures/three-pieces-and-two-ways.svg";
+
+## Introduction
+
+In [](post:schemes-7) we defined schemes, and we met the line with two origins. We made it from two lines, and we had to say by hand what the points, the topology and the functions are. This was all right for one example. But most of the interesting schemes are made of pieces, and we don't want to do this work again and again.
+
+So in this post we learn how to glue in general. The result is a machine: we put in the pieces and a rule for how they fit together, and out comes a scheme. Then we use the machine to build the most important scheme that is not affine, the *projective line*.
+
+- We glue a strip of paper, and we see that the *way* of gluing matters.
+- We glue two schemes, and we describe the points, the topology and the functions of the result.
+- We glue two lines once more, but this time with the rule $y = \frac{1}{x}.$
+- We find the point at infinity, and we find all functions on the projective line. There are surprisingly few of them!
+- We glue many pieces. Then we need one more condition.
+
+This post goes with Section 4.4 of [[Vak25]](#vak25).
+
+## The Way Of Gluing Matters
+
+Take a strip of paper and glue its two ends together. What do you get?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aRingOrAMoebiusStripStill.src} />
+  <img
+    src={aRingOrAMoebiusStrip.src}
+    alt="A strip of paper with two golden ends, a green edge and a brown edge. First it is bent and glued to a ring. Then one end is turned before it is glued, and we get a Möbius strip"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. One strip, and two ways to glue its ends.*
+
+It depends on how you do it! If you just bend the strip, then you get a ring. If you turn one end around before you glue, then you get a *Möbius strip*. The ring has two edges, a green one and a brown one. On the Möbius strip, the green edge continues as the brown edge, and so there is only one.
+
+We had the same strip both times, and we have glued the same two ends. Only one thing was different: *which point comes to lie on which point*. So if we want to glue, then it is not enough to know the pieces. We also need a rule that tells us who belongs to whom.
+
+## Gluing Two Pieces
+
+To glue two schemes $X_1$ and $X_2,$ we need three things:
+
+1. the two schemes $X_1$ and $X_2,$
+2. an open subset $U_1 \subseteq X_1$ and an open subset $U_2 \subseteq X_2,$
+3. an isomorphism $\varphi \colon U_1 \to U_2.$
+
+The isomorphism is the rule. It says that the point $x \in U_1$ and the point $\varphi(x) \in U_2$ should become *one* point.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoPiecesAndACommonPartStill.src} />
+  <img
+    src={twoPiecesAndACommonPart.src}
+    alt="Two regions, each with a golden part in it. They move together until the two golden parts lie exactly on each other, and then they are one shape"
+    width="720"
+    height="318"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two pieces are glued along an open part.*
+
+There is one difference to the strip of paper. There, we glued along an edge, which is very thin. Here we glue along *open* sets, which are large. The two pieces overlap, like two pieces of adhesive tape. This has a great advantage: every point of the new space lies inside of one of the two old pieces, with a whole neighbourhood. So close to every point, nothing new happens, and the result has to be a scheme again.
+
+Let us now describe the new space $X.$
+
+**The points.** We take all points of $X_1$ and all points of $X_2,$ and then we say that $x$ and $\varphi(x)$ are the same point, for all $x \in U_1.$ So inside of $X$ there is a copy of $X_1$ and a copy of $X_2,$ and their intersection is $U_1,$ which is the same as $U_2.$
+
+**The topology.** A set $W \subseteq X$ is open if $W \cap X_1$ is open in $X_1$ and $W \cap X_2$ is open in $X_2.$
+
+**The functions.** A function on $W$ is a pair $(f_1, f_2)$ of a function $f_1$ on $W \cap X_1$ and a function $f_2$ on $W \cap X_2$ that agree on the common part. What does it mean that they agree? They live on different schemes, and so we can't compare them directly. But $\varphi$ can pull back functions. So we demand that
+
+$$
+\varphi^\sharp(f_2) = f_1 \quad \text{on } W \cap U_1.
+$$
+
+This is the same idea as for sheaves. There we glued *functions* that agree where they meet. Now we glue *spaces*, and the functions come along.
+
+:::theorem{#theorem-gluing-two-schemes title="Gluing two schemes"}
+Let $X_1$ and $X_2$ be schemes with open subsets $U_1$ and $U_2,$ and let $\varphi \colon U_1 \to U_2$ be an isomorphism. Then the space $X$ that we have just described is a scheme. It is covered by two open subsets that are isomorphic to $X_1$ and $X_2,$ and their intersection is isomorphic to $U_1.$
+:::
+
+This is a special case of the theorem for many pieces, which we prove at the end of this post.
+
+:::examples{#examples-gluing title="First examples"}
+1. **Nothing in common.** If $U_1 = U_2 = \varnothing,$ then we put the two schemes next to each other without gluing. This is the *disjoint union* of $X_1$ and $X_2.$
+
+2. **Cutting and gluing back.** Let $X_1 = \mathbb{D}(x)$ and $X_2 = \mathbb{D}(y)$ in the plane, and let us glue them along $\mathbb{D}(xy)$ with the identity. Then we get the plane without the origin. In this way, we can cut every scheme into open pieces and glue it back together.
+
+3. **The line with two origins.** Let $X_1$ and $X_2$ be two lines, let $U_1$ and $U_2$ be the lines without the origin, and let $\varphi$ be the identity. Then every point gets its natural partner, and only the two origins stay alone.
+:::
+
+## The Same Lines, Another Rule
+
+In the last example we have used the simplest rule, $x \mapsto x.$ The result was strange. But with the same two lines, there is another rule.
+
+Let $k$ be a field. The first line has the coordinate $x,$ and the second line has the coordinate $y.$ From both of them we take the part without the origin. There, $x$ and $y$ are never zero, and so we can use the rule
+
+$$
+y = \frac{1}{x}.
+$$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneOverXAsAPartnerStill.src} />
+  <img
+    src={oneOverXAsAPartner.src}
+    alt="Two lines with the numbers from 0 to 5. A dashed line connects the point x on the first line with the point 1/x on the second line. When x becomes larger, 1/x comes close to 0"
+    width="720"
+    height="312"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The partners for the rule $y = \frac{1}{x}.$*
+
+Look at the two partners. The point $x = 2$ belongs to $y = \frac{1}{2},$ and the point $x = 1$ belongs to $y = 1.$ If $x$ becomes very large, then $y$ comes close to $0.$ And if $x$ comes close to $0,$ then $y$ runs away.
+
+So here the two origins are not doubles of each other. The origin $y = 0$ of the second line is the place to which we come if we walk on the *first* line forever. It is a point *at infinity*!
+
+:::definition{#definition-projective-line title="The projective line"}
+Let $k$ be a field. The *projective line* $\mathbb{P}^1_k$ is the scheme that we get if we glue the two lines
+
+$$
+\operatorname{Spec} k[x] \quad \text{and} \quad \operatorname{Spec} k[y]
+$$
+
+along the open sets $\mathbb{D}(x)$ and $\mathbb{D}(y)$ with the isomorphism that belongs to
+
+$$
+k[y]_y \to k[x]_x, \quad y \mapsto \frac{1}{x}.
+$$
+:::
+
+Why is this an isomorphism? The homomorphism $k[y] \to k[x]_x$ with $y \mapsto \frac{1}{x}$ sends $y$ to a unit. So by [](post:schemes-3#proposition-maps-from-a-localization) we may also divide by $y,$ and $\frac{1}{y}$ goes to $x.$ The inverse is $x \mapsto \frac{1}{y}.$
+
+:::proposition{#proposition-points-of-the-projective-line title="The points of the projective line"}
+The projective line has all the points of the line $\operatorname{Spec} k[x],$ and exactly one more point. We call it $\infty.$ It is the origin $\langle y \rangle$ of the second line.
+:::
+
+:::proof
+The second line without $\mathbb{D}(y)$ is $\mathbb{V}(y).$ A prime ideal that contains $y$ is $\langle y \rangle,$ because $\langle y \rangle$ is maximal. All other points of the second line lie in $\mathbb{D}(y),$ and so they are also points of the first line.
+:::
+
+The two generic points $\langle 0 \rangle$ lie in $\mathbb{D}(x)$ and in $\mathbb{D}(y),$ and they are partners. So the projective line has only one generic point.
+
+With real numbers, we can draw it. We put a circle on the line, and we connect every point of the line with the highest point of the circle.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theLineAndOneMorePointStill.src} />
+  <img
+    src={theLineAndOneMorePoint.src}
+    alt="A circle stands on a line. A dashed line connects the highest point of the circle with a point that moves on the line, and it meets the circle in one more point. When the point on the line is far away, this point is close to the highest point"
+    width="720"
+    height="314"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The line together with the point $\infty$ is a circle.*
+
+Every point of the line gets its place on the circle. If the point on the line walks far away to the right, then its partner on the circle climbs up to the highest point. If it walks far away to the left, then the partner comes to the *same* highest point from the other side. So the line, together with the point $\infty,$ is a circle. This is the circle that we have glued in [](post:schemes-0)!
+
+:::remark{#remark-complex-projective-line title="With complex numbers"}
+If we take complex numbers, then the line is a plane, as always when we draw it with real numbers. With one more point, the plane becomes a *sphere*. It is called the *Riemann sphere*.
+:::
+
+## Which Functions Live On The Projective Line?
+
+Now let us use what we know about functions. A function on $\mathbb{P}^1_k$ is a pair of a polynomial $f(x)$ on the first line and a polynomial $g(y)$ on the second line that agree, that is,
+
+$$
+f(x) = g \Bigl( \frac{1}{x} \Bigr) \quad \text{in } k[x]_x.
+$$
+
+Let us try it with $f = x^2.$ On the second line, this is the function $\frac{1}{y^2}.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theSameFunctionTwiceStill.src} />
+  <img
+    src={theSameFunctionTwice.src}
+    alt="On the left the graph of x squared, on the right the graph of 1 over y squared. Two partner points move, and the heights above them are the same. At y = 0 the second function is not defined"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The function $x^2$ on both lines.*
+
+On the first line, $x^2$ is a good function. But on the second line, $\frac{1}{y^2}$ is not a polynomial. It has no value at the point $y = 0,$ and this is the point $\infty.$ So $x^2$ becomes infinite at the point at infinity, and it is not a function on the whole projective line. The same happens with every polynomial that is not constant.
+
+:::theorem{#theorem-functions-on-the-projective-line title="Only the constants"}
+The functions on the whole projective line are the constants,
+
+$$
+\mathscr{O}(\mathbb{P}^1_k) = k.
+$$
+:::
+
+:::proof
+Let $f(x) = g(\frac{1}{x})$ with $f = a_0 + a_1 x + \ldots + a_n x^n$ and $g = b_0 + b_1 y + \ldots + b_m y^m.$ In $k[x]_x$ every element can be written in exactly one way as a sum of powers of $x,$ where negative powers are allowed. On the left side there are only powers $x^i$ with $i \geq 0,$ and on the right side only powers with $i \leq 0.$ So only $x^0$ can appear, and $f = a_0 = b_0 = g.$
+:::
+
+This is very different from everything that we have seen so far. An affine scheme has always enough functions to know all its points. The projective line has many points, but almost no functions.
+
+:::corollary{#corollary-projective-line-not-affine title="The projective line is not affine"}
+The scheme $\mathbb{P}^1_k$ is not affine.
+:::
+
+:::proof
+We argue by contradiction. If $\mathbb{P}^1_k$ were affine, then it would be isomorphic to $\operatorname{Spec} \mathscr{O}(\mathbb{P}^1_k) = \operatorname{Spec} k,$ and this has only one point. But $\mathbb{P}^1_k$ has more than one point, for example $0$ and $\infty.$
+:::
+
+So we really need a *sheaf*. If we only had the ring of functions on the whole space, then we would know nothing about the projective line. But on the two pieces there are many functions, and together they know everything.
+
+Is it a pity that there are so few functions? No, it is a sign that the space is *complete*: there is no place where a function could run away to. Something similar is true for a circle, where every continuous function has a largest value. On the line, this is not so.
+
+Let us compare the two rules.
+
+| | Rule $y = x$ | Rule $y = \frac{1}{x}$ |
+|---|---|---|
+| The result | the line with two origins | the projective line |
+| The second origin is | at the same place as the first one | infinitely far away |
+| Functions on the whole space | all polynomials | only the constants |
+| Why it is not affine | functions can't separate the two origins | functions see nothing at all |
+
+The same pieces, glued along the same parts, and two completely different schemes. This is just like the ring and the Möbius strip!
+
+## Gluing Many Pieces
+
+For the projective line, two pieces are enough. For other schemes we need more, sometimes even infinitely many. So let $X_i$ be schemes, with $i \in I.$ For any two of them, we need to know which parts we glue, and how. Let
+
+$$
+\begin{aligned}
+U_{ij} &\subseteq X_i \quad \text{be open,} \\
+\varphi_{ij} \colon U_{ij} &\to U_{ji} \quad \text{an isomorphism.}
+\end{aligned}
+$$
+
+So $U_{ij}$ is the part of $X_i$ that will be glued to $X_j,$ and $\varphi_{ij}$ is the rule.
+
+Is this enough? With two pieces it was. But with three pieces, something new can happen. Look at one point that lies in all of them.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threePiecesAndTwoWaysStill.src} />
+  <img
+    src={threePiecesAndTwoWays.src}
+    alt="Three pieces with one point in each of them. A golden point goes from piece 1 to piece 2 and then to piece 3. After that it goes directly from piece 1 to piece 3, and it arrives at the same point"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Both ways have to lead to the same point.*
+
+The point has a name in piece $1,$ a name in piece $2,$ and a name in piece $3.$ We can go from $1$ to $3$ directly. But we can also go from $1$ to $2,$ and from there to $3.$ Both times we have to arrive at the same point! If not, then two different points of piece $3$ would be glued to each other, and piece $3$ would be crushed.
+
+It is like changing money. If we change euros into dollars and then dollars into yen, then we want to get the same amount as if we change euros into yen directly.
+
+:::definition{#definition-gluing-data title="Gluing data"}
+Let $X_i$ with $i \in I$ be schemes, let $U_{ij} \subseteq X_i$ be open subsets, and let $\varphi_{ij} \colon U_{ij} \to U_{ji}$ be isomorphisms. They are called *gluing data* if for all $i, j, l \in I$:
+
+1. $U_{ii} = X_i,$ and $\varphi_{ii}$ is the identity.
+
+2. If $x \in U_{ij} \cap U_{il},$ then $\varphi_{ij}(x) \in U_{jl}.$
+
+3. On $U_{ij} \cap U_{il}$ we have
+
+   $$
+   \varphi_{il} = \varphi_{jl} \circ \varphi_{ij}.
+   $$
+:::
+
+The third condition is called the *cocycle condition*. It says: from $i$ to $j$ and then to $l$ is the same as from $i$ to $l.$ If we take $l = i,$ then it says that $\varphi_{ji}$ is the inverse of $\varphi_{ij}.$ So for two pieces, there is nothing else to check.
+
+:::theorem{#theorem-gluing-schemes title="Gluing schemes"}
+For all gluing data, there is a scheme $X$ with open subsets $V_i$ and isomorphisms $\psi_i \colon X_i \to V_i$ such that
+
+1. the sets $V_i$ cover $X,$
+2. $\psi_i(U_{ij}) = V_i \cap V_j,$
+3. $\psi_i = \psi_j \circ \varphi_{ij}$ on $U_{ij}.$
+:::
+
+:::proof
+**The points.** We take all points of all $X_i.$ We say that $x \in X_i$ and $y \in X_j$ are *partners* if $x \in U_{ij}$ and $y = \varphi_{ij}(x).$ This is an equivalence relation:
+
+- every point is its own partner, because $\varphi_{ii}$ is the identity;
+- if $y = \varphi_{ij}(x),$ then $x = \varphi_{ji}(y),$ because $\varphi_{ji}$ is the inverse of $\varphi_{ij}$;
+- let $y = \varphi_{ij}(x)$ and $z = \varphi_{jl}(y).$ Then $y \in U_{ji} \cap U_{jl},$ and by the second condition, $x = \varphi_{ji}(y) \in U_{il}.$ By the cocycle condition, $z = \varphi_{il}(x).$
+
+Let $X$ be the set of all classes of partners, and let $\psi_i \colon X_i \to X$ send a point to its class. Two different points of the same $X_i$ are never partners, because $\varphi_{ii}$ is the identity. So $\psi_i$ is injective. Let $V_i$ be its image. Then the sets $V_i$ cover $X,$ and 2. and 3. hold for the points.
+
+**The topology.** A set $W \subseteq X$ is open if $\psi_i^{-1}(W)$ is open in $X_i$ for all $i.$ This is a topology, because preimages respect unions and intersections, and all $\psi_i$ are continuous. We show that $\psi_i$ sends open sets to open sets. Let $W \subseteq X_i$ be open. Then
+
+$$
+\psi_j^{-1}(\psi_i(W)) = \varphi_{ij}(W \cap U_{ij}),
+$$
+
+and this is open in $X_j,$ because $\varphi_{ij}$ is a homeomorphism between open sets. So $V_i$ is open, and $\psi_i$ is a homeomorphism from $X_i$ to $V_i.$
+
+**The functions.** For an open set $W \subseteq X$ let $W_i = \psi_i^{-1}(W),$ and let $\mathscr{O}_X(W)$ be the ring of all families of functions $f_i \in \mathscr{O}_{X_i}(W_i)$ with
+
+$$
+\varphi_{ij}^\sharp(f_j) = f_i \quad \text{on } W_i \cap U_{ij}
+$$
+
+for all $i, j \in I.$ We restrict a family by restricting every $f_i.$ This is a sheaf: if families on the sets of a cover agree where they meet, then we can glue the functions in every $X_i$ separately, in exactly one way. The glued functions satisfy the equations, because they satisfy them on every set of the cover.
+
+**The pieces are the old ones.** Let $W \subseteq V_i.$ We show that a family on $W$ is determined by $f_i,$ and that every $f_i$ is possible. Here we have $W_j = \varphi_{ij}(W_i \cap U_{ij}) \subseteq U_{ji}$ for all $j.$ So the equations force
+
+$$
+f_j = \varphi_{ji}^\sharp(f_i),
+$$
+
+and there is no other choice. And these functions form a family, because on $W_j \cap U_{jl}$ the cocycle condition gives
+
+$$
+\begin{aligned}
+\varphi_{jl}^\sharp(f_l) &= \varphi_{jl}^\sharp(\varphi_{li}^\sharp(f_i)) \\
+&= \varphi_{ji}^\sharp(f_i) = f_j.
+\end{aligned}
+$$
+
+So $\mathscr{O}_X(W) \cong \mathscr{O}_{X_i}(W_i),$ and this is compatible with restriction. Hence $\psi_i$ is an isomorphism of ringed spaces from $X_i$ to $V_i.$
+
+**It is a scheme.** Every point of $X$ lies in some $V_i,$ and $V_i$ is isomorphic to the scheme $X_i.$ So the stalks of $X$ are local rings, and every point has an affine open neighbourhood.
+:::
+
+The proof is long, but there is no trick in it. At every step, we only do what we have to do. Once it is done, we can forget it. From now on, we only have to choose the pieces and the rules, and to check the cocycle condition.
+
+## Outlook
+
+The projective line is a line with one point at infinity. What about the plane? If we stand on railway tracks, then the two parallel rails seem to meet at the horizon. So there should be a point at infinity for *every direction*, and all of them together form a whole line. To build this *projective plane*, we need three pieces, and the cocycle condition will really be used. The same works in every dimension, and we get the *projective space*. It is the place where a large part of algebraic geometry happens.
+
+If you want to see now which properties a scheme can have, then you can go on with [](post:schemes-9).
+
+## Summary
+
+- To glue two schemes, we need an open part of each of them, and an isomorphism between these parts. The isomorphism tells us which points become one.
+- A function on the glued scheme is a pair of functions that agree on the common part.
+- Two lines with the rule $y = x$ give the line with two origins. With the rule $y = \frac{1}{x}$ they give the *projective line* $\mathbb{P}^1_k.$
+- The projective line is the line together with one more point, $\infty.$ It has only constant functions, and so it is not affine.
+- To glue many pieces, we need the cocycle condition: from $i$ to $j$ to $l$ is the same as from $i$ to $l.$ Then the result is always a scheme.
+
+## Exercises
+
+:::exercise
+Let $x$ be the coordinate on the first line of $\mathbb{P}^1_{\mathbb{Q}}.$ Which values of the coordinate $y$ belong to the points $x = 3,$ $x = -\frac{2}{5}$ and $x = 1?$ Which points have the same coordinate on both lines?
+:::
+
+:::exercise
+Write the function $\frac{x + 1}{x - 2}$ with the coordinate $y.$ What is its value at the point $\infty?$ On which open set of $\mathbb{P}^1_{\mathbb{C}}$ is it defined?
+:::
+
+:::exercise
+Let $c \in k$ with $c \neq 0.$ Glue two lines with the rule $y = cx,$ and then with the rule $y = \frac{c}{x}.$ Show that the first scheme is isomorphic to the line with two origins, and the second one to the projective line.
+:::
+
+:::exercise
+Show that we get a line again if we remove the point $\infty$ from $\mathbb{P}^1_k.$ Then show that the same is true if we remove the point $0,$ and also if we remove the point $1.$ (Hint for the last one: which fraction is zero at $\infty$ and not defined at $1?$)
+:::
+
+:::exercise
+Let $A$ be any ring. Define the projective line $\mathbb{P}^1_A$ over $A,$ and show that $\mathscr{O}(\mathbb{P}^1_A) = A.$
+:::
+
+:::exercise
+Let $p$ be a prime number and $k = \mathbb{Z}/\langle p \rangle.$ How many points of $\mathbb{P}^1_k$ have the residue field $k?$ Find a point with a larger residue field for $p = 3.$
+:::
+
+:::exercise
+Let $X$ be the disjoint union of $\operatorname{Spec} A$ and $\operatorname{Spec} B.$ Show that $X \cong \operatorname{Spec}(A \times B).$
+:::
+
+:::exercise
+Glue the two lines with the maps $x \mapsto x^2$ on the first line and $y \mapsto y^2$ on the second line to a morphism $\mathbb{P}^1_k \to \mathbb{P}^1_k.$ Why do the two maps fit together? Where does $\infty$ go?
+:::
+
+:::exercise
+We take three lines with the coordinates $x_1,$ $x_2$ and $x_3,$ and we always glue the parts without the origin. The rules are $x_2 = \frac{1}{x_1}$ and $x_3 = \frac{1}{x_2}.$ Which rule from $x_1$ to $x_3$ satisfies the cocycle condition? What does the glued scheme look like?
+:::
+
+:::exercise
+Let $X$ be a scheme that is covered by the open sets $V_i.$ Show that we get gluing data from the schemes $V_i,$ the sets $V_i \cap V_j$ and the identities, and that the glued scheme is isomorphic to $X.$ So every scheme is glued from affine schemes.
+:::
+
+## References
+
+- <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
+- <span id="gw20">[GW20]</span> U. Görtz and T. Wedhorn, *Algebraic Geometry I: Schemes*, 2nd ed., Springer Spektrum, 2020.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).
