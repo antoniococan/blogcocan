@@ -554,6 +554,12 @@ Notice the trick in `main()`: we first calculate where the hero *wants* to go, t
 - An old array turns into a pointer when we give it to a function, and it forgets its size.
 - For functions that read many elements, `std::span` works with arrays and vectors.
 
+## Outlook
+
+All our variables so far were born in a block and died at its end. The compiler took care of everything. But where does a vector get its new rooms from, when it grows in the middle of the program? And what if a dragon should live on after the function that created it?
+
+For this there is a second part of the dungeon, much larger and much wilder, where we have to rent the rooms ourselves, and give them back ourselves. In [](post:cpp-14) we will finally see what happens to a map when the monster is gone.
+
 ## Summary
 
 In this article, we learned how to store a fixed number of elements:
@@ -564,12 +570,6 @@ In this article, we learned how to store a fixed number of elements:
 - Old arrays such as `int a[4]` are still common, but `std::array` is better.
 - `using` gives a long type a short name.
 - A map has rows and columns, or one long row with the index `row * width + column`.
-
-## Outlook
-
-All our variables so far were born in a block and died at its end. The compiler took care of everything. But where does a vector get its new rooms from, when it grows in the middle of the program? And what if a dragon should live on after the function that created it?
-
-For this there is a second part of the dungeon, much larger and much wilder, where we have to rent the rooms ourselves, and give them back ourselves. In [](post:cpp-14) we will finally see what happens to a map when the monster is gone.
 
 ## Exercises
 
