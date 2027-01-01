@@ -290,7 +290,7 @@ $$
 
 The subspace $W = \operatorname{im} q(T)$ is invariant under $T,$ because $T(q(T)(v)) = q(T)(T(v)).$ By induction, there is a monic polynomial $s$ of degree at most $n - m$ with $s(T)(w) = 0$ for all $w \in W.$ So for all $v \in V$ we have $s(T)(q(T)(v)) = 0.$ Hence $sq$ is a monic polynomial with $(sq)(T) = 0,$ and its degree is at most $(n - m) + m = n.$
 
-*There is only one of smallest degree.* Let $p_1$ and $p_2$ be two of them, both of degree $d.$ Then $(p_1 - p_2)(T) = 0,$ and the degree of $p_1 - p_2$ is smaller than $d,$ because the highest powers cancel. If $p_1 - p_2$ were not $0,$ then we could divide it by its leading coefficient, and we would get a monic polynomial of smaller degree, in contradiction to the choice of $d.$ So $p_1 = p_2.$
+*There is only one of smallest degree.* Let $p_1$ and $p_2$ be two of them, both of degree $d.$ Then $(p_1 - p_2)(T) = 0,$ and the degree of $p_1 - p_2$ is smaller than $d,$ because the highest powers cancel. We show by contradiction that it is $0.$ If $p_1 - p_2$ were not $0,$ then we could divide it by its leading coefficient, and we would get a monic polynomial of smaller degree, in contradiction to the choice of $d.$ So $p_1 = p_2.$
 :::
 
 :::definition{#definition-minimal-polynomial title="Minimal polynomial"}
@@ -310,7 +310,7 @@ such that $r = 0$ or the degree of $r$ is smaller than the degree of $p.$
 :::
 
 :::proof
-Consider all polynomials of the form $q - ps$ with $s \in \mathcal{P}(\mathbb{F}).$ If one of them is $0,$ then we take this $s$ and $r = 0.$ Otherwise let $r = q - ps$ be one with the smallest degree. Assume that $r$ has the degree $k,$ that $p$ has the degree $m,$ and that $k \geq m.$ Let $b$ and $a$ be the leading coefficients of $r$ and $p.$ Then the highest powers in
+Consider all polynomials of the form $q - ps$ with $s \in \mathcal{P}(\mathbb{F}).$ If one of them is $0,$ then we take this $s$ and $r = 0.$ Otherwise let $r = q - ps$ be one with the smallest degree. We show by contradiction that the degree of $r$ is smaller than the degree of $p.$ Assume that $r$ has the degree $k,$ that $p$ has the degree $m,$ and that $k \geq m.$ Let $b$ and $a$ be the leading coefficients of $r$ and $p.$ Then the highest powers in
 
 $$
 r - \frac{b}{a} z^{k-m} p
@@ -324,9 +324,9 @@ Let $V$ be finite-dimensional, let $p$ be the minimal polynomial of $T,$ and let
 :::
 
 :::proof
-$(\Leftarrow)$ If $q = ps,$ then $q(T) = p(T) s(T) = 0.$
+$(\Rightarrow)$ Let $q(T) = 0.$ By [](#lemma-division) we have $q = ps + r,$ and so $r(T) = q(T) - p(T) s(T) = 0.$ We show by contradiction that $r = 0.$ If $r$ were not $0,$ then its degree would be smaller than the degree of $p.$ After a division by the leading coefficient, this would be a contradiction to the minimality of $p.$ So $r = 0.$
 
-$(\Rightarrow)$ Let $q(T) = 0.$ By [](#lemma-division) we have $q = ps + r,$ and so $r(T) = q(T) - p(T) s(T) = 0.$ If $r$ were not $0,$ then its degree would be smaller than the degree of $p.$ After a division by the leading coefficient, this would be a contradiction to the minimality of $p.$ So $r = 0.$
+$(\Leftarrow)$ If $q = ps,$ then $q(T) = p(T) s(T) = 0.$
 :::
 
 ## How To Find It
@@ -469,7 +469,7 @@ Let $V$ be finite-dimensional, and let $p(z) = z^m + \ldots + a_1 z + a_0$ be th
 :::
 
 :::proof
-By [](post:linear-algebra-9#theorem-invertibility-of-operators), $T$ is not invertible if and only if there is a $v \neq 0$ with $T(v) = 0.$ This means that $0$ is an eigenvalue, and by [](#theorem-eigenvalues-and-the-minimal-polynomial) this is equivalent to $a_0 = p(0) = 0.$
+We compare the opposite statements, and this gives both directions at once. By [](post:linear-algebra-9#theorem-invertibility-of-operators), $T$ is not invertible if and only if there is a $v \neq 0$ with $T(v) = 0.$ This means that $0$ is an eigenvalue, and by [](#theorem-eigenvalues-and-the-minimal-polynomial) this is equivalent to $a_0 = p(0) = 0.$
 
 Let $a_0 \neq 0.$ We write $p(z) = z s(z) + a_0.$ Then $0 = p(T) = T s(T) + a_0 I,$ and so $T^{-1} = -\frac{1}{a_0} s(T)$ by [](post:linear-algebra-9#corollary-one-sided-inverse).
 :::

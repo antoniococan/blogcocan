@@ -1,0 +1,278 @@
+---
+title: "Schemes - 0"
+subtitle: "Why Schemes?"
+author: "Antonio Cocan"
+pubDatetime: 2027-01-01T18:30:00+02:00
+description: "A tour in pictures: points that come together, families of curves, and equations with whole numbers. Three problems, and one idea that solves all of them."
+tags:
+  - mathematics
+  - algebraic-geometry
+featured: false
+draft: false
+---
+
+import anEquationDrawsAShape from "./schemes-0-figures/an-equation-draws-a-shape-moving.svg";
+import anEquationDrawsAShapeStill from "./schemes-0-figures/an-equation-draws-a-shape.svg";
+import twoPointsOrOne from "./schemes-0-figures/two-points-or-one-moving.svg";
+import twoPointsOrOneStill from "./schemes-0-figures/two-points-or-one.svg";
+import twoSolutionsMeet from "./schemes-0-figures/two-solutions-meet-moving.svg";
+import twoSolutionsMeetStill from "./schemes-0-figures/two-solutions-meet.svg";
+import oneCurveForEachNumber from "./schemes-0-figures/one-curve-for-each-number-moving.svg";
+import oneCurveForEachNumberStill from "./schemes-0-figures/one-curve-for-each-number.svg";
+import oneEquationManyClocks from "./schemes-0-figures/one-equation-many-clocks-moving.svg";
+import oneEquationManyClocksStill from "./schemes-0-figures/one-equation-many-clocks.svg";
+import twoLinesGluedToACircle from "./schemes-0-figures/two-lines-glued-to-a-circle-moving.svg";
+import twoLinesGluedToACircleStill from "./schemes-0-figures/two-lines-glued-to-a-circle.svg";
+
+## Introduction
+
+Draw a circle, a line and a parabola. You have just done *geometry*. Now write down $x^2 + y^2 = 1.$ This is *algebra*, and it describes the same circle. The subject that goes back and forth between shapes and equations is called *algebraic geometry*, and it is very old.
+
+Around 1960, Alexander Grothendieck gave it a new foundation. Since then, the basic objects are no longer curves and surfaces, but *schemes*. They have the reputation of being very abstract and very difficult. But behind them there are simple questions that everybody can understand. In this post we look at these questions, with many pictures and without any theory.
+
+- What happens if two points come together?
+- How can we study many curves at the same time?
+- Can we draw equations with whole numbers?
+
+At the end we will see one idea that answers all of them. You only need to know what an equation is. At one place we use complex numbers, but only for a picture.
+
+## An Equation Draws A Shape
+
+Let us begin with the old idea. A point of the plane has two coordinates, $x$ and $y.$ If the point moves, then the number $x^2 + y^2$ changes. Sometimes it is smaller than $1,$ sometimes it is larger, and for some points it is exactly $1.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={anEquationDrawsAShapeStill.src} />
+  <img
+    src={anEquationDrawsAShape.src}
+    alt="A point wanders through the plane, inside and outside of a circle. Next to it stands whether x squared plus y squared is smaller than 1, equal to 1 or larger than 1"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The circle consists of all points with $x^2 + y^2 = 1.$*
+
+These points form the circle. In the same way, $y = x^2$ gives a parabola, and $y = 2x + 1$ gives a line. If we want the points that lie on two shapes at once, then we take both equations together.
+
+This works very well. We can *calculate* with shapes! For example, where does the line $y = 1$ meet the parabola $y = x^2?$ We put in $y = 1$ and get $x^2 = 1.$ So there are two common points, $(1, 1)$ and $(-1, 1).$
+
+So what is wrong with this old idea? Nothing is wrong. But there are three problems that it can't solve.
+
+## First Problem: Two Points Come Together
+
+We take the parabola $y = x^2$ and the horizontal line $y = c,$ and we move the line down.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoPointsOrOneStill.src} />
+  <img
+    src={twoPointsOrOne.src}
+    alt="A horizontal line moves down through a parabola. There are two golden common points, and they come closer to each other, until the line only touches the parabola and there is one point"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A line meets a parabola in two points, or in one.*
+
+At the beginning there are two common points. They come closer and closer together, and for $c = 0$ the line touches the parabola at one point. So the number of common points is $2, 2, 2, 2, \ldots$ and then suddenly $1.$
+
+Did a point disappear? It doesn't look like it. It looks as if both points are still there, but at the same place. We would like to say that the number is $2$ all the time, and that the last point *counts twice*.
+
+What happens if we move the line further down? Then it doesn't meet the parabola any more. But the equation $x^2 = c$ still has two solutions, if we allow complex numbers. For $c = -1$ they are $i$ and $-i.$ Here we see both solutions while $c$ changes.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoSolutionsMeetStill.src} />
+  <img
+    src={twoSolutionsMeet.src}
+    alt="Two golden points in the plane of complex numbers. They move towards each other on the real axis, meet at 0, and then go apart on the imaginary axis"
+    width="720"
+    height="352"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The two solutions of $x^2 = c,$ while $c$ changes.*
+
+There are always two points. They move towards each other, they meet, and they go apart again. Only for $c = 0$ we count $1,$ and this is clearly the wrong number!
+
+Now look at the equations. For $c = 0$ we have $x^2 = 0.$ As a set of points, this is the same as $x = 0.$ But the equations are different, and $x^2 = 0$ *knows* that it comes from two points. When we draw the set of points, we throw this knowledge away.
+
+> **First wish.** We want a kind of geometry in which $x^2 = 0$ and $x = 0$ are different. A point should be able to count twice.
+
+## Second Problem: Many Curves At Once
+
+Often we don't have one equation, but a whole family of them. Take the equation $xy = t.$ For every number $t$ we get a curve.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneCurveForEachNumberStill.src} />
+  <img
+    src={oneCurveForEachNumber.src}
+    alt="On the left a number t moves on a line. On the right there is a curve with two branches. When t goes through 0, the curve becomes a cross of two lines, and then the branches are in the other two corners"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A family of curves. Each number $t$ gives one of them.*
+
+For $t = 1$ and for $t = 2$ the curves look almost the same. But for $t = 0$ something special happens: the equation $xy = 0$ means $x = 0$ or $y = 0,$ and so the curve breaks into two lines.
+
+If we want to understand such a family, then it is not enough to look at one curve after the other. There are infinitely many of them, and the most interesting question is how they fit together. So we would like to have *one* geometric object that contains all curves, together with a map to the line on which $t$ lives. The single curves are then the parts that lie over the single numbers $t.$
+
+And there is a second point. We often say "a general curve of the family is smooth". What is this general curve? Is it the curve for $t = 1?$ Or for $t = 17?$ No, each of these is a *special* one. We would like to have a curve for a $t$ that we have not chosen.
+
+> **Second wish.** A family should be one geometric object, and its *general member* should be a part of it, just like the special ones.
+
+## Third Problem: Equations With Whole Numbers
+
+Some of the oldest questions in mathematics are about whole numbers. Is there a whole number with $x^2 = -1?$ No, because a square is never negative. But we can also ask this question in other number systems.
+
+On a clock with $5$ hours, we calculate *modulo* $5.$ After $4$ comes $0$ again. There, $2^2 = 4$ is the same as $-1,$ because $4 + 1 = 5$ is the same as $0.$ So on this clock the equation $x^2 = -1$ has the solution $2,$ and also the solution $3.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneEquationManyClocksStill.src} />
+  <img
+    src={oneEquationManyClocks.src}
+    alt="Clocks with 5, 3, 13, 7 and 2 numbers one after another. The solutions of x squared equals -1 are golden: 2 and 3 on the first clock, none on the second, 5 and 8 on the third, none on the fourth, and 1 on the last"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The solutions of $x^2 = -1$ modulo different primes.*
+
+Modulo $3$ and modulo $7$ there is no solution. Modulo $5$ and modulo $13$ there are two of them. And modulo $2$ there is only one, as if two solutions have come together. This looks familiar! In the last section we had one curve for every number $t,$ and now we have one set of solutions for every prime number $p.$ It is a family again, but this time its members belong to $2, 3, 5, 7, 11, \ldots$
+
+So can we draw a "line" whose points are the prime numbers? This sounds like a crazy idea. But if it works, then we can use pictures for questions about whole numbers. And it does work. Andrew Wiles used this kind of geometry when he proved Fermat's Last Theorem: for $n \geq 3$ there are no positive whole numbers with $x^n + y^n = z^n.$
+
+> **Third wish.** Geometry should also work for whole numbers, and the prime numbers should be points.
+
+## One Idea For All Of Them
+
+Here is the idea. *Do not begin with the points. Begin with the functions.*
+
+What does this mean? On each shape we can look at the functions that we get from the coordinates. On a line with the coordinate $x,$ these are the polynomials in $x.$ On the parabola, they are the polynomials in $x$ and $y.$ But on the parabola, $y$ and $x^2$ have the same value everywhere. So there they are the *same function*.
+
+Functions can be added and multiplied. Something in which we can add, subtract and multiply is called a *ring*. So every shape has its ring of functions, and the equation of the shape becomes a *rule for calculating*.
+
+| Shape | Its functions | Rule |
+|---|---|---|
+| a line | polynomials in $x$ | no rule |
+| the parabola | polynomials in $x$ and $y$ | $y = x^2$ |
+| the two points $1$ and $-1$ | polynomials in $x$ | $x^2 = 1$ |
+| a point that counts twice | polynomials in $x$ | $x^2 = 0$ |
+| one ordinary point | polynomials in $x$ | $x = 0$ |
+
+Look at the last two rows. With the rule $x = 0,$ only the numbers are left. With the rule $x^2 = 0,$ we still have all functions $a + bx,$ and we need *two* numbers $a$ and $b$ to describe such a function. This is the same as for the two points $1$ and $-1,$ where a function is known by its two values. So the ring knows that the point counts twice!
+
+And now comes the bold step. If every shape gives a ring, can we also go the other way? Can we take *any* ring, and say that it is the ring of functions on some shape? The whole numbers $\mathbb{Z}$ are a ring, too. Is there a shape on which the whole numbers are the functions?
+
+The answer is yes. For every ring $A$ there is such a shape, and it is called $\operatorname{Spec} A.$ The points of $\operatorname{Spec} \mathbb{Z}$ are the prime numbers, and one more.
+
+## Gluing
+
+One thing is still missing. Not every shape can be described by one ring. But we can build larger shapes out of pieces.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoLinesGluedToACircleStill.src} />
+  <img
+    src={twoLinesGluedToACircle.src}
+    alt="A green line and a brown line. Both are bent, the green one from below and the brown one from above, until together they form a circle"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two lines are glued together, and we get a circle.*
+
+Here we take two lines, we bend them, and we glue them together. The result is a circle, and this is a new shape. We can walk on it forever in the same direction, and come back to the place where we began. A single line can't do this.
+
+If we do the same with the lines $\operatorname{Spec} \mathbb{C}[x]$ of algebraic geometry, then we get the *projective line*. It is the first example of a shape that does not come from one ring.
+
+## So What Is A Scheme?
+
+Now we have everything together, and we can say what a scheme is, at least in words:
+
+:::takeaway
+A *scheme* is a shape that is glued together from pieces of the form $\operatorname{Spec} A,$ and it remembers the functions on each piece.
+:::
+
+Let us check our wishes.
+
+| Wish | How schemes do it |
+|---|---|
+| A point can count twice | the ring remembers it, even if we see only one point |
+| A family is one object | it is a scheme with a map to the line of all $t,$ and the general member lies over one extra point of this line |
+| Geometry with whole numbers | every ring is allowed, also $\mathbb{Z}$ |
+
+To make this precise, we have to say what the points are, which points are close to each other, what the functions are, and how we glue. This is the plan of the series.
+
+## Where To Go From Here
+
+There are two good ways to go on. Both of them lead to schemes.
+
+- **The direct way.** In [](post:schemes-1) we take a ring and build its shape $\operatorname{Spec} A,$ one step after the other. You only have to know what a ring is. If you read this series for the first time, then this is the easier way.
+- **The long way.** In [](post:motivating-schemes-1) we begin with systems of equations, and we ask what a solution is. Step by step, we find out that the points have to be *prime ideals*. Here you see where every idea comes from, but you need a little more algebra. You can also read these four posts later.
+
+## The Words We Have Met
+
+None of these are definitions yet. But when the definitions come, we will already know what they are for.
+
+- *Ring:* something in which we can add, subtract and multiply, such as the whole numbers or all polynomials.
+- *Spectrum* $\operatorname{Spec} A$: the shape on which the elements of the ring $A$ are the functions. ([](post:schemes-1))
+- *Generic point:* the point that belongs to a number $t$ that we have not chosen. ([](post:schemes-1))
+- *Double point:* a point that counts twice, with the rule $x^2 = 0.$ ([](post:schemes-1#example-double-point))
+- *Affine scheme:* the shape $\operatorname{Spec} A$ together with its functions. ([](post:schemes-6))
+- *Scheme:* what we get when we glue such pieces. ([](post:schemes-7))
+
+## Outlook
+
+In [](post:schemes-1) we answer the first question: what are the points of a ring? We begin with the functions on a line that are zero at the point $2,$ and we look at what they have in common. From this we get the definition of $\operatorname{Spec} A.$ Then we find all points of the line, of the plane and of the whole numbers.
+
+## Summary
+
+- An equation describes a shape, and so we can calculate with shapes.
+- If we only look at the points, then we lose something. The equations $x = 0$ and $x^2 = 0$ have the same solutions, but the second one comes from two points.
+- Many curves together form a family. We want to study it as one object, with a general member.
+- An equation with whole numbers gives one set of solutions for each prime number. So it is a family, too.
+- The idea of schemes is to begin with the functions and not with the points. Every ring is the ring of functions on a shape.
+- A scheme is glued together from such shapes.
+
+## Exercises
+
+You do not need any theory for these questions.
+
+:::exercise
+Which shapes belong to the equations $x^2 = y^2,$ $xy = 1$ and $x^2 + y^2 = 0?$ For the last one, think first of real numbers, and then of complex numbers.
+:::
+
+:::exercise
+Move the line $y = c$ through the circle $x^2 + y^2 = 1.$ For which $c$ are there two common points, one common point, or none? In which cases should a point count twice?
+:::
+
+:::exercise
+Find the common points of the parabola $y = x^2$ and the line $y = 2x - 1.$ How can you see in the equation that the line only touches the parabola?
+:::
+
+:::exercise
+Look at the family of curves $x^2 + y^2 = t.$ How does the curve change when $t$ goes from $2$ to $0?$ What happens for negative $t?$
+:::
+
+:::exercise
+Find all solutions of $x^2 = -1$ modulo $11$ and modulo $17.$ For which primes do you think there are two solutions? Try some more, and look at the remainders of the primes modulo $4.$
+:::
+
+:::exercise
+We calculate with polynomials in $x$ and with the rule $x^2 = 0.$ Show that $(1 + x)(1 - x) = 1,$ and calculate $(1 + x)^{10}.$ What do we get if we use the rule $x^2 = 1$ instead?
+:::
+
+## References
+
+- <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
+- <span id="rei88">[Rei88]</span> M. Reid, *Undergraduate Algebraic Geometry*, London Mathematical Society Student Texts 12, Cambridge University Press, 1988.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).

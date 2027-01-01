@@ -108,6 +108,7 @@ export function getSeriesSlug(post: Post): string {
  * Sorts a series from its first part to its last. Numbered posts come first,
  * in the order of the numbers in their titles; the rest follow in the order
  * they were published. A folder can hold two series: then one follows the other.
+ * A post with the number 0 opens the folder, and so it stands before both.
  */
 export function sortForReading(posts: Post[]): Post[] {
   const numbered = (post: Post) =>
@@ -116,7 +117,9 @@ export function sortForReading(posts: Post[]): Post[] {
   return [...posts].sort((a, b) => {
     const [first, second] = [numbered(a), numbered(b)];
     if (first && second) {
+      const isOpening = (order: string) => Number(order) === 0;
       return (
+        Number(isOpening(second[2])) - Number(isOpening(first[2])) ||
         first[1].localeCompare(second[1], "en") ||
         Number(first[2]) - Number(second[2])
       );

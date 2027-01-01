@@ -104,7 +104,9 @@ Let $f \colon X \to Y$ be a map, and let $A \subseteq X$ and $B \subseteq Y$. Th
 
 :::proof
 1. We have $f(A) \subseteq f(A)$. By [](#lemma-moving-between-x-and-y), with $B = f(A)$, this says that $A \subseteq f^{-1}(f(A))$.
-2. Let $y \in f(f^{-1}(B))$. Then $y = f(x)$ for some $x \in f^{-1}(B)$. So $y = f(x) \in B$, and also $y \in f(X)$. Conversely, let $y \in B \cap f(X)$. Then $y = f(x)$ for some $x \in X$. Since $f(x) = y \in B$, we have $x \in f^{-1}(B)$, so $y \in f(f^{-1}(B))$.
+2. $(\subseteq)$ Let $y \in f(f^{-1}(B))$. Then $y = f(x)$ for some $x \in f^{-1}(B)$. So $y = f(x) \in B$, and also $y \in f(X)$.
+
+   $(\supseteq)$ Let $y \in B \cap f(X)$. Then $y = f(x)$ for some $x \in X$. Since $f(x) = y \in B$, we have $x \in f^{-1}(B)$, so $y \in f(f^{-1}(B))$.
 :::
 
 ![A map where the subset A of X has two elements, and a third element outside A has the same value as one of them](./foundations-5-figures/images-back-and-forth.svg)
@@ -121,10 +123,13 @@ Let $f \colon X \to Y$ be a map. Then:
 :::
 
 :::proof
-1. Suppose $f$ is injective, and let $x \in f^{-1}(f(A))$. Then $f(x) \in f(A)$, so $f(x) = f(a)$ for some $a \in A$. Since $f$ is injective, $x = a \in A$. This shows $f^{-1}(f(A)) \subseteq A$, and the other inclusion always holds.
+1. $(\Rightarrow)$ Suppose $f$ is injective, and let $x \in f^{-1}(f(A))$. Then $f(x) \in f(A)$, so $f(x) = f(a)$ for some $a \in A$. Since $f$ is injective, $x = a \in A$. This shows $f^{-1}(f(A)) \subseteq A$, and the other inclusion always holds.
 
-   Conversely, suppose the equality holds for every $A$, and let $f(x) = f(x')$. Take $A = \{x\}$. Then $f(x') = f(x) \in f(A)$, so $x' \in f^{-1}(f(A)) = \{x\}$. So $x' = x$.
-2. If $f$ is surjective, then $f(X) = Y$, so $f(f^{-1}(B)) = B \cap Y = B$. Conversely, suppose the equality holds for every $B$, and take $B = Y$. Then $Y = f(f^{-1}(Y)) = f(X)$, so $f$ is surjective.
+   $(\Leftarrow)$ Suppose the equality holds for every $A$, and let $f(x) = f(x')$. Take $A = \{x\}$. Then $f(x') = f(x) \in f(A)$, so $x' \in f^{-1}(f(A)) = \{x\}$. So $x' = x$.
+
+2. $(\Rightarrow)$ If $f$ is surjective, then $f(X) = Y$, so $f(f^{-1}(B)) = B \cap Y = B$.
+
+   $(\Leftarrow)$ Suppose the equality holds for every $B$, and take $B = Y$. Then $Y = f(f^{-1}(Y)) = f(X)$, so $f$ is surjective.
 :::
 
 ## Unions, Intersections and Complements
@@ -160,7 +165,7 @@ Let $f \colon X \to Y$ be a map, let $A \subseteq X$, and let $(A_i)_{i \in I}$ 
 :::proof
 1. An element $y$ lies in the left-hand side if and only if $y = f(x)$ for some $x$ that lies in some $A_i$. This says exactly that $y \in f(A_i)$ for some $i$.
 2. Let $y = f(x)$ with $x \in \bigcap_{i \in I} A_i$. Then $x \in A_i$ for every $i$, so $y \in f(A_i)$ for every $i$.
-3. Let $y \in f(X) \setminus f(A)$. Then $y = f(x)$ for some $x \in X$. If $x$ were in $A$, then $y$ would be in $f(A)$. So $x \in X \setminus A$, and $y \in f(X \setminus A)$.
+3. Let $y \in f(X) \setminus f(A)$. Then $y = f(x)$ for some $x \in X$. We show by contradiction that $x \notin A$. If $x$ were in $A$, then $y$ would be in $f(A)$. So $x \in X \setminus A$, and $y \in f(X \setminus A)$.
 :::
 
 :::example{title="The inclusions can be strict"}
@@ -188,9 +193,9 @@ $$
 :::
 
 :::proof
-Suppose $f$ is injective, and let $y \in f(A_1) \cap f(A_2)$. Then $y = f(x_1) = f(x_2)$ with $x_1 \in A_1$ and $x_2 \in A_2$. Since $f$ is injective, $x_1 = x_2$, and this element lies in $A_1 \cap A_2$. So $y \in f(A_1 \cap A_2)$. The other inclusion always holds.
+$(\Rightarrow)$ Suppose $f$ is injective, and let $y \in f(A_1) \cap f(A_2)$. Then $y = f(x_1) = f(x_2)$ with $x_1 \in A_1$ and $x_2 \in A_2$. Since $f$ is injective, $x_1 = x_2$, and this element lies in $A_1 \cap A_2$. So $y \in f(A_1 \cap A_2)$. The other inclusion always holds.
 
-Conversely, suppose the equality holds for all subsets, and let $x_1 \neq x_2$ in $X$. Take $A_1 = \{x_1\}$ and $A_2 = \{x_2\}$. Then $\{f(x_1)\} \cap \{f(x_2)\} = f(\emptyset) = \emptyset$, so $f(x_1) \neq f(x_2)$.
+$(\Leftarrow)$ Suppose the equality holds for all subsets, and let $x_1 \neq x_2$ in $X$. Take $A_1 = \{x_1\}$ and $A_2 = \{x_2\}$. Then $\{f(x_1)\} \cap \{f(x_2)\} = f(\emptyset) = \emptyset$, so $f(x_1) \neq f(x_2)$.
 :::
 
 Finally, both operations are compatible with composition. Note that the order is reversed for preimages.
