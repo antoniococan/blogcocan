@@ -3,8 +3,8 @@ title: "Linear Algebra - 12"
 subtitle: "Row Reduction"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-21T00:02:00+02:00
-modDatetime: 2026-12-21T00:03:00+02:00
-description: "Elementary row operations and elementary matrices, reduced row echelon form, solving linear systems, computing ranks, and inverting matrices."
+modDatetime: 2027-01-01T01:59:00+02:00
+description: "One method, two thousand years old, that answers all our questions about matrices: solutions, rank, kernel, image and inverse. In the end it switches on nine lamps."
 tags:
   - mathematics
   - linear-algebra
@@ -12,153 +12,352 @@ featured: false
 draft: false
 ---
 
+import theLinesTurnThePointStays from "./linear-algebra-12-figures/the-lines-turn-the-point-stays-moving.svg";
+import theLinesTurnThePointStaysStill from "./linear-algebra-12-figures/the-lines-turn-the-point-stays.svg";
+import threeAllowedSteps from "./linear-algebra-12-figures/three-allowed-steps-moving.svg";
+import threeAllowedStepsStill from "./linear-algebra-12-figures/three-allowed-steps.svg";
+import oneColumnAfterTheOther from "./linear-algebra-12-figures/one-column-after-the-other-moving.svg";
+import oneColumnAfterTheOtherStill from "./linear-algebra-12-figures/one-column-after-the-other.svg";
+import theStaircase from "./linear-algebra-12-figures/the-staircase-moving.svg";
+import theStaircaseStill from "./linear-algebra-12-figures/the-staircase.svg";
+import chooseTAndTheRestFollows from "./linear-algebra-12-figures/choose-t-and-the-rest-follows-moving.svg";
+import chooseTAndTheRestFollowsStill from "./linear-algebra-12-figures/choose-t-and-the-rest-follows.svg";
+import theColumnsKeepTheirRelation from "./linear-algebra-12-figures/the-columns-keep-their-relation-moving.svg";
+import theColumnsKeepTheirRelationStill from "./linear-algebra-12-figures/the-columns-keep-their-relation.svg";
+import twoMatricesSideBySide from "./linear-algebra-12-figures/two-matrices-side-by-side-moving.svg";
+import twoMatricesSideBySideStill from "./linear-algebra-12-figures/two-matrices-side-by-side.svg";
+import allNineLamps from "./linear-algebra-12-figures/all-nine-lamps-moving.svg";
+import allNineLampsStill from "./linear-algebra-12-figures/all-nine-lamps.svg";
+
 ## Introduction
 
-The last few posts were conceptual. This one is computational. We have a lot of questions about a matrix $A$ that we can now *ask*: what is its rank, what are its kernel and image, is it invertible, does $Ax = b$ have a solution? **Row reduction** (Gaussian elimination) answers all of them with one algorithm. We will also see why it works: each row operation is multiplication by an invertible matrix, so it changes the matrix but not the information we care about.
-
-This post follows Chapter 3 of Friedberg, Insel and Spence. Throughout, $\mathbb{F}$ is a field and $A \in M_{m \times n}(\mathbb{F})$. Everything works over any field, including $\mathbb{F}_2$.
-
-## Elementary Row Operations
-
-:::definition{title="Elementary row operations"}
-The **elementary row operations** on a matrix are:
-
-1. **(Swap)** interchange two rows;
-2. **(Scale)** multiply a row by a *nonzero* scalar;
-3. **(Replace)** add a scalar multiple of one row to a different row.
-:::
-
-Each operation can be undone by an operation of the same type: swap the rows back, scale by the inverse scalar, or subtract the multiple that was added.
-
-:::definition{title="Elementary matrix"}
-An $m \times m$ **elementary matrix** is a matrix obtained from $I_m$ by a single elementary row operation.
-:::
-
-:::example
-For $m = 3$, the following are elementary matrices, obtained from $I_3$ by swapping rows $1$ and $2$, scaling row $3$ by $c \neq 0$, and adding $a$ times row $1$ to row $3$:
+We begin with two equations and two unknowns:
 
 $$
-\begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad
-\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & c \end{pmatrix}, \qquad
-\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ a & 0 & 1 \end{pmatrix}.
+\begin{aligned}
+x + 2y &= 5, \\
+x - y &= 2.
+\end{aligned}
 $$
+
+Everybody has solved such a system at school. We subtract the first equation from the second one, and $x$ disappears. We get $-3y = -3,$ and so $y = 1.$ Then we subtract $2$ times this equation from the first one, and we get $x = 3.$ But what did we really do?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theLinesTurnThePointStaysStill.src} />
+  <img
+    src={theLinesTurnThePointStays.src}
+    alt="Two lines meet in the point (3, 1). First one of them turns around this point until it is horizontal, and then the other one turns until it is vertical. Next to them the equations become simpler, until x equals 3 and y equals 1 remain"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The equations change, and the solution stays.*
+
+Each equation is a line, and the solution is the point where the two lines meet. When we replace an equation by another one, then its line turns. But it turns around the point $(3, 1),$ and so the solution stays where it is. In the end, one line is horizontal and the other one is vertical. Then we can simply *read* the solution.
+
+This is the whole idea of this post. We change the equations step by step, without changing the solutions, until we can read off the answer. The method is called *row reduction* or *Gaussian elimination*. It is named after Carl Friedrich Gauss, but it already appears in the Chinese book *The Nine Chapters on the Mathematical Art*, which is about two thousand years old.
+
+In the last posts we asked many questions about matrices. What is the rank? What is the kernel? Is there an inverse? Now we get one method that answers all of them.
+
+In this post we do the following:
+
+- We learn the three steps that are allowed, and why they do not change the solutions.
+- We bring every matrix into a simple form, the *reduced row echelon form*.
+- We read off the solutions, the rank, and bases of the kernel and the image.
+- We calculate the inverse of a matrix.
+- In the end we solve the puzzle with the nine lamps from [](post:linear-algebra-1).
+
+This is Sections 3.1 to 3.4 of [[FIS19]](#fis19). [[Axl24]](#axl24) does not treat the method in detail, but his results are our tools here. In this post, $\mathbb{F}$ is a field, and all matrices have entries in $\mathbb{F}.$
+
+## Three Allowed Steps
+
+The letters $x$ and $y$ are not important for the calculation. It is enough to write down the numbers. For the system
+
+$$
+\begin{aligned}
+x + y + z &= 6, \\
+2x + 3y + z &= 10, \\
+x - y + 2z &= 7
+\end{aligned}
+$$
+
+we write
+
+$$
+\left( \begin{array}{ccc|c}
+1 & 1 & 1 & 6 \\
+2 & 3 & 1 & 10 \\
+1 & -1 & 2 & 7
+\end{array} \right).
+$$
+
+Each row is an equation, and each column in front of the line belongs to an unknown. In general, a system has the form $Ax = b,$ and $(A \mid b)$ is called its *augmented matrix*.
+
+:::definition{#definition-row-operations title="Elementary row operations"}
+The *elementary row operations* on a matrix are the following three steps:
+
+1. *Swap:* exchange two rows.
+2. *Scale:* multiply a row by a number $c \neq 0.$
+3. *Add:* add a multiple of one row to another row.
 :::
 
-:::proposition{title="Row operations are left multiplication"}
-Let $E$ be the elementary matrix obtained from $I_m$ by some elementary row operation. Then for every $A \in M_{m \times n}(\mathbb{F})$, the matrix $EA$ is the result of applying the same operation to $A$. Moreover, $E$ is invertible, and $E^{-1}$ is an elementary matrix of the same type.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeAllowedStepsStill.src} />
+  <img
+    src={threeAllowedSteps.src}
+    alt="Three groups of rows. In the first one, two rows change places. In the second one, a row is multiplied by 2. In the third one, minus 3 times the first row is added to the second one, and a zero appears"
+    width="720"
+    height="286"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The three elementary row operations.*
+
+Why are these steps allowed? Because we can go back. If we have exchanged two rows, then we exchange them again. If we have multiplied a row by $c,$ then we multiply it by $\frac{1}{c}.$ This is why $c = 0$ is forbidden. And if we have added $a$ times a row to another one, then we subtract it again. So no information gets lost.
+
+Here is the same with matrices.
+
+:::definition{#definition-elementary-matrix title="Elementary matrix"}
+An *elementary matrix* is a matrix that we get from the identity matrix $I$ by one elementary row operation.
+:::
+
+For example, here are three elementary matrices with three rows:
+
+$$
+\begin{gathered}
+\begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \quad
+\begin{pmatrix} 1 & 0 & 0 \\ 0 & 5 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \\
+\begin{pmatrix} 1 & 0 & 0 \\ -2 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}.
+\end{gathered}
+$$
+
+The first one exchanges the first two rows, the second one multiplies the second row by $5,$ and the third one subtracts $2$ times the first row from the second row.
+
+:::proposition{#proposition-row-operations-are-products title="Row operations are products"}
+Let $E$ be the elementary matrix of a row operation, and let $A$ be a matrix with as many rows as $E.$ Then $EA$ is the matrix that we get if we apply this operation to $A.$ Moreover, $E$ is invertible, and $E^{-1}$ is also an elementary matrix.
 :::
 
 :::proof
-By the row description of matrix products in [](post:linear-algebra-8), row $j$ of $EA$ is (row $j$ of $E$) $\cdot A$, which is the linear combination of the rows of $A$ with coefficients from row $j$ of $E$. For each type of operation, this is exactly the effect of the operation. For example, if $E$ is $I_m$ with $a$ times row $1$ added to row $3$, then row $3$ of $E$ is $a e_1^{T} + e_3^{T}$, so row $3$ of $EA$ is $a\,(\text{row } 1 \text{ of } A) + (\text{row } 3 \text{ of } A)$, and the other rows are unchanged.
+By [](post:linear-algebra-8#proposition-columns-and-rows), the row $i$ of $EA$ is the row $i$ of $E$ times $A.$ This is the linear combination of the rows of $A$ with the coefficients in the row $i$ of $E.$
 
-If $E'$ is the elementary matrix of the inverse operation, then $E'E$ is the result of applying the operation and then undoing it to $I_m$, which is $I_m$. Similarly $EE' = I_m$.
+If the row $i$ of $E$ is the row $i$ of $I,$ then the row $i$ of $A$ does not change. If we have exchanged the rows $i$ and $j$ of $I,$ then the row $i$ of $E$ has its $1$ in the place $j,$ and the row $i$ of $EA$ is the row $j$ of $A.$ If we have multiplied the row $i$ of $I$ by $c,$ then the row $i$ of $EA$ is $c$ times the row $i$ of $A.$ And if we have added $a$ times the row $j$ of $I$ to the row $i,$ then the row $i$ of $E$ has the entry $1$ in the place $i$ and $a$ in the place $j,$ and the row $i$ of $EA$ is the row $i$ of $A$ plus $a$ times the row $j$ of $A.$
+
+*The inverse.* Each operation can be undone by another elementary row operation. Let $E'$ be the elementary matrix of this operation. We apply first the one and then the other to $I,$ and by the first part we get $E'E = I.$ So $E$ is invertible with the inverse $E'$ by [](post:linear-algebra-9#theorem-invertible-matrices).
 :::
 
-Similarly, **elementary column operations** correspond to multiplying on the *right* by elementary matrices. We will mostly use rows.
+If we do several steps, one after the other, then we multiply by several elementary matrices. Together they are *one* invertible matrix. So everything that we have to know about row operations is this:
 
-## What Row Operations Preserve
+**Row operations replace $A$ by $QA$ with an invertible matrix $Q.$**
 
-Two matrices are **row equivalent** if one can be obtained from the other by a sequence of elementary row operations, that is, if $B = E_k \cdots E_1 A$ for some elementary matrices $E_j$. Since each $E_j$ is invertible, row equivalent matrices satisfy $B = QA$ with $Q$ invertible.
+:::definition{#definition-row-equivalent title="Row equivalent"}
+Two matrices $A$ and $B$ are called *row equivalent* if we can get from $A$ to $B$ by elementary row operations.
+:::
 
-:::proposition{title="Invariants of row operations"}
-Suppose $B = QA$ with $Q \in M_m(\mathbb{F})$ invertible. Then:
-
-1. $\ker B = \ker A$, so $Ax = 0$ and $Bx = 0$ have the same solutions;
-2. $A$ and $B$ have the same row space (the span of the rows);
-3. $A$ and $B$ have the same rank;
-4. the columns of $A$ and of $B$ satisfy the same linear relations: $\sum_k c_k A_{\cdot, k} = 0$ if and only if $\sum_k c_k B_{\cdot, k} = 0$.
+:::proposition{#proposition-solutions-do-not-change title="The solutions do not change"}
+If $(A \mid b)$ and $(B \mid c)$ are row equivalent, then the systems $Ax = b$ and $Bx = c$ have the same solutions.
 :::
 
 :::proof
-(1) $Bx = 0 \iff QAx = 0 \iff Ax = 0$, since $Q$ is invertible.
-
-(2) Each row of $B = QA$ is a linear combination of rows of $A$, so the row space of $B$ is contained in that of $A$. Since $A = Q^{-1}B$, the reverse inclusion also holds.
-
-(3) By (1) and rank–nullity, $\operatorname{rank} A = n - \dim \ker A = n - \dim \ker B = \operatorname{rank} B$.
-
-(4) $\sum_k c_k A_{\cdot, k} = Ac$, where $c = (c_1, \dots, c_n)$. So this is (1) again.
+There is an invertible matrix $Q$ with $B = QA$ and $c = Qb.$ If $Ax = b,$ then $QAx = Qb,$ and this is $Bx = c.$ If $Bx = c,$ then we multiply by $Q^{-1}$ and get $Ax = b.$
 :::
 
-Note what is *not* preserved: the column space. Row operations change the columns, but by (4) they preserve every linear relation among them.
+## One Column After The Other
 
-## Reduced Row Echelon Form
+Now let us solve the system with three unknowns. The plan is always the same: we make zeros, one column after the other.
 
-:::definition{title="Reduced row echelon form"}
-A matrix is in **reduced row echelon form** (RREF) if
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneColumnAfterTheOtherStill.src} />
+  <img
+    src={oneColumnAfterTheOther.src}
+    alt="The matrix of a system with three equations is changed in six steps. First the entries below the diagonal become zero, then the entries above it, and in the end the solution 2, 1, 3 stands in the last column"
+    width="720"
+    height="292"
+    loading="lazy"
+  />
+</picture>
 
-1. every zero row lies below every nonzero row;
-2. the first nonzero entry of each nonzero row, called its **pivot**, is $1$, and it lies strictly to the right of the pivot of the row above;
-3. each column containing a pivot has all its other entries equal to $0$.
+*Figure. A system with three unknowns, step by step.*
+
+:::example{#example-elimination title="A system with one solution"}
+We subtract $2$ times the first row from the second one, and we subtract the first row from the third one. Then $x$ only appears in the first equation:
+
+$$
+\left( \begin{array}{ccc|c}
+1 & 1 & 1 & 6 \\
+0 & 1 & -1 & -2 \\
+0 & -2 & 1 & 1
+\end{array} \right).
+$$
+
+Now we don't touch the first column any more. We add $2$ times the second row to the third one:
+
+$$
+\left( \begin{array}{ccc|c}
+1 & 1 & 1 & 6 \\
+0 & 1 & -1 & -2 \\
+0 & 0 & -1 & -3
+\end{array} \right).
+$$
+
+The last row says $-z = -3.$ We multiply it by $-1.$ Then we go back upwards. We add the third row to the second one, and we subtract it from the first one. In the end we subtract the second row from the first one:
+
+$$
+\begin{gathered}
+\left( \begin{array}{ccc|c}
+1 & 1 & 0 & 3 \\
+0 & 1 & 0 & 1 \\
+0 & 0 & 1 & 3
+\end{array} \right), \\
+\left( \begin{array}{ccc|c}
+1 & 0 & 0 & 2 \\
+0 & 1 & 0 & 1 \\
+0 & 0 & 1 & 3
+\end{array} \right).
+\end{gathered}
+$$
+
+So $x = 2,$ $y = 1$ and $z = 3.$ We can check it: $2 + 1 + 3 = 6,$ $4 + 3 + 3 = 10$ and $2 - 1 + 6 = 7.$
 :::
 
-![A 5 by 7 matrix in reduced row echelon form, with pivots equal to 1 on a staircase, zeros below the staircase and in the pivot columns, and arbitrary entries marked with stars](./linear-algebra-12-figures/rref-staircase.svg)
+It is a good habit to check the result in the original equations. This takes only a moment, and it finds almost every mistake.
 
-*Figure. The shape of a matrix in reduced row echelon form. The pivots ($1$) form a staircase. Everything below the staircase is $0$, the pivot columns are otherwise $0$, and the entries marked $\ast$ can be anything.*
+## The Staircase
 
-The columns containing pivots are the **pivot columns**. The number of pivots equals the number of nonzero rows.
+Not every system ends with such a nice matrix. Sometimes there are more unknowns than equations, or an equation says nothing new. What is the simplest form that we can *always* reach?
 
-:::theorem{title="Gaussian elimination"}
+:::definition{#definition-reduced-row-echelon-form title="Reduced row echelon form"}
+A matrix is in *reduced row echelon form* if it has the following properties:
+
+1. If there are rows that contain only zeros, then they are at the bottom.
+2. In every other row, the first entry that is not $0$ is a $1.$ It is called a *pivot*.
+3. Each pivot lies further to the right than the pivots above it.
+4. In the column of a pivot, all other entries are $0.$
+:::
+
+The word *echelon* comes from the French word for a step of a ladder.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theStaircaseStill.src} />
+  <img
+    src={theStaircase.src}
+    alt="A matrix with four rows and seven columns. The three pivots are golden ones on the steps of a staircase. Below the staircase and in the pivot columns there are zeros, and in the other places there are stars"
+    width="720"
+    height="300"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A matrix in reduced row echelon form.*
+
+A column with a pivot is called a *pivot column*. In the picture these are the columns $2,$ $4$ and $5.$ They look like the columns of an identity matrix. In the other columns we have no control over the stars.
+
+:::theorem{#theorem-gaussian-elimination title="Gaussian elimination"}
 Every matrix is row equivalent to a matrix in reduced row echelon form.
 :::
 
 :::proof
-We describe an algorithm. If $A = 0$, it is already in RREF. Otherwise:
+We describe a method that always works. If the matrix is $0,$ then there is nothing to do. Otherwise we do the following:
 
-1. Find the leftmost column with a nonzero entry. Swap rows to bring a nonzero entry of that column to the top, and scale that row so the entry becomes $1$. This is the first pivot.
-2. Use replacement operations to make every other entry in the pivot column $0$.
-3. Ignore the first row, and repeat steps 1 and 2 on the rows below it (using only columns to the right of the previous pivot). When clearing a new pivot column in step 2, clear the entries *above* the pivot as well as below.
+1. We look for the first column that is not $0.$ By a swap, we bring an entry that is not $0$ to the top of this column. We multiply the first row so that this entry becomes $1.$ This is the first pivot.
+2. We add multiples of the first row to the other rows, such that all other entries in this column become $0.$
+3. From now on, the first row is finished, and we look for a pivot only in the rows below it. All of them have only zeros up to the column of the first pivot. So the next pivot lies further to the right. We find it as in the first step, and then we make zeros in its whole column, also *above* the pivot.
+4. We go on in this way until there are no more rows, or until all the remaining rows are $0.$
 
-Each pass produces one more pivot, strictly to the right of the previous ones, and clearing a new column doesn't disturb earlier pivot columns, since the row used for clearing has zeros in them. The process stops when the remaining rows are zero, and the result is in RREF.
+When we make zeros with the row of a new pivot, then the older pivot columns do not change, because this row has zeros there. So in the end, all four properties hold.
 :::
 
-The RREF is unique, which makes it a useful normal form.
+In this proof, we make the zeros above a pivot immediately. In [](#example-elimination) we first went down and then up again. Both ways lead to the same result, and the second one usually needs fewer calculations.
 
-:::theorem{title="Uniqueness of the RREF"}
-Each matrix $A$ is row equivalent to exactly one matrix in reduced row echelon form.
+The result does not depend on the way at all. Two people can make different steps, but if both of them calculate correctly, then they arrive at the same matrix. We will prove this in [](#theorem-uniqueness).
+
+## Reading The Solutions
+
+Let us now see what can happen in the end. First we look at an example with a free choice.
+
+:::example{#example-one-free-unknown title="A line of solutions"}
+We solve
+
+$$
+\begin{aligned}
+x + y + z &= 4, \\
+x + 2y &= 5.
+\end{aligned}
+$$
+
+We subtract the first row from the second one, and then the second one from the first one:
+
+$$
+\begin{gathered}
+\left( \begin{array}{ccc|c}
+1 & 1 & 1 & 4 \\
+1 & 2 & 0 & 5
+\end{array} \right) \\
+\to \left( \begin{array}{ccc|c}
+1 & 1 & 1 & 4 \\
+0 & 1 & -1 & 1
+\end{array} \right) \\
+\to \left( \begin{array}{ccc|c}
+1 & 0 & 2 & 3 \\
+0 & 1 & -1 & 1
+\end{array} \right).
+\end{gathered}
+$$
+
+This says $x + 2z = 3$ and $y - z = 1.$ There is no pivot in the column of $z,$ and nothing tells us what $z$ is. So we may choose it. We write $z = t$ and get
+
+$$
+\begin{pmatrix} x \\ y \\ z \end{pmatrix}
+= \begin{pmatrix} 3 \\ 1 \\ 0 \end{pmatrix}
++ t \begin{pmatrix} -2 \\ 1 \\ 1 \end{pmatrix}.
+$$
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={chooseTAndTheRestFollowsStill.src} />
+  <img
+    src={chooseTAndTheRestFollows.src}
+    alt="A golden line in space and a slider with the values 0, 1 and 2 for t. When the slider moves, a point moves along the line, and its coordinates 3 minus 2t, 1 plus t and t are shown"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The free unknown moves us along the line of solutions.*
+
+Two planes in space meet in a line, and here we see this line. For each $t$ there is one solution. This fits what we know from [](post:linear-algebra-7#proposition-same-image): the vector $(3, 1, 0)$ is *one* solution, and the multiples of $(-2, 1, 1)$ are the kernel.
+
+In general, an unknown whose column has a pivot is called a *basic* unknown, and the others are called *free*. We can choose the free unknowns as we like, and then each row tells us one basic unknown.
+
+:::theorem{#theorem-solving title="How to solve a linear system"}
+Let $(R \mid c)$ be a matrix in reduced row echelon form that is row equivalent to $(A \mid b),$ and let $A$ have $n$ columns.
+
+1. If there is a pivot in the last column, then $Ax = b$ has no solution.
+2. Otherwise, for every choice of the free unknowns there is exactly one solution of $Ax = b.$
+3. In particular, there is exactly one solution if and only if there is no pivot in the last column and all of the $n$ columns of $R$ are pivot columns.
 :::
 
 :::proof
-Let $R$ be in RREF and row equivalent to $A$. We show that $R$ is determined by the linear relations among the columns of $A$, which by property (4) above are the same as those among the columns of $R$.
+By [](#proposition-solutions-do-not-change), we may solve $Rx = c$ instead.
 
-In $R$, the pivot columns are standard basis vectors $e_1, e_2, \dots$ in order. So column $k$ of $R$ is a pivot column if and only if it is *not* a linear combination of the earlier columns. And a non-pivot column $k$ is the combination $\sum_i R_{ik}\,e_i$ of the pivot columns to its left, with coefficients given by its own entries.
+1. The row of this pivot is $(0 \; \cdots \; 0 \mid 1).$ As an equation it says $0 = 1,$ and this is never true.
 
-Both of these facts are statements about linear relations among columns. So the positions of the pivots, and every entry of every non-pivot column, are determined by the linear relations among the columns of $A$. Hence two RREFs of $A$ must be equal.
+2. The rows of $(R \mid c)$ that contain only zeros say $0 = 0.$ Each other row has a pivot in a column $j \leq n.$ Since the other pivot columns have a $0$ in this row, the equation contains only one basic unknown, namely $x_j,$ and it has the form
+
+$$
+x_j + (\text{free unknowns}) = c_i.
+$$
+
+So if we have chosen the free unknowns, then each basic unknown is determined, and all equations are satisfied.
+
+3. This follows from the first two parts.
 :::
 
-## Reading Off the Answers
-
-Once $A$ is in RREF $R$, a lot of information can be read off.
-
-:::proposition{title="What the RREF tells us"}
-Let $R$ be the RREF of $A$, with $r$ pivots. Then:
-
-1. $\operatorname{rank} A = r$;
-2. the nonzero rows of $R$ form a basis of the row space of $A$;
-3. the pivot columns *of $A$* (not of $R$) form a basis of the column space of $A$;
-4. $\dim \ker A = n - r$, the number of non-pivot columns.
-:::
-
-:::proof
-(2) The row spaces of $A$ and $R$ agree, the nonzero rows of $R$ span it, and they are independent because each has a $1$ in a pivot position where all the other rows have $0$. So (1) follows, since row rank equals rank ([](post:linear-algebra-11)).
-
-(3) In $R$, the pivot columns are $e_1, \dots, e_r$, which are independent and span the column space of $R$ (every column of $R$ has zeros below row $r$). So the pivot columns of $R$ form a basis of its column space. By property (4), the same columns of $A$ are independent, and every other column of $A$ is a combination of them with the same coefficients. So they form a basis of the column space of $A$.
-
-(4) Rank–nullity.
-:::
-
-## Solving Linear Systems
-
-To solve $Ax = b$, we row reduce the **augmented matrix** $(A \mid b)$, the $m \times (n + 1)$ matrix with $b$ as an extra column. Row operations on $(A \mid b)$ replace the system by an equivalent one: if $Q$ is invertible, then $Ax = b \iff QAx = Qb$.
-
-Let $(R \mid c)$ be the RREF of $(A \mid b)$.
-
-- If the last column is a pivot column, the corresponding row reads $0 = 1$, and the system has **no solution**.
-- Otherwise, the system is **consistent**. The variables corresponding to pivot columns are the **basic variables**, and the others are the **free variables**. Each nonzero row of $R$ expresses one basic variable in terms of the free ones. Choosing the free variables arbitrarily gives all the solutions.
-
-This matches [](post:linear-algebra-7) exactly. Setting all free variables to $0$ gives a particular solution $x_0$. Setting $c = 0$ gives the kernel of $A$, with one basis vector for each free variable. And the general solution is $x_0 + \ker A$.
-
-:::example
-Solve
+:::example{#example-larger-system title="Two free unknowns, or no solution"}
+We solve
 
 $$
 \begin{aligned}
@@ -168,88 +367,332 @@ x_1 + 2x_2 - x_3 + 3x_4 &= 2, \\
 \end{aligned}
 $$
 
-Row reduce the augmented matrix. Subtract $2$ times row $1$ from row $2$, and add row $1$ to row $3$:
+We begin with the first column, and then we use the second row:
 
 $$
-\left( \begin{array}{cccc|c} 1 & 2 & -1 & 3 & 2 \\ 2 & 4 & -1 & 7 & 5 \\ -1 & -2 & 2 & -2 & -1 \end{array} \right)
-\to
-\left( \begin{array}{cccc|c} 1 & 2 & -1 & 3 & 2 \\ 0 & 0 & 1 & 1 & 1 \\ 0 & 0 & 1 & 1 & 1 \end{array} \right).
+\begin{gathered}
+\left( \begin{array}{cccc|c}
+1 & 2 & -1 & 3 & 2 \\
+2 & 4 & -1 & 7 & 5 \\
+-1 & -2 & 2 & -2 & -1
+\end{array} \right) \\
+\to \left( \begin{array}{cccc|c}
+1 & 2 & -1 & 3 & 2 \\
+0 & 0 & 1 & 1 & 1 \\
+0 & 0 & 1 & 1 & 1
+\end{array} \right) \\
+\to \left( \begin{array}{cccc|c}
+1 & 2 & 0 & 4 & 3 \\
+0 & 0 & 1 & 1 & 1 \\
+0 & 0 & 0 & 0 & 0
+\end{array} \right).
+\end{gathered}
 $$
 
-Then subtract row $2$ from row $3$, and add row $2$ to row $1$:
+The third equation said nothing new, and it has become $0 = 0.$ The pivots are in the columns $1$ and $3.$ So $x_2 = s$ and $x_4 = t$ are free, and
 
 $$
-\to
-\left( \begin{array}{cccc|c} 1 & 2 & 0 & 4 & 3 \\ 0 & 0 & 1 & 1 & 1 \\ 0 & 0 & 0 & 0 & 0 \end{array} \right).
+x = \begin{pmatrix} 3 \\ 0 \\ 1 \\ 0 \end{pmatrix}
++ s \begin{pmatrix} -2 \\ 1 \\ 0 \\ 0 \end{pmatrix}
++ t \begin{pmatrix} -4 \\ 0 \\ -1 \\ 1 \end{pmatrix}.
 $$
 
-The pivot columns are $1$ and $3$, so $x_1, x_3$ are basic and $x_2, x_4$ are free. The equations are $x_1 = 3 - 2x_2 - 4x_4$ and $x_3 = 1 - x_4$. Writing $x_2 = s$, $x_4 = t$, the general solution is
-
-$$
-x = \begin{pmatrix} 3 \\ 0 \\ 1 \\ 0 \end{pmatrix} + s \begin{pmatrix} -2 \\ 1 \\ 0 \\ 0 \end{pmatrix} + t \begin{pmatrix} -4 \\ 0 \\ -1 \\ 1 \end{pmatrix}, \qquad s, t \in \mathbb{F}.
-$$
-
-So $\operatorname{rank} A = 2$ and $\dim \ker A = 2$. If we change the right-hand side of the third equation from $-1$ to $1$, the last row becomes $(0\ 0\ 0\ 0 \mid 2)$, and the system has no solution.
+Now we change only one number, and we write $1$ instead of $-1$ on the right-hand side of the third equation. Then the same steps lead to the last row $(0 \; 0 \; 0 \; 0 \mid 2).$ It says $0 = 2,$ and so there is no solution. The three equations contradict each other, but in the original system nobody could see this.
 :::
 
-## Inverting Matrices
+## The Rank And Two Bases
 
-:::theorem{title="Invertibility and row reduction"}
-For $A \in M_n(\mathbb{F})$, the following are equivalent:
+In [](post:linear-algebra-11#remark-one-number) we collected the many meanings of the rank. Now we can calculate it: we only have to count the pivots. But we have to be careful with the columns. If we change the rows, then the columns change completely. Is there something about the columns that stays the same?
 
-1. $A$ is invertible;
-2. the RREF of $A$ is $I_n$;
-3. $A$ is a product of elementary matrices.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theColumnsKeepTheirRelationStill.src} />
+  <img
+    src={theColumnsKeepTheirRelation.src}
+    alt="Three arrows are the columns of a matrix, and the golden one is 2 times the green one plus the brown one. During the row operations all arrows move, until the green one and the brown one lie on the axes, but this relation stays true"
+    width="720"
+    height="336"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The columns change, but their relation does not.*
+
+The golden column is $2$ times the green one plus the brown one. After the row operations, all three columns are different, but this *relation* is still true. In the reduced form we can even read it off, because the golden column is simply $(2, 1).$
+
+:::proposition{#proposition-what-does-not-change title="What row operations do not change"}
+Let $A$ and $B$ be row equivalent. Then the following holds:
+
+1. $A$ and $B$ have the same kernel, that is, $Ax = 0$ and $Bx = 0$ have the same solutions.
+2. The columns satisfy the same relations. If $a_1, \ldots, a_n$ are the columns of $A$ and $b_1, \ldots, b_n$ are the columns of $B,$ then $x_1 a_1 + \ldots + x_n a_n = 0$ if and only if $x_1 b_1 + \ldots + x_n b_n = 0.$
+3. The rows of $A$ and the rows of $B$ span the same subspace of $\mathbb{F}^n.$
+4. $A$ and $B$ have the same rank.
 :::
 
 :::proof
-(1 ⇒ 2) If $A$ is invertible, its rank is $n$, so its RREF has $n$ pivots in an $n \times n$ matrix. The only such RREF is $I_n$.
+Let $B = QA$ with an invertible matrix $Q.$
 
-(2 ⇒ 3) If $E_k \cdots E_1 A = I_n$, then $A = E_1^{-1} \cdots E_k^{-1}$, and each $E_j^{-1}$ is elementary.
+1. This is [](#proposition-solutions-do-not-change) with $b = c = 0.$
 
-(3 ⇒ 1) A product of invertible matrices is invertible.
+2. By [](post:linear-algebra-8#proposition-columns-and-rows), $Ax = x_1 a_1 + \ldots + x_n a_n$ and $Bx = x_1 b_1 + \ldots + x_n b_n.$ So this is the first part again.
+
+3. Each row of $QA$ is a linear combination of the rows of $A.$ So the span of the rows of $B$ is contained in the span of the rows of $A.$ Since $A = Q^{-1} B,$ we can exchange $A$ and $B.$
+
+4. This follows from the third part, because the rank is the dimension of the span of the rows by [](post:linear-algebra-11#theorem-row-rank-equals-column-rank).
 :::
 
-This gives an algorithm. Row reduce the $n \times 2n$ matrix $(A \mid I_n)$. If the left half becomes $I_n$, then the operations performed amount to multiplying by $Q = E_k \cdots E_1$ with $QA = I_n$, so the right half has become $Q I_n = Q = A^{-1}$. If the left half does not become $I_n$, then $A$ is not invertible.
+:::theorem{#theorem-rank-and-bases title="Rank, image and kernel"}
+Let $A$ have $n$ columns, and let $R$ be a matrix in reduced row echelon form that is row equivalent to $A.$ Let $r$ be the number of pivots of $R.$ Then the following holds:
 
-:::example
-Let $A = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix}$ over $\mathbb{Q}$. Subtract row $1$ from row $3$, then add $2$ times row $2$ to row $3$:
-
-$$
-\left( \begin{array}{ccc|ccc} 1 & 2 & 0 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 & 1 & 0 \\ 1 & 0 & 1 & 0 & 0 & 1 \end{array} \right)
-\to
-\left( \begin{array}{ccc|ccc} 1 & 2 & 0 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 & 1 & 0 \\ 0 & 0 & 3 & -1 & 2 & 1 \end{array} \right).
-$$
-
-Divide row $3$ by $3$, subtract row $3$ from row $2$, and subtract $2$ times row $2$ from row $1$:
-
-$$
-\to
-\left( \begin{array}{ccc|ccc} 1 & 0 & 0 & \tfrac13 & -\tfrac23 & \tfrac23 \\ 0 & 1 & 0 & \tfrac13 & \tfrac13 & -\tfrac13 \\ 0 & 0 & 1 & -\tfrac13 & \tfrac23 & \tfrac13 \end{array} \right).
-$$
-
-So $A^{-1} = \dfrac13 \begin{pmatrix} 1 & -2 & 2 \\ 1 & 1 & -1 \\ -1 & 2 & 1 \end{pmatrix}$, as you can check by multiplying. Over $\mathbb{F}_3$ the same matrix is *not* invertible: the step "divide row $3$ by $3$" is impossible, since $3 = 0$ there, and the left half stops at rank $2$.
+1. $\operatorname{rank} A = r.$
+2. The columns of $A$ in the places of the pivot columns form a basis of the image of $x \mapsto Ax.$
+3. The kernel has the dimension $n - r,$ the number of free unknowns. We get a basis if we set one free unknown to $1$ and the others to $0,$ for each of them once.
 :::
 
-## Row Reduction and the Theory
+:::proof
+2. The pivot columns of $R$ are the vectors $e_1, \ldots, e_r.$ They are linearly independent. Below the row $r$ there are only zeros in $R,$ and so every other column of $R$ is a linear combination of them. By [](#proposition-what-does-not-change), the same relations hold for the columns of $A.$ So the columns of $A$ in these places are linearly independent, and every other column of $A$ is a linear combination of them. Hence they are a basis of the span of the columns, and this is the image.
 
-It is worth comparing row reduction with the theory of the previous posts.
+1. By the second part, the image has a basis with $r$ vectors.
 
-- The algorithm proves, in a different way, several results we already know. For example, it shows directly that a homogeneous system with more unknowns than equations has a nonzero solution: there are at most $m$ pivots, so with $n > m$ there is at least one free variable.
-- In the other direction, the theory explains *why* the algorithm works. Row operations are invertible linear maps on $\mathbb{F}^m$, and invertible maps preserve kernels and linear relations.
-- Row reduction is a tool for matrices. It is not a substitute for choosing good bases. Much of the rest of the series is about operators, where the right question is not "what is the RREF of this matrix" but "in which basis is this operator simple", and the answer comes from eigenvalues rather than from row operations.
+3. By [](post:linear-algebra-11#corollary-rank-and-solutions), the kernel has the dimension $n - r.$ For each free unknown we get one solution as described. In a linear combination of these $n - r$ solutions, the coefficients appear as the values of the free unknowns. So if the linear combination is $0,$ then all coefficients are $0,$ and the solutions are linearly independent. Hence they form a basis by [](post:linear-algebra-5#proposition-right-length).
+:::
 
-## What's Next
+Be careful with the second part! We find the *places* in $R,$ but we have to take the columns of $A.$ The columns of $R$ usually span another space.
 
-This ends the second chapter, on linear maps. In [](post:linear-algebra-13) we start the third: **eigenvalues and eigenvectors**. We focus on operators $T \in \mathcal{L}(V)$ and look for subspaces that $T$ maps into themselves, starting with lines.
+:::example{#example-rank-and-bases title="Everything from one calculation"}
+In [](#example-larger-system) we had the matrix
+
+$$
+A = \begin{pmatrix}
+1 & 2 & -1 & 3 \\
+2 & 4 & -1 & 7 \\
+-1 & -2 & 2 & -2
+\end{pmatrix}
+$$
+
+with pivots in the columns $1$ and $3.$ So the rank is $2.$ The columns $1$ and $3$ of $A,$ which are $(1, 2, -1)$ and $(-1, -1, 2),$ form a basis of the image. The kernel has the dimension $4 - 2 = 2,$ and $(-2, 1, 0, 0)$ and $(-4, 0, -1, 1)$ form a basis of it.
+
+The reduced form also tells us how the other columns are made. The column $4$ of $R$ is $(4, 1, 0).$ So in $A,$ the column $4$ is $4$ times the column $1$ plus the column $3.$ Indeed, $4(1, 2, -1) + (-1, -1, 2) = (3, 7, -2).$
+:::
+
+The relations between the columns also explain why the result is always the same.
+
+:::theorem{#theorem-uniqueness title="Only one reduced form"}
+Every matrix is row equivalent to exactly one matrix in reduced row echelon form.
+:::
+
+:::proof
+There is at least one by [](#theorem-gaussian-elimination). Let $R$ be any matrix in reduced row echelon form that is row equivalent to $A.$ We show that the columns of $A$ already determine $R.$
+
+The pivot columns of $R$ are $e_1, \ldots, e_r$ in this order. If a column of $R$ is not a pivot column, then it has entries different from $0$ only in the rows whose pivots stand further to the left. So it is a linear combination of the pivot columns before it. A pivot column, however, is never a linear combination of the columns before it, because these have a $0$ in its row. Hence the pivot columns are exactly the columns that are not linear combinations of the columns before them. (For the first column this means that it is not $0.$)
+
+By [](#proposition-what-does-not-change), the columns of $A$ satisfy the same relations. So $A$ determines the places of the pivots. And if the column $k$ of $R$ is not a pivot column, then its entries are the coefficients with which it is a linear combination of the pivot columns. Since the pivot columns are linearly independent, there is only one choice, and by [](#proposition-what-does-not-change) these are the same coefficients as in $A.$ So $A$ determines all entries of $R.$
+:::
+
+## The Inverse
+
+How can we find the inverse of a matrix $A?$ We look for a matrix $Q$ with $QA = I.$ But this is just what row operations do. If the steps turn $A$ into $I,$ then together they are the matrix that we are looking for. We only have to write down what we did. There is a nice trick for this: we do the same steps with the identity matrix.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoMatricesSideBySideStill.src} />
+  <img
+    src={twoMatricesSideBySide.src}
+    alt="The matrix with the rows 1, 2 and 3, 7 stands next to the identity matrix. After two row operations, the identity matrix stands on the left, and the inverse with the rows 7, minus 2 and minus 3, 1 stands on the right"
+    width="720"
+    height="282"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. How to find the inverse of a matrix.*
+
+:::theorem{#theorem-inverse title="Inverse and row reduction"}
+Let $A \in M_n(\mathbb{F}).$ Then the following are equivalent:
+
+1. $A$ is invertible.
+2. The reduced row echelon form of $A$ is $I.$
+3. $A$ is a product of elementary matrices.
+
+If $A$ is invertible, then the row operations that turn $(A \mid I)$ into $(I \mid C)$ give us $C = A^{-1}.$
+:::
+
+:::proof
+(1) $\Rightarrow$ (2). If $A$ is invertible, then its rank is $n$ by [](post:linear-algebra-11#corollary-rank-and-solutions). So the reduced form has $n$ pivots in $n$ columns. Hence its columns are $e_1, \ldots, e_n,$ and it is $I.$
+
+(2) $\Rightarrow$ (3). By [](#proposition-row-operations-are-products) there are elementary matrices $E_1, \ldots, E_k$ with $E_k \cdots E_1 A = I.$ So $A = E_1^{-1} \cdots E_k^{-1},$ and these are elementary matrices again.
+
+(3) $\Rightarrow$ (1). Elementary matrices are invertible, and so are their products.
+
+*The inverse.* Let $Q$ be the product of the elementary matrices of all steps. Then $Q(A \mid I) = (QA \mid Q).$ If this is $(I \mid C),$ then $QA = I$ and $Q = C.$ So $C = A^{-1}$ by [](post:linear-algebra-9#theorem-invertible-matrices).
+:::
+
+:::example{#example-inverse title="An inverse with three rows"}
+We take the matrix of our first system and do the same steps as in [](#example-elimination):
+
+$$
+\begin{gathered}
+\left( \begin{array}{ccc|ccc}
+1 & 1 & 1 & 1 & 0 & 0 \\
+2 & 3 & 1 & 0 & 1 & 0 \\
+1 & -1 & 2 & 0 & 0 & 1
+\end{array} \right) \\
+\to \left( \begin{array}{ccc|ccc}
+1 & 1 & 1 & 1 & 0 & 0 \\
+0 & 1 & -1 & -2 & 1 & 0 \\
+0 & 0 & -1 & -5 & 2 & 1
+\end{array} \right) \\
+\to \left( \begin{array}{ccc|ccc}
+1 & 0 & 0 & -7 & 3 & 2 \\
+0 & 1 & 0 & 3 & -1 & -1 \\
+0 & 0 & 1 & 5 & -2 & -1
+\end{array} \right).
+\end{gathered}
+$$
+
+So on the right-hand side we have $A^{-1}.$ With it we can solve $Ax = b$ for *every* $b$ at once, because $x = A^{-1} b.$ For $b = (6, 10, 7)$ we get $x = (2, 1, 3)$ again.
+:::
+
+What happens if $A$ is not invertible? Then at some point we get a row on the left-hand side with only zeros. This is not a failure. It is the answer: there is no inverse.
+
+:::remark{#remark-computers title="How fast is it?"}
+For a system with $n$ equations and $n$ unknowns, the method needs about $\frac{n^3}{3}$ multiplications. For $n = 1000$ these are about $300$ million, and a computer needs less than a second. If we only want to solve one system, then we should not calculate the inverse first, because this takes about three times as long.
+:::
+
+## The Nine Lamps
+
+In [](post:linear-algebra-1#example-lamps) we had a puzzle. Nine lamps stand in a square, and each of them is also a button. If we press it, then it changes itself and its neighbours above, below, to the left and to the right. Can we switch on all the lamps?
+
+Now we have a method. We number the lamps from $1$ to $9,$ row by row, and we write $x_j = 1$ if we press the button $j,$ and $x_j = 0$ if we don't. The lamp $1$ is changed by the buttons $1,$ $2$ and $4.$ So it is on in the end if and only if
+
+$$
+x_1 + x_2 + x_4 = 1
+$$
+
+in the field $\mathbb{F}_2.$ In this way we get nine equations with nine unknowns.
+
+Row reduction works over every field, and over $\mathbb{F}_2$ it is especially easy. There are only the numbers $0$ and $1,$ we never have to scale, and adding a row is the same as subtracting it. The calculation with a $9 \times 9$ matrix is a little long for this page, but a computer does it immediately. The matrix has the rank $9,$ and so there is exactly one solution.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={allNineLampsStill.src} />
+  <img
+    src={allNineLamps.src}
+    alt="Nine lamps in a square are off. The four corners and the lamp in the middle are pressed one after the other, and each time a cross of lamps changes. After the fifth button all nine lamps are on"
+    width="720"
+    height="320"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Five buttons for nine lamps.*
+
+We have to press the four corners and the button in the middle. You can check it in the picture: every lamp is changed one or three times.
+
+Because the rank is $9,$ the matrix is invertible. So we can reach *every* pattern of the nine lamps, and for each pattern there is only one way, up to the order. Without linear algebra we would have to try $2^9 = 512$ possibilities.
+
+## Summary
+
+- There are three elementary row operations: swap two rows, scale a row by a number that is not $0,$ and add a multiple of a row to another one.
+- Row operations replace $A$ by $QA$ with an invertible matrix $Q.$ So the solutions do not change.
+- Every matrix can be brought into exactly one reduced row echelon form.
+- A pivot in the last column of $(A \mid b)$ means that there is no solution. Otherwise we can choose the free unknowns, and the basic unknowns follow.
+- The rank is the number of pivots. The columns *of $A$* in the places of the pivots are a basis of the image, and each free unknown gives one vector in a basis of the kernel.
+- $A$ is invertible if and only if its reduced form is $I.$ Then the steps turn $(A \mid I)$ into $(I \mid A^{-1}).$
+
+## Outlook
+
+This is the end of the second chapter. We know what linear maps are, how to write them as matrices, and how to calculate with them. In the third chapter we look at maps from a space to itself. If we apply such a map again and again, what happens in the long run? The key is to find directions that do not turn. They are called *eigenvectors*, and [](post:linear-algebra-13) is about them.
 
 ## Exercises
 
-1. Find the RREF of $\begin{pmatrix} 1 & 1 & 2 & 1 \\ 2 & 2 & 5 & 3 \\ 1 & 1 & 3 & 2 \end{pmatrix}$, and use it to find the rank and bases of the row space, the column space and the kernel.
-2. For which $a \in \mathbb{R}$ does the system $x + y + z = 1$, $x + 2y + az = 3$, $x + 4y + a^2 z = 9$ have no solutions, exactly one solution, or infinitely many?
-3. Invert $\begin{pmatrix} 2 & 1 & 0 \\ 1 & 2 & 1 \\ 0 & 1 & 2 \end{pmatrix}$ by row reduction. For which primes $p$ is this matrix invertible over $\mathbb{F}_p$?
-4. Solve the system $x_1 + x_2 + x_3 = 1$, $x_1 + x_3 = 0$, $x_2 + x_3 = 1$ over $\mathbb{F}_2$.
-5. Show that a swap of two rows can be obtained by a sequence of scale and replace operations.
-6. Write $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ as a product of elementary matrices.
-7. Show that two matrices in $M_{m \times n}(\mathbb{F})$ are row equivalent if and only if they have the same kernel. *Hint:* the row space is the annihilator of the kernel, after identifying row vectors with functionals ([](post:linear-algebra-11)).
-8. Show that every $A \in M_{m \times n}(\mathbb{F})$ of rank $r$ can be written as $A = P \begin{pmatrix} I_r & 0 \\ 0 & 0 \end{pmatrix} Q$ with $P, Q$ invertible, using row *and* column operations. Compare with Exercise 4 of [](post:linear-algebra-8).
+:::exercise
+Solve the following system with row reduction, and check your result.
+
+$$
+\begin{aligned}
+x + 2y + z &= 4, \\
+2x + 5y + 3z &= 9, \\
+x + 3y + 3z &= 6
+\end{aligned}
+$$
+:::
+
+:::exercise
+Which of these matrices are in reduced row echelon form? Bring the others into this form.
+
+$$
+\begin{gathered}
+\begin{pmatrix} 1 & 3 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \quad
+\begin{pmatrix} 1 & 0 & 2 \\ 0 & 2 & 1 \end{pmatrix}, \\
+\begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \end{pmatrix}, \quad
+\begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \end{pmatrix}
+\end{gathered}
+$$
+:::
+
+:::exercise
+Find the rank, a basis of the image and a basis of the kernel of
+
+$$
+\begin{pmatrix}
+1 & 1 & 2 & 1 \\
+2 & 2 & 5 & 3 \\
+1 & 1 & 3 & 2
+\end{pmatrix}.
+$$
+:::
+
+:::exercise
+This problem is from *The Nine Chapters*. Three bundles of good grain, two of medium grain and one of poor grain give $39$ measures. Two bundles of good grain, three of medium and one of poor grain give $34$ measures. One bundle of good grain, two of medium and three of poor grain give $26$ measures. How much does one bundle of each kind give?
+:::
+
+:::exercise
+For which $a \in \mathbb{R}$ does the system
+
+$$
+\begin{aligned}
+x + y + z &= 1, \\
+x + 2y + az &= 3, \\
+x + 4y + a^2 z &= 9
+\end{aligned}
+$$
+
+have no solution, exactly one solution, or infinitely many?
+:::
+
+:::exercise
+Find the inverse of
+
+$$
+\begin{pmatrix}
+2 & 1 & 0 \\
+1 & 2 & 1 \\
+0 & 1 & 2
+\end{pmatrix}
+$$
+
+over $\mathbb{R}.$ For which prime numbers $p$ is this matrix invertible over $\mathbb{F}_p?$
+:::
+
+:::exercise
+Write $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ as a product of elementary matrices.
+:::
+
+:::exercise
+Show that we can replace a swap of two rows by the other two kinds of operations. So we could do without swaps.
+:::
+
+:::exercise
+Now only four lamps stand in a square. Each button changes itself and its two neighbours. Write down the four equations over $\mathbb{F}_2,$ and solve them with row reduction. Which buttons do we have to press to switch on all four lamps?
+:::
+
+:::exercise
+Let $A, B \in M_{m \times n}(\mathbb{F})$ have the same kernel. Show that $A$ and $B$ are row equivalent. (*Hint:* the proof of [](#theorem-uniqueness) only uses the relations between the columns.)
+:::
+
+:::exercise
+Let $A \in M_{m \times n}(\mathbb{F})$ have the rank $r.$ In [](post:linear-algebra-8) there was an exercise about bases in which a map has a very simple matrix. Prove the same with row *and* column operations: there are invertible matrices $P$ and $Q$ such that $PAQ$ has the entry $1$ in the places $(1, 1), \ldots, (r, r)$ and $0$ everywhere else.
+:::
+
+## References
+
+- <span id="axl24">[Axl24]</span> S. Axler, *Linear Algebra Done Right*, 4th edition, Springer, 2024.
+- <span id="fis19">[FIS19]</span> S. H. Friedberg, A. J. Insel and L. E. Spence, *Linear Algebra*, 5th edition, Pearson, 2019.
