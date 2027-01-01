@@ -3,8 +3,8 @@ title: "Linear Algebra - 13"
 subtitle: "Eigenvalues and Eigenvectors"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-21T00:07:00+02:00
-modDatetime: 2026-12-21T00:08:00+02:00
-description: "Invariant subspaces, eigenvalues and eigenvectors, restriction and quotient operators, and the linear independence of eigenvectors with distinct eigenvalues."
+modDatetime: 2027-01-01T02:19:00+02:00
+description: "Two bike stations, and a question: where are the bikes after a month? The answer shows why we look for eigenvectors, the directions in which a map is only a multiplication by a number."
 tags:
   - mathematics
   - linear-algebra
@@ -12,202 +12,646 @@ featured: false
 draft: false
 ---
 
+import bikesBetweenTwoStations from "./linear-algebra-13-figures/bikes-between-two-stations-moving.svg";
+import bikesBetweenTwoStationsStill from "./linear-algebra-13-figures/bikes-between-two-stations.svg";
+import everyStartHasTheSameEnd from "./linear-algebra-13-figures/every-start-has-the-same-end-moving.svg";
+import everyStartHasTheSameEndStill from "./linear-algebra-13-figures/every-start-has-the-same-end.svg";
+import onePartStaysAndOnePartIsHalved from "./linear-algebra-13-figures/one-part-stays-and-one-part-is-halved-moving.svg";
+import onePartStaysAndOnePartIsHalvedStill from "./linear-algebra-13-figures/one-part-stays-and-one-part-is-halved.svg";
+import whenDoesTheArrowNotTurn from "./linear-algebra-13-figures/when-does-the-arrow-not-turn-moving.svg";
+import whenDoesTheArrowNotTurnStill from "./linear-algebra-13-figures/when-does-the-arrow-not-turn.svg";
+import whichArrowsKeepTheirLine from "./linear-algebra-13-figures/which-arrows-keep-their-line-moving.svg";
+import whichArrowsKeepTheirLineStill from "./linear-algebra-13-figures/which-arrows-keep-their-line.svg";
+import theAxisOfABall from "./linear-algebra-13-figures/the-axis-of-a-ball-moving.svg";
+import theAxisOfABallStill from "./linear-algebra-13-figures/the-axis-of-a-ball.svg";
+import turnTheDialUntilItIsFlat from "./linear-algebra-13-figures/turn-the-dial-until-it-is-flat-moving.svg";
+import turnTheDialUntilItIsFlatStill from "./linear-algebra-13-figures/turn-the-dial-until-it-is-flat.svg";
+import theLargestOneWins from "./linear-algebra-13-figures/the-largest-one-wins-moving.svg";
+import theLargestOneWinsStill from "./linear-algebra-13-figures/the-largest-one-wins.svg";
+import whichFunctionKeepsItsShape from "./linear-algebra-13-figures/which-function-keeps-its-shape-moving.svg";
+import whichFunctionKeepsItsShapeStill from "./linear-algebra-13-figures/which-function-keeps-its-shape.svg";
+
 ## Introduction
 
-From now on we focus on **operators**, linear maps $T \in \mathcal{L}(V)$ from a vector space to itself. The guiding question is the one from [](post:linear-algebra-9): in which basis does $T$ have the simplest possible matrix?
+A town has two bike stations, $A$ and $B,$ and $160$ bikes. Every day, $20$ percent of the bikes at $A$ are taken to $B,$ and $30$ percent of the bikes at $B$ are taken to $A.$ The others are still at the same station in the evening, or they have come back to it. On the first morning, all $160$ bikes stand at station $A.$ Where will they be after a month?
 
-One way to attack this is to break $V$ into pieces that $T$ maps into themselves. If $V = U_1 \oplus \dots \oplus U_m$ and $T$ maps each $U_j$ into $U_j$, then understanding $T$ comes down to understanding its behaviour on each smaller piece. The smallest possible pieces are lines, and a line mapped into itself is spanned by an **eigenvector**. In this post we define invariant subspaces, eigenvalues and eigenvectors, and prove their basic properties. In this arc we do not use determinants at all, following Axler.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={bikesBetweenTwoStationsStill.src} />
+  <img
+    src={bikesBetweenTwoStations.src}
+    alt="Two stations with a bar for the number of bikes. Every day 20 percent of the bikes go from A to B and 30 percent from B to A. The bars change from 160 and 0 to 128 and 32, then to 112 and 48, and they change less and less"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
 
-Throughout, $V$ is a vector space over a field $\mathbb{F}$ and $T \in \mathcal{L}(V)$.
+*Figure. Where are the bikes after many days?*
 
-## Invariant Subspaces
+We can calculate one day after the other:
 
-:::definition{title="Invariant subspace"}
-A subspace $U$ of $V$ is **invariant under $T$** if $Tu \in U$ for every $u \in U$, that is, if $T(U) \subseteq U$.
+| day | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| at $A$ | $160$ | $128$ | $112$ | $104$ | $100$ | $98$ | $97$ |
+| at $B$ | $0$ | $32$ | $48$ | $56$ | $60$ | $62$ | $63$ |
+
+Something is going on here. The numbers seem to calm down. But why? And where do they end? Of course, a computer could simply calculate $30$ days. But then we would have $30$ more numbers, and we still would not *understand* anything.
+
+In this post we find a much better way to look at this problem. We do not follow the numbers at $A$ and $B.$ Instead, we look for special directions in which the map does something very simple. These directions are called *eigenvectors*, and they are the heart of the third chapter. Once we have them, the whole story of the bikes fits into one line.
+
+In this post we do the following:
+
+- We solve the problem of the bikes, and we see *why* one wants to have eigenvectors.
+- We define eigenvalues and eigenvectors, and we look at them in simple maps of the plane.
+- We learn how to find them.
+- We see what happens if we apply a map again and again.
+- We prove that eigenvectors with different eigenvalues are always linearly independent.
+
+This is Section 5A and a part of Section 5D of [[Axl24]](#axl24) and Section 5.1 of [[FIS19]](#fis19). In this post, $V$ is a vector space over a field $\mathbb{F},$ and $T \in \mathcal{L}(V)$ is an operator, that is, a linear map from $V$ to itself.
+
+## Where Do The Bikes End?
+
+Let $x$ be the number of bikes at $A$ in the morning, and let $y$ be the number of bikes at $B.$ On the next morning, we have
+
+$$
+T(x, y) = (0.8x + 0.3y, \; 0.2x + 0.7y).
+$$
+
+This is a linear map, and every day it is the same one. So after $n$ days we have to apply $T$ exactly $n$ times. We write $T^n$ for this.
+
+Our difficulty is that the two numbers are mixed. The new $x$ depends on the old $x$ *and* on the old $y,$ and the same is true for the new $y.$ So we cannot look at one of them alone.
+
+Let us try other beginnings. What happens if all the bikes start at $B,$ or if $130$ of them start at $A?$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={everyStartHasTheSameEndStill.src} />
+  <img
+    src={everyStartHasTheSameEnd.src}
+    alt="Four points on a line show four ways to divide 160 bikes between two stations. Day by day, all four points move to the same point with 96 bikes at station A and 64 bikes at station B"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Four beginnings and one end.*
+
+It does not matter how we begin. In the end, we always have $96$ bikes at $A$ and $64$ at $B.$ What is special about these numbers? Let us put them into the map:
+
+$$
+\begin{aligned}
+T(96, 64) &= (76.8 + 19.2, \; 19.2 + 44.8) \\
+&= (96, 64).
+\end{aligned}
+$$
+
+If there are $96$ and $64$ bikes, then $20$ percent of $96$ and $30$ percent of $64$ are the same number. So as many bikes leave as arrive, and nothing changes any more. This is one special direction: on the line through $(96, 64),$ or through $(3, 2),$ the map $T$ does *nothing at all*.
+
+There is a second special direction. It is not so easy to see, because it has a negative number in it. Suppose that station $A$ has one bike too many and station $B$ has one too few. What is left of this after one day?
+
+$$
+\begin{aligned}
+T(1, -1) &= (0.8 - 0.3, \; 0.2 - 0.7) \\
+&= (0.5, -0.5) = \tfrac{1}{2}(1, -1).
+\end{aligned}
+$$
+
+The mistake is *halved*! So in the direction $(1, -1)$ the map does something very simple, too. It multiplies by $\frac{1}{2}.$
+
+Now comes the trick. We split the first morning into these two directions:
+
+$$
+(160, 0) = (96, 64) + 64 \, (1, -1).
+$$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onePartStaysAndOnePartIsHalvedStill.src} />
+  <img
+    src={onePartStaysAndOnePartIsHalved.src}
+    alt="The arrow to the point (160, 0) is the sum of a green arrow to (96, 64) and a brown arrow in the direction (1, minus 1). Every day the green arrow stays, and the brown arrow becomes half as long"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The two parts do not disturb each other.*
+
+Since $T$ is linear, we can follow the two parts separately. The first part always stays the same. The second part is halved every day. So after $n$ days we have
+
+$$
+T^n(160, 0) = (96, 64) + \frac{64}{2^n} (1, -1).
+$$
+
+That is the whole story. We can read off everything. The numbers go to $96$ and $64,$ because the second part disappears. We even know how fast: after $6$ days the mistake is $1$ bike, as in the table. After $30$ days it is less than one millionth of a bike. And nobody had to calculate $30$ days.
+
+Let us stop for a moment and look at what we have done, because this is the idea of the whole chapter.
+
+- *Before*, we had two numbers that are mixed in every step.
+- *Now* we have two directions, and in each of them the map only multiplies by a number. They do not disturb each other.
+
+**In the right directions, a complicated map is only a multiplication by numbers.**
+
+This is why we care. And it is not only about bikes. In the same way one studies how a population of animals develops, how a bridge swings in the wind, how heat spreads in a metal bar, and which pages a search engine should show first. Always, something is applied again and again, or several things influence each other. And always, the first step is to look for the directions in which the problem becomes simple.
+
+## Arrows That Do Not Turn
+
+Now we give these directions a name.
+
+:::definition{#definition-eigenvector title="Eigenvalue and eigenvector"}
+A vector $v \in V$ with $v \neq 0$ is called an *eigenvector* of $T$ if there is a $\lambda \in \mathbb{F}$ with
+
+$$
+T(v) = \lambda v.
+$$
+
+The number $\lambda$ is called the *eigenvalue* of $T$ that belongs to $v.$
 :::
 
-:::examples
-- $\{0\}$ and $V$ are invariant under every operator.
-- $\ker T$ is invariant under $T$: if $Tu = 0$, then $T(Tu) = T0 = 0$, so $Tu \in \ker T$.
-- $\operatorname{im} T$ is invariant under $T$: if $u \in \operatorname{im} T$, then $Tu \in \operatorname{im} T$ by definition.
-- Every subspace is invariant under a scalar multiple of the identity, $T = cI$.
-- For differentiation $D$ on $\mathcal{P}(\mathbb{R})$, each $\mathcal{P}_m(\mathbb{R})$ is invariant, since differentiation doesn't raise degrees.
-- For the rotation of $\mathbb{R}^2$ by $90^\circ$, the only invariant subspaces are $\{0\}$ and $\mathbb{R}^2$, since every line through the origin is rotated to a different line.
+The Greek letter $\lambda$ is read "lambda". In the town with the bikes, $(3, 2)$ is an eigenvector with the eigenvalue $1,$ and $(1, -1)$ is an eigenvector with the eigenvalue $\frac{1}{2}.$
+
+What does the equation mean in a picture? The vector $\lambda v$ is a multiple of $v.$ So it lies on the same line. An eigenvector may become longer or shorter, and for $\lambda < 0$ it points backwards. But it stays on its own line. The German word *eigen* means "own".
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whenDoesTheArrowNotTurnStill.src} />
+  <img
+    src={whenDoesTheArrowNotTurn.src}
+    alt="A green arrow v goes round in a circle, and a brown arrow shows T(v). Nearly always the two arrows point in different directions. On two dashed golden lines they point in the same direction, and there T(v) is 3v or v"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. On two lines, $v$ and $T(v)$ have the same direction.*
+
+The green arrow $v$ goes round in a circle, and the brown arrow is $T(v)$ for the map $T(x, y) = (2x + y, \, x + 2y).$ Nearly all the time, the two arrows point in different directions. So $T$ turns these vectors. But on the two golden lines they agree. We have
+
+$$
+\begin{aligned}
+T(1, 1) &= (3, 3) = 3(1, 1), \\
+T(1, -1) &= (1, -1) = 1(1, -1).
+\end{aligned}
+$$
+
+So the eigenvalues are $3$ and $1.$
+
+:::remark{#remark-small-print title="Three things to keep in mind"}
+(1) *The zero vector is not an eigenvector.* We always have $T(0) = 0 = \lambda 0,$ for every $\lambda.$ So the zero vector tells us nothing.
+
+(2) *But the number $0$ may be an eigenvalue.* This means $T(v) = 0$ for some $v \neq 0,$ and so $T$ is not injective.
+
+(3) *An eigenvector never comes alone.* If $T(v) = \lambda v,$ then $T(cv) = c \lambda v = \lambda (cv).$ So with $v,$ all multiples $cv$ with $c \neq 0$ are eigenvectors. What counts is the line and not the single arrow.
 :::
 
-If $U$ is invariant under $T$, then $T$ induces two smaller operators: one on $U$ and one on $V/U$.
+Let us look at four old friends from [](post:linear-algebra-6#example-maps-of-the-plane). Try to find the eigenvectors yourself before you read on.
 
-:::definition{title="Restriction and quotient operators"}
-Let $U$ be invariant under $T$.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whichArrowsKeepTheirLineStill.src} />
+  <img
+    src={whichArrowsKeepTheirLine.src}
+    alt="Eight arrows are moved by a reflection, a projection, a shear and a rotation. The golden arrows stay on their dashed lines. There are two such lines for the reflection and for the projection, one for the shear and none for the rotation"
+    width="720"
+    height="274"
+    loading="lazy"
+  />
+</picture>
 
-- The **restriction** $T|_U \in \mathcal{L}(U)$ is $T|_U(u) = Tu$.
-- The **quotient operator** $T/U \in \mathcal{L}(V/U)$ is $(T/U)(v + U) = Tv + U$.
+*Figure. Two lines, two lines, one line, no line.*
+
+:::example{#example-eigenvectors-in-the-plane title="Four maps of the plane"}
+(1) *The reflection* $T(x, y) = (x, -y).$ The arrows on the first axis do not move, and so they have the eigenvalue $1.$ The arrows on the second axis turn around, and so they have the eigenvalue $-1.$
+
+(2) *The projection* $T(x, y) = (x, 0).$ The arrows on the first axis have the eigenvalue $1,$ and the arrows on the second axis have the eigenvalue $0.$
+
+(3) *The shear* $T(x, y) = (x + y, y).$ The arrows on the first axis stay where they are, with the eigenvalue $1.$ All other arrows are pushed to the side. So there is only *one* line.
+
+(4) *The rotation by $90$ degrees* $T(x, y) = (-y, x).$ Every arrow turns. So there is no eigenvector in $\mathbb{R}^2$ at all.
 :::
 
-The restriction makes sense because $Tu \in U$. The quotient operator is well defined because if $v + U = w + U$, then $v - w \in U$, so $Tv - Tw = T(v - w) \in U$, and therefore $Tv + U = Tw + U$. Linearity of both is immediate.
+So some maps have enough special directions, others have too few, and some have none. When does a map have enough of them? This question will lead us through the whole chapter.
 
-:::remark{title="Invariant subspaces and block matrices"}
-Let $u_1, \dots, u_k$ be a basis of an invariant subspace $U$, and extend it to a basis $u_1, \dots, u_k, v_{k + 1}, \dots, v_n$ of $V$. Since each $Tu_j$ lies in $U$, it is a combination of $u_1, \dots, u_k$ only. So the matrix of $T$ has the block form
+In space, the rotation is more friendly.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theAxisOfABallStill.src} />
+  <img
+    src={theAxisOfABall.src}
+    alt="A ball turns around a golden axis. Brown points on the ball move around in circles, and the two points on the axis do not move"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Only the axis does not move.*
+
+If a ball turns, then every point moves, except for the points on the axis. So the axis of a rotation in $\mathbb{R}^3$ is the line of the eigenvectors with the eigenvalue $1.$ To understand such a rotation, the first thing that we ask is: what is the axis? This is a question about eigenvectors.
+
+## How To Find Them
+
+For the bikes, we were lucky and guessed the directions. How can we find them in general? The equation $T(v) = \lambda v$ has *two* unknowns, the vector $v$ and the number $\lambda.$ The trick is to begin with the number.
+
+We can write $\lambda v$ as $\lambda I(v),$ where $I$ is the identity. Then
+
+$$
+T(v) = \lambda v \quad \text{means} \quad (T - \lambda I)(v) = 0.
+$$
+
+So the eigenvectors with the eigenvalue $\lambda$ are the vectors $v \neq 0$ in the *kernel* of the map $T - \lambda I.$
+
+:::definition{#definition-eigenspace title="Eigenspace"}
+For $\lambda \in \mathbb{F},$ the subspace
+
+$$
+E(\lambda, T) = \ker(T - \lambda I)
+$$
+
+is called the *eigenspace* of $T$ for $\lambda.$ It consists of all eigenvectors with the eigenvalue $\lambda,$ together with the zero vector.
+:::
+
+For most numbers $\lambda,$ this kernel is only $\{0\}.$ We look for the special numbers for which it is larger.
+
+:::theorem{#theorem-how-to-recognize-an-eigenvalue title="How to recognize an eigenvalue"}
+Let $V$ be finite-dimensional, and let $\lambda \in \mathbb{F}.$ Then the following are equivalent:
+
+1. $\lambda$ is an eigenvalue of $T.$
+2. $T - \lambda I$ is not injective.
+3. $T - \lambda I$ is not surjective.
+4. $T - \lambda I$ is not invertible.
+:::
+
+:::proof
+The number $\lambda$ is an eigenvalue if and only if there is a $v \neq 0$ with $(T - \lambda I)(v) = 0.$ By [](post:linear-algebra-7#theorem-injective-and-kernel), this is equivalent to (2). The statements (2), (3) and (4) are equivalent by [](post:linear-algebra-9#theorem-invertibility-of-operators).
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={turnTheDialUntilItIsFlatStill.src} />
+  <img
+    src={turnTheDialUntilItIsFlat.src}
+    alt="A slider for lambda goes from 0 to 4 and back. On the left the image of a square under T minus lambda I is a parallelogram. At lambda equal to 1 and at lambda equal to 3 it becomes flat"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. For an eigenvalue, $T - \lambda I$ squashes the square.*
+
+In the picture we turn a dial for $\lambda,$ and we watch what $T - \lambda I$ does to a square. Again, $T$ is the map $T(x, y) = (2x + y, \, x + 2y).$ For most values of $\lambda,$ the square becomes a parallelogram. But for $\lambda = 1$ and $\lambda = 3,$ it is squashed flat. Here $T - \lambda I$ is not injective, and so these are the eigenvalues.
+
+For matrices with two rows and two columns, we know from [](post:linear-algebra-9#proposition-two-by-two) when this happens.
+
+:::proposition{#proposition-eigenvalues-two-by-two title="Eigenvalues of a two by two matrix"}
+The eigenvalues of
+
+$$
+A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}
+$$
+
+are the solutions $\lambda \in \mathbb{F}$ of the equation
+
+$$
+\lambda^2 - (a + d) \lambda + (ad - bc) = 0.
+$$
+:::
+
+:::proof
+By [](#theorem-how-to-recognize-an-eigenvalue), $\lambda$ is an eigenvalue if and only if the matrix
+
+$$
+A - \lambda I = \begin{pmatrix} a - \lambda & b \\ c & d - \lambda \end{pmatrix}
+$$
+
+is not invertible. By [](post:linear-algebra-9#proposition-two-by-two), this means
+
+$$
+(a - \lambda)(d - \lambda) - bc = 0,
+$$
+
+and the left-hand side is $\lambda^2 - (a + d) \lambda + (ad - bc).$
+:::
+
+Here and from now on, the eigenvalues and eigenvectors of a matrix $A \in M_n(\mathbb{F})$ are those of the map $x \mapsto Ax$ on $\mathbb{F}^n.$ So we have a recipe:
+
+1. Solve the quadratic equation. This gives the eigenvalues.
+2. For each eigenvalue $\lambda,$ solve $(A - \lambda I) x = 0$ as in [](post:linear-algebra-12). This gives the eigenvectors.
+
+:::example{#example-bikes-again title="The bikes with the recipe"}
+We have
+
+$$
+A = \begin{pmatrix} 0.8 & 0.3 \\ 0.2 & 0.7 \end{pmatrix}
+$$
+
+with $a + d = 1.5$ and $ad - bc = 0.56 - 0.06 = 0.5.$ The equation is
+
+$$
+\begin{aligned}
+&\lambda^2 - 1.5 \lambda + 0.5 \\
+&\quad = (\lambda - 1)(\lambda - 0.5) = 0.
+\end{aligned}
+$$
+
+So the eigenvalues are $1$ and $0.5.$ For $\lambda = 1$ we solve
+
+$$
+\begin{pmatrix} -0.2 & 0.3 \\ 0.2 & -0.3 \end{pmatrix}
+\begin{pmatrix} x \\ y \end{pmatrix} = 0.
+$$
+
+Both rows say $2x = 3y,$ and so the eigenvectors are the multiples of $(3, 2).$ For $\lambda = 0.5$ we get $0.3x + 0.3y = 0$ and $0.2x + 0.2y = 0,$ and the eigenvectors are the multiples of $(1, -1).$ No guessing was necessary.
+:::
+
+Note that in step 2, one of the two rows is always superfluous. If this does not happen, then there is a mistake in step 1. So the calculation checks itself.
+
+:::example{#example-rotation-eigenvalues-depend-on-the-field title="The rotation and the complex numbers"}
+For the rotation by $90$ degrees, the matrix is
+
+$$
+\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix},
+$$
+
+and the equation is $\lambda^2 + 1 = 0.$ There is no solution in $\mathbb{R},$ and this is what we saw in the picture. But in $\mathbb{C}$ there are the two solutions $i$ and $-i.$ Indeed, on $\mathbb{C}^2$ we have
+
+$$
+\begin{aligned}
+T(1, -i) &= (i, 1) = i(1, -i), \\
+T(1, i) &= (-i, 1) = -i(1, i).
+\end{aligned}
+$$
+
+So it depends on the field whether a map has eigenvalues.
+:::
+
+For larger matrices we need more theory, and this is the topic of [](post:linear-algebra-14).
+
+## Again And Again
+
+Let us come back to the bikes, but now with a general map. What happens to a vector if we apply $T$ many times? For an eigenvector, this is easy. If $T(v) = \lambda v,$ then $T^2(v) = T(\lambda v) = \lambda^2 v,$ and so on. For a mixture of eigenvectors, we use that $T$ is linear.
+
+:::proposition{#proposition-powers title="Powers of an operator"}
+Let $v_1, \ldots, v_m$ be eigenvectors of $T$ with the eigenvalues $\lambda_1, \ldots, \lambda_m,$ and let $v = c_1 v_1 + \ldots + c_m v_m.$ Then
+
+$$
+T^n(v) = c_1 \lambda_1^n v_1 + \ldots + c_m \lambda_m^n v_m
+$$
+
+for all $n \geq 1.$
+:::
+
+:::proof
+We use induction on $n.$ For $n = 1$ this is the linearity of $T$ together with $T(v_j) = \lambda_j v_j.$ If the formula holds for $n,$ then we apply $T$ once more. Since $T(v_j) = \lambda_j v_j,$ each term $c_j \lambda_j^n v_j$ becomes $c_j \lambda_j^{n+1} v_j.$
+:::
+
+So the map $T^n$ is no more difficult than $T.$ We only have to take powers of numbers. And powers of numbers behave in a very clear way: $3^n$ becomes enormous, $1^n$ stays $1,$ and $\big(\frac{1}{2}\big)^n$ disappears. In the long run, the largest eigenvalue wins. (Here "largest" refers to the absolute value, and the sign does not matter. For example, $-3$ wins against $1.$)
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theLargestOneWinsStill.src} />
+  <img
+    src={theLargestOneWins.src}
+    alt="Twelve arrows point in all directions. A map is applied to them four times, and each time they turn closer to a golden line. Only two arrows on another line do not turn"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Nearly every direction turns to the largest eigenvalue.*
+
+In the picture, $T$ has the eigenvalues $3$ and $1.$ We apply $T$ to twelve arrows again and again, and we only draw their directions. An arrow is a mixture $c_1(1, 1) + c_2(1, -1),$ and after $n$ steps it has become $3^n c_1 (1, 1) + c_2 (1, -1).$ The first part grows, and the second part does not. So the arrow turns towards the golden line. Only the two arrows with $c_1 = 0$ stay where they are.
+
+:::example{#example-search-engine title="How a search engine begins"}
+Think of a person who surfs on the internet. From each page, she clicks on one of its links by chance. This is the same as with the bikes, only that there are billions of stations. After a long time, the chances to find her on the different pages do not change any more. So they form an eigenvector with the eigenvalue $1.$ Pages with a large entry are visited often, because many important pages have links to them. With this idea, one puts the pages in an order. It is called *PageRank*, and it was the beginning of Google. (In practice one changes the map a little, so that it does not matter where she begins.)
+
+Nobody solves a system with billions of unknowns for this. One starts anywhere and applies the map again and again, until the numbers calm down.
+:::
+
+## Different Eigenvalues, Different Directions
+
+In the examples, the eigenvectors with different eigenvalues pointed in really different directions. This is always so, and it is the most important theorem of this post.
+
+Why should it be true? Look at two eigenvectors $v_1$ and $v_2$ with the eigenvalues $1$ and $2.$ If $v_2$ were a multiple of $v_1,$ then it would have to stay as it is, because $v_1$ does. But it has to become twice as long. Both cannot happen. The proof uses the same idea for a longer list.
+
+:::theorem{#theorem-eigenvectors-for-distinct-eigenvalues-are-independent title="Eigenvectors are linearly independent"}
+Let $v_1, \ldots, v_m$ be eigenvectors of $T$ with *different* eigenvalues $\lambda_1, \ldots, \lambda_m.$ Then $v_1, \ldots, v_m$ is linearly independent.
+:::
+
+:::proof
+Assume that the list is linearly dependent. Since $v_1 \neq 0,$ by [](post:linear-algebra-3#lemma-linear-dependence-lemma) there is a $k$ such that $v_k$ is a linear combination of the vectors before it. We take the smallest such $k.$ Then $v_1, \ldots, v_{k-1}$ is linearly independent, and
+
+$$
+v_k = a_1 v_1 + \ldots + a_{k-1} v_{k-1}
+$$
+
+with $a_1, \ldots, a_{k-1} \in \mathbb{F}.$ Now we do two things with this equation. We apply $T,$ and we multiply it by $\lambda_k.$ So we get
+
+$$
+\begin{aligned}
+\lambda_k v_k &= a_1 \lambda_1 v_1 + \ldots + a_{k-1} \lambda_{k-1} v_{k-1}, \\
+\lambda_k v_k &= a_1 \lambda_k v_1 + \ldots + a_{k-1} \lambda_k v_{k-1}.
+\end{aligned}
+$$
+
+We subtract the first line from the second one:
+
+$$
+\begin{aligned}
+0 &= a_1 (\lambda_k - \lambda_1) v_1 \\
+&\quad + \ldots + a_{k-1} (\lambda_k - \lambda_{k-1}) v_{k-1}.
+\end{aligned}
+$$
+
+Since $v_1, \ldots, v_{k-1}$ is linearly independent, all coefficients are $0.$ The eigenvalues are different, so $\lambda_k - \lambda_j \neq 0,$ and hence $a_j = 0$ for all $j.$ But then $v_k = 0,$ and this is impossible for an eigenvector.
+:::
+
+:::corollary{#corollary-number-of-eigenvalues title="The number of eigenvalues"}
+Let $\dim V = n.$ Then $T$ has at most $n$ different eigenvalues. If it has exactly $n$ of them, then $V$ has a basis of eigenvectors.
+:::
+
+:::proof
+For each eigenvalue we take one eigenvector. By [](#theorem-eigenvectors-for-distinct-eigenvalues-are-independent), this list is linearly independent, and so it has at most $n$ vectors by [](post:linear-algebra-5#proposition-right-length). If it has $n$ vectors, then it is a basis.
+:::
+
+For the bikes we had two different eigenvalues in a space of dimension $2.$ So we could split *every* morning into the two directions. This was not luck.
+
+If $v_1, \ldots, v_n$ is a basis of eigenvectors, then the matrix of $T$ is as simple as it can be. By [](post:linear-algebra-8#definition-matrix-of-a-linear-map), the column $j$ contains the coordinates of $T(v_j) = \lambda_j v_j,$ and so
+
+$$
+\mathcal{M}(T) = \begin{pmatrix}
+\lambda_1 & & 0 \\
+& \ddots & \\
+0 & & \lambda_n
+\end{pmatrix}.
+$$
+
+Such a matrix is called a *diagonal matrix*. This answers the question from [](post:linear-algebra-8), in which basis the matrix of a map is as simple as possible. In [](post:linear-algebra-16) we will study this in detail.
+
+:::corollary{#corollary-sum-of-eigenspaces title="The eigenspaces form a direct sum"}
+Let $\lambda_1, \ldots, \lambda_m$ be different eigenvalues of $T.$ Then the sum of the eigenspaces
+
+$$
+E(\lambda_1, T) + \ldots + E(\lambda_m, T)
+$$
+
+is direct. If $V$ is finite-dimensional, then
+
+$$
+\begin{aligned}
+&\dim E(\lambda_1, T) + \ldots + \dim E(\lambda_m, T) \\
+&\quad \leq \dim V.
+\end{aligned}
+$$
+:::
+
+:::proof
+Let $u_1 + \ldots + u_m = 0$ with $u_j \in E(\lambda_j, T).$ The vectors $u_j$ that are not $0$ are eigenvectors with different eigenvalues. If there were any of them, then their sum would be a linear combination with the coefficients $1$ that is $0,$ in contradiction to [](#theorem-eigenvectors-for-distinct-eigenvalues-are-independent). So all $u_j$ are $0,$ and the sum is direct by [](post:linear-algebra-2#proposition-condition-for-a-direct-sum). Then the dimension of the sum is the sum of the dimensions by [](post:linear-algebra-5#proposition-dimension-of-a-direct-sum), and it is at most $\dim V.$
+:::
+
+## Subspaces That Stay Inside
+
+An eigenvector $v$ stays on its line $\operatorname{span}(v).$ Let us also allow larger subspaces. Look at the ball again. The axis stays where it is. But there is something else that does not leave its place: the plane of the equator. Its points turn, but they stay in this plane.
+
+:::definition{#definition-invariant-subspace title="Invariant subspace"}
+A subspace $U$ of $V$ is called *invariant* under $T$ if $T(u) \in U$ for all $u \in U.$
+:::
+
+So nobody who starts in $U$ can leave $U.$
+
+:::example{#example-invariant-subspaces title="Some invariant subspaces"}
+(1) The subspaces $\{0\}$ and $V$ are invariant under every operator.
+
+(2) Let $v \neq 0.$ The line $\operatorname{span}(v)$ is invariant if and only if $v$ is an eigenvector. Indeed, $T(v) \in \operatorname{span}(v)$ means $T(v) = \lambda v$ for some $\lambda.$
+
+(3) The kernel and the image of $T$ are invariant. If $T(u) = 0,$ then $T(u) = 0 \in \ker T.$ And $T(w)$ lies in $\operatorname{im} T$ for every $w,$ in particular for $w \in \operatorname{im} T.$
+
+(4) Every eigenspace $E(\lambda, T)$ is invariant, because $T(u) = \lambda u$ lies in it again.
+
+(5) The derivative does not make the degree of a polynomial larger. So $\mathcal{P}_m(\mathbb{R})$ is invariant under $D$ for each $m.$
+:::
+
+If $U$ is invariant, then we can forget the rest of $V$ and look at $T$ only on $U.$ We get an operator on a smaller space. It is called the *restriction* of $T$ to $U$ and is denoted by $T|_U.$ In this way, a large problem is divided into smaller ones. The best case is that all the pieces are lines, and then we have a basis of eigenvectors.
+
+One can also see this in the matrix. If $u_1, \ldots, u_k$ is a basis of an invariant subspace, and if we extend it to a basis of $V,$ then
 
 $$
 \mathcal{M}(T) = \begin{pmatrix} A & B \\ 0 & C \end{pmatrix},
 $$
 
-where $A = \mathcal{M}(T|_U)$ is $k \times k$, and $C$ is the matrix of $T/U$ with respect to the basis $v_{k + 1} + U, \dots, v_n + U$ of $V/U$. If the complement $\operatorname{span}(v_{k + 1}, \dots, v_n)$ is also invariant, then $B = 0$ and the matrix is **block diagonal**. Finding invariant subspaces is the same as finding bases that produce zeros in the matrix.
-:::
+where $A$ is the $k \times k$ matrix of $T|_U.$ The zeros say that the vectors $u_1, \ldots, u_k$ do not leave $U.$ So to look for invariant subspaces means to look for zeros.
 
-## Eigenvalues and Eigenvectors
+## Functions That Keep Their Shape
 
-The simplest nonzero invariant subspaces are the $1$-dimensional ones. A line $\operatorname{span}(v)$, with $v \neq 0$, is invariant under $T$ if and only if $Tv \in \operatorname{span}(v)$, that is, $Tv = \lambda v$ for some scalar $\lambda$.
-
-:::definition{title="Eigenvalue and eigenvector"}
-A scalar $\lambda \in \mathbb{F}$ is an **eigenvalue** of $T$ if there is a *nonzero* vector $v \in V$ with
+At the end we look at a space of functions. Here, an eigenvector is a function. Let $D$ be the derivative on the space of all functions $\mathbb{R} \to \mathbb{R}$ that we can differentiate as often as we like. Which functions are eigenvectors of $D?$ We look for functions with
 
 $$
-Tv = \lambda v.
+f' = \lambda f.
 $$
 
-Such a $v$ is called an **eigenvector** of $T$ corresponding to $\lambda$.
-:::
+So the slope of the function must everywhere be a fixed multiple of its height.
 
-The condition $v \neq 0$ matters, since $T0 = \lambda 0$ for every $\lambda$. So $T$ has a $1$-dimensional invariant subspace if and only if it has an eigenvalue. The word comes from German *eigen*, meaning "own": an eigenvector is mapped along its own line.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whichFunctionKeepsItsShapeStill.src} />
+  <img
+    src={whichFunctionKeepsItsShape.src}
+    alt="On the left an exponential function and its derivative, which has the same shape and is half as high. On the right a wave and its derivative, which is a shifted wave"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
 
-![The unit circle and its image ellipse under the operator T(x, y) = (2x + y, x + 2y), with eigenvector v1 stretched by 3 along its line, eigenvector v2 fixed, and a vector w whose image Tw points in a different direction](./linear-algebra-13-figures/eigenvectors.svg)
+*Figure. A function and its derivative.*
 
-*Figure. The operator $T(x, y) = (2x + y,\ x + 2y)$ on $\mathbb{R}^2$ maps the unit circle to an ellipse. The vectors $v_1$ on the line $y = x$ and $v_2$ on the line $y = -x$ stay on their lines: $Tv_1 = 3v_1$ and $Tv_2 = v_2$. A generic vector such as $w = e_1$ is turned to a different direction. So $T$ has eigenvalues $3$ and $1$.*
+If we differentiate a wave, then we get another wave. It is shifted, and so it is not a multiple of the first one. But if we differentiate $f(x) = e^{x/2},$ then we get $f'(x) = \frac{1}{2} e^{x/2}.$ The shape is the same, and everything is only half as high. So $f$ is an eigenvector with the eigenvalue $\frac{1}{2}.$
 
-Since $Tv = \lambda v$ means $(T - \lambda I)v = 0$, the eigenvectors for $\lambda$ are the nonzero vectors in $\ker(T - \lambda I)$.
-
-:::definition{title="Eigenspace"}
-For $\lambda \in \mathbb{F}$, the **eigenspace** of $T$ for $\lambda$ is
-
-$$
-E(\lambda, T) = \ker(T - \lambda I).
-$$
-
-So $\lambda$ is an eigenvalue of $T$ if and only if $E(\lambda, T) \neq \{0\}$, and then $E(\lambda, T)$ consists of the eigenvectors for $\lambda$ together with $0$.
-:::
-
-Each eigenspace is invariant under $T$, and $T$ acts on it as multiplication by $\lambda$. In finite dimensions, we get several equivalent descriptions of eigenvalues, using the [theorem on invertibility of operators](post:linear-algebra-9#theorem-invertibility-of-operators) from [](post:linear-algebra-9).
-
-:::proposition{title="Characterisations of eigenvalues"}
-Suppose $V$ is finite-dimensional and $\lambda \in \mathbb{F}$. The following are equivalent:
-
-1. $\lambda$ is an eigenvalue of $T$;
-2. $T - \lambda I$ is not injective;
-3. $T - \lambda I$ is not surjective;
-4. $T - \lambda I$ is not invertible.
-:::
-
-## Examples
-
-:::example{title="Diagonal matrices"}
-Let $T(x, y, z) = (2x, 5y, 8z)$ on $\mathbb{F}^3$. Then $Te_1 = 2e_1$, $Te_2 = 5e_2$ and $Te_3 = 8e_3$, so $2, 5, 8$ are eigenvalues. There are no others: if $T(x, y, z) = \lambda(x, y, z)$ with $(x, y, z) \neq 0$, then some coordinate is nonzero, and that coordinate forces $\lambda \in \{2, 5, 8\}$.
-
-More generally, if $\mathcal{M}(T)$ is diagonal with respect to a basis $v_1, \dots, v_n$, then each $v_j$ is an eigenvector, with eigenvalue the $j$-th diagonal entry. Conversely, a basis consisting of eigenvectors makes the matrix diagonal. We study such operators in [](post:linear-algebra-16).
-:::
-
-:::example{title="The operator in Figure 1"}
-For $T(x, y) = (2x + y,\ x + 2y)$, we have $T(1, 1) = (3, 3) = 3(1, 1)$ and $T(1, -1) = (1, -1)$. So $3$ and $1$ are eigenvalues, with eigenvectors $(1, 1)$ and $(1, -1)$. In the basis $(1, 1), (1, -1)$, the matrix of $T$ is $\begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix}$.
-:::
-
-:::example{#example-rotation-eigenvalues-depend-on-the-field title="Rotation: eigenvalues depend on the field"}
-Let $T(x, y) = (-y, x)$, the rotation by $90^\circ$. Over $\mathbb{R}$, $T$ has no eigenvalues: no line through the origin is mapped to itself.
-
-Now consider the same formula on $\mathbb{C}^2$, $T(w, z) = (-z, w)$. If $T(w, z) = \lambda(w, z)$, then $-z = \lambda w$ and $w = \lambda z$, so $w = -\lambda^2 w$ and $z = -\lambda^2 z$. Since $(w, z) \neq 0$, this gives $\lambda^2 = -1$, so $\lambda = \pm i$. And indeed
+In general, $e^{\lambda x}$ is an eigenvector of $D$ with the eigenvalue $\lambda.$ So *every* real number is an eigenvalue of $D.$ In an infinite-dimensional space this is possible. And by [](#theorem-eigenvectors-for-distinct-eigenvalues-are-independent) we get for free that the functions
 
 $$
-T(1, -i) = (i, 1) = i\,(1, -i), \qquad T(1, i) = (-i, 1) = -i\,(1, i).
+e^{x}, \; e^{2x}, \; \ldots, \; e^{mx}
 $$
 
-So over $\mathbb{C}$, $T$ has eigenvalues $i$ and $-i$. In [](post:linear-algebra-14) we will show that *every* operator on a finite-dimensional complex vector space (other than $\{0\}$) has an eigenvalue.
-:::
+are linearly independent. This is also the reason why exponential functions appear everywhere in physics. They are the directions in which the derivative becomes a multiplication by a number.
 
-:::example{title="Projections, reflections and shears"}
-In $\mathbb{R}^2$:
+## Summary
 
-- the projection $(x, y) \mapsto (x, 0)$ has eigenvalues $1$ (eigenvectors on the $x$-axis) and $0$ (eigenvectors on the $y$-axis);
-- the reflection $(x, y) \mapsto (x, -y)$ has eigenvalues $1$ and $-1$;
-- the shear $(x, y) \mapsto (x + y, y)$ has only the eigenvalue $1$, with eigenspace the $x$-axis. It has too few eigenvectors to form a basis.
-:::
+- We look for directions in which a map only multiplies by a number. Then difficult questions become easy, especially if we apply the map many times.
+- An eigenvector is a vector $v \neq 0$ with $T(v) = \lambda v,$ and $\lambda$ is its eigenvalue. It stays on its own line.
+- The eigenvectors with the eigenvalue $\lambda,$ together with $0,$ form the eigenspace $E(\lambda, T) = \ker(T - \lambda I).$
+- The number $\lambda$ is an eigenvalue if and only if $T - \lambda I$ is not invertible. For $2 \times 2$ matrices, this leads to a quadratic equation.
+- If $v = c_1 v_1 + \ldots + c_m v_m$ with eigenvectors $v_j,$ then $T^n(v) = c_1 \lambda_1^n v_1 + \ldots + c_m \lambda_m^n v_m.$ In the long run, the largest eigenvalue wins.
+- Eigenvectors with different eigenvalues are linearly independent. So on a space of dimension $n$ there are at most $n$ eigenvalues.
+- An invariant subspace is a subspace that the map does not leave. The invariant lines are the lines of the eigenvectors.
 
-:::example{title="Infinite-dimensional examples"}
-- Differentiation $D$ on $\mathcal{P}(\mathbb{R})$ has only the eigenvalue $0$, with the constants as eigenspace. If $Dp = \lambda p$ with $\lambda \neq 0$ and $p \neq 0$, the two sides have different degrees.
-- On the space of differentiable functions $\mathbb{R} \to \mathbb{R}$, every $\lambda \in \mathbb{R}$ is an eigenvalue of differentiation, with eigenvector $e^{\lambda x}$.
-- The forward shift on $\mathbb{F}^\infty$ has no eigenvalues, while for the backward shift every $\lambda \in \mathbb{F}$ is an eigenvalue, with eigenvector $(1, \lambda, \lambda^2, \dots)$ (Exercise 6).
-:::
+## Outlook
 
-## Eigenvectors for Distinct Eigenvalues
+We know why we want to have eigenvectors. Now the chapter asks three questions.
 
-The main theorem of this post says that eigenvectors for different eigenvalues point in genuinely different directions.
-
-:::theorem{#theorem-eigenvectors-for-distinct-eigenvalues-are-independent title="Eigenvectors for distinct eigenvalues are independent"}
-Let $\lambda_1, \dots, \lambda_m$ be distinct eigenvalues of $T$, with corresponding eigenvectors $v_1, \dots, v_m$. Then $v_1, \dots, v_m$ is linearly independent.
-:::
-
-:::proof
-Suppose not. By the [linear dependence lemma](post:linear-algebra-3#lemma-linear-dependence-lemma) ([](post:linear-algebra-3)), there is a smallest $k$ with $v_k \in \operatorname{span}(v_1, \dots, v_{k - 1})$. Write
-
-$$
-v_k = a_1 v_1 + \dots + a_{k - 1} v_{k - 1}.
-$$
-
-By the choice of $k$, the list $v_1, \dots, v_{k - 1}$ is linearly independent. Apply $T$ to both sides:
-
-$$
-\lambda_k v_k = a_1 \lambda_1 v_1 + \dots + a_{k - 1} \lambda_{k - 1} v_{k - 1}.
-$$
-
-Multiply the first equation by $\lambda_k$ and subtract the second:
-
-$$
-0 = a_1 (\lambda_k - \lambda_1) v_1 + \dots + a_{k - 1} (\lambda_k - \lambda_{k - 1}) v_{k - 1}.
-$$
-
-Since $v_1, \dots, v_{k - 1}$ is independent, every $a_j(\lambda_k - \lambda_j) = 0$. The eigenvalues are distinct, so every $a_j = 0$. But then $v_k = 0$, which is impossible for an eigenvector.
-:::
-
-:::corollary{title="Number of eigenvalues"}
-If $V$ is finite-dimensional, then $T$ has at most $\dim V$ distinct eigenvalues.
-:::
-
-:::proof
-Choosing one eigenvector for each distinct eigenvalue gives a linearly independent list, whose length is at most $\dim V$ by [](post:linear-algebra-3).
-:::
-
-:::corollary{title="The sum of eigenspaces is direct"}
-If $\lambda_1, \dots, \lambda_m$ are distinct, then the sum $E(\lambda_1, T) + \dots + E(\lambda_m, T)$ is direct. In particular, if $V$ is finite-dimensional,
-
-$$
-\dim E(\lambda_1, T) + \dots + \dim E(\lambda_m, T) \leq \dim V.
-$$
-:::
-
-:::proof
-Suppose $u_1 + \dots + u_m = 0$ with $u_j \in E(\lambda_j, T)$. The nonzero $u_j$ are eigenvectors for distinct eigenvalues, and their sum is $0$. By [](#theorem-eigenvectors-for-distinct-eigenvalues-are-independent), there can't be any nonzero ones, so every $u_j = 0$. By the criterion of [](post:linear-algebra-2), the sum is direct. The inequality follows from [](post:linear-algebra-5).
-:::
-
-So an operator on an $n$-dimensional space has at most $n$ eigenvalues, and if it has exactly $n$ distinct eigenvalues, then the corresponding eigenvectors form a basis, in which its matrix is diagonal. In [](post:linear-algebra-16) we will see what happens when there are fewer.
-
-## Eigenvalues and Matrices
-
-For a square matrix $A \in M_n(\mathbb{F})$, the eigenvalues and eigenvectors of $A$ are those of the operator $x \mapsto Ax$ on $\mathbb{F}^n$. If $\mathcal{M}(T) = A$ with respect to some basis, then $T$ and $A$ have the same eigenvalues, and the eigenvectors correspond via the coordinate map. In particular, similar matrices have the same eigenvalues, since they represent the same operator ([](post:linear-algebra-9)).
-
-Without determinants, the most direct way to find the eigenvalues of a matrix by hand is to solve $(A - \lambda I)x = 0$ by row reduction, treating $\lambda$ as an unknown, and see for which $\lambda$ there are nonzero solutions. This is what we did in the [rotation example](#example-rotation-eigenvalues-depend-on-the-field). In Part 29 we will see the familiar shortcut $\det(A - \lambda I) = 0$.
-
-## What's Next
-
-In [](post:linear-algebra-14) we plug operators into polynomials. This lets us define the **minimal polynomial** of an operator, whose roots are exactly its eigenvalues, and prove that every operator on a nonzero finite-dimensional complex vector space has an eigenvalue.
+1. *Does every map have an eigenvector?* Over $\mathbb{R}$ we have seen a rotation that has none. Over $\mathbb{C}$ the answer is yes, and there is a wonderful proof. It is in [](post:linear-algebra-14).
+2. *What can we do if there are not enough eigenvectors?* We can still get a matrix with many zeros, as we will see in [](post:linear-algebra-15).
+3. *When are there enough of them for a basis?* This is the question of [](post:linear-algebra-16), and there we will also do more with powers of matrices.
 
 ## Exercises
 
-1. Find all eigenvalues and eigenvectors of $T(x, y) = (x + 2y,\ 3x + 2y)$ on $\mathbb{R}^2$, and of $T(x, y, z) = (2y,\ 0,\ 5z)$ on $\mathbb{F}^3$.
-2. Suppose every nonzero vector of $V$ is an eigenvector of $T$. Show that $T = cI$ for some $c \in \mathbb{F}$.
-3. Suppose $S, T \in \mathcal{L}(V)$ commute, that is, $ST = TS$. Show that $\ker S$, $\operatorname{im} S$ and every eigenspace of $S$ are invariant under $T$.
-4. Suppose $T$ is invertible. Show that $\lambda$ is an eigenvalue of $T$ if and only if $\lambda \neq 0$ and $1/\lambda$ is an eigenvalue of $T^{-1}$.
-5. Suppose $V$ is finite-dimensional and $S, T \in \mathcal{L}(V)$. Show that $ST$ and $TS$ have the same eigenvalues. *Hint:* treat $\lambda = 0$ separately.
-6. Find all eigenvalues and eigenvectors of the forward and backward shifts on $\mathbb{F}^\infty$.
-7. Suppose $V$ is finite-dimensional and $U$ is invariant under $T$. Show that the annihilator $U^0$ is invariant under the dual map $T'$ ([](post:linear-algebra-11)). Deduce that $T$ and $T'$ have the same eigenvalues.
-8. Find an operator on $\mathbb{R}^n$ with exactly $n$ distinct eigenvalues, and one with none (for $n$ even).
-9. Suppose $U$ is invariant under $T$ and $\lambda$ is an eigenvalue of $T/U$. Show that $\lambda$ is an eigenvalue of $T$ if $V$ is finite-dimensional. *Hint:* consider $(T - \lambda I)|_U$.
-10. Show that the operator on $\mathbb{F}_2^2$ given by $T(x, y) = (y,\ x + y)$ has no eigenvalues. Over which fields $\mathbb{F}_p$ does the same formula have an eigenvalue?
+:::exercise
+In a town there are $300$ people who buy their bread at bakery $A$ or at bakery $B.$ Every week, $10$ percent of the customers of $A$ change to $B,$ and $20$ percent of the customers of $B$ change to $A.$ Find the two special directions. What happens in the long run? How many customers does $A$ have after $n$ weeks if all of them begin at $B?$
+:::
+
+:::exercise
+Find all eigenvalues and eigenvectors of the matrices
+
+$$
+\begin{pmatrix} 1 & 2 \\ 3 & 2 \end{pmatrix}, \quad
+\begin{pmatrix} 4 & 1 \\ -1 & 2 \end{pmatrix}, \quad
+\begin{pmatrix} 5 & 0 \\ 0 & 5 \end{pmatrix}.
+$$
+
+For which of them is there a basis of eigenvectors?
+:::
+
+:::exercise
+Without any calculation, find the eigenvalues and eigenvectors of the reflection in the line $y = 2x$ and of the projection onto this line along the line $y = 0.$
+:::
+
+:::exercise
+Let $T(x, y, z) = (2x, 5y, 8z)$ on $\mathbb{R}^3.$ Find all eigenvalues, and show that there are no others. What changes for $T(x, y, z) = (2x, 5y, 5z)?$
+:::
+
+:::exercise
+Let $F(x, y) = (y, x + y)$ be the map from [](post:linear-algebra-0) that belongs to the Fibonacci numbers. Find its eigenvalues with [](#proposition-eigenvalues-two-by-two). Why do the quotients $\frac{F_{n+1}}{F_n}$ come closer and closer to the golden ratio?
+:::
+
+:::exercise
+Let $T$ be invertible. Show that $\lambda$ is an eigenvalue of $T$ if and only if $\lambda \neq 0$ and $\frac{1}{\lambda}$ is an eigenvalue of $T^{-1}.$ What can you say about the eigenvectors?
+:::
+
+:::exercise
+Suppose that every vector $v \neq 0$ in $V$ is an eigenvector of $T.$ Show that all of them have the same eigenvalue, and so $T = \lambda I.$
+:::
+
+:::exercise
+Let $S, T \in \mathcal{L}(V)$ with $ST = TS.$ Show that the eigenspaces of $S$ are invariant under $T.$
+:::
+
+:::exercise
+Find all eigenvalues and eigenvectors of the two shifts $R(x_1, x_2, \ldots) = (0, x_1, x_2, \ldots)$ and $L(x_1, x_2, \ldots) = (x_2, x_3, \ldots)$ on $\mathbb{F}^\infty.$
+:::
+
+:::exercise
+Let $A \in M_n(\mathbb{R})$ be a matrix such that the sum of the entries in each *column* is $1,$ as for the bikes. Show that $1$ is an eigenvalue of $A.$ (*Hint:* first find an eigenvector of $A^T,$ and use [](post:linear-algebra-11#theorem-row-rank-equals-column-rank) for the matrix $A - I.$)
+:::
+
+:::exercise
+Let $U$ be a subspace of $V$ that is invariant under $T.$ Show that
+
+$$
+(v + U) \mapsto T(v) + U
+$$
+
+is a well-defined operator on the quotient space $V/U.$ If $V$ is finite-dimensional, show that each of its eigenvalues is also an eigenvalue of $T.$
+:::
+
+## References
+
+- <span id="axl24">[Axl24]</span> S. Axler, *Linear Algebra Done Right*, 4th edition, Springer, 2024.
+- <span id="fis19">[FIS19]</span> S. H. Friedberg, A. J. Insel and L. E. Spence, *Linear Algebra*, 5th edition, Pearson, 2019.
