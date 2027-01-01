@@ -1,0 +1,517 @@
+---
+title: "Schemes - 16"
+subtitle: "Reduced And Integral Schemes"
+author: "Antonio Cocan"
+pubDatetime: 2027-01-01T23:40:00+02:00
+modDatetime: 2027-01-01T23:40:00+02:00
+description: "Some functions are invisible at every point, and some products are zero without a reason that we can see at once. We find out which schemes behave as well as the plane, and we put all their functions into one field."
+tags:
+  - mathematics
+  - algebraic-geometry
+featured: false
+draft: false
+---
+
+import aValueAndASlope from "./schemes-reduced-and-integral-figures/a-value-and-a-slope-moving.svg";
+import aValueAndASlopeStill from "./schemes-reduced-and-integral-figures/a-value-and-a-slope.svg";
+import aPowerBecomesZero from "./schemes-reduced-and-integral-figures/a-power-becomes-zero-moving.svg";
+import aPowerBecomesZeroStill from "./schemes-reduced-and-integral-figures/a-power-becomes-zero.svg";
+import directionsAlongADoubleLine from "./schemes-reduced-and-integral-figures/directions-along-a-double-line-moving.svg";
+import directionsAlongADoubleLineStill from "./schemes-reduced-and-integral-figures/directions-along-a-double-line.svg";
+import onePointIsNotReduced from "./schemes-reduced-and-integral-figures/one-point-is-not-reduced-moving.svg";
+import onePointIsNotReducedStill from "./schemes-reduced-and-integral-figures/one-point-is-not-reduced.svg";
+import theExtraPartDisappears from "./schemes-reduced-and-integral-figures/the-extra-part-disappears-moving.svg";
+import theExtraPartDisappearsStill from "./schemes-reduced-and-integral-figures/the-extra-part-disappears.svg";
+import twoHalvesCoverTheCross from "./schemes-reduced-and-integral-figures/two-halves-cover-the-cross-moving.svg";
+import twoHalvesCoverTheCrossStill from "./schemes-reduced-and-integral-figures/two-halves-cover-the-cross.svg";
+import twoCurvesNeverCoverThePlane from "./schemes-reduced-and-integral-figures/two-curves-never-cover-the-plane-moving.svg";
+import twoCurvesNeverCoverThePlaneStill from "./schemes-reduced-and-integral-figures/two-curves-never-cover-the-plane.svg";
+import fourKindsOfSchemes from "./schemes-reduced-and-integral-figures/four-kinds-of-schemes-moving.svg";
+import fourKindsOfSchemesStill from "./schemes-reduced-and-integral-figures/four-kinds-of-schemes.svg";
+import howManyLinesMeetHere from "./schemes-reduced-and-integral-figures/how-many-lines-meet-here-moving.svg";
+import howManyLinesMeetHereStill from "./schemes-reduced-and-integral-figures/how-many-lines-meet-here.svg";
+import aSmallPieceKnowsEverything from "./schemes-reduced-and-integral-figures/a-small-piece-knows-everything-moving.svg";
+import aSmallPieceKnowsEverythingStill from "./schemes-reduced-and-integral-figures/a-small-piece-knows-everything.svg";
+import fewerPointsMoreFunctions from "./schemes-reduced-and-integral-figures/fewer-points-more-functions-moving.svg";
+import fewerPointsMoreFunctionsStill from "./schemes-reduced-and-integral-figures/fewer-points-more-functions.svg";
+
+## Introduction
+
+In this series we have met two kinds of trouble with functions.
+
+- On the *double point*, there is a function that is not zero, although its value is zero at every point.
+- On the *cross*, there are two functions that are not zero, but their product is zero.
+
+Both can't happen for the ordinary functions on the line or on the plane. So we would like to know which schemes behave as well as the line and the plane do. This leads us to two words: a scheme without the first kind of trouble is called *reduced*, and a scheme without any of them is called *integral*.
+
+- We look at functions that no point can see.
+- We show that reducedness can be checked at the points.
+- We learn how to remove the invisible part of a scheme.
+- We ask for integral domains, and we find out what this means for the space.
+- At the end, we meet the *function field*, a single field that contains all functions of an integral scheme.
+
+This post goes with Section 5.2 of [[Vak25]](#vak25).
+
+## What No Point Can See
+
+Let us begin with the double point $\operatorname{Spec} k[\varepsilon]/\langle \varepsilon^2 \rangle$ from [](post:schemes-1#example-double-point). A function on it has the form $a + b \varepsilon.$ The number $a$ is its value at the only point. The number $b$ is like a slope.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aValueAndASlopeStill.src} />
+  <img
+    src={aValueAndASlope.src}
+    alt="A black point and a golden point above it. A short golden line goes through the golden point and turns up and down, while the golden point stays where it is"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The functions $1 + b \varepsilon$ on the double point.*
+
+In the picture, the slope changes all the time, but the value is always $1.$ These are *different* functions with the *same* values. The reason is the function $\varepsilon.$ It is not zero, but its value is zero, because $\varepsilon^2 = 0.$
+
+The same happens with numbers.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aPowerBecomesZeroStill.src} />
+  <img
+    src={aPowerBecomesZero.src}
+    alt="The numbers from 0 to 7 on a circle. First the 2 is golden, then the 4, and then the 0"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The powers of $2$ modulo $8.$*
+
+If we calculate modulo $8,$ then $2$ is not zero, but $2^3 = 8 = 0.$ Such an element is called *nilpotent*: one of its powers is zero. By [](post:schemes-1#corollary-nilpotent-elements), these are exactly the functions on $\operatorname{Spec} A$ that are zero at every point.
+
+:::definition{#definition-reduced title="Reduced"}
+A ring $A$ is called *reduced* if $0$ is its only nilpotent element. A scheme $X$ is called *reduced* if the ring $\mathscr{O}_X(U)$ is reduced for every open set $U \subseteq X.$
+:::
+
+So every integral domain is reduced. The ring $k[x, y]/\langle xy \rangle$ of the cross is reduced, too, although it is not an integral domain. And $\mathbb{Z}/\langle n \rangle$ is reduced if and only if no prime number divides $n$ twice.
+
+Why do we want this property? Because then our most natural idea of a function is correct: a function is known if we know all its values.
+
+:::proposition{#proposition-functions-and-values title="Functions are known by their values"}
+A scheme $X$ is reduced if and only if for every open set $U$ and all $f, g \in \mathscr{O}_X(U)$ with $f(x) = g(x)$ for all $x \in U,$ we have $f = g.$
+:::
+
+:::proof
+$(\Rightarrow)$ Let $h = f - g.$ Then $h(x) = 0$ for all $x \in U.$ Let $V \subseteq U$ be an affine open set. By [](post:schemes-1#corollary-nilpotent-elements), $h|_V$ is nilpotent, and so $h|_V = 0,$ because $\mathscr{O}_X(V)$ is reduced. Since such sets $V$ cover $U,$ we have $h = 0.$
+
+$(\Leftarrow)$ Let $f \in \mathscr{O}_X(U)$ with $f^m = 0.$ Then $f(x)^m = 0$ in the field $\kappa(x),$ and so $f(x) = 0,$ for every $x \in U.$ So $f$ has the same values as $0,$ and $f = 0.$
+:::
+
+Here is a larger example in which the values are not enough. The *double line* is $\operatorname{Spec} k[x, y]/\langle y^2 \rangle.$ Its functions are $a(x) + b(x) y$ with two polynomials $a$ and $b.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={directionsAlongADoubleLineStill.src} />
+  <img
+    src={directionsAlongADoubleLine.src}
+    alt="A curve above a thick line. At nine points of the curve there are short golden lines that turn, while the points stay where they are"
+    width="720"
+    height="314"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A function on the double line: the values stay, and the slopes move.*
+
+The space is a line, and the values of the function are given by $a(x).$ But at each point there is also a slope $b(x),$ which tells us how the function would change if we left the line a little bit. In the picture, the values stay the same while the slopes move.
+
+Nilpotent functions are not bad. They are one of the best things about schemes, because they remember directions and multiplicities. But we have to know whether they are there.
+
+## Point By Point
+
+The definition speaks about *all* open sets. In [](post:schemes-affine-pieces) we have learned that such questions are sometimes much easier. Here we are very lucky: it is enough to look at the points, one after the other.
+
+:::proposition{#proposition-reduced-at-the-points title="Where we can check it"}
+Let $X$ be a scheme. The following are equivalent.
+
+1. $X$ is reduced.
+2. $X$ is covered by affine open sets $\operatorname{Spec} A_i$ with reduced rings $A_i.$
+3. All local rings $\mathscr{O}_{X, x}$ are reduced.
+
+In particular, $\operatorname{Spec} A$ is a reduced scheme if and only if $A$ is a reduced ring.
+:::
+
+:::proof
+**From 1. to 2.** We can take all affine open sets.
+
+**From 2. to 3.** Let $x \in \operatorname{Spec} A_i$ be the prime ideal $\mathfrak{p},$ and let $\frac{a}{s}$ be a nilpotent element of $(A_i)_{\mathfrak{p}} \cong \mathscr{O}_{X, x}.$ From $\left( \frac{a}{s} \right)^m = 0$ we get $t a^m = 0$ for some $t \notin \mathfrak{p}.$ Then also $(ta)^m = 0,$ and so $ta = 0,$ because $A_i$ is reduced. Hence $\frac{a}{s} = 0.$
+
+**From 3. to 1.** Let $f \in \mathscr{O}_X(U)$ with $f^m = 0.$ Then the germ of $f$ at every point of $U$ is nilpotent, and so it is $0.$ By [](post:schemes-5#proposition-germs-determine-sections), $f = 0.$
+
+For the last statement, if $A$ is reduced, then $\operatorname{Spec} A$ satisfies 2. Conversely, if $\operatorname{Spec} A$ is reduced, then $A$ is reduced, because it is the ring of functions on the open set $\operatorname{Spec} A.$
+:::
+
+So we can go through a scheme with a magnifying glass and ask at every point: is there something invisible *here*?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onePointIsNotReducedStill.src} />
+  <img
+    src={onePointIsNotReduced.src}
+    alt="A magnifying glass moves along a line. In the glass there is an ordinary line, and only at the middle point there is a short golden line across it"
+    width="720"
+    height="326"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The line with one special point.*
+
+:::example{#example-line-with-a-special-point title="A line with one special point"}
+Let $A = k[x, y]/\langle xy, y^2 \rangle.$ Since $y^2 = 0,$ the function $y$ is zero at every point. So the space is again just the line with the coordinate $x.$ But $y$ itself is not zero, and so this scheme is *not* reduced.
+
+Where is the function $y?$ If we remove the origin, then we can divide by $x,$ and from $xy = 0$ we get $y = 0.$ So everywhere except for the origin, this is an ordinary line. Only at the origin there is something extra. This scheme is a line with a double point sitting on it, and the double point looks out of the line in the direction of $y.$
+:::
+
+So at most points we don't notice anything. But the local ring at the origin knows it.
+
+## Removing The Invisible Part
+
+Sometimes we would like to forget everything that the points can't see. In a ring this is easy: we divide by the ideal $\sqrt{\langle 0 \rangle}$ of all nilpotent elements. Can we do the same with a whole scheme?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theExtraPartDisappearsStill.src} />
+  <img
+    src={theExtraPartDisappears.src}
+    alt="A point, a parabola and a line with a point on it, each with a golden cloud around it. The clouds shrink until only the black and green shapes are left"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Three schemes and their reductions.*
+
+Yes, and the idea is very simple. We keep the space, and as functions we only take the *values* of the old functions.
+
+:::theorem{#theorem-reduction title="The reduction of a scheme"}
+Let $X$ be a scheme. For every open set $U,$ let $\mathscr{O}_{\mathrm{red}}(U)$ be the set of all families $(v_x)_{x \in U}$ with $v_x \in \kappa(x)$ that are *locally the values of a function*: every point of $U$ has an open neighbourhood $W \subseteq U$ and an $f \in \mathscr{O}_X(W)$ with $v_x = f(x)$ for all $x \in W.$
+
+1. The space $X$ with the sheaf $\mathscr{O}_{\mathrm{red}}$ is a reduced scheme. It is called the *reduction* of $X,$ and we write $X_{\mathrm{red}}.$
+2. If $\operatorname{Spec} A$ is an affine open set of $X,$ then in $X_{\mathrm{red}}$ it becomes $\operatorname{Spec}(A/\sqrt{\langle 0 \rangle}).$
+3. There is a morphism $X_{\mathrm{red}} \to X$ that does not move any point and that sends every function to its values.
+:::
+
+:::proof
+We add and multiply the families at each point. The condition is a condition close to each point, and so $\mathscr{O}_{\mathrm{red}}$ is a sheaf of rings, for the same reason as in [](post:schemes-5#proposition-local-properties).
+
+**The affine case.** Let $\operatorname{Spec} A$ be an affine open set of $X,$ and let $B = A/\sqrt{\langle 0 \rangle}.$ This ring is reduced: if $b^m = 0$ in $B$ for the class $b$ of $a,$ then $a^m$ is nilpotent, and so $a$ is nilpotent and $b = 0.$ All prime ideals of $A$ contain $\sqrt{\langle 0 \rangle}.$ So by [](post:schemes-2#proposition-correspondence-theorem-for-quotients) and [](post:schemes-4#proposition-homeomorphisms-onto-the-image), $\operatorname{Spec} B$ and $\operatorname{Spec} A$ are the same space, and the residue fields are the same, too.
+
+Every function on a distinguished open set of $\operatorname{Spec} B$ comes from a function on the same set of $\operatorname{Spec} A,$ with the same values, because $A_f \to B_f$ is surjective. So for a family of values, it makes no difference whether it is locally given by functions of $\operatorname{Spec} A$ or of $\operatorname{Spec} B.$
+
+Now let $U \subseteq \operatorname{Spec} B$ be open. We send a function of $\operatorname{Spec} B$ on $U$ to the family of its values in $\mathscr{O}_{\mathrm{red}}(U).$
+
+- This is injective by [](#proposition-functions-and-values), because $\operatorname{Spec} B$ is reduced.
+- It is surjective: let a family in $\mathscr{O}_{\mathrm{red}}(U)$ be given by functions $g_i$ on open sets $W_i$ that cover $U.$ On $W_i \cap W_j,$ the functions $g_i$ and $g_j$ have the same values, and so they are equal by [](#proposition-functions-and-values). Hence we can glue them.
+
+So with the sheaf $\mathscr{O}_{\mathrm{red}},$ our affine open set is isomorphic to $\operatorname{Spec} B.$ This proves 2. Since $X$ is covered by such sets, $X_{\mathrm{red}}$ is a scheme. It is reduced by [](#proposition-reduced-at-the-points), and this proves 1.
+
+**The morphism.** The pullback sends $f \in \mathscr{O}_X(U)$ to the family $(f(x))_{x \in U}.$ If $f$ is zero at a point, then so is its image, and so this is a morphism of locally ringed spaces.
+:::
+
+So the double point becomes an ordinary point, the double line becomes an ordinary line, and the line with a special point becomes an ordinary line, too. If $X$ is already reduced, then nothing changes.
+
+It is also a good way to understand what the word *scheme* adds to older ideas of geometry. The reduction $X_{\mathrm{red}}$ is what we can see. The difference between $X$ and $X_{\mathrm{red}}$ is what we can only calculate.
+
+## Integral Schemes
+
+Now to the second kind of trouble. We want schemes on which the product of two functions is zero only if one of them is zero. So their rings should be integral domains.
+
+But in [](post:schemes-affine-pieces#example-domains-can-fail) we have learned that we must be careful. The scheme with two points is covered by two pieces with integral domains, but its whole ring is not an integral domain. So it is not enough to ask this for *some* pieces. We ask it for *all* open sets.
+
+:::definition{#definition-integral title="Integral scheme"}
+A scheme $X \neq \varnothing$ is called *integral* if the ring $\mathscr{O}_X(U)$ is an integral domain for every open set $U \neq \varnothing.$
+:::
+
+This is a strong condition, and it seems hard to check. But let us look at the reason *why* a product can be zero. Here are the functions $x$ and $y$ on the cross.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoHalvesCoverTheCrossStill.src} />
+  <img
+    src={twoHalvesCoverTheCross.src}
+    alt="A cross. First the vertical line is golden, then the horizontal line is brown, and then both are coloured"
+    width="720"
+    height="340"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The zeros of $x,$ of $y$ and of $xy$ on the cross.*
+
+The function $x$ is zero on the vertical line, and $y$ is zero on the horizontal line. Each of them is not zero. But the two lines together are everything, and so $xy$ is zero at every point.
+
+So two functions with the product zero *cut the space into two closed parts*. On the plane, this is impossible.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoCurvesNeverCoverThePlaneStill.src} />
+  <img
+    src={twoCurvesNeverCoverThePlane.src}
+    alt="A plane with a golden curve and a brown line that move around. Most of the plane is never covered"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The zeros of two functions on the plane.*
+
+If a function is not zero, then its zeros form a curve, or there are none at all. And two curves can never cover the whole plane. This is because the plane is *irreducible*. So we can guess the answer: a product can only be zero in two cases. Either the space can be cut into two closed parts, or there is something that the points can't see.
+
+:::theorem{#theorem-integral-reduced-irreducible title="Integral means reduced and irreducible"}
+A scheme is integral if and only if it is reduced and irreducible.
+:::
+
+:::proof
+$(\Rightarrow)$ Let $X$ be integral. Integral domains are reduced, and the ring of the empty set is $0,$ which is reduced, too. So $X$ is reduced.
+
+To show that $X$ is irreducible, we argue by contradiction. Assume that it is not. By [](post:schemes-9#proposition-irreducible-with-open-sets), there are open sets $U$ and $V$ that are not empty and do not meet. Then a function on $U \cup V$ is the same as a function on $U$ and a function on $V,$ and so
+
+$$
+\mathscr{O}_X(U \cup V) \cong \mathscr{O}_X(U) \times \mathscr{O}_X(V).
+$$
+
+In this ring, $(1, 0) \cdot (0, 1) = (0, 0).$ Neither of the two factors is zero, because $U$ and $V$ are not empty. This is a contradiction.
+
+$(\Leftarrow)$ Let $X$ be reduced and irreducible, let $U \neq \varnothing$ be open, and let $f, g \in \mathscr{O}_X(U)$ with $fg = 0.$ The sets
+
+$$
+\begin{gathered}
+\{ x \in U : f(x) = 0 \} \\
+\text{and} \quad \{ x \in U : g(x) = 0 \}
+\end{gathered}
+$$
+
+are closed in $U$ by [](post:schemes-locally-ringed-spaces#proposition-where-a-function-is-not-zero). At every point, $f(x) g(x) = 0$ in a field, and so one of the values is $0.$ So the two sets cover $U.$ Since $U$ is irreducible, as an open set in an irreducible space, one of them is $U,$ say the first one. Then $f$ has the same values as $0,$ and $f = 0$ by [](#proposition-functions-and-values). Moreover, $1 \neq 0$ in $\mathscr{O}_X(U),$ because $U$ is not empty.
+:::
+
+This theorem is beautiful. On the left there is a word about rings. On the right there is one word about what the functions hide, and one word about the shape of the space. Together they make four cases.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fourKindsOfSchemesStill.src} />
+  <img
+    src={fourKindsOfSchemes.src}
+    alt="Four pictures: a line, a cross, a thick line and a thick cross. One after another they are marked, and only the line is reduced and irreducible"
+    width="720"
+    height="346"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A line, a cross, a double line and a double cross.*
+
+Only the first scheme is integral. The cross fails because of its shape. The double line fails because of its functions. And the double cross fails in both ways.
+
+Now we can also check it on pieces. We only have to make sure that the pieces meet.
+
+:::corollary{#corollary-checking-integral title="How to check it"}
+1. $\operatorname{Spec} A$ is an integral scheme if and only if $A$ is an integral domain.
+2. Let $X \neq \varnothing$ be covered by affine open sets $\operatorname{Spec} A_i \neq \varnothing$ with integral domains $A_i,$ and let any two of these sets meet. Then $X$ is integral.
+:::
+
+:::proof
+1. $(\Rightarrow)$ The ring $A$ belongs to the open set $\operatorname{Spec} A.$
+
+   $(\Leftarrow)$ If $A$ is an integral domain, then it is reduced, and $\sqrt{\langle 0 \rangle} = \langle 0 \rangle$ is a prime ideal. So $\operatorname{Spec} A$ is reduced by [](#proposition-reduced-at-the-points), and irreducible by [](post:schemes-9#proposition-irreducible-closed-sets).
+
+2. By 1., the pieces are reduced and irreducible. So $X$ is reduced by [](#proposition-reduced-at-the-points), and irreducible by [](post:schemes-9#proposition-gluing-irreducible-pieces).
+:::
+
+So lines, planes, $\mathbb{P}^n_k,$ $\operatorname{Spec} \mathbb{Z}$ and the arithmetic plane $\operatorname{Spec} \mathbb{Z}[x]$ are integral. Also the line with two origins is integral. This tells us once more that its problem is of another kind.
+
+## How Many Components Meet Here?
+
+Can we also see at the points whether a scheme is integral? Not completely. The scheme with two points has the local rings $k$ and $k,$ and both are fields. So from single points, we can't see that there are two pieces that lie apart from each other. But we can see whether two pieces *meet*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={howManyLinesMeetHereStill.src} />
+  <img
+    src={howManyLinesMeetHere.src}
+    alt="A magnifying glass moves along the two lines of a cross. In the glass there is one line, and only at the crossing there are two"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The local rings of the cross.*
+
+Let us look at the cross through a magnifying glass. At most points we see only one line, and the local ring is an integral domain. But at the crossing there are two lines, and the local ring has zero divisors: there, $xy = 0,$ and neither $x$ nor $y$ is zero.
+
+:::proposition{#proposition-integral-at-the-points title="Local rings and connectedness"}
+Let $X \neq \varnothing$ be a Noetherian scheme. Then $X$ is integral if and only if $X$ is connected and all local rings $\mathscr{O}_{X, x}$ are integral domains.
+:::
+
+:::proof
+$(\Rightarrow)$ Let $X$ be integral. Then it is irreducible, and so it is connected. Every $x$ lies in an affine open set $\operatorname{Spec} A$ with an integral domain $A,$ and then $\mathscr{O}_{X, x} \cong A_{\mathfrak{p}}$ is also an integral domain, because it lies in the field of fractions of $A.$
+
+$(\Leftarrow)$ Integral domains are reduced, and so $X$ is reduced by [](#proposition-reduced-at-the-points). It remains to show that $X$ is irreducible.
+
+**Every point lies in only one component.** Let $x$ lie in two irreducible components with the generic points $\eta_1$ and $\eta_2.$ Both are generizations of $x,$ and so they are points of $\operatorname{Spec} \mathscr{O}_{X, x}$ by [](post:schemes-points#proposition-generizations-and-local-rings). Since $\mathscr{O}_{X, x}$ is an integral domain, $\langle 0 \rangle$ is a point of this spectrum, and it specializes to $\eta_1$ and to $\eta_2.$ But by [](post:schemes-points#corollary-components-and-generic-points), the generic point of a component has no generization except for itself. So $\eta_1 = \langle 0 \rangle = \eta_2,$ and the two components are equal.
+
+**There is only one component.** Since $X$ is Noetherian, it has only finitely many components by [](post:schemes-affine-pieces#proposition-properties-of-noetherian-schemes). They are closed, and no two of them meet. So the complement of each component is a finite union of closed sets. Hence each component is also open. Since $X$ is connected, there is only one.
+:::
+
+## One Field For All Functions
+
+An integral scheme has only one generic point $\eta,$ and it lies in every open set that is not empty. So every function, on whatever open set it lives, has a germ at $\eta.$ This gives us one place where we can compare all of them.
+
+:::definition{#definition-function-field title="Function field"}
+Let $X$ be an integral scheme with the generic point $\eta.$ The local ring $\mathscr{O}_{X, \eta}$ is called the *function field* of $X,$ and we write $K(X).$
+:::
+
+Is it really a field? Let $\operatorname{Spec} A$ be an affine open set that is not empty. Then $A$ is an integral domain, and $\eta$ is the prime ideal $\langle 0 \rangle.$ So
+
+$$
+K(X) = \mathscr{O}_{X, \eta} \cong A_{\langle 0 \rangle},
+$$
+
+and this is the field of fractions of $A.$ It is the same field for *every* affine piece!
+
+Why is it useful? On an integral scheme, functions behave in a very strict way.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aSmallPieceKnowsEverythingStill.src} />
+  <img
+    src={aSmallPieceKnowsEverything.src}
+    alt="A short golden piece of a curve above a short green piece of a line. Both grow until the whole curve is golden"
+    width="720"
+    height="336"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A function on a small open piece, and its only continuation.*
+
+If we know a function on a small open piece, then we know it everywhere. There is at most one way to continue it. Perhaps you know this from complex analysis, where a holomorphic function is determined by its values on a small disc. For usual smooth functions this is wrong, because there we can change a function at one place without changing it at another.
+
+:::theorem{#theorem-functions-in-the-function-field title="A small piece knows everything"}
+Let $X$ be an integral scheme, and let $U \neq \varnothing$ be open.
+
+1. If $V \subseteq U$ is open and not empty, then the restriction $\mathscr{O}_X(U) \to \mathscr{O}_X(V)$ is injective.
+2. For every $x \in U,$ the homomorphisms $\mathscr{O}_X(U) \to \mathscr{O}_{X, x} \to K(X)$ are injective. So we can think of all these rings as subrings of one field $K(X).$
+3. Inside of $K(X)$ we have
+   $$
+   \mathscr{O}_X(U) = \bigcap_{x \in U} \mathscr{O}_{X, x}.
+   $$
+:::
+
+:::proof
+1. Let $f \in \mathscr{O}_X(U)$ with $f|_V = 0.$ The set of all $x \in U$ with $f(x) = 0$ is closed in $U,$ and it contains $V.$ Since $X$ is irreducible, $V$ is dense in $U.$ So $f(x) = 0$ for all $x \in U,$ and $f = 0$ by [](#proposition-functions-and-values).
+
+2. Let $f \in \mathscr{O}_X(U)$ have the germ $0$ at $x.$ Then $f$ is zero on an open neighbourhood of $x,$ and so $f = 0$ by 1. For the second homomorphism, let $\operatorname{Spec} A$ be an affine open neighbourhood of $x,$ and let $x$ be the prime ideal $\mathfrak{p}.$ Since $A$ is an integral domain, $A_{\mathfrak{p}}$ lies in its field of fractions, which is $K(X).$
+
+3. By 2., the left side is contained in the right side. Now let $h \in K(X)$ lie in all $\mathscr{O}_{X, x}$ with $x \in U.$ Then every $x \in U$ has an open neighbourhood $W_x \subseteq U$ with a function $f_x \in \mathscr{O}_X(W_x)$ whose germ at $\eta$ is $h.$ On $W_x \cap W_y,$ the functions $f_x$ and $f_y$ have the same germ at $\eta,$ and so they are equal by 2. Hence we can glue them to a function on $U$ with the germ $h.$
+:::
+
+The last formula says: a fraction is a function on $U$ if and only if it makes sense *at every point of* $U.$ We can watch this on $\operatorname{Spec} \mathbb{Z}.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fewerPointsMoreFunctionsStill.src} />
+  <img
+    src={fewerPointsMoreFunctions.src}
+    alt="The prime numbers on a line, and above them four ovals inside of each other. When points are removed from the line, then a larger oval becomes golden"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The functions on open sets of $\operatorname{Spec} \mathbb{Z}.$*
+
+On the whole space, the functions are the whole numbers. If we remove the point $\langle 2 \rangle,$ then we may divide by $2.$ If we also remove $\langle 3 \rangle,$ then we may divide by $2$ and $3.$ The fewer points there are, the more functions we get. But all of them are fractions, and so they lie in $K(\operatorname{Spec} \mathbb{Z}) = \mathbb{Q}.$
+
+:::examples{#examples-function-fields title="Function fields"}
+1. The function field of the line is $k(x),$ the field of all fractions of polynomials. For the plane it is $k(x, y).$
+2. $\mathbb{P}^1_k$ is covered by two lines, and so its function field is $k(x),$ too. Every fraction is a function on some open piece of $\mathbb{P}^1_k,$ although on the whole space there are only the constants.
+3. The line and the line with two origins have the same function field. So the function field does not know everything about the scheme.
+4. On the plane without the origin, 3. of the theorem explains again why there are only polynomials. If a fraction without a common factor has a denominator that is not constant, then the denominator is zero on a whole curve, and not only at the origin.
+:::
+
+## Our Collection
+
+| Scheme | Reduced | Irreducible | Integral | Function field |
+|---|---|---|---|---|
+| $\operatorname{Spec} \mathbb{Z}$ | yes | yes | yes | $\mathbb{Q}$ |
+| the arithmetic plane $\operatorname{Spec} \mathbb{Z}[x]$ | yes | yes | yes | $\mathbb{Q}(x)$ |
+| $\mathbb{P}^n_k$ | yes | yes | yes | $k(x_1, \ldots, x_n)$ |
+| the line with two origins | yes | yes | yes | $k(x)$ |
+| the cross $xy = 0$ | yes | **no** | **no** | |
+| the double point, the double line | **no** | yes | **no** | |
+| the line with a special point | **no** | yes | **no** | |
+| $\operatorname{Spec}(\mathbb{Z}/\langle 6 \rangle)$ | yes | **no** | **no** | |
+| $\operatorname{Spec}(\mathbb{Z}/\langle 12 \rangle)$ | **no** | **no** | **no** | |
+
+## Outlook
+
+On an integral scheme, all functions are fractions in one field. But which fractions are allowed at a point? For the curve $y^2 = x^3,$ there is a surprise. The fraction $\frac{y}{x}$ satisfies an equation that makes it look like a real function, but it is missing in the ring of the curve. The reason is that the curve has a sharp corner. Schemes on which no such fraction is missing are called *normal*, and they come next.
+
+## Summary
+
+- A *nilpotent* function is zero at every point, but it does not have to be zero.
+- A scheme is *reduced* if there are no nilpotent functions except for $0.$ Then a function is known by its values.
+- It is enough to check this on some affine pieces that cover the scheme, or at all points.
+- The *reduction* $X_{\mathrm{red}}$ has the same space as $X,$ and its functions are the values of the old functions. On affine pieces we divide by $\sqrt{\langle 0 \rangle}.$
+- A scheme is *integral* if all its rings on open sets that are not empty are integral domains.
+- *Integral* means *reduced and irreducible*.
+- A Noetherian scheme is integral if and only if it is connected and all its local rings are integral domains.
+- An integral scheme has a *function field*. It contains the functions on all open sets, and a function on a small piece has at most one continuation.
+
+## Exercises
+
+:::exercise
+For which $n$ is $\operatorname{Spec}(\mathbb{Z}/\langle n \rangle)$ reduced? Find its reduction for $n = 72$ and for $n = 1000.$
+:::
+
+:::exercise
+Which of the following rings are reduced, and which ones are integral domains? Describe each spectrum with a drawing.
+
+1. $\mathbb{C}[x, y]/\langle x^2 - y^2 \rangle$
+2. $\mathbb{C}[x, y]/\langle x^2 y \rangle$
+3. $\mathbb{C}[x, y]/\langle y^2 - x^3 \rangle$
+4. $\mathbb{R}[x, y]/\langle x^2 + y^2 \rangle$
+:::
+
+:::exercise
+Let $A = k[x, y]/\langle xy, y^2 \rangle.$ Show that every element of $A$ can be written in exactly one way as $f(x) + c y$ with a polynomial $f$ and $c \in k.$ Find all elements $a \in A$ with $a y = 0.$
+:::
+
+:::exercise
+Let $k$ be a field and $f \in k[x]$ with $f \neq 0.$ Show that $\operatorname{Spec} k[x]/\langle f \rangle$ is reduced if and only if no irreducible polynomial divides $f$ twice. What is the reduction in general?
+:::
+
+:::exercise
+Let $X$ be a quasi-compact scheme. Show that $X$ is reduced if the local rings at all *closed* points are reduced. (Hint: every point has a closed point below it in the family tree.)
+:::
+
+:::exercise
+Show that a scheme $X$ and its reduction $X_{\mathrm{red}}$ have the same open sets $\mathbb{D}(f)$ for $f \in \mathscr{O}_X(X).$ Then show that an open set that is affine in $X$ is also affine in $X_{\mathrm{red}}.$
+:::
+
+:::exercise
+Let $X$ be an irreducible scheme. Show that $X_{\mathrm{red}}$ is integral. Find the function field of $X_{\mathrm{red}}$ if $X$ is the double line.
+:::
+
+:::exercise
+Find a scheme for which $\mathscr{O}_X(X)$ is an integral domain, although $X$ is not irreducible. (Hint: look at $xy = 0$ in $\mathbb{P}^2_k.$ What are the functions on two projective lines that meet in one point?)
+:::
+
+:::exercise
+Let $X$ be an integral scheme. Show that $K(X)$ is also the field of fractions of every local ring $\mathscr{O}_{X, x}.$ Is it always the field of fractions of $\mathscr{O}_X(X)?$
+:::
+
+:::exercise
+Find all open sets $U$ of $\operatorname{Spec} \mathbb{Z}$ on which $\frac{7}{20}$ is a function. Do the same for $\frac{x^2 - 1}{x^2 + x}$ on the line over $k.$
+:::
+
+## References
+
+- <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
+- <span id="gw20">[GW20]</span> U. Görtz and T. Wedhorn, *Algebraic Geometry I: Schemes*, 2nd ed., Springer Spektrum, 2020.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).
