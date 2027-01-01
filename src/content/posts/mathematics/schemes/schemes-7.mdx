@@ -3,8 +3,8 @@ title: "Schemes - 9"
 subtitle: "What Is A Scheme?"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-17T16:43:00+02:00
-modDatetime: 2027-01-01T17:00:00+02:00
-description: "What we get when we glue affine schemes, and why every open part of a scheme is again a scheme."
+modDatetime: 2027-01-01T21:00:00+02:00
+description: "A scheme looks like the spectrum of a ring near every point. We define it, we find affine pieces everywhere, and we meet a line with two origins."
 tags:
   - mathematics
   - algebraic-geometry
@@ -12,172 +12,336 @@ featured: false
 draft: false
 ---
 
+import twoAffinePieces from "./schemes-7-figures/two-affine-pieces-moving.svg";
+import twoAffinePiecesStill from "./schemes-7-figures/two-affine-pieces.svg";
+import nearEveryPoint from "./schemes-7-figures/near-every-point-moving.svg";
+import nearEveryPointStill from "./schemes-7-figures/near-every-point.svg";
+import aSmallerAffineSet from "./schemes-7-figures/a-smaller-affine-set-moving.svg";
+import aSmallerAffineSetStill from "./schemes-7-figures/a-smaller-affine-set.svg";
+import theLineWithTwoOrigins from "./schemes-7-figures/the-line-with-two-origins-moving.svg";
+import theLineWithTwoOriginsStill from "./schemes-7-figures/the-line-with-two-origins.svg";
+import twoOriginsOneValue from "./schemes-7-figures/two-origins-one-value-moving.svg";
+import twoOriginsOneValueStill from "./schemes-7-figures/two-origins-one-value.svg";
+
 ## Introduction
 
-In [](post:schemes-6) we defined *affine schemes*, which are the locally ringed spaces isomorphic to $\operatorname{Spec} A$ for some ring $A.$ Now we define *schemes*, which are the locally ringed spaces that locally look like affine schemes. After that we show that every open subset of a scheme is again a scheme, and that the affine open subsets form a base of its topology.
+In the last chapter, we took *one* ring and made a space from it. Now we use *many* rings. This is the post in which we finally say what a scheme is!
 
-## Schemes
+At the very beginning, in [](post:schemes-0), we said it like this: a scheme is a shape that is glued together from pieces of the form $\operatorname{Spec} A,$ and it remembers the functions on each piece. Since then we have learned what every word means. So the definition will be short, and it should feel like something that we already know.
 
-To say that a space *locally looks like* an affine scheme, we need to be able to restrict a locally ringed space to an open subset.
+- We look again at the plane without the origin, and we see what is good about it.
+- We define schemes.
+- We show that affine pieces can be found everywhere, also inside of very small open sets.
+- We look at what we can do with the points and the functions of every scheme.
+- We meet three schemes that are not affine, and one of them is a line with *two* origins.
 
-:::definition
+This post goes with Sections 4.3 and 4.4 of [[Vak25]](#vak25).
 
-Let $(X, \mathscr{O}_X)$ be a ringed space and $U \subseteq X$ an open subset. The *restriction* $\mathscr{O}_X|_U$ of $\mathscr{O}_X$ to $U$ is the sheaf of rings on $U$ given by
+## Two Pieces Of The Plane
+
+At the end of [](post:schemes-6) we had a problem. The plane without the origin,
 
 $$
-\mathscr{O}_X|_U(V) := \mathscr{O}_X(V)
+U = \operatorname{Spec} k[x, y] \setminus \{ \langle x, y \rangle \},
 $$
 
-for all open subsets $V \subseteq U,$ with the restriction maps of $\mathscr{O}_X.$
+is not an affine scheme. No ring $A$ has this space as its spectrum. But it is such a simple space! We don't want to lose it.
 
+So let us look at it once more. This time we do not ask for one ring for the whole space. We look at pieces.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoAffinePiecesStill.src} />
+  <img
+    src={twoAffinePieces.src}
+    alt="First the plane without the vertical axis, then the plane without the horizontal axis, and then both together. At the end only the origin is missing"
+    width="720"
+    height="328"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The sets $\mathbb{D}(x)$ and $\mathbb{D}(y),$ and their union.*
+
+The first piece is $\mathbb{D}(x).$ Here we have removed the whole $y$-axis, because $x$ is zero there. This piece is affine, it is $\operatorname{Spec} k[x, y]_x.$ The second piece is $\mathbb{D}(y),$ the plane without the $x$-axis, and it is $\operatorname{Spec} k[x, y]_y.$ If we put both of them together, then only the origin is missing.
+
+So every point of $U$ lies in an open set that *is* an affine scheme. As long as we stay close to one point, we do not notice that the whole space is not affine.
+
+## The Definition
+
+This situation is very common in geometry. Look at a circle.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={nearEveryPointStill.src} />
+  <img
+    src={nearEveryPoint.src}
+    alt="A point moves around a circle, together with a small golden arc around it. Next to the circle, the same piece is drawn as a straight line"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A circle looks like a line near every point.*
+
+The circle is not a line. We can walk around it and come back, and on a line this is impossible. But if we only look at a small piece around one point, then we can straighten it out, and it looks exactly like a piece of a line. This is true for *every* point of the circle. In the same way, the surface of the earth is not flat, but every small piece of it fits on a flat map.
+
+Here the building blocks are lines and flat maps. Our building blocks are the affine schemes.
+
+Recall that an open subset $U$ of a locally ringed space $X$ is again a locally ringed space. We keep only the open sets $V \subseteq U$ and their rings $\mathscr{O}_X(V).$ The stalks do not change, because for a germ we can always take a small neighbourhood inside of $U.$
+
+:::definition{#definition-scheme title="Scheme"}
+A *scheme* is a locally ringed space $X$ in which every point has an open neighbourhood that is an affine scheme.
+
+An open subset $U \subseteq X$ is called *affine* if it is an affine scheme. A *morphism of schemes* is a morphism of locally ringed spaces between schemes.
 :::
 
-Since an open subset of $U$ is also open in $X,$ this makes sense.
+That's all! Let us read it slowly, one word after the other.
 
-:::lemma{#lemma-stalks-of-open-subsets}
+| The words | What they mean | Where |
+|---|---|---|
+| ringed space | points, a topology, and a ring of functions on every open set | [](post:schemes-5) |
+| locally | the stalks are local rings, so functions have values and zeros | [](post:schemes-locally-ringed-spaces) |
+| affine scheme | isomorphic to $\operatorname{Spec} A$ for some ring $A$ | [](post:schemes-6) |
+| every point has a neighbourhood | the rings $A$ can be different at different places | this post |
 
-Let $(X, \mathscr{O}_X)$ be a ringed space, $U \subseteq X$ open and $x \in U.$ Then the stalks agree,
+The sheaf $\mathscr{O}_X$ belongs to the scheme, but most of the time we only write $X.$ We also say that the scheme $X$ is *covered* by affine open subsets. To show that a space is a scheme, it is enough to find such a cover.
 
-$$
-(\mathscr{O}_X|_U)_x = \mathscr{O}_{X, x}.
-$$
+:::examples{#examples-first-schemes title="First examples"}
+1. Every affine scheme is a scheme. The neighbourhood is the whole space.
 
-In particular, if $(X, \mathscr{O}_X)$ is a locally ringed space, then so is $(U, \mathscr{O}_X|_U).$
+2. The plane without the origin is a scheme, because it is covered by $\mathbb{D}(x)$ and $\mathbb{D}(y).$ It is not affine.
 
+3. The real line with its continuous functions is a locally ringed space, but it is *not* a scheme. In an affine scheme, finitely many sets of every cover are enough, by [](post:schemes-structure-sheaf#corollary-finitely-many-are-enough). But in the real line, no open set except for $\varnothing$ has this property. So no point has an affine neighbourhood.
 :::
 
-:::proof
+## Affine Pieces Are Everywhere
 
-Germs in $(\mathscr{O}_X|_U)_x$ are classes of pairs $(V, s)$ with $x \in V \subseteq U$ open, and germs in $\mathscr{O}_{X, x}$ are classes of pairs $(V, s)$ with $x \in V \subseteq X$ open. Every pair of the second kind is equivalent to a pair of the first kind, namely $(V \cap U, s|_{V \cap U}),$ and two pairs of the first kind are equivalent in $(\mathscr{O}_X|_U)_x$ if and only if they are equivalent in $\mathscr{O}_{X, x},$ since in both cases this means that they agree on some smaller open neighbourhood of $x,$ which we may take inside $U.$ So the map $[(V, s)] \mapsto [(V, s)]$ is a bijection, and it is clearly a ring homomorphism.
+The definition says that every point has *one* affine neighbourhood. This sounds like very little. Perhaps it is very large. What if we want to look only at a small open set $W$ around the point? Is there also an affine neighbourhood inside of $W?$
 
-:::
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aSmallerAffineSetStill.src} />
+  <img
+    src={aSmallerAffineSet.src}
+    alt="Two overlapping regions U and W. A point moves in the part that belongs to both, and a small golden region around the point always stays inside of both"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
 
-:::definition
+*Figure. Inside of every open set there are affine open sets.*
 
-A *scheme* is a locally ringed space $(X, \mathscr{O}_X)$ such that every point $x \in X$ has an open neighbourhood $U$ for which $(U, \mathscr{O}_X|_U)$ is an affine scheme.
+Yes! In an affine scheme, the distinguished open sets $\mathbb{D}(f)$ can be found inside of every open set. And each of them is affine again.
 
-An open subset $U \subseteq X$ such that $(U, \mathscr{O}_X|_U)$ is an affine scheme is called an *affine open subset* of $X.$
-
-:::
-
-In other words, a scheme is a locally ringed space that is covered by affine open subsets, that is, it is *locally* of the form $\operatorname{Spec} A.$ In particular, every affine scheme is a scheme, with $U = X.$
-
-:::definition
-
-A *morphism of schemes* $(f, f^{\#}) \colon (X, \mathscr{O}_X) \rightarrow (Y, \mathscr{O}_Y)$ is a morphism of locally ringed spaces between schemes.
-
-:::
-
-## Open Subschemes
-
-By definition, a scheme is covered by affine open subsets. In this section we show that much more is true: every open subset of a scheme is again a scheme, and the affine open subsets form a base of the topology. The key point is that a distinguished open subset $\mathbb{D}(f)$ of an affine scheme $\operatorname{Spec} A$ is itself affine, namely isomorphic to $\operatorname{Spec} A_f.$ In [](post:schemes-4) we showed this on the level of topological spaces, and now we add the structure sheaves.
-
-Recall from [](post:schemes-4#proposition-inclusion-of-distinguished-sets) that $\mathbb{D}(g) \subseteq \mathbb{D}(f)$ if and only if $g^m = fb$ for some $m \geq 1$ and $b \in A,$ and that in this case the restriction map is
-
-$$
-\rho^{\mathbb{D}(f)}_{\mathbb{D}(g)} \colon A_f \rightarrow A_g, \qquad \frac{a}{f^n} \mapsto \frac{ab^n}{g^{mn}}.
-$$
-
-:::lemma{#lemma-localizing-twice}
-
-Let $A$ be a ring and $f, g \in A$ with $\mathbb{D}(g) \subseteq \mathbb{D}(f),$ say $g^m = fb.$ Then
-
-$$
-\beta \colon A_g \rightarrow (A_f)_{g/1}, \qquad \frac{a}{g^j} \mapsto \frac{a/1}{(g/1)^j}
-$$
-
-is an isomorphism of rings, with inverse
-
-$$
-\alpha \colon (A_f)_{g/1} \rightarrow A_g, \qquad \frac{a/f^i}{(g/1)^j} \mapsto \frac{ab^i}{g^{mi + j}}.
-$$
-
-:::
-
-:::proof
-
-The ring homomorphism $A \rightarrow (A_f)_{g/1},$ $a \mapsto (a/1)/1,$ sends $g$ to a unit, so it induces the ring homomorphism $\beta$ by the universal property of the localization $A_g.$ Similarly, the restriction map $\rho = \rho^{\mathbb{D}(f)}_{\mathbb{D}(g)} \colon A_f \rightarrow A_g$ is a ring homomorphism sending $g/1$ to the unit $g/1$ of $A_g,$ so it induces a ring homomorphism $(A_f)_{g/1} \rightarrow A_g,$ which is $\alpha,$ since $\alpha((a/f^i)/(g/1)^j) = \rho(a/f^i) \cdot g^{-j}.$
-
-We check that they are inverse to each other. First,
-
-$$
-\alpha \Big( \beta \Big( \frac{a}{g^j} \Big) \Big) = \alpha \Big( \frac{a/1}{(g/1)^j} \Big) = \frac{a}{g^j}.
-$$
-
-Second,
-
-$$
-\beta \Big( \alpha \Big( \frac{a/f^i}{(g/1)^j} \Big) \Big) = \frac{ab^i/1}{(g/1)^{mi + j}},
-$$
-
-and this equals $\frac{a/f^i}{(g/1)^j}$ in $(A_f)_{g/1},$ because in $A_f$ we have
-
-$$
-\frac{a}{f^i} \cdot \frac{g^{mi}}{1} = \frac{a (fb)^i}{f^i} = \frac{ab^i}{1}.
-$$
-
-:::
-
-:::theorem{#theorem-distinguished-open-sets-are-affine}
-
-Let $A$ be a ring, $f \in A$ and $\iota \colon A \rightarrow A_f$ the localization map. Then $\operatorname{Spec} \iota$ induces an isomorphism of locally ringed spaces
-
-$$
-(\operatorname{Spec} A_f, \mathscr{O}_{\operatorname{Spec} A_f}) \cong (\mathbb{D}(f), \mathscr{O}_{\operatorname{Spec} A}|_{\mathbb{D}(f)}).
-$$
-
-In particular, every distinguished open subset $\mathbb{D}(f)$ of $\operatorname{Spec} A$ is an affine open subset.
-
+:::proposition{#proposition-affine-open-sets-form-a-base title="Affine open sets form a base"}
+Let $X$ be a scheme, let $W \subseteq X$ be open, and let $x \in W.$ Then there is an affine open set $V$ with $x \in V \subseteq W.$ So every open set of $X$ is a union of affine open sets.
 :::
 
 :::proof
-
-Write $h = \operatorname{Spec} \iota.$ By [](post:schemes-4#proposition-homeomorphisms-onto-the-image), $h$ is a homeomorphism of $\operatorname{Spec} A_f$ onto $\mathbb{D}(f),$ since the primes of $A$ disjoint from $\{ 1, f, f^2, \ldots \}$ are exactly those not containing $f.$ Moreover, $h^{-1}(\mathbb{D}(g)) = \mathbb{D}(g/1)$ for every $g \in A.$
-
-The distinguished open subsets $\mathbb{D}(g) \subseteq \mathbb{D}(f)$ form a base of the topology of $\mathbb{D}(f).$ For each of them [](#lemma-localizing-twice) gives a ring isomorphism
-
-$$
-\beta_g \colon \mathscr{O}_{\operatorname{Spec} A}(\mathbb{D}(g)) = A_g \rightarrow (A_f)_{g/1} = \mathscr{O}_{\operatorname{Spec} A_f}(\mathbb{D}(g/1)) = \mathscr{O}_{\operatorname{Spec} A_f}(h^{-1}(\mathbb{D}(g))).
-$$
-
-These isomorphisms are compatible with the restriction maps. Indeed, let $\mathbb{D}(g') \subseteq \mathbb{D}(g) \subseteq \mathbb{D}(f)$ with $g'^l = gc.$ Restricting first and then applying $\beta_{g'}$ sends $a/g^j$ to $\frac{ac^j/1}{(g'/1)^{lj}}.$ Applying $\beta_g$ first and then restricting in $A_f,$ where $(g'/1)^l = (g/1)(c/1),$ sends $a/g^j$ to the same element.
-
-So the $\beta_g$ form an isomorphism between the two sheaves on the base of distinguished open subsets of $\mathbb{D}(f).$ Since a sheaf is determined by its values on a base, as in [](post:schemes-5#theorem-sheaf-on-a-base), we obtain for every open $W \subseteq \mathbb{D}(f)$ a ring isomorphism
-
-$$
-\mathscr{O}_{\operatorname{Spec} A}(W) \cong \mathscr{O}_{\operatorname{Spec} A_f}(h^{-1}(W)),
-$$
-
-compatible with the restriction maps. Together with the homeomorphism $h,$ this is an isomorphism of ringed spaces. On stalks it induces isomorphisms, and an isomorphism of local rings is a local homomorphism, so it is an isomorphism of locally ringed spaces.
-
+Let $U$ be an affine open neighbourhood of $x,$ with $U \cong \operatorname{Spec} A.$ The set $W \cap U$ is open in $U$ and contains $x.$ The distinguished open sets form a base of $\operatorname{Spec} A$ by [](post:schemes-4#proposition-distinguished-open-sets). So there is an $f \in A$ with $x \in \mathbb{D}(f) \subseteq W \cap U.$ By [](post:schemes-structure-sheaf#proposition-distinguished-sets-are-spectra), $\mathbb{D}(f)$ is isomorphic to $\operatorname{Spec} A_f$ as a ringed space. Then it is also isomorphic as a locally ringed space, by [](post:schemes-locally-ringed-spaces#proposition-isomorphisms). So $V = \mathbb{D}(f)$ is affine.
 :::
 
-:::corollary
-
-Let $X$ be a scheme.
-
-1. The affine open subsets of $X$ form a base of the topology of $X.$
-
-2. For every open subset $U \subseteq X,$ the locally ringed space $(U, \mathscr{O}_X|_U)$ is a scheme.
-
+:::corollary{#corollary-open-subschemes title="Open subschemes"}
+Every open subset $W$ of a scheme $X,$ with the restriction of the structure sheaf, is a scheme. It is called an *open subscheme* of $X.$
 :::
 
 :::proof
-
-1. Let $W \subseteq X$ be open and $x \in W.$ Choose an affine open subset $U$ containing $x$ and an isomorphism $\varphi \colon (U, \mathscr{O}_X|_U) \rightarrow (\operatorname{Spec} A, \mathscr{O}_{\operatorname{Spec} A}).$ The set $\varphi(W \cap U)$ is open and contains $\varphi(x),$ so it contains some distinguished open set $\mathbb{D}(f)$ with $\varphi(x) \in \mathbb{D}(f).$ Then $V := \varphi^{-1}(\mathbb{D}(f))$ is an open neighbourhood of $x$ contained in $W,$ and $\varphi$ restricts to an isomorphism
-
-   $$
-   (V, \mathscr{O}_X|_V) \cong (\mathbb{D}(f), \mathscr{O}_{\operatorname{Spec} A}|_{\mathbb{D}(f)}) \cong (\operatorname{Spec} A_f, \mathscr{O}_{\operatorname{Spec} A_f})
-   $$
-
-   by [](#theorem-distinguished-open-sets-are-affine). So $V$ is an affine open subset with $x \in V \subseteq W.$
-
-2. $(U, \mathscr{O}_X|_U)$ is a locally ringed space by the [lemma on stalks](#lemma-stalks-of-open-subsets). By 1., every point of $U$ has an affine open neighbourhood $V \subseteq U,$ and $(\mathscr{O}_X|_U)|_V = \mathscr{O}_X|_V.$
-
+We know that $W$ is a locally ringed space. By [](#proposition-affine-open-sets-form-a-base), every point of $W$ has an affine open neighbourhood inside of $W.$
 :::
 
-:::definition
+This is a big advantage of schemes. If we cut an open piece out of an affine scheme, then the piece does not have to be affine, as we have seen with the plane. But if we cut an open piece out of a *scheme*, then we always get a scheme. We never fall out of our world.
 
-Let $X$ be a scheme and $U \subseteq X$ an open subset. The scheme $(U, \mathscr{O}_X|_U)$ is called an *open subscheme* of $X.$
-
+:::example{#example-removing-points title="Removing points and curves"}
+Let $X = \operatorname{Spec} k[x, y, z]$ be the three-dimensional space. If we remove the origin, then we get a scheme, and it is covered by *three* affine open sets, $\mathbb{D}(x),$ $\mathbb{D}(y)$ and $\mathbb{D}(z).$ If we remove the $z$-axis, where $x$ and $y$ are zero, then we need only the two sets $\mathbb{D}(x)$ and $\mathbb{D}(y).$
 :::
+
+## Points And Functions On A Scheme
+
+What can we do with a scheme? Everything that we can do close to one point! If we have a question about a point $x,$ then we choose an affine open neighbourhood $U \cong \operatorname{Spec} A.$ There, $x$ is a prime ideal $\mathfrak{p}$ of $A,$ and we can calculate with the ring $A.$
+
+But we have to be careful. There are many affine neighbourhoods of $x,$ and they belong to different rings. So the prime ideal $\mathfrak{p}$ depends on our choice. It is like an address on a map: another map gives another address for the same place. What does not depend on the choice?
+
+:::proposition{#proposition-stalks-of-a-scheme title="What does not depend on the choice"}
+Let $x$ be a point of a scheme $X,$ and let $U \cong \operatorname{Spec} A$ be an affine open neighbourhood in which $x$ is the prime ideal $\mathfrak{p}.$ Then
+
+$$
+\mathscr{O}_{X, x} \cong A_{\mathfrak{p}} \quad \text{and} \quad \kappa(x) \cong \kappa(\mathfrak{p}).
+$$
+
+So the rings $A_{\mathfrak{p}}$ and the fields $\kappa(\mathfrak{p})$ are the same for all affine neighbourhoods of $x,$ up to isomorphism.
+:::
+
+:::proof
+The stalk of $X$ at $x$ is the stalk of $U$ at $x,$ and this is $A_{\mathfrak{p}}$ by [](post:schemes-structure-sheaf#theorem-stalks-of-the-structure-sheaf). The residue field is the quotient by the maximal ideal. The left sides do not depend on $U.$
+:::
+
+So every function $f \in \mathscr{O}_X(W)$ has a value $f(x) \in \kappa(x)$ at every point $x \in W.$ By [](post:schemes-locally-ringed-spaces#proposition-where-a-function-is-not-zero), the set where $f$ is not zero is open. And because $\mathscr{O}_X$ is a sheaf, we can check equations on pieces.
+
+:::proposition{#proposition-functions-on-a-cover title="Functions on a cover"}
+Let $X$ be a scheme that is covered by the affine open sets $U_i \cong \operatorname{Spec} A_i$ with $i \in I.$ A function on $X$ is the same as a family of elements $f_i \in A_i$ that agree on all the sets $U_i \cap U_j.$
+:::
+
+:::proof
+We have $\mathscr{O}_X(U_i) \cong A_i$ by [](post:schemes-structure-sheaf#theorem-structure-sheaf). So the statement is just the two rules of a sheaf.
+:::
+
+This is how we calculate in practice. For the plane without the origin, a function was a pair of fractions, one from $k[x, y]_x$ and one from $k[x, y]_y,$ that agree on $\mathbb{D}(xy).$ We will do the same in a moment for a much stranger space.
+
+## Infinitely Many Points
+
+Here is an easy way to get a scheme that is not affine. We put many affine schemes next to each other, without gluing them at all.
+
+Let $k$ be a field, and let $X$ be a set with *infinitely* many points. Every subset of $X$ is open. On each point there is the field $k,$ and so a function on $X$ is an arbitrary choice of one element of $k$ for every point. Each single point is open and isomorphic to $\operatorname{Spec} k,$ and so $X$ is a scheme.
+
+But $X$ is not affine. The single points cover $X,$ and if we leave out only one of them, then the others do not cover $X$ any more. So finitely many are not enough. But for a spectrum, finitely many would always be enough, by [](post:schemes-structure-sheaf#corollary-finitely-many-are-enough).
+
+So an affine scheme can't be "too large". This is our first way to see that a scheme is not affine.
+
+## The Line With Two Origins
+
+The next example looks like a joke, but it is very useful. We take two copies of the line. Then we glue every point of the first line to the same point of the second line, *except for the origin*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theLineWithTwoOriginsStill.src} />
+  <img
+    src={theLineWithTwoOrigins.src}
+    alt="Two parallel lines with an origin on each of them. The lines move together and become one line, but the two origins stay two different points"
+    width="720"
+    height="304"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two lines are glued everywhere except for the origin.*
+
+What do we get? Almost everywhere it looks like one line. But there are two origins! They lie, so to speak, at the same place, but they are different points.
+
+Let us describe it precisely. Later we will learn how to glue in general, but here we can do it by hand.
+
+:::example{#example-line-with-two-origins title="The line with two origins"}
+**The points.** We take all points of the line $\operatorname{Spec} k[x],$ but instead of the origin $\langle x \rangle$ we take two points, $0_1$ and $0_2.$ So we have two copies of the line inside of this set $X\colon$
+
+$$
+\begin{aligned}
+L_1 &= X \setminus \{ 0_2 \}, \\
+L_2 &= X \setminus \{ 0_1 \}.
+\end{aligned}
+$$
+
+**The topology.** A set $W \subseteq X$ is open if $W \cap L_1$ is open in the line $L_1$ and $W \cap L_2$ is open in the line $L_2.$ In particular, $L_1$ and $L_2$ are open.
+
+**The functions.** A function on $W$ is a pair of a function on $W \cap L_1$ and a function on $W \cap L_2$ that agree on $W \cap L_1 \cap L_2.$
+
+The sets $L_1$ and $L_2$ cover $X,$ and both of them are isomorphic to $\operatorname{Spec} k[x].$ So $X$ is a scheme.
+:::
+
+Is it affine? Let us ask the functions.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoOriginsOneValueStill.src} />
+  <img
+    src={twoOriginsOneValue.src}
+    alt="A line with two origins, and above it the graph of a function that changes all the time. Above the two origins there is always only one value"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Every function has the same value at both origins.*
+
+A function on $X$ is a pair of polynomials, one on each line, that agree on the line without the origin. But two polynomials that are equal there are equal. So a function on $X$ is *one* polynomial, and it has the same value at both origins! No function on $X$ can tell the two origins apart. In an affine scheme, this is impossible.
+
+:::proposition{#proposition-functions-separate-points title="On an affine scheme, functions separate points"}
+Let $X$ be an affine scheme, and let $x \neq y$ be two points of $X.$ Then there is a function $f \in \mathscr{O}_X(X)$ that is zero at one of the two points, but not at the other one.
+:::
+
+:::proof
+Let $X = \operatorname{Spec} A.$ The two points are prime ideals $\mathfrak{p} \neq \mathfrak{q}$ of $A.$ So there is an $f \in A$ that lies in one of them, but not in the other one. This means that $f$ is zero at one of the points, but not at the other one.
+:::
+
+:::corollary{#corollary-two-origins-not-affine title="The line with two origins is not affine"}
+The line with two origins is a scheme, but it is not affine.
+:::
+
+:::proof
+Let $f$ be a function on $X.$ It is given by a polynomial $f_1$ on $L_1$ and a polynomial $f_2$ on $L_2$ with $f_1 = f_2$ in $k[x]_x.$ Since $k[x]$ is an integral domain, $f_1 = f_2$ in $k[x].$ So $f$ is zero at $0_1$ if and only if $f_1 \in \langle x \rangle,$ and this is the same as $f_2 \in \langle x \rangle,$ that is, $f$ is zero at $0_2.$ By [](#proposition-functions-separate-points), $X$ is not affine.
+:::
+
+Do we want such a strange space? It is a scheme, whether we like it or not. But it teaches us two things.
+
+- Gluing is powerful, and we have to be careful with it. The pieces are as nice as possible, and still the result can be strange.
+- There is a property that forbids such doubled points. It is called *separated*. We will meet it much later in this series, in a chapter about morphisms and families.
+
+Now we have seen three reasons why a scheme is not affine:
+
+| Scheme | Why it is not affine |
+|---|---|
+| the plane without the origin | its ring has one point *more* |
+| infinitely many points | it is too large, finitely many open sets are not enough |
+| the line with two origins | its functions can't separate two points |
+
+## Outlook
+
+We have defined schemes, and we have found the first ones. But most of them were open pieces of affine schemes, and only one was really *glued*. We have glued it by hand, and we had to say what the points, the topology and the functions are. This would be tiring for every new example.
+
+So next we learn how to glue in general: which pieces we need, how they have to fit together, and why the result is always a scheme. With this we can build the most important scheme of all those that are not affine, the *projective line*. It is also made of two lines, just like the line with two origins. But there we glue in a better way, and the result is beautiful.
+
+If you want to see now which properties a scheme can have, then you can go on with [](post:schemes-9).
+
+## Summary
+
+- A *scheme* is a locally ringed space in which every point has an open neighbourhood that is an affine scheme.
+- The affine open sets form a base of the topology. So every open subset of a scheme is again a scheme.
+- To study a point, we choose an affine neighbourhood $\operatorname{Spec} A.$ The ring $A$ and the prime ideal depend on the choice, but the stalk $\mathscr{O}_{X, x}$ and the residue field $\kappa(x)$ do not.
+- A function on a scheme is a family of functions on the affine pieces that agree where the pieces meet.
+- A scheme is not affine if finitely many sets of a cover are not enough, or if its functions can't separate two points.
+- The line with two origins is a scheme. Every function has the same value at both origins.
+
+## Exercises
+
+:::exercise
+Show that every open subset of the line $\operatorname{Spec} k[x]$ is affine. So the problem with the plane cannot happen on a line.
+:::
+
+:::exercise
+Remove the two points $(0, 0)$ and $(1, 0)$ from the plane $\operatorname{Spec} k[x, y].$ Find a cover of the rest by affine open sets.
+:::
+
+:::exercise
+Let $U$ be an open subset of the real line with its usual topology, and let $U \neq \varnothing.$ Find a cover of $U$ by open sets such that no finite number of them covers $U.$ So the real line with its continuous functions is not a scheme.
+:::
+
+:::exercise
+Let $X$ be a set with *finitely* many points in which every subset is open, with the field $k$ on every point. Show that $X$ is affine. What is its ring?
+:::
+
+:::exercise
+Let $X$ be a scheme with only one point. Show that $X$ is affine, and that its ring has exactly one prime ideal. Give three examples.
+:::
+
+:::exercise
+Let $X$ be the line with two origins. Describe the morphism $X \to X$ that exchanges the two origins and leaves all other points where they are. Which homomorphism does it give on the ring $k[x]$ of all functions? Compare this with [](post:schemes-6#theorem-morphisms-of-affine-schemes).
+:::
+
+:::exercise
+Take two copies of the space with the two points $\langle 0 \rangle$ and $\langle 5 \rangle$ from [](post:schemes-4#example-two-points-one-open), and glue them at the point $\langle 0 \rangle.$ The result has three points. What are its open sets, and what is the ring of all functions? Show that it is not affine.
+:::
+
+:::exercise
+Define the *plane with two origins* in the same way as the line with two origins. It is covered by two planes $P_1$ and $P_2.$ Show that $P_1 \cap P_2$ is not affine. So the intersection of two affine open sets does not have to be affine!
+:::
+
+:::exercise
+Let $X$ be a scheme, $f \in \mathscr{O}_X(X),$ and let $U \cong \operatorname{Spec} A$ be an affine open set. Let $g \in A$ be the restriction of $f$ to $U.$ Show that $\mathbb{D}(f) \cap U = \mathbb{D}(g).$ Use this to show that $\mathbb{D}(f)$ is affine if $X$ is affine.
+:::
+
+:::exercise
+Let $x$ be a point of a scheme $X.$ Show that the points of $\operatorname{Spec} \mathscr{O}_{X, x}$ are the same as the points of $X$ that lie in every neighbourhood of $x.$ Which points are these on the line with two origins for $x = 0_1?$
+:::
+
+## References
+
+- <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
+- <span id="gw20">[GW20]</span> U. Görtz and T. Wedhorn, *Algebraic Geometry I: Schemes*, 2nd ed., Springer Spektrum, 2020.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).
