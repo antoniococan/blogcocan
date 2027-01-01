@@ -1,0 +1,510 @@
+---
+title: "Schemes - 12"
+subtitle: "Graded Rings And Proj"
+author: "Antonio Cocan"
+pubDatetime: 2027-01-01T21:50:00+02:00
+modDatetime: 2027-01-01T21:50:00+02:00
+description: "One ring can describe the whole projective space, if we sort its elements by degree. We build the sister of Spec, and we find out why the origin has to go."
+tags:
+  - mathematics
+  - algebraic-geometry
+featured: false
+draft: false
+---
+
+import shelvesForTheDegrees from "./schemes-proj-figures/shelves-for-the-degrees-moving.svg";
+import shelvesForTheDegreesStill from "./schemes-proj-figures/shelves-for-the-degrees.svg";
+import whichShapesStayTheSame from "./schemes-proj-figures/which-shapes-stay-the-same-moving.svg";
+import whichShapesStayTheSameStill from "./schemes-proj-figures/which-shapes-stay-the-same.svg";
+import onlyTheLinesAreLeft from "./schemes-proj-figures/only-the-lines-are-left-moving.svg";
+import onlyTheLinesAreLeftStill from "./schemes-proj-figures/only-the-lines-are-left.svg";
+import theFractionStaysTheSame from "./schemes-proj-figures/the-fraction-stays-the-same-moving.svg";
+import theFractionStaysTheSameStill from "./schemes-proj-figures/the-fraction-stays-the-same.svg";
+import slopesAndPointsOfACircle from "./schemes-proj-figures/slopes-and-points-of-a-circle-moving.svg";
+import slopesAndPointsOfACircleStill from "./schemes-proj-figures/slopes-and-points-of-a-circle.svg";
+import everySecondShelf from "./schemes-proj-figures/every-second-shelf-moving.svg";
+import everySecondShelfStill from "./schemes-proj-figures/every-second-shelf.svg";
+
+## Introduction
+
+In [](post:schemes-projective-space) we built the projective space from several pieces, one for each screen. This works, but it is a bit like a jigsaw puzzle: every time we want to say something about the whole space, we have to talk about all the pieces.
+
+For affine schemes it is much easier. There, one single ring knows everything. Can one ring also describe the projective space? The ring of its functions can't do it, because there are only constants. But while we glued, another ring was there all the time: the ring of polynomials $k[x_0, \ldots, x_n].$ Its elements are not functions on the projective space, but they know all its equations.
+
+In this post we learn how to make a space out of such a ring. The construction is called *Proj*, and it is the sister of *Spec*.
+
+- We sort polynomials by their degree. This is all that a *graded ring* is.
+- We find out which ideals belong to shapes that are made of lines through the origin.
+- We take the spectrum of $k[x, y]$ and throw away some points, until only the projective line is left.
+- We find the functions. They are fractions in which the degrees cancel.
+- We show that *Proj* gives the same space as gluing.
+- At the end there is a surprise: two different graded rings can give the same space.
+
+If you get lost, then go back to the picture from the last post: *a point is a line through the origin*. Every rule in this post comes from it.
+
+This post goes with Section 4.5 of [[Vak25]](#vak25).
+
+## Shelves For The Degrees
+
+Let us take a polynomial, for example $5 + x - 2y + 3xy + y^2 + x^3.$ It is a mixture of terms with different degrees. Let us sort them.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={shelvesForTheDegreesStill.src} />
+  <img
+    src={shelvesForTheDegrees.src}
+    alt="Five shelves with the numbers 0 to 4. The terms of a polynomial appear one after another on the shelves: 5 on shelf 0, x and -2y on shelf 1, 3xy and y squared on shelf 2, and x cubed on shelf 3"
+    width="720"
+    height="360"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A polynomial is sorted by degree.*
+
+We have a shelf for every degree. On the shelf $0$ there are the constants, on the shelf $1$ there are $x$ and $y$ and their combinations such as $x - 2y,$ on the shelf $2$ there are $x^2,$ $xy$ and $y^2,$ and so on. Every polynomial can be sorted in exactly one way. And if we multiply something from the shelf $2$ by something from the shelf $3,$ then the product lies on the shelf $5.$
+
+This is a graded ring!
+
+:::definition{#definition-graded-ring title="Graded ring"}
+A *graded ring* is a ring $S$ together with subsets $S_0, S_1, S_2, \ldots$ such that
+
+1. every $S_d$ contains $0,$ and it contains $a + b$ and $-a$ for all $a, b \in S_d,$
+2. every element of $S$ can be written in exactly one way as a finite sum $a_0 + a_1 + \ldots + a_m$ with $a_d \in S_d,$
+3. if $a \in S_d$ and $b \in S_e,$ then $ab \in S_{d + e}.$
+
+The elements of $S_d$ are called *homogeneous of degree* $d.$ The elements $a_d$ in the second rule are called the *homogeneous parts* of the element.
+:::
+
+So nothing is new in the ring itself. We only remember one more thing, the shelves.
+
+:::examples{#examples-graded-rings title="Graded rings"}
+1. The ring $k[x_0, \ldots, x_n],$ sorted by the degree. Here $S_0 = k.$ This is the example that you should always have in mind.
+
+2. The ring $k[x, y, z]/\langle x^2 + y^2 - z^2 \rangle.$ The equation only says that some things on the shelf $2$ are equal. So we can still sort.
+
+3. The ring $k[x, y]/\langle y - x^2 \rangle$ can *not* be sorted in this way. Here $y = x^2.$ Does this element belong on the shelf $1$ or on the shelf $2?$
+:::
+
+What do the shelves mean in geometry? In the last post we saw it: if we multiply all coordinates by $t,$ then an element of degree $d$ is multiplied by $t^d.$ So the degree tells us what happens if we *stretch* the plane from the origin.
+
+## Shapes Made Of Lines
+
+We want to do geometry with lines through the origin. So we should look only at shapes that consist of such lines. How can we recognize them?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whichShapesStayTheSameStill.src} />
+  <img
+    src={whichShapesStayTheSame.src}
+    alt="A plane that is stretched from the origin. Two golden lines through the origin do not change, but a brown parabola becomes wider and narrower"
+    width="720"
+    height="344"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The plane is stretched from the origin.*
+
+If we stretch the plane, then every point moves along its line through the origin. So a shape that consists of whole lines does not change at all. This is so for $y^2 = x^2,$ because these are the two lines $y = x$ and $y = -x.$ But the parabola $y = x^2$ changes. Its points move away, and it becomes another parabola.
+
+In the equations, we can see the difference immediately: $y^2 - x^2$ is homogeneous, and $y - x^2$ is not.
+
+:::definition{#definition-homogeneous-ideal title="Homogeneous ideal"}
+An ideal $\mathfrak{a}$ of a graded ring $S$ is called *homogeneous* if it contains, together with every element, also all its homogeneous parts.
+:::
+
+:::lemma{#lemma-homogeneous-ideals title="Homogeneous ideals"}
+Let $\mathfrak{a}$ be an ideal of a graded ring $S.$
+
+1. The ideal $\mathfrak{a}$ is homogeneous if and only if it is generated by homogeneous elements.
+2. Let $\mathfrak{a}$ be homogeneous with $\mathfrak{a} \neq S.$ If $ab \in \mathfrak{a}$ implies $a \in \mathfrak{a}$ or $b \in \mathfrak{a}$ for all *homogeneous* elements $a$ and $b,$ then $\mathfrak{a}$ is a prime ideal.
+:::
+
+:::proof
+1. $(\Rightarrow)$ The homogeneous parts of all elements of $\mathfrak{a}$ lie in $\mathfrak{a},$ and they generate it.
+
+   $(\Leftarrow)$ Let $\mathfrak{a}$ be generated by homogeneous elements $g_i.$ An element of $\mathfrak{a}$ is a sum of products $c_i g_i.$ If we sort the elements $c_i,$ then every homogeneous part of the sum is again a sum of multiples of the $g_i.$
+
+2. We prove the contrapositive of the rule for prime ideals. Let $a, b \in S$ with $a \notin \mathfrak{a}$ and $b \notin \mathfrak{a}.$ Let $a_d$ be the homogeneous part of $a$ with the largest degree that is not in $\mathfrak{a},$ and let $b_e$ be the same for $b.$ If we remove from $a$ and $b$ the parts of higher degree, then $ab$ changes only by an element of $\mathfrak{a}.$ After that, the part of $ab$ of degree $d + e$ is $a_d b_e,$ and this is not in $\mathfrak{a}$ by the assumption. Since $\mathfrak{a}$ is homogeneous, $ab \notin \mathfrak{a}.$
+:::
+
+For example, $\langle y^2 - x^2 \rangle$ and $\langle x, y \rangle$ are homogeneous ideals, and $\langle y - x^2 \rangle$ and $\langle x - 1, y - 2 \rangle$ are not.
+
+## Two Filters
+
+Now let us find the projective line inside of something that we know. Its points are the lines through the origin in the plane. And what are the points of $\operatorname{Spec} k[x, y]?$ Ordinary points, curves, and the whole plane. The lines through the origin are also curves. So they are already there! We only have to throw away everything else.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onlyTheLinesAreLeftStill.src} />
+  <img
+    src={onlyTheLinesAreLeft.src}
+    alt="A plane with points, curves and golden lines through the origin. First all of them are there. Then only the lines and the origin are left, and at the end the origin is taken out as well"
+    width="720"
+    height="340"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. From $\operatorname{Spec} k[x, y]$ to the projective line.*
+
+**The first filter.** We keep only the *homogeneous* prime ideals. Let $k$ be algebraically closed. Then by [](post:schemes-1#theorem-points-of-the-plane) we know all prime ideals, and we can go through the list.
+
+| Prime ideal | Shape | Homogeneous? |
+|---|---|---|
+| $\langle x - a, y - b \rangle$ | an ordinary point | only if $a = b = 0$ |
+| $\langle f \rangle$ | a curve | only if it is a line through the origin |
+| $\langle 0 \rangle$ | the whole plane | yes |
+
+Why are there only lines in the second row? A homogeneous polynomial in two variables is always a product of factors $bx - ay.$ So if it is irreducible, then it is one such factor, and its zeros are the line $(a : b).$
+
+After the first filter, three kinds of points are left:
+
+- the lines through the origin. These are the points that we want,
+- the whole plane, $\langle 0 \rangle.$ This will be the generic point of the projective line,
+- and the origin, $\langle x, y \rangle.$
+
+**The second filter.** The origin is one point too many! We have already said in the last post that the origin is *not* a point of the projective space, because it does not belong to a single line. So we throw it away, too.
+
+Now exactly the projective line is left. In every graded ring, we can do the same. The ideal of the origin consists of everything that is not on the shelf $0.$
+
+:::definition{#definition-proj title="Proj"}
+Let $S$ be a graded ring. The ideal
+
+$$
+S_+ = \{ a \in S : a_0 = 0 \}
+$$
+
+of all elements without a part of degree $0$ is called the *irrelevant ideal*. The set $\operatorname{Proj} S$ consists of all homogeneous prime ideals $\mathfrak{p}$ of $S$ with $S_+ \not\subseteq \mathfrak{p}.$
+:::
+
+In most books, the condition $S_+ \not\subseteq \mathfrak{p}$ appears without a reason, and it looks strange. Now you know what it means: *the origin is not a line*.
+
+The topology comes from $\operatorname{Spec} S.$ A subset of $\operatorname{Proj} S$ is closed if it consists of the zeros of a homogeneous ideal. For a homogeneous element $f$ we write
+
+$$
+\mathbb{D}_+(f) = \{ \mathfrak{p} \in \operatorname{Proj} S : f \notin \mathfrak{p} \}
+$$
+
+for the open set where $f$ is not zero. The small $+$ only reminds us that we are in $\operatorname{Proj}$ and not in $\operatorname{Spec}.$
+
+## Fractions In Which The Degrees Cancel
+
+Now we need the functions. We know that a homogeneous element is not a function. If a point moves along its line, then the value changes. But look at a *fraction*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theFractionStaysTheSameStill.src} />
+  <img
+    src={theFractionStaysTheSame.src}
+    alt="A point moves on a line through the origin. Its coordinates x and y change all the time, but the fraction y/x is always 0.5"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The coordinates change, but their ratio does not.*
+
+When the point moves, both $x$ and $y$ change. But they change by the same factor, and in the fraction $\frac{y}{x}$ this factor cancels. So $\frac{y}{x}$ has the same value everywhere on the line. It is a function on the projective line, at least where $x$ is not zero. Of course, this is the slope!
+
+In general, we need the same degree in the numerator and in the denominator. Then the fraction has "degree $0$".
+
+:::definition{#definition-degree-zero-fractions title="Fractions of degree zero"}
+Let $S$ be a graded ring, and let $f \in S$ be homogeneous of degree $e \geq 1.$ The ring $S_{(f)}$ consists of all fractions
+
+$$
+\frac{a}{f^n} \in S_f
+$$
+
+for which $a$ is homogeneous of degree $ne.$
+:::
+
+Please look at the brackets. In $S_f$ we allow all fractions with the denominators $f^n,$ and in $S_{(f)}$ only those in which the degrees cancel. Sums and products of such fractions are again of this kind, and so $S_{(f)}$ is a ring.
+
+:::example{#example-two-rings title="The two pieces of the projective line"}
+Let $S = k[x, y].$
+
+- The fractions of degree $0$ with a power of $x$ in the denominator are $\frac{a}{x^n},$ where $a$ is homogeneous of degree $n.$ For example,
+
+  $$
+  \frac{y^2 + 3xy}{x^2} = \Bigl( \frac{y}{x} \Bigr)^2 + 3 \cdot \frac{y}{x}.
+  $$
+
+  So $S_{(x)} = k[\frac{y}{x}].$
+
+- In the same way, $S_{(y)} = k[\frac{x}{y}].$
+
+These are exactly the two rings from which we have glued the projective line!
+:::
+
+## Proj Is A Scheme
+
+So here is what we expect: on the open set $\mathbb{D}_+(f)$ the functions are the fractions in $S_{(f)},$ and $\mathbb{D}_+(f)$ looks like $\operatorname{Spec} S_{(f)}.$ For this we have to compare homogeneous prime ideals of $S$ with *ordinary* prime ideals of $S_{(f)}.$
+
+:::proposition{#proposition-points-of-a-piece title="The points of one piece"}
+Let $f \in S$ be homogeneous of degree $e \geq 1.$ There is a homeomorphism
+
+$$
+\mathbb{D}_+(f) \to \operatorname{Spec} S_{(f)}
+$$
+
+that sends $\mathfrak{p}$ to the set of all fractions $\frac{a}{f^n} \in S_{(f)}$ with $a \in \mathfrak{p}.$ If $g$ is homogeneous of degree $d,$ then $\mathbb{D}_+(f) \cap \mathbb{D}_+(g)$ goes to $\mathbb{D}(h)$ with
+
+$$
+h = \frac{g^e}{f^d} \in S_{(f)}.
+$$
+:::
+
+:::proof
+**The map.** Let $\mathfrak{p} \in \mathbb{D}_+(f).$ By [](post:schemes-3#proposition-correspondence-theorem-for-localizations), the fractions $\frac{a}{f^n}$ with $a \in \mathfrak{p}$ form a prime ideal of $S_f,$ and $\frac{a}{f^n}$ lies in it if and only if $a \in \mathfrak{p}.$ Its preimage in $S_{(f)}$ is a prime ideal $\mathfrak{q}.$
+
+**The way back.** Let $\mathfrak{q}$ be a prime ideal of $S_{(f)}.$ If $\mathfrak{q}$ comes from $\mathfrak{p},$ then for a homogeneous $a$ of degree $d$ we have
+
+$$
+a \in \mathfrak{p} \iff \frac{a^e}{f^d} \in \mathfrak{q}.
+$$
+
+So $\mathfrak{p}$ is determined by $\mathfrak{q},$ because a homogeneous ideal is determined by its homogeneous elements. Hence the map is injective. To show that it is surjective, we take this formula as a definition. Let $\mathfrak{p}_d$ be the set of all $a \in S_d$ with $\frac{a^e}{f^d} \in \mathfrak{q},$ and let $\mathfrak{p}$ be the set of all sums of such elements.
+
+- *Sums.* Let $a, b \in \mathfrak{p}_d.$ In $(a + b)^{2e},$ every term contains $a^e$ or $b^e.$ So
+
+  $$
+  \Bigl( \frac{(a + b)^e}{f^d} \Bigr)^2 = \frac{(a + b)^{2e}}{f^{2d}} \in \mathfrak{q}.
+  $$
+
+  Since $\mathfrak{q}$ is prime, $a + b \in \mathfrak{p}_d.$
+- *Multiples.* For $a \in \mathfrak{p}_d$ and $c \in S_m$ we have $\frac{(ca)^e}{f^{m + d}} = \frac{c^e}{f^m} \cdot \frac{a^e}{f^d} \in \mathfrak{q}.$ So $\mathfrak{p}$ is a homogeneous ideal.
+- *Prime.* We have $\frac{f^e}{f^e} = 1 \notin \mathfrak{q},$ and so $f \notin \mathfrak{p}.$ If $a \in S_d$ and $b \in S_m$ with $ab \in \mathfrak{p},$ then $\frac{a^e}{f^d} \cdot \frac{b^e}{f^m} \in \mathfrak{q},$ and so one of the two factors lies in $\mathfrak{q}.$ By [](#lemma-homogeneous-ideals), $\mathfrak{p}$ is prime.
+
+Since $f \in S_+$ and $f \notin \mathfrak{p},$ we have $\mathfrak{p} \in \mathbb{D}_+(f).$ For $\frac{a}{f^n} \in S_{(f)},$ the element $a$ has the degree $ne,$ and $\frac{a^e}{f^{ne}} = (\frac{a}{f^n})^e.$ So $a \in \mathfrak{p}$ if and only if $\frac{a}{f^n} \in \mathfrak{q},$ and $\mathfrak{p}$ goes to $\mathfrak{q}.$
+
+**The topology.** The formula above says that $g \notin \mathfrak{p}$ if and only if $h \notin \mathfrak{q}.$ This is the last statement. The sets $\mathbb{D}_+(f) \cap \mathbb{D}_+(g)$ form a base of $\mathbb{D}_+(f),$ and they go to open sets. On the other hand, every $\mathbb{D}(\frac{a}{f^n})$ comes from $\mathbb{D}_+(f) \cap \mathbb{D}_+(a).$ So the map is a homeomorphism.
+:::
+
+Also the rings fit together.
+
+:::lemma{#lemma-rings-of-smaller-pieces title="Smaller pieces"}
+Let $f$ and $g$ be homogeneous of the degrees $e, d \geq 1,$ and let $h = \frac{g^e}{f^d}.$ Then $\mathbb{D}_+(f) \cap \mathbb{D}_+(g) = \mathbb{D}_+(fg),$ and
+
+$$
+S_{(fg)} \cong (S_{(f)})_h.
+$$
+:::
+
+:::proof
+The first statement holds because we look at prime ideals. Every fraction in $S_{(f)}$ is also a fraction in $S_{(fg)},$ because $\frac{a}{f^n} = \frac{ag^n}{(fg)^n}.$ There, $h$ is a unit with the inverse $\frac{f^d}{g^e}.$ So we get a homomorphism $(S_{(f)})_h \to S_{(fg)}.$
+
+*Surjective.* Let $\frac{a}{(fg)^n} \in S_{(fg)}.$ Then
+
+$$
+\frac{a}{(fg)^n} = \frac{a g^{n(e - 1)}}{f^n g^{ne}} = \frac{a g^{n(e - 1)}}{f^{n + nd}} \cdot \frac{1}{h^n},
+$$
+
+and the first factor has the degree $0.$
+
+*Injective.* Let $\frac{b}{f^m} \in S_{(f)}$ become $0$ in $S_{(fg)}.$ Then $(fg)^l b = 0$ for some $l.$ So $h^l \cdot \frac{b}{f^m} = 0$ in $S_{(f)},$ and $\frac{b}{f^m}$ is already $0$ in $(S_{(f)})_h.$
+:::
+
+:::theorem{#theorem-proj-is-a-scheme title="Proj is a scheme"}
+Let $S$ be a graded ring. There is a sheaf of rings on $\operatorname{Proj} S$ with
+
+$$
+\mathscr{O}(\mathbb{D}_+(f)) = S_{(f)}
+$$
+
+for all homogeneous $f$ of degree at least $1.$ With this sheaf, $\operatorname{Proj} S$ is a scheme, and every $\mathbb{D}_+(f)$ is isomorphic to $\operatorname{Spec} S_{(f)}.$
+:::
+
+:::proof
+**A base.** Every $\mathfrak{p} \in \operatorname{Proj} S$ misses some element of $S_+,$ and so it misses a homogeneous $f$ of degree at least $1.$ If $\mathfrak{p}$ lies in $\mathbb{D}_+(g)$ for a homogeneous $g,$ then it also lies in $\mathbb{D}_+(fg) \subseteq \mathbb{D}_+(g).$ So the sets $\mathbb{D}_+(f)$ with $f$ of degree at least $1$ form a base, and the intersection of two of them is again one of them.
+
+**The sheaf.** Let $\mathbb{D}_+(g) \subseteq \mathbb{D}_+(f).$ Then $\mathbb{D}_+(g) = \mathbb{D}_+(fg).$ By [](#proposition-points-of-a-piece), the element $\frac{f^d}{g^e}$ of $S_{(g)}$ is not zero at any point, where $d$ and $e$ are the degrees of $g$ and $f.$ So it is a unit, and we may divide by $f$ in $S_g.$ Hence $S_{(f)} \to S_{(g)}$ is defined, and a fraction does not change when we restrict it. In particular, $S_{(g)} = S_{(fg)},$ and the ring depends only on the set.
+
+By [](#proposition-points-of-a-piece) and [](#lemma-rings-of-smaller-pieces), the distinguished sets inside of $\mathbb{D}_+(f),$ with their rings, are the same as the distinguished sets of $\operatorname{Spec} S_{(f)}$ with the rings of its structure sheaf. For these, the two rules of a sheaf hold by [](post:schemes-structure-sheaf#theorem-structure-sheaf). So we have a sheaf on a base, and by [](post:schemes-5#theorem-sheaf-on-a-base) we get a sheaf on $\operatorname{Proj} S.$
+
+**A scheme.** The same comparison shows that $\mathbb{D}_+(f)$ is isomorphic to $\operatorname{Spec} S_{(f)}.$ These sets cover $\operatorname{Proj} S.$
+:::
+
+Let us put the two sisters next to each other.
+
+| | $\operatorname{Spec} A$ | $\operatorname{Proj} S$ |
+|---|---|---|
+| We start with | a ring | a graded ring |
+| The points are | all prime ideals | the homogeneous ones, without the origin |
+| An open piece | $\mathbb{D}(f)$ | $\mathbb{D}_+(f)$ for homogeneous $f$ |
+| The functions on it | $A_f$ | $S_{(f)},$ the degrees have to cancel |
+| The elements of the ring are | functions | not functions, but they have zeros |
+| The result is | always affine | usually not affine |
+
+## It Is The Same Space
+
+Did we really find the old projective space? Yes, and now the proof is short.
+
+:::theorem{#theorem-proj-and-gluing title="Proj and gluing give the same"}
+Let $k$ be a field and $S = k[x_0, \ldots, x_n].$ Then
+
+$$
+\operatorname{Proj} S \cong \mathbb{P}^n_k.
+$$
+:::
+
+:::proof
+A homogeneous prime ideal that contains all variables $x_0, \ldots, x_n$ contains $S_+.$ So the sets $\mathbb{D}_+(x_i)$ cover $\operatorname{Proj} S.$ The functions on $\mathbb{D}_+(x_i)$ are the fractions $\frac{a}{x_i^m}$ with $a$ homogeneous of degree $m.$ If $a = x_0^{e_0} \cdots x_n^{e_n}$ with $e_0 + \ldots + e_n = m,$ then
+
+$$
+\frac{a}{x_i^m} = \Bigl( \frac{x_0}{x_i} \Bigr)^{e_0} \cdots \Bigl( \frac{x_n}{x_i} \Bigr)^{e_n}.
+$$
+
+So $S_{(x_i)}$ is the ring $A_i$ from [](post:schemes-projective-space#definition-projective-space). On $\mathbb{D}_+(x_i) \cap \mathbb{D}_+(x_j)$ both rings become $S_{(x_i x_j)},$ and a fraction does not change. So the pieces are glued in the same way as in the last post.
+:::
+
+So we have *one* space and two ways to describe it. With the gluing, we see that it is made of simple pieces. With *Proj*, we can speak about all of it at once. Use the one that is easier for your question!
+
+**Equations.** With *Proj*, curves in the projective plane are very easy. Let $F$ be a homogeneous polynomial. In the last post we defined $\mathbb{V}(F)$ by gluing the zeros on all screens. Now it is just one line:
+
+$$
+\mathbb{V}(F) = \operatorname{Proj} k[x_0, \ldots, x_n]/\langle F \rangle.
+$$
+
+On the piece $\mathbb{D}_+(x_i),$ we get the ring $A_i/\langle \frac{F}{x_i^d} \rangle,$ as before. It also works for several equations.
+
+:::definition{#definition-projective-scheme title="Projective scheme"}
+A *projective scheme* over a field $k$ is a scheme that is isomorphic to
+
+$$
+\operatorname{Proj} k[x_0, \ldots, x_n]/\mathfrak{a}
+$$
+
+for some $n$ and some homogeneous ideal $\mathfrak{a}.$
+:::
+
+So affine schemes are given by equations, and projective schemes are given by *homogeneous* equations. Most of the curves and surfaces that one meets in algebraic geometry are of one of these two kinds, or open parts of them.
+
+## The Surprise
+
+An affine scheme knows its ring: if $\operatorname{Spec} A \cong \operatorname{Spec} B,$ then $A \cong B.$ Is this also true for *Proj*? Let us look at a circle.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={slopesAndPointsOfACircleStill.src} />
+  <img
+    src={slopesAndPointsOfACircle.src}
+    alt="A line turns around a black point of a circle. It meets the circle in one more, golden point, and it meets a vertical line in a brown point that shows the slope"
+    width="720"
+    height="346"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Every slope belongs to one point of the circle.*
+
+We fix one point of the circle, the black one, and we draw all lines through it. Each line meets the circle at exactly one more point. So for every slope we get one point of the circle, and for every point of the circle we get one slope. (For the black point itself, we take the tangent.) But all slopes together are a projective line!
+
+So a circle is the same as a projective line. In algebra, it is easiest to see for the conic $uw = v^2.$
+
+:::theorem{#theorem-conic title="A conic is a projective line"}
+Let $k$ be a field. Then
+
+$$
+\operatorname{Proj} k[u, v, w]/\langle uw - v^2 \rangle \cong \mathbb{P}^1_k.
+$$
+
+With homogeneous coordinates, the isomorphism sends $(s : t)$ to $(s^2 : st : t^2).$
+:::
+
+:::proof
+Let $S = k[u, v, w]/\langle uw - v^2 \rangle.$ If a homogeneous prime ideal contains $u$ and $w,$ then it contains $v^2 = uw,$ and so it contains $v$ and the whole $S_+.$ Therefore $\mathbb{D}_+(u)$ and $\mathbb{D}_+(w)$ cover $\operatorname{Proj} S.$
+
+On $\mathbb{D}_+(u)$ the equation becomes $\frac{w}{u} = (\frac{v}{u})^2.$ So we don't need the variable $\frac{w}{u},$ and
+
+$$
+S_{(u)} = k \Bigl[ \frac{v}{u} \Bigr].
+$$
+
+In the same way, $S_{(w)} = k[\frac{v}{w}].$ So we have two lines. How are they glued? On the common part we have
+
+$$
+\frac{v}{u} \cdot \frac{v}{w} = \frac{v^2}{uw} = 1.
+$$
+
+So one coordinate is $1$ over the other. Since $w = \frac{v^2}{u},$ the common part is the set where $\frac{v}{u}$ is not zero. This is exactly the rule for the projective line.
+
+For $u = s^2,$ $v = st$ and $w = t^2$ we have $\frac{v}{u} = \frac{t}{s}$ and $\frac{v}{w} = \frac{s}{t}.$ So the isomorphism is given by this formula.
+:::
+
+But the two graded rings are really different. On the shelf $1$ of $k[s, t]$ there are two variables, and on the shelf $1$ of the other ring there are three. What is going on?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={everySecondShelfStill.src} />
+  <img
+    src={everySecondShelf.src}
+    alt="Shelves with the products of s and t, sorted by degree. Then the shelves 1 and 3 become empty, and only the shelves 0, 2 and 4 are left"
+    width="720"
+    height="360"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The ring of the conic is every second shelf of $k[s, t].$*
+
+The elements $s^2,$ $st$ and $t^2$ all lie on the shelf $2$ of $k[s, t].$ The polynomials in them fill exactly the shelves $0, 2, 4, 6, \ldots$ So the ring of the conic is the ring $k[s, t],$ in which we have thrown away every second shelf! And *Proj* does not notice it. It only needs fractions in which the degrees cancel, and $\frac{t}{s}$ can also be written as $\frac{st}{s^2}.$
+
+So the graded ring knows *more* than the scheme. What does it know? As schemes, the conic and the projective line are the same. But the conic lies in a *plane*, and its points have three coordinates. So the graded ring remembers how the scheme is placed in a projective space. Later this extra information gets its own name, a *line bundle*.
+
+## Outlook
+
+Now we have a large collection of schemes: affine schemes, open parts of them, the line with two origins, the projective spaces, and everything that is given by homogeneous equations. It is time to ask how we can describe and compare them. Does a scheme consist of one piece or of several? Are there nilpotent functions? What is its dimension? We begin with the questions that only need the topology, in [](post:schemes-9).
+
+## Summary
+
+- A *graded ring* is a ring whose elements are sorted by degree. If we multiply, then the degrees are added.
+- Homogeneous ideals belong to shapes that are made of lines through the origin.
+- The points of $\operatorname{Proj} S$ are the homogeneous prime ideals that do not contain $S_+.$ The last condition says that the origin is not a point.
+- The functions on $\mathbb{D}_+(f)$ are the fractions in $S_{(f)},$ in which the degrees cancel. So $\mathbb{D}_+(f) \cong \operatorname{Spec} S_{(f)},$ and $\operatorname{Proj} S$ is a scheme.
+- We have $\operatorname{Proj} k[x_0, \ldots, x_n] \cong \mathbb{P}^n_k.$ A homogeneous ideal gives a *projective scheme*.
+- Different graded rings can give the same scheme. The conic $uw = v^2$ is isomorphic to the projective line.
+
+## Exercises
+
+:::exercise
+Sort the polynomial $(1 + x)(x + y^2)$ by degree. Which of the ideals $\langle x^2, y \rangle,$ $\langle x + y^2 \rangle,$ $\langle x + y^2, y^2 \rangle$ and $\langle x^2 - 1 \rangle$ of $k[x, y]$ are homogeneous?
+:::
+
+:::exercise
+Let $S$ be a graded ring. Show that $1 \in S_0,$ and that $S_0$ is a ring. Show that $S_+$ is a prime ideal if and only if $S_0$ is an integral domain.
+:::
+
+:::exercise
+Let $A$ be a ring and $S = A[x]$ with the usual degree. Show that $\operatorname{Proj} S \cong \operatorname{Spec} A.$ So with one variable we get nothing new. What does this mean for lines through the origin?
+:::
+
+:::exercise
+Let $S$ be a graded ring in which every element of $S_+$ is nilpotent. Show that $\operatorname{Proj} S = \varnothing.$ Give an example with $S_+ \neq \langle 0 \rangle.$
+:::
+
+:::exercise
+Find the rings $S_{(x)},$ $S_{(y)}$ and $S_{(z)}$ for $S = k[x, y, z]/\langle y^2 z - x^3 - xz^2 \rangle.$ Which of them belongs to the curve $y^2 = x^3 + x?$ Which points are not on this piece?
+:::
+
+:::exercise
+Let $S = k[x, y]$ and $f = xy.$ Show that $S_{(xy)} = k[\frac{x}{y}, \frac{y}{x}].$ Which open set of the projective line is this?
+:::
+
+:::exercise
+Find all homogeneous prime ideals of $\mathbb{R}[x, y].$ Which points of $\mathbb{P}^1_{\mathbb{R}}$ do not belong to lines with real coordinates?
+:::
+
+:::exercise
+We know that $(s : t) \mapsto (s^2 : st : t^2)$ gives a conic. Find three homogeneous equations of degree $2$ for the image of $(s : t) \mapsto (s^3 : s^2 t : s t^2 : t^3)$ in $\mathbb{P}^3_k.$ Which shelves of $k[s, t]$ do we use here?
+:::
+
+:::exercise
+The inclusion $k[x, y] \to k[x, y, z]$ is a homomorphism of graded rings. Show that it does *not* give a map from the whole projective plane to the projective line. At which point does it fail, and why? (Hint: which line through the origin has $x = y = 0?$) Describe the map on the rest of the plane with a picture.
+:::
+
+:::exercise
+Use the lines through the point $(-1, 0)$ of the circle $x^2 + y^2 = 1$ to find a formula for all points with rational coordinates. Find five solutions of $a^2 + b^2 = c^2$ with whole numbers in this way.
+:::
+
+## References
+
+- <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
+- <span id="gw20">[GW20]</span> U. Görtz and T. Wedhorn, *Algebraic Geometry I: Schemes*, 2nd ed., Springer Spektrum, 2020.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).
