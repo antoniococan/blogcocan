@@ -21,20 +21,35 @@ const customNames: Record<string, string> = {
   cpp: "C++",
   "cpp-programming": "C++ Programming",
   "geometers-laboratory": "The Geometer’s Laboratory",
-  "intro-algebraic-geometry": "Introduction to Algebraic Geometry",
+  "intro-algebraic-geometry": "Classical Algebraic Geometry",
   opengl: "OpenGL",
   phd: "PhD",
 };
 
-/** A second line below the name of a series, by the name of the series. */
+/**
+ * A second line below the name of a series, by the name of the series. Every
+ * series has one, so please add a line here for a new series.
+ */
 export const seriesSubtitles: Record<string, string> = {
+  "Abstract Algebra": "Symmetry, and the Rules of Calculating",
+  "Algebraic Topology": "Counting Holes",
+  "Classical Algebraic Geometry": "From Equations to Shapes",
+  "Commutative Algebra": "Rings and Their Ideals",
+  Foundations: "Sets and Maps",
+  "Linear Algebra": "Vectors, Maps and Matrices",
+  Schemes: "Modern Algebraic Geometry",
+  "Sheaves And Cohomology": "Modern Algebraic Geometry, Continued",
+  "Smooth Manifolds": "Calculus on Curved Spaces",
+  "The Geometer’s Laboratory": "Algebraic Geometry by Computer",
+  Topology: "Shapes Without Distances",
   "Classical Mechanics": "How Things Move",
   Electromagnetism: "Charges, Magnets and Light",
   "Special Relativity": "Space and Time Together",
   "General Relativity": "Gravity Is Curvature",
-  "Sheaves And Cohomology": "Schemes, Continued",
-  "The Geometer’s Laboratory":
-    "Algebraic Geometry With Computer Algebra Systems",
+  "What Waves Reveal": "Looking Inside a Material",
+  "C++ Programming": "From the First Line to Real Programs",
+  "Game Programming": "Making Worlds to Play In",
+  "Vulkan Engine": "From an Empty Screen to a World",
 };
 
 export function formatTopicName(segment: string): string {
