@@ -1,0 +1,482 @@
+---
+title: "Schemes - 6"
+subtitle: "Locally Ringed Spaces"
+author: "Antonio Cocan"
+pubDatetime: 2027-01-01T19:10:00+02:00
+modDatetime: 2027-01-01T19:10:00+02:00
+description: "Points go forward and functions come back. What if they tell two different stories? We find out what the word local means, and why geometry needs it."
+tags:
+  - mathematics
+  - algebraic-geometry
+featured: false
+draft: false
+---
+
+import pullAFunctionBack from "./schemes-locally-ringed-spaces-figures/pull-a-function-back-moving.svg";
+import pullAFunctionBackStill from "./schemes-locally-ringed-spaces-figures/pull-a-function-back.svg";
+import pointsForwardFunctionsBack from "./schemes-locally-ringed-spaces-figures/points-forward-functions-back-moving.svg";
+import pointsForwardFunctionsBackStill from "./schemes-locally-ringed-spaces-figures/points-forward-functions-back.svg";
+import zeroOrWeCanDivide from "./schemes-locally-ringed-spaces-figures/zero-or-we-can-divide-moving.svg";
+import zeroOrWeCanDivideStill from "./schemes-locally-ringed-spaces-figures/zero-or-we-can-divide.svg";
+import onePointWithTwoValues from "./schemes-locally-ringed-spaces-figures/one-point-with-two-values-moving.svg";
+import onePointWithTwoValuesStill from "./schemes-locally-ringed-spaces-figures/one-point-with-two-values.svg";
+import theWrongMap from "./schemes-locally-ringed-spaces-figures/the-wrong-map-moving.svg";
+import theWrongMapStill from "./schemes-locally-ringed-spaces-figures/the-wrong-map.svg";
+
+## Introduction
+
+At the end of [](post:schemes-5) we met *ringed spaces*. A ringed space is a topological space $X$ with a sheaf of rings $\mathscr{O}_X,$ which says what the functions on each open set are. So now we have points, a topology, and functions.
+
+But two questions are still open.
+
+1. Is *every* ringed space a good space for geometry?
+2. What is a *map* between two ringed spaces?
+
+The answer to both of them is hidden in one small word: *locally*. In most books, this word simply appears in the definition of a scheme. Here we want to see where it comes from. The reason is not a technical detail. Without it, a map could send a point to one place, while the functions say that it went to a different one!
+
+- We look at an ordinary map, and at what it does with functions.
+- We say what a morphism of ringed spaces is. It has *two* pieces of data.
+- We ask what the value of a function is, if all we have is a ring. This leads to local rings.
+- We look at a map that goes wrong, and we find the condition that forbids it.
+- We say when two such spaces are the same.
+
+This post goes with Sections 7.1 to 7.3 of [[Vak25]](#vak25). From the earlier posts we need sheaves and stalks, and local rings from [](post:schemes-3#definition-local-ring).
+
+## A Map Pulls Functions Back
+
+Let us begin with something that we know. Let $\pi \colon X \to Y$ be a continuous map between two topological spaces, and let $g$ be a continuous function on $Y$ with real values. What can we do with them?
+
+We start with a point $x$ of $X.$ The map sends it to the point $\pi(x)$ of $Y.$ And there, $g$ has a value. So we get a function on $X,$ namely
+
+$$
+g \circ \pi \colon X \to \mathbb{R}, \quad x \mapsto g(\pi(x)).
+$$
+
+It is called the *pullback* of $g.$ In the picture, both spaces are lines, the map is $\pi(x) = x^2,$ and the function is $g(y) = y - 1.$ So the pullback is $x^2 - 1.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={pullAFunctionBackStill.src} />
+  <img
+    src={pullAFunctionBack.src}
+    alt="On the left a parabola, on the right a straight line. A point x moves on the left axis, and the point pi of x moves on the right axis. The heights of the two graphs over the two points are always the same"
+    width="720"
+    height="380"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The function $g(y) = y - 1$ and its pullback $x^2 - 1.$*
+
+When the point $x$ moves on the left, the point $\pi(x)$ moves on the right, and the two heights are always the same. This is how the pullback is made. In particular:
+
+> The function $g$ is zero at $\pi(x)$ if and only if its pullback is zero at $x.$
+
+This sentence looks so harmless that one would never write it down. Please remember it. It is the most important sentence in this post.
+
+Of course, we can do the same on smaller sets. If $g$ is only defined on an open set $V \subseteq Y,$ then the pullback is defined on $\pi^{-1}(V).$ These are exactly the points that land in $V.$ So we get a map
+
+$$
+\mathcal{C}(V) \to \mathcal{C}(\pi^{-1}(V)), \quad g \mapsto g \circ \pi
+$$
+
+for every open set $V \subseteq Y.$ It is a ring homomorphism. And it does not matter if we first make $V$ smaller and then pull back, or the other way round.
+
+Notice the directions: *points go forward, and functions come back*. We have seen the same with rings in [](post:schemes-2), where a homomorphism $A \to B$ gave a map $\operatorname{Spec} B \to \operatorname{Spec} A.$
+
+Pullbacks also tell us which maps are good.
+
+:::example{#example-differentiable-maps title="Functions know which maps are differentiable"}
+Let $\pi \colon \mathbb{R} \to \mathbb{R}$ be continuous. Then $\pi$ is differentiable if and only if the pullback of every differentiable function is differentiable.
+
+$(\Rightarrow)$ If $\pi$ and $g$ are differentiable, then so is $g \circ \pi,$ by the chain rule.
+
+$(\Leftarrow)$ We take the function $g(y) = y.$ Its pullback is $\pi$ itself.
+
+So we do not have to say separately what a good map is. It is a map that turns good functions into good functions.
+:::
+
+## Two Pieces Of Data
+
+Now let $X$ and $Y$ be ringed spaces. What should a map from $X$ to $Y$ be? The points are easy: we want a continuous map $\pi \colon X \to Y.$ What about the functions?
+
+Here we have a problem. The elements of $\mathscr{O}_Y(V)$ are only elements of a *ring*. Perhaps they are fractions. We can't put a point into them, and so the formula $g \circ \pi$ makes no sense. The map $\pi$ does not tell us how to pull back $g.$ So we have to say it ourselves, as an extra piece of data!
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={pointsForwardFunctionsBackStill.src} />
+  <img
+    src={pointsForwardFunctionsBack.src}
+    alt="Two spaces X and Y. First a black point moves from X to Y, and then a golden function moves from Y back to X"
+    width="720"
+    height="346"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Points go forward, and functions come back.*
+
+What do we ask of it? Just what we have seen for ordinary functions.
+
+:::definition{#definition-morphism-of-ringed-spaces title="Morphism of ringed spaces"}
+Let $X$ and $Y$ be ringed spaces. A *morphism of ringed spaces* $X \to Y$ consists of
+
+1. a continuous map $\pi \colon X \to Y,$
+2. a ring homomorphism $\pi^\sharp_V \colon \mathscr{O}_Y(V) \to \mathscr{O}_X(\pi^{-1}(V))$ for every open set $V \subseteq Y,$
+
+such that the homomorphisms are compatible with restriction: for all open sets $W \subseteq V$ and all $g \in \mathscr{O}_Y(V)$ we have
+
+$$
+\pi^\sharp_W(g|_W) = \pi^\sharp_V(g)|_{\pi^{-1}(W)}.
+$$
+
+We call $\pi^\sharp_V(g)$ the *pullback* of $g,$ and we often write only $\pi^\sharp(g).$
+:::
+
+The sign $\sharp$ is read "sharp". You can always read $\pi^\sharp$ as "pull back".
+
+Why do we say *morphism* and not *map*? Because a map only says where the points go. A morphism says where the points go *and* how the functions come back.
+
+:::examples{#examples-morphisms-of-ringed-spaces title="Morphisms of ringed spaces"}
+1. Every continuous map $\pi \colon X \to Y$ gives a morphism of ringed spaces $(X, \mathcal{C}) \to (Y, \mathcal{C})$ with $\pi^\sharp(g) = g \circ \pi.$
+
+2. Let $U$ be an open subset of a ringed space $X.$ Then $U$ is also a ringed space, if we only keep the rings $\mathscr{O}_X(W)$ with $W \subseteq U.$ There is a morphism $U \to X$: points stay where they are, and functions are restricted, $\pi^\sharp(g) = g|_{V \cap U}$ for $g \in \mathscr{O}_X(V).$
+
+3. Two morphisms $\pi \colon X \to Y$ and $\rho \colon Y \to Z$ can be composed. The points go first with $\pi$ and then with $\rho.$ The functions come back in the other order, $(\rho \circ \pi)^\sharp(h) = \pi^\sharp(\rho^\sharp(h)).$
+:::
+
+We can also zoom in. A function close to $\pi(x)$ gives a function close to $x,$ and so we can pull back *germs*.
+
+:::proposition{#proposition-map-on-stalks title="Pulling back germs"}
+Let $\pi \colon X \to Y$ be a morphism of ringed spaces, and let $x \in X.$ Then there is a ring homomorphism
+
+$$
+\pi^\sharp_x \colon \mathscr{O}_{Y, \pi(x)} \to \mathscr{O}_{X, x}
+$$
+
+that sends the germ of $g$ at $\pi(x)$ to the germ of $\pi^\sharp(g)$ at $x.$
+:::
+
+:::proof
+Let $g \in \mathscr{O}_Y(V)$ with $\pi(x) \in V.$ Then $x \in \pi^{-1}(V),$ and so $\pi^\sharp(g)$ has a germ at $x.$ If $g'$ has the same germ at $\pi(x),$ then $g|_W = g'|_W$ for an open neighbourhood $W$ of $\pi(x).$ Since pulling back is compatible with restriction, $\pi^\sharp(g)$ and $\pi^\sharp(g')$ are equal on $\pi^{-1}(W).$ This is an open neighbourhood of $x,$ because $\pi$ is continuous. So the two germs at $x$ are equal, and the map is well defined. It is a ring homomorphism because all $\pi^\sharp_V$ are ring homomorphisms.
+:::
+
+## What Is The Value Of A Function?
+
+Now we would like to check our important sentence: $g$ is zero at $\pi(x)$ if and only if its pullback is zero at $x.$ But in a ringed space, what does it mean that a function is *zero at a point*? We only have rings!
+
+For continuous functions we have found an answer in [](post:schemes-5#proposition-units-in-the-stalk). Let us look at it again. In the picture, a function $f$ slowly moves down, until it is zero at the black point.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={zeroOrWeCanDivideStill.src} />
+  <img
+    src={zeroOrWeCanDivide.src}
+    alt="The graph of a function f and the graph of 1/f. The function moves down until it is zero at a black point, and then 1/f no longer exists there"
+    width="720"
+    height="368"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A function is zero at a point, or we can divide by it nearby.*
+
+As long as $f$ is not zero at the point, we can divide by it close to the point. When $f$ becomes zero there, $\frac{1}{f}$ runs away. So there are only two kinds of germs at $x$:
+
+- germs that are zero at $x,$
+- germs by which we can divide, that is, units.
+
+We can see the second kind in the ring! Whether a germ is a unit is a question about the ring $\mathscr{O}_{X, x}$ only. So we can turn it around and *say* that a function is zero at $x$ if we can't divide by it close to $x.$
+
+Does this work in every ring? Zero functions should form an ideal: if $f$ and $g$ are zero at $x,$ then also $f + g$ and $hf.$ And this is not always true. Here is what can happen.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onePointWithTwoValuesStill.src} />
+  <img
+    src={onePointWithTwoValues.src}
+    alt="Two points on a line with two different values. The points move together until they are only one point, but there are still two values"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. One point with the ring $\mathbb{R} \times \mathbb{R}.$*
+
+On two separate points, a function has two values, and the ring of functions is $\mathbb{R} \times \mathbb{R}.$ Now we squeeze the two points together until there is only one point, but we keep the ring. This is a ringed space: one point, and the ring $\mathbb{R} \times \mathbb{R}$ on it. What is now the value of the function $(1, 0)?$ Is it zero or not? We can't divide by it, and we can't divide by $(0, 1)$ either. But their sum is $(1, 1),$ and this is a unit!
+
+This "point" is not really one point. It is two points that pretend to be one. We do not want such points. What we need is that the elements which are not units form an ideal, and this is the same as being a local ring.
+
+:::lemma{#lemma-local-rings-and-units title="Local rings and units"}
+Let $A$ be a ring with $A \neq 0.$ Then $A$ is a local ring if and only if the elements that are not units form an ideal. In this case, this ideal is the maximal ideal.
+:::
+
+:::proof
+$(\Rightarrow)$ Let $\mathfrak{m}$ be the only maximal ideal. An element of $\mathfrak{m}$ is not a unit. If $a$ is not a unit, then $\langle a \rangle \neq A,$ and so $a$ lies in a maximal ideal by [](post:schemes-1#theorem-existence-of-maximal-ideals). This must be $\mathfrak{m}.$ So $\mathfrak{m}$ is the set of all elements that are not units.
+
+$(\Leftarrow)$ Let the elements that are not units form an ideal $\mathfrak{m}.$ Every ideal $\mathfrak{a} \neq A$ contains no units, and so $\mathfrak{a} \subseteq \mathfrak{m}.$ Therefore $\mathfrak{m}$ is the only maximal ideal.
+:::
+
+Now the first question has an answer.
+
+:::definition{#definition-locally-ringed-space title="Locally ringed space"}
+A *locally ringed space* is a ringed space $X$ such that the stalk $\mathscr{O}_{X, x}$ is a local ring for every $x \in X.$
+
+We write $\mathfrak{m}_x$ for the maximal ideal of $\mathscr{O}_{X, x}.$ The field $\kappa(x) = \mathscr{O}_{X, x}/\mathfrak{m}_x$ is called the *residue field* at $x.$ The *value* $f(x)$ of a function $f \in \mathscr{O}_X(U)$ at $x \in U$ is the remainder of its germ $f_x$ in $\kappa(x).$
+:::
+
+So we have $f(x) = 0$ if and only if $f_x \in \mathfrak{m}_x,$ and this means that $f_x$ is not a unit. The word *locally* does not say that something is true in a small region. It says that the stalks are *local rings*.
+
+:::examples{#examples-locally-ringed-spaces title="Locally ringed spaces"}
+1. Every topological space with its continuous real functions is a locally ringed space. We have $\kappa(x) = \mathbb{R},$ because a germ is determined up to $\mathfrak{m}_x$ by its ordinary value. So the new value is the old value.
+
+2. The line with its differentiable functions is a locally ringed space, for the same reason.
+
+3. One point with a ring $A$ is a locally ringed space if and only if $A$ is a local ring. So $\mathbb{R} \times \mathbb{R}$ and $\mathbb{Z}$ are not allowed, but every field is allowed, and also the ring $k[\varepsilon]/\langle \varepsilon^2 \rangle$ of the double point.
+:::
+
+In such a space, functions behave as they should.
+
+:::proposition{#proposition-where-a-function-is-not-zero title="Where a function is not zero"}
+Let $X$ be a locally ringed space, and let $f \in \mathscr{O}_X(X).$ Then the set
+
+$$
+\mathbb{D}(f) = \{ x \in X : f(x) \neq 0 \}
+$$
+
+is open, and the restriction of $f$ to $\mathbb{D}(f)$ is a unit in $\mathscr{O}_X(\mathbb{D}(f)).$
+:::
+
+:::proof
+Let $x \in \mathbb{D}(f).$ Then the germ $f_x$ is a unit. So there are an open neighbourhood $W_x$ of $x$ and a $g_x \in \mathscr{O}_X(W_x)$ with $f|_{W_x} \cdot g_x = 1.$ Then the germ of $f$ is a unit at every point of $W_x,$ and so $W_x \subseteq \mathbb{D}(f).$ Therefore $\mathbb{D}(f)$ is open.
+
+It remains to glue the functions $g_x.$ On $W_x \cap W_y$ both $g_x$ and $g_y$ are inverses of $f.$ An inverse in a ring is unique, and so they agree there. By the gluing rule of a sheaf, there is one $g$ on $\mathbb{D}(f)$ with $g|_{W_x} = g_x$ for all $x.$ The function $f|_{\mathbb{D}(f)} \cdot g$ is equal to $1$ on every $W_x,$ and so it is $1.$
+:::
+
+This is the picture with which [](post:schemes-4) began: where a function is not zero, there is some room. There we *demanded* it. Here it comes out by itself.
+
+## When Points And Functions Disagree
+
+Now to the second question. In a locally ringed space we know what zero means. So let us test our important sentence. We take the smallest example that we can find.
+
+**The space $Y.$** We take the space with two points from [](post:schemes-4#example-two-points-one-open). Its points are $\langle 5 \rangle$ and $\langle 0 \rangle.$ The open sets are $\varnothing,$ the set $U = \{ \langle 0 \rangle \},$ and $Y$ itself. We choose the functions
+
+$$
+\mathscr{O}_Y(Y) = \mathbb{Z}_{\langle 5 \rangle}, \quad \mathscr{O}_Y(U) = \mathbb{Q}.
+$$
+
+On the whole space, we may not divide by $5.$ If we remove the point $\langle 5 \rangle,$ then we may. The restriction is the inclusion $\mathbb{Z}_{\langle 5 \rangle} \subseteq \mathbb{Q}.$ The only neighbourhood of $\langle 5 \rangle$ is $Y,$ and so the two stalks are
+
+- $\mathbb{Z}_{\langle 5 \rangle}$ at the point $\langle 5 \rangle.$ The number $5$ is not a unit here, and so the function $5$ is *zero* at this point.
+- $\mathbb{Q}$ at the point $\langle 0 \rangle.$ Here $5$ is a unit, and so the function $5$ is *not zero* at this point.
+
+Both rings are local. So $Y$ is a locally ringed space.
+
+**The space $X.$** This is just one point with the field $\mathbb{Q}.$
+
+What are the morphisms of ringed spaces $X \to Y?$ For the functions on $Y,$ there is only one way to come back: the inclusion $\mathbb{Z}_{\langle 5 \rangle} \to \mathbb{Q}.$ But for the point there are two places where it can go.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theWrongMapStill.src} />
+  <img
+    src={theWrongMap.src}
+    alt="One point X on the left, and the space Y with the two points 0 and 5 on the right. First the arrow goes to the point 5, where the number 5 is zero, although its pullback is not zero. Then the arrow goes to the point 0, and everything fits"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two morphisms of ringed spaces, but only one of them makes sense.*
+
+**The point goes to $\langle 0 \rangle.$** The function $5$ is not zero at $\langle 0 \rangle,$ and its pullback is the number $5$ in $\mathbb{Q},$ which is not zero. Everything fits.
+
+**The point goes to $\langle 5 \rangle.$** The function $5$ is zero at $\langle 5 \rangle.$ But its pullback is still the number $5$ in $\mathbb{Q},$ and this is *not zero*!
+
+So the points and the functions tell two different stories. The point says "I went to $\langle 5 \rangle$". The functions say "no, at the place where you are, we can divide by $5$". And still, this is a morphism of ringed spaces: the map of points is continuous, and all homomorphisms are compatible with restriction. We have checked everything that the definition asks for. So the definition asks for too little!
+
+## The Local Condition
+
+Let us now write down what is missing. One half of our important sentence is always true.
+
+:::lemma{#lemma-one-half-is-free title="One half is free"}
+Let $\pi \colon X \to Y$ be a morphism of ringed spaces between locally ringed spaces. If $g$ is not zero at $\pi(x),$ then $\pi^\sharp(g)$ is not zero at $x.$
+:::
+
+:::proof
+If $g$ is not zero at $\pi(x),$ then its germ is a unit. A ring homomorphism sends units to units. So the germ of $\pi^\sharp(g)$ at $x$ is a unit as well.
+:::
+
+The other half is what went wrong: $g$ was zero, and the pullback was not. So this is what we have to demand.
+
+:::definition{#definition-morphism-of-locally-ringed-spaces title="Morphism of locally ringed spaces"}
+Let $X$ and $Y$ be locally ringed spaces. A *morphism of locally ringed spaces* $X \to Y$ is a morphism of ringed spaces $\pi$ with the following property for all $x \in X$: if a function $g$ is zero at $\pi(x),$ then its pullback $\pi^\sharp(g)$ is zero at $x.$
+
+For the stalks this means
+
+$$
+\pi^\sharp_x(\mathfrak{m}_{\pi(x)}) \subseteq \mathfrak{m}_x.
+$$
+:::
+
+A homomorphism $\varphi \colon A \to B$ between two local rings with $\varphi(\mathfrak{m}_A) \subseteq \mathfrak{m}_B$ is called a *local homomorphism*. So in books you will find the sentence "the homomorphisms on the stalks are local". Now you know what it means: *zero stays zero*.
+
+There are other ways to say the same.
+
+:::proposition{#proposition-local-homomorphisms title="Local homomorphisms"}
+Let $\varphi \colon A \to B$ be a homomorphism of local rings with the maximal ideals $\mathfrak{m}_A$ and $\mathfrak{m}_B.$ The following are equivalent.
+
+1. $\varphi(\mathfrak{m}_A) \subseteq \mathfrak{m}_B.$
+2. $\varphi^{-1}(\mathfrak{m}_B) = \mathfrak{m}_A.$
+3. If $\varphi(a)$ is a unit, then $a$ is a unit.
+:::
+
+:::proof
+(1) $\Rightarrow$ (2). By (1) we have $\mathfrak{m}_A \subseteq \varphi^{-1}(\mathfrak{m}_B).$ The ideal on the right does not contain $1,$ and $\mathfrak{m}_A$ is maximal. So they are equal.
+
+(2) $\Rightarrow$ (3). Let $\varphi(a)$ be a unit. Then $\varphi(a) \notin \mathfrak{m}_B,$ and so $a \notin \mathfrak{m}_A$ by (2). Therefore $a$ is a unit.
+
+(3) $\Rightarrow$ (1). We prove the contrapositive of (1) for a single element. Let $\varphi(a) \notin \mathfrak{m}_B.$ Then $\varphi(a)$ is a unit. By (3), $a$ is a unit, and so $a \notin \mathfrak{m}_A.$
+:::
+
+The second statement is interesting. Look at $\operatorname{Spec} \varphi \colon \operatorname{Spec} B \to \operatorname{Spec} A$ from [](post:schemes-2). It sends $\mathfrak{m}_B$ to $\varphi^{-1}(\mathfrak{m}_B).$ So the condition says: *the functions know where the point goes, and it is the right place*. In our wrong example, the functions wanted to send the point to $\langle 0 \rangle,$ because this is the preimage of the ideal $\langle 0 \rangle$ of $\mathbb{Q}.$
+
+With this condition, our important sentence is true, and so zeros can be pulled back.
+
+:::corollary{#corollary-pulling-back-zeros title="Pulling back zeros"}
+Let $\pi \colon X \to Y$ be a morphism of locally ringed spaces, and let $g \in \mathscr{O}_Y(Y).$ Then
+
+$$
+\pi^{-1}(\mathbb{D}(g)) = \mathbb{D}(\pi^\sharp(g)).
+$$
+:::
+
+:::proof
+A point $x$ lies on the left side if and only if $g$ is not zero at $\pi(x).$ By [](#lemma-one-half-is-free) and the definition, this is true if and only if $\pi^\sharp(g)$ is not zero at $x.$
+:::
+
+We know this formula! For rings it was the first part of [](post:schemes-4#proposition-preimages-and-images).
+
+## Back To Ordinary Functions
+
+Is the local condition the right one, or did we just forbid one strange example? Here is a good test. For continuous functions we know what a pullback should be, namely $g \circ \pi.$ In the definition, $\pi^\sharp$ could be something completely different. But if the condition holds, then it can't!
+
+:::proposition{#proposition-pullback-is-composition title="The pullback is what it should be"}
+Let $X$ and $Y$ be topological spaces with their sheaves of continuous real functions, and let $\pi \colon X \to Y$ be a morphism of locally ringed spaces. Then $\pi^\sharp(g) = g \circ \pi$ for every function $g$ on an open set of $Y.$
+:::
+
+:::proof
+Let $y = \pi(x).$ Since $\pi^\sharp_x(\mathfrak{m}_y) \subseteq \mathfrak{m}_x,$ we get a ring homomorphism of the residue fields,
+
+$$
+\mathbb{R} = \kappa(y) \to \kappa(x) = \mathbb{R},
+$$
+
+and it sends the value $g(y)$ to the value of $\pi^\sharp(g)$ at $x.$ We show that the only ring homomorphism $\sigma \colon \mathbb{R} \to \mathbb{R}$ is the identity. Then the value of $\pi^\sharp(g)$ at $x$ is $g(y) = g(\pi(x)),$ and we are done.
+
+We have $\sigma(1) = 1,$ and so $\sigma(q) = q$ for all $q \in \mathbb{Q}.$ If $a < b,$ then $b - a = c^2$ with $c \neq 0.$ So $\sigma(b) - \sigma(a) = \sigma(c)^2 > 0,$ because a homomorphism of fields is injective. Therefore $\sigma$ keeps the order. Now we argue by contradiction. Assume $\sigma(a) \neq a$ for some $a.$ Then there is a rational number $q$ between $a$ and $\sigma(a).$ If $a < q < \sigma(a),$ then $\sigma(a) < \sigma(q) = q,$ a contradiction. The case $\sigma(a) < q < a$ is the same.
+:::
+
+So for ordinary spaces, the two pieces of data are really only one. The map of points already knows everything, and the local condition is exactly what makes this work. For schemes we can't get rid of the second piece. But the two pieces always tell the same story.
+
+## When Are Two Spaces The Same?
+
+In the next posts we will say that a scheme is a space that *looks like* the spectrum of a ring close to every point. To make this precise, we need isomorphisms.
+
+:::definition{#definition-isomorphism title="Isomorphism"}
+A morphism $\pi \colon X \to Y$ of locally ringed spaces is called an *isomorphism* if there is a morphism $\rho \colon Y \to X$ of locally ringed spaces such that $\rho \circ \pi$ and $\pi \circ \rho$ are the identities, for the points and for the functions. Then $X$ and $Y$ are called *isomorphic*, and we write $X \cong Y.$
+:::
+
+This is easy to check, because the local condition comes for free here.
+
+:::proposition{#proposition-isomorphisms title="How to recognize an isomorphism"}
+Let $\pi \colon X \to Y$ be a morphism of ringed spaces between locally ringed spaces. Then $\pi$ is an isomorphism of locally ringed spaces if and only if
+
+1. the map of points is a homeomorphism, and
+2. $\pi^\sharp_V \colon \mathscr{O}_Y(V) \to \mathscr{O}_X(\pi^{-1}(V))$ is an isomorphism of rings for every open set $V \subseteq Y.$
+:::
+
+:::proof
+$(\Rightarrow)$ Let $\rho$ be the inverse. Then $\rho$ is the inverse map for the points, and it is continuous. So $\pi$ is a homeomorphism. For the functions, $\rho^\sharp$ is the inverse of $\pi^\sharp$ on every open set.
+
+$(\Leftarrow)$ Let $\rho$ be the inverse of the homeomorphism. For an open set $U \subseteq X$ let $\rho^\sharp_U$ be the inverse of $\pi^\sharp_V$ with $V = \pi(U).$ Since the $\pi^\sharp_V$ are compatible with restriction, so are their inverses. So $\rho$ is a morphism of ringed spaces, and it is inverse to $\pi.$
+
+It remains to show the local condition for $\pi$ and $\rho.$ The homomorphisms on the stalks are isomorphisms, because $\pi^\sharp_x$ and the corresponding homomorphism of $\rho$ are inverse to each other. An isomorphism sends elements that are not units to elements that are not units, and so it sends one maximal ideal to the other.
+:::
+
+An open subset of a locally ringed space is again a locally ringed space, because the stalks do not change: to zoom in on a point, we only need small neighbourhoods. So now we can say sentences like "this open set is isomorphic to that space". This is all that we need for the definition of a scheme.
+
+| | Ringed spaces | Locally ringed spaces |
+|---|---|---|
+| The space | a ring for every open set | and every stalk is a local ring |
+| What we gain | we can add and multiply functions | functions have values and zeros |
+| The morphisms | points go forward, functions come back | and zero stays zero |
+
+## Outlook
+
+Now everything is ready for the spectrum of a ring. It has points and a topology, and we have said what kind of functions we want: a sheaf of rings whose stalks are local rings. In the next step, we finally give $\operatorname{Spec} A$ its functions. On $\mathbb{D}(f)$ we take the ring $A_f,$ and we have to show that such fractions can be glued. At the point $\mathfrak{p}$ we will find the local ring $A_{\mathfrak{p}},$ so $\operatorname{Spec} A$ is a locally ringed space. Such a space is called an [affine scheme](post:schemes-6).
+
+And then comes the reward for the work in this post. Without the word *locally*, there are strange maps like the one above. With it, the morphisms $\operatorname{Spec} B \to \operatorname{Spec} A$ are exactly the ring homomorphisms $A \to B.$
+
+## Summary
+
+- A continuous map pulls functions back: $g$ becomes $g \circ \pi.$ Then $g$ is zero at $\pi(x)$ if and only if the pullback is zero at $x.$
+- A *morphism of ringed spaces* has two pieces of data: a continuous map $\pi$ for the points, and ring homomorphisms $\pi^\sharp_V$ for the functions.
+- In a *locally ringed space*, every stalk is a local ring. So a function at a point is either zero or we can divide by it, and functions have values in the residue fields $\kappa(x).$
+- The set $\mathbb{D}(f)$ where $f$ is not zero is open, and $f$ is a unit there.
+- As ringed spaces, a point can go to one place while the functions say something else.
+- A *morphism of locally ringed spaces* satisfies one more condition: if $g$ is zero at $\pi(x),$ then $\pi^\sharp(g)$ is zero at $x.$
+- For ordinary continuous functions, this condition forces $\pi^\sharp(g) = g \circ \pi.$
+- An isomorphism is a homeomorphism together with isomorphisms of all the rings. The local condition is then automatic.
+
+## Exercises
+
+:::exercise
+Let $\pi \colon \mathbb{R} \to \mathbb{R}$ be the map $\pi(x) = x^2,$ and let $g(y) = y^2 - 5y + 4.$ Find the pullback of $g$ and its zeros. Check that a point $x$ is a zero of the pullback if and only if $\pi(x)$ is a zero of $g.$
+:::
+
+:::exercise
+Which of these rings are local? Find the maximal ideal and the residue field of those that are.
+
+$$
+\begin{gathered}
+\mathbb{Z}, \quad \mathbb{Z}/\langle 8 \rangle, \quad \mathbb{Z}/\langle 12 \rangle, \\
+\mathbb{C}[x]_{\langle x \rangle}, \quad \mathbb{C}[x].
+\end{gathered}
+$$
+:::
+
+:::exercise
+Let $A$ be a local ring, and let $e \in A$ with $e^2 = e.$ Show that $e = 0$ or $e = 1.$ Then show: if $X$ is a locally ringed space and $e \in \mathscr{O}_X(X)$ satisfies $e^2 = e,$ then $\mathbb{D}(e)$ is open and closed.
+:::
+
+:::exercise
+Let $X$ be a locally ringed space, and let $f \in \mathscr{O}_X(X).$ Show that $f$ is a unit if and only if $f(x) \neq 0$ for all $x \in X.$
+:::
+
+:::exercise
+Let $X$ be a locally ringed space. Show that a nilpotent function has the value $0$ at every point. Find a locally ringed space with a function that is not $0$ but has the value $0$ at every point. Is this possible for continuous real functions?
+:::
+
+:::exercise
+Let $Y$ be the space with two points from this post, and let $X$ be one point with the field $\mathbb{Z}/\langle 5 \rangle.$ Find all morphisms of ringed spaces $X \to Y.$ Which of them are morphisms of locally ringed spaces? (Hint: is there a ring homomorphism $\mathbb{Q} \to \mathbb{Z}/\langle 5 \rangle?$)
+:::
+
+:::exercise
+Let $A$ and $B$ be local rings, and let $X$ and $Y$ be one point each, with the rings $A$ and $B.$ Show that the morphisms of locally ringed spaces $Y \to X$ are the same as the local homomorphisms $A \to B.$ Give an example of a homomorphism of local rings that is not local.
+:::
+
+:::exercise
+Show that the composition of two morphisms of locally ringed spaces is again a morphism of locally ringed spaces.
+:::
+
+:::exercise
+Let $K$ be a field, let $X$ be one point with the ring $K,$ and let $Y$ be a locally ringed space. Show that a morphism of locally ringed spaces $X \to Y$ is the same as a point $y \in Y$ together with a homomorphism of fields $\kappa(y) \to K.$
+:::
+
+:::exercise
+Look at the identity $\mathbb{R} \to \mathbb{R}$ as a map of points. On one line we take all continuous functions, and on the other one only the differentiable functions. In which direction is it a morphism of locally ringed spaces with $\pi^\sharp(g) = g?$ Why is it not an isomorphism?
+:::
+
+## References
+
+- <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
+- <span id="gw20">[GW20]</span> U. Görtz and T. Wedhorn, *Algebraic Geometry I: Schemes*, 2nd ed., Springer Spektrum, 2020.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).
