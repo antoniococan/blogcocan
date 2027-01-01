@@ -3,7 +3,7 @@ title: "Schemes - 3"
 subtitle: "Localization"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-09T18:10:00+02:00
-modDatetime: 2027-01-01T20:30:00+02:00
+modDatetime: 2027-01-02T02:10:00+02:00
 description: "We remove the zeros of a function, and then we may divide by it. So we get fractions in every ring, a magnifying glass for one point, and the fibres over all points."
 tags:
   - mathematics
@@ -66,7 +66,7 @@ We can add and multiply such fractions, and the result has the same form. So the
 
 Which points does this ring have? In the new ring, $x$ has an inverse. So no prime ideal can contain $x,$ and the point $\langle x \rangle$ is gone. All other points are still there. This is exactly what we wanted.
 
-Now let us do the same with whole numbers. If we allow division by $10,$ then we get numbers such as $\frac{37}{100}$ or $\frac{5}{1000}.$ These are the *finite decimal numbers* that we know from school! They form a ring, and we write it as $\mathbb{Z}[\tfrac{1}{10}].$ Here $2$ has an inverse, because $\frac{1}{2} = 0.5,$ and $5$ has an inverse, because $\frac{1}{5} = 0.2.$ But $\frac{1}{3} = 0.333\ldots$ is not a finite decimal number. So we expect that the points $\langle 2 \rangle$ and $\langle 5 \rangle$ are removed, and that all the others stay.
+Now let us do the same with integers. If we allow division by $10,$ then we get numbers such as $\frac{37}{100}$ or $\frac{5}{1000}.$ These are the *finite decimal numbers* that we know from school! They form a ring, and we write it as $\mathbb{Z}[\tfrac{1}{10}].$ Here $2$ has an inverse, because $\frac{1}{2} = 0.5,$ and $5$ has an inverse, because $\frac{1}{5} = 0.2.$ But $\frac{1}{3} = 0.333\ldots$ is not a finite decimal number. So we expect that the points $\langle 2 \rangle$ and $\langle 5 \rangle$ are removed, and that all the others stay.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={thePointsThatAreLeftStill.src} />
@@ -138,7 +138,7 @@ The *localization map* is the homomorphism $\iota \colon A \to S^{-1}A,$ $a \map
 
 If $A$ is an integral domain and $0 \notin S,$ then $u(at - bs) = 0$ means $at - bs = 0.$ So in this case we have the rule from school, and we do not have to think about $u.$
 
-:::proposition{#proposition-fractions-work title="Fractions work"}
+:::proposition{#proposition-fractions-work title="The localization is a ring"}
 1. The rule for equality is an equivalence relation, and the sum and the product of two fractions do not depend on how we write them. With them, $S^{-1}A$ is a ring.
 2. For every $s \in S,$ the element $\frac{s}{1}$ has the inverse $\frac{1}{s}.$
 3. We have $\frac{a}{1} = 0$ if and only if $ua = 0$ for some $u \in S.$
@@ -165,7 +165,7 @@ If $A$ is an integral domain and $0 \notin S,$ then $u(at - bs) = 0$ means $at -
 
 So $S^{-1}A$ is made in the most economical way: the elements of $S$ get inverses, and nothing else happens. This is also how we use it. If we want to map the ring $S^{-1}A$ to another ring, then we only have to know what happens to $A.$
 
-:::proposition{#proposition-maps-from-a-localization title="Homomorphisms from a localization"}
+:::proposition{#proposition-maps-from-a-localization title="Universal property of the localization"}
 Let $\varphi \colon A \to B$ be a homomorphism for which $\varphi(s)$ is a unit for every $s \in S.$ Then there is exactly one homomorphism $\psi \colon S^{-1}A \to B$ with $\psi(\frac{a}{1}) = \varphi(a)$ for all $a \in A,$ namely
 
 $$
@@ -229,7 +229,7 @@ The set $A \setminus \mathfrak{p}$ is multiplicative, because $\mathfrak{p}$ is 
 
 Be careful with the notation. In $A_f$ we divide *by* $f.$ In $A_{\mathfrak{p}}$ we divide by everything *outside* of $\mathfrak{p}.$
 
-:::corollary{#corollary-primes-of-localizations title="The points of the two localizations"}
+:::corollary{#corollary-primes-of-localizations title="Spectra of the two localizations"}
 1. The points of $\operatorname{Spec} A_f$ are the points of $\mathbb{D}(f),$ that is, all $\mathfrak{p}$ with $f \notin \mathfrak{p}.$
 2. The points of $\operatorname{Spec} A_{\mathfrak{p}}$ are the prime ideals $\mathfrak{q}$ of $A$ with $\mathfrak{q} \subseteq \mathfrak{p}.$
 :::
@@ -275,7 +275,7 @@ There is another way to see the ring $A_f.$ To say that $f$ has an inverse, we c
 
 If we project the hyperbola down to the line, then every point has exactly one point above it, except for $0.$ So the hyperbola and the line without $0$ are the same. We have exchanged a *missing point* for a *new equation*.
 
-:::proposition{#proposition-localization-with-an-equation title="Localization with one equation"}
+:::proposition{#proposition-localization-with-an-equation title="Localization at one element as a quotient"}
 For every ring $A$ and every $f \in A$ we have $A_f \cong A[t]/\langle ft - 1 \rangle,$ where $\frac{1}{f}$ belongs to $t.$
 :::
 
@@ -328,7 +328,7 @@ In all these examples there is one point that is more special than all the other
 A ring is called *local* if it has exactly one maximal ideal.
 :::
 
-:::proposition{#proposition-localizations-are-local title="The ring at a point is local"}
+:::proposition{#proposition-localizations-are-local title="Localizations at prime ideals are local"}
 Let $\mathfrak{p}$ be a prime ideal of $A.$ Then $A_{\mathfrak{p}}$ is a local ring. Its maximal ideal is
 
 $$
@@ -370,7 +370,7 @@ In the picture, $\mathfrak{p}$ is the point $(1, 1)$ and $\mathfrak{q}$ is the p
 
 To prove this, we use a small lemma. It says that in both cases, an ideal of the new ring does not know anything that $A$ does not know.
 
-:::lemma{#lemma-ideals-of-quotients-and-localizations title="Ideals come from the old ring"}
+:::lemma{#lemma-ideals-of-quotients-and-localizations title="Ideals of quotients and localizations"}
 Let $\varphi \colon A \to B$ be the quotient map $A \to A/\mathfrak{a}$ or the localization map $A \to S^{-1}A.$ Let $\mathfrak{b}$ be an ideal of $B.$
 
 1. The ideal $\mathfrak{b}$ is generated by $\varphi(\varphi^{-1}(\mathfrak{b})).$
@@ -385,7 +385,7 @@ Let $\varphi \colon A \to B$ be the quotient map $A \to A/\mathfrak{a}$ or the l
    $(\Leftarrow)$ Let $\varphi^{-1}(\mathfrak{b}) \subseteq \varphi^{-1}(\mathfrak{q}).$ Then $\varphi(\varphi^{-1}(\mathfrak{b})) \subseteq \mathfrak{q},$ and by 1. these elements generate $\mathfrak{b}.$ So $\mathfrak{b} \subseteq \mathfrak{q}.$
 :::
 
-:::proposition{#proposition-localize-and-divide title="Localizing and dividing"}
+:::proposition{#proposition-localize-and-divide title="Localization commutes with quotients"}
 Let $\mathfrak{q} \subseteq \mathfrak{p}$ be prime ideals of $A.$
 
 1. It does not matter what we do first: there is an isomorphism
@@ -408,7 +408,7 @@ Let $\mathfrak{q} \subseteq \mathfrak{p}$ be prime ideals of $A.$
 
 What happens if we take $\mathfrak{q} = \mathfrak{p}?$ Then only one single point is left, and we meet an old friend.
 
-:::corollary{#corollary-residue-field title="The residue field again"}
+:::corollary{#corollary-residue-field title="The residue field of the localization"}
 For every prime ideal $\mathfrak{p}$ of $A$ we have
 
 $$

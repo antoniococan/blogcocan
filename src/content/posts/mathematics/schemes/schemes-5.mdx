@@ -3,7 +3,7 @@ title: "Schemes - 5"
 subtitle: "What Is A Sheaf?"
 author: "Antonio Cocan"
 pubDatetime: 2027-01-01T17:00:00+02:00
-modDatetime: 2027-01-01T17:00:00+02:00
+modDatetime: 2027-01-02T02:10:00+02:00
 description: "We cut functions into pieces, we glue them together again, and we zoom in on a single point. This is all that a sheaf does, and we only need functions on a line to see it."
 tags:
   - mathematics
@@ -138,14 +138,14 @@ There can be a problem only where both are defined, that is, on $U \cap V.$ If $
 
 Is the glued function continuous? Yes! To see if a function is continuous at a point, we only have to look close to this point. There, it is the same as $f$ or the same as $g.$
 
-We have said two things, and these are exactly the two rules of a sheaf. They are not only for two open sets, but also for infinitely many. We say that the open sets $U_i$ with $i \in I$ *cover* $U$ if $U = \bigcup_{i \in I} U_i.$
+We have said two things, and these are exactly the two *axioms* of a sheaf. They are not only for two open sets, but also for infinitely many. We say that the open sets $U_i$ with $i \in I$ *cover* $U$ if $U = \bigcup_{i \in I} U_i.$
 
 :::definition{#definition-sheaf title="Sheaf of rings"}
 A presheaf of rings $\mathscr{F}$ on $X$ is called a *sheaf of rings* if the following holds for every open set $U$ and every cover of $U$ by open sets $U_i$ with $i \in I.$
 
-1. **Only one way.** If $s, t \in \mathscr{F}(U)$ satisfy $s|_{U_i} = t|_{U_i}$ for all $i \in I,$ then $s = t.$
+1. **Identity axiom.** If $s, t \in \mathscr{F}(U)$ satisfy $s|_{U_i} = t|_{U_i}$ for all $i \in I,$ then $s = t.$
 
-2. **Gluing.** Let $s_i \in \mathscr{F}(U_i)$ be sections that agree where they meet. This means that for all $i, j \in I$ we have
+2. **Gluing axiom.** Let $s_i \in \mathscr{F}(U_i)$ be sections that agree where they meet. This means that for all $i, j \in I$ we have
 
    $$
    s_i|_{U_i \cap U_j} = s_j|_{U_i \cap U_j}.
@@ -159,7 +159,7 @@ In words:
 1. If two sections are the same on all small pieces, then they are the same.
 2. If small pieces fit together, then they come from one large piece.
 
-In books, the first rule is often called the *identity axiom*, and the second one the *gluing axiom*.
+Some books call the identity axiom the *locality axiom*.
 
 So a sheaf is a presheaf in which large things are completely determined by small things.
 
@@ -202,9 +202,9 @@ Then $\mathscr{F}$ is a sheaf of rings.
 :::proof
 By the first assumption, we can restrict. These are restrictions of ordinary functions, and so they are ring homomorphisms, and $\mathscr{F}$ is a presheaf. Let the open sets $U_i$ cover $U.$
 
-**Only one way.** Let $f$ and $g$ be functions on $U$ that are equal on every $U_i.$ Every point $x \in U$ lies in some $U_i,$ and so $f(x) = g(x).$ This means $f = g.$
+**Identity axiom.** Let $f$ and $g$ be functions on $U$ that are equal on every $U_i.$ Every point $x \in U$ lies in some $U_i,$ and so $f(x) = g(x).$ This means $f = g.$
 
-**Gluing.** Let $f_i \in \mathscr{F}(U_i)$ be functions that agree where they meet. For $x \in U$ we choose an $i$ with $x \in U_i,$ and we set $f(x) = f_i(x).$ If also $x \in U_j,$ then $x \in U_i \cap U_j,$ and so $f_i(x) = f_j(x).$ Therefore the value does not depend on the choice, and we have a function $f \colon U \to \mathbb{R}$ with $f|_{U_i} = f_i.$ Every point of $U$ has one of the sets $U_i$ as a neighbourhood, and $f|_{U_i} = f_i \in \mathscr{F}(U_i).$ By the second assumption, $f \in \mathscr{F}(U).$
+**Gluing axiom.** Let $f_i \in \mathscr{F}(U_i)$ be functions that agree where they meet. For $x \in U$ we choose an $i$ with $x \in U_i,$ and we set $f(x) = f_i(x).$ If also $x \in U_j,$ then $x \in U_i \cap U_j,$ and so $f_i(x) = f_j(x).$ Therefore the value does not depend on the choice, and we have a function $f \colon U \to \mathbb{R}$ with $f|_{U_i} = f_i.$ Every point of $U$ has one of the sets $U_i$ as a neighbourhood, and $f|_{U_i} = f_i \in \mathscr{F}(U_i).$ By the second assumption, $f \in \mathscr{F}(U).$
 :::
 
 :::examples{#examples-sheaves title="Sheaves, or not?"}
@@ -299,7 +299,7 @@ A germ has a *value* at the point $x,$ because equivalent functions have the sam
 
 Which germs can be inverted? This question looks harmless, but the answer will be very important in the next parts.
 
-:::proposition{#proposition-units-in-the-stalk title="When can we divide by a germ?"}
+:::proposition{#proposition-units-in-the-stalk title="Units in the stalk of continuous functions"}
 Let $X$ be a topological space, and let $\mathcal{C}$ be the sheaf of continuous functions on $X.$ A germ $f_x \in \mathcal{C}_x$ is a unit if and only if $f(x) \neq 0.$ So the stalk $\mathcal{C}_x$ is a local ring, and its maximal ideal consists of all germs with the value $0$ at $x.$
 :::
 
@@ -322,7 +322,7 @@ Let $\mathscr{F}$ be a sheaf of rings on $X,$ let $U$ be an open set, and let $s
 :::proof
 $(\Rightarrow)$ If $s = t,$ then also their germs are the same.
 
-$(\Leftarrow)$ Let $s_x = t_x$ for all $x \in U.$ Then every $x \in U$ has an open neighbourhood $W_x \subseteq U$ with $s|_{W_x} = t|_{W_x}.$ The sets $W_x$ cover $U.$ By the first rule of a sheaf, $s = t.$
+$(\Leftarrow)$ Let $s_x = t_x$ for all $x \in U.$ Then every $x \in U$ has an open neighbourhood $W_x \subseteq U$ with $s|_{W_x} = t|_{W_x}.$ The sets $W_x$ cover $U.$ By the identity axiom, $s = t.$
 :::
 
 For values, this would be wrong in general. On the double point, the function $\varepsilon$ has the value $0$ at the only point, but it is not the function $0.$ Its germ is not zero. So for spectra, germs are really better than values!
@@ -377,13 +377,13 @@ We add and multiply families in every place separately. To restrict a family fro
 
 Now let the open sets $U_i$ cover $U.$ We call a set $C \in \mathscr{B}$ *small* if it is contained in some $U_i.$ Every $B \in \mathscr{B}$ with $B \subseteq U$ is covered by the small sets $C \subseteq B,$ because $B$ is the union of the open sets $B \cap U_i,$ and each of these is a union of sets in $\mathscr{B}.$
 
-**Only one way.** Let $(s_B)$ and $(t_B)$ be families over $U$ that are equal over every $U_i.$ This means $s_C = t_C$ for all small sets $C.$ Let $B \subseteq U.$ For all small $C \subseteq B$ we have
+**Identity axiom.** Let $(s_B)$ and $(t_B)$ be families over $U$ that are equal over every $U_i.$ This means $s_C = t_C$ for all small sets $C.$ Let $B \subseteq U.$ For all small $C \subseteq B$ we have
 
 $$
 s_B|_C = s_C = t_C = t_B|_C.
 $$
 
-These sets $C$ cover $B,$ and so $s_B = t_B$ by the first rule for $\mathscr{F}.$
+These sets $C$ cover $B,$ and so $s_B = t_B$ by the identity axiom for $\mathscr{F}.$
 
 **Gluing.** For every $i$ let a family over $U_i$ be given, and let these families agree over $U_i \cap U_j.$ If $C$ is small, then we can take $s_C$ from the family over some $U_i$ with $C \subseteq U_i.$ If also $C \subseteq U_j,$ then $C \subseteq U_i \cap U_j,$ and we get the same $s_C.$ So we have an $s_C$ for every small $C,$ and $s_C|_D = s_D$ for all $D \subseteq C.$
 
@@ -464,7 +464,7 @@ Let $U = (-1, 1)$ and $V = (0, 2).$ For which real numbers $a$ and $b$ can we gl
 :::exercise
 Which of these are sheaves on $\mathbb{R}?$ Give a proof, or find pieces that we can't glue.
 
-1. Functions $f \colon U \to \mathbb{R}$ with $f(n) \in \mathbb{Z}$ for all whole numbers $n \in U.$
+1. Functions $f \colon U \to \mathbb{R}$ with $f(n) \in \mathbb{Z}$ for all integers $n \in U.$
 2. Functions $f \colon U \to \mathbb{R}$ that are polynomials on $U,$ that is, there is *one* polynomial that gives all values on $U.$
 3. Functions $f \colon U \to \mathbb{R}$ such that every point has a neighbourhood on which $f$ is given by a polynomial.
 :::

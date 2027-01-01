@@ -3,7 +3,7 @@ title: "Schemes - 20"
 subtitle: "Points With Values"
 author: "Antonio Cocan"
 pubDatetime: 2027-01-02T01:45:00+02:00
-modDatetime: 2027-01-02T01:45:00+02:00
+modDatetime: 2027-01-02T02:10:00+02:00
 description: "The solutions of equations come back: a solution is a morphism. We look at real points, rational points and points modulo 7, we find directions and shadows, and we see that a scheme is known completely by its points with values."
 tags:
   - mathematics
@@ -41,7 +41,7 @@ Then we learned about schemes, and the points became prime ideals. These are ver
 
 - We find real, rational and other solutions as morphisms.
 - We compare these solutions with the points of a scheme.
-- We also take other "values": a line, a double point, or the whole numbers. They show us paths, directions and remainders.
+- We also take other "values": a line, a double point, or the integers. They show us paths, directions and remainders.
 - We describe the points of projective space with values.
 - We show that a scheme is completely known if we know all its points with values. This is *Yoneda's lemma*.
 
@@ -81,13 +81,13 @@ This is wonderful. There is *one* scheme $X,$ and it knows the solutions in all 
 
 We don't even have to restrict ourselves to rings. We can send any scheme $T$ to $X.$
 
-:::definition{#definition-points-with-values title="Points with values"}
-Let $X$ and $T$ be schemes. A *point of* $X$ *with values in* $T$ is a morphism $T \to X.$ The set of all of them is called $X(T).$ For a ring $R$ we write $X(R)$ instead of $X(\operatorname{Spec} R).$
+:::definition{#definition-points-with-values title="T-valued points"}
+Let $X$ and $T$ be schemes. A *$T$-valued point* of $X$ is a morphism $T \to X.$ The set of all $T$-valued points of $X$ is denoted by $X(T).$ For a ring $R$ we write $X(R)$ instead of $X(\operatorname{Spec} R),$ and we speak of *$R$-valued points*.
 
 If $X$ and $T$ are schemes over a base $S,$ then we only take the morphisms over $S.$
 :::
 
-In books, these are called *$T$-valued points*. Here are some simple schemes and their points.
+We also call them *points with values in* $T.$ Here are some simple schemes and their points.
 
 | The scheme $X$ | $X(R)$ |
 |---|---|
@@ -132,7 +132,7 @@ Now there are two meanings of the word *point*, and we should compare them. A sc
 
 The scheme $\operatorname{Spec} K$ has only one point. So a morphism $\operatorname{Spec} K \to X$ chooses a point $x \in X.$ But it also has to say what happens to the functions.
 
-:::proposition{#proposition-points-with-values-in-a-field title="Points with values in a field"}
+:::proposition{#proposition-points-with-values-in-a-field title="Field-valued points"}
 Let $X$ be a scheme and $K$ a field. A morphism $\operatorname{Spec} K \to X$ is the same as a point $x \in X$ together with a homomorphism $\kappa(x) \to K.$
 :::
 
@@ -210,7 +210,7 @@ $$
 
 This is $1$ if $a^2 + b^2 = 1$ and $2(aa' + bb') = 0.$ So (if $2 \neq 0$) $(a, b)$ is a point of the circle, and the vector $(a', b')$ is orthogonal to $(a, b).$ But this is exactly a *tangent* direction! We did not use any limits or derivatives. The double point simply knows what a direction is.
 
-**The whole numbers.** A morphism $\operatorname{Spec} \mathbb{Z} \to X$ is a solution with whole numbers. But $\operatorname{Spec} \mathbb{Z}$ is a curve, and its points are the prime numbers. So a solution with whole numbers is like a *path over all prime numbers*.
+**The integers.** A morphism $\operatorname{Spec} \mathbb{Z} \to X$ is a solution with integers. But $\operatorname{Spec} \mathbb{Z}$ is a curve, and its points are the prime numbers. So a solution with integers is like a *path over all prime numbers*.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={oneSolutionManyShadowsStill.src} />
@@ -266,7 +266,7 @@ $$
 X(\mathbb{Z}) \to X(\mathbb{Z}/\langle 4 \rangle),
 $$
 
-also $X(\mathbb{Z})$ is empty. So there are no whole numbers with $x^2 + y^2 = 3.$ But $X(\mathbb{R})$ is a circle.
+also $X(\mathbb{Z})$ is empty. So there are no integers with $x^2 + y^2 = 3.$ But $X(\mathbb{R})$ is a circle.
 :::
 
 There is a second direction. If $\pi \colon X \to Y$ is a morphism, then we can compose on the other side, $T \to X \to Y.$ So for every $T$ we get a map $X(T) \to Y(T)$ with $p \mapsto \pi \circ p.$ A morphism takes solutions of one problem and makes solutions of another problem from them, and it does this for all rings at the same time.
@@ -290,7 +290,7 @@ Let $U_i$ be the piece of $\mathbb{P}^n$ where $x_i$ is not zero.
 
 **From a list to a point.** If $a_i$ is a unit, then the elements $\frac{a_j}{a_i}$ are values for the coordinates $\frac{x_j}{x_i}$ of $U_i,$ and so they give a morphism $\operatorname{Spec} R \to U_i.$ If $a_l$ is also a unit, then we get the same morphism with $U_l,$ because $\frac{a_j}{a_l} = \frac{a_j}{a_i} \cdot \frac{a_i}{a_l}.$ If we multiply the list by a unit $\lambda,$ then the quotients do not change.
 
-**From a point to a list.** Let $\operatorname{Spec} R \to \mathbb{P}^n$ be a morphism. The closed point of $\operatorname{Spec} R$ goes into some $U_i.$ The preimage of $U_i$ is open and contains the closed point. But every point of $\operatorname{Spec} R$ specializes to the closed point, and open sets go up in the family tree. So the preimage is the whole $\operatorname{Spec} R.$ Hence we have a morphism $\operatorname{Spec} R \to U_i,$ and it is given by the values $b_j$ of $\frac{x_j}{x_i}.$ Then $(b_0 : \ldots : b_n)$ with $b_i = 1$ is the list that we need.
+**From a point to a list.** Let $\operatorname{Spec} R \to \mathbb{P}^n$ be a morphism. The closed point of $\operatorname{Spec} R$ goes into some $U_i.$ The preimage of $U_i$ is open and contains the closed point. But every point of $\operatorname{Spec} R$ is a generization of the closed point, and open sets are stable under generization. So the preimage is the whole $\operatorname{Spec} R.$ Hence we have a morphism $\operatorname{Spec} R \to U_i,$ and it is given by the values $b_j$ of $\frac{x_j}{x_i}.$ Then $(b_0 : \ldots : b_n)$ with $b_i = 1$ is the list that we need.
 
 The two constructions are inverse to each other, because a list with a unit $a_i$ is the same as $(\frac{a_0}{a_i} : \ldots : \frac{a_n}{a_i}).$
 :::
@@ -310,7 +310,7 @@ What happens for $R = \mathbb{Z}?$ Here we have to be careful, because $\mathbb{
 
 *Figure. One point of $\mathbb{P}^1$ with three different coordinates.*
 
-We can multiply all coordinates by the same number, and so we can remove the denominators. Then we can divide by common factors. At the end we have whole numbers without a common factor, such as $(5 : 2).$ Now look at it modulo a prime number $p.$ At least one of the coordinates is not divisible by $p.$ So we never get the forbidden point $(0 : 0)!$ Hence the same point makes sense modulo every prime number, and we get a morphism
+We can multiply all coordinates by the same number, and so we can remove the denominators. Then we can divide by common factors. At the end we have integers without a common factor, such as $(5 : 2).$ Now look at it modulo a prime number $p.$ At least one of the coordinates is not divisible by $p.$ So we never get the forbidden point $(0 : 0)!$ Hence the same point makes sense modulo every prime number, and we get a morphism
 
 $$
 \operatorname{Spec} \mathbb{Z} \to \mathbb{P}^1.
@@ -318,7 +318,7 @@ $$
 
 (On the piece where $p$ does not divide $a_i,$ we use $U_i,$ and then we glue.)
 
-So every rational point of projective space is even a point with *whole* values. For the usual line this is completely wrong: $\frac{1}{2}$ is a rational number, but not a whole number, because modulo $2$ it would run away to infinity. In projective space, it *can* go to infinity. This is a very deep property. Later, we will give it the name *proper*.
+So every rational point of projective space is even a point with *integer* values. For the usual line this is completely wrong: $\frac{1}{2}$ is a rational number, but not an integer, because modulo $2$ it would run away to infinity. In projective space, it *can* go to infinity. This is a very deep property. Later, we will give it the name *proper*.
 
 :::example{#example-point-without-a-list title="A point that no list can describe"}
 For other rings, lists are not enough. Let $A = \mathbb{Z}[\sqrt{-5}]$ with the field of fractions $K,$ and let us take the point
@@ -385,7 +385,7 @@ $$
 This looks like nothing at all. But it is everything that we need.
 
 :::theorem{#theorem-yoneda title="Yoneda's lemma for schemes"}
-Let $X$ and $Y$ be schemes. Suppose that for every scheme $T$ we have a map $\alpha_T \colon X(T) \to Y(T),$ and that these maps are *compatible*: for every morphism $\tau \colon T' \to T$ and every $p \in X(T),$
+Let $X$ and $Y$ be schemes. Suppose that for every scheme $T$ we have a map $\alpha_T \colon X(T) \to Y(T),$ and that these maps are *natural* in $T$: for every morphism $\tau \colon T' \to T$ and every $p \in X(T),$
 
 $$
 \alpha_{T'}(p \circ \tau) = \alpha_T(p) \circ \tau.
@@ -409,12 +409,12 @@ $$
 
 If you have to read this proof twice, then this is normal. Almost everybody does. The point is: if you know what a rule does with the universal solution $(x, y),$ then you know what it does with every solution, because you only have to put in the values.
 
-:::corollary{#corollary-schemes-are-known-by-their-points title="A scheme is known by its points with values"}
-If there are bijections $X(T) \to Y(T)$ for all schemes $T,$ and they are compatible, then $X$ and $Y$ are isomorphic.
+:::corollary{#corollary-schemes-are-known-by-their-points title="A scheme is determined by its functor of points"}
+If there are bijections $X(T) \to Y(T)$ for all schemes $T$ that are natural in $T,$ then $X$ and $Y$ are isomorphic.
 :::
 
 :::proof
-The bijections give a morphism $\pi \colon X \to Y.$ Their inverses are also compatible, and so they give a morphism $\rho \colon Y \to X.$ For every $T,$ the map $p \mapsto \rho \circ \pi \circ p$ is the identity of $X(T).$ So $\rho \circ \pi$ and $\operatorname{id}_X$ give the same maps, and by the uniqueness in [](#theorem-yoneda) they are equal. In the same way, $\pi \circ \rho = \operatorname{id}_Y.$
+The bijections give a morphism $\pi \colon X \to Y.$ Their inverses are also natural in $T,$ and so they give a morphism $\rho \colon Y \to X.$ For every $T,$ the map $p \mapsto \rho \circ \pi \circ p$ is the identity of $X(T).$ So $\rho \circ \pi$ and $\operatorname{id}_X$ give the same maps, and by the uniqueness in [](#theorem-yoneda) they are equal. In the same way, $\pi \circ \rho = \operatorname{id}_Y.$
 :::
 
 It is even enough to look at *affine* $T,$ that is, at all rings $R.$ Every scheme $T$ is covered by affine open sets, and points with values in $T$ can be glued from points on these pieces, by [](post:schemes-8#theorem-gluing-morphisms).
@@ -445,7 +445,7 @@ $$
 (a^2 - b^2, 2ab).
 $$
 
-It is again a solution, because $(a^2 - b^2)^2 + (2ab)^2 = (a^2 + b^2)^2 = 1.$ This rule is a formula with whole coefficients, and so it is compatible with all homomorphisms $R \to R'.$ By Yoneda's lemma, it is a morphism $X \to X.$
+It is again a solution, because $(a^2 - b^2)^2 + (2ab)^2 = (a^2 + b^2)^2 = 1.$ This rule is a formula with integer coefficients, and so it is compatible with all homomorphisms $R \to R'.$ By Yoneda's lemma, it is a morphism $X \to X.$
 
 For $R = \mathbb{R}$ it doubles the angle, because $(\cos \alpha + i \sin \alpha)^2 = \cos 2\alpha + i \sin 2\alpha.$ For $R = \mathbb{Q}$ it makes new rational points from old ones: from $(\frac{3}{5}, \frac{4}{5})$ we get $(-\frac{7}{25}, \frac{24}{25}).$ And it also works modulo $7,$ where there are no angles at all.
 :::
@@ -471,12 +471,12 @@ We have sent small schemes to large ones, and we have used this to look at the l
 
 ## Summary
 
-- A solution of equations in a ring $R$ is a morphism $\operatorname{Spec} R \to X.$ In general, $X(T)$ is the set of morphisms $T \to X,$ the *points with values in* $T.$
+- A solution of equations in a ring $R$ is a morphism $\operatorname{Spec} R \to X.$ In general, $X(T)$ is the set of morphisms $T \to X,$ the *$T$-valued points* of $X.$
 - A point with values in a field $K$ is a point $x \in X$ with a homomorphism $\kappa(x) \to K.$ Several solutions can belong to the same point.
 - Points with values in a line are paths, points with values in a double point are directions, and points with values in $\mathbb{Z}$ have a remainder for every prime number.
-- From $T' \to T$ we get $X(T) \to X(T').$ So if there is no solution modulo $n,$ then there is no solution with whole numbers.
+- From $T' \to T$ we get $X(T) \to X(T').$ So if there is no solution modulo $n,$ then there is no solution with integers.
 - For a field or a local ring, the points of $\mathbb{P}^n$ are lists $(a_0 : \ldots : a_n)$ with at least one unit.
-- *Yoneda's lemma*: a compatible rule $X(T) \to Y(T)$ for all $T$ is the same as a morphism $X \to Y.$ So a scheme is known by its points with values.
+- *Yoneda's lemma*: a family of maps $X(T) \to Y(T)$ that is natural in $T$ is the same as a morphism $X \to Y.$ So a scheme is determined by its *functor of points* $T \mapsto X(T).$
 - The reason is the *universal point*, the identity $X \to X.$
 
 ## Exercises
@@ -502,7 +502,7 @@ Let $f \in k[x, y],$ let $f(a, b) = 0,$ and let $X = \operatorname{Spec} k[x, y]
 :::
 
 :::exercise
-Show that the equation $x^2 + y^2 = 3z^2$ has no solution with whole numbers except for $(0, 0, 0).$ Conclude that $x^2 + y^2 = 3$ does not even have a *rational* solution.
+Show that the equation $x^2 + y^2 = 3z^2$ has no solution with integers except for $(0, 0, 0).$ Conclude that $x^2 + y^2 = 3$ does not even have a *rational* solution.
 :::
 
 :::exercise
