@@ -1,0 +1,522 @@
+---
+title: "Schemes - 15"
+subtitle: "Checking On Affine Pieces"
+author: "Antonio Cocan"
+pubDatetime: 2027-01-01T23:20:00+02:00
+modDatetime: 2027-01-01T23:20:00+02:00
+description: "A scheme has infinitely many affine pieces. Do we have to check all of them? We see what can go wrong, prove the lemma that saves us, and meet Noetherian schemes."
+tags:
+  - mathematics
+  - algebraic-geometry
+featured: false
+draft: false
+---
+
+import manyAffinePieces from "./schemes-affine-pieces-figures/many-affine-pieces-moving.svg";
+import manyAffinePiecesStill from "./schemes-affine-pieces-figures/many-affine-pieces.svg";
+import twoGoodPieces from "./schemes-affine-pieces-figures/two-good-pieces-moving.svg";
+import twoGoodPiecesStill from "./schemes-affine-pieces-figures/two-good-pieces.svg";
+import oneGeneratorNeverFits from "./schemes-affine-pieces-figures/one-generator-never-fits-moving.svg";
+import oneGeneratorNeverFitsStill from "./schemes-affine-pieces-figures/one-generator-never-fits.svg";
+import aSmallCommonPiece from "./schemes-affine-pieces-figures/a-small-common-piece-moving.svg";
+import aSmallCommonPieceStill from "./schemes-affine-pieces-figures/a-small-common-piece.svg";
+import weCutTwoTimes from "./schemes-affine-pieces-figures/we-cut-two-times-moving.svg";
+import weCutTwoTimesStill from "./schemes-affine-pieces-figures/we-cut-two-times.svg";
+import howGoodNewsSpreads from "./schemes-affine-pieces-figures/how-good-news-spreads-moving.svg";
+import howGoodNewsSpreadsStill from "./schemes-affine-pieces-figures/how-good-news-spreads.svg";
+import powersAlsoGiveOne from "./schemes-affine-pieces-figures/powers-also-give-one-moving.svg";
+import powersAlsoGiveOneStill from "./schemes-affine-pieces-figures/powers-also-give-one.svg";
+import oneStaircaseThreeWindows from "./schemes-affine-pieces-figures/one-staircase-three-windows-moving.svg";
+import oneStaircaseThreeWindowsStill from "./schemes-affine-pieces-figures/one-staircase-three-windows.svg";
+import infinitelyManyGoodPoints from "./schemes-affine-pieces-figures/infinitely-many-good-points-moving.svg";
+import infinitelyManyGoodPointsStill from "./schemes-affine-pieces-figures/infinitely-many-good-points.svg";
+import onePointEndlessDirections from "./schemes-affine-pieces-figures/one-point-endless-directions-moving.svg";
+import onePointEndlessDirectionsStill from "./schemes-affine-pieces-figures/one-point-endless-directions.svg";
+import everyPointLooksFine from "./schemes-affine-pieces-figures/every-point-looks-fine-moving.svg";
+import everyPointLooksFineStill from "./schemes-affine-pieces-figures/every-point-looks-fine.svg";
+
+## Introduction
+
+In [](post:schemes-9) we asked whether a scheme is connected or irreducible. These questions are only about the *space*. Now we also want to use the *functions*. For example, we would like to say that a scheme is Noetherian if its rings are Noetherian.
+
+But here we have a problem. For an affine scheme, there is one ring, and we can look at it. A general scheme has *many* affine pieces, and every one of them has its own ring.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={manyAffinePiecesStill.src} />
+  <img
+    src={manyAffinePieces.src}
+    alt="A green circle with holes. First one point is missing, then two points, then three, and then five"
+    width="720"
+    height="340"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Some affine pieces of the projective line.*
+
+Already the projective line has infinitely many affine pieces. We can take away one point, or two points, or any finite number of points, and what is left is affine. So which pieces do we have to check?
+
+- *All* of them? Then we would never finish.
+- Only *some* of them that cover the scheme, for example the two lines from which we have glued $\mathbb{P}^1_k?$ This would be easy. But what if somebody else covers the scheme in a different way and gets a different answer?
+
+In this post we show that for many properties both questions have the *same* answer. If the property is true on some pieces that cover the scheme, then it is true on all pieces. The reason is a short lemma that is used again and again in algebraic geometry. With its help, we define Noetherian schemes.
+
+This post goes with Section 5.3 of [[Vak25]](#vak25).
+
+## It Can Go Wrong
+
+Before we prove something, let us see that there is really something to prove. Here is the simplest example.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoGoodPiecesStill.src} />
+  <img
+    src={twoGoodPieces.src}
+    alt="Two regions with one point each. First the left one is golden, then the right one. Then two functions appear: one has the values 1 and 0, and the other one has the values 0 and 1"
+    width="720"
+    height="302"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The two points of $\operatorname{Spec}(k \times k).$*
+
+:::example{#example-domains-can-fail title="Two good pieces, and a bad whole"}
+Let $k$ be a field, and let $X = \operatorname{Spec}(k \times k).$ It consists of two single points. Each of them is an affine open piece, and its ring is $k.$ This is an integral domain.
+
+But $X$ itself is also an affine open piece, and its ring is $k \times k.$ There, $f = (1, 0)$ and $g = (0, 1)$ are not zero, but $fg = (0, 0).$ So this ring is *not* an integral domain.
+:::
+
+So "the ring is an integral domain" is a property that can be true on a cover, but false on another piece. Somebody who only looks at the two points would never see the problem.
+
+In this example, the scheme falls into two parts, and so one could think that this is the only reason. Here is an example from number theory that is much more surprising.
+
+:::example{#example-one-generator-can-fail title="One generator is not enough"}
+Let $A = \mathbb{Z}[\sqrt{-5}],$ that is, all numbers $a + b \sqrt{-5}$ with whole numbers $a$ and $b.$ We look at the ideal
+
+$$
+\mathfrak{a} = \langle 2, 1 + \sqrt{-5} \rangle.
+$$
+
+We have $3 - 2 = 1,$ and so $\mathbb{D}(2)$ and $\mathbb{D}(3)$ cover $\operatorname{Spec} A.$ In both pieces, *one* generator is enough for $\mathfrak{a}.$
+
+1. In $A_2$ we can divide by $2.$ So $\mathfrak{a}$ becomes the whole ring, and it is generated by $1.$
+2. In $A_3$ we can divide by $3.$ Since $(1 + \sqrt{-5})(1 - \sqrt{-5}) = 6,$ we have
+   $$
+   2 = \tfrac{1}{3} (1 - \sqrt{-5})(1 + \sqrt{-5}).
+   $$
+   So $2$ is a multiple of $1 + \sqrt{-5},$ and $\mathfrak{a}$ is generated by $1 + \sqrt{-5}$ alone.
+
+But in the whole ring $A,$ one generator is *not* enough!
+:::
+
+Why not? We can see it in a picture. The ring $A$ is a lattice of points in the complex plane. The ideal $\mathfrak{a}$ consists of every second point, like the squares of one colour on a chessboard.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneGeneratorNeverFitsStill.src} />
+  <img
+    src={oneGeneratorNeverFits.src}
+    alt="A lattice in which every second point is golden. A larger lattice of green rings turns around the middle point, and the rings are never all on golden points"
+    width="720"
+    height="346"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The ideal $\langle 2, 1 + \sqrt{-5} \rangle$ and the multiples of one number.*
+
+All multiples of one number $z$ form a copy of the whole lattice, which is turned and made larger by $z.$ Since $\mathfrak{a}$ consists of *half* of the points, the copy has to be larger by the factor $\sqrt{2}.$ Now we can turn it as much as we like, but it never fits!
+
+:::proof
+Assume that $\mathfrak{a} = \langle z \rangle$ with $z = a + b \sqrt{-5}.$ For every element $w$ of $A$ let $N(w) = |w|^2,$ and so $N(z) = a^2 + 5 b^2.$ This is a whole number, and $N(vw) = N(v) N(w).$ Since $2$ and $1 + \sqrt{-5}$ are multiples of $z,$ the number $N(z)$ divides $N(2) = 4$ and $N(1 + \sqrt{-5}) = 6.$ So it is $1$ or $2.$ But $a^2 + 5 b^2 = 2$ has no solution with whole numbers. So $N(z) = 1,$ and $z = \pm 1.$
+
+Then $1 \in \mathfrak{a}.$ But every element $c + d \sqrt{-5}$ of $\mathfrak{a}$ has the property that $c - d$ is even. This is true for $2$ and for $1 + \sqrt{-5},$ and if it is true for $c + d \sqrt{-5},$ then also for its product with $\sqrt{-5},$ which is $-5d + c \sqrt{-5}.$ For $1$ it is false. This is a contradiction.
+:::
+
+With a little more number theory one can show that in the two pieces not only $\mathfrak{a},$ but *every* ideal has one generator. So also the property "every ideal has one generator" can be true on a cover, but false for the whole ring.
+
+So we really have to be careful. For some properties it is enough to look at a cover, and for others it is not. What makes the difference?
+
+## A Small Common Piece
+
+Let $U$ and $V$ be two affine open sets in a scheme $X.$ How can something that we know about $U$ tell us something about $V?$ They only know each other through their common part $U \cap V.$
+
+This common part can be difficult. In fact, it does not even have to be affine. (If we glue two planes along everything except for the origin, then we get a plane with two origins, and $U \cap V$ is the plane without the origin.) But we don't need all of it. Small pieces are enough.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aSmallCommonPieceStill.src} />
+  <img
+    src={aSmallCommonPiece.src}
+    alt="Two large regions U and V that overlap. A point moves around in the common part, and a small golden region moves with it and always stays inside of both"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A small piece around a common point of $U$ and $V.$*
+
+:::lemma{#lemma-small-common-pieces title="Small common pieces"}
+Let $U$ and $V$ be affine open sets in a scheme $X,$ and let $x \in U \cap V.$ Then there is an open set $W$ with $x \in W \subseteq U \cap V$ that is a distinguished open set in $U$ *and* in $V.$
+:::
+
+How can we find it? We cut two times.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={weCutTwoTimesStill.src} />
+  <img
+    src={weCutTwoTimes.src}
+    alt="Two regions U and V that overlap, and a point in both. First a green region appears around the point inside of both, and then a smaller golden region inside of the green one"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. First we cut in $U,$ and then in $V.$*
+
+First we cut in $U,$ and we get a small piece that lies in $V.$ But it does not have to be distinguished in $V.$ So we cut once more, this time in $V,$ and we get an even smaller piece. Now it is distinguished in $V.$ Is it still distinguished in $U?$ Yes, and this is the nice point of the proof: two cuts in a row are the same as one cut.
+
+:::proof
+Let $U = \operatorname{Spec} A$ and $V = \operatorname{Spec} B.$ The set $U \cap V$ is open in $U,$ and so there is an $f \in A$ with $x \in \mathbb{D}(f) \subseteq U \cap V.$ This set is open in $V,$ and so there is a $g \in B$ with $x \in \mathbb{D}(g) \subseteq \mathbb{D}(f).$ Let $W = \mathbb{D}(g).$ It is distinguished in $V.$
+
+Now we restrict the function $g$ to $\mathbb{D}(f).$ There, the ring is $A_f,$ and so $g$ becomes a fraction $\frac{a}{f^n}$ with $a \in A.$ The set $W$ consists of the points of $\mathbb{D}(f)$ at which this function is not zero. Since $f$ is not zero on $\mathbb{D}(f),$ these are the points of $U$ at which neither $f$ nor $a$ is zero. So $W = \mathbb{D}(af)$ in $U.$
+:::
+
+## The Lemma
+
+Now imagine that we have some good pieces that cover the scheme, and that somebody shows us a new affine piece $U.$ Is it good as well? We let the good news spread in two steps.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={howGoodNewsSpreadsStill.src} />
+  <img
+    src={howGoodNewsSpreads.src}
+    alt="Four golden regions cover everything. A new white region U appears in the middle. Small golden discs fill it one after the other, and at the end the whole region is golden"
+    width="720"
+    height="350"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. From some affine pieces to a new affine piece.*
+
+1. **Down.** Around every point of $U$ there is a small piece that is distinguished in $U$ and also in one of the good pieces. If good pieces have good small pieces, then it is good.
+2. **Up.** Now $U$ is covered by small good pieces. If this is enough to make $U$ good, then we are done.
+
+So a property only has to do these two things.
+
+:::lemma{#lemma-affine-communication title="Affine communication lemma"}
+Let $P$ be a property of rings (such that isomorphic rings either both have it or both do not have it). Assume:
+
+1. If $A$ has $P,$ then $A_f$ has $P$ for every $f \in A.$
+2. If $\langle f_1, \ldots, f_n \rangle = A$ and all the rings $A_{f_1}, \ldots, A_{f_n}$ have $P,$ then $A$ has $P.$
+
+Let $X$ be a scheme that is covered by affine open sets whose rings have $P.$ Then the ring of *every* affine open set of $X$ has $P.$
+:::
+
+:::proof
+Let $X$ be covered by affine open sets $U_i$ whose rings have $P,$ and let $U = \operatorname{Spec} A$ be any affine open set.
+
+**Down.** Let $x \in U.$ Then $x \in U_i$ for some $i.$ By [](#lemma-small-common-pieces), there is an open set $W$ with $x \in W \subseteq U \cap U_i$ that is distinguished in both. In $U_i$ we have $W = \mathbb{D}(g),$ and so the ring $\mathscr{O}_X(W)$ is a localization of the ring of $U_i$ at one element. By 1., it has $P.$ In $U$ we have $W = \mathbb{D}(f)$ with $f \in A,$ and so $\mathscr{O}_X(W) \cong A_f.$ Hence $A_f$ has $P.$
+
+**Up.** So $U$ is covered by sets $\mathbb{D}(f)$ such that $A_f$ has $P.$ By [](post:schemes-structure-sheaf#corollary-finitely-many-are-enough), finitely many of them are enough, say $\mathbb{D}(f_1), \ldots, \mathbb{D}(f_n).$ By [](post:schemes-structure-sheaf#proposition-covers-and-one), $\langle f_1, \ldots, f_n \rangle = A.$ By 2., $A$ has $P.$
+:::
+
+The name comes from Ravi Vakil [[Vak25]](#vak25). The affine pieces *communicate* with each other. We say that a property with 1. and 2. can be *checked on affine pieces*.
+
+The first condition is usually easy. The second one is the interesting one: here we have to build something in $A$ from things that we only know in the $A_{f_i}.$ The two examples from above fail exactly here. If $A$ is an integral domain and $f \neq 0,$ then $A_f$ is an integral domain, too. But we can't go up again.
+
+## How We Go Up
+
+How can we get from the rings $A_{f_i}$ back to $A?$ We always use the same trick. We have seen it when we built the structure sheaf: if $f_1, \ldots, f_n$ give the number $1,$ then also their *powers* do.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={powersAlsoGiveOneStill.src} />
+  <img
+    src={powersAlsoGiveOne.src}
+    alt="First three squares, two of them green and one golden. Then nine squares, and then eighty-one squares. Always exactly one of them is golden"
+    width="720"
+    height="344"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The powers of $3$ and $2$ also give the number $1.$*
+
+Look at the numbers $2$ and $3.$ We have $3 - 2 = 1.$ For the squares we have $9 - 2 \cdot 4 = 1,$ and for the cubes $3 \cdot 27 - 10 \cdot 8 = 1.$ The powers become larger and larger, but they still give $1.$
+
+There is a simple reason. A function and its powers are zero at the same points. So $\mathbb{D}(f_i^N) = \mathbb{D}(f_i),$ and if the sets $\mathbb{D}(f_i)$ cover $\operatorname{Spec} A,$ then also the sets $\mathbb{D}(f_i^N)$ do. By [](post:schemes-structure-sheaf#proposition-covers-and-one), $\langle f_1^N, \ldots, f_n^N \rangle = A.$
+
+Why do we need powers? Because in $A_{f_i}$ there are fractions, and we have to multiply by a power of $f_i$ to make the denominators disappear. Here is the trick at work.
+
+:::lemma{#lemma-ideals-on-a-cover title="Ideals can be compared on a cover"}
+Let $A$ be a ring with $\langle f_1, \ldots, f_n \rangle = A,$ and let $\mathfrak{a} \subseteq \mathfrak{b}$ be ideals of $A.$ If $\mathfrak{a}$ and $\mathfrak{b}$ generate the same ideal in every ring $A_{f_i},$ then $\mathfrak{a} = \mathfrak{b}.$
+:::
+
+:::proof
+Let $b \in \mathfrak{b}.$ In $A_{f_i}$ we can write $\frac{b}{1} = \frac{a_i}{f_i^m}$ with $a_i \in \mathfrak{a}.$ So by the definition of fractions, $f_i^N b \in \mathfrak{a}$ if $N$ is large enough. Since there are only finitely many $f_i,$ we can take the same $N$ for all of them.
+
+Now $\langle f_1^N, \ldots, f_n^N \rangle = A,$ and so $1 = c_1 f_1^N + \ldots + c_n f_n^N$ with $c_i \in A.$ We multiply by $b$ and get
+
+$$
+b = c_1 f_1^N b + \ldots + c_n f_n^N b \in \mathfrak{a}.
+$$
+
+So $\mathfrak{b} \subseteq \mathfrak{a}.$
+:::
+
+## Noetherian Schemes
+
+A ring is Noetherian if every ideal is generated by finitely many elements. By [](post:schemes-9#lemma-growing-ideals), this means that a growing staircase of ideals always ends. Can we check this on affine pieces?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneStaircaseThreeWindowsStill.src} />
+  <img
+    src={oneStaircaseThreeWindows.src}
+    alt="Three windows in which golden steps are put on top of each other. The first window stops after two steps, the last one after three steps, and the middle one after five steps"
+    width="720"
+    height="326"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A growing staircase of ideals, seen in three open pieces.*
+
+Let us watch a growing staircase of ideals through three windows, one for each of three open pieces. In the first window, it stops after two steps. In the last window, it stops after three steps, and in the middle one after five. We only have to wait for the last one. Then nothing grows in any window, and so nothing grows at all.
+
+:::proposition{#proposition-noetherian-on-affine-pieces title="Noetherian on affine pieces"}
+Let $A$ be a ring.
+
+1. If $A$ is Noetherian, then $A_f$ is Noetherian for every $f \in A.$
+2. If $\langle f_1, \ldots, f_n \rangle = A$ and all $A_{f_i}$ are Noetherian, then $A$ is Noetherian.
+
+So the property "Noetherian" can be checked on affine pieces.
+:::
+
+:::proof
+1. Let $\mathfrak{b}$ be an ideal of $A_f.$ By [](post:schemes-3#lemma-ideals-of-quotients-and-localizations), it is generated by the elements $\frac{a}{1}$ with $a$ in some ideal $\mathfrak{a}$ of $A.$ Since $\mathfrak{a}$ is generated by finitely many elements, so is $\mathfrak{b}.$
+
+2. Let $\mathfrak{a}_1 \subseteq \mathfrak{a}_2 \subseteq \ldots$ be ideals of $A.$ In each $A_{f_i},$ the ideals that they generate stop growing after some step. Let $m$ be the last of these finitely many steps. Then for every $j \geq m,$ the ideals $\mathfrak{a}_m$ and $\mathfrak{a}_j$ generate the same ideal in every $A_{f_i}.$ By [](#lemma-ideals-on-a-cover), $\mathfrak{a}_m = \mathfrak{a}_j.$ So the staircase ends, and $A$ is Noetherian by [](post:schemes-9#lemma-growing-ideals).
+:::
+
+Now we can define the property for schemes, and we don't have to be afraid that it depends on the cover.
+
+:::definition{#definition-noetherian-scheme title="Noetherian scheme"}
+Let $X$ be a scheme.
+
+1. $X$ is called *locally Noetherian* if it is covered by affine open sets $\operatorname{Spec} A_i$ with Noetherian rings $A_i.$
+2. $X$ is called *Noetherian* if it is locally Noetherian and quasi-compact, that is, if *finitely many* such sets are enough.
+:::
+
+:::corollary{#corollary-noetherian-affine-schemes title="Nothing new for affine schemes"}
+Let $X$ be a locally Noetherian scheme. Then the ring of every affine open set of $X$ is Noetherian. In particular, $\operatorname{Spec} A$ is a Noetherian scheme if and only if $A$ is a Noetherian ring.
+:::
+
+:::proof
+The first statement is [](#lemma-affine-communication) together with [](#proposition-noetherian-on-affine-pieces). For the second statement, we use that $\operatorname{Spec} A$ is always quasi-compact.
+
+$(\Rightarrow)$ The set $\operatorname{Spec} A$ is an affine open set of itself. So $A$ is Noetherian by the first statement.
+
+$(\Leftarrow)$ The single set $\operatorname{Spec} A$ is a cover as in the definition.
+:::
+
+This looks like a small thing, but it is exactly what we wanted. A scheme $\operatorname{Spec} A$ could have a cover by pieces with very nice rings, while $A$ itself is terrible. Now we know that for "Noetherian" this can't happen.
+
+:::examples{#examples-noetherian-schemes title="Noetherian or not?"}
+1. $\operatorname{Spec} \mathbb{Z},$ the line, the plane, and all schemes $\operatorname{Spec} k[x_1, \ldots, x_n]/\mathfrak{a}$ are Noetherian by [](post:schemes-9#theorem-hilberts-basis-theorem).
+2. $\mathbb{P}^n_k$ is Noetherian, because it is covered by $n + 1$ affine sets with the ring of polynomials in $n$ variables. The line with two origins is Noetherian, too.
+3. $\operatorname{Spec} k[x_1, x_2, x_3, \ldots]$ with infinitely many variables is not Noetherian. The ideal $\langle x_1, x_2, x_3, \ldots \rangle$ is not generated by finitely many elements.
+:::
+
+Almost everything that we meet in this series is Noetherian. And from a Noetherian scheme we get many good things for free.
+
+:::proposition{#proposition-properties-of-noetherian-schemes title="What we get for free"}
+Let $X$ be a Noetherian scheme.
+
+1. The space $X$ is Noetherian. So $X$ has only finitely many irreducible components.
+2. Every open subset of $X$ is again a Noetherian scheme.
+3. All local rings $\mathscr{O}_{X, x}$ are Noetherian.
+:::
+
+:::proof
+1. $X$ is a union of finitely many affine open sets $\operatorname{Spec} A_i$ with Noetherian rings. By [](post:schemes-9#lemma-growing-ideals), each of them is a Noetherian space. By [](post:schemes-9#corollary-finite-unions), $X$ is a Noetherian space, and by [](post:schemes-9#theorem-finitely-many-components), it has only finitely many components.
+
+2. Let $W \subseteq X$ be open. By [](post:schemes-9#proposition-noetherian-and-quasi-compact), $W$ is quasi-compact. The affine open sets of $X$ that lie in $W$ cover $W,$ and by [](#corollary-noetherian-affine-schemes), their rings are Noetherian.
+
+3. Let $\operatorname{Spec} A$ be an affine open neighbourhood of $x,$ and let $x$ be the prime ideal $\mathfrak{p}.$ Then $A$ is Noetherian and $\mathscr{O}_{X, x} \cong A_{\mathfrak{p}}.$ By [](post:schemes-3#lemma-ideals-of-quotients-and-localizations), the ideals of $A_{\mathfrak{p}}$ come from ideals of $A,$ and so they are generated by finitely many elements.
+:::
+
+Why do we ask for two things in the definition, *locally Noetherian* and *quasi-compact*? Here is a scheme that has only the first one.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={infinitelyManyGoodPointsStill.src} />
+  <img
+    src={infinitelyManyGoodPoints.src}
+    alt="A row of points that goes on forever. The first point disappears, all others move to the left, and the row looks the same as before"
+    width="720"
+    height="258"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Infinitely many single points.*
+
+We take infinitely many copies of $\operatorname{Spec} k,$ and we put them next to each other. Every point is an open piece with the ring $k.$ It can't be simpler! But we can take away one point after the other, and there are always infinitely many left. So this staircase of closed sets never ends, and the scheme is locally Noetherian, but not Noetherian.
+
+## Small Space, Large Ring
+
+If $X$ is a Noetherian scheme, then it is also a Noetherian *space*. Is the converse true?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onePointEndlessDirectionsStill.src} />
+  <img
+    src={onePointEndlessDirections.src}
+    alt="One black point. One short line after another grows out of it in a new direction"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. One point with more and more nilpotent directions.*
+
+No! Let $A = k[x_1, x_2, x_3, \ldots]/\langle x_1^2, x_2^2, x_3^2, \ldots \rangle.$ All variables are nilpotent, and so they are zero at every point. So $\operatorname{Spec} A$ has only *one* point, and there is no smaller space than this. But the ring is very large. It is like the double point, but with a new direction in each step, and this goes on forever. The ideal $\langle x_1, x_2, x_3, \ldots \rangle$ is not generated by finitely many elements.
+
+So the space can't see that something is wrong. Once more, a scheme is *more* than its points.
+
+| Scheme | Noetherian space | locally Noetherian | Noetherian |
+|---|---|---|---|
+| $\mathbb{P}^n_k$ | yes | yes | yes |
+| infinitely many single points | **no** | yes | **no** |
+| one point with infinitely many directions | yes | **no** | **no** |
+| $\operatorname{Spec} k[x_1, x_2, x_3, \ldots]$ | **no** | **no** | **no** |
+
+## What Can The Points See?
+
+There is an even smaller place where we can look: a single point and its local ring. Is a scheme locally Noetherian if *all local rings* are Noetherian? Then we would not need any affine pieces.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={everyPointLooksFineStill.src} />
+  <img
+    src={everyPointLooksFine.src}
+    alt="A row of points that come closer and closer together. A magnifying glass moves along the row, and in it there is always just one single point"
+    width="720"
+    height="316"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. We look at each local ring. (The picture can only show a small part of this space.)*
+
+:::example{#example-local-rings-are-blind title="Every point looks fine"}
+Let $\mathbb{F}_2 = \{ 0, 1 \}$ be the field with two elements, and let $A$ be the ring of all infinite sequences $(a_1, a_2, a_3, \ldots)$ with $a_i \in \mathbb{F}_2.$ We add and multiply in every place.
+
+**Every local ring is $\mathbb{F}_2.$** Let $\mathfrak{p}$ be a prime ideal, and let $a \in A.$ Since $0^2 = 0$ and $1^2 = 1,$ we have $a^2 = a,$ that is, $a (1 - a) = 0.$ One of the two factors is not in $\mathfrak{p},$ because their sum is $1.$ In $A_{\mathfrak{p}}$ it is a unit, and so the other one is $0.$ Hence $a = 0$ or $a = 1$ in $A_{\mathfrak{p}}.$ So also fractions are only $0$ or $1,$ and $A_{\mathfrak{p}} = \mathbb{F}_2.$ This is a field, and nothing could be more Noetherian.
+
+**But $A$ is not Noetherian.** Let $\mathfrak{a}$ be the ideal of all sequences with only finitely many $1$'s. If finitely many of them are given, then after some place all of them are $0.$ The same is true for everything that they generate, and so they don't generate $\mathfrak{a}.$
+:::
+
+So to see whether a scheme is Noetherian, it is not enough to look at the points one after the other. We have to look at whole pieces.
+
+For other properties, the points see everything. So for every new property of schemes, we should ask: *where* can we check it?
+
+| Property of the rings | on affine pieces that cover the scheme | at the points |
+|---|---|---|
+| Noetherian | yes | **no** |
+| reduced: no nilpotent elements except for $0$ | yes | yes |
+| integral domain | **no** | **no** |
+| every ideal has one generator | **no** | **no** |
+
+We will prove the second row in the next step.
+
+## One More Property
+
+Let us use the lemma a second time, for a property that will be important when we speak about morphisms. Many of our rings are generated by finitely many elements *over a field*: every element is a polynomial in $x_1, \ldots, x_n$ with coefficients in $k.$ We can say this over any ring $R.$
+
+:::definition{#definition-finitely-generated-over-a-ring title="Finitely generated over a ring"}
+Let $R \to A$ be a ring homomorphism. We say that $A$ is *finitely generated over* $R$ if there are $a_1, \ldots, a_n \in A$ such that every element of $A$ is a polynomial in $a_1, \ldots, a_n$ with coefficients in $R.$
+:::
+
+So these are the rings $R[x_1, \ldots, x_n]/\mathfrak{a}.$
+
+:::proposition{#proposition-finitely-generated-on-affine-pieces title="Finitely generated on affine pieces"}
+Let $R \to A$ be a ring homomorphism.
+
+1. If $A$ is finitely generated over $R,$ then so is $A_f$ for every $f \in A.$
+2. If $\langle f_1, \ldots, f_n \rangle = A$ and all $A_{f_i}$ are finitely generated over $R,$ then so is $A.$
+:::
+
+:::proof
+1. We take the generators of $A$ and the element $\frac{1}{f}.$
+
+2. In each $A_{f_i}$ we choose finitely many generators $\frac{a_{i j}}{f_i^m}.$ We write $1 = c_1 f_1 + \ldots + c_n f_n.$ Let $B \subseteq A$ be the set of all polynomials in the finitely many elements $a_{i j},$ $f_i$ and $c_i$ with coefficients in $R.$ We show that $B = A.$
+
+   Let $a \in A.$ In $A_{f_i},$ it is a polynomial in the generators. So if $N$ is large enough, then $f_i^N a$ is an element of $B$ for every $i.$ The elements $f_i$ and $c_i$ lie in the ring $B,$ and so $\langle f_1, \ldots, f_n \rangle = B$ *in the ring* $B.$ Hence there are also $b_i \in B$ with $1 = b_1 f_1^N + \ldots + b_n f_n^N.$ We multiply by $a,$ and we get $a = b_1 (f_1^N a) + \ldots + b_n (f_n^N a) \in B.$
+:::
+
+Did you see it? It was the same trick again: make the denominators disappear with large powers, and then put everything together with the number $1.$
+
+## Outlook
+
+Now we have a tool that lets us speak about rings on a scheme. We will use it at once. In the next step we ask for schemes without nilpotent functions, which are called *reduced*, and for schemes whose rings are integral domains, which are called *integral*. We have seen that integral domains make trouble, and so we have to define them with more care. At the end, there will be a very nice answer that brings together the space and the functions.
+
+## Summary
+
+- A scheme has many affine pieces. So for a property of rings we have to ask whether it depends on the cover.
+- "Integral domain" and "every ideal has one generator" can be true on a cover, but false for the whole ring.
+- Around each common point of two affine open sets, there is a small piece that is distinguished in both.
+- *Affine communication lemma*: if a property goes down to $A_f$ and up from a cover by sets $\mathbb{D}(f_i),$ then it is enough to check it on some affine pieces that cover the scheme.
+- To go up, we use that large powers $f_1^N, \ldots, f_n^N$ also generate the number $1.$
+- A scheme is *locally Noetherian* if it is covered by spectra of Noetherian rings, and *Noetherian* if finitely many of them are enough.
+- A Noetherian scheme has a Noetherian space, but the converse is wrong. Noetherian local rings are not enough either.
+
+## Exercises
+
+:::exercise
+Write $1$ as $a \cdot 4^2 + b \cdot 5^2$ with whole numbers $a$ and $b.$ Then find $a$ and $b$ with $1 = a \cdot 2^5 + b \cdot 3^5.$
+:::
+
+:::exercise
+We glue two planes along everything except for the origin. Describe the small common piece $W$ from [](#lemma-small-common-pieces) for a point $(1, 0).$ What is $f,$ and what is $g?$
+:::
+
+:::exercise
+Let $n \geq 2.$ Show that the property "$n$ is zero in the ring" can be checked on affine pieces. Is this also true for the property "$n$ is a unit in the ring"?
+:::
+
+:::exercise
+Which of these properties can be checked on affine pieces? Prove it, or find a counterexample.
+
+1. The ring has only finitely many elements.
+2. The ring is a field or zero.
+3. The ring has only finitely many prime ideals.
+:::
+
+:::exercise
+Let $A = \mathbb{Z}[\sqrt{-5}]$ and $\mathfrak{b} = \langle 3, 1 + \sqrt{-5} \rangle.$ Show that $\mathbb{D}(2)$ and $\mathbb{D}(3)$ cover $\operatorname{Spec} A,$ and that one generator is enough for $\mathfrak{b}$ in each of the two pieces. Is one generator enough in $A?$
+:::
+
+:::exercise
+Let $\langle f_1, \ldots, f_n \rangle = A$ and $a \in A.$ Show that $a = 0$ if $a$ is zero in all $A_{f_i},$ and that $a$ is a unit if $a$ is a unit in all $A_{f_i}.$ Try to do it in two ways: with the trick of the powers, and with the structure sheaf.
+:::
+
+:::exercise
+Show that a scheme is Noetherian if it is covered by finitely many open sets that are Noetherian schemes. Conclude that the scheme $\operatorname{Proj} k[x_0, \ldots, x_n]/\mathfrak{a}$ is Noetherian for every homogeneous ideal $\mathfrak{a}.$
+:::
+
+:::exercise
+Let $X$ be a locally Noetherian scheme. Show that every point has an open neighbourhood that meets only finitely many irreducible components of $X.$
+:::
+
+:::exercise
+Let $\mathfrak{a}$ be an ideal of $A$ and $\langle f_1, \ldots, f_n \rangle = A.$ Show that $\mathfrak{a}$ is generated by finitely many elements if this is true for the ideal that it generates in each $A_{f_i}.$ Compare this with [](#example-one-generator-can-fail). How many generators do you get?
+:::
+
+:::exercise
+Let $A$ be the ring of sequences from [](#example-local-rings-are-blind). Show that $\operatorname{Spec} A$ has a closed point for every number $n = 1, 2, 3, \ldots,$ and that there are more points than these. (Hint: look at a maximal ideal that contains all sequences with only finitely many $1$'s.)
+:::
+
+## References
+
+- <span id="gw20">[GW20]</span> U. Görtz and T. Wedhorn, *Algebraic Geometry I: Schemes*, 2nd ed., Springer Spektrum, 2020.
+- <span id="har77">[Har77]</span> R. Hartshorne, *Algebraic Geometry*, Graduate Texts in Mathematics 52, Springer, 1977.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).
