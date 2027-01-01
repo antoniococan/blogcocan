@@ -1,0 +1,466 @@
+---
+title: "Schemes - 14"
+subtitle: "The Points Of A Scheme"
+author: "Antonio Cocan"
+pubDatetime: 2027-01-01T22:45:00+02:00
+modDatetime: 2027-01-01T22:45:00+02:00
+description: "Large points, small points, and points in between: we draw their family tree, we learn to go down and up in it, and we meet the famous picture of the arithmetic plane."
+tags:
+  - mathematics
+  - algebraic-geometry
+featured: false
+draft: false
+---
+
+import aFamilyTreeOfPoints from "./schemes-points-figures/a-family-tree-of-points-moving.svg";
+import aFamilyTreeOfPointsStill from "./schemes-points-figures/a-family-tree-of-points.svg";
+import lookingDownAndLookingUp from "./schemes-points-figures/looking-down-and-looking-up-moving.svg";
+import lookingDownAndLookingUpStill from "./schemes-points-figures/looking-down-and-looking-up.svg";
+import oneParentAndTwoOrigins from "./schemes-points-figures/one-parent-and-two-origins-moving.svg";
+import oneParentAndTwoOriginsStill from "./schemes-points-figures/one-parent-and-two-origins.svg";
+import aShapeBecomesAPoint from "./schemes-points-figures/a-shape-becomes-a-point-moving.svg";
+import aShapeBecomesAPointStill from "./schemes-points-figures/a-shape-becomes-a-point.svg";
+import twoGenericPoints from "./schemes-points-figures/two-generic-points-moving.svg";
+import twoGenericPointsStill from "./schemes-points-figures/two-generic-points.svg";
+import allCurvesThroughAPoint from "./schemes-points-figures/all-curves-through-a-point-moving.svg";
+import allCurvesThroughAPointStill from "./schemes-points-figures/all-curves-through-a-point.svg";
+import closedInWhichSpace from "./schemes-points-figures/closed-in-which-space-moving.svg";
+import closedInWhichSpaceStill from "./schemes-points-figures/closed-in-which-space.svg";
+import theArithmeticPlane from "./schemes-points-figures/the-arithmetic-plane-moving.svg";
+import theArithmeticPlaneStill from "./schemes-points-figures/the-arithmetic-plane.svg";
+import aCurveOverAllPrimes from "./schemes-points-figures/a-curve-over-all-primes-moving.svg";
+import aCurveOverAllPrimesStill from "./schemes-points-figures/a-curve-over-all-primes.svg";
+import twoNumbersMeetOverFive from "./schemes-points-figures/two-numbers-meet-over-five-moving.svg";
+import twoNumbersMeetOverFiveStill from "./schemes-points-figures/two-numbers-meet-over-five.svg";
+
+## Introduction
+
+What is strange about schemes? If you ask people who learn them for the first time, then most of them will say: *the points*. In ordinary geometry, all points are equal. In a scheme, some points are large and some are small, some are closed and some are not, and a whole curve can be one single point.
+
+We have met these points from the beginning, but always one after the other. In this post we look at all of them together. They are not a wild crowd. They are related to each other like the members of a family, and if we draw their *family tree*, then everything becomes clear.
+
+- We draw the family tree of the plane, and we learn to go down and up in it.
+- We see what closed and open sets look like in the tree.
+- We show that every irreducible closed set has exactly one point from which it comes. So points and shapes are the same thing.
+- We look up from a point, and we find its local ring.
+- We learn about a trap: a point can be closed in one space and not closed in another.
+- At the end, we draw the most famous picture of this theory, the *arithmetic plane* $\operatorname{Spec} \mathbb{Z}[x].$
+
+This post goes with Sections 3.2, 3.6 and 5.1 of [[Vak25]](#vak25).
+
+## The Family Tree
+
+Let us take the plane $\operatorname{Spec} \mathbb{C}[x, y].$ It has three kinds of points: the point of the whole plane, one point for every irreducible curve, and the ordinary points. We can't draw all of them, because there are infinitely many. But we can take a few, and connect two of them if one shape lies inside of the other.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aFamilyTreeOfPointsStill.src} />
+  <img
+    src={aFamilyTreeOfPoints.src}
+    alt="A family tree with three rows: the whole plane, then a parabola and two lines, and then three ordinary points. First the plane is golden, then the parabola, and then the point (2, 4), together with the way that leads to them"
+    width="720"
+    height="366"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Seven points of $\operatorname{Spec} \mathbb{C}[x, y].$*
+
+At the top there is the point $\langle 0 \rangle$ of the whole plane. It satisfies no condition at all. One step below, there are the curves, for example the parabola $\langle y - x^2 \rangle.$ Here we have one condition, $y = x^2,$ but one coordinate is still free. Below the parabola, there are the ordinary points on it, such as $(2, 4).$ Now nothing is free any more.
+
+So if we go *down* in the tree, then the points become more and more *special*. And if we go *up*, then they become more *general*, because we forget conditions. These two directions have names.
+
+:::definition{#definition-specialization title="Specialization and generization"}
+Let $x$ and $y$ be points of a topological space. If $y \in \overline{\{ x \}},$ then we write
+
+$$
+x \rightsquigarrow y
+$$
+
+and we say that $y$ is a *specialization* of $x,$ and that $x$ is a *generization* of $y.$
+:::
+
+For example, $\langle y - x^2 \rangle \rightsquigarrow \langle x - 2, y - 4 \rangle.$ The parabola *specializes* to the point, and the point *generizes* to the parabola. In $\operatorname{Spec} A$ we know from [](post:schemes-4#proposition-closure-of-a-point) what this means in the ring:
+
+$$
+\mathfrak{p} \rightsquigarrow \mathfrak{q} \iff \mathfrak{p} \subseteq \mathfrak{q}.
+$$
+
+More functions are zero at the special point.
+
+:::proposition{#proposition-rules-for-specialization title="Rules for specialization"}
+Let $X$ be a topological space.
+
+1. We have $x \rightsquigarrow y$ if and only if every open set that contains $y$ also contains $x.$
+2. If $x \rightsquigarrow y$ and $y \rightsquigarrow z,$ then $x \rightsquigarrow z.$
+3. If $X$ is a scheme and $x \rightsquigarrow y$ and $y \rightsquigarrow x,$ then $x = y.$
+:::
+
+:::proof
+1. We have $y \notin \overline{\{ x \}}$ if and only if there is a closed set that contains $x,$ but not $y.$ Its complement is an open set that contains $y,$ but not $x.$
+
+2. This follows from 1.
+
+3. Let $U$ be an affine open neighbourhood of $y,$ with $U \cong \operatorname{Spec} A.$ By 1., $x \in U.$ So $x$ and $y$ are prime ideals $\mathfrak{p}$ and $\mathfrak{q}$ of $A$ with $\mathfrak{p} \subseteq \mathfrak{q}$ and $\mathfrak{q} \subseteq \mathfrak{p}.$ Hence they are equal.
+:::
+
+The third rule says that there are no circles in the tree. If we only go down, then we never come back to the same point.
+
+On the usual line of real numbers, there is no specialization at all, except for $x \rightsquigarrow x.$ All points stand next to each other, and nobody is above anybody. So the family tree is something new.
+
+## Looking Down And Looking Up
+
+What does a closed set look like in the tree? And what does an open set look like?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={lookingDownAndLookingUpStill.src} />
+  <img
+    src={lookingDownAndLookingUp.src}
+    alt="The same family tree. First the parabola and the three points below it are golden. Then the point (1, 1) is golden, together with the two curves above it and the whole plane"
+    width="720"
+    height="366"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A closed set goes down, and an open set goes up.*
+
+**Looking down.** If a closed set contains a point, then it contains the closure of this point. So it also contains everything *below* it. For example, a closed set that contains the parabola contains all points on the parabola.
+
+**Looking up.** If an open set contains a point, then by the first rule it contains all generizations of this point. So it contains everything *above* it. For example, an open set that contains the point $(1, 1)$ also contains all curves through this point, and the whole plane.
+
+So closed sets go down, and open sets go up. This is a very good way to remember which sets can be open or closed.
+
+Now we can say precisely what the two most important kinds of points are. They stand at the two ends of the tree.
+
+:::definition{#definition-closed-and-generic-points title="Closed points and generic points"}
+Let $X$ be a topological space.
+
+1. A point $x$ is called *closed* if the set $\{ x \}$ is closed, that is, if it has no specialization except for itself.
+2. Let $Y \subseteq X$ be a closed set. A point $y$ with $\overline{\{ y \}} = Y$ is called a *generic point* of $Y.$
+:::
+
+| Point of the plane | Place in the tree | Residue field |
+|---|---|---|
+| $\langle x - a, y - b \rangle$ | at the bottom, a closed point | $\mathbb{C}$ |
+| $\langle f \rangle$ | in the middle, the generic point of a curve | the fractions of functions on the curve |
+| $\langle 0 \rangle$ | at the top, the generic point of the plane | $\mathbb{C}(x, y)$ |
+
+The residue field tells us how much freedom a point has. At an ordinary point, the value of a function is a number. At the generic point, $x$ and $y$ are still *variables*, and we have not chosen anything.
+
+It is also important that one point can have several points below it. Sometimes, two of them are even very close to each other.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneParentAndTwoOriginsStill.src} />
+  <img
+    src={oneParentAndTwoOrigins.src}
+    alt="Above a line with two origins there is the generic point. An arrow goes from it to the first origin, and then to the second origin"
+    width="720"
+    height="324"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The generic point of the line with two origins.*
+
+On the line with two origins, there is only *one* generic point. But it specializes to both origins. So if we walk towards $0,$ then we do not know at which of the two origins we will arrive. Later we will use exactly this idea to say what is wrong with this scheme.
+
+## Every Shape Is A Point
+
+Every point $x$ of a scheme gives a closed set, namely its closure $\overline{\{ x \}}.$ It is irreducible, because a single point is irreducible, and the closure of an irreducible set is irreducible by [](post:schemes-9#proposition-irreducible-components). So every point gives a shape. Does every shape also come from a point?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aShapeBecomesAPointStill.src} />
+  <img
+    src={aShapeBecomesAPoint.src}
+    alt="A parabola, a line and a circle one after another. Each of them shrinks until it is only one point, and then the next one grows out of the point"
+    width="720"
+    height="346"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Every irreducible shape is one point of the scheme.*
+
+Yes, and from exactly one! This is one of the nicest properties of schemes.
+
+:::theorem{#theorem-points-and-irreducible-closed-sets title="Points are irreducible closed sets"}
+Let $X$ be a scheme. Every irreducible closed subset $Y \subseteq X$ has exactly one generic point. So the map
+
+$$
+x \mapsto \overline{\{ x \}}
+$$
+
+is a bijection between the points of $X$ and the irreducible closed subsets of $X.$
+:::
+
+:::proof
+**At most one.** If $y$ and $y'$ are generic points of $Y,$ then $y \rightsquigarrow y'$ and $y' \rightsquigarrow y.$ By [](#proposition-rules-for-specialization), $y = y'.$
+
+**At least one.** Let $U \cong \operatorname{Spec} A$ be an affine open set that meets $Y.$ The set $Y \cap U$ is open in $Y$ and not empty. Since $Y$ is irreducible, $Y \cap U$ is dense in $Y$ by [](post:schemes-9#proposition-irreducible-with-open-sets). It is also irreducible, because any two open sets that are not empty have a common point.
+
+Moreover, $Y \cap U$ is closed in $U.$ So by [](post:schemes-9#proposition-irreducible-closed-sets), $Y \cap U = \mathbb{V}(\mathfrak{p})$ for a prime ideal $\mathfrak{p}$ of $A.$ Let $y$ be the point $\mathfrak{p}.$ Its closure in $X$ contains $\mathbb{V}(\mathfrak{p}) = Y \cap U,$ and since this set is dense in $Y,$ it contains $Y.$ On the other hand, $y \in Y$ and $Y$ is closed. So $\overline{\{ y \}} = Y.$
+:::
+
+So we can think of a point in two ways. It is a small thing, one element of the set $X.$ And it is a shape, which consists of the point and of everything below it. A scheme has *one point for every shape that can't be cut into pieces*. Nothing is missing, and nothing is there twice.
+
+Here is what this means for the irreducible components. These are the largest shapes, and so they belong to the points at the top of the tree.
+
+:::corollary{#corollary-components-and-generic-points title="Components and generic points"}
+The irreducible components of a scheme $X$ are the closures of the points that have no generization except for themselves. In particular, $X$ is irreducible if and only if there is a point $\eta$ with $\overline{\{ \eta \}} = X.$ Then $\eta$ lies in every open set that is not empty.
+:::
+
+:::proof
+By [](#theorem-points-and-irreducible-closed-sets), the irreducible closed sets are the sets $\overline{\{ x \}},$ and $\overline{\{ y \}} \subseteq \overline{\{ x \}}$ means $x \rightsquigarrow y.$ So $\overline{\{ x \}}$ is as large as possible if and only if no other point specializes to $x.$
+
+If $X$ is irreducible, then $X$ itself is an irreducible closed set, and it has a generic point $\eta.$ If $X = \overline{\{ \eta \}},$ then $X$ is irreducible, because it is the closure of a point. Every point $x$ satisfies $\eta \rightsquigarrow x,$ and so every open set that contains some point $x$ also contains $\eta.$
+:::
+
+We often use the Greek letter $\eta$ (eta) for the generic point of an irreducible scheme.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoGenericPointsStill.src} />
+  <img
+    src={twoGenericPoints.src}
+    alt="A cross with its middle point, and two more points next to it, one for each line. First the horizontal line and its generic point are connected with the middle point, and then the vertical line and its generic point"
+    width="720"
+    height="358"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The two generic points of the cross $xy = 0.$*
+
+The cross $xy = 0$ has two components, and so its tree has two tops: $\langle y \rangle$ for the horizontal line, where $y$ is zero, and $\langle x \rangle$ for the vertical line. An ordinary point on one of the lines has only one of them above it. But the middle point has *both*. So we can see in the tree that the two lines meet there.
+
+## Looking Up From One Point
+
+If we stand at a point $x$ and look up, then we see all its generizations. How many are there? For an ordinary point of the plane, these are all irreducible curves that go through the point, and the plane itself.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={allCurvesThroughAPointStill.src} />
+  <img
+    src={allCurvesThroughAPoint.src}
+    alt="A round window with a black point in the middle. Three curves go through the point, and they turn and bend all the time"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The generizations of a point are the curves through it.*
+
+We know this picture from [](post:schemes-3). When we zoom in on a point, then all other ordinary points disappear, and only the curves through the point stay. There we used the ring $A_{\mathfrak{p}},$ and this is the stalk. So it is no surprise that the stalk knows all generizations.
+
+:::proposition{#proposition-generizations-and-local-rings title="Generizations and the local ring"}
+Let $x$ be a point of a scheme $X.$ The generizations of $x$ are the same as the points of $\operatorname{Spec} \mathscr{O}_{X, x}.$ The point $x$ itself belongs to the maximal ideal.
+:::
+
+:::proof
+Let $U \cong \operatorname{Spec} A$ be an affine open neighbourhood of $x,$ and let $x$ be the prime ideal $\mathfrak{p}.$ All generizations of $x$ lie in every neighbourhood of $x,$ and so they lie in $U.$ There, they are the prime ideals $\mathfrak{q} \subseteq \mathfrak{p}.$ By [](post:schemes-3#corollary-primes-of-localizations), these are the points of $\operatorname{Spec} A_{\mathfrak{p}},$ and $A_{\mathfrak{p}} \cong \mathscr{O}_{X, x}.$
+:::
+
+Now we have both directions. *Looking down* from a point, we see a closed set. *Looking up*, we see the spectrum of a local ring.
+
+| | We look down | We look up |
+|---|---|---|
+| We see | the specializations | the generizations |
+| They form | the closed set $\overline{\{ x \}}$ | $\operatorname{Spec} \mathscr{O}_{X, x}$ |
+| In $\operatorname{Spec} A$ | the prime ideals that *contain* $\mathfrak{p}$ | the prime ideals that are *contained in* $\mathfrak{p}$ |
+| The ring is | $A/\mathfrak{p}$ | $A_{\mathfrak{p}}$ |
+
+## A Trap
+
+Closed points are the points that we know from ordinary geometry. But we have to be careful with the word *closed*. We always have to ask: closed *in which space*?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={closedInWhichSpaceStill.src} />
+  <img
+    src={closedInWhichSpace.src}
+    alt="A space with the two points 0 and 5, and an arrow from 0 to 5. Then only a golden open set is left that contains just the point 0"
+    width="720"
+    height="324"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The point $\langle 0 \rangle$ is not closed in the whole space, but it is closed in the open set.*
+
+Let us take the space with the two points $\langle 5 \rangle$ and $\langle 0 \rangle$ from [](post:schemes-4#example-two-points-one-open). The point $\langle 0 \rangle$ specializes to $\langle 5 \rangle,$ and so it is not closed. Now we take the open set $\{ \langle 0 \rangle \}.$ It is a scheme with only one point, and in this scheme the point *is* closed. We have thrown away the point below it!
+
+So if $x$ is closed in an open neighbourhood, then this does not mean that $x$ is closed in the whole scheme. For the schemes that are given by polynomials over a field, this trap does not exist. This is part of Hilbert's Nullstellensatz, and we will come back to it when we talk about varieties. But for schemes such as $\operatorname{Spec} \mathbb{Z}_{\langle 5 \rangle}$ we have to be careful.
+
+Does every scheme have a closed point at all? If it is not too large, then yes.
+
+:::proposition{#proposition-closed-points-exist title="There are closed points"}
+Let $X \neq \varnothing$ be a quasi-compact scheme. Then every closed set $Z \neq \varnothing$ contains a closed point of $X.$
+:::
+
+:::proof
+We look at the closed subsets of $Z$ that are not empty. Let a nonempty chain of them be given. Its intersection is not empty: otherwise the complements would cover $X,$ finitely many of them would be enough, and since we have a chain, one of them would be $X.$ But this would belong to an empty set of the chain. So by [](post:schemes-1#theorem-zorns-lemma), there is a smallest set $Z_0$ among them, that is, one that contains no smaller one.
+
+Let $x \in Z_0.$ Then $\overline{\{ x \}} \subseteq Z_0,$ and so $\overline{\{ x \}} = Z_0.$ This is true for every point of $Z_0.$ So if $y \in Z_0,$ then $x \rightsquigarrow y$ and $y \rightsquigarrow x,$ and $x = y.$ Hence $Z_0 = \{ x \},$ and $x$ is a closed point.
+:::
+
+So from every point, we can go down until we arrive at a closed point. There are very large schemes without any closed point, but they are so strange that we will never meet them here.
+
+## The Arithmetic Plane
+
+Now we come to a picture that became famous through David Mumford's book [[Mum99]](#mum99). He drew the points of $\operatorname{Spec} \mathbb{Z}[x],$ and in this one picture there is almost everything that we have learned.
+
+The ring $\mathbb{Z}[x]$ contains $\mathbb{Z},$ and so we have a map
+
+$$
+\operatorname{Spec} \mathbb{Z}[x] \to \operatorname{Spec} \mathbb{Z}.
+$$
+
+Let us find the points of $\operatorname{Spec} \mathbb{Z}[x]$ by looking at the points that lie over each prime number.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theArithmeticPlaneStill.src} />
+  <img
+    src={theArithmeticPlane.src}
+    alt="The prime numbers 2, 3, 5, 7 and 11 and the generic point on a line. Over each of them stands a vertical line, and on the line over p there are p points. One line after another becomes golden"
+    width="720"
+    height="386"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The points of $\operatorname{Spec} \mathbb{Z}[x]$ over the points of $\operatorname{Spec} \mathbb{Z}.$*
+
+**Over a prime number $p.$** Here we calculate modulo $p.$ So the points over $p$ are the points of $\operatorname{Spec} \mathbb{F}_p[x],$ where $\mathbb{F}_p = \mathbb{Z}/\langle p \rangle.$ This is a *line* over the field with $p$ elements. On this line, there are the $p$ ordinary points $0, 1, \ldots, p - 1$ that we see in the picture, but also points with larger residue fields, which we have not drawn.
+
+**Over the generic point $\langle 0 \rangle.$** Here we may divide by all whole numbers that are not $0.$ So the points are those of $\operatorname{Spec} \mathbb{Q}[x],$ and this is a line over the field $\mathbb{Q}.$
+
+So over every point of $\operatorname{Spec} \mathbb{Z}$ there stands a whole line. If we put all of them next to each other, then we get a *plane*. One direction is the variable $x.$ The other direction are the prime numbers!
+
+:::theorem{#theorem-points-of-the-arithmetic-plane title="The points of the arithmetic plane"}
+The prime ideals of $\mathbb{Z}[x]$ are
+
+1. $\langle 0 \rangle,$
+2. $\langle p \rangle$ for a prime number $p,$
+3. $\langle f \rangle,$ where $f$ is irreducible in $\mathbb{Q}[x]$ and has whole coefficients without a common divisor,
+4. $\langle p, f \rangle,$ where $p$ is a prime number and $f$ is irreducible modulo $p.$
+
+The closed points are exactly those of the fourth kind.
+:::
+
+:::proof
+Let $\mathfrak{q}$ be a prime ideal of $\mathbb{Z}[x],$ and let $\mathfrak{q} \cap \mathbb{Z}$ be the point of $\operatorname{Spec} \mathbb{Z}$ over which it lies.
+
+**Over $\langle p \rangle.$** By [](post:schemes-2#proposition-fibres-over-maximal-ideals), these points are the prime ideals of $\mathbb{Z}[x]/\langle p \rangle \cong \mathbb{F}_p[x].$ By [](post:schemes-1#proposition-spectrum-of-a-principal-ideal-domain), they are $\langle 0 \rangle$ and the ideals of irreducible polynomials. In $\mathbb{Z}[x],$ these are the ideals $\langle p \rangle$ and $\langle p, f \rangle.$
+
+**Over $\langle 0 \rangle.$** By [](post:schemes-3#proposition-fibres), these points are the prime ideals of $\mathbb{Q}[x].$ One of them is $\langle 0 \rangle.$ The others are generated by an irreducible polynomial. We can multiply it by a fraction, so that we get an $f$ with whole coefficients without a common divisor. Then $\mathfrak{q}$ consists of all $h \in \mathbb{Z}[x]$ with $h = fr$ for some $r \in \mathbb{Q}[x].$
+
+We show that $r$ has whole coefficients. Let $r \neq 0.$ We can write $r = \frac{a}{b} r_0$ with whole numbers $a$ and $b$ without a common divisor, and with $r_0 \in \mathbb{Z}[x]$ whose coefficients have no common divisor. Then $bh = a f r_0.$ By the *lemma of Gauss*, the coefficients of $f r_0$ have no common divisor either. (If a prime number $p$ divided all of them, then $f r_0$ would be zero in $\mathbb{F}_p[x].$ But this is an integral domain, and neither $f$ nor $r_0$ is zero there.) So $b$ divides $a,$ and therefore $b = \pm 1.$ Hence $r \in \mathbb{Z}[x],$ and $\mathfrak{q} = \langle f \rangle.$
+
+**Closed points.** The ring $\mathbb{Z}[x]/\langle p, f \rangle$ is a quotient of $\mathbb{F}_p[x]$ by a maximal ideal, and so it is a field. The ideals $\langle 0 \rangle$ and $\langle p \rangle$ are not maximal. Let $f$ be of the third kind. We choose a prime number $p$ that does not divide the first coefficient of $f.$ Then $f$ has a positive degree modulo $p,$ and so it has an irreducible factor $g$ modulo $p.$ So $f \in \langle p, g \rangle,$ and $\langle f \rangle$ is not maximal.
+:::
+
+So the family tree of the arithmetic plane looks just like the one of $\operatorname{Spec} \mathbb{C}[x, y].$ At the top there is $\langle 0 \rangle,$ at the bottom there are the closed points, and in the middle there are *curves*. But there are two different kinds of curves.
+
+- The *vertical* curves are $\langle p \rangle.$ Each of them is one of the lines in the picture.
+- The *horizontal* curves are $\langle f \rangle.$ They run through the whole picture, from one prime number to the next one.
+
+Let us follow a horizontal curve.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aCurveOverAllPrimesStill.src} />
+  <img
+    src={aCurveOverAllPrimes.src}
+    alt="A curve that runs over all prime numbers. Over 2 there is one point with a ring, over 3, 7 and 11 there is one large point, and over 5 there are two points. A golden frame moves from prime number to prime number"
+    width="720"
+    height="386"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The curve $x^2 + 1 = 0$ in the arithmetic plane.*
+
+The curve $x^2 + 1 = 0$ meets the line over every prime number $p$ in the solutions modulo $p.$ Over $5$ there are two points, because $2^2 = 4 = -1$ and $3^2 = 9 = -1.$ Over $3$ and $7$ there is no solution with an ordinary number, and so the curve meets the line in one large point, whose residue field has $9$ or $49$ elements. And over $2$ the two solutions come together, because $1 = -1.$
+
+These are the three kinds of prime numbers that we have seen in [](post:schemes-2#example-gaussian-integers). So the question "how do prime numbers split?" has become the question "how does a curve meet these lines?".
+
+Even a simple number is a curve! The number $3$ gives the curve $\langle x - 3 \rangle.$ Over each prime number, it goes through the remainder of $3.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoNumbersMeetOverFiveStill.src} />
+  <img
+    src={twoNumbersMeetOverFive.src}
+    alt="Two curves that go through the remainders of 3 and of 8 over the prime numbers 2, 3, 5, 7 and 11. Over 5 they go through the same point, and a ring marks it"
+    width="720"
+    height="386"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The numbers $3$ and $8$ as curves.*
+
+Let us draw the curves of the numbers $3$ and $8.$ Over $2,$ the remainders are $1$ and $0.$ Over $3,$ they are $0$ and $2.$ But over $5,$ both numbers have the remainder $3.$ So the two curves *meet* there! The reason is that $8 - 3 = 5$ is zero modulo $5.$
+
+In general, the curves of two numbers $a$ and $b$ meet exactly over the prime numbers that divide $a - b.$ So it is a question of geometry whether two numbers have the same remainder. In such a picture, number theory and geometry are the same thing.
+
+## Outlook
+
+Now we know the points, and we know how they are related. Next we want to ask about properties of a scheme that also use its *functions*. Are there nilpotent functions? Is the ring Noetherian? For an affine scheme, we simply look at the ring. But a general scheme has many affine open sets with many different rings. Do we have to check all of them? Fortunately not, and there is a beautiful trick that explains why.
+
+The family tree will also come back. If we count how many steps we can go down in it, then we get a number that we all know: the *dimension*.
+
+## Summary
+
+- If $y$ lies in the closure of $x,$ then $x$ *specializes* to $y,$ and $y$ *generizes* to $x.$ We write $x \rightsquigarrow y.$
+- In the family tree, closed sets go down and open sets go up.
+- Closed points stand at the bottom, and generic points of components stand at the top.
+- Every irreducible closed set of a scheme has exactly one generic point. So points and irreducible closed sets are the same.
+- The generizations of $x$ are the points of $\operatorname{Spec} \mathscr{O}_{X, x}.$
+- A point can be closed in an open set, but not in the whole scheme. In a quasi-compact scheme, there are always closed points.
+- In the arithmetic plane $\operatorname{Spec} \mathbb{Z}[x],$ there is a line over every prime number. Polynomials such as $x^2 + 1$ are curves, and also numbers are curves.
+
+## Exercises
+
+:::exercise
+Draw the family tree for the points $\langle 0 \rangle,$ $\langle x \rangle,$ $\langle y \rangle,$ $\langle x^2 + y^2 - 1 \rangle,$ $(0, 0),$ $(1, 0)$ and $(0, 1)$ of $\operatorname{Spec} \mathbb{C}[x, y].$ Which of these points lie in the closure of $\langle x^2 + y^2 - 1 \rangle?$
+:::
+
+:::exercise
+Draw the whole family tree of $\operatorname{Spec}(\mathbb{Z}/\langle 12 \rangle),$ of $\operatorname{Spec} \mathbb{Z}_{\langle 7 \rangle}$ and of $\operatorname{Spec}(\mathbb{C}[x]_{\langle x \rangle} \times \mathbb{C}).$
+:::
+
+:::exercise
+Let $f \colon X \to Y$ be a continuous map. Show that $x \rightsquigarrow x'$ implies $f(x) \rightsquigarrow f(x').$ So a morphism of schemes respects the family trees. Find an example in which a closed point goes to a point that is not closed.
+:::
+
+:::exercise
+Let $X$ be a scheme with finitely many points. Show that a subset is closed if and only if it contains, together with every point, also all its specializations. Show that this is wrong for $\operatorname{Spec} \mathbb{Z}.$
+:::
+
+:::exercise
+Find the generic points of the irreducible components of $\operatorname{Spec} k[x, y, z]/\langle xz, yz \rangle.$ Which points have more than one of them above them?
+:::
+
+:::exercise
+Let $X$ be an irreducible scheme with the generic point $\eta.$ Show that the residue field of $\eta$ is the same for $X$ and for every open subset $U \neq \varnothing.$ Find it for the plane and for $\mathbb{P}^1_k.$
+:::
+
+:::exercise
+Over which prime numbers do the curves of the numbers $10$ and $31$ meet in the arithmetic plane? Find a number whose curve meets the curve of $0$ exactly over $2$ and $7.$
+:::
+
+:::exercise
+Describe the curve $x^2 - 5 = 0$ in the arithmetic plane over the prime numbers $2, 3, 5, 7$ and $11.$ Over which of them is there a double point?
+:::
+
+:::exercise
+The curve $2x - 1 = 0$ belongs to the number $\frac{1}{2}.$ Over which prime number is there no point of this curve? Where does the curve "go" there? (Hint: in the projective line over $\mathbb{Z}$ there would be one.)
+:::
+
+:::exercise
+Let $x$ be a point of a scheme. Show that $\overline{\{ x \}}$ has a closed point if the scheme is quasi-compact. Conclude that an open set that contains all closed points of a quasi-compact scheme is already the whole scheme.
+:::
+
+## References
+
+- <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
+- <span id="gw20">[GW20]</span> U. Görtz and T. Wedhorn, *Algebraic Geometry I: Schemes*, 2nd ed., Springer Spektrum, 2020.
+- <span id="mum99">[Mum99]</span> D. Mumford, *The Red Book of Varieties and Schemes*, 2nd ed., Lecture Notes in Mathematics 1358, Springer, 1999.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).
