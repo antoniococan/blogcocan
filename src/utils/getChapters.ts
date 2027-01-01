@@ -27,6 +27,10 @@ export async function getChapters(series: string, posts: Post[]) {
     }
   }
 
+  // How many chapters before this one are counted with I, II, III, ...
+  const count = (i: number) =>
+    list.slice(0, i).filter(chapter => !chapter.number).length;
+
   const starts = list.map(({ from }) => (from ? position(from) : -1));
   const known = starts.filter(start => start >= 0);
   known.forEach((start, i) => {
@@ -44,7 +48,7 @@ export async function getChapters(series: string, posts: Post[]) {
       const end = known.find(start => start > starts[i]);
       return {
         ...chapter,
-        number: roman[i] ?? String(i + 1),
+        number: chapter.number ?? roman[count(i)] ?? String(count(i) + 1),
         posts: starts[i] < 0 ? [] : posts.slice(starts[i], end),
       };
     }),
