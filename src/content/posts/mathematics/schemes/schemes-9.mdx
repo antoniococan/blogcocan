@@ -1,0 +1,915 @@
+---
+title: "Schemes - 9"
+subtitle: "Topological Properties"
+author: "Antonio Cocan"
+pubDatetime: 2026-12-17T17:05:00+02:00
+modDatetime: 2027-01-01T17:00:00+02:00
+description: "Connected, irreducible and quasi-compact schemes, generic points, and Noetherian spaces."
+tags:
+  - mathematics
+  - algebraic-geometry
+featured: false
+draft: false
+---
+
+## Introduction
+
+In [](post:schemes-7) we defined schemes. A scheme has an underlying topological space, and many properties of schemes are simply properties of this space. In this post we collect these topological properties in one place.
+
+We first look at properties of the whole space: connectedness, irreducibility, quasi-compactness and quasi-separatedness. Then we look at properties of points: generic points, irreducible components and closed points. Finally we discuss Noetherian topological spaces, Noetherian rings and Noetherian schemes. All examples are collected in the last section, so that they do not interrupt the theory.
+
+Throughout, we use the notation of [](post:schemes-1) and [](post:schemes-4): for an ideal $\mathfrak{a} \subseteq A$ the closed set $\mathbb{V}(\mathfrak{a}) \subseteq \operatorname{Spec} A,$ for $f \in A$ the distinguished open set $\mathbb{D}(f),$ and for a subset $Y \subseteq \operatorname{Spec} A$ the ideal $\mathbb{I}(Y) = \bigcap_{\mathfrak{p} \in Y} \mathfrak{p},$ with $\overline{Y} = \mathbb{V}(\mathbb{I}(Y)).$
+
+## Topological Properties Of Spaces
+
+### Connectedness
+
+:::definition
+
+A topological space $X$ is *connected* if it is nonempty and cannot be written as a union $X = U_1 \cup U_2$ of two disjoint nonempty open subsets $U_1, U_2 \subseteq X.$
+
+A subset $Y \subseteq X$ is *connected* if it is connected with the subspace topology.
+
+A scheme $X$ is *connected* if its underlying topological space is connected.
+
+:::
+
+Equivalently, a nonempty space $X$ is connected if and only if the only subsets of $X$ that are both open and closed are $\varnothing$ and $X.$ Indeed, if $X = U_1 \cup U_2$ with $U_1, U_2$ disjoint and open, then $U_1 = X \setminus U_2$ is also closed.
+
+:::definition
+
+Let $X$ be a topological space. A *connected component* of $X$ is a maximal connected subset of $X,$ that is, a connected subset $C \subseteq X$ which is not strictly contained in any other connected subset of $X.$
+
+The *connected components* of a scheme $X$ are the connected components of its underlying topological space.
+
+:::
+
+:::lemma{#lemma-connected-subsets}
+
+Let $X$ be a topological space.
+
+1. If $(C_i)_{i \in I}$ is a nonempty family of connected subsets of $X$ which all contain a common point $x,$ then $\bigcup_{i \in I} C_i$ is connected.
+
+2. If $C \subseteq X$ is connected, then so is its closure $\overline{C}.$
+
+:::
+
+:::proof
+
+1. Let $Y = \bigcup_{i \in I} C_i$ and suppose $Y = V_1 \cup V_2$ with $V_1, V_2$ disjoint and open in $Y.$ Say $x \in V_1.$ For each $i$ we get $C_i = (C_i \cap V_1) \cup (C_i \cap V_2),$ a union of two disjoint open subsets of $C_i,$ and the first one contains $x.$ Since $C_i$ is connected, $C_i \subseteq V_1.$ Hence $Y \subseteq V_1$ and $V_2 = \varnothing.$
+
+2. Suppose $\overline{C} = V_1 \cup V_2$ with $V_1, V_2$ disjoint and open in $\overline{C}.$ As in 1., since $C$ is connected, $C$ lies in one of them, say $C \subseteq V_1.$ Now $V_1 = \overline{C} \setminus V_2$ is closed in $\overline{C},$ hence closed in $X.$ It contains $C,$ so it contains $\overline{C},$ and $V_2 = \varnothing.$
+
+:::
+
+:::proposition
+
+Let $X$ be a topological space.
+
+1. Every point $x \in X$ is contained in exactly one connected component of $X,$ namely the union of all connected subsets of $X$ containing $x.$ In particular, the connected components of $X$ are pairwise disjoint and cover $X.$
+
+2. Every connected component of $X$ is closed.
+
+3. Every subset of $X$ which is both open and closed is a union of connected components of $X.$
+
+:::
+
+:::proof
+
+1. The set $\{ x \}$ is connected, so by 1. of [](#lemma-connected-subsets) the union $C_x$ of all connected subsets containing $x$ is connected, and by construction it contains every connected subset containing $x.$ So $C_x$ is a connected component. If $C$ is any connected component containing $x,$ then $C \subseteq C_x,$ so $C = C_x$ by maximality.
+
+2. If $C$ is a connected component, then $\overline{C}$ is connected by 2. of [](#lemma-connected-subsets) and contains $C,$ so $C = \overline{C}$ by maximality.
+
+3. Let $S \subseteq X$ be open and closed, and let $C$ be a connected component meeting $S.$ Then $C \cap S$ is a nonempty subset of $C$ which is open and closed in $C,$ so $C \cap S = C,$ that is, $C \subseteq S.$ Hence $S$ is the union of the connected components it meets.
+
+:::
+
+Connected components are always closed, but they need not be open. We will see below that they are open for Noetherian spaces, see also [Stacks, Tag 004T](https://stacks.math.columbia.edu/tag/004T).
+
+### Irreducibility
+
+:::definition
+
+A topological space $X$ is *irreducible* if it is nonempty and cannot be written as a union $X = Z_1 \cup Z_2$ of two closed subsets $Z_1, Z_2 \subsetneq X$ different from $X.$ Otherwise $X$ is called *reducible*.
+
+A subset $Z \subseteq X$ is *irreducible* if it is irreducible with the subspace topology.
+
+A scheme $X$ is *irreducible* if its underlying topological space is irreducible.
+
+:::
+
+:::definition
+
+Let $X$ be a topological space. An *irreducible component* of $X$ is a maximal irreducible subset of $X,$ that is, an irreducible subset $Z \subseteq X$ which is not strictly contained in any other irreducible subset of $X.$
+
+The *irreducible components* of a scheme $X$ are the irreducible components of its underlying topological space.
+
+:::
+
+:::proposition{#proposition-irreducible-spaces}
+
+Let $X$ be a topological space.
+
+1. $X$ is irreducible if and only if $X$ is nonempty and any two nonempty open subsets of $X$ intersect.
+
+2. If $X$ is irreducible, then every nonempty open subset $U \subseteq X$ is dense in $X,$ that is, $\overline{U} = X.$
+
+3. A subset $Z \subseteq X$ is irreducible if and only if its closure $\overline{Z}$ in $X$ is irreducible.
+
+:::
+
+:::proof
+
+1. Closed subsets $Z_1, Z_2 \subsetneq X$ correspond to nonempty open subsets $U_1 = X \setminus Z_1$ and $U_2 = X \setminus Z_2,$ and
+
+   $$
+   U_1 \cap U_2 = X \setminus (Z_1 \cup Z_2).
+   $$
+
+   So $X = Z_1 \cup Z_2$ if and only if $U_1 \cap U_2 = \varnothing.$ Hence $X$ is a union of two proper closed subsets if and only if it has two disjoint nonempty open subsets.
+
+2. Let $V \subseteq X$ be any nonempty open subset. By 1. we have $U \cap V \neq \varnothing.$ So $U$ meets every nonempty open subset of $X,$ which means $\overline{U} = X.$
+
+3. First, an open subset $V \subseteq X$ meets $Z$ if and only if it meets $\overline{Z}.$ Indeed, if $V \cap Z = \varnothing,$ then $Z$ is contained in the closed set $X \setminus V,$ hence so is $\overline{Z},$ so $V \cap \overline{Z} = \varnothing.$ The converse is clear since $Z \subseteq \overline{Z}.$
+
+   The open subsets of $Z$ in the subspace topology are the sets $V \cap Z$ with $V \subseteq X$ open, and similarly for $\overline{Z}.$ By 1., $Z$ is irreducible if and only if $Z \neq \varnothing$ and for all open $V_1, V_2 \subseteq X$
+
+   $$
+   V_1 \cap Z \neq \varnothing \text{ and } V_2 \cap Z \neq \varnothing \implies (V_1 \cap V_2) \cap Z \neq \varnothing.
+   $$
+
+   Since $V_1,$ $V_2$ and $V_1 \cap V_2$ are open, by the first step we may replace $Z$ by $\overline{Z}$ everywhere in this condition, and also $Z \neq \varnothing$ if and only if $\overline{Z} \neq \varnothing.$ So the condition for $Z$ is the same as the condition for $\overline{Z}.$
+
+:::
+
+Part 2. shows how different the Zariski topology is from the topologies we know from analysis. In $\mathbb{R}^n$ an open ball can be as small as we like, but in an irreducible space every nonempty open set is so big that its closure is the whole space.
+
+:::proposition
+
+Let $X$ be a topological space.
+
+1. Every irreducible subset of $X$ is connected.
+
+2. Every irreducible component of $X$ is closed.
+
+3. Every point $x \in X$ is contained in some irreducible component of $X.$ In particular, $X$ is the union of its irreducible components.
+
+4. Every connected component of $X$ is a union of irreducible components of $X.$
+
+:::
+
+:::proof
+
+1. If an irreducible space were a union of two disjoint nonempty open subsets, this would contradict 1. of [](#proposition-irreducible-spaces).
+
+2. If $Z$ is an irreducible component, then $\overline{Z}$ is irreducible by 3. of [](#proposition-irreducible-spaces) and contains $Z,$ so $Z = \overline{Z}$ by maximality.
+
+3. Consider the set of irreducible subsets of $X$ containing $x,$ ordered by inclusion. It is nonempty, since $\{ x \}$ is irreducible. If $(Z_\alpha)$ is a chain in this set, then $Z = \bigcup_\alpha Z_\alpha$ is irreducible: if $V_1, V_2 \subseteq X$ are open and meet $Z,$ then they meet some $Z_\alpha$ and $Z_\beta,$ hence both meet the larger of the two, say $Z_\gamma,$ and since $Z_\gamma$ is irreducible, $V_1 \cap V_2 \cap Z_\gamma \neq \varnothing.$ By Zorn's lemma there is a maximal irreducible subset containing $x,$ which is an irreducible component.
+
+4. Let $C$ be a connected component and $x \in C.$ By 3. there is an irreducible component $Z$ containing $x.$ By 1. $Z$ is connected, so $Z \cup C$ is connected by the [lemma on unions](#lemma-connected-subsets), hence $Z \subseteq C$ by maximality of $C.$ So every point of $C$ lies in an irreducible component contained in $C.$
+
+:::
+
+The converse of 1. is false: a connected space need not be irreducible. Think of two lines crossing at a point. See [](#examples-all-properties) at the end.
+
+### Quasi-Compactness
+
+:::definition
+
+A topological space $X$ is *quasi-compact* if every open cover of $X$ has a finite subcover, that is, whenever $X = \bigcup_{i \in I} U_i$ with $U_i \subseteq X$ open, there is a finite subset $J \subseteq I$ with $X = \bigcup_{i \in J} U_i.$
+
+A subset $Y \subseteq X$ is *quasi-compact* if it is quasi-compact with the subspace topology.
+
+A scheme $X$ is *quasi-compact* if its underlying topological space is quasi-compact.
+
+:::
+
+Quasi-compactness is a finiteness condition: it lets us reduce statements about all of $X$ to finitely many open pieces. If you know compactness from analysis, this is the same definition, except that we do not ask for the space to be Hausdorff (some authors include this in the word *compact*). The Zariski topology is almost never Hausdorff, which is why we say *quasi*-compact.
+
+Be careful not to think of quasi-compactness as the algebro-geometric version of "compact". For example, we will see below that the affine line $\operatorname{Spec} \mathbb{C}[x]$ is quasi-compact, even though it should certainly not count as compact, being a copy of $\mathbb{C}.$ The right analogue of compactness is a different notion, called *properness*, which we will meet later.
+
+:::proposition{#proposition-quasi-compact-subsets}
+
+Let $X$ be a topological space.
+
+1. If $X = X_1 \cup \ldots \cup X_n$ is a finite union of quasi-compact subsets $X_k,$ then $X$ is quasi-compact.
+
+2. If $X$ is quasi-compact, then every closed subset $Z \subseteq X$ is quasi-compact.
+
+:::
+
+:::proof
+
+1. Let $X = \bigcup_{i \in I} U_i$ be an open cover. For each $k,$ the sets $U_i \cap X_k$ form an open cover of $X_k,$ so there is a finite $J_k \subseteq I$ with $X_k = \bigcup_{i \in J_k} U_i \cap X_k.$ Then $J = J_1 \cup \ldots \cup J_n$ is finite and $X = \bigcup_{i \in J} U_i.$
+
+2. Every open cover of $Z$ is of the form $Z = \bigcup_{i \in I} (V_i \cap Z)$ with $V_i \subseteq X$ open. Since $Z$ is closed, $X \setminus Z$ is open, and
+
+   $$
+   X = (X \setminus Z) \cup \bigcup_{i \in I} V_i.
+   $$
+
+   By quasi-compactness of $X$ finitely many of these sets cover $X,$ so finitely many $V_i \cap Z$ cover $Z.$
+
+:::
+
+:::proposition{#proposition-spectra-are-quasi-compact}
+
+Let $A$ be a ring. Then $\operatorname{Spec} A$ is quasi-compact. In particular, every affine scheme is quasi-compact.
+
+:::
+
+:::proof
+
+Let $\operatorname{Spec} A = \bigcup_{i \in I} U_i$ be an open cover. Since the distinguished open sets form a base, each $U_i$ is a union of distinguished open sets, so we get a cover
+
+$$
+\operatorname{Spec} A = \bigcup_{f \in S} \mathbb{D}(f)
+$$
+
+for some subset $S \subseteq A,$ where each $\mathbb{D}(f)$ is contained in some $U_i.$ It suffices to show that finitely many $\mathbb{D}(f)$ already cover $\operatorname{Spec} A.$
+
+Taking complements, the cover says $\mathbb{V}(\langle S \rangle) = \bigcap_{f \in S} \mathbb{V}(f) = \varnothing.$ Every proper ideal is contained in a maximal ideal, which is prime, so $\mathbb{V}(\langle S \rangle) = \varnothing$ means $\langle S \rangle = A.$ Hence $1 \in \langle S \rangle,$ so
+
+$$
+1 = a_1 f_1 + \ldots + a_n f_n
+$$
+
+for finitely many $f_1, \ldots, f_n \in S$ and $a_1, \ldots, a_n \in A.$ Thus $\langle f_1, \ldots, f_n \rangle = A,$ so $\mathbb{V}(f_1, \ldots, f_n) = \varnothing$ and
+
+$$
+\operatorname{Spec} A = \mathbb{D}(f_1) \cup \ldots \cup \mathbb{D}(f_n).
+$$
+
+Choosing for each $\mathbb{D}(f_j)$ some $U_{i_j}$ containing it gives the finite subcover $U_{i_1}, \ldots, U_{i_n}.$ An affine scheme is homeomorphic to some $\operatorname{Spec} A,$ so it is quasi-compact as well.
+
+:::
+
+:::corollary{#corollary-quasi-compact-open-subsets}
+
+1. For every $f \in A$ the distinguished open set $\mathbb{D}(f) \subseteq \operatorname{Spec} A$ is quasi-compact.
+
+2. An open subset of $\operatorname{Spec} A$ is quasi-compact if and only if it is a finite union of distinguished open sets.
+
+:::
+
+:::proof
+
+1. By [](post:schemes-4#proposition-homeomorphisms-onto-the-image), $\mathbb{D}(f)$ is homeomorphic to $\operatorname{Spec} A_f,$ since the primes of $A$ disjoint from $\{ 1, f, f^2, \ldots \}$ are exactly the primes not containing $f.$ Now apply [](#proposition-spectra-are-quasi-compact) to $A_f.$
+
+2. A finite union of quasi-compact sets is quasi-compact by 1. Conversely, a quasi-compact open set is a union of distinguished open sets, since these form a base, and finitely many of them suffice.
+
+:::
+
+:::corollary
+
+A scheme $X$ is quasi-compact if and only if it is a finite union of affine open subsets.
+
+:::
+
+:::proof
+
+If $X$ is quasi-compact, cover it by affine open subsets, which is possible by definition of a scheme, and pass to a finite subcover. Conversely, a finite union of affine open subsets is a finite union of quasi-compact subsets by [](#proposition-quasi-compact-subsets), hence quasi-compact.
+
+:::
+
+Even though $\operatorname{Spec} A$ is always quasi-compact, its open subsets need not be. So an open subset of a quasi-compact scheme can fail to be quasi-compact; see [](#examples-all-properties) at the end. For Noetherian schemes this cannot happen, as we will see below.
+
+### Quasi-Separatedness
+
+Quasi-separatedness is a technical condition which is satisfied by almost every scheme one meets in practice. It controls intersections of quasi-compact open sets.
+
+:::definition
+
+A topological space $X$ is *quasi-separated* if the intersection of any two quasi-compact open subsets of $X$ is quasi-compact.
+
+A scheme $X$ is *quasi-separated* if its underlying topological space is quasi-separated.
+
+:::
+
+The name comes from *separatedness*, a stronger condition we will meet later, under which the intersection of two affine open subsets is again affine. The combination *quasi-compact and quasi-separated* appears so often as a hypothesis that it is abbreviated *qcqs*.
+
+:::proposition
+
+For every ring $A,$ the space $\operatorname{Spec} A$ is quasi-separated. In particular, affine schemes are quasi-separated.
+
+:::
+
+:::proof
+
+Let $U, V \subseteq \operatorname{Spec} A$ be quasi-compact open subsets. By [](#corollary-quasi-compact-open-subsets), $U = \bigcup_{i = 1}^{n} \mathbb{D}(f_i)$ and $V = \bigcup_{j = 1}^{m} \mathbb{D}(g_j).$ Then
+
+$$
+U \cap V = \bigcup_{i, j} \mathbb{D}(f_i) \cap \mathbb{D}(g_j) = \bigcup_{i, j} \mathbb{D}(f_i g_j)
+$$
+
+is a finite union of distinguished open sets, hence quasi-compact.
+
+:::
+
+To check quasi-separatedness for a general scheme we use that *the affine open subsets of a scheme form a base of its topology*, which we proved in [](post:schemes-7).
+
+:::proposition
+
+A scheme $X$ is quasi-separated if and only if the intersection of any two affine open subsets of $X$ is a finite union of affine open subsets.
+
+:::
+
+:::proof
+
+Suppose $X$ is quasi-separated and $U, V \subseteq X$ are affine open subsets. They are quasi-compact, so $U \cap V$ is quasi-compact. Since the affine open subsets form a base, $U \cap V$ is a union of affine open subsets, and finitely many of them suffice.
+
+Conversely, let $U, V \subseteq X$ be quasi-compact open subsets. Again since the affine open subsets form a base, $U = \bigcup_{i = 1}^{n} U_i$ and $V = \bigcup_{j = 1}^{m} V_j$ are finite unions of affine open subsets. Then $U \cap V = \bigcup_{i, j} U_i \cap V_j,$ and by assumption each $U_i \cap V_j$ is a finite union of affine open subsets, which are quasi-compact. So $U \cap V$ is a finite union of quasi-compact sets, hence quasi-compact.
+
+:::
+
+## Topological Properties Of Points
+
+Recall from [](post:schemes-4) that a point $x$ of a topological space is *closed* if the set $\{ x \}$ is closed, and that $x$ is a *specialization* of $y$ if $x \in \overline{\{ y \}}.$ A closed point of a scheme $X$ is a closed point of its underlying topological space.
+
+### Generic Points
+
+:::definition
+
+Let $X$ be a topological space and $Z \subseteq X$ a closed subset. A point $\eta \in Z$ is a *generic point* of $Z$ if
+
+$$
+\overline{\{ \eta \}} = Z.
+$$
+
+:::
+
+The name comes from classical algebraic geometry, where a "generic point" of a variety was a point with no special properties, so that whatever holds at a generic point holds at "almost all" points. A generic point in the sense above has the same flavour: if something holds on a dense open subset of an irreducible closed set, it often holds at the generic point, and conversely. This is a guiding principle, not a theorem. Note also the difference to the phrase *general point*: a statement holds for *the general point* of $X$ if it holds for all points of some dense open subset of $X.$
+
+The next statement explains in what sense a generic point is "everywhere" in $Z.$
+
+:::proposition{#proposition-generic-points}
+
+Let $X$ be a topological space, $Z \subseteq X$ a closed subset and $\eta$ a generic point of $Z.$
+
+1. $Z$ is irreducible.
+
+2. Every open subset of $X$ which meets $Z$ contains $\eta.$ In particular, $\eta$ lies in every open neighbourhood of every point of $Z.$
+
+3. Every point $x \notin Z$ has an open neighbourhood not containing $\eta,$ namely $X \setminus Z.$
+
+:::
+
+:::proof
+
+1. The one-point set $\{ \eta \}$ is irreducible, so its closure $Z$ is irreducible.
+
+2. An open set meets $Z = \overline{\{ \eta \}}$ if and only if it meets $\{ \eta \},$ as shown in the proof about closures of irreducible sets.
+
+3. Clear, since $\eta \in Z.$
+
+:::
+
+For spectra of rings, points and irreducible closed subsets correspond to each other exactly.
+
+:::theorem{#theorem-irreducible-closed-subsets}
+
+Let $A$ be a ring.
+
+1. For every prime ideal $\mathfrak{p} \subset A,$ the closed set $\mathbb{V}(\mathfrak{p})$ is irreducible, with generic point $\mathfrak{p}.$
+
+2. Every irreducible closed subset $Z \subseteq \operatorname{Spec} A$ is of the form $Z = \mathbb{V}(\mathfrak{p})$ for exactly one prime ideal $\mathfrak{p},$ namely $\mathfrak{p} = \mathbb{I}(Z).$
+
+Hence the maps
+
+$$
+\mathfrak{p} \mapsto \mathbb{V}(\mathfrak{p}) = \overline{\{ \mathfrak{p} \}}, \qquad Z \mapsto \mathbb{I}(Z)
+$$
+
+are mutually inverse, inclusion-reversing bijections between points of $\operatorname{Spec} A$ and irreducible closed subsets of $\operatorname{Spec} A.$ In particular, every irreducible closed subset of $\operatorname{Spec} A$ has a unique generic point.
+
+:::
+
+:::proof
+
+1. We have $\mathbb{V}(\mathfrak{p}) = \overline{\{ \mathfrak{p} \}}$ by the [proposition on closed points](post:schemes-4#proposition-closure-of-a-point). So $\mathfrak{p}$ is a generic point, and $\mathbb{V}(\mathfrak{p})$ is irreducible.
+
+2. Since $Z$ is closed, $Z = \overline{Z} = \mathbb{V}(\mathbb{I}(Z)).$ We show that $\mathbb{I}(Z)$ is prime. It is a proper ideal, since $Z \neq \varnothing$ and every prime ideal is proper. Let $fg \in \mathbb{I}(Z).$ Then
+
+   $$
+   Z \subseteq \mathbb{V}(fg) = \mathbb{V}(f) \cup \mathbb{V}(g),
+   $$
+
+   so $Z = (Z \cap \mathbb{V}(f)) \cup (Z \cap \mathbb{V}(g))$ is a union of two closed subsets. Since $Z$ is irreducible, $Z \subseteq \mathbb{V}(f)$ or $Z \subseteq \mathbb{V}(g),$ that is, $f \in \mathbb{I}(Z)$ or $g \in \mathbb{I}(Z).$
+
+   For uniqueness, if $\mathbb{V}(\mathfrak{p}) = \mathbb{V}(\mathfrak{q})$ for prime ideals $\mathfrak{p}, \mathfrak{q},$ then $\sqrt{\mathfrak{p}} = \sqrt{\mathfrak{q}}$ by [](post:schemes-1). Prime ideals are radical, so $\mathfrak{p} = \mathfrak{q}.$
+
+The maps are inclusion-reversing since $\mathfrak{p} \subseteq \mathfrak{q}$ implies $\mathbb{V}(\mathfrak{p}) \supseteq \mathbb{V}(\mathfrak{q}),$ and $Z \subseteq Z'$ implies $\mathbb{I}(Z) \supseteq \mathbb{I}(Z').$
+
+:::
+
+This bijection carries over to arbitrary schemes.
+
+:::theorem
+
+Let $X$ be a scheme. Every irreducible closed subset $Z \subseteq X$ has a unique generic point. Hence
+
+$$
+x \mapsto \overline{\{ x \}}
+$$
+
+is a bijection between the points of $X$ and the irreducible closed subsets of $X.$
+
+:::
+
+:::proof
+
+*Existence.* Choose an affine open subset $U \subseteq X$ with $U \cap Z \neq \varnothing.$ Then $U \cap Z$ is a nonempty open subset of the irreducible space $Z,$ so it is irreducible (any two nonempty open subsets of $U \cap Z$ are open in $Z,$ hence intersect) and dense in $Z.$ Moreover, $U \cap Z$ is closed in $U.$ Since $U$ is homeomorphic to the spectrum of a ring, [](#theorem-irreducible-closed-subsets) gives a point $\eta \in U \cap Z$ whose closure in $U$ is $U \cap Z.$ The closure of $\{ \eta \}$ in $X$ is contained in $Z,$ as $Z$ is closed, and contains $U \cap Z,$ hence contains $\overline{U \cap Z} = Z.$ So $\overline{\{ \eta \}} = Z.$
+
+*Uniqueness.* Let $\eta, \eta'$ be two generic points of $Z,$ and let $U$ be an affine open subset meeting $Z.$ By 2. of the [proposition on generic points](#proposition-generic-points), both $\eta$ and $\eta'$ lie in $U.$ The closure of $\{ \eta \}$ in $U$ is $\overline{\{ \eta \}} \cap U = Z \cap U,$ and the same holds for $\eta'.$ So $\eta$ and $\eta'$ are generic points of the irreducible closed subset $Z \cap U$ of $U,$ and [](#theorem-irreducible-closed-subsets) gives $\eta = \eta'.$
+
+Finally, the closure of a point is always irreducible and closed, so the map is well defined, and existence and uniqueness say exactly that it is bijective.
+
+:::
+
+In particular, an irreducible scheme $X$ has a unique generic point $\eta$ with $\overline{\{ \eta \}} = X,$ and by 2. of the [proposition on generic points](#proposition-generic-points), $\eta$ lies in every nonempty open subset of $X.$
+
+### Irreducible Components And Minimal Primes
+
+:::definition
+
+A prime ideal $\mathfrak{p}$ of a ring $A$ is a *minimal prime ideal* of $A$ if it is minimal with respect to inclusion among all prime ideals of $A.$
+
+:::
+
+:::proposition
+
+Let $A$ be a ring. The irreducible components of $\operatorname{Spec} A$ are exactly the closed sets $\mathbb{V}(\mathfrak{p})$ with $\mathfrak{p}$ a minimal prime ideal of $A.$ In particular:
+
+1. $\operatorname{Spec} A$ is irreducible if and only if $A$ has exactly one minimal prime ideal.
+
+2. If $A$ is an integral domain, then $\operatorname{Spec} A$ is irreducible with generic point $\langle 0 \rangle.$
+
+3. Every prime ideal of $A$ contains a minimal prime ideal.
+
+:::
+
+:::proof
+
+Irreducible components are closed, so they are the maximal elements among the irreducible closed subsets. Under the inclusion-reversing bijection $\mathfrak{p} \mapsto \mathbb{V}(\mathfrak{p})$ of [](#theorem-irreducible-closed-subsets), maximal irreducible closed subsets correspond to minimal prime ideals. This gives the main statement and 1.
+
+2. In an integral domain $\langle 0 \rangle$ is prime, and it is contained in every prime ideal, so it is the only minimal prime ideal, and $\mathbb{V}(\langle 0 \rangle) = \operatorname{Spec} A.$
+
+3. The point $\mathfrak{q}$ lies in some irreducible component $\mathbb{V}(\mathfrak{p})$ with $\mathfrak{p}$ minimal, that is, $\mathfrak{p} \subseteq \mathfrak{q}.$
+
+:::
+
+For example, $\operatorname{Spec} \mathbb{Z}$ and $\operatorname{Spec} k[x_1, \ldots, x_n]$ are irreducible, since $\mathbb{Z}$ and polynomial rings over a field are integral domains.
+
+### Existence Of Closed Points
+
+A nonempty affine scheme always has a closed point. There are nonempty schemes without any closed point, but they are not quasi-compact.
+
+:::lemma{#lemma-closed-points}
+
+Let $X$ be a topological space which is a finite union $X = U_1 \cup \ldots \cup U_n$ of open subsets with the following property: every nonempty closed subset of $U_i$ contains a point which is closed in $U_i.$ Then every nonempty closed subset of $X$ contains a point which is closed in $X.$
+
+:::
+
+:::proof
+
+We use induction on $n,$ the case $n = 1$ being the assumption. Let $Z \subseteq X$ be nonempty and closed, and after renumbering assume $Z \cap U_1 \neq \varnothing.$ Since $Z \cap U_1$ is closed in $U_1,$ it contains a point $z$ which is closed in $U_1.$ If $z$ is closed in $X$ we are done. Otherwise let $Z' = \overline{\{ z \}} \subseteq Z.$ Its intersection with $U_1$ is the closure of $\{ z \}$ in $U_1,$ which is $\{ z \}.$ Since $Z' \neq \{ z \},$ the set
+
+$$
+Z'' := Z' \setminus U_1 = Z' \cap (X \setminus U_1)
+$$
+
+is nonempty and closed in $X,$ and it is contained in $X' := U_2 \cup \ldots \cup U_n.$ By induction, applied to $X'$ and its closed subset $Z'',$ there is a point $w \in Z''$ which is closed in $X'.$ The closure of $\{ w \}$ in $X$ lies in the closed set $Z'' \subseteq X',$ so it equals its closure in $X',$ which is $\{ w \}.$ So $w \in Z$ is closed in $X.$
+
+:::
+
+:::proposition
+
+Let $X$ be a quasi-compact scheme. Then every nonempty closed subset of $X$ contains a closed point of $X.$ In particular:
+
+1. Every point of $X$ has a closed point in its closure, that is, it specializes to a closed point.
+
+2. If $X$ is nonempty, then $X$ has a closed point.
+
+:::
+
+:::proof
+
+Write $X = U_1 \cup \ldots \cup U_n$ with $U_i$ affine, $U_i \cong \operatorname{Spec} A_i.$ A nonempty closed subset $\mathbb{V}(\mathfrak{a})$ of $\operatorname{Spec} A_i$ has $\mathfrak{a} \neq A_i,$ so $\mathfrak{a}$ is contained in a maximal ideal, which is a point of $\mathbb{V}(\mathfrak{a})$ closed in $\operatorname{Spec} A_i.$ Now apply [](#lemma-closed-points). For 1. apply this to $\overline{\{ x \}},$ and for 2. to $X.$
+
+:::
+
+This is often used as follows. Suppose a property of points is *open*: whenever it holds at a point, it holds on an open neighbourhood of that point. Then on a quasi-compact scheme it suffices to check the property at closed points. Indeed, the set of points where it fails is closed, and if it is nonempty, it contains a closed point.
+
+## Noetherian Spaces And Schemes
+
+### Noetherian Topological Spaces
+
+In the examples we know, spaces break up into finitely many irreducible pieces. For instance the two coordinate axes $xy = 0$ in the plane have two pieces. The reason is a finiteness condition on closed subsets.
+
+:::definition
+
+A topological space $X$ is *Noetherian* if it satisfies the *descending chain condition* on closed subsets: every chain
+
+$$
+Z_1 \supseteq Z_2 \supseteq Z_3 \supseteq \cdots
+$$
+
+of closed subsets of $X$ becomes stationary, that is, there is an $r$ with $Z_r = Z_{r + 1} = \cdots.$
+
+:::
+
+Equivalently, every nonempty family of closed subsets of $X$ has a minimal element. Indeed, if some family had no minimal element, we could choose a strictly descending infinite chain inside it, and conversely a chain that never stabilizes is a family without minimal element. Taking complements, $X$ is Noetherian if and only if every ascending chain of open subsets becomes stationary.
+
+:::proposition{#proposition-noetherian-spaces}
+
+Let $X$ be a topological space.
+
+1. If $X$ is Noetherian, then every subset $Y \subseteq X$ is Noetherian.
+
+2. If $X$ is Noetherian, then $X$ is quasi-compact. Hence every subset of a Noetherian space, in particular every open subset, is quasi-compact.
+
+3. If $X = X_1 \cup \ldots \cup X_n$ is a finite union of Noetherian subsets, then $X$ is Noetherian.
+
+:::
+
+:::proof
+
+1. Closed subsets of $Y$ are of the form $C \cap Y$ with $C \subseteq X$ closed. Given a descending chain $C_1 \cap Y \supseteq C_2 \cap Y \supseteq \cdots,$ the closures $\overline{C_i \cap Y}$ in $X$ form a descending chain of closed subsets of $X,$ which becomes stationary. Since $C_i \cap Y = \overline{C_i \cap Y} \cap Y$ (as $C_i \cap Y$ is closed in $Y$), the original chain becomes stationary too.
+
+2. Let $X = \bigcup_{i \in I} U_i$ be an open cover without a finite subcover. Choose $U_{i_1}.$ It is not all of $X,$ so choose $U_{i_2}$ containing a point outside $U_{i_1}.$ Since $U_{i_1} \cup U_{i_2} \neq X,$ choose $U_{i_3}$ containing a point outside it, and so on. This gives a strictly ascending chain of open subsets
+
+   $$
+   U_{i_1} \subsetneq U_{i_1} \cup U_{i_2} \subsetneq U_{i_1} \cup U_{i_2} \cup U_{i_3} \subsetneq \cdots,
+   $$
+
+   which is impossible. The second sentence follows from 1.
+
+3. Let $Z_1 \supseteq Z_2 \supseteq \cdots$ be closed subsets of $X.$ For each $k,$ the chain $Z_1 \cap X_k \supseteq Z_2 \cap X_k \supseteq \cdots$ of closed subsets of $X_k$ becomes stationary from some index $r_k$ on. For $r \geq \max_k r_k$ all of them are stationary, and since $Z_i = \bigcup_k Z_i \cap X_k,$ so is the chain $(Z_i).$
+
+:::
+
+The main theorem about Noetherian spaces says that every closed subset has finitely many irreducible pieces. Its proof uses *Noetherian induction*: to show a statement for all closed subsets, consider a minimal closed subset for which it fails, and derive a contradiction.
+
+:::theorem{#theorem-irreducible-components}
+
+Let $X$ be a Noetherian topological space. Then every nonempty closed subset $Z \subseteq X$ can be written as a finite union
+
+$$
+Z = Z_1 \cup \ldots \cup Z_n
+$$
+
+of irreducible closed subsets with $Z_i \not\subseteq Z_j$ for $i \neq j.$ This decomposition is unique up to order, and the $Z_i$ are exactly the irreducible components of $Z.$ In particular, $X$ has only finitely many irreducible components.
+
+:::
+
+:::proof
+
+*Existence.* Suppose there is a nonempty closed subset which is not a finite union of irreducible closed subsets. Since $X$ is Noetherian, there is a minimal such subset $Y.$ Then $Y$ is not irreducible, so $Y = Y' \cup Y''$ with $Y', Y''$ closed and strictly smaller than $Y.$ By minimality, both $Y'$ and $Y''$ are finite unions of irreducible closed subsets, hence so is $Y,$ a contradiction. Finally, discard every $Z_i$ that is contained in some other $Z_j.$
+
+*Uniqueness.* Suppose $Z = Z_1 \cup \ldots \cup Z_n = Z'_1 \cup \ldots \cup Z'_m$ are two such decompositions. Then
+
+$$
+Z'_1 = (Z'_1 \cap Z_1) \cup \ldots \cup (Z'_1 \cap Z_n)
+$$
+
+is a finite union of closed subsets, so since $Z'_1$ is irreducible, $Z'_1 = Z'_1 \cap Z_i,$ that is, $Z'_1 \subseteq Z_i$ for some $i.$ In the same way $Z_i \subseteq Z'_j$ for some $j.$ Then $Z'_1 \subseteq Z'_j,$ so $j = 1$ and $Z'_1 = Z_i.$ Repeating this for every $Z'_j$ and every $Z_i$ shows that both lists agree up to order.
+
+*Components.* Each $Z_i$ is contained in an irreducible component $W$ of $Z.$ The component $W$ is irreducible and $W = \bigcup_j (W \cap Z_j),$ so $W \subseteq Z_j$ for some $j.$ Then $Z_i \subseteq W \subseteq Z_j,$ hence $i = j$ and $Z_i = W.$ So each $Z_i$ is an irreducible component, and conversely every irreducible component $W$ lies in some $Z_j,$ hence equals it by maximality.
+
+:::
+
+:::corollary
+
+Let $X$ be a Noetherian topological space. Then $X$ has finitely many connected components, each of them is a finite union of irreducible components, and each of them is open and closed in $X.$
+
+:::
+
+:::proof
+
+Every connected component is a union of irreducible components, and there are only finitely many of those, so there are finitely many connected components, each a finite union of irreducible components. Each connected component is closed, and its complement is the union of the finitely many other connected components, hence also closed. So each connected component is open.
+
+:::
+
+### Noetherian Rings
+
+:::definition
+
+A ring $A$ is *Noetherian* if it satisfies the *ascending chain condition* on ideals: every chain
+
+$$
+\mathfrak{a}_1 \subseteq \mathfrak{a}_2 \subseteq \mathfrak{a}_3 \subseteq \cdots
+$$
+
+of ideals of $A$ becomes stationary.
+
+:::
+
+:::proposition
+
+A ring $A$ is Noetherian if and only if every ideal of $A$ is finitely generated.
+
+:::
+
+:::proof
+
+Suppose every ideal is finitely generated, and let $\mathfrak{a}_1 \subseteq \mathfrak{a}_2 \subseteq \cdots$ be a chain of ideals. The union $\mathfrak{a} = \bigcup_i \mathfrak{a}_i$ is an ideal, since the chain is ascending. It is generated by finitely many elements, which all lie in some $\mathfrak{a}_r.$ Then $\mathfrak{a} = \mathfrak{a}_r,$ so the chain is stationary from $r$ on.
+
+Conversely, suppose $\mathfrak{a}$ is an ideal which is not finitely generated. Choose $f_1 \in \mathfrak{a}.$ Since $\langle f_1 \rangle \neq \mathfrak{a},$ choose $f_2 \in \mathfrak{a} \setminus \langle f_1 \rangle,$ then $f_3 \in \mathfrak{a} \setminus \langle f_1, f_2 \rangle,$ and so on. This gives a strictly ascending chain $\langle f_1 \rangle \subsetneq \langle f_1, f_2 \rangle \subsetneq \cdots,$ so $A$ is not Noetherian.
+
+:::
+
+In particular, fields and principal ideal domains such as $\mathbb{Z}$ and $k[x]$ are Noetherian.
+
+:::proposition{#proposition-quotients-and-localizations-of-noetherian-rings}
+
+Let $A$ be a Noetherian ring.
+
+1. For every ideal $\mathfrak{a} \subseteq A$ the quotient $A/\mathfrak{a}$ is Noetherian.
+
+2. For every multiplicative subset $S \subseteq A$ the localization $S^{-1}A$ is Noetherian.
+
+:::
+
+:::proof
+
+Let $\varphi \colon A \rightarrow B$ be the quotient map or the localization map. By [](post:schemes-3#lemma-ideals-of-quotients-and-localizations), every ideal $\mathfrak{b} \subseteq B$ satisfies $\mathfrak{b} = \langle \varphi(\varphi^{-1}(\mathfrak{b})) \rangle.$ So if $\mathfrak{b}_1 \subseteq \mathfrak{b}_2 \subseteq \cdots$ is a chain of ideals of $B,$ the chain $\varphi^{-1}(\mathfrak{b}_1) \subseteq \varphi^{-1}(\mathfrak{b}_2) \subseteq \cdots$ in $A$ becomes stationary, and hence so does the original chain.
+
+:::
+
+:::theorem{#theorem-hilberts-basis-theorem}
+
+*(Hilbert's basis theorem.)* If $A$ is a Noetherian ring, then so is the polynomial ring $A[x].$
+
+:::
+
+:::proof
+
+Let $\mathfrak{a} \subseteq A[x]$ be an ideal. We show that it is finitely generated. Suppose not. Choose $f_1 \in \mathfrak{a}$ of minimal degree, and inductively $f_{n + 1} \in \mathfrak{a} \setminus \langle f_1, \ldots, f_n \rangle$ of minimal degree. Then $\deg f_1 \leq \deg f_2 \leq \cdots.$ Let $a_n \in A$ be the leading coefficient of $f_n.$ The chain $\langle a_1 \rangle \subseteq \langle a_1, a_2 \rangle \subseteq \cdots$ becomes stationary, so $a_{N + 1} = \sum_{i = 1}^{N} b_i a_i$ for some $N$ and $b_i \in A.$ Now
+
+$$
+g := f_{N + 1} - \sum_{i = 1}^{N} b_i x^{\deg f_{N + 1} - \deg f_i} f_i
+$$
+
+lies in $\mathfrak{a} \setminus \langle f_1, \ldots, f_N \rangle,$ since $f_{N + 1}$ does, and the leading terms cancel, so $\deg g < \deg f_{N + 1}.$ This contradicts the choice of $f_{N + 1}.$
+
+:::
+
+:::corollary
+
+Every finitely generated algebra over a field or over $\mathbb{Z},$ and every localization of such an algebra, is Noetherian.
+
+:::
+
+:::proof
+
+By induction, [Hilbert's basis theorem](#theorem-hilberts-basis-theorem) shows that $k[x_1, \ldots, x_n]$ and $\mathbb{Z}[x_1, \ldots, x_n]$ are Noetherian. A finitely generated algebra is a quotient of such a ring, and we apply [](#proposition-quotients-and-localizations-of-noetherian-rings).
+
+:::
+
+Most rings that appear in practice are Noetherian. A ring that is not Noetherian is the polynomial ring $k[x_1, x_2, \ldots]$ in infinitely many variables, which contains the strictly ascending chain $\langle x_1 \rangle \subsetneq \langle x_1, x_2 \rangle \subsetneq \cdots.$
+
+The two Noetherian conditions are connected as follows.
+
+:::proposition
+
+If $A$ is a Noetherian ring, then $\operatorname{Spec} A$ is a Noetherian topological space. In particular:
+
+1. Every open subset of $\operatorname{Spec} A$ is quasi-compact.
+
+2. $A$ has only finitely many minimal prime ideals.
+
+:::
+
+:::proof
+
+Let $\mathbb{V}(\mathfrak{a}_1) \supseteq \mathbb{V}(\mathfrak{a}_2) \supseteq \cdots$ be closed subsets. Replacing $\mathfrak{a}_i$ by $\sqrt{\mathfrak{a}_i}$ does not change $\mathbb{V}(\mathfrak{a}_i),$ and by [](post:schemes-1) the inclusions $\mathbb{V}(\mathfrak{a}_i) \supseteq \mathbb{V}(\mathfrak{a}_{i + 1})$ mean $\sqrt{\mathfrak{a}_i} \subseteq \sqrt{\mathfrak{a}_{i + 1}}.$ This ascending chain of ideals becomes stationary, hence so does the chain of closed subsets.
+
+Then 1. follows from the [proposition on Noetherian spaces](#proposition-noetherian-spaces), and 2. from the [theorem on irreducible components](#theorem-irreducible-components) together with the correspondence between irreducible components and minimal prime ideals.
+
+:::
+
+So a fact about rings, that a Noetherian ring has finitely many minimal primes, turns out to be a geometric fact. The converse of the proposition is false: $\operatorname{Spec} A$ can be Noetherian without $A$ being Noetherian; see [](#examples-all-properties).
+
+### Noetherian Schemes
+
+:::definition
+
+A scheme $X$ is *locally Noetherian* if it can be covered by affine open subsets $U_i \cong \operatorname{Spec} A_i$ with every $A_i$ Noetherian.
+
+A scheme $X$ is *Noetherian* if it is locally Noetherian and quasi-compact.
+
+:::
+
+Since affine schemes are quasi-compact, a scheme is Noetherian if and only if it can be covered by *finitely many* affine open subsets $\operatorname{Spec} A_i$ with $A_i$ Noetherian: given such a cover of a quasi-compact scheme pass to a finite subcover, and conversely a finite union of quasi-compact sets is quasi-compact.
+
+:::proposition
+
+Let $X$ be a Noetherian scheme. Then the underlying topological space of $X$ is Noetherian. Consequently:
+
+1. Every subset of $X,$ in particular every open subset, is quasi-compact.
+
+2. $X$ has finitely many irreducible components.
+
+3. $X$ has finitely many connected components, each of which is a finite union of irreducible components, and each of which is open and closed.
+
+:::
+
+:::proof
+
+$X$ is a finite union of open subsets homeomorphic to $\operatorname{Spec} A_i$ with $A_i$ Noetherian. These are Noetherian spaces, so $X$ is Noetherian by the [proposition on finite unions](#proposition-noetherian-spaces). The consequences follow from the [results on Noetherian spaces](#proposition-noetherian-spaces).
+
+:::
+
+:::proposition
+
+Every locally Noetherian scheme is quasi-separated.
+
+:::
+
+:::proof
+
+Cover $X$ by affine open subsets $\operatorname{Spec} A_i$ with $A_i$ Noetherian, and let $U, V \subseteq X$ be quasi-compact open subsets. Since $U$ is quasi-compact, $U \subseteq \operatorname{Spec} A_1 \cup \ldots \cup \operatorname{Spec} A_n$ for finitely many of them. Then
+
+$$
+U \cap V = \bigcup_{k = 1}^{n} (U \cap V \cap \operatorname{Spec} A_k),
+$$
+
+and each $U \cap V \cap \operatorname{Spec} A_k$ is an open subset of the Noetherian space $\operatorname{Spec} A_k,$ hence quasi-compact. So $U \cap V$ is a finite union of quasi-compact sets, hence quasi-compact.
+
+:::
+
+### The Affine Communication Lemma
+
+The definition of locally Noetherian refers to *some* affine cover. We now show that it does not matter which cover we use: then *every* affine open subset $\operatorname{Spec} B \subseteq X$ has $B$ Noetherian. The tool for comparing two affine covers is the *affine communication lemma*. It applies to many other properties as well, which is why we state it in general.
+
+To compare two affine open subsets we need to talk about where a function vanishes, independently of a chosen isomorphism with a spectrum.
+
+:::definition
+
+Let $X$ be a scheme, $W \subseteq X$ open, $s \in \mathscr{O}_X(W)$ and $x \in W.$ We say that $s$ *vanishes at* $x$ if its germ $s_x$ lies in the maximal ideal $\mathfrak{m}_x$ of $\mathscr{O}_{X, x}.$ We write
+
+$$
+W_s := \{ x \in W : s \text{ does not vanish at } x \}.
+$$
+
+:::
+
+Germs do not change under restriction, so $W_s \cap W' = W'_{s|_{W'}}$ for open $W' \subseteq W.$ An isomorphism of locally ringed spaces induces isomorphisms of local rings on stalks, which map maximal ideals to maximal ideals, so it maps the sets $W_s$ to the corresponding sets for the image of $s.$ For $X = \operatorname{Spec} A$ and $f \in A = \mathscr{O}_{\operatorname{Spec} A}(\operatorname{Spec} A)$ we recover the distinguished open sets:
+
+$$
+(\operatorname{Spec} A)_f = \mathbb{D}(f).
+$$
+
+Indeed, the germ of $f$ at $\mathfrak{p}$ is $f/1 \in A_{\mathfrak{p}},$ and $f/1 \in \mathfrak{p}A_{\mathfrak{p}}$ if and only if $f \in \mathfrak{p}$: if $f/1 = a/s$ with $a \in \mathfrak{p}$ and $s \notin \mathfrak{p},$ then $u(fs - a) = 0$ for some $u \notin \mathfrak{p},$ so $fsu = au \in \mathfrak{p}$ and hence $f \in \mathfrak{p}.$ This agrees with [](post:schemes-2), where $f(\mathfrak{p}) = 0$ if and only if $f \in \mathfrak{p}.$
+
+If $U \subseteq X$ is an affine open subset with an isomorphism $U \cong \operatorname{Spec} A,$ we view elements of $A$ as sections over $U,$ and we call the open subsets $U_f,$ $f \in A,$ the *distinguished open subsets of* $U.$ They correspond to the sets $\mathbb{D}(f).$
+
+:::lemma{#lemma-simultaneously-distinguished}
+
+Let $X$ be a scheme and $U \cong \operatorname{Spec} A,$ $V \cong \operatorname{Spec} B$ affine open subsets. Then $U \cap V$ is a union of open subsets which are simultaneously distinguished in $U$ and in $V.$
+
+:::
+
+:::proof
+
+Let $x \in U \cap V.$ Choose $f \in A$ with $x \in U_f \subseteq U \cap V,$ and then $g \in B$ with $x \in V_g \subseteq U_f.$ By [](post:schemes-7), $U_f$ is affine with ring of sections $A_f,$ so the restriction $g|_{U_f}$ corresponds to an element $a/f^n \in A_f.$ Since $V_g \subseteq U_f,$ we have
+
+$$
+V_g = (U_f)_{g|_{U_f}},
+$$
+
+the set of points of $U_f \cong \operatorname{Spec} A_f$ where $a/f^n$ does not vanish. As $f/1$ is a unit in $A_f,$ this is the distinguished open set $\mathbb{D}(a/1) \subseteq \operatorname{Spec} A_f,$ which by [](post:schemes-4) corresponds to $\mathbb{D}(a) \cap \mathbb{D}(f) = \mathbb{D}(af)$ in $\operatorname{Spec} A.$ Hence $V_g = U_{af}$ is distinguished in both $U$ and $V.$
+
+:::
+
+:::theorem{#theorem-affine-communication-lemma}
+
+*(Affine communication lemma.)* Let $P$ be a property of rings such that:
+
+1. if $A \cong A'$ and $A$ has $P,$ then $A'$ has $P,$
+
+2. if $A$ has $P,$ then $A_f$ has $P$ for every $f \in A,$
+
+3. if $\langle f_1, \ldots, f_n \rangle = A$ and every $A_{f_i}$ has $P,$ then $A$ has $P.$
+
+Let $X$ be a scheme covered by affine open subsets $U_i \cong \operatorname{Spec} A_i$ such that every $A_i$ has $P.$ Then for every affine open subset $V \cong \operatorname{Spec} B$ of $X,$ the ring $B$ has $P.$
+
+:::
+
+:::proof
+
+Let $x \in V,$ say $x \in U_i.$ By [](#lemma-simultaneously-distinguished) there is an open neighbourhood $W$ of $x$ with $W = V_g = (U_i)_h$ for some $g \in B$ and $h \in A_i.$ By [](post:schemes-7),
+
+$$
+B_g \cong \mathscr{O}_X(W) \cong (A_i)_h.
+$$
+
+By 2., $(A_i)_h$ has $P,$ so $B_g$ has $P$ by 1. Hence $V$ is covered by distinguished open subsets $V_g$ with $B_g$ having $P.$ Since $\operatorname{Spec} B$ is quasi-compact, finitely many of them suffice, say $V_{g_1}, \ldots, V_{g_n}.$ Then $\mathbb{V}(g_1, \ldots, g_n) = \varnothing$ in $\operatorname{Spec} B,$ so $\langle g_1, \ldots, g_n \rangle = B.$ By 3., $B$ has $P.$
+
+:::
+
+:::remark{title="How to use the affine communication lemma"}
+
+The lemma is used in two stages.
+
+*Stage 1: once for the property.* Conditions 2. and 3. are statements about the property $P,$ not about a particular ring. To check 2., we *assume* that $A$ is some ring with $P$ and show that every localization $A_f$ has $P.$ To check 3., we *assume* that $\langle f_1, \ldots, f_n \rangle = A$ and that every $A_{f_i}$ has $P,$ and show that $A$ has $P.$ In words: $P$ passes to distinguished open subsets, and $P$ can be glued back from a finite cover by distinguished open subsets. A property with these two features is called *affine-local*.
+
+*Stage 2: once for the scheme.* Choose one affine cover $X = \bigcup_i U_i,$ $U_i \cong \operatorname{Spec} A_i,$ on which checking is easy, and check that the specific rings $A_i$ have $P.$
+
+The lemma then gives $P$ for *every* affine open subset of $X,$ including those we never looked at. So when we *prove* that $X$ has $P$ we may use the most convenient cover, and when we *use* that $X$ has $P$ we may assume it on whatever affine open subset we are working in. In particular, a definition of the form "$X$ is locally $P$ if it has an affine cover by spectra of rings with $P$" does not depend on the chosen cover.
+
+The proof follows the same pattern: $P$ travels from $A_i$ *down* to small patches $(A_i)_h \cong B_g,$ which are distinguished in both $U_i$ and $V,$ and then *up* to $B.$
+
+Not every property is affine-local. Being an integral domain is not: for $A = k \times k$ the distinguished open subsets $\mathbb{D}((1, 0))$ and $\mathbb{D}((0, 1))$ cover $\operatorname{Spec} A,$ and both rings $A_{(1, 0)} \cong k$ and $A_{(0, 1)} \cong k$ are fields, but $A$ is not an integral domain. So condition 3. fails, and "has a cover by spectra of integral domains" really depends on the cover.
+
+:::
+
+We apply this to the property of being Noetherian. Condition 1. is clear, and condition 2. was shown above, since localizations of Noetherian rings are Noetherian. It remains to check 3.
+
+:::proposition
+
+Let $A$ be a ring and $f_1, \ldots, f_n \in A$ with $\langle f_1, \ldots, f_n \rangle = A.$ If every $A_{f_i}$ is Noetherian, then $A$ is Noetherian.
+
+:::
+
+:::proof
+
+For an ideal $\mathfrak{a} \subseteq A$ write $\mathfrak{a}A_{f_i} = \{ a/f_i^l : a \in \mathfrak{a}, l \geq 0 \}$ for the ideal generated by $\mathfrak{a}$ in $A_{f_i}.$
+
+We first show: if $\mathfrak{a} \subseteq \mathfrak{b}$ are ideals with $\mathfrak{a}A_{f_i} = \mathfrak{b}A_{f_i}$ for all $i,$ then $\mathfrak{a} = \mathfrak{b}.$ Let $b \in \mathfrak{b}.$ For each $i$ we have $b/1 = a_i/f_i^{l}$ with $a_i \in \mathfrak{a},$ so $f_i^r(f_i^l b - a_i) = 0$ for some $r,$ and hence $f_i^{r + l} b = f_i^r a_i \in \mathfrak{a}.$ Taking the largest exponent $k$ over the finitely many $i,$ we get $f_i^k b \in \mathfrak{a}$ for all $i.$ Since $\mathbb{V}(f_1^k, \ldots, f_n^k) = \mathbb{V}(f_1, \ldots, f_n) = \varnothing,$ also $\langle f_1^k, \ldots, f_n^k \rangle = A,$ so $1 = \sum_i t_i f_i^k$ for some $t_i \in A.$ Then
+
+$$
+b = \sum_{i = 1}^{n} t_i f_i^k b \in \mathfrak{a}.
+$$
+
+Now let $\mathfrak{a}_1 \subseteq \mathfrak{a}_2 \subseteq \cdots$ be a chain of ideals of $A.$ For each $i$ the chain $\mathfrak{a}_1 A_{f_i} \subseteq \mathfrak{a}_2 A_{f_i} \subseteq \cdots$ becomes stationary, and since there are finitely many $i,$ there is an $r$ such that all of them are stationary from $r$ on. By the first step, $\mathfrak{a}_j = \mathfrak{a}_r$ for all $j \geq r.$
+
+:::
+
+:::corollary
+
+1. If $X$ is a locally Noetherian scheme, then every affine open subset $V \cong \operatorname{Spec} B$ of $X$ has $B$ Noetherian. Every open subscheme of a locally Noetherian scheme is locally Noetherian.
+
+2. A scheme is Noetherian if and only if it is quasi-compact and every affine open subset is the spectrum of a Noetherian ring.
+
+3. For a ring $A,$ the scheme $\operatorname{Spec} A$ is locally Noetherian if and only if it is Noetherian, if and only if $A$ is Noetherian.
+
+:::
+
+:::proof
+
+1. The first statement is the [affine communication lemma](#theorem-affine-communication-lemma) applied to the property of being Noetherian. For the second, an open subscheme $U$ is covered by affine open subsets of $X$ contained in $U,$ since these form a base, and their rings are Noetherian.
+
+2. This follows from 1. and the definition.
+
+3. $\operatorname{Spec} A$ is quasi-compact, so locally Noetherian and Noetherian agree. If $A$ is Noetherian, the cover by $\operatorname{Spec} A$ itself shows that $\operatorname{Spec} A$ is Noetherian. Conversely, if $\operatorname{Spec} A$ is locally Noetherian, then 1. applied to the affine open subset $\operatorname{Spec} A$ shows that $A$ is Noetherian.
+
+:::
+
+## Examples
+
+:::examples{#examples-all-properties}
+
+1. *A disconnected spectrum.* Let $A = A_1 \times A_2$ with $A_1, A_2$ nonzero rings, and let $e_1 = (1, 0)$ and $e_2 = (0, 1).$ Then $e_1 + e_2 = 1$ and $e_1 e_2 = 0.$ Every prime ideal contains $e_1 e_2 = 0,$ so it contains $e_1$ or $e_2,$ but not both, since then it would contain $1.$ Hence
+
+   $$
+   \operatorname{Spec} A = \mathbb{D}(e_1) \cup \mathbb{D}(e_2)
+   $$
+
+   is a union of two disjoint nonempty open subsets, and $\operatorname{Spec} A$ is not connected. Moreover, $\mathbb{D}(e_1) \cong \operatorname{Spec} A_{e_1}$ by [](post:schemes-7), and $A_{e_1} \cong A_1$: the projection $A \rightarrow A_1$ sends $e_1$ to $1,$ so it induces a map $A_{e_1} \rightarrow A_1,$ with inverse $a_1 \mapsto (a_1, 0)/1.$ This is inverse because $(a_1, a_2)/1 = (a_1, 0)/1$ in $A_{e_1},$ as $e_1 \cdot (0, a_2) = 0.$ So $\mathbb{D}(e_1) \cong \operatorname{Spec} A_1$ and similarly $\mathbb{D}(e_2) \cong \operatorname{Spec} A_2.$ Conversely, one can show that $\operatorname{Spec} A$ is disconnected if and only if $A$ contains an *idempotent* $e = e^2$ with $e \neq 0, 1,$ if and only if $A$ is a product of two nonzero rings.
+
+2. *Connected but reducible.* Let $k$ be a field and $A = k[x, y]/\langle xy \rangle,$ the two coordinate axes. The prime ideals of $A$ correspond to the primes of $k[x, y]$ containing $xy,$ hence containing $x$ or $y.$ So the minimal prime ideals are $\langle x \rangle$ and $\langle y \rangle,$ and the irreducible components are the two axes $\mathbb{V}(x)$ and $\mathbb{V}(y).$ Hence $\operatorname{Spec} A$ is reducible. It is connected: both axes are irreducible, hence connected, and they share the point $\langle x, y \rangle,$ the origin.
+
+3. *The spectrum of the integers.* $\operatorname{Spec} \mathbb{Z} = \{ \langle 0 \rangle \} \cup \{ \langle p \rangle : p \text{ prime} \}.$ The points $\langle p \rangle$ are closed, since $\langle p \rangle$ is maximal. The point $\langle 0 \rangle$ is not closed: its closure is $\mathbb{V}(0) = \operatorname{Spec} \mathbb{Z}.$ So $\langle 0 \rangle$ is the generic point of $\operatorname{Spec} \mathbb{Z},$ every $\langle p \rangle$ is a specialization of it, and $\operatorname{Spec} \mathbb{Z}$ is irreducible. The same holds for $\operatorname{Spec} k[t]$ with $k$ a field: the closed points are the maximal ideals $\langle g \rangle$ with $g$ irreducible, and $\langle 0 \rangle$ is the generic point.
+
+4. *A generic point of a curve.* In $\operatorname{Spec} \mathbb{C}[x, y]$ consider the prime ideal $\mathfrak{p} = \langle y - x^2 \rangle.$ Its closure is $\mathbb{V}(y - x^2),$ the parabola, so $\mathfrak{p}$ is the generic point of the parabola. The closed points of the parabola are the maximal ideals $\langle x - a, y - a^2 \rangle,$ $a \in \mathbb{C},$ which by the Nullstellensatz correspond to the points $(a, a^2) \in \mathbb{C}^2.$ For example, the point $(2, 4) = \langle x - 2, y - 4 \rangle$ contains $\mathfrak{p},$ so it is a specialization of $\mathfrak{p},$ and $\mathfrak{p}$ is a generization of $(2, 4).$ The generic point lies in every open subset meeting the parabola.
+
+5. *Two points, one of them open.* Let $p$ be a prime number and $\mathbb{Z}_{\langle p \rangle}$ the localization of $\mathbb{Z}$ at $\langle p \rangle.$ By [](post:schemes-3#corollary-primes-of-localizations), its prime ideals correspond to the primes of $\mathbb{Z}$ contained in $\langle p \rangle,$ namely $\langle 0 \rangle$ and $\langle p \rangle.$ So $\operatorname{Spec} \mathbb{Z}_{\langle p \rangle}$ has exactly two points: a closed point $\langle p \rangle$ and the generic point $\langle 0 \rangle.$ The generic point is open, since its complement $\{ \langle p \rangle \}$ is closed. The open sets are $\varnothing,$ $\{ \langle 0 \rangle \}$ and the whole space.
+
+6. *A non-quasi-compact open subset of an affine scheme.* Let $k$ be a field, let $A = k[x_1, x_2, x_3, \ldots]$ be the polynomial ring in infinitely many variables, and let $\mathfrak{m} = \langle x_1, x_2, x_3, \ldots \rangle.$ Consider the open subset
+
+   $$
+   U := \operatorname{Spec} A \setminus \mathbb{V}(\mathfrak{m}) = \bigcup_{i \geq 1} \mathbb{D}(x_i).
+   $$
+
+   This cover of $U$ has no finite subcover. Indeed, for every $n,$ the ideal $\mathfrak{p}_n = \langle x_1, \ldots, x_n \rangle$ is prime, since $A/\mathfrak{p}_n \cong k[x_{n+1}, x_{n+2}, \ldots]$ is an integral domain. It does not contain $x_{n+1},$ so $\mathfrak{p}_n \in \mathbb{D}(x_{n+1}) \subseteq U.$ But it contains $x_1, \ldots, x_n,$ so $\mathfrak{p}_n \notin \mathbb{D}(x_1) \cup \ldots \cup \mathbb{D}(x_n).$ Hence $U$ is not quasi-compact. In particular, $\operatorname{Spec} A$ is not a Noetherian topological space: the closed sets $\mathbb{V}(x_1) \supsetneq \mathbb{V}(x_1, x_2) \supsetneq \cdots$ form a strictly descending chain.
+
+7. *The classical plane is not Noetherian, the Zariski plane is.* In $\mathbb{C}^2$ with the usual topology, the closed sets
+
+   $$
+   Z_n = \{ (x, y) \in \mathbb{C}^2 : |x| \geq n \}
+   $$
+
+   form a strictly descending chain, so $\mathbb{C}^2$ is not a Noetherian space. On the other hand, $\mathbb{C}[x, y]$ is Noetherian by [Hilbert's basis theorem](#theorem-hilberts-basis-theorem), so $\operatorname{Spec} \mathbb{C}[x, y]$ is a Noetherian space. A descending chain of closed subsets can take arbitrarily long to stabilize, for example by removing one closed point at a time from a finite set of closed points, but it always stabilizes.
+
+8. *A non-Noetherian ring with Noetherian spectrum.* Let $k$ be a field and
+
+   $$
+   A = k[x_1, x_2, x_3, \ldots]/\langle x_1, x_2^2, x_3^3, \ldots \rangle.
+   $$
+
+   Every $x_i$ is nilpotent in $A,$ so it lies in every prime ideal. Hence the only prime ideal is $\langle x_1, x_2, \ldots \rangle,$ and $\operatorname{Spec} A$ is a single point, which is certainly a Noetherian space. But $A$ is not Noetherian: $\langle \bar x_2 \rangle \subsetneq \langle \bar x_2, \bar x_3 \rangle \subsetneq \cdots$ is a strictly ascending chain of ideals.
+
+9. *An irreducible spectrum with a non-obvious domain.* For $A = k[w, x, y, z]/\langle wz - xy, \ wy - x^2, \ xz - y^2 \rangle$ one can show that $A$ is an integral domain, so $\operatorname{Spec} A$ is irreducible. The hard part is showing that the ideal is prime; one way is to identify $A$ with the subring of $k[a, b]$ generated by all monomials of degree $3,$ via $w, x, y, z \mapsto a^3, a^2 b, a b^2, b^3.$ This shows that deciding whether an ideal is prime, that is, whether a closed set is irreducible, can be genuinely difficult.
+
+:::

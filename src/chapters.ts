@@ -103,12 +103,23 @@ export const chapters: Record<string, Chapter[]> = {
       from: "motivating-schemes-1",
     },
     {
-      title: "Schemes",
-      description: "From the spectrum of a ring to the geometry of schemes.",
+      title: "One Ring",
+      description: "From the prime ideals of a ring to an affine scheme.",
       from: "schemes-1",
     },
     {
-      title: "Further Topics",
+      title: "Many Rings",
+      description: "We glue affine schemes together and get schemes.",
+      from: "schemes-7",
+    },
+    {
+      title: "Families",
+      description: "Schemes that depend on a parameter.",
+      from: "schemes-fibered-products",
+    },
+    {
+      title: "The Whole Way Again",
+      description: "All definitions on one page.",
       from: "schemes-short-version",
     },
   ],
