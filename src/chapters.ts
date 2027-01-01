@@ -119,6 +119,7 @@ export const chapters: Record<string, Chapter[]> = {
     {
       title: "Morphisms",
       description: "How do we get from one scheme to another?",
+      from: "schemes-8",
     },
     {
       title: "Families",
