@@ -3,8 +3,8 @@ title: "Schemes - 18"
 subtitle: "Dimension"
 author: "Antonio Cocan"
 pubDatetime: 2027-01-02T00:35:00+02:00
-modDatetime: 2027-01-02T00:35:00+02:00
-description: "Why do we call the whole numbers a curve? We find the dimension of a scheme by counting steps, we learn what one equation can do, and we see that small holes can be filled."
+modDatetime: 2027-01-02T02:10:00+02:00
+description: "Why do we call the integers a curve? We find the dimension of a scheme by counting steps, we learn what one equation can do, and we see that small holes can be filled."
 tags:
   - mathematics
   - algebraic-geometry
@@ -105,8 +105,8 @@ This number is called the *Krull dimension* of the ring $A,$ and we write $\dim 
 
 :::examples{#examples-first-dimensions title="First dimensions"}
 1. A field has only one prime ideal. So $\dim k = 0,$ and $\operatorname{Spec} k$ is a point. The double point and $\operatorname{Spec}(\mathbb{Z}/\langle n \rangle)$ have dimension $0,$ too.
-2. In $\mathbb{Z}$ we have $\langle 0 \rangle \subsetneq \langle p \rangle,$ and no prime ideal lies between them or above $\langle p \rangle.$ So $\dim \mathbb{Z} = 1.$ The whole numbers are a *curve*!
-3. In the same way, $\dim k[x] = 1,$ and $\dim A = 1$ for every integral domain $A$ that is not a field and in which every ideal has one generator.
+2. In $\mathbb{Z}$ we have $\langle 0 \rangle \subsetneq \langle p \rangle,$ and no prime ideal lies between them or above $\langle p \rangle.$ So $\dim \mathbb{Z} = 1.$ The integers are a *curve*!
+3. In the same way, $\dim k[x] = 1,$ and $\dim A = 1$ for every principal ideal domain $A$ that is not a field.
 4. The local ring $\mathbb{Z}_{\langle 5 \rangle}$ has only the prime ideals $\langle 0 \rangle$ and $\langle 5 \rangle.$ So it has dimension $1,$ although its spectrum has only two points. The dimension is not about the number of points.
 :::
 
@@ -131,7 +131,7 @@ From the top, we can go to $\langle 5 \rangle,$ and then to $\langle 5, x - 2 \r
 
 How can we find the dimension of a scheme that is glued from pieces?
 
-:::proposition{#proposition-rules-for-dimension title="Rules for the dimension"}
+:::proposition{#proposition-rules-for-dimension title="Properties of the dimension"}
 Let $X \neq \varnothing$ be a scheme.
 
 1. If $X$ is covered by open sets $U_i \neq \varnothing,$ then $\dim X$ is the largest of the numbers $\dim U_i.$
@@ -145,7 +145,7 @@ Let $X \neq \varnothing$ be a scheme.
 :::proof
 We use chains of points $\eta_n \rightsquigarrow \ldots \rightsquigarrow \eta_0$ in which any two points are different.
 
-1. A chain of points in $U_i$ is also a chain in $X.$ So $\dim U_i \leq \dim X.$ Now let $\eta_n \rightsquigarrow \ldots \rightsquigarrow \eta_0$ be a chain in $X.$ The lowest point $\eta_0$ lies in some $U_i.$ Open sets go up in the family tree, and so all points of the chain lie in $U_i.$ Hence the chain is also a chain in $U_i.$
+1. A chain of points in $U_i$ is also a chain in $X.$ So $\dim U_i \leq \dim X.$ Now let $\eta_n \rightsquigarrow \ldots \rightsquigarrow \eta_0$ be a chain in $X.$ The point $\eta_0$ lies in some $U_i.$ All other points of the chain are generizations of $\eta_0,$ and open sets are stable under generization. So the whole chain lies in $U_i.$ Hence the chain is also a chain in $U_i.$
 
 2. The largest set $Y_n$ of a chain is irreducible. So it lies in a component by [](post:schemes-9#proposition-irreducible-components), and then the whole chain lies in this component.
 
@@ -208,7 +208,7 @@ Let $x$ be a point of a scheme $X.$ The *dimension of* $X$ *at* $x$ is the small
 | on the plane, outside of the line | $2$ |
 | at the point where they meet | $2$ |
 
-:::proposition{#proposition-dimension-at-a-point title="Rules for the dimension at a point"}
+:::proposition{#proposition-dimension-at-a-point title="Properties of the dimension at a point"}
 Let $X \neq \varnothing$ be a scheme.
 
 1. $\dim X$ is the largest of the numbers $\dim_x X$ with $x \in X.$
@@ -217,7 +217,7 @@ Let $X \neq \varnothing$ be a scheme.
 :::
 
 :::proof
-1. Since $X$ is a neighbourhood of every point, $\dim_x X \leq \dim X.$ Now let $\eta_n \rightsquigarrow \ldots \rightsquigarrow \eta_0$ be a chain in $X.$ Every open neighbourhood of $\eta_0$ contains the whole chain, because open sets go up in the family tree. So $\dim_{\eta_0} X \geq n.$
+1. Since $X$ is a neighbourhood of every point, $\dim_x X \leq \dim X.$ Now let $\eta_n \rightsquigarrow \ldots \rightsquigarrow \eta_0$ be a chain in $X.$ Every open neighbourhood of $\eta_0$ contains the whole chain, because open sets are stable under generization. So $\dim_{\eta_0} X \geq n.$
 
 2. We show that the complement is open. Let $\dim_x X < n.$ Then $x$ has an open neighbourhood $U$ with $\dim U < n.$ This $U$ is also a neighbourhood of all its other points, and so $\dim_y X < n$ for every $y \in U.$
 
@@ -256,8 +256,8 @@ Here is a beautiful reason why this is impossible. It uses only counting. Let us
 
 Why is this so? Let $f$ and $g$ have degree at most $3.$ We look at all products $f^i g^j$ with $i + j \leq d.$ There are $\frac{(d + 1)(d + 2)}{2}$ of them. But each of them is a polynomial of degree at most $3d,$ and such a polynomial has only $3d + 1$ coefficients. For small $d,$ there is enough room. But a square grows faster than a line! From $d = 4$ on, there are more products than coefficients. So by linear algebra, the products are linearly dependent, and this is an equation between $f$ and $g.$
 
-:::lemma{#lemma-too-many-polynomials title="Too many polynomials"}
-Any $n + 1$ polynomials $f_0, \ldots, f_n \in k[x_1, \ldots, x_n]$ satisfy an equation $P(f_0, \ldots, f_n) = 0,$ where $P \neq 0$ is a polynomial in $n + 1$ variables with coefficients in $k.$
+:::lemma{#lemma-too-many-polynomials title="Algebraic dependence"}
+Any $n + 1$ polynomials $f_0, \ldots, f_n \in k[x_1, \ldots, x_n]$ are *algebraically dependent* over $k,$ that is, they satisfy an equation $P(f_0, \ldots, f_n) = 0,$ where $P \neq 0$ is a polynomial in $n + 1$ variables with coefficients in $k.$
 :::
 
 :::proof
@@ -266,8 +266,8 @@ Let $D \geq 1$ be a number such that all $f_i$ have degree at most $D.$ We look 
 
 What do equations have to do with prime ideals? If a chain is too long, then it gives us elements that do *not* satisfy any equation.
 
-:::theorem{#theorem-dimension-of-affine-space title="The dimension of the space with coordinates"}
-Let $A \neq 0$ be a ring that contains the field $k,$ such that any $n + 1$ elements of $A$ satisfy an equation as in the lemma. Then $\dim A \leq n.$ In particular,
+:::theorem{#theorem-dimension-of-affine-space title="Dimension of affine space"}
+Let $A \neq 0$ be a ring that contains the field $k,$ such that any $n + 1$ elements of $A$ are algebraically dependent over $k.$ Then $\dim A \leq n.$ In particular,
 
 $$
 \begin{aligned}
@@ -300,12 +300,12 @@ $$
 
 Now we do the same with $Q,$ with $a_2 \notin \mathfrak{p}_1$ and with $a_2 \in \mathfrak{p}_2.$ After $n + 1$ steps, all variables are used. What is left is a constant $c \in k$ with $c \neq 0$ and $c \in \mathfrak{p}_{n + 1}.$ But $c$ is a unit. This is a contradiction.
 
-For $A = k[x_1, \ldots, x_n],$ the condition is [](#lemma-too-many-polynomials), and we have already seen a chain of length $n.$ The projective space is covered by pieces $\operatorname{Spec} k[x_1, \ldots, x_n],$ and so its dimension is $n$ by [](#proposition-rules-for-dimension).
+(The scheme $\operatorname{Spec} k[x_1, \ldots, x_n]$ is called the *affine space* of dimension $n$ over $k.$) For $A = k[x_1, \ldots, x_n],$ the condition is [](#lemma-too-many-polynomials), and we have already seen a chain of length $n.$ The projective space is covered by pieces $\operatorname{Spec} k[x_1, \ldots, x_n],$ and so its dimension is $n$ by [](#proposition-rules-for-dimension).
 :::
 
 So the dimension is the number of *free coordinates*. We can say this for all rings of polynomials with equations. Let $K$ be a field that contains $k.$ Elements of $K$ are called *algebraically independent* over $k$ if they satisfy no equation $P = 0$ with $P \neq 0$ and coefficients in $k.$ The largest number of such elements is called the *transcendence degree* of $K$ over $k.$ For example, $k(x, y)$ has the transcendence degree $2.$
 
-:::theorem{#theorem-transcendence-degree title="Dimension and free functions"}
+:::theorem{#theorem-transcendence-degree title="Dimension and transcendence degree"}
 Let $A$ be an integral domain that is finitely generated over a field $k,$ with the field of fractions $K.$ Then $\dim A$ is the transcendence degree of $K$ over $k.$
 :::
 
@@ -337,7 +337,7 @@ $$
 Y = Y_0 \subsetneq Y_1 \subsetneq \ldots \subsetneq Y_n
 $$
 
-of irreducible closed sets in $X$ that begins with $Y.$ The codimension of a point $x$ is the codimension of $\overline{\{ x \}}.$
+of irreducible closed sets in $X$ that begins with $Y.$ The codimension of a point $x$ is the codimension of $\overline{\{ x \}}.$ For a prime ideal $\mathfrak{p} \in \operatorname{Spec} A,$ it is also called the *height* of $\mathfrak{p}.$
 :::
 
 The dimension tells us how large $Y$ is. The codimension tells us how much is missing until we have everything. A point in the plane has codimension $2,$ and a curve in the plane has codimension $1.$ A component always has codimension $0,$ because nothing lies above it. This is also true if the component itself is small.
@@ -349,10 +349,8 @@ The codimension of a point $x$ of a scheme $X$ is $\dim \mathscr{O}_{X, x}.$ For
 :::
 
 :::proof
-The generizations of $x$ are the points of $\operatorname{Spec} \mathscr{O}_{X, x},$ and $x$ is the lowest one. So chains that begin with $\overline{\{ x \}}$ are chains in $\operatorname{Spec} \mathscr{O}_{X, x}$ with the lowest point $x.$ If a chain in this spectrum does not contain $x,$ then we can add it. So the largest length is the same.
+The generizations of $x$ are the points of $\operatorname{Spec} \mathscr{O}_{X, x},$ and $x$ is the only closed point among them. So chains that begin with $\overline{\{ x \}}$ are chains in $\operatorname{Spec} \mathscr{O}_{X, x}$ whose smallest set is $\{ x \}.$ If a chain in this spectrum does not contain $x,$ then we can add it. So the largest length is the same.
 :::
-
-(In books on algebra, the codimension of a prime ideal is called its *height*.)
 
 If a closed set $Y \neq \varnothing$ has several components, then they can have different codimensions. Then one takes the *smallest* one. This fits together with the dimension, for which we take the largest one. In the plane, for example, a curve together with a single point has dimension $1$ and codimension $1,$ because both times the curve decides.
 
@@ -388,7 +386,7 @@ The plane has dimension $2$ everywhere. But from its generic point, we can't go 
 
 An ordinary point has no free coordinates. At the generic point of a curve, one coordinate is still free. And at the generic point of the plane, two of them are free. So the steps up and the free coordinates give together always $2.$
 
-:::proposition{#proposition-two-numbers title="How the two numbers fit together"}
+:::proposition{#proposition-two-numbers title="Dimension at a point and dimension of the local ring"}
 Let $X = \operatorname{Spec} A,$ where $A$ is finitely generated over a field $k,$ and let $x \in X.$
 
 1. $\dim_x X$ is the largest dimension of a component of $X$ that contains $x.$
@@ -415,7 +413,7 @@ A proof is in Chapter 13 of [[Eis95]](#eis95), together with the theorem. We may
    \dim Z = d + \dim \mathscr{O}_{Z, x}.
    $$
 
-   Every chain that goes up from $x$ stays in one component. So $\dim \mathscr{O}_{X, x}$ is the largest of the numbers $\dim \mathscr{O}_{Z, x}.$ Together with 1., we get the statement.
+   Every chain of irreducible closed sets that begins with $\overline{\{ x \}}$ lies in one component. So $\dim \mathscr{O}_{X, x}$ is the largest of the numbers $\dim \mathscr{O}_{Z, x}.$ Together with 1., we get the statement.
 
 3. If $\mathfrak{p}$ is a maximal ideal, then $A/\mathfrak{p}$ is a field and $d = \dim A/\mathfrak{p} = 0.$
 :::
@@ -469,28 +467,28 @@ with $c \in \mathfrak{c}$ and $m_i \in \mathfrak{m}.$ So $(1 - m_n) b_n$ lies in
 
 The idea of this lemma is that in a local ring, elements of $\mathfrak{m}$ are *small*. If $\mathfrak{c}$ gives us all of $\mathfrak{b}$ up to a small error, then it gives us all of $\mathfrak{b}.$
 
-:::lemma{#lemma-only-one-prime-ideal title="A ring with only one prime ideal"}
-Let $A$ be a Noetherian ring with only one prime ideal $\mathfrak{m}.$ Then every *shrinking* staircase of ideals $\mathfrak{b}_1 \supseteq \mathfrak{b}_2 \supseteq \ldots$ stops.
+:::lemma{#lemma-only-one-prime-ideal title="Descending chain condition for ideals"}
+Let $A$ be a Noetherian ring with only one prime ideal $\mathfrak{m}.$ Then the ideals of $A$ satisfy the *descending chain condition*: every descending chain of ideals $\mathfrak{b}_1 \supseteq \mathfrak{b}_2 \supseteq \ldots$ becomes stationary.
 :::
 
 :::proof
 Every element of $\mathfrak{m}$ is zero at the only point, and so it is nilpotent. Since $\mathfrak{m}$ is generated by finitely many elements, $\mathfrak{m}^N = 0$ for some $N.$
 
-Each quotient $\mathfrak{m}^i / \mathfrak{m}^{i + 1}$ is a vector space over the field $A/\mathfrak{m}$ with a finite dimension, because $\mathfrak{m}^i$ is generated by finitely many elements. The images of $\mathfrak{b}_1 \cap \mathfrak{m}^i, \mathfrak{b}_2 \cap \mathfrak{m}^i, \ldots$ are shrinking subspaces, and so they stop changing. We wait until this has happened for all $i < N.$
+Each quotient $\mathfrak{m}^i / \mathfrak{m}^{i + 1}$ is a vector space over the field $A/\mathfrak{m}$ with a finite dimension, because $\mathfrak{m}^i$ is generated by finitely many elements. The images of $\mathfrak{b}_1 \cap \mathfrak{m}^i, \mathfrak{b}_2 \cap \mathfrak{m}^i, \ldots$ form a descending chain of subspaces, and so this chain becomes stationary. Since there are only finitely many $i < N,$ there is an $n$ from which on all these chains are constant.
 
-From then on, $\mathfrak{b}_j = \mathfrak{b}_{j + 1}.$ To see this, let $b \in \mathfrak{b}_j \cap \mathfrak{m}^i.$ Then there is a $b' \in \mathfrak{b}_{j + 1} \cap \mathfrak{m}^i$ with the same image, and so $b - b' \in \mathfrak{b}_j \cap \mathfrak{m}^{i + 1}.$ We begin with $i = 0$ and repeat this with the difference. After $N$ steps the difference is $0,$ and so $b$ is a sum of elements of $\mathfrak{b}_{j + 1}.$
+We show that $\mathfrak{b}_j = \mathfrak{b}_{j + 1}$ for all $j \geq n.$ Let $b \in \mathfrak{b}_j \cap \mathfrak{m}^i.$ Then there is a $b' \in \mathfrak{b}_{j + 1} \cap \mathfrak{m}^i$ with the same image, and so $b - b' \in \mathfrak{b}_j \cap \mathfrak{m}^{i + 1}.$ We begin with $i = 0$ and repeat this with the difference. After $N$ steps the difference is $0,$ and so $b$ is a sum of elements of $\mathfrak{b}_{j + 1}.$
 :::
 
 :::proof{title="of Krull's principal ideal theorem"}
 Let $\mathfrak{q}' \subseteq \mathfrak{q} \subsetneq \mathfrak{p}$ be prime ideals. We have to show that $\mathfrak{q}' = \mathfrak{q}.$ We may replace $A$ by the local ring of $A/\mathfrak{q}'$ at $\mathfrak{p}.$ Then $A$ is a Noetherian local integral domain with the maximal ideal $\mathfrak{p},$ and $\mathfrak{p}$ is the only prime ideal that contains $f.$ We have to show that $\mathfrak{q} = \langle 0 \rangle.$
 
-**A staircase.** For $n \geq 1$ let $\mathfrak{q}_n$ be the set of all $a \in A$ with $sa \in \mathfrak{q}^n$ for some $s \notin \mathfrak{q}.$ These are ideals with $\mathfrak{q}_1 \supseteq \mathfrak{q}_2 \supseteq \ldots,$ and in the ring $A_{\mathfrak{q}},$ the ideal $\mathfrak{q}_n$ generates the same ideal as $\mathfrak{q}^n.$
+**A descending chain.** For $n \geq 1$ let $\mathfrak{q}_n$ be the set of all $a \in A$ with $sa \in \mathfrak{q}^n$ for some $s \notin \mathfrak{q}.$ These are ideals with $\mathfrak{q}_1 \supseteq \mathfrak{q}_2 \supseteq \ldots,$ and in the ring $A_{\mathfrak{q}},$ the ideal $\mathfrak{q}_n$ generates the same ideal as $\mathfrak{q}^n.$
 
-**It stops modulo** $f.$ The ring $A/\langle f \rangle$ has only one prime ideal. So by [](#lemma-only-one-prime-ideal), there is an $n$ with $\mathfrak{q}_n + \langle f \rangle = \mathfrak{q}_{n + 1} + \langle f \rangle.$
+**It becomes stationary modulo** $f.$ The ring $A/\langle f \rangle$ has only one prime ideal. So by [](#lemma-only-one-prime-ideal), there is an $n$ with $\mathfrak{q}_n + \langle f \rangle = \mathfrak{q}_{n + 1} + \langle f \rangle.$
 
-**It stops in** $A.$ Let $a \in \mathfrak{q}_n.$ Then $a = b + cf$ with $b \in \mathfrak{q}_{n + 1}$ and $c \in A.$ So $cf \in \mathfrak{q}_n,$ that is, $s c f \in \mathfrak{q}^n$ for some $s \notin \mathfrak{q}.$ Since $f \notin \mathfrak{q},$ also $sf \notin \mathfrak{q},$ and so $c \in \mathfrak{q}_n.$ Because $f \in \mathfrak{p},$ this shows $\mathfrak{q}_n \subseteq \mathfrak{q}_{n + 1} + \mathfrak{p} \mathfrak{q}_n.$ By [](#lemma-nakayama), $\mathfrak{q}_n = \mathfrak{q}_{n + 1}.$
+**It becomes stationary in** $A.$ Let $a \in \mathfrak{q}_n.$ Then $a = b + cf$ with $b \in \mathfrak{q}_{n + 1}$ and $c \in A.$ So $cf \in \mathfrak{q}_n,$ that is, $s c f \in \mathfrak{q}^n$ for some $s \notin \mathfrak{q}.$ Since $f \notin \mathfrak{q},$ also $sf \notin \mathfrak{q},$ and so $c \in \mathfrak{q}_n.$ Because $f \in \mathfrak{p},$ this shows $\mathfrak{q}_n \subseteq \mathfrak{q}_{n + 1} + \mathfrak{p} \mathfrak{q}_n.$ By [](#lemma-nakayama), $\mathfrak{q}_n = \mathfrak{q}_{n + 1}.$
 
-**The end.** Let $\mathfrak{m}$ be the maximal ideal of $A_{\mathfrak{q}}.$ We have shown that $\mathfrak{m}^n = \mathfrak{m}^{n + 1} = \mathfrak{m} \cdot \mathfrak{m}^n.$ By [](#lemma-nakayama) with $\mathfrak{b} = \mathfrak{m}^n$ and $\mathfrak{c} = \langle 0 \rangle,$ we get $\mathfrak{m}^n = \langle 0 \rangle.$ Since $A_{\mathfrak{q}}$ is an integral domain, $\mathfrak{m} = \langle 0 \rangle,$ and so $\mathfrak{q} = \langle 0 \rangle.$
+**Conclusion.** Let $\mathfrak{m}$ be the maximal ideal of $A_{\mathfrak{q}}.$ We have shown that $\mathfrak{m}^n = \mathfrak{m}^{n + 1} = \mathfrak{m} \cdot \mathfrak{m}^n.$ By [](#lemma-nakayama) with $\mathfrak{b} = \mathfrak{m}^n$ and $\mathfrak{c} = \langle 0 \rangle,$ we get $\mathfrak{m}^n = \langle 0 \rangle.$ Since $A_{\mathfrak{q}}$ is an integral domain, $\mathfrak{m} = \langle 0 \rangle,$ and so $\mathfrak{q} = \langle 0 \rangle.$
 
 **The last statement.** If $A$ is an integral domain and $f \neq 0,$ then $\langle 0 \rangle \subsetneq \mathfrak{p}.$ So the codimension is at least $1.$
 :::
@@ -512,7 +510,7 @@ And if we have more equations?
 
 In the three-dimensional space, one equation gives a surface, a second one gives a curve, and a third one gives a point. We count down: $3, 2, 1, 0.$
 
-:::theorem{#theorem-several-equations title="Several equations"}
+:::theorem{#theorem-several-equations title="Krull's height theorem"}
 Let $A$ be a Noetherian ring, and let $\mathfrak{p}$ be a minimal prime ideal over $\langle f_1, \ldots, f_n \rangle.$ Then $\mathfrak{p}$ has codimension at most $n.$
 :::
 
@@ -611,7 +609,7 @@ Now we can finally say what makes the normal schemes from [](post:schemes-normal
 
 No! On a normal scheme, the bad points of a fraction always form sets of codimension $1.$ On a plane, these are whole curves. So if a function is defined everywhere except for a single point, then it is also defined at this point.
 
-:::theorem{#theorem-small-holes title="Small holes can be filled"}
+:::theorem{#theorem-small-holes title="Algebraic Hartogs's lemma"}
 Let $A$ be a Noetherian normal integral domain with the field of fractions $K.$
 
 1. If $\mathfrak{p}$ is a prime ideal of codimension $1,$ then the maximal ideal of $A_{\mathfrak{p}}$ is generated by *one* element.
@@ -634,9 +632,9 @@ For $b, c \in A$ let $I_c = \{ a \in A : ac \in \langle b \rangle \}.$ This is a
 **2.** We prove the contrapositive. Let $h = \frac{a}{b} \notin A.$ Then $a \notin \langle b \rangle.$ Since $A$ is Noetherian, there is an $I_c$ that contains $I_a$ and that is as large as possible. By the key, $\mathfrak{p} = I_c$ has codimension $1.$ If $h$ were in $A_{\mathfrak{p}},$ then $sh \in A$ for some $s \notin \mathfrak{p}.$ So $sa \in \langle b \rangle$ and $s \in I_a \subseteq \mathfrak{p},$ and this is a contradiction. So $h \notin A_{\mathfrak{p}}.$
 :::
 
-The second part is called the *algebraic Hartogs's lemma*, because Friedrich Hartogs found a similar theorem for holomorphic functions in several variables. So in [](post:schemes-structure-sheaf#proposition-plane-without-the-origin) it was not an accident that every function on the plane without the origin is a polynomial. It is a property of all normal surfaces.
+The second part has its name because Friedrich Hartogs found a similar theorem for holomorphic functions in several variables. So in [](post:schemes-structure-sheaf#proposition-plane-without-the-origin) it was not an accident that every function on the plane without the origin is a polynomial. It is a property of all normal surfaces.
 
-:::corollary{#corollary-functions-extend title="Functions extend over small holes"}
+:::corollary{#corollary-functions-extend title="Extension of functions in codimension 2"}
 Let $X$ be a normal, integral, Noetherian scheme, and let $U \subseteq X$ be an open set that contains all points of codimension $1.$ Then every function on $U$ is the restriction of exactly one function on $X.$
 :::
 
@@ -664,7 +662,7 @@ Let $A$ be a Noetherian local integral domain whose maximal ideal is generated b
 :::
 
 :::proof
-If $f$ is not a unit, then $f \in \langle t \rangle,$ and so $f = t g_1.$ If $g_1$ is not a unit, then $g_1 = t g_2,$ and so on. We show by contradiction that this ends. Otherwise, we get a staircase $\langle g_1 \rangle \subseteq \langle g_2 \rangle \subseteq \ldots$ Since $A$ is Noetherian, $\langle g_n \rangle = \langle g_{n + 1} \rangle$ for some $n.$ So $g_{n + 1} = a g_n = a t g_{n + 1},$ and hence $1 = at.$ But $t$ is not a unit. This is a contradiction.
+If $f$ is not a unit, then $f \in \langle t \rangle,$ and so $f = t g_1.$ If $g_1$ is not a unit, then $g_1 = t g_2,$ and so on. We show by contradiction that this ends. Otherwise, we get an ascending chain $\langle g_1 \rangle \subseteq \langle g_2 \rangle \subseteq \ldots$ of ideals. Since $A$ is Noetherian, $\langle g_n \rangle = \langle g_{n + 1} \rangle$ for some $n.$ So $g_{n + 1} = a g_n = a t g_{n + 1},$ and hence $1 = at.$ But $t$ is not a unit. This is a contradiction.
 
 The number $n$ is unique: if $u t^n = v t^m$ with $n \geq m,$ then $u t^{n - m} = v$ is a unit, and so $n = m.$
 :::
@@ -747,9 +745,9 @@ This is the end of a long way. We know what a scheme is, we know many examples, 
 - The *dimension at a point* is the smallest dimension of an open neighbourhood. It can jump up at special points.
 - The *codimension* counts the steps up. For a point, it is the dimension of the local ring.
 - For polynomials over a field, the dimension at $x$ is the dimension of the local ring plus the number of free coordinates in the residue field. At closed points, both numbers are equal.
-- *Krull's principal ideal theorem*: in a Noetherian ring, one equation takes away at most one dimension, and $n$ equations take away at most $n.$
+- *Krull's principal ideal theorem*: in a Noetherian ring, one equation takes away at most one dimension, and $n$ equations take away at most $n$ (*Krull's height theorem*).
 - Dimension and codimension do not always add up to the dimension of the whole scheme.
-- On a normal Noetherian integral scheme, functions extend over holes of codimension at least $2.$
+- *Algebraic Hartogs's lemma*: on a normal Noetherian integral scheme, functions extend over closed sets of codimension at least $2.$
 - At the points of codimension $1$ of such a scheme, every function has a zero with a number, its *order*.
 
 ## Exercises

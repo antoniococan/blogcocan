@@ -3,8 +3,8 @@ title: "Schemes - 7"
 subtitle: "The Structure Sheaf"
 author: "Antonio Cocan"
 pubDatetime: 2027-01-01T19:40:00+02:00
-modDatetime: 2027-01-01T19:40:00+02:00
-description: "We put functions on the spectrum of a ring. Fractions live on open sets, we glue them with a trick that already works for whole numbers, and at a single point we find a local ring."
+modDatetime: 2027-01-02T02:10:00+02:00
+description: "We put functions on the spectrum of a ring. Fractions live on open sets, we glue them with a trick that already works for integers, and at a single point we find a local ring."
 tags:
   - mathematics
   - algebraic-geometry
@@ -29,11 +29,11 @@ Now we finally give $\operatorname{Spec} A$ its third layer. We have the points 
 
 The idea is simple, and we have had it in mind for a long time. On the set $\mathbb{D}(f),$ the function $f$ is never zero. So there we may divide by $f,$ and the functions on $\mathbb{D}(f)$ should be the fractions in $A_f.$
 
-There is only one thing that is not clear. Do these fractions form a *sheaf*? If some fractions on small sets fit together, is there always one fraction on the large set? This is a question of pure algebra, and the answer uses a very nice trick. We first do it with whole numbers, and after that the proof is the same with letters.
+There is only one thing that is not clear. Do these fractions form a *sheaf*? If some fractions on small sets fit together, is there always one fraction on the large set? This is a question of pure algebra, and the answer uses a very nice trick. We first do it with integers, and after that the proof is the same with letters.
 
 - We look at fractions as functions, and at the places where they are defined.
 - We find out when the sets $\mathbb{D}(f)$ cover the whole spectrum.
-- We glue two fractions of whole numbers, and then arbitrary fractions.
+- We glue two fractions of integers, and then arbitrary fractions.
 - We look at an open set where something surprising happens: the plane without one point.
 - We zoom in on a point and find the local ring $A_{\mathfrak{p}}.$
 
@@ -41,7 +41,7 @@ This post goes with Section 4.1 and a part of Section 4.4 of [[Vak25]](#vak25).
 
 ## Where Does A Fraction Live?
 
-In $\operatorname{Spec} \mathbb{Z},$ the points are the prime numbers and the generic point. A whole number such as $3$ is a function on all of $\operatorname{Spec} \mathbb{Z}.$ What about a fraction such as $\frac{7}{15}?$
+In $\operatorname{Spec} \mathbb{Z},$ the points are the prime numbers and the generic point. An integer such as $3$ is a function on all of $\operatorname{Spec} \mathbb{Z}.$ What about a fraction such as $\frac{7}{15}?$
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={whereAFractionLivesStill.src} />
@@ -74,7 +74,7 @@ $$
 
 These are all functions that are not zero at any point of $D,$ and so we should be allowed to divide by them on $D.$ A product of two of them is again in $S_D,$ and so we can take the ring of fractions $S_D^{-1}A.$
 
-:::proposition{#proposition-functions-on-a-distinguished-set title="The ring depends only on the set"}
+:::proposition{#proposition-functions-on-a-distinguished-set title="Independence of the choice of f"}
 Let $D = \mathbb{D}(f).$ Then the homomorphism $A_f \to S_D^{-1}A,$ $\frac{a}{f^n} \mapsto \frac{a}{f^n},$ is an isomorphism.
 :::
 
@@ -113,7 +113,7 @@ In $\mathbb{D}(2)$ only the prime $2$ is missing. In $\mathbb{D}(3)$ only the pr
 
 This is true in every ring.
 
-:::proposition{#proposition-covers-and-one title="Covers and the number one"}
+:::proposition{#proposition-covers-and-one title="Covers by distinguished open sets"}
 Let $f_i \in A$ for $i \in I.$ The sets $\mathbb{D}(f_i)$ cover $\operatorname{Spec} A$ if and only if there are finitely many indices $i_1, \ldots, i_r$ and elements $c_1, \ldots, c_r \in A$ with
 
 $$
@@ -131,8 +131,8 @@ $(\Rightarrow)$ We prove the contrapositive. If $1 \notin \mathfrak{a},$ then by
 $(\Leftarrow)$ Let the equation hold, and let $\mathfrak{p}$ be a prime ideal. If $\mathfrak{p}$ contained all of the $f_{i_1}, \ldots, f_{i_r},$ then it would contain $1.$ So at least one of them is not in $\mathfrak{p}.$ This also shows the last statement.
 :::
 
-:::corollary{#corollary-finitely-many-are-enough title="Finitely many are enough"}
-If $\operatorname{Spec} A$ is covered by open sets, then finitely many of them already cover it.
+:::corollary{#corollary-finitely-many-are-enough title="The spectrum is quasi-compact"}
+The space $\operatorname{Spec} A$ is *quasi-compact*: if it is covered by open sets, then finitely many of them already cover it.
 :::
 
 :::proof
@@ -158,7 +158,7 @@ Now we glue. On $\mathbb{D}(2)$ we take the fraction $\frac{12}{4},$ and on $\ma
   />
 </picture>
 
-*Figure. Two fractions are glued to one whole number.*
+*Figure. Two fractions are glued to one integer.*
 
 **Do they agree?** On $\mathbb{D}(2) \cap \mathbb{D}(3) = \mathbb{D}(6)$ both fractions are allowed. They are equal there, because $12 \cdot 9 = 27 \cdot 4.$
 
@@ -208,19 +208,19 @@ $$
 :::
 
 :::proof
-The restrictions are homomorphisms, and the two rules of a presheaf hold because a fraction does not change when we restrict it. The last statement is the case $f = 1.$
+The restrictions are homomorphisms, and the two axioms of a presheaf hold because a fraction does not change when we restrict it. The last statement is the case $f = 1.$
 
-It remains to show the two rules of a sheaf for a cover of $\mathbb{D}(f)$ by sets $\mathbb{D}(f_i)$ with $i \in I.$
+It remains to show the identity axiom and the gluing axiom for a cover of $\mathbb{D}(f)$ by sets $\mathbb{D}(f_i)$ with $i \in I.$
 
 **We may assume $f = 1.$** By [](post:schemes-4#proposition-homeomorphisms-onto-the-image), $\mathbb{D}(f)$ is homeomorphic to $\operatorname{Spec} A_f,$ and $\mathbb{D}(f_i)$ becomes the set where $\frac{f_i}{1} \in A_f$ is not zero. On $\mathbb{D}(f_i) \subseteq \mathbb{D}(f)$ we may already divide by $f.$ So the ring of fractions of $A_f$ for this set is again $A_{f_i}.$ Hence we can replace $A$ by $A_f.$ From now on, the sets $\mathbb{D}(f_i)$ cover $\operatorname{Spec} A.$
 
-**Only one way.** Let $s, t \in A$ be equal in every $A_{f_i}.$ Then $s - t$ is $0$ in every $A_{f_i}.$ By [](#proposition-covers-and-one), finitely many $i$ are enough for a cover, and we only use these. For each of them, there is an $m$ with $f_i^m (s - t) = 0,$ and we can take the same $m$ for all. The sets $\mathbb{D}(f_i^m) = \mathbb{D}(f_i)$ cover $\operatorname{Spec} A,$ and so $1 = \sum_i c_i f_i^m$ with $c_i \in A.$ Therefore
+**Identity axiom.** Let $s, t \in A$ be equal in every $A_{f_i}.$ Then $s - t$ is $0$ in every $A_{f_i}.$ By [](#proposition-covers-and-one), finitely many $i$ are enough for a cover, and we only use these. For each of them, there is an $m$ with $f_i^m (s - t) = 0,$ and we can take the same $m$ for all. The sets $\mathbb{D}(f_i^m) = \mathbb{D}(f_i)$ cover $\operatorname{Spec} A,$ and so $1 = \sum_i c_i f_i^m$ with $c_i \in A.$ Therefore
 
 $$
 s - t = \sum_i c_i f_i^m (s - t) = 0.
 $$
 
-**Gluing, for finitely many sets.** Let $I$ be finite, and let $s_i \in A_{f_i}$ be fractions that agree where they meet. We can write $s_i = \frac{a_i}{g_i},$ where $g_i$ is a power of $f_i.$ Then $\mathbb{D}(g_i) = \mathbb{D}(f_i).$ On $\mathbb{D}(g_i) \cap \mathbb{D}(g_j) = \mathbb{D}(g_i g_j)$ the fractions $\frac{a_i}{g_i}$ and $\frac{a_j}{g_j}$ are equal. So there is a $k$ with
+**Gluing axiom, for finitely many sets.** Let $I$ be finite, and let $s_i \in A_{f_i}$ be fractions that agree where they meet. We can write $s_i = \frac{a_i}{g_i},$ where $g_i$ is a power of $f_i.$ Then $\mathbb{D}(g_i) = \mathbb{D}(f_i).$ On $\mathbb{D}(g_i) \cap \mathbb{D}(g_j) = \mathbb{D}(g_i g_j)$ the fractions $\frac{a_i}{g_i}$ and $\frac{a_j}{g_j}$ are equal. So there is a $k$ with
 
 $$
 (g_i g_j)^k (a_i g_j - a_j g_i) = 0,
@@ -255,7 +255,7 @@ $$
 
 So $s = \frac{b_i}{h_i} = s_i$ in $A_{f_i}.$
 
-**Gluing, for infinitely many sets.** We choose finitely many of the sets that already cover $\operatorname{Spec} A,$ and we get an $s \in A$ with $s = s_j$ for these $j.$ Let $i \in I$ be any other index. The set $\mathbb{D}(f_i)$ is covered by the finitely many sets $\mathbb{D}(f_i) \cap \mathbb{D}(f_j) = \mathbb{D}(f_i f_j).$ On each of them, $s = s_j = s_i.$ By the first rule, which we have already shown, $s = s_i$ on $\mathbb{D}(f_i).$
+**Gluing axiom, for infinitely many sets.** We choose finitely many of the sets that already cover $\operatorname{Spec} A,$ and we get an $s \in A$ with $s = s_j$ for these $j.$ Let $i \in I$ be any other index. The set $\mathbb{D}(f_i)$ is covered by the finitely many sets $\mathbb{D}(f_i) \cap \mathbb{D}(f_j) = \mathbb{D}(f_i f_j).$ On each of them, $s = s_j = s_i.$ By the identity axiom, which we have already shown, $s = s_i$ on $\mathbb{D}(f_i).$
 :::
 
 So $\operatorname{Spec} A$ is a ringed space. And we have lost nothing: the functions on the whole space are exactly the elements of the ring $A$ with which we have started.
@@ -364,7 +364,7 @@ What is left if we zoom in on a single point? We look at the prime number $5.$
 
 In each step, we take a smaller neighbourhood of $5$: we remove the prime $2,$ then $3,$ then $7,$ and so on. Each time, we may divide by one more prime number. But we are never allowed to divide by $5,$ because the point $5$ has to stay. At the end, we have all fractions whose denominator is not divisible by $5.$ This is the ring $\mathbb{Z}_{\langle 5 \rangle}!$
 
-:::theorem{#theorem-stalks-of-the-structure-sheaf title="The stalks"}
+:::theorem{#theorem-stalks-of-the-structure-sheaf title="Stalks of the structure sheaf"}
 Let $\mathfrak{p} \in \operatorname{Spec} A.$ Then the stalk of the structure sheaf at $\mathfrak{p}$ is the local ring $A_{\mathfrak{p}},$
 
 $$
@@ -423,7 +423,7 @@ On which open set of $\operatorname{Spec} \mathbb{Z}$ do the fractions $\frac{5}
 :::
 
 :::exercise
-Show that $\mathbb{D}(8)$ and $\mathbb{D}(27)$ cover $\operatorname{Spec} \mathbb{Z},$ and write $1 = 8c + 27d$ with whole numbers $c$ and $d.$ Use this to glue the fractions $\frac{40}{8}$ and $\frac{135}{27}$ as in this post.
+Show that $\mathbb{D}(8)$ and $\mathbb{D}(27)$ cover $\operatorname{Spec} \mathbb{Z},$ and write $1 = 8c + 27d$ with integers $c$ and $d.$ Use this to glue the fractions $\frac{40}{8}$ and $\frac{135}{27}$ as in this post.
 :::
 
 :::exercise

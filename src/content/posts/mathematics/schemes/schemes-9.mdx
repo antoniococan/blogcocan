@@ -3,7 +3,7 @@ title: "Schemes - 13"
 subtitle: "Topological Properties"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-17T17:05:00+02:00
-modDatetime: 2027-01-01T22:30:00+02:00
+modDatetime: 2027-01-02T02:10:00+02:00
 description: "Is a scheme one piece or several? We learn two ways to answer this, we find the pieces in the ring, and we walk down a staircase that has to end."
 tags:
   - mathematics
@@ -35,7 +35,7 @@ import idealsGrowAndZerosShrinkStill from "./schemes-9-figures/ideals-grow-and-z
 
 ## Introduction
 
-In the last posts we have collected many schemes: lines and planes, the spectrum of the whole numbers, the line with two origins, projective spaces, and all curves that are given by homogeneous equations. Now we begin to ask what they are *like*.
+In the last posts we have collected many schemes: lines and planes, the spectrum of the integers, the line with two origins, projective spaces, and all curves that are given by homogeneous equations. Now we begin to ask what they are *like*.
 
 We start with the simplest questions. They have nothing to do with the functions on a scheme. They only need its topology, that is, its open and closed sets.
 
@@ -122,7 +122,7 @@ A subset $Y \subseteq X$ is called irreducible if it is irreducible with the sub
 
 In analysis, nobody uses this word, and there is a good reason. The line of real numbers is the union of the two closed sets $(-\infty, 0]$ and $[0, \infty).$ So it is not irreducible, and no interval is. Only single points are! But in the Zariski topology, there are so few closed sets that the word becomes useful.
 
-:::proposition{#proposition-irreducible-with-open-sets title="The same with open sets"}
+:::proposition{#proposition-irreducible-with-open-sets title="Characterizations of irreducible spaces"}
 Let $X \neq \varnothing$ be a topological space. The following are equivalent.
 
 1. $X$ is irreducible.
@@ -221,7 +221,7 @@ So we should not trust our eyes too much. We see only the real points, and with 
 
 For schemes that are glued from pieces, the following rule is very useful.
 
-:::proposition{#proposition-gluing-irreducible-pieces title="Irreducible pieces that meet"}
+:::proposition{#proposition-gluing-irreducible-pieces title="Covers by irreducible open sets"}
 Let $X$ be covered by irreducible open sets $U_i,$ and let any two of them meet. Then $X$ is irreducible.
 :::
 
@@ -239,7 +239,7 @@ If a space is not irreducible, then we would like to cut it into irreducible pie
 An irreducible subset of a space $X$ that is not contained in a larger irreducible subset is called an *irreducible component* of $X.$
 :::
 
-:::proposition{#proposition-irreducible-components title="Every point lies in a component"}
+:::proposition{#proposition-irreducible-components title="Existence of irreducible components"}
 Let $X$ be a topological space.
 
 1. If $Y \subseteq X$ is irreducible, then so is its closure $\overline{Y}.$ So the irreducible components are closed.
@@ -337,24 +337,26 @@ The last property is the most important one for calculations. Let us walk down a
 
 On the line of real numbers, this can go on forever. We can take an interval, then half of it, then half of this half, and so on. But in the Zariski topology, something else happens. We start with the whole plane. The next closed set is a union of curves and points. Then we can throw away one curve after another, and then one point after another. At some time nothing is left, and the staircase ends!
 
+In mathematics, such a staircase is called a *descending chain* of closed sets.
+
 :::definition{#definition-noetherian-space title="Noetherian space"}
-A topological space $X$ is called *Noetherian* if every staircase of closed sets
+A topological space $X$ is called *Noetherian* if its closed subsets satisfy the *descending chain condition*: for every descending chain
 
 $$
-Z_1 \supsetneq Z_2 \supsetneq Z_3 \supsetneq \ldots
+Z_1 \supseteq Z_2 \supseteq Z_3 \supseteq \ldots
 $$
 
-ends after finitely many steps.
+of closed subsets there is an $n$ with $Z_m = Z_n$ for all $m \geq n.$ We also say that the chain *becomes stationary*.
 :::
 
 The name comes from *Emmy Noether*, who saw how much one can get out of such a simple condition. Here is the first example of her idea.
 
-:::theorem{#theorem-finitely-many-components title="Finitely many components"}
+:::theorem{#theorem-finitely-many-components title="Decomposition into irreducible components"}
 Every closed subset of a Noetherian space is a union of finitely many irreducible closed sets. So a Noetherian space has only finitely many irreducible components.
 :::
 
 :::proof
-We argue by contradiction. Let us call a closed set *bad* if it is not a union of finitely many irreducible closed sets. Assume that there is a bad set $Z_1.$ It is not empty, because $\varnothing$ is the union of no sets at all. It is not irreducible either. So $Z_1 = Y \cup Y'$ with two smaller closed sets. If both of them were good, then $Z_1$ would be good, too. So one of them is bad, and we call it $Z_2.$ Now we do the same with $Z_2,$ and we get a smaller bad set $Z_3,$ and so on. This staircase never ends, a contradiction.
+We argue by contradiction. Let us call a closed set *decomposable* if it is a union of finitely many irreducible closed sets. Assume that there is a closed set $Z_1$ that is not decomposable. It is not empty, because $\varnothing$ is the union of no sets at all. It is not irreducible either. So $Z_1 = Y \cup Y'$ with two smaller closed sets. If both of them were decomposable, then so would be $Z_1.$ So one of them is not decomposable, and we call it $Z_2.$ Now we do the same with $Z_2,$ and we get a smaller set $Z_3$ that is not decomposable, and so on. So the descending chain $Z_1 \supsetneq Z_2 \supsetneq Z_3 \supsetneq \ldots$ does not become stationary, a contradiction.
 
 For the second statement, let $X = Y_1 \cup \ldots \cup Y_n$ with irreducible closed sets $Y_i.$ Let $Z$ be an irreducible component. Then $Z$ is the union of the closed sets $Z \cap Y_i.$ Since $Z$ is irreducible, $Z \subseteq Y_i$ for some $i,$ and since $Z$ is a component, $Z = Y_i.$ So there are at most $n$ components.
 :::
@@ -383,16 +385,16 @@ A space $X$ is Noetherian if and only if *every* open subset of $X$ is quasi-com
 :::
 
 :::proof
-The complements of closed sets are open. So $X$ is Noetherian if and only if every *growing* staircase $U_1 \subsetneq U_2 \subsetneq \ldots$ of open sets ends.
+The complements of closed sets are open. So $X$ is Noetherian if and only if its open subsets satisfy the *ascending chain condition*, that is, if every ascending chain $U_1 \subseteq U_2 \subseteq \ldots$ of open sets becomes stationary.
 
-$(\Rightarrow)$ We prove the contrapositive. Let $U$ be an open set with a cover of which no finite part is enough. We take one set $V_1$ of the cover. It is not enough, and so there is a set $V_2$ with a point that is not in $V_1.$ Both together are not enough, and so there is a set $V_3$ with a new point, and so on. So $V_1 \subsetneq V_1 \cup V_2 \subsetneq V_1 \cup V_2 \cup V_3 \subsetneq \ldots$ never ends.
+$(\Rightarrow)$ We prove the contrapositive. Let $U$ be an open set with a cover of which no finite part is enough. We take one set $V_1$ of the cover. It is not enough, and so there is a set $V_2$ with a point that is not in $V_1.$ Both together are not enough, and so there is a set $V_3$ with a new point, and so on. So $V_1 \subsetneq V_1 \cup V_2 \subsetneq V_1 \cup V_2 \cup V_3 \subsetneq \ldots$ is an ascending chain that does not become stationary.
 
-$(\Leftarrow)$ Let $U_1 \subseteq U_2 \subseteq \ldots$ be a growing staircase, and let $U$ be the union of all of these sets. It is open, and so it is quasi-compact by the assumption. So finitely many of the sets $U_i$ cover $U,$ and then the largest of them is already $U.$ After this step, nothing can grow any more.
+$(\Leftarrow)$ Let $U_1 \subseteq U_2 \subseteq \ldots$ be an ascending chain of open sets, and let $U$ be the union of all of these sets. It is open, and so it is quasi-compact by the assumption. So finitely many of the sets $U_i$ cover $U,$ and then the largest of them is already $U.$ Hence the chain becomes stationary.
 :::
 
 ## Where Does It Come From?
 
-Why is the plane Noetherian? The reason lies in the ring. A closed set that becomes smaller belongs to an ideal that becomes larger. Let us look at this with whole numbers.
+Why is the plane Noetherian? The reason lies in the ring. A closed set that becomes smaller belongs to an ideal that becomes larger. Let us look at this with integers.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={idealsGrowAndZerosShrinkStill.src} />
@@ -407,25 +409,25 @@ Why is the plane Noetherian? The reason lies in the ring. A closed set that beco
 
 *Figure. The zeros and the elements of $\langle 30 \rangle,$ $\langle 6 \rangle,$ $\langle 2 \rangle$ and $\langle 1 \rangle.$*
 
-The ideal $\langle 30 \rangle$ has the three zeros $2,$ $3$ and $5.$ The larger ideal $\langle 6 \rangle$ has only two zeros, and $\langle 2 \rangle$ has only one. At the end we have all numbers, and no zero at all. So the staircase of closed sets goes down, and at the same time a staircase of ideals goes *up*. If the second one has to end, then also the first one.
+The ideal $\langle 30 \rangle$ has the three zeros $2,$ $3$ and $5.$ The larger ideal $\langle 6 \rangle$ has only two zeros, and $\langle 2 \rangle$ has only one. At the end we have all numbers, and no zero at all. So the staircase of closed sets goes down, and at the same time a staircase of ideals goes *up*. Such a staircase is called an *ascending chain* of ideals. If the second one has to end, then also the first one.
 
 :::definition{#definition-noetherian-ring title="Noetherian ring"}
 A ring $A$ is called *Noetherian* if every ideal of $A$ is generated by finitely many elements.
 :::
 
-:::lemma{#lemma-growing-ideals title="Growing ideals"}
-A ring $A$ is Noetherian if and only if every growing staircase of ideals $\mathfrak{a}_1 \subsetneq \mathfrak{a}_2 \subsetneq \ldots$ ends. In this case, $\operatorname{Spec} A$ is a Noetherian space.
+:::lemma{#lemma-growing-ideals title="Ascending chain condition"}
+A ring $A$ is Noetherian if and only if its ideals satisfy the *ascending chain condition*: for every ascending chain $\mathfrak{a}_1 \subseteq \mathfrak{a}_2 \subseteq \ldots$ of ideals there is an $n$ with $\mathfrak{a}_m = \mathfrak{a}_n$ for all $m \geq n.$ In this case, $\operatorname{Spec} A$ is a Noetherian space.
 :::
 
 :::proof
-$(\Rightarrow)$ Let $\mathfrak{a}_1 \subseteq \mathfrak{a}_2 \subseteq \ldots$ be ideals. Their union $\mathfrak{a}$ is an ideal, and it is generated by finitely many elements. Each of them lies in some $\mathfrak{a}_i,$ and so all of them lie in one $\mathfrak{a}_n.$ Then $\mathfrak{a}_n = \mathfrak{a},$ and nothing grows after this step.
+$(\Rightarrow)$ Let $\mathfrak{a}_1 \subseteq \mathfrak{a}_2 \subseteq \ldots$ be ideals. Their union $\mathfrak{a}$ is an ideal, and it is generated by finitely many elements. Each of them lies in some $\mathfrak{a}_i,$ and so all of them lie in one $\mathfrak{a}_n.$ Then $\mathfrak{a}_n = \mathfrak{a},$ and so $\mathfrak{a}_m = \mathfrak{a}_n$ for all $m \geq n.$
 
-$(\Leftarrow)$ We prove the contrapositive. Let $\mathfrak{a}$ be an ideal that is not generated by finitely many elements. We take $f_1 \in \mathfrak{a},$ then $f_2 \in \mathfrak{a}$ with $f_2 \notin \langle f_1 \rangle,$ then $f_3 \in \mathfrak{a}$ with $f_3 \notin \langle f_1, f_2 \rangle,$ and so on. So we get a growing staircase that never ends.
+$(\Leftarrow)$ We prove the contrapositive. Let $\mathfrak{a}$ be an ideal that is not generated by finitely many elements. We take $f_1 \in \mathfrak{a},$ then $f_2 \in \mathfrak{a}$ with $f_2 \notin \langle f_1 \rangle,$ then $f_3 \in \mathfrak{a}$ with $f_3 \notin \langle f_1, f_2 \rangle,$ and so on. So $\langle f_1 \rangle \subsetneq \langle f_1, f_2 \rangle \subsetneq \ldots$ is an ascending chain that does not become stationary.
 
-For the last statement, let $Z_1 \supsetneq Z_2 \supsetneq \ldots$ be closed sets in $\operatorname{Spec} A.$ By [](post:schemes-4#lemma-zariski-closure), they belong to ideals $\mathbb{I}(Z_1) \subsetneq \mathbb{I}(Z_2) \subsetneq \ldots,$ and this staircase ends.
+For the last statement, let $Z_1 \supseteq Z_2 \supseteq \ldots$ be a descending chain of closed sets in $\operatorname{Spec} A.$ By [](post:schemes-4#lemma-zariski-closure), we have $Z_i = \mathbb{V}(\mathbb{I}(Z_i)).$ The ascending chain $\mathbb{I}(Z_1) \subseteq \mathbb{I}(Z_2) \subseteq \ldots$ becomes stationary, and so does the chain of the sets $Z_i.$
 :::
 
-Fields are Noetherian, and also $\mathbb{Z},$ because there every ideal is generated by one element. From these rings we can build many others, with a famous theorem of David Hilbert.
+Fields are Noetherian, and also $\mathbb{Z},$ because it is a principal ideal domain. From these rings we can build many others, with a famous theorem of David Hilbert.
 
 :::theorem{#theorem-hilberts-basis-theorem title="Hilbert's basis theorem"}
 If $A$ is a Noetherian ring, then so is $A[x].$ Quotients of Noetherian rings are Noetherian as well. So all rings $k[x_1, \ldots, x_n]/\mathfrak{a}$ and $\mathbb{Z}[x_1, \ldots, x_n]/\mathfrak{a}$ are Noetherian.
@@ -436,7 +438,7 @@ If $A$ is a Noetherian ring, then so is $A[x].$ Quotients of Noetherian rings ar
 
 **Polynomials.** We argue by contradiction. Assume that the ideal $\mathfrak{b} \subseteq A[x]$ is not generated by finitely many elements. We choose $f_1 \in \mathfrak{b}$ with the smallest possible degree, then $f_2 \in \mathfrak{b}$ with the smallest possible degree among all elements that are not in $\langle f_1 \rangle,$ then $f_3$ with the smallest possible degree among all elements that are not in $\langle f_1, f_2 \rangle,$ and so on. Let $d_i$ be the degree of $f_i.$ Then $d_1 \leq d_2 \leq d_3 \leq \ldots$
 
-Let $a_i \in A$ be the coefficient of $x^{d_i}$ in $f_i.$ Since $A$ is Noetherian, the staircase $\langle a_1 \rangle \subseteq \langle a_1, a_2 \rangle \subseteq \ldots$ can't grow forever. So for some $n$ we have $a_{n + 1} = c_1 a_1 + \ldots + c_n a_n$ with $c_i \in A.$ Now we look at
+Let $a_i \in A$ be the coefficient of $x^{d_i}$ in $f_i.$ Since $A$ is Noetherian, the ascending chain $\langle a_1 \rangle \subseteq \langle a_1, a_2 \rangle \subseteq \ldots$ becomes stationary. So for some $n$ we have $a_{n + 1} = c_1 a_1 + \ldots + c_n a_n$ with $c_i \in A.$ Now we look at
 
 $$
 g = f_{n + 1} - \sum_{i = 1}^n c_i x^{d_{n + 1} - d_i} f_i.
@@ -449,12 +451,12 @@ What does this mean in geometry? It says that *finitely many equations are alway
 
 And for glued schemes we don't have to begin again.
 
-:::corollary{#corollary-finite-unions title="Finitely many Noetherian pieces"}
+:::corollary{#corollary-finite-unions title="Finite unions of Noetherian spaces"}
 If $X$ is a union of finitely many open sets that are Noetherian spaces, then $X$ is a Noetherian space. So $\mathbb{P}^n_k$ is a Noetherian space.
 :::
 
 :::proof
-Let $Z_1 \supseteq Z_2 \supseteq \ldots$ be closed sets in $X = U_1 \cup \ldots \cup U_n.$ In each $U_i,$ the sets $Z_1 \cap U_i \supseteq Z_2 \cap U_i \supseteq \ldots$ stop changing after some step. We wait for the last of these finitely many steps. After it, nothing changes any more.
+Let $Z_1 \supseteq Z_2 \supseteq \ldots$ be a descending chain of closed sets in $X = U_1 \cup \ldots \cup U_n.$ For each $i,$ the sets $Z_1 \cap U_i \supseteq Z_2 \cap U_i \supseteq \ldots$ form a descending chain of closed sets in $U_i.$ Since $U_i$ is a Noetherian space, there is an $n_i$ with $Z_m \cap U_i = Z_{n_i} \cap U_i$ for all $m \geq n_i.$ Let $n$ be the largest of the finitely many numbers $n_i.$ Since the sets $U_i$ cover $X,$ we have $Z_m = Z_n$ for all $m \geq n.$
 :::
 
 ## Our Collection
@@ -485,8 +487,8 @@ We have cut schemes into pieces. But what happens *inside* of a piece? In an irr
 - A space is *irreducible* if it is not the union of two smaller closed sets. Then every open set that is not empty is dense.
 - The set $\mathbb{V}(\mathfrak{a})$ is irreducible if and only if $\sqrt{\mathfrak{a}}$ is a prime ideal. The irreducible components of $\operatorname{Spec} A$ belong to the minimal prime ideals.
 - A scheme is *quasi-compact* if and only if finitely many affine open sets cover it.
-- A space is *Noetherian* if every staircase of closed sets ends. Then it has only finitely many irreducible components.
-- A *Noetherian ring* is a ring in which finitely many elements generate every ideal. By Hilbert's basis theorem, all rings of polynomials over a field or over $\mathbb{Z},$ and their quotients, are Noetherian.
+- A space is *Noetherian* if its closed subsets satisfy the *descending chain condition*. Then it has only finitely many irreducible components.
+- A *Noetherian ring* is a ring in which every ideal is generated by finitely many elements. This is the same as the *ascending chain condition* for ideals. By Hilbert's basis theorem, all rings of polynomials over a field or over $\mathbb{Z},$ and their quotients, are Noetherian.
 
 ## Exercises
 
@@ -515,7 +517,7 @@ Let $S$ be a graded ring that is an integral domain, with $S_+ \neq \langle 0 \r
 :::
 
 :::exercise
-Let $A = k[x_1, x_2, x_3, \ldots]$ be the ring of polynomials in *infinitely* many variables. Find a staircase of closed sets in $\operatorname{Spec} A$ that never ends. Then find an open set that is not quasi-compact.
+Let $A = k[x_1, x_2, x_3, \ldots]$ be the ring of polynomials in *infinitely* many variables. Find a descending chain of closed sets in $\operatorname{Spec} A$ that does not become stationary. Then find an open set that is not quasi-compact.
 :::
 
 :::exercise

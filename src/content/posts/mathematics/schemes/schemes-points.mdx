@@ -3,7 +3,7 @@ title: "Schemes - 14"
 subtitle: "The Points Of A Scheme"
 author: "Antonio Cocan"
 pubDatetime: 2027-01-01T22:45:00+02:00
-modDatetime: 2027-01-01T22:45:00+02:00
+modDatetime: 2027-01-02T02:10:00+02:00
 description: "Large points, small points, and points in between: we draw their family tree, we learn to go down and up in it, and we meet the famous picture of the arithmetic plane."
 tags:
   - mathematics
@@ -128,7 +128,7 @@ What does a closed set look like in the tree? And what does an open set look lik
 
 **Looking up.** If an open set contains a point, then by the first rule it contains all generizations of this point. So it contains everything *above* it. For example, an open set that contains the point $(1, 1)$ also contains all curves through this point, and the whole plane.
 
-So closed sets go down, and open sets go up. This is a very good way to remember which sets can be open or closed.
+So closed sets go down, and open sets go up. This is a very good way to remember which sets can be open or closed. The usual words for this are: closed sets are *stable under specialization*, and open sets are *stable under generization*.
 
 Now we can say precisely what the two most important kinds of points are. They stand at the two ends of the tree.
 
@@ -291,14 +291,14 @@ So if $x$ is closed in an open neighbourhood, then this does not mean that $x$ i
 
 Does every scheme have a closed point at all? If it is not too large, then yes.
 
-:::proposition{#proposition-closed-points-exist title="There are closed points"}
+:::proposition{#proposition-closed-points-exist title="Existence of closed points"}
 Let $X \neq \varnothing$ be a quasi-compact scheme. Then every closed set $Z \neq \varnothing$ contains a closed point of $X.$
 :::
 
 :::proof
-We look at the closed subsets of $Z$ that are not empty. Let a nonempty chain of them be given. Its intersection is not empty: otherwise the complements would cover $X,$ finitely many of them would be enough, and since we have a chain, one of them would be $X.$ But this would belong to an empty set of the chain. So by [](post:schemes-1#theorem-zorns-lemma), there is a smallest set $Z_0$ among them, that is, one that contains no smaller one.
+We look at the closed subsets of $Z$ that are not empty. Let a nonempty chain of them be given. We show by contradiction that its intersection is not empty. Otherwise, the complements would cover $X.$ Since $X$ is quasi-compact, finitely many of them would cover $X,$ and since they form a chain, one of them would be equal to $X.$ Then one set of the chain would be empty. So the intersection is a lower bound of the chain, and by [Zorn's lemma](post:schemes-1#theorem-zorns-lemma) there is a minimal element $Z_0.$
 
-Let $x \in Z_0.$ Then $\overline{\{ x \}} \subseteq Z_0,$ and so $\overline{\{ x \}} = Z_0.$ This is true for every point of $Z_0.$ So if $y \in Z_0,$ then $x \rightsquigarrow y$ and $y \rightsquigarrow x,$ and $x = y.$ Hence $Z_0 = \{ x \},$ and $x$ is a closed point.
+Let $x \in Z_0.$ Then $\overline{\{ x \}} \subseteq Z_0,$ and so $\overline{\{ x \}} = Z_0,$ because $Z_0$ is minimal. This is true for every point of $Z_0.$ So if $y \in Z_0,$ then $x \rightsquigarrow y$ and $y \rightsquigarrow x,$ and $x = y.$ Hence $Z_0 = \{ x \},$ and $x$ is a closed point.
 :::
 
 So from every point, we can go down until we arrive at a closed point. There are very large schemes without any closed point, but they are so strange that we will never meet them here.
@@ -330,7 +330,7 @@ Let us find the points of $\operatorname{Spec} \mathbb{Z}[x]$ by looking at the 
 
 **Over a prime number $p.$** Here we calculate modulo $p.$ So the points over $p$ are the points of $\operatorname{Spec} \mathbb{F}_p[x],$ where $\mathbb{F}_p = \mathbb{Z}/\langle p \rangle.$ This is a *line* over the field with $p$ elements. On this line, there are the $p$ ordinary points $0, 1, \ldots, p - 1$ that we see in the picture, but also points with larger residue fields, which we have not drawn.
 
-**Over the generic point $\langle 0 \rangle.$** Here we may divide by all whole numbers that are not $0.$ So the points are those of $\operatorname{Spec} \mathbb{Q}[x],$ and this is a line over the field $\mathbb{Q}.$
+**Over the generic point $\langle 0 \rangle.$** Here we may divide by all integers that are not $0.$ So the points are those of $\operatorname{Spec} \mathbb{Q}[x],$ and this is a line over the field $\mathbb{Q}.$
 
 So over every point of $\operatorname{Spec} \mathbb{Z}$ there stands a whole line. If we put all of them next to each other, then we get a *plane*. One direction is the variable $x.$ The other direction are the prime numbers!
 
@@ -339,7 +339,7 @@ The prime ideals of $\mathbb{Z}[x]$ are
 
 1. $\langle 0 \rangle,$
 2. $\langle p \rangle$ for a prime number $p,$
-3. $\langle f \rangle,$ where $f$ is irreducible in $\mathbb{Q}[x]$ and has whole coefficients without a common divisor,
+3. $\langle f \rangle,$ where $f$ is irreducible in $\mathbb{Q}[x]$ and has integer coefficients without a common divisor,
 4. $\langle p, f \rangle,$ where $p$ is a prime number and $f$ is irreducible modulo $p.$
 
 The closed points are exactly those of the fourth kind.
@@ -350,9 +350,9 @@ Let $\mathfrak{q}$ be a prime ideal of $\mathbb{Z}[x],$ and let $\mathfrak{q} \c
 
 **Over $\langle p \rangle.$** By [](post:schemes-2#proposition-fibres-over-maximal-ideals), these points are the prime ideals of $\mathbb{Z}[x]/\langle p \rangle \cong \mathbb{F}_p[x].$ By [](post:schemes-1#proposition-spectrum-of-a-principal-ideal-domain), they are $\langle 0 \rangle$ and the ideals of irreducible polynomials. In $\mathbb{Z}[x],$ these are the ideals $\langle p \rangle$ and $\langle p, f \rangle.$
 
-**Over $\langle 0 \rangle.$** By [](post:schemes-3#proposition-fibres), these points are the prime ideals of $\mathbb{Q}[x].$ One of them is $\langle 0 \rangle.$ The others are generated by an irreducible polynomial. We can multiply it by a fraction, so that we get an $f$ with whole coefficients without a common divisor. Then $\mathfrak{q}$ consists of all $h \in \mathbb{Z}[x]$ with $h = fr$ for some $r \in \mathbb{Q}[x].$
+**Over $\langle 0 \rangle.$** By [](post:schemes-3#proposition-fibres), these points are the prime ideals of $\mathbb{Q}[x].$ One of them is $\langle 0 \rangle.$ The others are generated by an irreducible polynomial. We can multiply it by a fraction, so that we get an $f$ with integer coefficients without a common divisor. Then $\mathfrak{q}$ consists of all $h \in \mathbb{Z}[x]$ with $h = fr$ for some $r \in \mathbb{Q}[x].$
 
-We show that $r$ has whole coefficients. Let $r \neq 0.$ We can write $r = \frac{a}{b} r_0$ with whole numbers $a$ and $b$ without a common divisor, and with $r_0 \in \mathbb{Z}[x]$ whose coefficients have no common divisor. Then $bh = a f r_0.$ By the *lemma of Gauss*, the coefficients of $f r_0$ have no common divisor either. (If a prime number $p$ divided all of them, then $f r_0$ would be zero in $\mathbb{F}_p[x].$ But this is an integral domain, and neither $f$ nor $r_0$ is zero there.) So $b$ divides $a,$ and therefore $b = \pm 1.$ Hence $r \in \mathbb{Z}[x],$ and $\mathfrak{q} = \langle f \rangle.$
+We show that $r$ has integer coefficients. Let $r \neq 0.$ We can write $r = \frac{a}{b} r_0$ with integers $a$ and $b$ without a common divisor, and with $r_0 \in \mathbb{Z}[x]$ whose coefficients have no common divisor. Then $bh = a f r_0.$ By the *lemma of Gauss*, the coefficients of $f r_0$ have no common divisor either. (If a prime number $p$ divided all of them, then $f r_0$ would be zero in $\mathbb{F}_p[x].$ But this is an integral domain, and neither $f$ nor $r_0$ is zero there.) So $b$ divides $a,$ and therefore $b = \pm 1.$ Hence $r \in \mathbb{Z}[x],$ and $\mathfrak{q} = \langle f \rangle.$
 
 **Closed points.** The ring $\mathbb{Z}[x]/\langle p, f \rangle$ is a quotient of $\mathbb{F}_p[x]$ by a maximal ideal, and so it is a field. The ideals $\langle 0 \rangle$ and $\langle p \rangle$ are not maximal. Let $f$ be of the third kind. We choose a prime number $p$ that does not divide the first coefficient of $f.$ Then $f$ has a positive degree modulo $p,$ and so it has an irreducible factor $g$ modulo $p.$ So $f \in \langle p, g \rangle,$ and $\langle f \rangle$ is not maximal.
 :::
@@ -409,7 +409,7 @@ The family tree will also come back. If we count how many steps we can go down i
 ## Summary
 
 - If $y$ lies in the closure of $x,$ then $x$ *specializes* to $y,$ and $y$ *generizes* to $x.$ We write $x \rightsquigarrow y.$
-- In the family tree, closed sets go down and open sets go up.
+- Closed sets are stable under specialization, and open sets are stable under generization. In the family tree, closed sets go down and open sets go up.
 - Closed points stand at the bottom, and generic points of components stand at the top.
 - Every irreducible closed set of a scheme has exactly one generic point. So points and irreducible closed sets are the same.
 - The generizations of $x$ are the points of $\operatorname{Spec} \mathscr{O}_{X, x}.$

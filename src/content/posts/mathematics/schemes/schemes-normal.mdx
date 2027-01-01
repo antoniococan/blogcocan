@@ -3,7 +3,7 @@ title: "Schemes - 17"
 subtitle: "Normal Schemes"
 author: "Antonio Cocan"
 pubDatetime: 2027-01-02T00:05:00+02:00
-modDatetime: 2027-01-02T00:05:00+02:00
+modDatetime: 2027-01-02T02:10:00+02:00
 description: "At a sharp corner, a function is missing although it behaves perfectly well. We learn to recognize such functions, we find the golden ratio among them, and we meet the schemes on which nothing is missing."
 tags:
   - mathematics
@@ -162,11 +162,11 @@ How can we be sure that there is no other equation for $\frac{1}{2}?$
 
 *Figure. The powers of $\frac{1}{2}.$*
 
-Look at the powers $\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \ldots$ Each of them has a larger denominator than all powers before. So if the last power comes with the coefficient $1,$ then the other terms can never cancel it. The same is true for every fraction that is not a whole number, and in many other rings.
+Look at the powers $\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \ldots$ Each of them has a larger denominator than all powers before. So if the last power comes with the coefficient $1,$ then the other terms can never cancel it. The same is true for every fraction that is not an integer, and in many other rings.
 
 Recall that an integral domain is called a *unique factorization domain* if every element that is not zero and not a unit is a product of irreducible elements, in only one way up to order and units. Examples are $\mathbb{Z},$ $k[x_1, \ldots, x_n]$ and $\mathbb{Z}[x_1, \ldots, x_n].$
 
-:::proposition{#proposition-unique-factorization-and-integral-elements title="Nothing is missing if we can factor"}
+:::proposition{#proposition-unique-factorization-and-integral-elements title="Unique factorization domains are integrally closed"}
 Let $A$ be a unique factorization domain, and let $h$ be an element of its field of fractions. If $h$ is integral over $A,$ then $h \in A.$
 :::
 
@@ -184,16 +184,16 @@ Now we can also prove that the function $t$ on the cusp is missing in a strong s
 
 ## Normal Schemes
 
-:::definition{#definition-normal title="Normal"}
-1. An integral domain $A$ is called *normal* if every element of its field of fractions that is integral over $A$ is already in $A.$
+:::definition{#definition-normal title="Normal rings and normal schemes"}
+1. An integral domain $A$ is called *normal*, or *integrally closed*, if every element of its field of fractions that is integral over $A$ is already in $A.$
 2. A scheme $X$ is called *normal* if all its local rings $\mathscr{O}_{X, x}$ are normal integral domains.
 :::
 
-Another name for a normal integral domain is *integrally closed*. By [](#proposition-unique-factorization-and-integral-elements), all unique factorization domains are normal.
+By [](#proposition-unique-factorization-and-integral-elements), all unique factorization domains are normal.
 
 Here we check the property at each point. As always, we should ask what this means for an affine scheme. Do we get the same if we look at the whole ring?
 
-:::proposition{#proposition-normal-at-the-points title="Normal at the points"}
+:::proposition{#proposition-normal-at-the-points title="Normality is a local property"}
 Let $A$ be an integral domain. Then $A$ is normal if and only if $A_{\mathfrak{p}}$ is normal for every prime ideal $\mathfrak{p}.$ So $\operatorname{Spec} A$ is a normal scheme if and only if $A$ is a normal ring.
 :::
 
@@ -220,7 +220,7 @@ And we can ask *where* a scheme fails. Let $A = k[t^2, t^3]$ be the ring of the 
 
 Normal schemes have no nilpotent functions, and no two components can meet.
 
-:::corollary{#corollary-normal-and-integral title="Normal schemes are almost integral"}
+:::corollary{#corollary-normal-and-integral title="Connected normal schemes"}
 A normal scheme is reduced. If a normal scheme is Noetherian, connected and not empty, then it is integral.
 :::
 
@@ -281,7 +281,7 @@ Both curves have the form $y^2 = x^2 \cdot g(x).$ Because of the square $x^2,$ w
 
 If $g$ and $h$ are integral, is $g + h$ integral, too? For example, $\sqrt{2} + \sqrt{3}$ should be integral over $\mathbb{Z}.$ But it is not so easy to guess its equation. Here is a very useful test, for which we don't need to find the equation. We only need linear algebra.
 
-:::lemma{#lemma-test-for-integral-elements title="A test for integral elements"}
+:::lemma{#lemma-test-for-integral-elements title="Criterion for integral elements"}
 Let $A$ be a ring in a field $L,$ and let $h \in L.$ Then $h$ is integral over $A$ if and only if there are finitely many elements $m_1, \ldots, m_n \in L,$ not all zero, such that every product $h m_i$ has the form
 
 $$
@@ -314,9 +314,9 @@ Let $A$ be a ring in a field $L.$
 
 Now we can answer our question, for curves, surfaces and numbers at the same time.
 
-:::theorem{#theorem-square-roots title="When is a ring with a square root normal?"}
+:::theorem{#theorem-square-roots title="Normality after adding a square root"}
 1. Let $k$ be a field in which $2 \neq 0,$ and let $f \in k[x_1, \ldots, x_n]$ be a polynomial that is not constant and that no irreducible polynomial divides twice. Then $k[x_1, \ldots, x_n, z]/\langle z^2 - f \rangle$ is a normal integral domain.
-2. Let $d \neq 0, 1$ be a whole number that no prime number divides twice. Then $\mathbb{Z}[\sqrt{d}]$ is normal if and only if $d$ does *not* have the remainder $1$ modulo $4.$
+2. Let $d \neq 0, 1$ be an integer that no prime number divides twice. Then $\mathbb{Z}[\sqrt{d}]$ is normal if and only if $d$ does *not* have the remainder $1$ modulo $4.$
 :::
 
 :::proof
@@ -335,11 +335,11 @@ are integral over $R.$ They lie in $F,$ and $R$ is a unique factorization domain
 
 1. Since $2 \neq 0$ in $k,$ we have $a \in R,$ and then $b^2 f \in R.$ Let $b = \frac{p}{q}$ without a common factor. Then $q^2$ divides $p^2 f,$ and so it divides $f.$ Since no irreducible polynomial divides $f$ twice, $q$ is constant. So $b \in R$ and $h \in A.$
 
-2. Let $m = 2a \in \mathbb{Z}.$ We multiply $a^2 - b^2 d \in \mathbb{Z}$ by $4$ and see that $(2b)^2 d$ is a whole number. As in 1., $n = 2b$ is a whole number, and $m^2 - n^2 d$ is divisible by $4.$ The square of an even number has the remainder $0$ modulo $4,$ and the square of an odd number has the remainder $1.$
+2. Let $m = 2a \in \mathbb{Z}.$ We multiply $a^2 - b^2 d \in \mathbb{Z}$ by $4$ and see that $(2b)^2 d$ is an integer. As in 1., $n = 2b$ is an integer, and $m^2 - n^2 d$ is divisible by $4.$ The square of an even number has the remainder $0$ modulo $4,$ and the square of an odd number has the remainder $1.$
 
    If $n$ is even, then $m^2$ is divisible by $4,$ so $m$ is even, and $h \in A.$ If $n$ is odd, then $m^2$ and $d$ have the same remainder modulo $4.$ This is $0$ or $1,$ and it is not $0,$ because $2$ does not divide $d$ twice. So $d$ has the remainder $1.$ This shows: if $d$ does not have the remainder $1,$ then $\mathbb{Z}[\sqrt{d}]$ is normal.
 
-   Conversely, let $d$ have the remainder $1.$ Then $h = \frac{1 + \sqrt{d}}{2}$ satisfies $h^2 - h + \frac{1 - d}{4} = 0$ with a whole number $\frac{1 - d}{4}.$ So $h$ is integral, but it is not in $\mathbb{Z}[\sqrt{d}].$
+   Conversely, let $d$ have the remainder $1.$ Then $h = \frac{1 + \sqrt{d}}{2}$ satisfies $h^2 - h + \frac{1 - d}{4} = 0$ with an integer $\frac{1 - d}{4}.$ So $h$ is integral, but it is not in $\mathbb{Z}[\sqrt{d}].$
 :::
 
 So the curve $y^2 = x^3 - x$ is normal, because $x^3 - x = x(x - 1)(x + 1).$ And $\mathbb{Z}[i]$ and $\mathbb{Z}[\sqrt{-5}]$ are normal. But $\mathbb{Z}[\sqrt{5}]$ is not.
@@ -355,7 +355,7 @@ So the curve $y^2 = x^3 - x$ is normal, because $x^3 - x = x(x - 1)(x + 1).$ And
   />
 </picture>
 
-*Figure. The numbers $a + b \sqrt{5}$ with whole numbers $a$ and $b,$ and the missing numbers.*
+*Figure. The numbers $a + b \sqrt{5}$ with integers $a$ and $b,$ and the missing numbers.*
 
 The numbers $a + b \sqrt{5}$ form a lattice. Its points look complete, but in the middle of each box there is a number that should be there as well. One of them is the golden ratio! So $\operatorname{Spec} \mathbb{Z}[\sqrt{5}]$ is like a curve with a fault. It lies over the prime number $2,$ because $2$ is the denominator of the missing numbers.
 
@@ -407,7 +407,7 @@ If $A$ is a unique factorization domain, then so are all its local rings, becaus
 
 :::examples{#examples-factorial title="Factorial or not?"}
 1. **The cone is normal, but not factorial.** Let $A$ be the local ring of the cone $z^2 = xy$ at the tip, with the maximal ideal $\mathfrak{m} = \langle x, y, z \rangle.$ Here $z \cdot z = x \cdot y.$ The elements $x,$ $y$ and $z$ are irreducible: a product of two elements of $\mathfrak{m}$ has no linear terms, and the equation $z^2 = xy$ has no linear terms either. For the same reason, $z$ is not a unit times $x$ or $y.$ So there are two really different factorizations of the same element.
-2. **The ring does not have to be a unique factorization domain.** In $\mathbb{Z}[\sqrt{-5}]$ we have $6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5}).$ So this ring is not a unique factorization domain. But the scheme $\operatorname{Spec} \mathbb{Z}[\sqrt{-5}]$ is factorial! We have seen in [](post:schemes-affine-pieces#example-one-generator-can-fail) that it is covered by two pieces in which every ideal has one generator, and such rings are unique factorization domains. So at each point everything is fine, and the problem can only be seen if we look at the whole scheme.
+2. **The ring does not have to be a unique factorization domain.** In $\mathbb{Z}[\sqrt{-5}]$ we have $6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5}).$ So this ring is not a unique factorization domain. But the scheme $\operatorname{Spec} \mathbb{Z}[\sqrt{-5}]$ is factorial! We have seen in [](post:schemes-affine-pieces#example-one-generator-can-fail) that it is covered by two pieces whose rings are principal ideal domains, and principal ideal domains are unique factorization domains. So at each point everything is fine, and the problem can only be seen if we look at the whole scheme.
 :::
 
 So *normal* and *reduced* can be checked at the points, and for the whole ring we get the same answer. For unique factorization, this is not true. The difference between the points and the whole is measured by something that is called the *class group*. This is one of the most important ideas that number theory and geometry have in common.

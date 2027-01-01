@@ -3,7 +3,7 @@ title: "Schemes - 12"
 subtitle: "Graded Rings And Proj"
 author: "Antonio Cocan"
 pubDatetime: 2027-01-01T21:50:00+02:00
-modDatetime: 2027-01-01T21:50:00+02:00
+modDatetime: 2027-01-02T02:10:00+02:00
 description: "One ring can describe the whole projective space, if we sort its elements by degree. We build the sister of Spec, and we find out why the origin has to go."
 tags:
   - mathematics
@@ -72,7 +72,7 @@ A *graded ring* is a ring $S$ together with subsets $S_0, S_1, S_2, \ldots$ such
 2. every element of $S$ can be written in exactly one way as a finite sum $a_0 + a_1 + \ldots + a_m$ with $a_d \in S_d,$
 3. if $a \in S_d$ and $b \in S_e,$ then $ab \in S_{d + e}.$
 
-The elements of $S_d$ are called *homogeneous of degree* $d.$ The elements $a_d$ in the second rule are called the *homogeneous parts* of the element.
+The elements of $S_d$ are called *homogeneous of degree* $d.$ The elements $a_d$ in the second rule are called the *homogeneous parts* (or *homogeneous components*) of the element.
 :::
 
 So nothing is new in the ring itself. We only remember one more thing, the shelves.
@@ -207,14 +207,14 @@ When the point moves, both $x$ and $y$ change. But they change by the same facto
 
 In general, we need the same degree in the numerator and in the denominator. Then the fraction has "degree $0$".
 
-:::definition{#definition-degree-zero-fractions title="Fractions of degree zero"}
-Let $S$ be a graded ring, and let $f \in S$ be homogeneous of degree $e \geq 1.$ The ring $S_{(f)}$ consists of all fractions
+:::definition{#definition-degree-zero-fractions title="Homogeneous localization"}
+Let $S$ be a graded ring, and let $f \in S$ be homogeneous of degree $e \geq 1.$ The *homogeneous localization* $S_{(f)}$ is the ring of all fractions
 
 $$
 \frac{a}{f^n} \in S_f
 $$
 
-for which $a$ is homogeneous of degree $ne.$
+for which $a$ is homogeneous of degree $ne,$ that is, of all elements of degree $0.$
 :::
 
 Please look at the brackets. In $S_f$ we allow all fractions with the denominators $f^n,$ and in $S_{(f)}$ only those in which the degrees cancel. Sums and products of such fractions are again of this kind, and so $S_{(f)}$ is a ring.
@@ -239,7 +239,7 @@ These are exactly the two rings from which we have glued the projective line!
 
 So here is what we expect: on the open set $\mathbb{D}_+(f)$ the functions are the fractions in $S_{(f)},$ and $\mathbb{D}_+(f)$ looks like $\operatorname{Spec} S_{(f)}.$ For this we have to compare homogeneous prime ideals of $S$ with *ordinary* prime ideals of $S_{(f)}.$
 
-:::proposition{#proposition-points-of-a-piece title="The points of one piece"}
+:::proposition{#proposition-points-of-a-piece title="Distinguished open sets of Proj"}
 Let $f \in S$ be homogeneous of degree $e \geq 1.$ There is a homeomorphism
 
 $$
@@ -281,7 +281,7 @@ Since $f \in S_+$ and $f \notin \mathfrak{p},$ we have $\mathfrak{p} \in \mathbb
 
 Also the rings fit together.
 
-:::lemma{#lemma-rings-of-smaller-pieces title="Smaller pieces"}
+:::lemma{#lemma-rings-of-smaller-pieces title="Intersections of distinguished open sets"}
 Let $f$ and $g$ be homogeneous of the degrees $e, d \geq 1,$ and let $h = \frac{g^e}{f^d}.$ Then $\mathbb{D}_+(f) \cap \mathbb{D}_+(g) = \mathbb{D}_+(fg),$ and
 
 $$
@@ -318,7 +318,7 @@ for all homogeneous $f$ of degree at least $1.$ With this sheaf, $\operatorname{
 
 **The sheaf.** Let $\mathbb{D}_+(g) \subseteq \mathbb{D}_+(f).$ Then $\mathbb{D}_+(g) = \mathbb{D}_+(fg).$ By [](#proposition-points-of-a-piece), the element $\frac{f^d}{g^e}$ of $S_{(g)}$ is not zero at any point, where $d$ and $e$ are the degrees of $g$ and $f.$ So it is a unit, and we may divide by $f$ in $S_g.$ Hence $S_{(f)} \to S_{(g)}$ is defined, and a fraction does not change when we restrict it. In particular, $S_{(g)} = S_{(fg)},$ and the ring depends only on the set.
 
-By [](#proposition-points-of-a-piece) and [](#lemma-rings-of-smaller-pieces), the distinguished sets inside of $\mathbb{D}_+(f),$ with their rings, are the same as the distinguished sets of $\operatorname{Spec} S_{(f)}$ with the rings of its structure sheaf. For these, the two rules of a sheaf hold by [](post:schemes-structure-sheaf#theorem-structure-sheaf). So we have a sheaf on a base, and by [](post:schemes-5#theorem-sheaf-on-a-base) we get a sheaf on $\operatorname{Proj} S.$
+By [](#proposition-points-of-a-piece) and [](#lemma-rings-of-smaller-pieces), the distinguished sets inside of $\mathbb{D}_+(f),$ with their rings, are the same as the distinguished sets of $\operatorname{Spec} S_{(f)}$ with the rings of its structure sheaf. For these, the identity axiom and the gluing axiom hold by [](post:schemes-structure-sheaf#theorem-structure-sheaf). So we have a sheaf on a base, and by [](post:schemes-5#theorem-sheaf-on-a-base) we get a sheaf on $\operatorname{Proj} S.$
 
 **A scheme.** The same comparison shows that $\mathbb{D}_+(f)$ is isomorphic to $\operatorname{Spec} S_{(f)}.$ These sets cover $\operatorname{Proj} S.$
 :::
@@ -338,7 +338,7 @@ Let us put the two sisters next to each other.
 
 Did we really find the old projective space? Yes, and now the proof is short.
 
-:::theorem{#theorem-proj-and-gluing title="Proj and gluing give the same"}
+:::theorem{#theorem-proj-and-gluing title="Proj of a polynomial ring"}
 Let $k$ be a field and $S = k[x_0, \ldots, x_n].$ Then
 
 $$
@@ -500,7 +500,7 @@ The inclusion $k[x, y] \to k[x, y, z]$ is a homomorphism of graded rings. Show t
 :::
 
 :::exercise
-Use the lines through the point $(-1, 0)$ of the circle $x^2 + y^2 = 1$ to find a formula for all points with rational coordinates. Find five solutions of $a^2 + b^2 = c^2$ with whole numbers in this way.
+Use the lines through the point $(-1, 0)$ of the circle $x^2 + y^2 = 1$ to find a formula for all points with rational coordinates. Find five solutions of $a^2 + b^2 = c^2$ with integers in this way.
 :::
 
 ## References
