@@ -198,15 +198,15 @@ does not depend on the choice of the representatives $a$ and $b$ if and only if 
 :::
 
 :::proof
-Let $N$ be normal, let $a' \in aN$ and $b' \in bN.$ Then $a' = an$ and $b' = bm$ with $n, m \in N,$ and
+$(\Rightarrow)$ Let the rule not depend on the choice. Let $n \in N$ and $g \in G.$ Then $nN = eN,$ and so $ng^{-1}N = (nN)(g^{-1}N) = (eN)(g^{-1}N) = g^{-1}N.$ By [](post:abstract-algebra-5#proposition-equal-cosets) this means that $gng^{-1} \in N.$ So $N$ is normal by [](#proposition-normal-subgroups).
+
+$(\Leftarrow)$ Let $N$ be normal, let $a' \in aN$ and $b' \in bN.$ Then $a' = an$ and $b' = bm$ with $n, m \in N,$ and
 
 $$
 a'b' = anbm = ab(b^{-1}nb)m.
 $$
 
 By [](#proposition-normal-subgroups) we have $b^{-1}nb \in N,$ and so $a'b' \in abN.$ Hence $a'b'N = abN$ by [](post:abstract-algebra-5#proposition-equal-cosets).
-
-Conversely, let the rule not depend on the choice. Let $n \in N$ and $g \in G.$ Then $nN = eN,$ and so $ng^{-1}N = (nN)(g^{-1}N) = (eN)(g^{-1}N) = g^{-1}N.$ By [](post:abstract-algebra-5#proposition-equal-cosets) this means that $gng^{-1} \in N.$ So $N$ is normal by [](#proposition-normal-subgroups).
 :::
 
 :::theorem{#theorem-quotient-group title="Quotient group"}
@@ -232,7 +232,9 @@ A subgroup of $G$ is normal if and only if it is the kernel of a homomorphism fr
 :::
 
 :::proof
-A kernel is normal by [](post:abstract-algebra-4#proposition-kernel-and-image) and [](#proposition-normal-subgroups). Conversely, a normal subgroup $N$ is the kernel of $\pi : G \to G/N$ by [](#theorem-quotient-group).
+$(\Rightarrow)$ A normal subgroup $N$ is the kernel of $\pi : G \to G/N$ by [](#theorem-quotient-group).
+
+$(\Leftarrow)$ A kernel is normal by [](post:abstract-algebra-4#proposition-kernel-and-image) and [](#proposition-normal-subgroups).
 :::
 
 In a homomorphism, the kernel is what we forget. So a normal subgroup is a part of the group that we *can* forget, and $G/N$ is what remains.
@@ -325,7 +327,7 @@ Let $G$ be a finite group. Then $[G : Z(G)]$ is not a prime number.
 :::
 
 :::proof
-Suppose that $G/Z(G)$ has $p$ elements with $p$ prime. Then it is cyclic by [](post:abstract-algebra-5#corollary-prime-order). So $G$ is abelian by [](#proposition-cyclic-modulo-centre), and then $Z(G) = G$ has the index $1.$ This is a contradiction.
+We argue by contradiction. Suppose that $G/Z(G)$ has $p$ elements with $p$ prime. Then it is cyclic by [](post:abstract-algebra-5#corollary-prime-order). So $G$ is abelian by [](#proposition-cyclic-modulo-centre), and then $Z(G) = G$ has the index $1.$ This is a contradiction.
 :::
 
 ## Groups That Cannot Be Made Smaller
@@ -341,9 +343,9 @@ An abelian group is simple if and only if it is finite and its order is a prime 
 :::
 
 :::proof
-If the order of $G$ is prime, then by [](post:abstract-algebra-5#theorem-lagrange) the only subgroups are $\{e\}$ and $G.$ So $G$ is simple.
+$(\Rightarrow)$ Let $G$ be abelian and simple. Every subgroup is normal, and so $\{e\}$ and $G$ are the only subgroups by [](#definition-simple-group). Let $a \in G$ with $a \neq e.$ Then $\langle a \rangle = G,$ and so $G$ is cyclic. We show by contradiction that $G$ is finite. If $G$ were infinite, then $\langle a^2 \rangle$ would be another subgroup. So $G$ has a finite order $n > 1.$ By [](post:abstract-algebra-2#theorem-subgroups-of-cyclic-groups) there is a subgroup for every divisor of $n.$ So $n$ has only the divisors $1$ and $n,$ and it is prime.
 
-Conversely, let $G$ be abelian and simple. Every subgroup is normal, and so $\{e\}$ and $G$ are the only subgroups by [](#definition-simple-group). Let $a \in G$ with $a \neq e.$ Then $\langle a \rangle = G,$ and so $G$ is cyclic. If $G$ were infinite, then $\langle a^2 \rangle$ would be another subgroup. So $G$ has a finite order $n > 1.$ By [](post:abstract-algebra-2#theorem-subgroups-of-cyclic-groups) there is a subgroup for every divisor of $n.$ So $n$ has only the divisors $1$ and $n,$ and it is prime.
+$(\Leftarrow)$ If the order of $G$ is prime, then by [](post:abstract-algebra-5#theorem-lagrange) the only subgroups are $\{e\}$ and $G.$ So $G$ is simple.
 :::
 
 There are also simple groups that are not abelian. The smallest one is $A_5$ with its $60$ elements. We will prove this at the end of this chapter, and at the end of the series it will be the reason why there is no formula for equations of degree $5.$

@@ -221,9 +221,9 @@ A map $f \colon X \to Y$ is bijective if and only if it has an inverse.
 :::
 
 :::proof
-Suppose $f$ has an inverse $g$. If $f(x) = f(x')$, then $x = g(f(x)) = g(f(x')) = x'$, so $f$ is injective. If $y \in Y$, then $f(g(y)) = y$, so $f$ is surjective.
+$(\Rightarrow)$ Suppose $f$ is bijective. Let $y \in Y$. Since $f$ is surjective, there is an $x \in X$ with $f(x) = y$, and since $f$ is injective, there is only one. So we can define a map $g \colon Y \to X$ by letting $g(y)$ be this unique $x$. By definition $f(g(y)) = y$ for all $y \in Y$. For $x \in X$, the element $g(f(x))$ is the unique element that $f$ sends to $f(x)$, and this is $x$ itself. So $g(f(x)) = x$, and $g$ is an inverse of $f$.
 
-Conversely, suppose $f$ is bijective. Let $y \in Y$. Since $f$ is surjective, there is an $x \in X$ with $f(x) = y$, and since $f$ is injective, there is only one. So we can define a map $g \colon Y \to X$ by letting $g(y)$ be this unique $x$. By definition $f(g(y)) = y$ for all $y \in Y$. For $x \in X$, the element $g(f(x))$ is the unique element that $f$ sends to $f(x)$, and this is $x$ itself. So $g(f(x)) = x$, and $g$ is an inverse of $f$.
+$(\Leftarrow)$ Suppose $f$ has an inverse $g$. If $f(x) = f(x')$, then $x = g(f(x)) = g(f(x')) = x'$, so $f$ is injective. If $y \in Y$, then $f(g(y)) = y$, so $f$ is surjective.
 :::
 
 ![A bijective map f from X to Y on the left, and on the right the same arrows reversed](./foundations-4-figures/maps-inverse.svg)
@@ -283,8 +283,13 @@ Let $f \colon X \to Y$ be a map.
 :::
 
 :::proof
-1. If $g \circ f = \operatorname{id}_X$, then $g \circ f$ is injective, so $f$ is injective. Conversely, suppose $f$ is injective, and fix some $x_0 \in X$. Let $y \in Y$. If $y$ is a value of $f$, there is exactly one $x$ with $f(x) = y$, and we set $g(y) = x$. If $y$ is not a value of $f$, we set $g(y) = x_0$. Then $g(f(x)) = x$ for every $x \in X$.
-2. If $f \circ h = \operatorname{id}_Y$, then $f \circ h$ is surjective, so $f$ is surjective. Conversely, suppose $f$ is surjective. For every $y \in Y$ there is at least one $x \in X$ with $f(x) = y$. Choose one of them and call it $h(y)$. Then $f(h(y)) = y$ for every $y \in Y$.
+1. $(\Rightarrow)$ Suppose $f$ is injective, and fix some $x_0 \in X$. Let $y \in Y$. If $y$ is a value of $f$, there is exactly one $x$ with $f(x) = y$, and we set $g(y) = x$. If $y$ is not a value of $f$, we set $g(y) = x_0$. Then $g(f(x)) = x$ for every $x \in X$.
+
+   $(\Leftarrow)$ If $g \circ f = \operatorname{id}_X$, then $g \circ f$ is injective, so $f$ is injective.
+
+2. $(\Rightarrow)$ Suppose $f$ is surjective. For every $y \in Y$ there is at least one $x \in X$ with $f(x) = y$. Choose one of them and call it $h(y)$. Then $f(h(y)) = y$ for every $y \in Y$.
+
+   $(\Leftarrow)$ If $f \circ h = \operatorname{id}_Y$, then $f \circ h$ is surjective, so $f$ is surjective.
 :::
 
 ![On the left an injective map with a left inverse drawn as dashed arrows, on the right a surjective map with a right inverse drawn as dashed arrows](./foundations-4-figures/maps-one-sided.svg)
@@ -308,9 +313,9 @@ Let $X$ be a finite set and let $f \colon X \to X$ be a map. Then $f$ is injecti
 :::proof
 Let $n$ be the number of elements of $X$, and let $V = \{ f(x) : x \in X \} \subseteq X$ be the set of values of $f$.
 
-If $f$ is injective, then the $n$ elements of $X$ have $n$ different values, so $V$ has $n$ elements. A subset of $X$ with $n$ elements is all of $X$, so $f$ is surjective.
+$(\Rightarrow)$ If $f$ is injective, then the $n$ elements of $X$ have $n$ different values, so $V$ has $n$ elements. A subset of $X$ with $n$ elements is all of $X$, so $f$ is surjective.
 
-If $f$ is not injective, then two different elements have the same value, so $V$ has at most $n - 1$ elements. So $V \neq X$, and $f$ is not surjective.
+$(\Leftarrow)$ We prove the contrapositive. If $f$ is not injective, then two different elements have the same value, so $V$ has at most $n - 1$ elements. So $V \neq X$, and $f$ is not surjective.
 :::
 
 :::example{title="Infinite sets are different"}

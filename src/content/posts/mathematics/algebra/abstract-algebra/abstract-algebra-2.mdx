@@ -100,9 +100,13 @@ Let $G$ be a group, and let $H \subseteq G$ be a nonempty subset.
 :::
 
 :::proof
-(1) If $H$ is a subgroup and $a, b \in H,$ then by [](#definition-subgroup) we have $b^{-1} \in H$ and so $ab^{-1} \in H.$ Conversely, let the condition hold, and let $a, b \in H.$ Then $e = a a^{-1} \in H.$ So $b^{-1} = e b^{-1} \in H,$ and then $ab = a (b^{-1})^{-1} \in H.$
+(1) $(\Rightarrow)$ If $H$ is a subgroup and $a, b \in H,$ then by [](#definition-subgroup) we have $b^{-1} \in H$ and so $ab^{-1} \in H.$
 
-(2) Let $H$ be finite with $ab \in H$ for all $a, b \in H.$ Let $a \in H.$ By [](post:abstract-algebra-1#proposition-cancellation), the map $x \mapsto ax$ is injective. It sends the finite set $H$ to itself, and so it is a bijection $H \to H.$ So there is an $x \in H$ with $ax = a,$ and this means $x = e.$ Hence $e \in H.$ Then there is also a $y \in H$ with $ay = e,$ and so $a^{-1} = y \in H.$
+$(\Leftarrow)$ Let the condition hold, and let $a, b \in H.$ Then $e = a a^{-1} \in H.$ So $b^{-1} = e b^{-1} \in H,$ and then $ab = a (b^{-1})^{-1} \in H.$
+
+(2) $(\Rightarrow)$ This is clear by [](#definition-subgroup).
+
+$(\Leftarrow)$ Let $H$ be finite with $ab \in H$ for all $a, b \in H.$ Let $a \in H.$ By [](post:abstract-algebra-1#proposition-cancellation), the map $x \mapsto ax$ is injective. It sends the finite set $H$ to itself, and so it is a bijection $H \to H.$ So there is an $x \in H$ with $ax = a,$ and this means $x = e.$ Hence $e \in H.$ Then there is also a $y \in H$ with $ay = e,$ and so $a^{-1} = y \in H.$
 :::
 
 ## Building Subgroups
@@ -160,7 +164,11 @@ The subgroup $\langle S \rangle$ consists of all products $x_1 x_2 \cdots x_n$ w
 :::
 
 :::proof
-Let $W$ be the set of all these products. It contains $e,$ and the product of two elements of $W$ lies in $W.$ The inverse of $x_1 \cdots x_n$ is $x_n^{-1} \cdots x_1^{-1},$ and it also lies in $W.$ So $W$ is a subgroup by [](#definition-subgroup), and it contains $S.$ Hence $\langle S \rangle \subseteq W$ by [](#definition-generated-subgroup). Conversely, a subgroup that contains $S$ contains all $x_i$ and all their products. So it contains $W,$ and $W \subseteq \langle S \rangle.$
+Let $W$ be the set of all these products. We show two inclusions.
+
+$(\langle S \rangle \subseteq W)$ The set $W$ contains $e,$ and the product of two elements of $W$ lies in $W.$ The inverse of $x_1 \cdots x_n$ is $x_n^{-1} \cdots x_1^{-1},$ and it also lies in $W.$ So $W$ is a subgroup by [](#definition-subgroup), and it contains $S.$ Hence $\langle S \rangle \subseteq W$ by [](#definition-generated-subgroup).
+
+$(W \subseteq \langle S \rangle)$ A subgroup that contains $S$ contains all $x_i$ and all their products. So it contains $W,$ and $W \subseteq \langle S \rangle.$
 :::
 
 For finitely many elements we write $\langle a, b, \ldots \rangle.$ So $D_n = \langle r, s \rangle.$
@@ -206,7 +214,7 @@ Let $G$ be a group and $a \in G.$
 :::proof
 We have $a^k = a^l$ if and only if $a^{k-l} = e.$
 
-(1) If $a^k = a^l$ with $k > l,$ then $a^{k-l} = e$ and $k - l \geq 1.$ So the order is finite.
+(1) We prove the contrapositive. If two powers are equal, say $a^k = a^l$ with $k > l,$ then $a^{k-l} = e$ and $k - l \geq 1.$ So the order is finite.
 
 (2) It is enough to show that $a^m = e$ if and only if $n$ divides $m.$ We divide with remainder and write $m = qn + t$ with $0 \leq t < n.$ Then $a^m = (a^n)^q a^t = a^t.$ By [](#definition-order), $n$ is the smallest positive number with $a^n = e.$ So we have $a^t = e$ if and only if $t = 0.$
 
@@ -283,7 +291,7 @@ Every subgroup of $\mathbb{Z}$ has the form $n\mathbb{Z}$ for exactly one $n \ge
 :::proof
 Let $H \leq \mathbb{Z}.$ If $H = \{0\},$ then $H = 0\mathbb{Z}.$ Otherwise $H$ contains a number different from $0$ and also its negative. So it contains positive numbers. Let $n$ be the smallest positive number in $H.$ Then $n\mathbb{Z} \subseteq H.$
 
-Conversely, let $h \in H.$ We divide with remainder and write $h = qn + t$ with $0 \leq t < n.$ Then $t = h - qn \in H.$ Since $n$ is the smallest positive number in $H,$ we get $t = 0.$ So $h \in n\mathbb{Z}.$
+For the other inclusion, let $h \in H.$ We divide with remainder and write $h = qn + t$ with $0 \leq t < n.$ Then $t = h - qn \in H.$ Since $n$ is the smallest positive number in $H,$ we get $t = 0.$ So $h \in n\mathbb{Z}.$
 
 The number $n$ is determined by $H \colon$ it is $0$ if $H = \{0\},$ and otherwise it is the smallest positive number in $H.$
 :::
@@ -448,9 +456,9 @@ Let $m, n \geq 1.$ The group $\mathbb{Z}/m \times \mathbb{Z}/n$ is cyclic if and
 :::proof
 The group has $mn$ elements. So by [](#definition-cyclic-group) and [](#proposition-order) it is cyclic if and only if it has an element of order $mn.$
 
-If $\gcd(m, n) = 1,$ then $\operatorname{lcm}(m, n) = mn,$ and by [](#proposition-order-in-a-product) the element $(1, 1)$ has the order $mn.$
+$(\Rightarrow)$ We prove the contrapositive. If $d = \gcd(m, n) > 1,$ then $l = mn/d$ is a multiple of $m$ and of $n,$ and $l < mn.$ So $l \cdot (x, y) = (0, 0)$ for every element $(x, y),$ and no element has the order $mn.$
 
-If $d = \gcd(m, n) > 1,$ then $l = mn/d$ is a multiple of $m$ and of $n,$ and $l < mn.$ So $l \cdot (x, y) = (0, 0)$ for every element $(x, y),$ and no element has the order $mn.$
+$(\Leftarrow)$ If $\gcd(m, n) = 1,$ then $\operatorname{lcm}(m, n) = mn,$ and by [](#proposition-order-in-a-product) the element $(1, 1)$ has the order $mn.$
 :::
 
 So $\mathbb{Z}/2 \times \mathbb{Z}/3$ is the same as $\mathbb{Z}/6,$ but $\mathbb{Z}/2 \times \mathbb{Z}/2$ is not the same as $\mathbb{Z}/4.$ This is what we saw with the two clocks.
