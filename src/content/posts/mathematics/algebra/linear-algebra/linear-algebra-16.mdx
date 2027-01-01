@@ -1,10 +1,10 @@
 ---
 title: "Linear Algebra - 16"
-subtitle: "Diagonalisation"
+subtitle: "Diagonalization"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-21T00:20:00+02:00
-modDatetime: 2026-12-21T00:21:00+02:00
-description: "Diagonalisable operators: equivalent conditions, the minimal polynomial criterion, diagonalising matrices and computing powers, and simultaneous diagonalisation of commuting operators."
+modDatetime: 2027-01-01T15:23:00+02:00
+description: "With the right axes, a complicated map becomes simple. We find out which maps have such axes, and we use them for high powers, for the Fibonacci numbers and for differential equations."
 tags:
   - mathematics
   - linear-algebra
@@ -12,224 +12,602 @@ featured: false
 draft: false
 ---
 
+import theSameMapWithOtherAxes from "./linear-algebra-16-figures/the-same-map-with-other-axes-moving.svg";
+import theSameMapWithOtherAxesStill from "./linear-algebra-16-figures/the-same-map-with-other-axes.svg";
+import aDetourOverTheAxes from "./linear-algebra-16-figures/a-detour-over-the-axes-moving.svg";
+import aDetourOverTheAxesStill from "./linear-algebra-16-figures/a-detour-over-the-axes.svg";
+import enoughEigenvectorsOrNot from "./linear-algebra-16-figures/enough-eigenvectors-or-not-moving.svg";
+import enoughEigenvectorsOrNotStill from "./linear-algebra-16-figures/enough-eigenvectors-or-not.svg";
+import theFactorsFindTheParts from "./linear-algebra-16-figures/the-factors-find-the-parts-moving.svg";
+import theFactorsFindThePartsStill from "./linear-algebra-16-figures/the-factors-find-the-parts.svg";
+import theSmallPartDisappears from "./linear-algebra-16-figures/the-small-part-disappears-moving.svg";
+import theSmallPartDisappearsStill from "./linear-algebra-16-figures/the-small-part-disappears.svg";
+import twoEquationsThatDoNotMix from "./linear-algebra-16-figures/two-equations-that-do-not-mix-moving.svg";
+import twoEquationsThatDoNotMixStill from "./linear-algebra-16-figures/two-equations-that-do-not-mix.svg";
+import bothOrdersGiveTheSame from "./linear-algebra-16-figures/both-orders-give-the-same-moving.svg";
+import bothOrdersGiveTheSameStill from "./linear-algebra-16-figures/both-orders-give-the-same.svg";
+
 ## Introduction
 
-The simplest possible matrix is a diagonal one. An operator with a diagonal matrix just stretches each basis direction by a scalar, and everything about it is visible at once: eigenvalues, kernel, image, powers, invertibility. In this post we find out exactly which operators have a diagonal matrix. The answer comes in two forms: in terms of eigenspaces, and in terms of the minimal polynomial. We also look at an application, a closed formula for the Fibonacci numbers, and at operators that can be diagonalised simultaneously.
-
-Throughout, $V$ is a finite-dimensional vector space over a field $\mathbb{F}$, with $n = \dim V$, and $T \in \mathcal{L}(V)$.
-
-## Diagonalisable Operators
-
-:::definition{title="Diagonal matrix and diagonalisable operator"}
-A square matrix is **diagonal** if all its entries off the diagonal are $0$. An operator $T$ is **diagonalisable** if its matrix is diagonal with respect to some basis of $V$.
-:::
-
-A matrix is diagonal with respect to $v_1, \dots, v_n$ exactly when $Tv_k = \lambda_k v_k$ for each $k$. So $T$ is diagonalisable if and only if $V$ has a basis of eigenvectors of $T$.
-
-![A grid built on two eigenvectors v1 and v2, and its image under T: the grid is stretched by 2 along v1 and squashed by one half along v2, so each cell keeps its directions](./linear-algebra-16-figures/diagonalisation-grid.svg)
-
-*Figure. A diagonalisable operator, viewed in a basis of eigenvectors $v_1, v_2$. $T$ stretches the $v_1$ direction by $2$ and the $v_2$ direction by $\tfrac12$. The grid of parallelograms built on $v_1, v_2$ is mapped to a grid with the same directions. In this basis, $\mathcal{M}(T) = \begin{pmatrix} 2 & 0 \\ 0 & \tfrac12 \end{pmatrix}$.*
-
-:::example
-Let $T(x, y) = (41x + 7y,\ -20x + 74y)$ on $\mathbb{R}^2$. Its matrix in the standard basis is not very illuminating. But
+Here are two maps of the plane:
 
 $$
-T(1, 4) = (69, 276) = 69\,(1, 4), \qquad T(7, 5) = (322, 230) = 46\,(7, 5),
+\begin{aligned}
+S(x, y) &= (4x, \; y), \\
+T(x, y) &= (3x + 2y, \; x + 2y).
+\end{aligned}
 $$
 
-so with respect to the basis $(1, 4), (7, 5)$, the matrix of $T$ is $\begin{pmatrix} 69 & 0 \\ 0 & 46 \end{pmatrix}$.
+The first one is easy. It makes everything four times as wide, and it does not change the heights. But what does the second one do? In the formula, $x$ and $y$ are mixed, and nobody can see it. So let us draw both maps, but for the second one we choose other axes.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theSameMapWithOtherAxesStill.src} />
+  <img
+    src={theSameMapWithOtherAxes.src}
+    alt="Two grids with a house. On the left the grid is square, and it becomes four times as wide. On the right the grid consists of slanted cells along a green and a brown line, and it also becomes four times as long in the green direction"
+    width="720"
+    height="336"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The maps $S$ and $T,$ each with its own axes.*
+
+It is the *same* picture! On the right, the map also stretches by the factor $4$ in one direction, and it does nothing in the other direction. Only the axes are different. They are the lines through $(2, 1)$ and $(-1, 1),$ and we can check it with numbers:
+
+$$
+\begin{aligned}
+T(2, 1) &= (8, 4) = 4 \cdot (2, 1), \\
+T(-1, 1) &= (-1, 1) = 1 \cdot (-1, 1).
+\end{aligned}
+$$
+
+So $T$ was never complicated. We only looked at it with the wrong axes. To find the right axes means to *diagonalize* the map, and this is the topic of this post.
+
+In this post we do the following:
+
+- We say what it means that a map can be diagonalized, and we do it with matrices.
+- We find out which maps can be diagonalized. First we count eigenvectors, and then we look at the minimal polynomial.
+- We use it for high powers, for the Fibonacci numbers and for differential equations.
+- We ask when two maps can share the same axes.
+
+This is Section 5D and a part of Section 5E of [[Axl24]](#axl24) and Sections 5.1 and 5.2 of [[FIS19]](#fis19). In this post, $V \neq \{0\}$ is a finite-dimensional vector space over a field $\mathbb{F},$ and $T \in \mathcal{L}(V)$ is an operator.
+
+## Nothing But A Diagonal
+
+In the standard basis, the map $S$ has the matrix
+
+$$
+\begin{pmatrix} 4 & 0 \\ 0 & 1 \end{pmatrix}.
+$$
+
+In the basis $(2, 1), (-1, 1),$ the map $T$ has the same matrix. This is the kind of matrix that we want.
+
+:::definition{#definition-diagonalizable title="Diagonal and diagonalizable"}
+A square matrix is called *diagonal* if all entries outside of the diagonal are $0.$ The operator $T$ is called *diagonalizable* if there is a basis of $V$ in which its matrix is diagonal.
 :::
 
-:::examples{title="Non-examples"}
-- The shear $(x, y) \mapsto (x + y, y)$ has only the eigenvalue $1$, and its eigenspace is the $x$-axis. There are not enough eigenvectors to form a basis.
-- The rotation of $\mathbb{R}^2$ by $90^\circ$ has no eigenvectors at all over $\mathbb{R}$. Over $\mathbb{C}$, it is diagonalisable ([](post:linear-algebra-15)).
-- A nonzero operator $N$ with $N^2 = 0$ is never diagonalisable. Its only eigenvalue is $0$, so a diagonal matrix for it would be the zero matrix.
-:::
+We know already from [](post:linear-algebra-13) which bases we need.
 
-## Conditions in Terms of Eigenspaces
-
-Recall from [](post:linear-algebra-13) that $E(\lambda, T) = \ker(T - \lambda I)$, and that the sum of the eigenspaces for distinct eigenvalues is always direct.
-
-:::theorem{title="Conditions for diagonalisability"}
-Let $\lambda_1, \dots, \lambda_m$ be the distinct eigenvalues of $T$. The following are equivalent:
-
-1. $T$ is diagonalisable;
-2. $V$ has a basis consisting of eigenvectors of $T$;
-3. $V = E(\lambda_1, T) \oplus \dots \oplus E(\lambda_m, T)$;
-4. $n = \dim E(\lambda_1, T) + \dots + \dim E(\lambda_m, T)$.
+:::proposition{#proposition-basis-of-eigenvectors title="A basis of eigenvectors"}
+Let $v_1, \ldots, v_n$ be a basis of $V.$ The matrix of $T$ in this basis is diagonal if and only if each $v_k$ is an eigenvector of $T.$ Then the number in the place $k$ of the diagonal is the eigenvalue of $v_k.$
 :::
 
 :::proof
-(1 ⇔ 2) This is the remark before [](#figure-diagonalisation-grid).
-
-(2 ⇒ 3) Every vector is a combination of eigenvectors, so $V$ is the sum of the eigenspaces. The sum is direct by [](post:linear-algebra-13).
-
-(3 ⇒ 4) The dimension of a direct sum is the sum of the dimensions ([](post:linear-algebra-5)).
-
-(4 ⇒ 2) Choose a basis of each $E(\lambda_k, T)$ and put them together. This list has length $n$, and it is linearly independent: the sum of the eigenspaces is direct, so a linear combination equal to $0$ has each eigenspace-part equal to $0$, and then all coefficients vanish. A linearly independent list of length $n$ is a basis ([](post:linear-algebra-5)), and it consists of eigenvectors.
+By [](post:linear-algebra-8#definition-matrix-of-a-linear-map), the column $k$ contains the coordinates of $T(v_k).$ All entries of this column outside of the diagonal are $0$ if and only if $T(v_k) = \lambda_k v_k$ for some $\lambda_k \in \mathbb{F}.$ Then $\lambda_k$ is the entry on the diagonal. Since $v_k \neq 0,$ this means that $v_k$ is an eigenvector with the eigenvalue $\lambda_k.$
 :::
 
-:::corollary{#corollary-enough-distinct-eigenvalues title="Enough distinct eigenvalues"}
-If $T$ has $n = \dim V$ distinct eigenvalues, then $T$ is diagonalisable.
+So *diagonalizable* means that there is a basis of eigenvectors. Let us look at our old friends.
+
+:::example{#example-old-friends title="Who is diagonalizable?"}
+(1) The reflection $(x, y) \mapsto (x, -y)$ and the projection $(x, y) \mapsto (x, 0)$ are diagonalizable. Both axes consist of eigenvectors.
+
+(2) The shear $(x, y) \mapsto (x + y, y)$ is not diagonalizable. All of its eigenvectors lie on the first axis, and one line is not enough for a basis.
+
+(3) The quarter turn $(x, y) \mapsto (-y, x)$ is not diagonalizable over $\mathbb{R},$ because it has no eigenvectors. Over $\mathbb{C}$ it is diagonalizable by [](post:linear-algebra-13#example-rotation-eigenvalues-depend-on-the-field).
 :::
 
-:::proof
-Each of the $n$ eigenspaces has dimension at least $1$, and their dimensions add up to at most $n$. So each has dimension $1$, and condition (4) holds.
-:::
+## Three Steps Instead Of One
 
-For example, an upper-triangular matrix with distinct diagonal entries is diagonalisable. The converse of [](#corollary-enough-distinct-eigenvalues) is false: the identity is diagonal but has only one eigenvalue.
+What does this mean for matrices? A matrix $A \in M_n(\mathbb{F})$ is called diagonalizable if the operator $x \mapsto Ax$ on $\mathbb{F}^n$ is diagonalizable. By [](post:linear-algebra-9#theorem-change-of-basis-for-operators), we can change the basis with a matrix $Q.$ Its columns are the new basis vectors.
 
-## The Minimal Polynomial Criterion
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aDetourOverTheAxesStill.src} />
+  <img
+    src={aDetourOverTheAxes.src}
+    alt="A house stands on two slanted lines. First the two lines are moved onto the axes, then the house is stretched along the first axis, and then the axes are moved back to the two lines"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
 
-For upper-triangular matrices, the minimal polynomial had to split ([](post:linear-algebra-15)). For diagonal ones, it must split *with no repeated factor*.
+*Figure. One map in three steps.*
 
-:::lemma{#lemma-kernel-of-a-product title="Kernel of a product"}
-For $S, T \in \mathcal{L}(V)$,
+In the picture we do not apply the map directly. We take a detour:
 
-$$
-\dim \ker(ST) \leq \dim \ker S + \dim \ker T.
-$$
-:::
+1. The matrix $Q^{-1}$ moves the two special lines onto the axes.
+2. There, the map is only a stretch along the axes. This is the diagonal matrix $D.$
+3. The matrix $Q$ moves the axes back to the two special lines.
 
-:::proof
-Let $K = \ker(ST)$. The restriction $T|_K$ maps $K$ into $\ker S$, since $S(Tv) = 0$ for $v \in K$. Its kernel is contained in $\ker T$. By rank–nullity applied to $T|_K$,
+Together, the three steps are the map that we wanted.
 
-$$
-\dim K = \dim \ker(T|_K) + \dim \operatorname{im}(T|_K) \leq \dim \ker T + \dim \ker S.
-$$
-:::
-
-:::theorem{title="Diagonalisability and the minimal polynomial"}
-$T$ is diagonalisable if and only if its minimal polynomial has the form
-
-$$
-(z - \lambda_1)(z - \lambda_2) \cdots (z - \lambda_m)
-$$
-
-for some *distinct* $\lambda_1, \dots, \lambda_m \in \mathbb{F}$.
-:::
-
-:::proof
-(⇒) Suppose $V$ has a basis of eigenvectors, and let $\lambda_1, \dots, \lambda_m$ be the distinct eigenvalues. Let $q = (z - \lambda_1) \cdots (z - \lambda_m)$. For each basis vector $v$, with eigenvalue $\lambda_k$, the factor $T - \lambda_k I$ kills $v$. The factors commute, so $q(T)v = 0$. Hence $q(T) = 0$, and the minimal polynomial divides $q$. Since every eigenvalue is a root of the minimal polynomial ([](post:linear-algebra-14)), the minimal polynomial is exactly $q$.
-
-(⇐) Suppose the minimal polynomial is $p = (z - \lambda_1) \cdots (z - \lambda_m)$ with distinct $\lambda_k$. These are exactly the eigenvalues of $T$ ([](post:linear-algebra-14)). Since $p(T) = 0$, applying [](#lemma-kernel-of-a-product) $m - 1$ times gives
-
-$$
-n = \dim \ker p(T) \leq \dim \ker(T - \lambda_1 I) + \dots + \dim \ker(T - \lambda_m I) = \sum_{k = 1}^m \dim E(\lambda_k, T).
-$$
-
-The sum of the eigenspaces is direct, so the right-hand side is also at most $n$. So equality holds, and $T$ is diagonalisable by condition (4).
-:::
-
-This criterion is very useful, because it can often be checked without finding any eigenvectors.
-
-:::examples{#examples-diagonalisable-operators}
-- **Projections.** If $P^2 = P$, the minimal polynomial divides $z(z - 1)$, which has distinct roots. So every projection is diagonalisable, with eigenvalues among $0, 1$.
-- **Involutions.** If $T^2 = I$ and $2 \neq 0$ in $\mathbb{F}$, the minimal polynomial divides $z^2 - 1 = (z - 1)(z + 1)$, which has distinct roots since $1 \neq -1$. So $T$ is diagonalisable. Over $\mathbb{F}_2$ this fails: $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ satisfies $T^2 = I$ but is not diagonalisable.
-- **Finite fields.** Over $\mathbb{F}_p$, if $T^p = T$, then $T$ is diagonalisable. Indeed, every $a \in \mathbb{F}_p$ satisfies $a^p = a$ (Fermat's little theorem), so $z^p - z = \prod_{a \in \mathbb{F}_p} (z - a)$, with distinct roots.
-- **Over $\mathbb{C}$.** If $T^k = I$ for some $k \geq 1$, then $T$ is diagonalisable, since $z^k - 1$ has $k$ distinct roots in $\mathbb{C}$ (the $k$-th roots of unity).
-- **Nilpotent operators.** If $N^k = 0$ and $N \neq 0$, the minimal polynomial is a power $z^j$ with $j \geq 2$, so $N$ is not diagonalisable.
-:::
-
-:::corollary{#corollary-restrictions-of-diagonalisable-operators title="Restrictions of diagonalisable operators"}
-If $T$ is diagonalisable and $U$ is invariant under $T$, then $T|_U$ is diagonalisable.
-:::
-
-:::proof
-The minimal polynomial of $T|_U$ divides that of $T$ ([](post:linear-algebra-14)), so it is also a product of distinct linear factors.
-:::
-
-This corollary is not obvious from the eigenvector point of view: a basis of eigenvectors of $V$ need not contain a basis of $U$.
-
-## Diagonalising Matrices
-
-For a matrix $A \in M_n(\mathbb{F})$, "diagonalisable" means that the operator $x \mapsto Ax$ is diagonalisable. In matrix language ([](post:linear-algebra-9)), this says $A$ is similar to a diagonal matrix.
-
-:::proposition{title="Diagonalising a matrix"}
-$A \in M_n(\mathbb{F})$ is diagonalisable if and only if there is an invertible $Q$ and a diagonal $D$ with
+:::proposition{#proposition-diagonalizing-a-matrix title="Diagonalizing a matrix"}
+A matrix $A \in M_n(\mathbb{F})$ is diagonalizable if and only if there are an invertible matrix $Q$ and a diagonal matrix $D$ with
 
 $$
 A = Q D Q^{-1}.
 $$
 
-In that case, the columns of $Q$ are eigenvectors of $A$, and the diagonal entries of $D$ are the corresponding eigenvalues.
+In this case, the columns of $Q$ are a basis of eigenvectors of $A,$ and the numbers on the diagonal of $D$ are their eigenvalues, in the same order.
 :::
 
 :::proof
-If $v_1, \dots, v_n$ is a basis of eigenvectors with $Av_k = \lambda_k v_k$, let $Q$ have columns $v_1, \dots, v_n$ and let $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$. Then $Q$ is the change-of-basis matrix from the eigenbasis to the standard basis, so $Q^{-1}AQ = D$ by [](post:linear-algebra-9). Conversely, if $AQ = QD$, comparing columns gives $Av_k = \lambda_k v_k$ for the columns $v_k$ of $Q$, which form a basis since $Q$ is invertible.
+Let $Q$ be a matrix with the columns $v_1, \ldots, v_n,$ and let $D$ be diagonal with the numbers $\lambda_1, \ldots, \lambda_n.$ By [](post:linear-algebra-8#proposition-columns-and-rows), the column $k$ of $AQ$ is $Av_k,$ and the column $k$ of $QD$ is $\lambda_k v_k.$ So
+
+$$
+AQ = QD \quad \text{means} \quad Av_k = \lambda_k v_k
+$$
+
+for all $k.$
+
+$(\Rightarrow)$ Let $A$ be diagonalizable. We take a basis $v_1, \ldots, v_n$ of eigenvectors with the eigenvalues $\lambda_1, \ldots, \lambda_n.$ Then $AQ = QD.$ By [](post:linear-algebra-9#theorem-invertible-matrices), $Q$ is invertible, and so $A = QDQ^{-1}.$
+
+$(\Leftarrow)$ Let $A = QDQ^{-1}.$ Then $AQ = QD,$ and so $Av_k = \lambda_k v_k$ for all $k.$ Since $Q$ is invertible, its columns form a basis by the same theorem. So they are a basis of eigenvectors.
 :::
 
-The main practical benefit is that powers become easy:
+So we have a recipe:
+
+1. Find the eigenvalues.
+2. For each eigenvalue, find a basis of the eigenspace with [](post:linear-algebra-12).
+3. Put all these vectors into the columns of $Q.$ If there are $n$ of them, then we are done. If there are fewer, then $A$ is not diagonalizable.
+
+(Why is the list in the third step always linearly independent? We will see this in a moment.)
+
+:::example{#example-two-by-two title="The map from the introduction"}
+Let
 
 $$
-A^k = (QDQ^{-1})(QDQ^{-1}) \cdots (QDQ^{-1}) = Q D^k Q^{-1}, \qquad D^k = \operatorname{diag}(\lambda_1^k, \dots, \lambda_n^k).
+A = \begin{pmatrix} 3 & 2 \\ 1 & 2 \end{pmatrix}.
 $$
 
-More generally, $p(A) = Q\,p(D)\,Q^{-1}$ for any polynomial $p$.
-
-## Application: The Fibonacci Numbers
-
-The Fibonacci numbers are defined by $F_0 = 0$, $F_1 = 1$ and $F_{k + 2} = F_{k + 1} + F_k$. The recurrence says
+By [](post:linear-algebra-13#proposition-eigenvalues-two-by-two), the eigenvalues are the solutions of $\lambda^2 - 5\lambda + 4 = (\lambda - 4)(\lambda - 1) = 0.$ For $\lambda = 4,$ the equation $(A - 4I)x = 0$ says $-x + 2y = 0,$ and we take $(2, 1).$ For $\lambda = 1,$ it says $2x + 2y = 0,$ and we take $(-1, 1).$ So
 
 $$
-\begin{pmatrix} F_{k + 1} \\ F_k \end{pmatrix} = A \begin{pmatrix} F_k \\ F_{k - 1} \end{pmatrix}, \qquad A = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix},
+\begin{gathered}
+Q = \begin{pmatrix} 2 & -1 \\ 1 & 1 \end{pmatrix}, \quad
+D = \begin{pmatrix} 4 & 0 \\ 0 & 1 \end{pmatrix}, \\
+Q^{-1} = \frac{1}{3} \begin{pmatrix} 1 & 1 \\ -1 & 2 \end{pmatrix}.
+\end{gathered}
 $$
+:::
 
-so $\begin{pmatrix} F_{k + 1} \\ F_k \end{pmatrix} = A^k \begin{pmatrix} 1 \\ 0 \end{pmatrix}$.
+There are many correct answers. We could exchange the two columns of $Q$ if we also exchange the two numbers in $D.$ And we could replace $(2, 1)$ by any multiple, except for $0.$
 
-Let's diagonalise $A$ over $\mathbb{R}$. If $A(x, y) = \lambda(x, y)$ with $(x, y) \neq 0$, the second row says $x = \lambda y$ (so $y \neq 0$), and then the first row says $\lambda y + y = \lambda^2 y$. So the eigenvalues are the roots of $\lambda^2 = \lambda + 1$:
-
-$$
-\varphi = \frac{1 + \sqrt5}{2}, \qquad \psi = \frac{1 - \sqrt5}{2},
-$$
-
-with eigenvectors $(\varphi, 1)$ and $(\psi, 1)$. They are distinct, so $A$ is diagonalisable. Since $\varphi - \psi = \sqrt5$,
-
-$$
-\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \frac{1}{\sqrt5} \left( \begin{pmatrix} \varphi \\ 1 \end{pmatrix} - \begin{pmatrix} \psi \\ 1 \end{pmatrix} \right),
-$$
-
-and therefore
+:::example{#example-three-by-three title="An example with three rows"}
+Let
 
 $$
-A^k \begin{pmatrix} 1 \\ 0 \end{pmatrix} = \frac{1}{\sqrt5} \left( \varphi^k \begin{pmatrix} \varphi \\ 1 \end{pmatrix} - \psi^k \begin{pmatrix} \psi \\ 1 \end{pmatrix} \right).
+A = \begin{pmatrix} 3 & 1 & 1 \\ 1 & 3 & 1 \\ 1 & 1 & 3 \end{pmatrix}.
 $$
 
-Reading off the second coordinate gives **Binet's formula**:
+If we subtract $2I,$ then all entries become $1.$ So $(A - 2I)x = 0$ is only *one* equation, $x_1 + x_2 + x_3 = 0.$ Its solutions form a plane with the basis $(1, -1, 0), (0, 1, -1).$ Hence $2$ is an eigenvalue, and its eigenspace has dimension $2.$
+
+The sum of each row is $5,$ and so $A(1, 1, 1) = 5 \cdot (1, 1, 1).$ This gives us a third eigenvector, and we have
 
 $$
-F_k = \frac{\varphi^k - \psi^k}{\sqrt5}.
+\begin{gathered}
+Q = \begin{pmatrix} 1 & 0 & 1 \\ -1 & 1 & 1 \\ 0 & -1 & 1 \end{pmatrix}, \\
+D = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 5 \end{pmatrix}.
+\end{gathered}
 $$
 
-Since $|\psi| < 1$, the term $\psi^k$ tends to $0$, so $F_k$ is the integer closest to $\varphi^k / \sqrt5$. The same method solves any linear recurrence with constant coefficients whose associated matrix is diagonalisable (Exercise 7).
+So the map stretches by $5$ in the direction of $(1, 1, 1),$ and by $2$ in the plane.
+:::
 
-## Simultaneous Diagonalisation
+## Are There Enough Of Them?
 
-Two diagonal matrices always commute. So if $S$ and $T$ are diagonal with respect to the same basis, they commute. The converse also holds for diagonalisable operators.
+When does a map have enough eigenvectors? We only have to count. Here are the eigenspaces of two maps of space.
 
-:::theorem{title="Simultaneous diagonalisation"}
-Let $S, T \in \mathcal{L}(V)$ be diagonalisable. Then there is a basis of $V$ with respect to which both $S$ and $T$ have diagonal matrices if and only if $ST = TS$.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={enoughEigenvectorsOrNotStill.src} />
+  <img
+    src={enoughEigenvectorsOrNot.src}
+    alt="On the left a green plane and a brown line in space. A moving golden arrow is always the sum of an arrow in the plane and an arrow on the line. On the right there are only two lines, and a golden arrow points out of the plane that they span"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Enough eigenvectors, and not enough eigenvectors.*
+
+On the left, one eigenspace is a plane and the other one is a line. Together they have $2 + 1 = 3$ dimensions, and every vector is a sum of eigenvectors. This is the map from the last example. On the right, there are only two lines. They give us $1 + 1 = 2$ dimensions, and the golden vector can never be reached.
+
+:::theorem{#theorem-conditions-for-diagonalizability title="Counting dimensions"}
+Let $\lambda_1, \ldots, \lambda_m$ be all the different eigenvalues of $T.$ Then the following are equivalent:
+
+1. $T$ is diagonalizable.
+2. $V = E(\lambda_1, T) \oplus \ldots \oplus E(\lambda_m, T).$
+3. $\dim V = \dim E(\lambda_1, T) + \ldots + \dim E(\lambda_m, T).$
 :::
 
 :::proof
-(⇒) Diagonal matrices commute, and $\mathcal{M}(ST) = \mathcal{M}(S)\mathcal{M}(T)$.
+By [](post:linear-algebra-13#corollary-sum-of-eigenspaces), the sum of the eigenspaces is always direct. Let $W$ be this sum. By [](post:linear-algebra-5#proposition-dimension-of-a-direct-sum), $\dim W$ is the sum of the dimensions of the eigenspaces.
 
-(⇐) Since $S$ is diagonalisable, $V = E(\lambda_1, S) \oplus \dots \oplus E(\lambda_m, S)$. Each $E(\lambda_k, S)$ is invariant under $T$: if $Sv = \lambda_k v$, then $S(Tv) = T(Sv) = \lambda_k Tv$. By the [corollary on restrictions](#corollary-restrictions-of-diagonalisable-operators), $T|_{E(\lambda_k, S)}$ is diagonalisable, so each $E(\lambda_k, S)$ has a basis of eigenvectors of $T$. These vectors are also eigenvectors of $S$, since they lie in an eigenspace of $S$. Putting these bases together gives a basis of $V$ consisting of common eigenvectors of $S$ and $T$.
+(1) $\Rightarrow$ (2). Let $v_1, \ldots, v_n$ be a basis of eigenvectors. Each $v_k$ lies in one of the eigenspaces, and so it lies in $W.$ Hence $W = V.$
+
+(2) $\Rightarrow$ (3). This is clear, because $W = V.$
+
+(3) $\Rightarrow$ (1). We choose a basis of each eigenspace and put them together into one long list. This list spans $W,$ and its length is $\dim W = \dim V.$ By [](post:linear-algebra-5#proposition-dimension-of-a-subspace), $W = V.$ So the list spans $V$ and has the right length, and it is a basis by [](post:linear-algebra-5#proposition-right-length). All its vectors are eigenvectors.
 :::
 
-## What's Next
+The proof also answers the question from the recipe. The long list spans $W$ and has the length $\dim W.$ So it is always linearly independent.
 
-This finishes the chapter on eigenvalues. In Part 17 we start studying **inner product spaces**, where vectors have lengths and angles. This extra structure will lead to the spectral theorem in Part 21, which says that certain operators are always diagonalisable, and moreover with respect to an *orthonormal* basis.
+If there are as many different eigenvalues as possible, then we do not have to count at all.
+
+:::corollary{#corollary-enough-distinct-eigenvalues title="Enough different eigenvalues"}
+If $T$ has $\dim V$ different eigenvalues, then $T$ is diagonalizable.
+:::
+
+:::proof
+By [](post:linear-algebra-13#corollary-number-of-eigenvalues), $V$ has a basis of eigenvectors.
+:::
+
+For example, an upper-triangular matrix with different numbers on the diagonal is diagonalizable, because we know from [](post:linear-algebra-15#theorem-eigenvalues-on-the-diagonal) that these numbers are its eigenvalues.
+
+But be careful with the other direction. In [](#example-three-by-three) there are only two different eigenvalues in a space of dimension $3,$ and the map is still diagonalizable. So if a number appears twice, then we have to look more closely.
+
+:::example{#example-one-dimension-is-missing title="One dimension is missing"}
+Let
+
+$$
+A = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 5 \end{pmatrix}.
+$$
+
+The eigenvalues are $2$ and $5,$ as in [](#example-three-by-three). The equation $(A - 2I)x = 0$ says $x_2 = 0$ and $3x_3 = 0.$ So the eigenspace for $2$ is only the line through $e_1.$ The equation $(A - 5I)x = 0$ gives the line through $e_3.$ Since $1 + 1 < 3,$ this matrix is not diagonalizable. It is the right-hand side of the picture.
+:::
+
+## The Factors Find The Parts
+
+To count dimensions, we need all the eigenspaces. There is another test, and it only needs the minimal polynomial.
+
+Let us take our map $T(x, y) = (3x + 2y, \, x + 2y)$ again. Its minimal polynomial is $(z - 4)(z - 1).$ We know from [](post:linear-algebra-14) that each factor wipes out one direction. But now we look at what *remains*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theFactorsFindThePartsStill.src} />
+  <img
+    src={theFactorsFindTheParts.src}
+    alt="A golden arrow v is the sum of a green part and a brown part. The factor T minus I removes the brown part and makes the green part three times as long. The factor T minus 4I removes the green part and turns the brown part around"
+    width="720"
+    height="350"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Each factor leaves one of the two parts.*
+
+The factor $T - I$ wipes out the brown part, and it multiplies the green part by $4 - 1 = 3.$ The factor $T - 4I$ wipes out the green part, and it multiplies the brown part by $1 - 4 = -3.$ So if we divide by these numbers, then we get exactly the two parts of $v.$ In other words,
+
+$$
+v = \underbrace{\frac{1}{3}(T - I)(v)}_{\text{green}} + \underbrace{\frac{1}{-3}(T - 4I)(v)}_{\text{brown}}.
+$$
+
+Read this equation once more. It is true for every $v$ because $(T - I) - (T - 4I) = 3I.$ And the first part is an eigenvector for $4$ (or $0$), because $(T - 4I)(T - I) = 0.$ In the same way, the second part is an eigenvector for $1$ (or $0$). So the equation $(T - 4I)(T - I) = 0$ *alone* tells us that every vector is a sum of eigenvectors. We only had to divide by $4 - 1,$ and this is possible because the two numbers are different.
+
+The same works with more factors.
+
+:::theorem{#theorem-diagonalizability-and-the-minimal-polynomial title="The test with the minimal polynomial"}
+The operator $T$ is diagonalizable if and only if its minimal polynomial is
+
+$$
+(z - \lambda_1)(z - \lambda_2) \cdots (z - \lambda_m)
+$$
+
+with *different* numbers $\lambda_1, \ldots, \lambda_m \in \mathbb{F}.$
+:::
+
+:::proof
+$(\Rightarrow)$ Let $v_1, \ldots, v_n$ be a basis of eigenvectors, and let $\lambda_1, \ldots, \lambda_m$ be all the different eigenvalues of $T.$ Let $q(z) = (z - \lambda_1) \cdots (z - \lambda_m).$ For each $v_k$ there is a factor with $(T - \lambda_j I)(v_k) = 0.$ By [](post:linear-algebra-14#proposition-factors), we can exchange the factors and apply this one first. So $q(T)(v_k) = 0$ for all $k,$ and hence $q(T) = 0.$ By [](post:linear-algebra-14#proposition-polynomials-that-kill-t), $q$ is a multiple of the minimal polynomial $p.$ By [](post:linear-algebra-14#theorem-eigenvalues-and-the-minimal-polynomial), $\lambda_1, \ldots, \lambda_m$ are zeros of $p,$ and so $p$ has at least the degree $m$ by [](post:linear-algebra-7#proposition-number-of-zeros). Since $p$ and $q$ are monic, $p = q.$
+
+$(\Leftarrow)$ Let $p(z) = (z - \lambda_1) \cdots (z - \lambda_m)$ be the minimal polynomial, with different $\lambda_j.$ For each $j$ let $L_j$ be the product of all factors
+
+$$
+\frac{z - \lambda_i}{\lambda_j - \lambda_i}, \qquad i \neq j.
+$$
+
+By [](post:linear-algebra-4#proposition-interpolation), $L_1, \ldots, L_m$ is a basis of $\mathcal{P}_{m-1}(\mathbb{F}),$ and the coordinates of a polynomial are its values at $\lambda_1, \ldots, \lambda_m.$ The constant polynomial $1$ has the value $1$ everywhere, and so
+
+$$
+1 = L_1 + \ldots + L_m.
+$$
+
+We put in $T$ and apply both sides to a vector $v \in V.$ Then
+
+$$
+v = L_1(T)(v) + \ldots + L_m(T)(v).
+$$
+
+The polynomial $(z - \lambda_j) L_j(z)$ is a multiple of $p,$ because it contains all the factors of $p.$ So $(T - \lambda_j I)\big(L_j(T)(v)\big) = 0,$ and $L_j(T)(v)$ lies in $E(\lambda_j, T).$ Hence every $v \in V$ is a sum of vectors in the eigenspaces. By [](post:linear-algebra-14#theorem-eigenvalues-and-the-minimal-polynomial), $\lambda_1, \ldots, \lambda_m$ are all the eigenvalues of $T,$ and their eigenspaces form a direct sum by [](post:linear-algebra-13#corollary-sum-of-eigenspaces). So $T$ is diagonalizable by [](#theorem-conditions-for-diagonalizability).
+:::
+
+Compare this with [](post:linear-algebra-15#theorem-existence-of-an-upper-triangular-matrix). For an upper-triangular matrix, the minimal polynomial has to split into factors $z - \lambda.$ For a diagonal matrix, no factor may appear twice. This is the whole difference!
+
+And often we can use the test without any calculation.
+
+:::example{#example-use-the-test title="No calculation needed"}
+(1) *Projections.* If $P^2 = P,$ then $z^2 - z = z(z - 1)$ is a multiple of the minimal polynomial. So the minimal polynomial is $z,$ $z - 1$ or $z(z - 1),$ and no factor appears twice. Every projection is diagonalizable, with the numbers $1$ and $0$ on the diagonal.
+
+(2) *Twice is nothing.* Let $T^2 = I,$ as for a reflection, and let $2 \neq 0$ in $\mathbb{F}.$ Then $z^2 - 1 = (z - 1)(z + 1)$ is a multiple of the minimal polynomial, and $1 \neq -1.$ So $T$ is diagonalizable.
+
+(3) *The four chairs.* The map from [](post:linear-algebra-14#example-four-chairs) has the minimal polynomial $z^4 - 1.$ Over $\mathbb{C}$ it is $(z - 1)(z + 1)(z - i)(z + i),$ and so the map is diagonalizable. Over $\mathbb{R}$ it is not, because $z^2 + 1$ does not split.
+
+(4) *A factor that appears twice.* The shear has the minimal polynomial $(z - 1)^2,$ and the map $(x, y) \mapsto (x - y, \, x + 3y)$ from [](post:linear-algebra-15) has $(z - 2)^2.$ So neither of them is diagonalizable, and complex numbers do not help here.
+:::
+
+Here is a consequence that is difficult to see without the test.
+
+:::corollary{#corollary-restrictions title="Smaller spaces"}
+Let $T$ be diagonalizable, and let $U \neq \{0\}$ be a subspace that is invariant under $T.$ Then $T|_U$ is also diagonalizable.
+:::
+
+:::proof
+By [](post:linear-algebra-14#proposition-restrictions), the minimal polynomial of $T$ is a multiple of the minimal polynomial $r$ of $T|_U.$ The minimal polynomial of $T$ is a product of different factors $z - \lambda_j.$ As in the proof of [](post:linear-algebra-15#theorem-existence-of-an-upper-triangular-matrix), $r$ is a product of some of these factors. So they are different, and we can use [](#theorem-diagonalizability-and-the-minimal-polynomial) for $T|_U.$
+:::
+
+## High Powers
+
+Now we come to the rewards. The first one is well known from [](post:linear-algebra-9#example-powers). In the product
+
+$$
+A^n = Q D Q^{-1} \, Q D Q^{-1} \cdots Q D Q^{-1}
+$$
+
+all the pairs $Q^{-1} Q$ in the middle disappear. So
+
+$$
+A^n = Q D^n Q^{-1},
+$$
+
+and for $D^n$ we only take the powers of the numbers on the diagonal. We go to the axes once, we do all the work there, and we come back once.
+
+:::example{#example-powers title="A formula for all powers"}
+For the matrix $A$ from [](#example-two-by-two) we get
+
+$$
+\begin{gathered}
+A^n = Q \begin{pmatrix} 4^n & 0 \\ 0 & 1 \end{pmatrix} Q^{-1} \\
+= \frac{1}{3}
+\begin{pmatrix} 2 \cdot 4^n + 1 & 2 \cdot 4^n - 2 \\ 4^n - 1 & 4^n + 2 \end{pmatrix}.
+\end{gathered}
+$$
+
+For $n = 1$ this is $A,$ as it should be.
+:::
+
+Let us also keep the promise from [](post:linear-algebra-0) and look at the Fibonacci numbers once more.
+
+:::example{#example-fibonacci title="The Fibonacci numbers"}
+Let $F_0 = 0,$ $F_1 = 1$ and $F_{n+2} = F_{n+1} + F_n.$ The map $T(x, y) = (y, \, x + y)$ sends the pair $(F_n, F_{n+1})$ to the next pair $(F_{n+1}, F_{n+2}).$ So $(F_n, F_{n+1}) = T^n(0, 1).$
+
+Its eigenvalues are the solutions of $\lambda^2 - \lambda - 1 = 0,$ namely
+
+$$
+\varphi = \frac{1 + \sqrt{5}}{2}, \qquad \psi = \frac{1 - \sqrt{5}}{2},
+$$
+
+with the eigenvectors $(1, \varphi)$ and $(1, \psi).$ They are different, and so $T$ is diagonalizable. Since $\varphi - \psi = \sqrt{5},$ we can split the first pair into
+
+$$
+(0, 1) = \frac{1}{\sqrt{5}} (1, \varphi) - \frac{1}{\sqrt{5}} (1, \psi).
+$$
+
+After $n$ steps, the first part is multiplied by $\varphi^n$ and the second part by $\psi^n.$ The first coordinate says
+
+$$
+F_n = \frac{\varphi^n - \psi^n}{\sqrt{5}}.
+$$
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theSmallPartDisappearsStill.src} />
+  <img
+    src={theSmallPartDisappears.src}
+    alt="The points (0, 1), (1, 1), (1, 2), (2, 3) and (3, 5) next to a golden line. Each point is the sum of a green arrow on the line and a small brown arrow. The green arrow grows, and the brown arrow changes its side and becomes smaller"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The two parts of $(F_n, F_{n+1}).$*
+
+The green part lies on the golden line, and it grows. The brown part is multiplied by $\psi = -0.618\ldots$ in each step. So it changes its side every time, and it becomes smaller and smaller. In fact, $\frac{1}{\sqrt{5}} \lvert \psi \rvert^n$ is always smaller than $\frac{1}{2}.$ So we can forget the brown part completely: $F_n$ is the integer that is nearest to $\frac{1}{\sqrt{5}} \varphi^n.$ For $n = 10,$ a calculator gives $55.003\ldots,$ and indeed $F_{10} = 55.$
+
+## Two Equations That Do Not Mix
+
+The second reward comes from analysis. We look for two differentiable functions $f, g \colon \mathbb{R} \to \mathbb{R}$ with
+
+$$
+\begin{aligned}
+f' &= 3f + 2g, \\
+g' &= f + 2g.
+\end{aligned}
+$$
+
+This is difficult, because the two functions are mixed. To find $f,$ we need $g,$ and to find $g,$ we need $f.$ A single equation like $u' = 4u$ would be easy.
+
+But we know this mixture! On the right-hand side there is our map $T(x, y) = (3x + 2y, \, x + 2y),$ and we know axes in which nothing is mixed.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoEquationsThatDoNotMixStill.src} />
+  <img
+    src={twoEquationsThatDoNotMix.src}
+    alt="Many golden points move away from the origin on curved ways. A green line and a brown line go through the origin, and all curves bend from the brown direction to the green direction"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The solutions of $f^{\prime} = 3f + 2g,$ $g^{\prime} = f + 2g.$*
+
+We think of $(f(t), g(t))$ as a point that moves in the plane. In the picture, many such points move at the same time. Most of their ways are curved. But a point on one of the two special lines goes straight ahead and never leaves its line.
+
+:::example{#example-differential-equations title="A system of differential equations"}
+We write the point $(f, g)$ in the basis of eigenvectors:
+
+$$
+(f, g) = u \cdot (2, 1) + w \cdot (-1, 1).
+$$
+
+So $f = 2u - w$ and $g = u + w,$ or the other way round, $u = \frac{1}{3}(f + g)$ and $w = \frac{1}{3}(2g - f).$ Now we calculate the derivatives:
+
+$$
+\begin{aligned}
+u' &= \tfrac{1}{3}(f' + g') = \tfrac{1}{3}(4f + 4g) = 4u, \\
+w' &= \tfrac{1}{3}(2g' - f') = \tfrac{1}{3}(2g - f) = w.
+\end{aligned}
+$$
+
+The two equations do not mix any more, and on the right-hand side we see the two eigenvalues. Each of them has the solutions that we know from school,
+
+$$
+u(t) = a e^{4t}, \qquad w(t) = b e^{t}
+$$
+
+with $a, b \in \mathbb{R}.$ (There are no others. If $u' = 4u,$ then the derivative of $u(t) e^{-4t}$ is $0,$ and so this function is constant. The same works for $w.$) Hence all solutions of our system are
+
+$$
+\begin{aligned}
+f(t) &= 2a e^{4t} - b e^{t}, \\
+g(t) &= a e^{4t} + b e^{t}.
+\end{aligned}
+$$
+:::
+
+In this way one can solve such systems with a hundred functions, as long as the matrix is diagonalizable.
+
+## Two Maps With The Same Axes
+
+At the end we look at two maps at the same time. Suppose that there is *one* basis in which both $S$ and $T$ are diagonal. Then both of them only stretch along the same axes.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={bothOrdersGiveTheSameStill.src} />
+  <img
+    src={bothOrdersGiveTheSame.src}
+    alt="Two copies of a house on the same two slanted lines. The left one is stretched in the green direction and then in the brown direction, the right one in the other order. In the end they look the same"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. With common axes, the order does not matter.*
+
+The map $S$ stretches in the green direction, and the map $T$ stretches in the brown direction. It does not matter which one comes first. So $ST = TS.$ For most maps this is wrong, as we saw in [](post:linear-algebra-6). Is it also true the other way round?
+
+:::theorem{#theorem-simultaneous-diagonalization title="A common basis of eigenvectors"}
+Let $S, T \in \mathcal{L}(V)$ be diagonalizable. There is a basis of $V$ in which both matrices are diagonal if and only if $ST = TS.$
+:::
+
+:::proof
+$(\Rightarrow)$ Let $v_1, \ldots, v_n$ be such a basis, with $S(v_k) = \mu_k v_k$ and $T(v_k) = \lambda_k v_k.$ Then $ST(v_k) = \mu_k \lambda_k v_k = TS(v_k)$ for all $k.$ So $ST = TS$ by [](post:linear-algebra-6#theorem-linear-maps-are-determined-by-a-basis).
+
+$(\Leftarrow)$ Let $ST = TS,$ and let $\mu_1, \ldots, \mu_m$ be all the different eigenvalues of $S.$ By [](#theorem-conditions-for-diagonalizability),
+
+$$
+V = E(\mu_1, S) \oplus \ldots \oplus E(\mu_m, S).
+$$
+
+*Each of these eigenspaces is invariant under $T.$* If $S(v) = \mu_j v,$ then $S(T(v)) = T(S(v)) = \mu_j T(v),$ and so $T(v) \in E(\mu_j, S).$
+
+*We choose the basis.* By [](#corollary-restrictions), the restriction of $T$ to $E(\mu_j, S)$ is diagonalizable. So $E(\mu_j, S)$ has a basis of eigenvectors of $T.$ These vectors are also eigenvectors of $S,$ because they lie in $E(\mu_j, S).$ We do this for each $j$ and put all the bases together. This list spans $V,$ and its length is $\dim V$ by [](post:linear-algebra-5#proposition-dimension-of-a-direct-sum). So it is a basis of $V$ by [](post:linear-algebra-5#proposition-right-length), and all its vectors are eigenvectors of both maps.
+:::
+
+In quantum mechanics, this theorem has a famous meaning. There, quantities such as the position and the momentum of a particle are described by operators. Two quantities can be measured exactly at the same time only if their operators can be exchanged.
+
+## Summary
+
+- An operator is diagonalizable if there is a basis in which its matrix is diagonal. This is the same as a basis of eigenvectors.
+- For a matrix this means $A = QDQ^{-1}.$ The columns of $Q$ are eigenvectors, and the eigenvalues stand on the diagonal of $D.$
+- $T$ is diagonalizable if and only if the dimensions of its eigenspaces add up to $\dim V.$ If there are $\dim V$ different eigenvalues, then this is always so.
+- $T$ is diagonalizable if and only if its minimal polynomial is a product of *different* factors $z - \lambda.$
+- Then $A^n = QD^nQ^{-1},$ and systems of differential equations fall apart into single equations.
+- Two diagonalizable operators have a common basis of eigenvectors if and only if $ST = TS.$
+
+## Outlook
+
+This is the end of the third chapter. It began with the question of how to cut a map into lines, and now we know exactly when this is possible.
+
+But look at [](#example-three-by-three) once more. There, the line through $(1, 1, 1)$ stands *at a right angle* to the plane $x_1 + x_2 + x_3 = 0.$ Is this an accident? The matrix is symmetric, and we will see that this is the reason. But until now, we cannot even say what a right angle is, because the eight rules do not speak about angles. So in the fourth chapter we give our spaces something new, and we begin to measure lengths and angles.
 
 ## Exercises
 
-1. Diagonalise $A = \begin{pmatrix} 4 & -2 \\ 1 & 1 \end{pmatrix}$: find $Q$ and $D$ with $A = QDQ^{-1}$, and a formula for $A^k$.
-2. For which $a \in \mathbb{F}$ is $\begin{pmatrix} 1 & a \\ 0 & 1 \end{pmatrix}$ diagonalisable? For which $a, b$ is $\begin{pmatrix} a & 1 \\ 0 & b \end{pmatrix}$ diagonalisable?
-3. Suppose $T$ is diagonalisable and $U$ is invariant under $T$. Show that the quotient operator $T/U$ is diagonalisable.
-4. Show that $T$ is diagonalisable if and only if the dual map $T'$ is.
-5. Suppose $\mathbb{F} = \mathbb{C}$. Show that $T$ is diagonalisable if and only if $V = \ker(T - \lambda I) \oplus \operatorname{im}(T - \lambda I)$ for every $\lambda \in \mathbb{C}$.
-6. Suppose $T$ has $n$ distinct eigenvalues and $ST = TS$. Show that $S$ is diagonalisable, and in fact that $S$ is a polynomial in $T$.
-7. Solve the recurrence $a_{k + 2} = a_{k + 1} + 2a_k$, $a_0 = 0$, $a_1 = 1$, by diagonalising a $2 \times 2$ matrix.
-8. Is differentiation diagonalisable on $\operatorname{span}(e^x, e^{2x}, e^{3x})$? On $\operatorname{span}(e^x, xe^x)$?
-9. Suppose $T$ is diagonalisable. Show that the trace of $T$ ([](post:linear-algebra-9)) equals $\sum_k (\dim E(\lambda_k, T))\,\lambda_k$.
-10. Show that over $\mathbb{F}_2$, the operator $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ satisfies $T^2 = I$ but is not diagonalisable. Why doesn't this contradict the [example on involutions](#examples-diagonalisable-operators)?
+:::exercise
+Let
+
+$$
+A = \begin{pmatrix} 4 & -2 \\ 1 & 1 \end{pmatrix}.
+$$
+
+Find an invertible matrix $Q$ and a diagonal matrix $D$ with $A = QDQ^{-1}.$ Then find a formula for $A^n.$
+:::
+
+:::exercise
+Which of these matrices are diagonalizable?
+
+$$
+\begin{gathered}
+\begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix}, \quad
+\begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix}
+\end{gathered}
+$$
+:::
+
+:::exercise
+For which $a, b \in \mathbb{F}$ is the matrix $\begin{pmatrix} a & 1 \\ 0 & b \end{pmatrix}$ diagonalizable?
+:::
+
+:::exercise
+Let $s_0 = 0,$ $s_1 = 1$ and $s_{n+2} = s_{n+1} + 2s_n$ for all $n \geq 0.$ Find a formula for $s_n$ as in [](#example-fibonacci).
+:::
+
+:::exercise
+Find all differentiable functions $f, g \colon \mathbb{R} \to \mathbb{R}$ with $f' = g$ and $g' = f.$ Which of them satisfy $f(0) = 1$ and $g(0) = 0?$
+:::
+
+:::exercise
+Find four different matrices $B$ with
+
+$$
+B^2 = \begin{pmatrix} 3 & 2 \\ 1 & 2 \end{pmatrix}.
+$$
+
+(*Hint:* what is $B$ in the basis of eigenvectors?)
+:::
+
+:::exercise
+Is the derivative $D$ diagonalizable on $\mathcal{P}_m(\mathbb{R})$ for $m \geq 1?$ Is it diagonalizable on the span of $e^x, e^{2x}, e^{3x}?$ And on the span of $e^x, xe^x?$
+:::
+
+:::exercise
+Let $\mathbb{F} = \mathbb{F}_2$ and $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}.$ Show that $A^2 = I,$ but that $A$ is not diagonalizable. Where does the argument in part (2) of [](#example-use-the-test) fail?
+:::
+
+:::exercise
+Let $P$ be a projection on a finite-dimensional real vector space. Show that the trace of $P$ is the dimension of its image.
+:::
+
+:::exercise
+Let $T$ be diagonalizable. Show that the dual map $T'$ from [](post:linear-algebra-11) is diagonalizable. If $T$ is invertible, show that $T^{-1}$ is diagonalizable as well.
+:::
+
+:::exercise
+Let $T$ have $\dim V$ different eigenvalues, and let $S \in \mathcal{L}(V)$ with $ST = TS.$ Show that $S$ is diagonalizable. Then show that $S = p(T)$ for some polynomial $p.$ (*Hint:* for the second part, use [](post:linear-algebra-4#proposition-interpolation).)
+:::
+
+## References
+
+- <span id="axl24">[Axl24]</span> S. Axler, *Linear Algebra Done Right*, 4th edition, Springer, 2024.
+- <span id="fis19">[FIS19]</span> S. H. Friedberg, A. J. Insel and L. E. Spence, *Linear Algebra*, 5th edition, Pearson, 2019.
