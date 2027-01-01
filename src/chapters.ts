@@ -10,7 +10,8 @@
  * - A chapter without `from` is shown as "In preparation". The same holds for a
  *   series without posts, so a series can stand on the blog before it begins.
  * - `description` can be left out.
- * - The numbers I, II, III, ... are written automatically.
+ * - The numbers I, II, III, ... are written automatically. A chapter with its own
+ *   `number`, such as "0", is not counted, and the next one begins with I.
  *
  * Posts before the first chapter, such as an opening post, stand at the top.
  */
@@ -18,6 +19,7 @@ export type Chapter = {
   title: string;
   description?: string;
   from?: string;
+  number?: string;
 };
 
 export const chapters: Record<string, Chapter[]> = {
@@ -98,8 +100,10 @@ export const chapters: Record<string, Chapter[]> = {
 
   "mathematics/schemes": [
     {
+      number: "0",
       title: "Motivating Schemes",
-      description: "What is a solution of a system of polynomial equations?",
+      description:
+        "What is a solution of a system of polynomial equations? You can also read this chapter later.",
       from: "motivating-schemes-1",
     },
     {
