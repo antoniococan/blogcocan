@@ -4,12 +4,499 @@ subtitle: "What Is A Sheaf?"
 author: "Antonio Cocan"
 pubDatetime: 2027-01-01T17:00:00+02:00
 modDatetime: 2027-01-01T17:00:00+02:00
-description: "How functions on small pieces fit together."
+description: "We cut functions into pieces, we glue them together again, and we zoom in on a single point. This is all that a sheaf does, and we only need functions on a line to see it."
 tags:
   - mathematics
   - algebraic-geometry
 featured: false
-draft: true
+draft: false
 ---
 
-This post is in preparation.
+import smallerSetsMoreFunctions from "./schemes-5-figures/smaller-sets-more-functions-moving.svg";
+import smallerSetsMoreFunctionsStill from "./schemes-5-figures/smaller-sets-more-functions.svg";
+import cutOutAPiece from "./schemes-5-figures/cut-out-a-piece-moving.svg";
+import cutOutAPieceStill from "./schemes-5-figures/cut-out-a-piece.svg";
+import glueTwoFunctions from "./schemes-5-figures/glue-two-functions-moving.svg";
+import glueTwoFunctionsStill from "./schemes-5-figures/glue-two-functions.svg";
+import constantOnEachPiece from "./schemes-5-figures/constant-on-each-piece-moving.svg";
+import constantOnEachPieceStill from "./schemes-5-figures/constant-on-each-piece.svg";
+import zoomInOnAPoint from "./schemes-5-figures/zoom-in-on-a-point-moving.svg";
+import zoomInOnAPointStill from "./schemes-5-figures/zoom-in-on-a-point.svg";
+import manySmallPieces from "./schemes-5-figures/many-small-pieces-moving.svg";
+import manySmallPiecesStill from "./schemes-5-figures/many-small-pieces.svg";
+import withOrWithoutACorner from "./schemes-5-figures/with-or-without-a-corner-moving.svg";
+import withOrWithoutACornerStill from "./schemes-5-figures/with-or-without-a-corner.svg";
+
+## Introduction
+
+We have built two layers of $\operatorname{Spec} A$: the points, and the topology, which tells us what is close. But one thing got lost on the way. The double point $\operatorname{Spec} k[\varepsilon]/\langle \varepsilon^2 \rangle$ and the simple point $\operatorname{Spec} k$ look the same, because the topology does not remember the functions. So we want to add the *functions* as the third layer.
+
+This is harder than it sounds. There is not just one ring of functions. On a small open set there can be more functions than on the whole space, and so every open set has its own ring. We have to keep all these rings in order, and the tool for it is called a *sheaf*.
+
+Sheaves have the reputation of being difficult. But the idea is something that we all know from weather maps. Every region has its own temperature map. From the map of a country we can cut out the map of a city. And if the maps of two neighbouring regions agree along the part that they share, then we can put them together into one larger map. Cutting and gluing: this is all that a sheaf does.
+
+- We start with ordinary functions on the line of real numbers. Spectra have to wait until the next part.
+- We cut functions into smaller pieces, and we glue them together again.
+- We turn this into the definition of a sheaf, and we look at examples where the gluing goes wrong.
+- We zoom in on a single point. This gives us germs and stalks, and we explain why we need them.
+- We show that it is enough to know the functions on small open sets.
+- At the end, we can say what a *ringed space* is.
+
+This post goes with Sections 2.1, 2.2, 2.4 and 2.5 of [[Vak25]](#vak25). We only need continuous functions and the word *ring*.
+
+## Every Open Set Has Its Own Functions
+
+We look at the line $\mathbb{R}$ with its usual topology. For an open set $U,$ let $\mathcal{C}(U)$ be the set of all continuous functions $f \colon U \to \mathbb{R}.$ We can add and multiply such functions, and so $\mathcal{C}(U)$ is a *ring*.
+
+Which functions are in this ring? This depends on $U.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={smallerSetsMoreFunctionsStill.src} />
+  <img
+    src={smallerSetsMoreFunctions.src}
+    alt="First the whole line with the graph of x squared. Then the point 0 is taken out of the line, and the graph of 1/x appears as well"
+    width="720"
+    height="378"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. On the line without $0$ there are more functions.*
+
+The function $x^2$ lives on the whole line. The function $\frac{1}{x}$ does not, because we can't divide by $0.$ But as soon as we take away the point $0,$ it is a good continuous function. So the smaller set $U = \mathbb{R} \setminus \{ 0 \}$ has *more* functions.
+
+We have already met this in algebra. On $\mathbb{D}(f)$ we may divide by $f,$ and so we have the ring $A_f$ and not only $A.$
+
+So if somebody asks "what are the functions on this space?", then the answer is not one ring. It is a whole list: one ring for every open set.
+
+## Cutting
+
+The rings in this list have something to do with each other. Let $V \subseteq U$ be two open sets. If $f$ is a function on $U,$ then we can look at it only at the points of $V,$ and forget the rest.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={cutOutAPieceStill.src} />
+  <img
+    src={cutOutAPiece.src}
+    alt="The graph of a function on the line. A golden interval moves along the line, and only the part of the graph above it is golden"
+    width="720"
+    height="350"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The restriction of a function to a smaller set.*
+
+This function on $V$ is called the *restriction* of $f$ to $V,$ and we write $f|_V.$ The values are still the same. We have only made the set smaller. So we get a map
+
+$$
+\mathcal{C}(U) \to \mathcal{C}(V), \quad f \mapsto f|_V.
+$$
+
+It is a ring homomorphism, because $(f + g)|_V = f|_V + g|_V$ and $(fg)|_V = f|_V \cdot g|_V.$ And there are two more rules that are so clear that one almost forgets to say them.
+
+- If we restrict from $U$ to $U,$ then nothing happens.
+- If we first cut out $V$ and then a smaller piece $W,$ then we get the same as if we cut out $W$ at once.
+
+Now we forget that $\mathcal{C}(U)$ consists of continuous functions, and we only keep these rules.
+
+:::definition{#definition-presheaf title="Presheaf of rings"}
+Let $X$ be a topological space. A *presheaf of rings* $\mathscr{F}$ on $X$ consists of
+
+- a ring $\mathscr{F}(U)$ for every open set $U \subseteq X,$
+- a ring homomorphism $\mathscr{F}(U) \to \mathscr{F}(V),$ $s \mapsto s|_V,$ for all open sets $V \subseteq U,$ called the *restriction*,
+
+such that
+
+1. $s|_U = s$ for all $s \in \mathscr{F}(U),$
+2. $(s|_V)|_W = s|_W$ for all $s \in \mathscr{F}(U)$ and all open sets $W \subseteq V \subseteq U.$
+
+The elements of $\mathscr{F}(U)$ are called the *sections* of $\mathscr{F}$ over $U.$
+:::
+
+If the word *section* sounds strange, then just read *function*. In all our examples, this is the right picture. We use another word because later the elements of $\mathscr{F}(U)$ will be fractions in $A_f,$ and these are functions only in the sense of [](post:schemes-1).
+
+In this definition, $\mathscr{F}$ is only a letter for the whole list. So $\mathcal{C}$ is a presheaf, $\mathcal{C}(U)$ is one of its rings, and $f \in \mathcal{C}(U)$ is one function.
+
+## Gluing
+
+Cutting goes from large to small. What about the other direction? Let us take two open sets $U$ and $V$ that overlap, a function $f$ on $U$ and a function $g$ on $V.$ Is there one function on $U \cup V$ that is $f$ on $U$ and $g$ on $V?$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={glueTwoFunctionsStill.src} />
+  <img
+    src={glueTwoFunctions.src}
+    alt="Two overlapping intervals with one graph above each of them. First the second graph is too high. Then it moves down until both graphs agree where the intervals meet, and together they become one golden graph"
+    width="720"
+    height="374"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two functions that agree where they meet can be glued.*
+
+There can be a problem only where both are defined, that is, on $U \cap V.$ If $f$ and $g$ have different values there, then we do not know which one we should take. But if they agree on $U \cap V,$ then everything fits, and we get one function on $U \cup V.$ And there is only *one* way to do it: every point lies in $U$ or in $V,$ and so its value is already known.
+
+Is the glued function continuous? Yes! To see if a function is continuous at a point, we only have to look close to this point. There, it is the same as $f$ or the same as $g.$
+
+We have said two things, and these are exactly the two rules of a sheaf. They are not only for two open sets, but also for infinitely many. We say that the open sets $U_i$ with $i \in I$ *cover* $U$ if $U = \bigcup_{i \in I} U_i.$
+
+:::definition{#definition-sheaf title="Sheaf of rings"}
+A presheaf of rings $\mathscr{F}$ on $X$ is called a *sheaf of rings* if the following holds for every open set $U$ and every cover of $U$ by open sets $U_i$ with $i \in I.$
+
+1. **Only one way.** If $s, t \in \mathscr{F}(U)$ satisfy $s|_{U_i} = t|_{U_i}$ for all $i \in I,$ then $s = t.$
+
+2. **Gluing.** Let $s_i \in \mathscr{F}(U_i)$ be sections that agree where they meet. This means that for all $i, j \in I$ we have
+
+   $$
+   s_i|_{U_i \cap U_j} = s_j|_{U_i \cap U_j}.
+   $$
+
+   Then there is an $s \in \mathscr{F}(U)$ with $s|_{U_i} = s_i$ for all $i \in I.$
+:::
+
+In words:
+
+1. If two sections are the same on all small pieces, then they are the same.
+2. If small pieces fit together, then they come from one large piece.
+
+So a sheaf is a presheaf in which large things are completely determined by small things.
+
+:::remark{#remark-empty-set title="The empty set"}
+What are the functions on the empty set? The rules tell us. We can cover $\varnothing$ with no open sets at all. Then the first rule says that any two sections over $\varnothing$ are equal, because there is nothing to check. So $\mathscr{F}(\varnothing)$ is the ring with only one element, $0.$ This is one of the places where the zero ring is useful.
+:::
+
+## When Gluing Goes Wrong
+
+Is every presheaf a sheaf? No. It is good to see why, because then we understand what the rules really ask for.
+
+Let us take the *constant* functions. For every open set $U$ that is not empty, we only allow functions that have the same value at all points of $U.$ We can restrict them, and they stay constant. So this is a presheaf. Now we take two intervals that do not meet.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={constantOnEachPieceStill.src} />
+  <img
+    src={constantOnEachPiece.src}
+    alt="Two intervals that do not meet, with a constant function on each of them. The second one moves up and down, and most of the time the two values are different"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Constant on each piece, but not constant on both.*
+
+On the first interval we take a constant function, and on the second one we take another constant function. The two intervals have no common point, and so there is nothing that has to agree. If the constant functions were a sheaf, then we could glue them to a *constant* function on both intervals. But the values are different, so this is not possible!
+
+What is the reason? To know if a function is constant, we have to compare points that are *far away* from each other. Continuity is different: there we only look close to each point. The next proposition says that this is the whole secret.
+
+:::proposition{#proposition-local-properties title="Local properties give sheaves"}
+Let $X$ be a topological space. For every open set $U,$ let $\mathscr{F}(U)$ be a subring of the ring of all functions $U \to \mathbb{R}.$ Assume the following for every open set $U.$
+
+1. If $f \in \mathscr{F}(U)$ and $V \subseteq U$ is open, then $f|_V \in \mathscr{F}(V).$
+2. Let $f \colon U \to \mathbb{R}$ be a function such that every point of $U$ has an open neighbourhood $V \subseteq U$ with $f|_V \in \mathscr{F}(V).$ Then $f \in \mathscr{F}(U).$
+
+Then $\mathscr{F}$ is a sheaf of rings.
+:::
+
+:::proof
+By the first assumption, we can restrict. These are restrictions of ordinary functions, and so they are ring homomorphisms, and $\mathscr{F}$ is a presheaf. Let the open sets $U_i$ cover $U.$
+
+**Only one way.** Let $f$ and $g$ be functions on $U$ that are equal on every $U_i.$ Every point $x \in U$ lies in some $U_i,$ and so $f(x) = g(x).$ This means $f = g.$
+
+**Gluing.** Let $f_i \in \mathscr{F}(U_i)$ be functions that agree where they meet. For $x \in U$ we choose an $i$ with $x \in U_i,$ and we set $f(x) = f_i(x).$ If also $x \in U_j,$ then $x \in U_i \cap U_j,$ and so $f_i(x) = f_j(x).$ Therefore the value does not depend on the choice, and we have a function $f \colon U \to \mathbb{R}$ with $f|_{U_i} = f_i.$ Every point of $U$ has one of the sets $U_i$ as a neighbourhood, and $f|_{U_i} = f_i \in \mathscr{F}(U_i).$ By the second assumption, $f \in \mathscr{F}(U).$
+:::
+
+:::examples{#examples-sheaves title="Sheaves, or not?"}
+1. **Continuous functions** form a sheaf on every topological space $X.$
+
+2. **Differentiable functions** form a sheaf on $\mathbb{R},$ because the derivative at a point depends only on what happens close to this point.
+
+3. **Constant functions** do not form a sheaf on $\mathbb{R},$ as we have seen. But we can repair this. A function is called *locally constant* if every point has a neighbourhood on which the function is constant. These functions form a sheaf. On two intervals that do not meet, a locally constant function may have two different values.
+
+4. **Bounded functions** do not form a sheaf on $\mathbb{R}.$ The function $f(x) = x$ is bounded on every interval $(-n, n).$ These intervals cover $\mathbb{R},$ and the pieces fit together. But $f$ is not bounded on $\mathbb{R}.$
+:::
+
+## Zooming In
+
+A sheaf knows the functions on open sets. But many questions in geometry are about *one point*. Is the curve smooth at this point? What is the slope of a function there? Can we divide by it there?
+
+To answer such a question, the *value* at the point is not enough. The functions $x$ and $x^2$ both have the value $0$ at the point $0,$ but the slopes $1$ and $0$ are different. To see the slope, we need some room around the point. On the other hand, a whole open set $U$ is too much, because it also contains points that we do not care about.
+
+So which open set should we take? If we take $U = (-1, 1),$ then somebody can say that $(-\frac{1}{2}, \frac{1}{2})$ is better, and after that comes an even smaller one. There is *no smallest* neighbourhood of a point on the line! We need something between a value and a function on an open set:
+
+| What we know | How much is it? |
+|---|---|
+| the value at $x$ | too little: no slope |
+| **the germ at $x$** | **just right: everything close to $x$** |
+| the function on an open set $U$ | too much: also what happens far away |
+
+The idea is to take all neighbourhoods at once, and to zoom in. What does it mean that two functions look the same close to $x?$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={zoomInOnAPointStill.src} />
+  <img
+    src={zoomInOnAPoint.src}
+    alt="Two windows that zoom in on a point. In the left window, two different graphs become the same when we zoom in. In the right window, two graphs cross at the point, and they still cross when we zoom in"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The same germ on the left, only the same value on the right.*
+
+On the left, the two functions are different if we look from far away. But if we zoom in enough, then they become the same. On the right, both functions have the same value at the point. But we can zoom in as much as we want, and they never become the same.
+
+So we say that two functions are the same *close to* $x$ if there is *some* neighbourhood of $x$ on which they are equal. How small it is does not matter. What we get if we only remember the function close to $x$ is called its *germ*. Think of a seed: it is tiny, but it knows more than only a value.
+
+:::definition{#definition-stalk title="Germs and stalks"}
+Let $\mathscr{F}$ be a presheaf of rings on $X,$ and let $x \in X.$ We look at all pairs $(U, s)$ where $U$ is an open neighbourhood of $x$ and $s \in \mathscr{F}(U).$ Two pairs $(U, s)$ and $(V, t)$ are called *equivalent* if there is an open neighbourhood $W \subseteq U \cap V$ of $x$ with
+
+$$
+s|_W = t|_W.
+$$
+
+The equivalence class of $(U, s)$ is called the *germ* of $s$ at $x,$ and we write $s_x.$ The set of all germs at $x$ is called the *stalk* of $\mathscr{F}$ at $x,$ and we write $\mathscr{F}_x.$
+:::
+
+The name fits the picture of a field of wheat: over every point $x$ of the ground there is one stalk, and all of them together are the sheaf.
+
+:::proposition{#proposition-stalk-is-a-ring title="The stalk is a ring"}
+The relation in [](#definition-stalk) is an equivalence relation. The stalk $\mathscr{F}_x$ is a ring with
+
+$$
+\begin{aligned}
+s_x + t_x &= (s|_W + t|_W)_x, \\
+s_x \cdot t_x &= (s|_W \cdot t|_W)_x,
+\end{aligned}
+$$
+
+where $s \in \mathscr{F}(U),$ $t \in \mathscr{F}(V)$ and $W = U \cap V.$ For every open neighbourhood $U$ of $x,$ the map $\mathscr{F}(U) \to \mathscr{F}_x,$ $s \mapsto s_x,$ is a ring homomorphism.
+:::
+
+:::proof
+Every pair is equivalent to itself, and the relation is symmetric. Let $(U, s)$ and $(V, t)$ agree on $W,$ and let $(V, t)$ and $(V', t')$ agree on $W'.$ Then $s$ and $t'$ agree on $W \cap W',$ and this is an open neighbourhood of $x.$ So the relation is transitive.
+
+Now let us replace $s$ by an equivalent section $s'.$ Then $s$ and $s'$ agree on some neighbourhood $W'$ of $x.$ Since restrictions are ring homomorphisms, $s + t$ and $s' + t$ agree on $W' \cap V,$ and so do $st$ and $s't.$ So the germs on the right do not change. The same holds for $t.$ Therefore the sum and the product are well defined.
+
+The rules of a ring hold for germs because they hold in every ring $\mathscr{F}(W).$ The zero is the germ of $0,$ and the one is the germ of $1.$ The last statement is the case $U = V.$
+:::
+
+To calculate with germs, we just calculate with functions on a neighbourhood that is small enough.
+
+:::examples{#examples-germs title="Germs of continuous functions"}
+We look at the sheaf $\mathcal{C}$ on $\mathbb{R}$ and the point $0.$
+
+1. The functions $|x|$ and $x$ have the same value at $0,$ but not the same germ. In every neighbourhood of $0$ there are negative numbers, and there the functions are different.
+
+2. The functions $|x|$ and $x$ have the same germ at the point $3,$ because they are equal on $(0, \infty).$
+
+3. The function $\frac{1}{x - 1}$ is not defined on all of $\mathbb{R}.$ But it has a germ at $0,$ because it is defined on the neighbourhood $(-1, 1).$
+:::
+
+A germ has a *value* at the point $x,$ because equivalent functions have the same value there. But it has no value at any other point, because we are allowed to make the neighbourhood smaller, until the other point is no longer in it.
+
+Which germs can be inverted? This question looks harmless, but the answer will be very important in the next parts.
+
+:::proposition{#proposition-units-in-the-stalk title="When can we divide by a germ?"}
+Let $X$ be a topological space, and let $\mathcal{C}$ be the sheaf of continuous functions on $X.$ A germ $f_x \in \mathcal{C}_x$ is a unit if and only if $f(x) \neq 0.$ So the stalk $\mathcal{C}_x$ is a local ring, and its maximal ideal consists of all germs with the value $0$ at $x.$
+:::
+
+:::proof
+$(\Rightarrow)$ If $f_x \cdot g_x = 1,$ then $f(x) \cdot g(x) = 1,$ and so $f(x) \neq 0.$
+
+$(\Leftarrow)$ Let $f$ be defined on $U,$ and let $f(x) \neq 0.$ Since $f$ is continuous, the set $W = \{ y \in U : f(y) \neq 0 \}$ is open, and it contains $x.$ On $W,$ the function $\frac{1}{f}$ is continuous. So its germ is the inverse of $f_x.$
+
+The germs with the value $0$ at $x$ form an ideal $\mathfrak{m},$ and $1 \notin \mathfrak{m}.$ Everything outside of $\mathfrak{m}$ is a unit. An ideal that contains a unit is the whole ring, and so every ideal that is not the whole ring is contained in $\mathfrak{m}.$ Therefore $\mathfrak{m}$ is the only maximal ideal.
+:::
+
+This is the same picture as in [](post:schemes-4): if a continuous function is not zero at a point, then there is some room around the point. And the result is a local ring, like $A_{\mathfrak{p}}$ in [](post:schemes-3). This is not a coincidence!
+
+There is another good reason to work with stalks. A sheaf has a ring for every open set, and these are a lot of rings. It would be nice to check things *one point at a time*. But do we lose something if we only look at the germs? In a sheaf, we do not.
+
+:::proposition{#proposition-germs-determine-sections title="Germs determine sections"}
+Let $\mathscr{F}$ be a sheaf of rings on $X,$ let $U$ be an open set, and let $s, t \in \mathscr{F}(U).$ Then $s = t$ if and only if $s_x = t_x$ for all $x \in U.$
+:::
+
+:::proof
+$(\Rightarrow)$ If $s = t,$ then also their germs are the same.
+
+$(\Leftarrow)$ Let $s_x = t_x$ for all $x \in U.$ Then every $x \in U$ has an open neighbourhood $W_x \subseteq U$ with $s|_{W_x} = t|_{W_x}.$ The sets $W_x$ cover $U.$ By the first rule of a sheaf, $s = t.$
+:::
+
+For values, this would be wrong in general. On the double point, the function $\varepsilon$ has the value $0$ at the only point, but it is not the function $0.$ Its germ is not zero. So for spectra, germs are really better than values!
+
+Let us collect why we need germs and stalks.
+
+- **They belong to a point.** A germ contains everything that we can ask about a function close to $x,$ for example its slope, and nothing else.
+- **They let us check things point by point.** Two sections are equal if all their germs are equal.
+- **The stalk tells us what kind of point we have.** It is a ring, and so we can use algebra to study one single point. Later we will read off from this ring if a point is smooth, and we will need it to say what a map between schemes is.
+
+## Small Open Sets Are Enough
+
+In the next part, we want to define a sheaf on $\operatorname{Spec} A.$ There we have a problem. We know very well what the functions on $\mathbb{D}(f)$ should be, namely the elements of $A_f.$ But there are many other open sets, and for them it is not so clear.
+
+Luckily, the sets $\mathbb{D}(f)$ form a base, and so every open set is a union of them. Let us see on the line why this is enough.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={manySmallPiecesStill.src} />
+  <img
+    src={manySmallPieces.src}
+    alt="Six small overlapping intervals appear one after another, and above each of them a piece of a graph. At the end the pieces form one graph"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A function that is put together from functions on small intervals.*
+
+Assume that we only know the functions on small intervals. What is then a function on a larger open set $U?$ It is the same as a *family* of functions, one on each small interval in $U,$ that agree where they meet. We don't need anything else, because a sheaf lets us glue.
+
+So we have a recipe. Let $\mathscr{B}$ be a base of the topology of $X$ such that $B \cap C \in \mathscr{B}$ for all $B, C \in \mathscr{B}.$ The sets $\mathbb{D}(f)$ have this property, because $\mathbb{D}(f) \cap \mathbb{D}(g) = \mathbb{D}(fg).$
+
+:::definition{#definition-sheaf-on-a-base title="Sheaf on a base"}
+A *sheaf of rings on the base* $\mathscr{B}$ consists of a ring $\mathscr{F}(B)$ for every $B \in \mathscr{B},$ and of restrictions $\mathscr{F}(B) \to \mathscr{F}(C)$ for all $C \subseteq B$ in $\mathscr{B},$ such that the rules of [](#definition-presheaf) and [](#definition-sheaf) hold whenever all the open sets $U,$ $V,$ $W$ and $U_i$ in them belong to $\mathscr{B}.$
+:::
+
+:::theorem{#theorem-sheaf-on-a-base title="A sheaf on a base gives a sheaf"}
+Let $\mathscr{F}$ be a sheaf of rings on the base $\mathscr{B}.$ For every open set $U$ let $\mathscr{F}'(U)$ be the set of all families $(s_B),$ with one $s_B \in \mathscr{F}(B)$ for every $B \in \mathscr{B}$ with $B \subseteq U,$ such that
+
+$$
+s_B|_C = s_C \quad \text{for all } C \subseteq B.
+$$
+
+Then $\mathscr{F}'$ is a sheaf of rings on $X,$ and for $B \in \mathscr{B}$ we have $\mathscr{F}'(B) \cong \mathscr{F}(B).$
+:::
+
+:::proof
+We add and multiply families in every place separately. To restrict a family from $U$ to $V,$ we keep only the $s_B$ with $B \subseteq V.$ So $\mathscr{F}'$ is a presheaf of rings.
+
+**The values on the base.** Let $B \in \mathscr{B}.$ A family in $\mathscr{F}'(B)$ contains $s_B,$ and all other entries are $s_C = s_B|_C.$ So the family is determined by $s_B,$ and every $s_B \in \mathscr{F}(B)$ gives a family. Therefore $\mathscr{F}'(B) \cong \mathscr{F}(B).$
+
+Now let the open sets $U_i$ cover $U.$ We call a set $C \in \mathscr{B}$ *small* if it is contained in some $U_i.$ Every $B \in \mathscr{B}$ with $B \subseteq U$ is covered by the small sets $C \subseteq B,$ because $B$ is the union of the open sets $B \cap U_i,$ and each of these is a union of sets in $\mathscr{B}.$
+
+**Only one way.** Let $(s_B)$ and $(t_B)$ be families over $U$ that are equal over every $U_i.$ This means $s_C = t_C$ for all small sets $C.$ Let $B \subseteq U.$ For all small $C \subseteq B$ we have
+
+$$
+s_B|_C = s_C = t_C = t_B|_C.
+$$
+
+These sets $C$ cover $B,$ and so $s_B = t_B$ by the first rule for $\mathscr{F}.$
+
+**Gluing.** For every $i$ let a family over $U_i$ be given, and let these families agree over $U_i \cap U_j.$ If $C$ is small, then we can take $s_C$ from the family over some $U_i$ with $C \subseteq U_i.$ If also $C \subseteq U_j,$ then $C \subseteq U_i \cap U_j,$ and we get the same $s_C.$ So we have an $s_C$ for every small $C,$ and $s_C|_D = s_D$ for all $D \subseteq C.$
+
+Let $B \subseteq U.$ For small sets $C, D \subseteq B,$ the sections $s_C$ and $s_D$ agree on $C \cap D,$ because both restrict to $s_{C \cap D}.$ So by the two rules for $\mathscr{F},$ there is exactly one $s_B \in \mathscr{F}(B)$ with $s_B|_C = s_C$ for all small $C \subseteq B.$ If $B$ itself is small, then this is the $s_B$ that we already have.
+
+It remains to show that $s_B|_{B'} = s_{B'}$ for $B' \subseteq B.$ For every small $C \subseteq B'$ both sides restrict to $s_C.$ Since these sets cover $B',$ the two sides are equal. So $(s_B)$ is a family over $U,$ and over every $U_i$ it is the given one.
+:::
+
+This is the only sheaf on $X$ with the given rings and restrictions on $\mathscr{B},$ up to the names of the sections. In every sheaf, a section over $U$ gives a family of sections on the sets $B \subseteq U,$ and by the two rules it is determined by this family, and every family comes from a section.
+
+From now on, we write $\mathscr{F}$ again and not $\mathscr{F}'.$ We can remember it like this: *to define a sheaf, it is enough to say what it is on a base, and to check the two rules there.*
+
+## Spaces With Functions
+
+Now we put the pieces together. What is a space with functions on it?
+
+:::definition{#definition-ringed-space title="Ringed space"}
+A *ringed space* $(X, \mathscr{O}_X)$ is a topological space $X$ together with a sheaf of rings $\mathscr{O}_X$ on $X.$ The sheaf $\mathscr{O}_X$ is called the *structure sheaf* of $X.$
+:::
+
+So the structure sheaf says which functions we allow on each open set. This is real information, and we can't read it off from the points. Here is the line again.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={withOrWithoutACornerStill.src} />
+  <img
+    src={withOrWithoutACorner.src}
+    alt="The graph of the absolute value of x has a corner. Then the corner is rounded off, and the function becomes differentiable"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The same points, but not the same functions.*
+
+The function $|x|$ is continuous, but it has a corner. So it is not differentiable at $0.$ If we round off the corner a little bit, then the function becomes differentiable. Now we have two ringed spaces:
+
+- the line $\mathbb{R}$ with all *continuous* functions,
+- the line $\mathbb{R}$ with only the *differentiable* functions.
+
+They have the same points and the same topology. But they are two different ringed spaces, because $|x|$ is allowed on the first one and not on the second one. The first space only knows what is close. The second space also knows what a corner is!
+
+This is how large parts of geometry work. We start with a topological space, and then we say which functions are good. From the good functions we learn what kind of geometry we do.
+
+| Good functions | Geometry |
+|---|---|
+| continuous functions | topology |
+| differentiable functions | tangent lines, curvature |
+| fractions of elements of a ring | algebraic geometry |
+
+## Outlook
+
+The third line of the table is our next goal. On $\operatorname{Spec} A$ we take the base of the sets $\mathbb{D}(f),$ and we say that the functions on $\mathbb{D}(f)$ are the elements of $A_f.$ Then we have to check the two rules of a sheaf. This is where fractions have to be glued, and it is a beautiful piece of algebra. At the end of [](post:schemes-6), the spectrum will have all three layers, and then the double point and the simple point are finally different.
+
+We have also seen that the stalks of continuous functions are local rings. Later we will see why this matters so much for maps between spaces.
+
+## Summary
+
+- Every open set has its own ring of functions, and a smaller set can have more functions.
+- A *presheaf of rings* is a list of rings $\mathscr{F}(U)$ with restrictions $s \mapsto s|_V.$ It lets us cut.
+- A *sheaf of rings* also lets us glue: sections that agree where they meet come from exactly one section on the union.
+- Properties that we can check close to every point, like continuity, give sheaves. Being constant or bounded does not.
+- The *germ* $s_x$ remembers a section only close to $x,$ and the *stalk* $\mathscr{F}_x$ is the ring of all germs at $x.$ A germ knows more than the value at $x.$
+- In a sheaf, a section is determined by its germs. So we can check things point by point, and the stalk tells us what kind of point we have.
+- To define a sheaf, it is enough to know it on a base.
+- A *ringed space* is a topological space with a sheaf of rings. The sheaf says which functions are allowed.
+
+## Exercises
+
+:::exercise
+For which of the open sets $\mathbb{R},$ $(0, \infty)$ and $\mathbb{R} \setminus \{ 1 \}$ are the functions $\sqrt{x},$ $\frac{1}{x - 1}$ and $\frac{1}{x^2 + 1}$ continuous functions on the whole set? Find for each function the largest open subset of $\mathbb{R}$ on which it is defined and continuous.
+:::
+
+:::exercise
+Let $U = (-1, 1)$ and $V = (0, 2).$ For which real numbers $a$ and $b$ can we glue the functions $f(x) = x^2$ on $U$ and $g(x) = x^2 + a(x - b)$ on $V$ to a function on $U \cup V?$
+:::
+
+:::exercise
+Which of these are sheaves on $\mathbb{R}?$ Give a proof, or find pieces that we can't glue.
+
+1. Functions $f \colon U \to \mathbb{R}$ with $f(n) \in \mathbb{Z}$ for all whole numbers $n \in U.$
+2. Functions $f \colon U \to \mathbb{R}$ that are polynomials on $U,$ that is, there is *one* polynomial that gives all values on $U.$
+3. Functions $f \colon U \to \mathbb{R}$ such that every point has a neighbourhood on which $f$ is given by a polynomial.
+:::
+
+:::exercise
+Show that the ring of locally constant functions on $(0, 1) \cup (2, 3)$ is isomorphic to $\mathbb{R} \times \mathbb{R}.$ What is the stalk of the sheaf of locally constant functions at a point of $\mathbb{R}?$
+:::
+
+:::exercise
+Find two continuous functions on $\mathbb{R}$ that have the same germ at all points $x > 0,$ and different germs at all points $x \leq 0.$
+:::
+
+:::exercise
+Let $f$ be a continuous function on an open set $U \subseteq \mathbb{R}.$ Show that the set of all $x \in U$ where the germ $f_x$ is zero is open. Is the set of all $x \in U$ with $f(x) = 0$ also open?
+:::
+
+:::exercise
+Let $X$ be the space with two points from [](post:schemes-4#example-two-points-one-open). Its open sets are $\varnothing,$ the set $U$ with only the generic point, and $X.$ Show that a sheaf of rings on $X$ is the same as two rings $\mathscr{F}(X)$ and $\mathscr{F}(U)$ with a ring homomorphism $\mathscr{F}(X) \to \mathscr{F}(U).$ What are the two stalks?
+:::
+
+:::exercise
+Let $\mathscr{F}$ be a sheaf of rings on $X,$ and let $U$ and $V$ be open sets that do not meet. Show that $\mathscr{F}(U \cup V) \cong \mathscr{F}(U) \times \mathscr{F}(V).$
+:::
+
+:::exercise
+Let $\mathscr{F}$ be a sheaf of rings on $X,$ and let $W \subseteq X$ be open. Show that we get a sheaf of rings on $W$ if we only keep the rings $\mathscr{F}(U)$ with $U \subseteq W.$ It is called the *restriction* of $\mathscr{F}$ to $W,$ and we write $\mathscr{F}|_W.$ What are its stalks?
+:::
+
+:::exercise
+Let $\mathscr{D}$ be the sheaf of differentiable functions on $\mathbb{R}.$ Show that a germ in $\mathscr{D}_x$ is a unit if and only if its value at $x$ is not zero. So these stalks are local rings as well.
+:::
+
+## References
+
+- <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
+- <span id="gw20">[GW20]</span> U. Görtz and T. Wedhorn, *Algebraic Geometry I: Schemes*, 2nd ed., Springer Spektrum, 2020.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).
