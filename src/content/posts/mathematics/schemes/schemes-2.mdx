@@ -234,7 +234,7 @@ On the plane, these are different functions. On the parabola, they have the same
 So restricting to a shape means dividing by an ideal. Which points should the smaller space have? Of course those points at which all functions in the ideal are zero. And this is true for all rings.
 
 :::theorem{#proposition-correspondence-theorem-for-quotients title="Correspondence theorem for quotients"}
-Let $\mathfrak{a}$ be an ideal of a ring $A,$ and let $\pi \colon A \to A/\mathfrak{a},$ $a \mapsto \bar{a}$ be the quotient map. Then $\mathfrak{b} \mapsto \pi^{-1}(\mathfrak{b})$ is a bijection from the ideals of $A/\mathfrak{a}$ to the ideals of $A$ that contain $\mathfrak{a}.$ The inverse map is
+Let $\mathfrak{a}$ be an ideal of a ring $A,$ and let $\varphi \colon A \to A/\mathfrak{a},$ $a \mapsto \bar{a}$ be the quotient map. Then $\mathfrak{b} \mapsto \varphi^{-1}(\mathfrak{b})$ is a bijection from the ideals of $A/\mathfrak{a}$ to the ideals of $A$ that contain $\mathfrak{a}.$ The inverse map is
 
 $$
 \mathfrak{c} \mapsto \mathfrak{c}/\mathfrak{a} = \{ \bar{c} : c \in \mathfrak{c} \}.
@@ -243,14 +243,14 @@ $$
 Both maps respect inclusions, and prime ideals correspond to prime ideals, and maximal ideals to maximal ideals. In particular, the map
 
 $$
-\operatorname{Spec} \pi \colon \operatorname{Spec}(A/\mathfrak{a}) \to \operatorname{Spec} A
+\operatorname{Spec} \varphi \colon \operatorname{Spec}(A/\mathfrak{a}) \to \operatorname{Spec} A
 $$
 
 is injective, and its image is $\mathbb{V}(\mathfrak{a}).$
 :::
 
 :::proof
-The preimage $\pi^{-1}(\mathfrak{b})$ is an ideal, and it contains $\mathfrak{a},$ because $\pi$ sends all elements of $\mathfrak{a}$ to $0.$ Since $\pi$ is surjective, $\mathfrak{c}/\mathfrak{a} = \pi(\mathfrak{c})$ is an ideal of $A/\mathfrak{a}.$ It is clear that both maps respect inclusions.
+The preimage $\varphi^{-1}(\mathfrak{b})$ is an ideal, and it contains $\mathfrak{a},$ because $\varphi$ sends all elements of $\mathfrak{a}$ to $0.$ Since $\varphi$ is surjective, $\mathfrak{c}/\mathfrak{a} = \varphi(\mathfrak{c})$ is an ideal of $A/\mathfrak{a}.$ It is clear that both maps respect inclusions.
 
 *A key observation.* Let $\mathfrak{c}$ be an ideal with $\mathfrak{a} \subseteq \mathfrak{c},$ and let $a \in A.$ Then $\bar{a} \in \mathfrak{c}/\mathfrak{a}$ if and only if $a \in \mathfrak{c}.$
 
@@ -258,7 +258,7 @@ $(\Rightarrow)$ Let $\bar{a} = \bar{c}$ with $c \in \mathfrak{c}.$ Then $a - c \
 
 $(\Leftarrow)$ This is the definition of $\mathfrak{c}/\mathfrak{a}.$
 
-*The maps are inverse to each other.* The key observation says that $\pi^{-1}(\mathfrak{c}/\mathfrak{a}) = \mathfrak{c}.$ Conversely, let $\mathfrak{b}$ be an ideal of $A/\mathfrak{a}.$ Every element of $A/\mathfrak{a}$ has the form $\bar{a},$ and so $\pi(\pi^{-1}(\mathfrak{b})) = \mathfrak{b}.$
+*The maps are inverse to each other.* The key observation says that $\varphi^{-1}(\mathfrak{c}/\mathfrak{a}) = \mathfrak{c}.$ Conversely, let $\mathfrak{b}$ be an ideal of $A/\mathfrak{a}.$ Every element of $A/\mathfrak{a}$ has the form $\bar{a},$ and so $\varphi(\varphi^{-1}(\mathfrak{b})) = \mathfrak{b}.$
 
 *Prime and maximal ideals.* By the key observation, $\bar{a} \bar{b} \in \mathfrak{c}/\mathfrak{a}$ means $ab \in \mathfrak{c},$ and $\bar{a} \in \mathfrak{c}/\mathfrak{a}$ means $a \in \mathfrak{c}.$ Also $\bar{1} \notin \mathfrak{c}/\mathfrak{a}$ means $1 \notin \mathfrak{c}.$ So one of the two ideals is prime if and only if the other one is. An ideal is maximal if there is no ideal between it and the whole ring, and both maps respect inclusions. So the same holds for maximal ideals.
 
@@ -293,6 +293,12 @@ So we can think of $\operatorname{Spec}(A/\mathfrak{a})$ as the set $\mathbb{V}(
    - the $x$-axis $\langle y \rangle$ and its points $\langle x - a, y \rangle$ with $a \in k.$
 
    The origin $\langle x, y \rangle$ belongs to both lines. Here the space has *two* generic points, one for each line.
+:::
+
+:::remark{#remark-the-name-spectrum title="Why is it called a spectrum?"}
+Let $M$ be a square matrix with complex numbers, and let $A$ be the ring of all matrices that we get if we put $M$ into a polynomial. Two polynomials give the same matrix if their difference gives the zero matrix. So $A \cong \mathbb{C}[x]/\langle m \rangle,$ where $m$ is the polynomial of smallest degree with $m(M) = 0.$ It is called the *minimal polynomial* of $M,$ and its zeros are the eigenvalues of $M.$
+
+So the points of $\operatorname{Spec} A$ are exactly the *eigenvalues* of $M.$ The set of eigenvalues has been called the *spectrum* of $M$ for a long time, and this is where our name comes from.
 :::
 
 To calculate with this, we can use generators. If $\mathfrak{p} = \langle g_1, \ldots, g_s \rangle$ contains $\mathfrak{a},$ then $\mathfrak{p}/\mathfrak{a} = \langle \bar{g}_1, \ldots, \bar{g}_s \rangle.$ To go back from $\langle \bar{g}_1, \ldots, \bar{g}_s \rangle,$ we take $g_1, \ldots, g_s$ together with generators of $\mathfrak{a}.$ Most of the time we do not write the difference, and we use the same name for a prime ideal of $A/\mathfrak{a}$ and for the prime ideal of $A$ that belongs to it.
@@ -402,7 +408,7 @@ The complex conjugation $\mathbb{C} \to \mathbb{C},$ $z \mapsto \bar{z}$ is a ho
 It can also happen with many points. Let $p$ be a prime number, and let $F \colon \mathbb{F}_p[x] \to \mathbb{F}_p[x],$ $f \mapsto f^p.$ This is a homomorphism, because in $(f + g)^p$ all the mixed terms are divisible by $p.$ For a prime ideal $\mathfrak{q}$ we have $f^p \in \mathfrak{q}$ if and only if $f \in \mathfrak{q}.$ So $F^{-1}(\mathfrak{q}) = \mathfrak{q},$ and *every* point stays where it is. But the functions change: $x$ becomes $x^p.$
 :::
 
-So again the points are not enough, and we have to remember the functions. When we do this, we will get a perfect result: the maps between affine schemes are *exactly* the homomorphisms of rings, in the opposite direction.
+So again the points are not enough, and we have to remember the functions. When we do this in [](post:schemes-6), we will get a perfect result: if we look at points *and* functions, then the maps are *exactly* the homomorphisms of rings, in the opposite direction.
 
 ## Outlook
 
@@ -437,7 +443,7 @@ Find all points of $\operatorname{Spec}(\mathbb{Z}/\langle 60 \rangle)$ and of $
 :::
 
 :::exercise
-Let $f \colon A \to B$ be a surjective homomorphism. Show that $\operatorname{Spec} f$ is injective. Find an example of a homomorphism that is not surjective, but for which the map on spectra is also injective.
+Let $\varphi \colon A \to B$ be a surjective homomorphism. Show that $\operatorname{Spec} \varphi$ is injective. Find an example of a homomorphism that is not surjective, but for which the map on spectra is also injective.
 :::
 
 :::exercise

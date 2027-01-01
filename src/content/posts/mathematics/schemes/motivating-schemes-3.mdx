@@ -101,7 +101,7 @@ So the way we read the coefficients decides *which member of the family* we are 
 
 **No common field.** The solutions $1/2 \in \mathbb{Q}$ and $3 \in \mathbb{F}_5$ of $2x - 1 = 0$ live in fields of characteristic $0$ and $5.$ A field has only one characteristic, so no field contains both. Over a field $k$ we could still put all the solutions that we need into one huge field, as Weil did. Over $\mathbb{Z}$ this is impossible.
 
-**The ring $R$ need not lie in any field.** Let $R = \mathbb{Z}/6$ and consider $x^2 - x = 0.$ Since $\mathbb{Z}/6$ has zero divisors ($2 \cdot 3 = 0$), it is not a subring of any field. The fields $K$ that admit a ring homomorphism $\mathbb{Z}/6 \rightarrow K$ are exactly those of characteristic $2$ or $3,$ because the kernel has to be a prime ideal of $\mathbb{Z}/6,$ i.e. $\langle 2 \rangle$ or $\langle 3 \rangle.$
+**The ring $R$ need not lie in any field.** Let $R = \mathbb{Z}/\langle 6 \rangle$ and consider $x^2 - x = 0.$ Since $\mathbb{Z}/\langle 6 \rangle$ has zero divisors ($2 \cdot 3 = 0$), it is not a subring of any field. The fields $K$ that admit a ring homomorphism $\mathbb{Z}/\langle 6 \rangle \rightarrow K$ are exactly those of characteristic $2$ or $3,$ because the kernel has to be a prime ideal of $\mathbb{Z}/\langle 6 \rangle,$ i.e. $\langle 2 \rangle$ or $\langle 3 \rangle.$
 
 **Conjugate solutions.** Let $R = \mathbb{Z}$ and $f(x) = x^2 + 1.$ In $\mathbb{C}$ there are the solutions $i$ and $-i.$ For $g \in \mathbb{Z}[x]$ we have $g(-i) = \overline{g(i)},$ so $g(i) = 0$ if and only if $g(-i) = 0.$ No equation with integer coefficients can tell $i$ and $-i$ apart, so they should count as the same solution. The same happens in $\mathbb{F}_9,$ where the two roots of $x^2 + 1$ are swapped by the Frobenius $u \mapsto u^3.$
 
@@ -117,7 +117,7 @@ These examples suggest several things:
 
 Nothing in the transport of coefficients requires the target to be a field. Any ring homomorphism $\varphi \colon R \rightarrow B$ into any ring $B$ lets us transport the coefficients and look for $b \in B^n$ with $f_1^{\varphi}(b) = \ldots = f_r^{\varphi}(b) = 0.$ So there is a second route available: solutions in rings. Let us look at some examples.
 
-**Several points at once.** Over $R = \mathbb{Z}/6,$ the equation $x^2 = x$ has the solution $x = 3$ in the ring $\mathbb{Z}/6$ itself. By the Chinese remainder theorem $\mathbb{Z}/6 \cong \mathbb{F}_2 \times \mathbb{F}_3,$ and $3 \mapsto (1, 0).$ So the solution $x = 3$ is the solution $1$ in characteristic $2$ *together with* the solution $0$ in characteristic $3.$
+**Several points at once.** Over $R = \mathbb{Z}/\langle 6 \rangle,$ the equation $x^2 = x$ has the solution $x = 3$ in the ring $\mathbb{Z}/\langle 6 \rangle$ itself. By the Chinese remainder theorem $\mathbb{Z}/\langle 6 \rangle \cong \mathbb{F}_2 \times \mathbb{F}_3,$ and $3 \mapsto (1, 0).$ So the solution $x = 3$ is the solution $1$ in characteristic $2$ *together with* the solution $0$ in characteristic $3.$
 
 **Whole families.** Over $R = \mathbb{Q},$ the parabola $y - x^2 = 0$ has the solution $(t, t^2)$ in the ring $\mathbb{Q}[t].$ This is not one point. If we substitute $t = c,$ then we get the point $(c, c^2)$ for every $c.$ It is the whole parabola, parametrized by $t.$
 
@@ -125,7 +125,7 @@ Nothing in the transport of coefficients requires the target to be a field. Any 
 
 So the ring route is really there, and it carries more information than the field route. But its solutions do not behave like single points. Fields avoid all of this. A field is not a product of two nonzero rings, and it has no nonzero nilpotent elements. And, as we will see below, the polynomials that vanish at a solution in a field form a prime ideal: if $gh$ vanishes at the solution, then $g$ or $h$ does. This is what we expect of a single point.
 
-Note also that *ring extensions* $R \subseteq B$ alone are not an option. If we required $\varphi$ to be injective, then we would lose all solutions in characteristic $p$ for $R = \mathbb{Z},$ and for $R = \mathbb{Z}/6$ there would be no solution in any field.
+Note also that *ring extensions* $R \subseteq B$ alone are not an option. If we required $\varphi$ to be injective, then we would lose all solutions in characteristic $p$ for $R = \mathbb{Z},$ and for $R = \mathbb{Z}/\langle 6 \rangle$ there would be no solution in any field.
 
 So we arrive at a fork:
 
@@ -325,7 +325,7 @@ We have $A / \operatorname{ker} \chi \cong \chi(A),$ which is a subring of the f
 
 :::
 
-In words: if $\bar g \bar h$ vanishes at a solution in a field, then $\bar g$ or $\bar h$ does. This is exactly what fails for solutions in rings such as $\mathbb{Z}/6.$
+In words: if $\bar g \bar h$ vanishes at a solution in a field, then $\bar g$ or $\bar h$ does. This is exactly what fails for solutions in rings such as $\mathbb{Z}/\langle 6 \rangle.$
 
 To go back from a prime ideal to a homomorphism, we need a field in which $A / \mathfrak{p}$ lives. There is a smallest one.
 
@@ -485,12 +485,6 @@ Choose $\chi \colon B \to K$ with $\ker \chi = \mathfrak{q},$ for example $\chi 
 
 The generic point $\langle 0 \rangle$ of $\operatorname{Spec} \mathbb{Z}$ is exactly the place where the point of $\mathbb{Q}$ goes. So the primes that are not maximal are not a strange extra. Without them, some points would have no image.
 
-## Where We Are
-
-- Over a ring $R,$ the solutions live in fields of different characteristics that are not extensions of $R$ or of each other.
-- To read a system in a field $K$ we transport its coefficients along a homomorphism $\varphi \colon R \rightarrow K.$ So a solution is a triple $(K, \varphi, a),$ and this is the same as a ring homomorphism $A \rightarrow K.$
-- We compare solutions through the equations that they satisfy. The classes are the prime ideals of $A.$
-
 :::takeaway
 
 For every ring $R$ and every system over $R,$
@@ -503,13 +497,23 @@ And every ring homomorphism $A \to B$ gives a map $\operatorname{Spec} B \to \op
 
 :::
 
+## Outlook
+
 Three of our four wishes have come true. But we have paid a price at the fork. The equations $x = 0$ and $x^2 = 0$ have the same points, and so we have lost the multiplicities. In [](post:motivating-schemes-4) we go back to the fork and take the other route, solutions in arbitrary rings. We will see that they remember everything, and that at the end the two routes meet in the notion of a scheme.
+
+## Summary
+
+- Over a ring $R,$ the solutions live in fields of different characteristics that are not extensions of $R$ or of each other.
+- To read a system in a field $K$ we transport its coefficients along a homomorphism $\varphi \colon R \rightarrow K.$ So a solution is a triple $(K, \varphi, a),$ and this is the same as a ring homomorphism $A \rightarrow K.$
+- We compare solutions through the equations that they satisfy. The classes are the prime ideals of $A.$
+- A system with whole numbers as coefficients is a family, and its members belong to the prime numbers.
+- Every ring homomorphism $A \to B$ gives a map $\operatorname{Spec} B \to \operatorname{Spec} A.$ For this we need all prime ideals, and not only the maximal ones.
 
 ## Exercises
 
 :::exercise
 
-Let $R = \mathbb{Z}/6$ and consider $x^2 = x.$ Find all field-valued solutions up to equivalence and show that $\operatorname{Spec} A$ has four points. Express each of the four solutions of $x^2 = x$ in the ring $\mathbb{Z}/6$ in terms of these points.
+Let $R = \mathbb{Z}/\langle 6 \rangle$ and consider $x^2 = x.$ Find all field-valued solutions up to equivalence and show that $\operatorname{Spec} A$ has four points. Express each of the four solutions of $x^2 = x$ in the ring $\mathbb{Z}/\langle 6 \rangle$ in terms of these points.
 
 :::
 
@@ -542,3 +546,9 @@ Show that $x^2 + y^2 = 3$ has no solutions in $\mathbb{Q},$ but has solutions in
 Let $(K, \varphi, a)$ be a field-valued solution and $\sigma$ an automorphism of $K.$ Show that $(K, \sigma \circ \varphi, \sigma(a))$ is equivalent to $(K, \varphi, a),$ but that $(K, \varphi, \sigma(a))$ need not even be a solution. Illustrate with $R = \mathbb{Z}[i]$ and $f = x - i.$
 
 :::
+
+## References
+
+- <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
+- <span id="rei95">[Rei95]</span> M. Reid, *Undergraduate Commutative Algebra*, London Mathematical Society Student Texts 29, Cambridge University Press, 1995.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).

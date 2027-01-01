@@ -64,7 +64,7 @@ $$
 
 This is just like $\frac{1}{x - 1}$ on the line, which is not defined at $1.$ The primes in the denominator are the places that we have to take out.
 
-So on $\mathbb{D}(15)$ we allow all fractions whose denominators contain only the primes $3$ and $5.$ These are exactly the elements of $\mathbb{Z}_{15}.$ And this is the definition that we want for every ring: *the functions on $\mathbb{D}(f)$ are the elements of $A_f.$*
+So on $\mathbb{D}(15)$ we allow all fractions whose denominators contain only the primes $3$ and $5.$ These are exactly the elements of the ring $\mathbb{Z}[\tfrac{1}{15}],$ which is $A_f$ for $A = \mathbb{Z}$ and $f = 15.$ And this is the definition that we want for every ring: *the functions on $\mathbb{D}(f)$ are the elements of $A_f.$*
 
 But there is a small problem. Different functions can have the same set $\mathbb{D}(f).$ For example, $\mathbb{D}(15) = \mathbb{D}(45).$ Do we get the same ring? For numbers this is clear. In general, we can avoid the question if we speak only about the *set*, and not about $f.$ For an open set $D = \mathbb{D}(f),$ let
 
@@ -262,6 +262,20 @@ So $\operatorname{Spec} A$ is a ringed space. And we have lost nothing: the func
 
 What are the functions on an open set $U$ that is not of the form $\mathbb{D}(f)?$ By the recipe from [](post:schemes-5#theorem-sheaf-on-a-base), such a function is a family of fractions, one for each $\mathbb{D}(f) \subseteq U,$ that fit together. In other words: *close to every point it is a fraction*, but perhaps not the same fraction everywhere.
 
+:::example{#example-two-fractions-one-function title="One function, two fractions"}
+Let $A = k[x, y, z, w]/\langle xw - yz \rangle$ with a field $k.$ In this ring $xw = yz,$ and so
+
+$$
+\frac{x}{y} = \frac{z}{w} \quad \text{on } \mathbb{D}(y) \cap \mathbb{D}(w).
+$$
+
+So the two fractions can be glued to one function on $U = \mathbb{D}(y) \cup \mathbb{D}(w).$ At a point with $y = 0$ we can't use the first fraction, and at a point with $w = 0$ we can't use the second one. One can show that there is no single fraction that works on all of $U.$
+:::
+
+:::remark{#remark-another-definition title="Another definition"}
+Some books, for example [[Har77]](#har77), begin with this sentence. There, a function on $U$ sends every point $\mathfrak{p} \in U$ to an element of $A_{\mathfrak{p}},$ and close to every point it has to be given by one fraction $\frac{a}{s}.$ This gives the same sheaf, because a function is determined by its germs, as we have seen in [](post:schemes-5#proposition-germs-determine-sections), and we will see below that the germs at $\mathfrak{p}$ are the elements of $A_{\mathfrak{p}}.$
+:::
+
 :::examples{#examples-structure-sheaves title="Functions on open sets"}
 1. In $\operatorname{Spec} \mathbb{Z}$ every open set that is not empty has the form $\mathbb{D}(n).$ The functions on $\mathbb{D}(6)$ are the fractions $\frac{a}{2^i 3^j}.$
 
@@ -448,4 +462,5 @@ Let $a \in A$ with $\frac{a}{1} = 0$ in $A_{\mathfrak{p}}$ for every prime ideal
 
 - <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
 - <span id="gw20">[GW20]</span> U. Görtz and T. Wedhorn, *Algebraic Geometry I: Schemes*, 2nd ed., Springer Spektrum, 2020.
+- <span id="har77">[Har77]</span> R. Hartshorne, *Algebraic Geometry*, Graduate Texts in Mathematics 52, Springer, 1977.
 - <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).

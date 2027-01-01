@@ -43,7 +43,7 @@ Here is the way that we will go.
 | [](post:motivating-schemes-3) | any ring $R$ | a solution in any field to which $R$ has a map, up to equivalence |
 | [](post:motivating-schemes-4) | any ring $R$ | the same, but now we also remember the ring |
 
-**What we need.** The reader should know what an affine algebraic set is, that is, the set of zeros of a system of polynomials. From algebra we use rings, ideals, quotient rings and finite field extensions. Galois theory is not needed. Two deeper facts, Zariski's Lemma and Krull's Lemma, are stated where we need them and can be used as black boxes.
+**What we need.** The reader should know what an affine algebraic set is, that is, the set of zeros of a system of polynomials. From algebra we use rings, ideals, quotient rings and finite field extensions. Galois theory is not needed. Two deeper facts, Zariski's lemma and Krull's lemma, are stated where we need them and can be used as black boxes.
 
 Good books on schemes that also explain the ideas are [[EH00]](#eh00) and [[Vak25]](#vak25). The commutative algebra is in [[Rei95]](#rei95).
 
@@ -153,7 +153,7 @@ A homomorphism $A \to k$ still talks about something outside of $A,$ namely abou
 
 To go back from an ideal to a point, we need our first black box. It is a form of Hilbert's Nullstellensatz. A $k$-algebra is called *finitely generated* if it is a quotient of a polynomial ring $k[x_1, \ldots, x_n].$
 
-:::theorem{#theorem-zariskis-lemma title="Zariski's Lemma"}
+:::theorem{#theorem-zariskis-lemma title="Zariski's lemma"}
 
 Let $k$ be any field, and let $L$ be a field that is finitely generated as a $k$-algebra. Then $L$ is a finite field extension of $k.$ In particular, if $k$ is algebraically closed, then $L = k.$
 
@@ -179,7 +179,7 @@ where $\operatorname{mSpec} A$ is the set of all maximal ideals of $A.$
 
 *Injective.* Let $\ker \varphi = \ker \psi,$ and let $f \in A.$ The element $f - \varphi(f)$ lies in $\ker \varphi,$ where we see the number $\varphi(f)$ as a constant in $A.$ So it lies in $\ker \psi,$ and this says that $\psi(f) = \varphi(f).$
 
-*Surjective.* Let $\mathfrak{m} \subset A$ be a maximal ideal. Then $A / \mathfrak{m}$ is a field, and it is finitely generated as a $k$-algebra because $A$ is. By [Zariski's Lemma](#theorem-zariskis-lemma), the map $k \to A / \mathfrak{m}$ is an isomorphism. The composition $A \to A / \mathfrak{m} \cong k$ is a homomorphism of $k$-algebras with the kernel $\mathfrak{m}.$
+*Surjective.* Let $\mathfrak{m} \subset A$ be a maximal ideal. Then $A / \mathfrak{m}$ is a field, and it is finitely generated as a $k$-algebra because $A$ is. By [Zariski's lemma](#theorem-zariskis-lemma), the map $k \to A / \mathfrak{m}$ is an isomorphism. The composition $A \to A / \mathfrak{m} \cong k$ is a homomorphism of $k$-algebras with the kernel $\mathfrak{m}.$
 
 :::
 
@@ -222,7 +222,7 @@ for some polynomials $h_i.$ Since $f(a) = 0,$ the class $\bar f$ lies in the ide
 
 For example, the points of the line are the elements $a \in k,$ and the maximal ideals of $k[x]$ are the ideals $\langle x - a \rangle.$ The points of the circle $x^2 + y^2 = 1$ are the maximal ideals $\langle \bar x - a, \bar y - b \rangle$ of $k[x, y] / \langle x^2 + y^2 - 1 \rangle$ with $a^2 + b^2 = 1.$
 
-And if the system has no solution? Then $A$ has no maximal ideal, and this happens only for the zero ring. (This is Krull's Lemma, which we will meet in [](post:motivating-schemes-2).) So over an algebraically closed field, a system has no solution only if $1$ is a combination of $f_1, \ldots, f_r,$ that is, only if the equations contradict each other in the most obvious way. This is the *weak Nullstellensatz*.
+And if the system has no solution? Then $A$ has no maximal ideal, and this happens only for the zero ring. (This is Krull's lemma, which we will meet in [](post:motivating-schemes-2).) So over an algebraically closed field, a system has no solution only if $1$ is a combination of $f_1, \ldots, f_r,$ that is, only if the equations contradict each other in the most obvious way. This is the *weak Nullstellensatz*.
 
 ## Maps Between Solution Sets
 
@@ -301,15 +301,23 @@ Its coefficients do not lie in $\mathbb{C}$ any more. They lie in the field $\ma
 
 So even if we only care about complex geometry, we are led to a system over the field $\mathbb{C}(t).$ And this field is *not* algebraically closed. For example, the equation $y^2 = t$ has no solution in $\mathbb{C}(t).$ Our perfect theory does not apply to the general member of a family!
 
-## Where We Are
-
 :::takeaway
 
 Over an algebraically closed field, a solution is the same as a homomorphism $A \to k,$ and the same as a maximal ideal of $A.$ The first step works everywhere. The second step needs that $k$ is algebraically closed.
 
 :::
 
+## Outlook
+
 Two things push us further. We want to solve equations over $\mathbb{R},$ over $\mathbb{Q}$ and over finite fields. And even over $\mathbb{C},$ families lead us to fields such as $\mathbb{C}(t).$ So in [](post:motivating-schemes-2) we take an arbitrary field, look at what breaks, and repair it.
+
+## Summary
+
+- A system of polynomial equations over a field $k$ has a coordinate ring $A.$ Everything that we want to know about the system should be visible in this ring.
+- A solution in $k$ is the same as a homomorphism $A \to k$ of $k$-algebras. This is true for every $k.$
+- If $k$ is algebraically closed, then a solution is also the same as a maximal ideal of $A.$
+- A homomorphism $A \to B$ gives a map between the solution sets in the opposite direction.
+- The general member of a family is a curve over a field such as $\mathbb{C}(t),$ and this field is not algebraically closed.
 
 ## Exercises
 
@@ -347,4 +355,4 @@ Show that the equation $y^2 = t$ has no solution in $\mathbb{C}(t).$ (*Hint*: co
 
 - <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
 - <span id="rei95">[Rei95]</span> M. Reid, *Undergraduate Commutative Algebra*, London Mathematical Society Student Texts 29, Cambridge University Press, 1995.
-- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).
