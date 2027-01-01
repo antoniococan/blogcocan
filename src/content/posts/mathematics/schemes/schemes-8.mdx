@@ -2,14 +2,499 @@
 title: "Schemes - 19"
 subtitle: "What Is A Morphism Of Schemes?"
 author: "Antonio Cocan"
-pubDatetime: 2027-01-01T17:01:00+02:00
-modDatetime: 2027-01-01T17:00:00+02:00
-description: "Maps of affine schemes are ring homomorphisms in the opposite direction."
+pubDatetime: 2027-01-02T01:20:00+02:00
+modDatetime: 2027-01-02T01:20:00+02:00
+description: "Schemes begin to talk to each other. We glue morphisms from pieces, we find all morphisms to an affine scheme, and we see that a morphism can be perfect for the points and still lose something."
 tags:
   - mathematics
   - algebraic-geometry
 featured: false
-draft: true
+draft: false
 ---
 
-This post is in preparation.
+import aMorphismPieceByPiece from "./schemes-8-figures/a-morphism-piece-by-piece-moving.svg";
+import aMorphismPieceByPieceStill from "./schemes-8-figures/a-morphism-piece-by-piece.svg";
+import twoMorphismsBecomeOne from "./schemes-8-figures/two-morphisms-become-one-moving.svg";
+import twoMorphismsBecomeOneStill from "./schemes-8-figures/two-morphisms-become-one.svg";
+import squaringTheProjectiveLine from "./schemes-8-figures/squaring-the-projective-line-moving.svg";
+import squaringTheProjectiveLineStill from "./schemes-8-figures/squaring-the-projective-line.svg";
+import weLookFromOnePoint from "./schemes-8-figures/we-look-from-one-point-moving.svg";
+import weLookFromOnePointStill from "./schemes-8-figures/we-look-from-one-point.svg";
+import twoFunctionsTellThePlace from "./schemes-8-figures/two-functions-tell-the-place-moving.svg";
+import twoFunctionsTellThePlaceStill from "./schemes-8-figures/two-functions-tell-the-place.svg";
+import onlyOnePointIsPossible from "./schemes-8-figures/only-one-point-is-possible-moving.svg";
+import onlyOnePointIsPossibleStill from "./schemes-8-figures/only-one-point-is-possible.svg";
+import fromTheLineToTheCusp from "./schemes-8-figures/from-the-line-to-the-cusp-moving.svg";
+import fromTheLineToTheCuspStill from "./schemes-8-figures/from-the-line-to-the-cusp.svg";
+import constantsThatMove from "./schemes-8-figures/constants-that-move-moving.svg";
+import constantsThatMoveStill from "./schemes-8-figures/constants-that-move.svg";
+import aCircleOverEveryPoint from "./schemes-8-figures/a-circle-over-every-point-moving.svg";
+import aCircleOverEveryPointStill from "./schemes-8-figures/a-circle-over-every-point.svg";
+import aMorphismOverABase from "./schemes-8-figures/a-morphism-over-a-base-moving.svg";
+import aMorphismOverABaseStill from "./schemes-8-figures/a-morphism-over-a-base.svg";
+
+## Introduction
+
+Until now, every scheme in this series has been alone. We have looked at its points, at its functions and at its dimension. But most interesting questions are about *two* schemes. How can we get from a curve to a line? How can a curve lie inside of a plane? When are two schemes the same? For all these questions, we need *morphisms*.
+
+The good news is that we already know the definition. In [](post:schemes-7) we have said that a morphism of schemes is a morphism of locally ringed spaces. And in [](post:schemes-6) we have seen what this means for affine schemes: it is just a homomorphism of rings, in the other direction. In this post, we learn what morphisms look like if the schemes are glued from pieces, and how we can find them.
+
+- We describe a morphism on small affine pieces.
+- We glue morphisms, and we get maps between projective spaces.
+- We find all morphisms to an *affine* scheme. There is a very simple answer.
+- We see that a morphism can be perfect for the points, and still lose a function.
+- We ask that the constants stay where they are, and this leads us to schemes *over a base*.
+
+This post goes with Sections 7.2 to 7.4 of [[Vak25]](#vak25).
+
+## Points Go Forward, Functions Come Back
+
+Let us recall the definition. A morphism $\pi \colon X \to Y$ of schemes consists of two things.
+
+1. **The points go forward.** There is a continuous map from the points of $X$ to the points of $Y.$
+2. **The functions come back.** For every open set $V \subseteq Y,$ there is a ring homomorphism
+
+   $$
+   \pi^\sharp \colon \mathscr{O}_Y(V) \to \mathscr{O}_X(\pi^{-1}(V)),
+   $$
+
+   and it is compatible with restriction. We call $\pi^\sharp(g)$ the *pullback* of $g.$
+
+These two have to fit together: if $g$ is zero at $\pi(x),$ then $\pi^\sharp(g)$ is zero at $x.$ This is the word *locally* in "locally ringed space".
+
+For ordinary functions, the pullback is simply $g \circ \pi.$ First we go to $Y,$ and there we measure. For schemes, we have to say what it is, because a function is more than its values. If $\pi \colon X \to Y$ and $\rho \colon Y \to Z$ are morphisms, then so is $\rho \circ \pi,$ and its pullback first applies $\rho^\sharp$ and then $\pi^\sharp.$
+
+This definition looks heavy. There are infinitely many open sets, and for each of them there is a homomorphism. But we only have to look at small pieces.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aMorphismPieceByPieceStill.src} />
+  <img
+    src={aMorphismPieceByPiece.src}
+    alt="Two large regions X and Y with three small pieces in each of them. One after the other, a piece of X is golden, and an arrow goes from it to a piece of Y"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A morphism $X \to Y$ on three affine pieces.*
+
+:::proposition{#proposition-morphisms-on-pieces title="A morphism on affine pieces"}
+Let $\pi \colon X \to Y$ be a morphism of schemes. Let $\operatorname{Spec} A \subseteq Y$ and $\operatorname{Spec} B \subseteq X$ be affine open sets such that $\pi$ sends all points of $\operatorname{Spec} B$ into $\operatorname{Spec} A.$ Then on this piece,
+
+$$
+\pi \colon \operatorname{Spec} B \to \operatorname{Spec} A
+$$
+
+is $\operatorname{Spec} \varphi$ for exactly one homomorphism $\varphi \colon A \to B.$ Moreover, $X$ is covered by such pieces.
+:::
+
+:::proof
+If we restrict $\pi$ to the open set $\operatorname{Spec} B,$ then we get a morphism of locally ringed spaces from $\operatorname{Spec} B$ to $\operatorname{Spec} A.$ So the first statement is [](post:schemes-6#theorem-morphisms-of-affine-schemes).
+
+For the second statement, let $x \in X,$ and let $\operatorname{Spec} A$ be an affine open neighbourhood of $\pi(x).$ The set $\pi^{-1}(\operatorname{Spec} A)$ is open and contains $x.$ By [](post:schemes-7#proposition-affine-open-sets-form-a-base), there is an affine open set $\operatorname{Spec} B$ that contains $x$ and lies in it.
+:::
+
+So close to every point, a morphism is a homomorphism of rings. Be careful with one thing: the set $\pi^{-1}(\operatorname{Spec} A)$ is open, but it does not have to be affine. So we may need many pieces of $X$ for one piece of $Y.$
+
+## Gluing Morphisms
+
+Now let us go in the other direction. We have some morphisms on small pieces, and we want to make one large morphism.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoMorphismsBecomeOneStill.src} />
+  <img
+    src={twoMorphismsBecomeOne.src}
+    alt="A line, and a curve above it. A golden piece covers the left part, a green piece covers the right part, and a frame shows the middle, where both of them are"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two morphisms that agree on the common part.*
+
+:::theorem{#theorem-gluing-morphisms title="Gluing morphisms"}
+Let $X$ and $Y$ be schemes, and let $X$ be covered by open sets $U_i.$ For each $i$ let $\pi_i \colon U_i \to Y$ be a morphism, and let $\pi_i$ and $\pi_j$ agree on $U_i \cap U_j$ for all $i$ and $j.$ Then there is exactly one morphism $\pi \colon X \to Y$ that agrees with $\pi_i$ on $U_i$ for all $i.$
+:::
+
+:::proof
+**The points.** Every point $x$ lies in some $U_i,$ and we have to set $\pi(x) = \pi_i(x).$ This does not depend on $i.$ The map is continuous, because for an open set $V \subseteq Y$ the preimage $\pi^{-1}(V)$ is the union of the open sets $\pi_i^{-1}(V).$
+
+**The functions.** Let $g \in \mathscr{O}_Y(V).$ The functions $\pi_i^\sharp(g)$ on the sets $\pi_i^{-1}(V)$ agree where two of these sets meet. Since $\mathscr{O}_X$ is a sheaf, there is exactly one function on $\pi^{-1}(V)$ that restricts to all of them, and this must be $\pi^\sharp(g).$ Sums and products go to sums and products, because this is true on every $U_i.$
+
+**Zeros.** If $g$ is zero at $\pi(x)$ and $x \in U_i,$ then $\pi_i^\sharp(g)$ is zero at $x,$ because $\pi_i$ is a morphism of schemes. So $\pi^\sharp(g)$ is zero at $x.$
+:::
+
+So morphisms to $Y$ behave just like functions: they can be restricted to open sets, and they can be glued. This is also how we usually *build* a morphism: we give homomorphisms on affine pieces, and we check that they agree.
+
+:::example{#example-squaring-map title="The squaring map on the projective line"}
+Let $\mathbb{P}^1_k$ be glued from the two lines $\operatorname{Spec} k[x]$ and $\operatorname{Spec} k[y]$ with $y = \frac{1}{x}.$ On the first line, we take the morphism $x \mapsto x^2.$ It belongs to the homomorphism $k[x] \to k[x]$ that sends $x$ to $x^2.$ On the second line, we take $y \mapsto y^2.$ Where both $x$ and $y$ live, we have $y^2 = \frac{1}{x^2}.$ So the two morphisms agree, and together they give a morphism
+
+$$
+\mathbb{P}^1_k \to \mathbb{P}^1_k.
+$$
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={squaringTheProjectiveLineStill.src} />
+  <img
+    src={squaringTheProjectiveLine.src}
+    alt="Two circles with 0 at the bottom and infinity at the top. Two points x and -x on the first circle go to the same point on the second circle. At 0 and at infinity the two points meet"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The squaring map on the real projective line.*
+
+In the picture, the real projective line is a circle. The points $x$ and $-x$ go to the same point $x^2.$ If $x$ becomes larger and larger, then $x$ and $-x$ come together at infinity, and also their image goes to infinity. So infinity is not a problem at all. It is just $y = 0$ on the second piece.
+
+## Maps Between Projective Spaces
+
+With homogeneous coordinates, the squaring map is $(s : t) \mapsto (s^2 : t^2).$ This is much shorter! Both entries are homogeneous of the same degree, and so it does not matter which coordinates we choose for a point: $(\lambda s : \lambda t)$ goes to $(\lambda^2 s^2 : \lambda^2 t^2),$ and this is the same point.
+
+We can do this with any homogeneous polynomials of the same degree. There is only one problem: $(0 : 0)$ is not a point. So not all entries may be zero at the same time.
+
+:::theorem{#theorem-morphisms-with-homogeneous-polynomials title="Morphisms with homogeneous polynomials"}
+Let $F_0, \ldots, F_m \in k[x_0, \ldots, x_n]$ be homogeneous polynomials of the same degree $d \geq 1,$ and let $U \subseteq \mathbb{P}^n_k$ be the open set where *at least one* of them is not zero. Then there is a morphism
+
+$$
+U \to \mathbb{P}^m_k, \quad p \mapsto (F_0(p) : \ldots : F_m(p)).
+$$
+:::
+
+:::proof
+Let $S = k[x_0, \ldots, x_n],$ and let $y_0, \ldots, y_m$ be the coordinates of $\mathbb{P}^m_k.$ The set $U$ is covered by the affine open sets
+
+$$
+\mathbb{D}_+(F_j) = \operatorname{Spec} S_{(F_j)}
+$$
+
+with $F_j \neq 0.$ Here $S_{(F_j)}$ is the ring of fractions of degree $0$ from [](post:schemes-proj). The piece of $\mathbb{P}^m_k$ where $y_j$ is not zero is $\operatorname{Spec} k[\frac{y_0}{y_j}, \ldots, \frac{y_m}{y_j}].$ We define a morphism between these two pieces with the homomorphism
+
+$$
+\frac{y_i}{y_j} \mapsto \frac{F_i}{F_j}.
+$$
+
+This is a fraction of degree $0,$ because all $F_i$ have the same degree.
+
+**They agree.** On $\mathbb{D}_+(F_j) \cap \mathbb{D}_+(F_l),$ the function $\frac{F_l}{F_j}$ is a unit. So with the morphism for $j,$ this set goes into the piece where $y_j$ and $y_l$ are both not zero. There, $\frac{y_i}{y_l}$ is the quotient of $\frac{y_i}{y_j}$ and $\frac{y_l}{y_j},$ and so it goes to
+
+$$
+\frac{F_i}{F_j} \cdot \frac{F_j}{F_l} = \frac{F_i}{F_l}.
+$$
+
+This is the same as with the morphism for $l.$ By [](#theorem-gluing-morphisms), we can glue.
+:::
+
+:::examples{#examples-morphisms-between-projective-spaces title="Morphisms between projective spaces"}
+1. **Curves in space.** The morphism $\mathbb{P}^1_k \to \mathbb{P}^2_k$ with $(s : t) \mapsto (s^2 : st : t^2)$ is defined everywhere, because $s^2$ and $t^2$ are never both zero. With the coordinates $(u : v : w),$ its image is the curve $uw = v^2$ in the plane, and we have met it in [](post:schemes-proj). With degree $3,$ we get the *twisted cubic* $(s^3 : s^2 t : s t^2 : t^3)$ in $\mathbb{P}^3_k.$
+2. **Changing coordinates.** Let $a, b, c, d \in k$ with $ad - bc \neq 0.$ Then $(s : t) \mapsto (as + bt : cs + dt)$ is an isomorphism of $\mathbb{P}^1_k$ with itself. In the usual coordinate, it is the function $x \mapsto \frac{ax + b}{cx + d}.$
+3. **Looking from a point.** The formula $(x : y : z) \mapsto (x : y)$ gives a morphism from $\mathbb{P}^2_k$ *without* the point $(0 : 0 : 1)$ to $\mathbb{P}^1_k.$ At this one point, both entries are zero.
+:::
+
+The third example is a beautiful one. What does it do?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={weLookFromOnePointStill.src} />
+  <img
+    src={weLookFromOnePoint.src}
+    alt="A plane with a hole near the top and a line below the plane. A golden line turns around the hole. All points on it go to the same point of the line below"
+    width="720"
+    height="324"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The morphism $(x : y : z) \mapsto (x : y).$*
+
+Imagine that your eye is at the point $(0 : 0 : 1).$ All points on one line through your eye look the same to you. So each line through this point becomes *one* point of $\mathbb{P}^1_k.$ But what about the eye itself? It lies on *all* of these lines, and so it would have to go to all points at once. There is no good answer, and so the morphism can't be defined there. We will come back to such maps in the post about *rational maps*.
+
+## Morphisms To An Affine Scheme
+
+In general, it is hard to find all morphisms from one scheme to another. But if the *target* is affine, then there is a surprisingly simple answer. We have to give a homomorphism of rings, and nothing else. It doesn't matter how complicated $X$ is!
+
+:::theorem{#theorem-morphisms-to-affine-schemes title="Morphisms to an affine scheme"}
+Let $X$ be a scheme, and let $A$ be a ring. Then $\pi \mapsto \pi^\sharp$ is a bijection between
+
+- the morphisms $X \to \operatorname{Spec} A,$ and
+- the ring homomorphisms $A \to \mathscr{O}_X(X).$
+:::
+
+:::proof
+Let $X$ be covered by affine open sets $U_i = \operatorname{Spec} B_i.$ For a homomorphism $\varphi \colon A \to \mathscr{O}_X(X),$ let
+
+$$
+\varphi_i \colon A \to \mathscr{O}_X(X) \to B_i
+$$
+
+be $\varphi$ and then the restriction to $U_i.$
+
+**Injective.** Let $\pi$ and $\rho$ be morphisms $X \to \operatorname{Spec} A$ with the same homomorphism $\varphi.$ On $U_i,$ both of them belong to the homomorphism $\varphi_i.$ So they agree on $U_i$ by [](post:schemes-6#theorem-morphisms-of-affine-schemes), and this is true for every $i.$ Hence $\pi = \rho.$
+
+**Surjective.** Let $\varphi$ be given, and let $\pi_i = \operatorname{Spec} \varphi_i \colon U_i \to \operatorname{Spec} A.$ We show that $\pi_i$ and $\pi_j$ agree on $U_i \cap U_j.$ It is enough to look at affine open sets $W \subseteq U_i \cap U_j,$ because they cover this set. On $W,$ both morphisms belong to the same homomorphism, namely to $\varphi$ and then the restriction to $W.$ So they agree on $W.$ By [](#theorem-gluing-morphisms), we can glue the $\pi_i$ to a morphism $\pi.$ For $a \in A,$ the function $\pi^\sharp(a)$ and the function $\varphi(a)$ are the same on each $U_i,$ and so they are equal.
+:::
+
+Where does a point $x \in X$ go? To the prime ideal of all $a \in A$ for which the function $\varphi(a)$ is zero at $x.$ So we know where a point goes if we know all the values of these functions there. This is exactly what coordinates do!
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoFunctionsTellThePlaceStill.src} />
+  <img
+    src={twoFunctionsTellThePlace.src}
+    alt="A point runs along a closed curve. Next to it, two bars show the values of two functions, and together they give the place of a point in a plane"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two functions give a morphism to the plane.*
+
+:::corollary{#corollary-functions-are-morphisms title="Functions and coordinates"}
+Let $X$ be a scheme.
+
+1. A function $f \in \mathscr{O}_X(X)$ is the same as a morphism $X \to \operatorname{Spec} \mathbb{Z}[x].$
+2. A list of $n$ functions $f_1, \ldots, f_n$ is the same as a morphism $X \to \operatorname{Spec} \mathbb{Z}[x_1, \ldots, x_n].$
+3. There is exactly one morphism $X \to \operatorname{Spec} \mathbb{Z}.$
+4. There is a natural morphism $X \to \operatorname{Spec} \mathscr{O}_X(X),$ and it is an isomorphism if and only if $X$ is affine.
+:::
+
+:::proof
+1\. and 2. A homomorphism from $\mathbb{Z}[x_1, \ldots, x_n]$ to a ring is determined by the images of the variables, and we can choose them freely.
+
+3\. There is exactly one homomorphism from $\mathbb{Z}$ to any ring.
+
+4\. We take the identity $\mathscr{O}_X(X) \to \mathscr{O}_X(X).$ If $X = \operatorname{Spec} A$ is affine, then $\mathscr{O}_X(X) = A,$ and the morphism that belongs to the identity is the identity. Conversely, if it is an isomorphism, then $X$ is isomorphic to an affine scheme.
+:::
+
+So in [](post:schemes-6) we could say that a function is a map to the line, and now this is true for *every* scheme. The third statement says that every scheme lies over $\operatorname{Spec} \mathbb{Z},$ and so every scheme has to do with prime numbers, if we want it or not.
+
+The theorem is also very good at telling us what is *impossible*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onlyOnePointIsPossibleStill.src} />
+  <img
+    src={onlyOnePointIsPossible.src}
+    alt="A closed curve in a plane wobbles and then becomes smaller and smaller until it is only one point"
+    width="720"
+    height="340"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A morphism from the projective line to the plane.*
+
+:::example{#example-projective-line-to-affine title="From the projective line to an affine scheme"}
+How many ways are there to put the projective line into a plane? Let $\pi \colon \mathbb{P}^1_k \to \operatorname{Spec} A$ be a morphism to any affine scheme. It belongs to a homomorphism $A \to \mathscr{O}(\mathbb{P}^1_k).$ But by [](post:schemes-gluing#theorem-functions-on-the-projective-line), the only functions on $\mathbb{P}^1_k$ are the constants in $k.$ So we have a homomorphism $A \to k,$ and the morphism goes through a single point:
+
+$$
+\mathbb{P}^1_k \to \operatorname{Spec} k \to \operatorname{Spec} A.
+$$
+
+All points of $\mathbb{P}^1_k$ land at the same place! There are no coordinates that could move, and so the projective line can only collapse to one point.
+:::
+
+What about the other direction? Morphisms *from* an affine scheme to an arbitrary scheme $Y$ do not have such a simple description. A morphism $\operatorname{Spec} B \to Y$ is like a point of $Y$ whose coordinates lie in $B.$ This is a very deep way to think about schemes, and we will look at it in its own post.
+
+| Target | How do we find the morphisms $X \to Y?$ |
+|---|---|
+| $Y = \operatorname{Spec} A$ | homomorphisms $A \to \mathscr{O}_X(X)$ |
+| $Y = \operatorname{Spec} \mathbb{Z}[x_1, \ldots, x_n]$ | lists of $n$ functions on $X$ |
+| $Y = \mathbb{P}^m_k$ | for example, with homogeneous polynomials |
+| any $Y$ | on affine pieces, and then we glue |
+
+## Perfect For The Points
+
+When are two schemes the same? An *isomorphism* is a morphism $\pi \colon X \to Y$ with an inverse morphism $Y \to X.$ By [](post:schemes-locally-ringed-spaces#proposition-isomorphisms), this means that $\pi$ is a homeomorphism for the points *and* an isomorphism for the functions. Do we really need the second part? Let us look at the cusp from [](post:schemes-normal) once more.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fromTheLineToTheCuspStill.src} />
+  <img
+    src={fromTheLineToTheCusp.src}
+    alt="A point moves on a line, and at the same time another point moves on a curve with a sharp corner. Every point of the line belongs to exactly one point of the curve"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The morphism $t \mapsto (t^2, t^3).$*
+
+:::example{#example-line-to-cusp title="From the line to the cusp"}
+The morphism from the line to the cusp $y^2 = x^3$ with $t \mapsto (t^2, t^3)$ belongs to the inclusion
+
+$$
+k[t^2, t^3] \to k[t].
+$$
+
+**The points are perfect.** If we remove the corner and the point $t = 0,$ then both rings become $k[t]_t,$ and the morphism is an isomorphism there. Over the corner there is only the point $t = 0,$ because a prime ideal of $k[t]$ that contains $t^2$ and $t^3$ contains $t.$ So the map of points is bijective. Closed sets that are not everything are finite sets of closed points on both sides, and so the map is even a homeomorphism.
+
+**The functions are not.** The function $t$ on the line is not the pullback of any function on the cusp. So the morphism is *not* an isomorphism. In fact, no other morphism is an isomorphism either, because $k[t]$ is normal and $k[t^2, t^3]$ is not.
+:::
+
+So a morphism can send each point to exactly one partner, and in both directions this can be continuous, but still something is lost. The sharp corner can't be seen in the topology. Only the functions know it.
+
+There is an even simpler example: $k[\varepsilon]/\langle \varepsilon^2 \rangle \to k$ with $\varepsilon \mapsto 0$ gives a morphism from the point to the double point. For the points, nothing could be easier. But the function $\varepsilon$ gets lost.
+
+## Constants Should Stay Constant
+
+Let us look at the scheme $\operatorname{Spec} \mathbb{C}.$ It is only one point. How many morphisms are there from this point to itself? Only one, you would say. But morphisms of affine schemes are homomorphisms of rings, and there are many homomorphisms $\mathbb{C} \to \mathbb{C}.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={constantsThatMoveStill.src} />
+  <img
+    src={constantsThatMove.src}
+    alt="Three coloured points in the complex plane go to the other side of the real line and come back. The points on the real line do not move"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Complex conjugation.*
+
+One of them is complex conjugation. It sends $a + bi$ to $a - bi,$ and it respects sums and products. There are even infinitely many others, which are so wild that nobody can draw them.
+
+Is this what we want? If we study curves over the complex numbers, then the numbers in $\mathbb{C}$ are *constants*. A map between two curves should change the coordinates $x$ and $y,$ but it should not exchange the numbers $i$ and $-i.$ So we have to tell the morphisms which functions are the constants.
+
+How can we say this? A scheme "over $\mathbb{C}$" is a scheme $X$ whose rings of functions all contain the constants from $\mathbb{C},$ or at least know where the constants go. So there should be a homomorphism $\mathbb{C} \to \mathscr{O}_X(X).$ But by [](#theorem-morphisms-to-affine-schemes), this is the same as a *morphism* $X \to \operatorname{Spec} \mathbb{C}!$ So we don't need any new kind of data.
+
+:::definition{#definition-scheme-over-a-base title="Scheme over a base"}
+Let $S$ be a scheme.
+
+1. A *scheme over* $S,$ or an *$S$-scheme*, is a scheme $X$ together with a morphism $X \to S.$
+2. Let $X$ and $Y$ be schemes over $S.$ A *morphism over* $S$ is a morphism $\pi \colon X \to Y$ such that
+
+   $$
+   X \to Y \to S
+   $$
+
+   is the same as the given morphism $X \to S.$
+
+If $S = \operatorname{Spec} R,$ then we also say "over $R$".
+:::
+
+:::proposition{#proposition-morphisms-over-a-ring title="Morphisms over a ring"}
+Let $R \to A$ and $R \to B$ be homomorphisms of rings. The morphisms $\operatorname{Spec} B \to \operatorname{Spec} A$ over $R$ are exactly the morphisms $\operatorname{Spec} \varphi$ for the homomorphisms $\varphi \colon A \to B$ that send the image of each $r \in R$ in $A$ to the image of $r$ in $B.$
+:::
+
+:::proof
+The composition $\operatorname{Spec} B \to \operatorname{Spec} A \to \operatorname{Spec} R$ belongs to the composition $R \to A \to B.$ By [](post:schemes-6#theorem-morphisms-of-affine-schemes), it is equal to the given morphism if and only if $R \to A \to B$ is equal to the given homomorphism $R \to B.$
+:::
+
+So complex conjugation is not a morphism over $\mathbb{C},$ because it moves the constant $i.$ But it is a morphism over $\mathbb{R}!$ The real numbers stay where they are. So it is important to say over which base we are working.
+
+Here are two useful special cases.
+
+- Every scheme is a scheme over $\mathbb{Z},$ in exactly one way, and every morphism is a morphism over $\mathbb{Z}.$ So nothing is lost if we always talk about schemes over a base.
+- If $X$ is a scheme over $k,$ then the functions on $X$ are the same as the morphisms $X \to \operatorname{Spec} k[x]$ over $k.$ So over $k$ we can use the line over $k$ instead of $\operatorname{Spec} \mathbb{Z}[x].$
+
+The constants can also decide whether two schemes are the same. The curves $x^2 + y^2 = 1$ and $x^2 + y^2 = -1$ are not isomorphic over $\mathbb{R},$ because the first one has points with real coordinates and the second one has none. But over $\mathbb{C},$ they are isomorphic: we replace $x$ by $ix$ and $y$ by $iy.$
+
+## A Scheme Over A Base Is A Family
+
+If $S$ is a single point, then a scheme over $S$ is a scheme with constants. But $S$ can be any scheme! What does a morphism $X \to S$ look like if $S$ is a line?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aCircleOverEveryPointStill.src} />
+  <img
+    src={aCircleOverEveryPoint.src}
+    alt="A point moves on a line, and above it there is a circle. When the point comes to 0, the circle becomes a single point"
+    width="720"
+    height="360"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The family $x^2 + y^2 = t.$*
+
+Let $X = \operatorname{Spec} \mathbb{R}[x, y, t]/\langle x^2 + y^2 - t \rangle,$ and let $S = \operatorname{Spec} \mathbb{R}[t].$ Over each point of the line, that is, for each number $t,$ there is one curve $x^2 + y^2 = t.$ If $t$ becomes smaller, then the circle becomes smaller. At $t = 0,$ it is only a point in the real picture. (Over $\mathbb{C},$ it is a pair of lines.) For negative $t,$ we don't see anything, but the curve is still there.
+
+So a morphism $X \to S$ is a *family of schemes*, one for each point of $S.$ And it is not only a collection of schemes. All of them together form *one* scheme $X,$ and so we can ask how the members of the family change if we move in $S.$
+
+The same is true for $S = \operatorname{Spec} \mathbb{Z}.$ A scheme over $\mathbb{Z}$ is a family with one member for each prime number. We have seen this with the curve $x^2 + 1 = 0$ in the arithmetic plane.
+
+And what is a morphism *over* $S$ in this picture?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aMorphismOverABaseStill.src} />
+  <img
+    src={aMorphismOverABase.src}
+    alt="Two curves X and Y above a line S. A point on X goes to the point on Y that is directly below it, and both lie over the same point of S"
+    width="720"
+    height="346"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A morphism over $S.$*
+
+It sends each point of $X$ to a point of $Y$ that lies over *the same point of* $S.$ So each member of the first family is mapped to the member of the second family at the same place. Nobody jumps from one place to another. If $S$ is the spectrum of a field, then this is only about the constants. But the definition is the same.
+
+This is one of the most important ideas in modern algebraic geometry, and it goes back to Alexander Grothendieck: we should not study a single scheme, but a scheme *over* another one. A property of a morphism $X \to S$ is a property of the whole family.
+
+## Outlook
+
+Now we know what morphisms are, and we have some ways to find them. In the next step we look at morphisms *from* affine schemes, especially from the spectrum of a field. They will give us back the old idea of a solution of equations: a point with real coordinates, with rational coordinates or with coordinates modulo $7.$ We will see that a scheme is completely determined if we know all its points of this kind.
+
+## Summary
+
+- A morphism sends points forward and functions back, and zero stays zero.
+- On affine pieces, a morphism is a ring homomorphism.
+- Morphisms can be glued if they agree where two pieces meet.
+- Homogeneous polynomials of the same degree give a morphism between projective spaces, where not all of them are zero.
+- The morphisms $X \to \operatorname{Spec} A$ are the homomorphisms $A \to \mathscr{O}_X(X).$ So functions are morphisms to the line, and $n$ functions give a morphism to the space with $n$ coordinates.
+- Every morphism from $\mathbb{P}^1_k$ to an affine scheme goes through a single point.
+- A morphism can be a homeomorphism for the points without being an isomorphism, such as the morphism from the line to the cusp.
+- A *scheme over* $S$ is a scheme $X$ with a morphism $X \to S.$ Morphisms over $S$ have to respect this. If $S = \operatorname{Spec} k,$ then the constants stay where they are.
+- We can think of $X \to S$ as a family of schemes, one for each point of $S.$
+
+## Exercises
+
+:::exercise
+Let $\pi \colon \operatorname{Spec} k[x] \to \operatorname{Spec} k[u, v]$ be given by $u \mapsto x^2 - 1$ and $v \mapsto x^3 - x.$ Which curve is the image? Which two points have the same image? Find the pullback of the function $v^2 - u^3.$
+:::
+
+:::exercise
+Show that the morphism $x \mapsto \frac{1}{x}$ from $\operatorname{Spec} k[x]_x$ to $\operatorname{Spec} k[x]$ can be extended to an isomorphism $\mathbb{P}^1_k \to \mathbb{P}^1_k.$ What does it look like with homogeneous coordinates?
+:::
+
+:::exercise
+Let $f \in k[x]$ be a polynomial of degree $d \geq 1.$ Show that $x \mapsto f(x)$ extends to a morphism $\mathbb{P}^1_k \to \mathbb{P}^1_k.$ Write it with homogeneous coordinates, and find the image of $\infty.$
+:::
+
+:::exercise
+Let $F_0 = x^2,$ $F_1 = xy$ and $F_2 = xz$ in $k[x, y, z].$ On which open set of $\mathbb{P}^2_k$ do they define a morphism to $\mathbb{P}^2_k?$ Can this morphism be extended to a larger open set?
+:::
+
+:::exercise
+Find all morphisms from $\operatorname{Spec} \mathbb{Q}$ to $\operatorname{Spec} \mathbb{Z},$ and from $\operatorname{Spec} \mathbb{F}_p$ to $\operatorname{Spec} \mathbb{Z}.$ Are there morphisms from $\operatorname{Spec} \mathbb{F}_2$ to $\operatorname{Spec} \mathbb{Q}?$
+:::
+
+:::exercise
+Let $U$ be the plane without the origin. Describe the natural morphism $U \to \operatorname{Spec} \mathscr{O}_U(U).$ Do the same for the line with two origins.
+:::
+
+:::exercise
+Let $X$ be a scheme. Show that there is a natural morphism from $X_{\mathrm{red}}$ to $X,$ and that every morphism from a *reduced* scheme to $X$ goes through it in exactly one way. (Hint: first let $X$ be affine.)
+:::
+
+:::exercise
+How many automorphisms does $\operatorname{Spec} \mathbb{C}[x]/\langle x^2 + 1 \rangle$ have over $\mathbb{C}?$ How many does $\operatorname{Spec} \mathbb{C}$ have over $\mathbb{R}?$
+:::
+
+:::exercise
+Let $k$ be a field with $p$ elements, where $p$ is a prime number. Show that $a \mapsto a^p$ gives a morphism $\operatorname{Spec} k[x] \to \operatorname{Spec} k[x]$ over $k$ that does not move any closed point of the form $\langle x - a \rangle$ with $a \in k.$ Is it the identity?
+:::
+
+:::exercise
+Let $X = \operatorname{Spec} k[x, y]/\langle xy \rangle$ lie over $S = \operatorname{Spec} k[x].$ Describe the member of this family over each point of $S.$ Then find a morphism $S \to X$ over $S.$ How many are there?
+:::
+
+## References
+
+- <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
+- <span id="gw20">[GW20]</span> U. Görtz and T. Wedhorn, *Algebraic Geometry I: Schemes*, 2nd ed., Springer Spektrum, 2020.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).
