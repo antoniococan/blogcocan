@@ -3,7 +3,7 @@ title: "Linear Algebra - 16"
 subtitle: "Diagonalization"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-21T00:20:00+02:00
-modDatetime: 2027-01-01T15:23:00+02:00
+modDatetime: 2027-01-01T15:43:00+02:00
 description: "With the right axes, a complicated map becomes simple. We find out which maps have such axes, and we use them for high powers, for the Fibonacci numbers and for differential equations."
 tags:
   - mathematics
@@ -156,6 +156,8 @@ $(\Rightarrow)$ Let $A$ be diagonalizable. We take a basis $v_1, \ldots, v_n$ of
 $(\Leftarrow)$ Let $A = QDQ^{-1}.$ Then $AQ = QD,$ and so $Av_k = \lambda_k v_k$ for all $k.$ Since $Q$ is invertible, its columns form a basis by the same theorem. So they are a basis of eigenvectors.
 :::
 
+In the language of [](post:linear-algebra-9#definition-similar), a matrix is diagonalizable if and only if it is *similar* to a diagonal matrix.
+
 So we have a recipe:
 
 1. Find the eigenvalues.
@@ -243,6 +245,8 @@ By [](post:linear-algebra-13#corollary-sum-of-eigenspaces), the sum of the eigen
 :::
 
 The proof also answers the question from the recipe. The long list spans $W$ and has the length $\dim W.$ So it is always linearly independent.
+
+(The dimension of $E(\lambda, T)$ is also called the *geometric multiplicity* of $\lambda.$ There is a second way to count an eigenvalue, the *algebraic multiplicity*. We will need it in the fifth chapter, when there are not enough eigenvectors.)
 
 If there are as many different eigenvalues as possible, then we do not have to count at all.
 
@@ -336,7 +340,7 @@ Compare this with [](post:linear-algebra-15#theorem-existence-of-an-upper-triang
 And often we can use the test without any calculation.
 
 :::example{#example-use-the-test title="No calculation needed"}
-(1) *Projections.* If $P^2 = P,$ then $z^2 - z = z(z - 1)$ is a multiple of the minimal polynomial. So the minimal polynomial is $z,$ $z - 1$ or $z(z - 1),$ and no factor appears twice. Every projection is diagonalizable, with the numbers $1$ and $0$ on the diagonal.
+(1) *Projections.* By [](post:linear-algebra-7#proposition-projections), these are the operators with $P^2 = P.$ So $z^2 - z = z(z - 1)$ is a multiple of the minimal polynomial. Hence the minimal polynomial is $z,$ $z - 1$ or $z(z - 1),$ and no factor appears twice. Every projection is diagonalizable, with the numbers $1$ and $0$ on the diagonal.
 
 (2) *Twice is nothing.* Let $T^2 = I,$ as for a reflection, and let $2 \neq 0$ in $\mathbb{F}.$ Then $z^2 - 1 = (z - 1)(z + 1)$ is a multiple of the minimal polynomial, and $1 \neq -1.$ So $T$ is diagonalizable.
 
