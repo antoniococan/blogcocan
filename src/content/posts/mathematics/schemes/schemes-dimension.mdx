@@ -1,0 +1,815 @@
+---
+title: "Schemes - 18"
+subtitle: "Dimension"
+author: "Antonio Cocan"
+pubDatetime: 2027-01-02T00:35:00+02:00
+modDatetime: 2027-01-02T00:35:00+02:00
+description: "Why do we call the whole numbers a curve? We find the dimension of a scheme by counting steps, we learn what one equation can do, and we see that small holes can be filled."
+tags:
+  - mathematics
+  - algebraic-geometry
+featured: false
+draft: false
+---
+
+import twoStepsDown from "./schemes-dimension-figures/two-steps-down-moving.svg";
+import twoStepsDownStill from "./schemes-dimension-figures/two-steps-down.svg";
+import twoWaysDown from "./schemes-dimension-figures/two-ways-down-moving.svg";
+import twoWaysDownStill from "./schemes-dimension-figures/two-ways-down.svg";
+import theDimensionCanChange from "./schemes-dimension-figures/the-dimension-can-change-moving.svg";
+import theDimensionCanChangeStill from "./schemes-dimension-figures/the-dimension-can-change.svg";
+import closerAndCloser from "./schemes-dimension-figures/closer-and-closer-moving.svg";
+import closerAndCloserStill from "./schemes-dimension-figures/closer-and-closer.svg";
+import tooManyProducts from "./schemes-dimension-figures/too-many-products-moving.svg";
+import tooManyProductsStill from "./schemes-dimension-figures/too-many-products.svg";
+import stepsDownAndStepsUp from "./schemes-dimension-figures/steps-down-and-steps-up-moving.svg";
+import stepsDownAndStepsUpStill from "./schemes-dimension-figures/steps-down-and-steps-up.svg";
+import stepsUpAndFreeCoordinates from "./schemes-dimension-figures/steps-up-and-free-coordinates-moving.svg";
+import stepsUpAndFreeCoordinatesStill from "./schemes-dimension-figures/steps-up-and-free-coordinates.svg";
+import oneEquationOneStep from "./schemes-dimension-figures/one-equation-one-step-moving.svg";
+import oneEquationOneStepStill from "./schemes-dimension-figures/one-equation-one-step.svg";
+import eachEquationTakesOne from "./schemes-dimension-figures/each-equation-takes-one-moving.svg";
+import eachEquationTakesOneStill from "./schemes-dimension-figures/each-equation-takes-one.svg";
+import aCurveThatNeverArrives from "./schemes-dimension-figures/a-curve-that-never-arrives-moving.svg";
+import aCurveThatNeverArrivesStill from "./schemes-dimension-figures/a-curve-that-never-arrives.svg";
+import badPointsAreNeverAlone from "./schemes-dimension-figures/bad-points-are-never-alone-moving.svg";
+import badPointsAreNeverAloneStill from "./schemes-dimension-figures/bad-points-are-never-alone.svg";
+import everyZeroHasANumber from "./schemes-dimension-figures/every-zero-has-a-number-moving.svg";
+import everyZeroHasANumberStill from "./schemes-dimension-figures/every-zero-has-a-number.svg";
+import howManyDirections from "./schemes-dimension-figures/how-many-directions-moving.svg";
+import howManyDirectionsStill from "./schemes-dimension-figures/how-many-directions.svg";
+import theFibresCanJump from "./schemes-dimension-figures/the-fibres-can-jump-moving.svg";
+import theFibresCanJumpStill from "./schemes-dimension-figures/the-fibres-can-jump.svg";
+
+## Introduction
+
+We have used the words *point*, *curve*, *surface* and *space* from the beginning. We have called $\operatorname{Spec} k[x, y]$ a plane, and even $\operatorname{Spec} \mathbb{Z}[x].$ But what do these words really mean? A scheme has no centimetres, and we can't measure any lengths or areas in $\operatorname{Spec} \mathbb{Z}.$
+
+In this post we define the *dimension* of a scheme. It is surprisingly simple: we only have to *count*. The family tree of the points from [](post:schemes-points) already contains everything that we need.
+
+- We count the steps in the family tree, and we get the dimension.
+- We show that the space with $n$ coordinates really has dimension $n.$
+- We ask for the dimension at a single point, because a scheme can be large at one place and small at another.
+- If we count upwards instead of downwards, then we get the *codimension*. We learn how these numbers fit together, and when they do not.
+- We show one of the most important theorems of this theory: *one equation takes away at most one dimension*.
+- At the end, we understand better what makes normal schemes so good: small holes in them can be filled.
+
+This post goes with Sections 12.1 to 12.3 and 13.5 of [[Vak25]](#vak25).
+
+## Counting Steps
+
+How can we see that a plane has two dimensions if we can't measure anything? Here is the idea. We put shapes inside of each other, and each one has to be smaller than the last one.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoStepsDownStill.src} />
+  <img
+    src={twoStepsDown.src}
+    alt="A plane with a curve on it, and a point on the curve. First the whole plane is golden, then the curve, and then the point"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A plane, a curve and a point.*
+
+We begin with the whole plane. Inside of it there is a curve, and inside of the curve there is a point. Then we can't go on. So there are *two steps*. In the three-dimensional space we could make three steps: space, surface, curve, point. And on a line there is only one step.
+
+Of course, we have to be careful with the word *shape*. If we could take any closed sets, then we could start with ten points, then take nine of them, then eight, and we would never know what we are counting. So we only allow shapes that are in one piece, the *irreducible* ones.
+
+:::definition{#definition-dimension title="Dimension"}
+Let $X \neq \varnothing$ be a topological space. A *chain* of length $n$ in $X$ consists of irreducible closed subsets
+
+$$
+Y_0 \subsetneq Y_1 \subsetneq \ldots \subsetneq Y_n.
+$$
+
+The *dimension* of $X$ is the largest length of a chain in $X,$ and we write $\dim X.$ If there are arbitrarily long chains, then $\dim X = \infty.$
+:::
+
+Be careful: we count the *steps*, and not the sets. A chain of length $2$ has three sets.
+
+In a scheme, every irreducible closed set has exactly one generic point, by [](post:schemes-points#theorem-points-and-irreducible-closed-sets). So a chain is a way down in the family tree:
+
+$$
+\eta_n \rightsquigarrow \ldots \rightsquigarrow \eta_1 \rightsquigarrow \eta_0.
+$$
+
+And in $\operatorname{Spec} A$ the points are prime ideals. So $\dim \operatorname{Spec} A$ is the largest number $n$ for which there are prime ideals
+
+$$
+\mathfrak{p}_0 \subsetneq \mathfrak{p}_1 \subsetneq \ldots \subsetneq \mathfrak{p}_n.
+$$
+
+This number is called the *Krull dimension* of the ring $A,$ and we write $\dim A.$ It is named after Wolfgang Krull, who had the courage to define the dimension of a ring without any geometry.
+
+:::examples{#examples-first-dimensions title="First dimensions"}
+1. A field has only one prime ideal. So $\dim k = 0,$ and $\operatorname{Spec} k$ is a point. The double point and $\operatorname{Spec}(\mathbb{Z}/\langle n \rangle)$ have dimension $0,$ too.
+2. In $\mathbb{Z}$ we have $\langle 0 \rangle \subsetneq \langle p \rangle,$ and no prime ideal lies between them or above $\langle p \rangle.$ So $\dim \mathbb{Z} = 1.$ The whole numbers are a *curve*!
+3. In the same way, $\dim k[x] = 1,$ and $\dim A = 1$ for every integral domain $A$ that is not a field and in which every ideal has one generator.
+4. The local ring $\mathbb{Z}_{\langle 5 \rangle}$ has only the prime ideals $\langle 0 \rangle$ and $\langle 5 \rangle.$ So it has dimension $1,$ although its spectrum has only two points. The dimension is not about the number of points.
+:::
+
+What about the arithmetic plane $\operatorname{Spec} \mathbb{Z}[x]?$ We know all its points from [](post:schemes-points#theorem-points-of-the-arithmetic-plane).
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoWaysDownStill.src} />
+  <img
+    src={twoWaysDown.src}
+    alt="Four boxes with the prime ideals 0, 5, x squared plus 1, and 5 together with x minus 2. First the way over 5 is golden, and then the way over x squared plus 1"
+    width="720"
+    height="340"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two chains in $\operatorname{Spec} \mathbb{Z}[x].$*
+
+From the top, we can go to $\langle 5 \rangle,$ and then to $\langle 5, x - 2 \rangle.$ Or we can go along the curve $\langle x^2 + 1 \rangle,$ and we arrive at the same point. In both ways there are two steps. There is no longer way, because there are only the three rows $\langle 0 \rangle,$ then $\langle p \rangle$ or $\langle f \rangle,$ and then $\langle p, f \rangle.$ (No ideal in the middle row contains another one from this row, because both are generated by one irreducible element.) So $\dim \mathbb{Z}[x] = 2,$ and it is correct to call it a plane.
+
+## Pieces And Components
+
+How can we find the dimension of a scheme that is glued from pieces?
+
+:::proposition{#proposition-rules-for-dimension title="Rules for the dimension"}
+Let $X \neq \varnothing$ be a scheme.
+
+1. If $X$ is covered by open sets $U_i \neq \varnothing,$ then $\dim X$ is the largest of the numbers $\dim U_i.$
+2. $\dim X$ is the largest dimension of its irreducible components.
+3. $X$ and its reduction $X_{\mathrm{red}}$ have the same dimension.
+4. If $Y \subseteq X$ is closed and not empty, then $\dim Y \leq \dim X.$ If $X$ is irreducible, $\dim X$ is finite and $\dim Y = \dim X,$ then $Y = X.$
+
+(In 1. and 2., the largest number is $\infty$ if the numbers can be arbitrarily large.)
+:::
+
+:::proof
+We use chains of points $\eta_n \rightsquigarrow \ldots \rightsquigarrow \eta_0$ in which any two points are different.
+
+1. A chain of points in $U_i$ is also a chain in $X.$ So $\dim U_i \leq \dim X.$ Now let $\eta_n \rightsquigarrow \ldots \rightsquigarrow \eta_0$ be a chain in $X.$ The lowest point $\eta_0$ lies in some $U_i.$ Open sets go up in the family tree, and so all points of the chain lie in $U_i.$ Hence the chain is also a chain in $U_i.$
+
+2. The largest set $Y_n$ of a chain is irreducible. So it lies in a component by [](post:schemes-9#proposition-irreducible-components), and then the whole chain lies in this component.
+
+3. Both have the same space.
+
+4. Irreducible closed subsets of $Y$ are also irreducible closed subsets of $X.$ So $\dim Y \leq \dim X.$ For the second statement, we prove the contrapositive. Let $X$ be irreducible and $Y \neq X.$ Then we can put $X$ on top of every chain in $Y,$ and so $\dim X \geq \dim Y + 1.$
+:::
+
+By 1., it is enough to look at affine pieces. But we have to look at *all* pieces of a cover, because the dimension can be different at different places.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theDimensionCanChangeStill.src} />
+  <img
+    src={theDimensionCanChange.src}
+    alt="A plane with a line that stands on it. A point moves around on the plane, then it goes up on the line and comes back"
+    width="720"
+    height="346"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The scheme $xz = yz = 0.$*
+
+The scheme $xz = yz = 0$ consists of a plane and a line. By 2., its dimension is $2,$ because the larger component wins. But is it a surface? No, because one component is only a line. Is it a curve? No, because one component is a plane. So a single number does not tell us everything.
+
+:::definition{#definition-pure-dimension title="Pure dimension"}
+A scheme has *pure dimension* $n$ if *every* irreducible component has dimension $n.$ In this post, a *curve* is a scheme of pure dimension $1,$ and a *surface* is a scheme of pure dimension $2.$
+:::
+
+So "dimension $2$" means that the *largest* component has dimension $2,$ and "surface" means that *all* of them do. An irreducible scheme always has pure dimension, because it has only one component. The cross $xy = 0$ has two components, but both are lines. So it is a curve.
+
+## Dimension At A Point
+
+If the components have different dimensions, then we should ask *where we are*. Let us stand at a point, and let us look at smaller and smaller neighbourhoods.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={closerAndCloserStill.src} />
+  <img
+    src={closerAndCloser.src}
+    alt="A plane with a line that stands on it. First a circle around a point of the line becomes smaller, until it does not touch the plane any more. Then a circle around the point where the line meets the plane becomes smaller, and it always contains a part of the plane"
+    width="720"
+    height="350"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Neighbourhoods of a point on the line, and of the point where the line meets the plane.*
+
+First we stand on the line, outside of the plane. A large neighbourhood also contains a part of the plane, and so it has dimension $2.$ But this has nothing to do with our point. If we make the neighbourhood smaller, then the plane disappears, and only the line is left. Then we stand on the plane, where it meets the line. Here every neighbourhood contains a part of the plane, and it does not help to look closer.
+
+(The circles in the picture are only an idea. In the Zariski topology, open sets are large. A "smaller" neighbourhood here means that we remove the whole plane.)
+
+:::definition{#definition-dimension-at-a-point title="Dimension at a point"}
+Let $x$ be a point of a scheme $X.$ The *dimension of* $X$ *at* $x$ is the smallest of the numbers $\dim U,$ where $U$ is an open neighbourhood of $x.$ We write $\dim_x X.$
+:::
+
+| Where we stand | $\dim_x X$ |
+|---|---|
+| on the line, outside of the plane | $1$ |
+| on the plane, outside of the line | $2$ |
+| at the point where they meet | $2$ |
+
+:::proposition{#proposition-dimension-at-a-point title="Rules for the dimension at a point"}
+Let $X \neq \varnothing$ be a scheme.
+
+1. $\dim X$ is the largest of the numbers $\dim_x X$ with $x \in X.$
+2. For every $n,$ the set of all $x \in X$ with $\dim_x X \geq n$ is closed.
+3. If $x \rightsquigarrow y,$ then $\dim_x X \leq \dim_y X.$
+:::
+
+:::proof
+1. Since $X$ is a neighbourhood of every point, $\dim_x X \leq \dim X.$ Now let $\eta_n \rightsquigarrow \ldots \rightsquigarrow \eta_0$ be a chain in $X.$ Every open neighbourhood of $\eta_0$ contains the whole chain, because open sets go up in the family tree. So $\dim_{\eta_0} X \geq n.$
+
+2. We show that the complement is open. Let $\dim_x X < n.$ Then $x$ has an open neighbourhood $U$ with $\dim U < n.$ This $U$ is also a neighbourhood of all its other points, and so $\dim_y X < n$ for every $y \in U.$
+
+3. Every open neighbourhood of $y$ also contains $x.$ So there are at least as many neighbourhoods of $x$ to choose from, and the smallest number can only be smaller.
+:::
+
+The second rule says in which direction the dimension can jump. If we walk along the line towards the plane, then the dimension is $1, 1, 1, \ldots,$ and at the last point it jumps up to $2.$ It can jump *up* at special points, but it never jumps *down* there.
+
+## The Space With $n$ Coordinates
+
+It should be true that $\dim k[x_1, \ldots, x_n] = n.$ One half is easy: there is the chain
+
+$$
+\begin{aligned}
+\langle 0 \rangle \subsetneq \langle x_1 \rangle &\subsetneq \langle x_1, x_2 \rangle \subsetneq \ldots \\
+&\subsetneq \langle x_1, \ldots, x_n \rangle,
+\end{aligned}
+$$
+
+and it has length $n.$ All these ideals are prime, because the quotients are rings of polynomials in the remaining variables. But could there be a longer chain? There are so many strange prime ideals in several variables!
+
+Here is a beautiful reason why this is impossible. It uses only counting. Let us begin with the line, and let us take *two* polynomials $f$ and $g$ in only one variable $x.$ We claim that they can't be independent from each other: there is always an equation between them. For example, $f = x^2$ and $g = x^3$ satisfy $f^3 - g^2 = 0.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={tooManyProductsStill.src} />
+  <img
+    src={tooManyProducts.src}
+    alt="Two bars that grow step by step: the number of products and the number of coefficients. In the first steps the second bar is higher or equal, and then the first one is higher"
+    width="720"
+    height="350"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The products $f^i g^j,$ and the coefficients of a polynomial in one variable.*
+
+Why is this so? Let $f$ and $g$ have degree at most $3.$ We look at all products $f^i g^j$ with $i + j \leq d.$ There are $\frac{(d + 1)(d + 2)}{2}$ of them. But each of them is a polynomial of degree at most $3d,$ and such a polynomial has only $3d + 1$ coefficients. For small $d,$ there is enough room. But a square grows faster than a line! From $d = 4$ on, there are more products than coefficients. So by linear algebra, the products are linearly dependent, and this is an equation between $f$ and $g.$
+
+:::lemma{#lemma-too-many-polynomials title="Too many polynomials"}
+Any $n + 1$ polynomials $f_0, \ldots, f_n \in k[x_1, \ldots, x_n]$ satisfy an equation $P(f_0, \ldots, f_n) = 0,$ where $P \neq 0$ is a polynomial in $n + 1$ variables with coefficients in $k.$
+:::
+
+:::proof
+Let $D \geq 1$ be a number such that all $f_i$ have degree at most $D.$ We look at the products $f_0^{i_0} \cdots f_n^{i_n}$ in which every exponent is at most $d.$ There are $(d + 1)^{n + 1}$ of them. Each of them has degree at most $(n + 1) d D.$ A polynomial in $n$ variables with this degree has at most $((n + 1) d D + 1)^n$ coefficients, because every exponent is at most $(n + 1) d D.$ As a polynomial in $d,$ the first number has degree $n + 1$ and the second one only degree $n.$ So if $d$ is large enough, then there are more products than coefficients. Hence the products are linearly dependent.
+:::
+
+What do equations have to do with prime ideals? If a chain is too long, then it gives us elements that do *not* satisfy any equation.
+
+:::theorem{#theorem-dimension-of-affine-space title="The dimension of the space with coordinates"}
+Let $A \neq 0$ be a ring that contains the field $k,$ such that any $n + 1$ elements of $A$ satisfy an equation as in the lemma. Then $\dim A \leq n.$ In particular,
+
+$$
+\begin{aligned}
+\dim k[x_1, \ldots, x_n] &= n \quad \text{and} \\
+\dim \mathbb{P}^n_k &= n.
+\end{aligned}
+$$
+:::
+
+:::proof
+We argue by contradiction. Assume that there is a chain $\mathfrak{p}_0 \subsetneq \mathfrak{p}_1 \subsetneq \ldots \subsetneq \mathfrak{p}_{n + 1}.$ We choose elements
+
+$$
+a_i \in \mathfrak{p}_i \quad \text{with} \quad a_i \notin \mathfrak{p}_{i - 1}
+$$
+
+for $i = 1, \ldots, n + 1.$ These are $n + 1$ elements, and so $P(a_1, \ldots, a_{n + 1}) = 0$ for some polynomial $P \neq 0.$
+
+Let $x_1^m$ be the largest power of the first variable that divides $P.$ Then we can write
+
+$$
+P = x_1^m \left( Q(x_2, \ldots, x_{n + 1}) + x_1 R \right)
+$$
+
+with polynomials $Q \neq 0$ and $R,$ where $x_1$ does not occur in $Q.$ Now we put in the elements $a_i.$ The product is $0,$ and so it lies in the prime ideal $\mathfrak{p}_0.$ But $a_1$ does not. So the second factor lies in $\mathfrak{p}_0,$ and hence also in $\mathfrak{p}_1.$ Since $a_1 \in \mathfrak{p}_1,$ we get
+
+$$
+Q(a_2, \ldots, a_{n + 1}) \in \mathfrak{p}_1.
+$$
+
+Now we do the same with $Q,$ with $a_2 \notin \mathfrak{p}_1$ and with $a_2 \in \mathfrak{p}_2.$ After $n + 1$ steps, all variables are used. What is left is a constant $c \in k$ with $c \neq 0$ and $c \in \mathfrak{p}_{n + 1}.$ But $c$ is a unit. This is a contradiction.
+
+For $A = k[x_1, \ldots, x_n],$ the condition is [](#lemma-too-many-polynomials), and we have already seen a chain of length $n.$ The projective space is covered by pieces $\operatorname{Spec} k[x_1, \ldots, x_n],$ and so its dimension is $n$ by [](#proposition-rules-for-dimension).
+:::
+
+So the dimension is the number of *free coordinates*. We can say this for all rings of polynomials with equations. Let $K$ be a field that contains $k.$ Elements of $K$ are called *algebraically independent* over $k$ if they satisfy no equation $P = 0$ with $P \neq 0$ and coefficients in $k.$ The largest number of such elements is called the *transcendence degree* of $K$ over $k.$ For example, $k(x, y)$ has the transcendence degree $2.$
+
+:::theorem{#theorem-transcendence-degree title="Dimension and free functions"}
+Let $A$ be an integral domain that is finitely generated over a field $k,$ with the field of fractions $K.$ Then $\dim A$ is the transcendence degree of $K$ over $k.$
+:::
+
+(We use the name *finitely generated* as in [](post:schemes-affine-pieces#definition-finitely-generated-over-a-ring). These are the rings of polynomials with equations.) The theorem above gives one half of this: if the transcendence degree is $n,$ then any $n + 1$ elements satisfy an equation, and so $\dim A \leq n.$ For the other half, one needs to find a long chain. This is easy with *finite morphisms*, and we will do it when we know them. A complete proof is in Chapter 13 of [[Eis95]](#eis95).
+
+So for the curve $y^2 = x^3$ we have $K = k(t)$ and dimension $1.$ For the cone $z^2 = xy$ we have $K = k(x, z),$ because $y = \frac{z^2}{x},$ and so it has dimension $2.$
+
+## Looking Up
+
+We have counted how many steps we can go *down*. We can also count how many steps we can go *up*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={stepsDownAndStepsUpStill.src} />
+  <img
+    src={stepsDownAndStepsUp.src}
+    alt="Three boxes one below the other with a plane, a curve and a point. For each box, one arrow shows the steps down and another one the steps up"
+    width="720"
+    height="340"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Dimension and codimension in the plane.*
+
+:::definition{#definition-codimension title="Codimension"}
+Let $X$ be a scheme, and let $Y \subseteq X$ be an irreducible closed set. The *codimension* of $Y$ in $X$ is the largest length $n$ of a chain
+
+$$
+Y = Y_0 \subsetneq Y_1 \subsetneq \ldots \subsetneq Y_n
+$$
+
+of irreducible closed sets in $X$ that begins with $Y.$ The codimension of a point $x$ is the codimension of $\overline{\{ x \}}.$
+:::
+
+The dimension tells us how large $Y$ is. The codimension tells us how much is missing until we have everything. A point in the plane has codimension $2,$ and a curve in the plane has codimension $1.$ A component always has codimension $0,$ because nothing lies above it. This is also true if the component itself is small.
+
+If we look up from a point, then we see its local ring, by [](post:schemes-points#proposition-generizations-and-local-rings). So:
+
+:::proposition{#proposition-codimension-and-local-rings title="Codimension and local rings"}
+The codimension of a point $x$ of a scheme $X$ is $\dim \mathscr{O}_{X, x}.$ For a prime ideal $\mathfrak{p}$ in $A,$ it is $\dim A_{\mathfrak{p}},$ the largest length of a chain of prime ideals that ends with $\mathfrak{p}.$
+:::
+
+:::proof
+The generizations of $x$ are the points of $\operatorname{Spec} \mathscr{O}_{X, x},$ and $x$ is the lowest one. So chains that begin with $\overline{\{ x \}}$ are chains in $\operatorname{Spec} \mathscr{O}_{X, x}$ with the lowest point $x.$ If a chain in this spectrum does not contain $x,$ then we can add it. So the largest length is the same.
+:::
+
+(In books on algebra, the codimension of a prime ideal is called its *height*.)
+
+If a closed set $Y \neq \varnothing$ has several components, then they can have different codimensions. Then one takes the *smallest* one. This fits together with the dimension, for which we take the largest one. In the plane, for example, a curve together with a single point has dimension $1$ and codimension $1,$ because both times the curve decides.
+
+## Two Numbers At One Point
+
+Now there are two numbers at each point $x,$ and it is easy to confuse them.
+
+- $\dim_x X$ asks: *how large is the scheme around here?*
+- $\dim \mathscr{O}_{X, x}$ asks: *how many steps can I go up from here?*
+
+Let us compare them for the points of the plane.
+
+| Point $x$ of the plane | $\dim_x X$ | $\dim \mathscr{O}_{X, x}$ | Residue field |
+|---|---|---|---|
+| an ordinary point over $\mathbb{C}$ | $2$ | $2$ | $\mathbb{C}$ |
+| the generic point of a curve | $2$ | $1$ | one free function |
+| the generic point of the plane | $2$ | $0$ | $\mathbb{C}(x, y),$ two free functions |
+
+The plane has dimension $2$ everywhere. But from its generic point, we can't go up at all. So the local ring there is a field, and its dimension is $0.$ If we only look at the local ring, then we don't see the steps *down*. Where are they? They are hidden in the residue field!
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={stepsUpAndFreeCoordinatesStill.src} />
+  <img
+    src={stepsUpAndFreeCoordinates.src}
+    alt="A plane with a curve and a point, and next to it a tower of two boxes. For the point, both boxes say up. For the curve, one says up and one says free. For the plane, both say free"
+    width="720"
+    height="340"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The steps up and the free coordinates for three points of the plane.*
+
+An ordinary point has no free coordinates. At the generic point of a curve, one coordinate is still free. And at the generic point of the plane, two of them are free. So the steps up and the free coordinates give together always $2.$
+
+:::proposition{#proposition-two-numbers title="How the two numbers fit together"}
+Let $X = \operatorname{Spec} A,$ where $A$ is finitely generated over a field $k,$ and let $x \in X.$
+
+1. $\dim_x X$ is the largest dimension of a component of $X$ that contains $x.$
+2. $\dim_x X = \dim \mathscr{O}_{X, x} + d,$ where $d$ is the transcendence degree of $\kappa(x)$ over $k.$
+3. If $x$ is a closed point, then $\dim_x X = \dim \mathscr{O}_{X, x}.$
+:::
+
+:::proof
+Here we use [](#theorem-transcendence-degree), and a second fact that belongs to it: if $A$ is an integral domain that is finitely generated over $k,$ and $\mathfrak{p}$ is a prime ideal, then
+
+$$
+\dim A/\mathfrak{p} + \dim A_{\mathfrak{p}} = \dim A.
+$$
+
+A proof is in Chapter 13 of [[Eis95]](#eis95), together with the theorem. We may assume that $X$ is reduced, because the numbers do not change.
+
+1. Let $Z$ be a component that contains $x.$ If $W \subseteq Z$ is open and contains $x,$ then $W$ contains a set $\operatorname{Spec} B_f \neq \varnothing,$ where $Z = \operatorname{Spec} B.$ The rings $B$ and $B_f$ are finitely generated over $k$ and have the same field of fractions. So by [](#theorem-transcendence-degree), $\dim B_f = \dim B,$ and hence $\dim W = \dim Z.$
+
+   Therefore every open neighbourhood $U$ of $x$ has at least the dimension of $Z.$ If we remove the finitely many components that do not contain $x,$ then we get a neighbourhood whose components are the sets $Z \cap U,$ and its dimension is the largest number $\dim Z.$
+
+2. Let $x$ be the prime ideal $\mathfrak{p}.$ Then $\kappa(x)$ is the field of fractions of $A/\mathfrak{p},$ and so $d = \dim A/\mathfrak{p}.$ For every component $Z$ that contains $x,$ the fact from above gives
+
+   $$
+   \dim Z = d + \dim \mathscr{O}_{Z, x}.
+   $$
+
+   Every chain that goes up from $x$ stays in one component. So $\dim \mathscr{O}_{X, x}$ is the largest of the numbers $\dim \mathscr{O}_{Z, x}.$ Together with 1., we get the statement.
+
+3. If $\mathfrak{p}$ is a maximal ideal, then $A/\mathfrak{p}$ is a field and $d = \dim A/\mathfrak{p} = 0.$
+:::
+
+So for schemes that are given by polynomials over a field, we can find the dimension at each *closed* point with the local ring. At the other points, we must add the free coordinates.
+
+For other schemes, we have to be careful. In $\operatorname{Spec} \mathbb{Z}_{\langle 5 \rangle},$ the generic point $\langle 0 \rangle$ is open. So it is its own smallest neighbourhood, and the dimension *at this point* is $0,$ although the only component has dimension $1.$
+
+## One Equation, One Step
+
+Now we come to the most useful fact about dimension. We take a sphere and cut it with a plane.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneEquationOneStepStill.src} />
+  <img
+    src={oneEquationOneStep.src}
+    alt="A sphere and a horizontal golden plane that moves up and down. They meet in a golden circle that becomes larger and smaller"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A sphere and one more equation.*
+
+What we get is a circle. It is a curve, and it has one dimension less than the sphere. We can turn or move the plane, but we will never get a surface again. And we will never get only a few separate points, as long as the plane really cuts the sphere. (At the north pole, the real picture shows a single point. But the equation is then $x^2 + y^2 = 0,$ and over $\mathbb{C}$ these are two lines!)
+
+So one equation takes away one dimension, and not two. The theorem behind this has the beautiful German name *Hauptidealsatz*.
+
+:::theorem{#theorem-principal-ideal-theorem title="Krull's principal ideal theorem"}
+Let $A$ be a Noetherian ring and $f \in A.$ Let $\mathfrak{p}$ be a minimal prime ideal over $f,$ that is, $f \in \mathfrak{p},$ and no smaller prime ideal contains $f.$ Then $\mathfrak{p}$ has codimension at most $1.$
+
+If $A$ is an integral domain and $f \neq 0,$ then the codimension is exactly $1.$
+:::
+
+In the language of geometry: every irreducible component of $\mathbb{V}(f)$ has codimension at most $1.$ For the proof we need two lemmas. Both of them are also useful for other things. The first one is famous.
+
+:::lemma{#lemma-nakayama title="Nakayama's lemma"}
+Let $A$ be a local ring with the maximal ideal $\mathfrak{m},$ let $\mathfrak{b}$ be an ideal that is generated by finitely many elements, and let $\mathfrak{c} \subseteq \mathfrak{b}$ be an ideal with $\mathfrak{b} \subseteq \mathfrak{c} + \mathfrak{m} \mathfrak{b}.$ Then $\mathfrak{b} = \mathfrak{c}.$
+:::
+
+:::proof
+We write $\mathfrak{b} = \mathfrak{c} + \langle b_1, \ldots, b_n \rangle$ with the smallest possible $n.$ We show by contradiction that $n = 0.$ Assume that $n \geq 1.$ Since $b_n \in \mathfrak{c} + \mathfrak{m} \mathfrak{b},$ we can write
+
+$$
+b_n = c + m_1 b_1 + \ldots + m_n b_n
+$$
+
+with $c \in \mathfrak{c}$ and $m_i \in \mathfrak{m}.$ So $(1 - m_n) b_n$ lies in $\mathfrak{c} + \langle b_1, \ldots, b_{n - 1} \rangle.$ But $1 - m_n$ is not in $\mathfrak{m},$ and so it is a unit. Hence $b_n$ lies in this ideal, and we don't need it as a generator. This is a contradiction.
+:::
+
+The idea of this lemma is that in a local ring, elements of $\mathfrak{m}$ are *small*. If $\mathfrak{c}$ gives us all of $\mathfrak{b}$ up to a small error, then it gives us all of $\mathfrak{b}.$
+
+:::lemma{#lemma-only-one-prime-ideal title="A ring with only one prime ideal"}
+Let $A$ be a Noetherian ring with only one prime ideal $\mathfrak{m}.$ Then every *shrinking* staircase of ideals $\mathfrak{b}_1 \supseteq \mathfrak{b}_2 \supseteq \ldots$ stops.
+:::
+
+:::proof
+Every element of $\mathfrak{m}$ is zero at the only point, and so it is nilpotent. Since $\mathfrak{m}$ is generated by finitely many elements, $\mathfrak{m}^N = 0$ for some $N.$
+
+Each quotient $\mathfrak{m}^i / \mathfrak{m}^{i + 1}$ is a vector space over the field $A/\mathfrak{m}$ with a finite dimension, because $\mathfrak{m}^i$ is generated by finitely many elements. The images of $\mathfrak{b}_1 \cap \mathfrak{m}^i, \mathfrak{b}_2 \cap \mathfrak{m}^i, \ldots$ are shrinking subspaces, and so they stop changing. We wait until this has happened for all $i < N.$
+
+From then on, $\mathfrak{b}_j = \mathfrak{b}_{j + 1}.$ To see this, let $b \in \mathfrak{b}_j \cap \mathfrak{m}^i.$ Then there is a $b' \in \mathfrak{b}_{j + 1} \cap \mathfrak{m}^i$ with the same image, and so $b - b' \in \mathfrak{b}_j \cap \mathfrak{m}^{i + 1}.$ We begin with $i = 0$ and repeat this with the difference. After $N$ steps the difference is $0,$ and so $b$ is a sum of elements of $\mathfrak{b}_{j + 1}.$
+:::
+
+:::proof{title="of Krull's principal ideal theorem"}
+Let $\mathfrak{q}' \subseteq \mathfrak{q} \subsetneq \mathfrak{p}$ be prime ideals. We have to show that $\mathfrak{q}' = \mathfrak{q}.$ We may replace $A$ by the local ring of $A/\mathfrak{q}'$ at $\mathfrak{p}.$ Then $A$ is a Noetherian local integral domain with the maximal ideal $\mathfrak{p},$ and $\mathfrak{p}$ is the only prime ideal that contains $f.$ We have to show that $\mathfrak{q} = \langle 0 \rangle.$
+
+**A staircase.** For $n \geq 1$ let $\mathfrak{q}_n$ be the set of all $a \in A$ with $sa \in \mathfrak{q}^n$ for some $s \notin \mathfrak{q}.$ These are ideals with $\mathfrak{q}_1 \supseteq \mathfrak{q}_2 \supseteq \ldots,$ and in the ring $A_{\mathfrak{q}},$ the ideal $\mathfrak{q}_n$ generates the same ideal as $\mathfrak{q}^n.$
+
+**It stops modulo** $f.$ The ring $A/\langle f \rangle$ has only one prime ideal. So by [](#lemma-only-one-prime-ideal), there is an $n$ with $\mathfrak{q}_n + \langle f \rangle = \mathfrak{q}_{n + 1} + \langle f \rangle.$
+
+**It stops in** $A.$ Let $a \in \mathfrak{q}_n.$ Then $a = b + cf$ with $b \in \mathfrak{q}_{n + 1}$ and $c \in A.$ So $cf \in \mathfrak{q}_n,$ that is, $s c f \in \mathfrak{q}^n$ for some $s \notin \mathfrak{q}.$ Since $f \notin \mathfrak{q},$ also $sf \notin \mathfrak{q},$ and so $c \in \mathfrak{q}_n.$ Because $f \in \mathfrak{p},$ this shows $\mathfrak{q}_n \subseteq \mathfrak{q}_{n + 1} + \mathfrak{p} \mathfrak{q}_n.$ By [](#lemma-nakayama), $\mathfrak{q}_n = \mathfrak{q}_{n + 1}.$
+
+**The end.** Let $\mathfrak{m}$ be the maximal ideal of $A_{\mathfrak{q}}.$ We have shown that $\mathfrak{m}^n = \mathfrak{m}^{n + 1} = \mathfrak{m} \cdot \mathfrak{m}^n.$ By [](#lemma-nakayama) with $\mathfrak{b} = \mathfrak{m}^n$ and $\mathfrak{c} = \langle 0 \rangle,$ we get $\mathfrak{m}^n = \langle 0 \rangle.$ Since $A_{\mathfrak{q}}$ is an integral domain, $\mathfrak{m} = \langle 0 \rangle,$ and so $\mathfrak{q} = \langle 0 \rangle.$
+
+**The last statement.** If $A$ is an integral domain and $f \neq 0,$ then $\langle 0 \rangle \subsetneq \mathfrak{p}.$ So the codimension is at least $1.$
+:::
+
+And if we have more equations?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={eachEquationTakesOneStill.src} />
+  <img
+    src={eachEquationTakesOne.src}
+    alt="A cube. First there is a golden plane in it, then a second plane that meets the first one in a line, and then a third plane that leaves only one point"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. One, two and three equations in the space.*
+
+In the three-dimensional space, one equation gives a surface, a second one gives a curve, and a third one gives a point. We count down: $3, 2, 1, 0.$
+
+:::theorem{#theorem-several-equations title="Several equations"}
+Let $A$ be a Noetherian ring, and let $\mathfrak{p}$ be a minimal prime ideal over $\langle f_1, \ldots, f_n \rangle.$ Then $\mathfrak{p}$ has codimension at most $n.$
+:::
+
+:::proof
+We use induction on $n.$ The case $n = 1$ is [](#theorem-principal-ideal-theorem), and for $n = 0$ there is nothing to show. Let $n \geq 2.$ We may replace $A$ by $A_{\mathfrak{p}}.$ So $\mathfrak{p}$ is the maximal ideal, and it is the only prime ideal that contains all $f_i.$
+
+Let $\mathfrak{q} \subsetneq \mathfrak{p}$ be a prime ideal such that no prime ideal lies between them. It is enough to show that $\mathfrak{q}$ has codimension at most $n - 1,$ because $A$ is Noetherian, and so we can add such a $\mathfrak{q}$ to every chain that ends with $\mathfrak{p}.$
+
+Not all $f_i$ lie in $\mathfrak{q},$ say $f_1 \notin \mathfrak{q}.$ Then $\mathfrak{p}$ is the only prime ideal that contains $\mathfrak{q}$ and $f_1.$ So by [](post:schemes-1#theorem-radical), some power of each $f_i$ lies in $\mathfrak{q} + \langle f_1 \rangle,$ that is,
+
+$$
+f_i^N = g_i + a_i f_1 \quad \text{with } g_i \in \mathfrak{q}
+$$
+
+for $i = 2, \ldots, n.$ If a prime ideal contains $f_1, g_2, \ldots, g_n,$ then it contains all $f_i,$ and so it is $\mathfrak{p}.$ Hence in the ring $A/\langle g_2, \ldots, g_n \rangle,$ the ideal of $\mathfrak{p}$ is minimal over $f_1.$ By [](#theorem-principal-ideal-theorem), it has codimension at most $1$ there. So no prime ideal that contains $g_2, \ldots, g_n$ is smaller than $\mathfrak{q}.$ This means that $\mathfrak{q}$ is minimal over $\langle g_2, \ldots, g_n \rangle.$ By induction, it has codimension at most $n - 1.$
+:::
+
+:::corollary{#corollary-local-rings-have-finite-dimension title="Local rings have a finite dimension"}
+Every point of a Noetherian scheme has a finite codimension. If the maximal ideal of a Noetherian local ring $A$ is generated by $n$ elements, then $\dim A \leq n.$
+:::
+
+:::proof
+The codimension of a point is the dimension of its local ring, which is Noetherian. So its maximal ideal is generated by finitely many elements, and we can use [](#theorem-several-equations).
+:::
+
+Be careful with the words *at most*. Several equations can also do less than we expect.
+
+:::examples{#examples-equations title="How much do equations take away?"}
+1. Each polynomial $f \in k[x_1, \ldots, x_n]$ that is not constant gives a closed set whose components all have codimension $1.$ Such a set is called a *hypersurface*.
+2. In the space with the coordinates $x, y, z,$ the two equations $xz = 0$ and $yz = 0$ give a plane and a line. The plane has only codimension $1,$ although there are two equations.
+3. On the cross $xy = 0,$ the equation $x = 0$ gives the vertical line, and this is a component. It has codimension $0.$ So for a ring that is not an integral domain, one equation does not have to take away anything.
+4. On $\operatorname{Spec} \mathbb{Z},$ the equation $30 = 0$ gives the three points $2, 3$ and $5.$ All of them have codimension $1.$
+:::
+
+## When The Numbers Don't Add Up
+
+For a curve in the plane, $1 + 1 = 2,$ that is, the dimension of the curve and its codimension give together the dimension of the plane. Is this always so? If we put a chain below $Y$ and a chain above $Y$ together, then we get a chain in $X.$ So for irreducible closed sets $Y$ we always have
+
+$$
+\dim Y + \operatorname{codim} Y \leq \dim X.
+$$
+
+But sometimes, the left side is smaller. There are two different reasons for this, and the first one is harmless.
+
+**The first reason: components of different dimensions.** Let $X$ be the plane with the line, and let $Y$ be the line. Then $\dim Y = 1.$ But $Y$ is a component, and so its codimension is $0.$ We get $1 + 0 = 1,$ although $\dim X = 2.$ Of course! The line does not lie in the plane, and so it does not know anything about the second dimension. If $X$ is *integral* and given by finitely many polynomials over a field, then this can't happen, and we always have an equality. This is the fact that we have used in [](#proposition-two-numbers).
+
+**The second reason: the scheme itself is strange.** This one is more surprising, because it can happen even if there is only one component.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aCurveThatNeverArrivesStill.src} />
+  <img
+    src={aCurveThatNeverArrives.src}
+    alt="A golden line on the left and a green curve. A point on the curve moves towards the golden line, but the curve goes up and never meets it"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The curve $5x = 1$ and the line over the prime number $5.$*
+
+:::example{#example-short-and-long-chains title="A closed point after only one step"}
+Let $A = \mathbb{Z}_{\langle 5 \rangle}[x].$ This is the arithmetic plane, but we only look at the part close to the prime number $5.$ It is an integral domain. The chain
+
+$$
+\langle 0 \rangle \subsetneq \langle 5 \rangle \subsetneq \langle 5, x \rangle
+$$
+
+has two steps. Now we look at the curve $5x = 1.$ Over $5$ it would say $0 = 1,$ and so it does not have any point there. The quotient is
+
+$$
+A/\langle 5x - 1 \rangle \cong \mathbb{Z}_{\langle 5 \rangle}[\tfrac{1}{5}] = \mathbb{Q},
+$$
+
+and this is a field. So $\langle 5x - 1 \rangle$ is a *closed point*! Its dimension is $0,$ and by [](#theorem-principal-ideal-theorem) its codimension is $1.$ But $0 + 1 < 2.$
+:::
+
+So this "curve" would like to come to the line over $5,$ but it runs away to infinity. What remains of it is a single point. Such things can only happen because we have thrown away all other prime numbers. In the whole arithmetic plane, the curve $5x = 1$ has points over $2, 3, 7$ and all other prime numbers except for $5,$ and there it is a real curve.
+
+## Normal Schemes Again
+
+Now we can finally say what makes the normal schemes from [](post:schemes-normal) so good. Let us look at a fraction on the plane, for example $h = \frac{x}{y}.$ It is not defined where $y = 0,$ and this is a whole line. Could there be a fraction that is bad at only *one* point?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={badPointsAreNeverAloneStill.src} />
+  <img
+    src={badPointsAreNeverAlone.src}
+    alt="A plane with one black point. A brown curve with a golden band always goes through the point, turns and bends, and goes from one side of the plane to the other"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The points where a fraction is not defined.*
+
+No! On a normal scheme, the bad points of a fraction always form sets of codimension $1.$ On a plane, these are whole curves. So if a function is defined everywhere except for a single point, then it is also defined at this point.
+
+:::theorem{#theorem-small-holes title="Small holes can be filled"}
+Let $A$ be a Noetherian normal integral domain with the field of fractions $K.$
+
+1. If $\mathfrak{p}$ is a prime ideal of codimension $1,$ then the maximal ideal of $A_{\mathfrak{p}}$ is generated by *one* element.
+2. If $h \in K$ lies in $A_{\mathfrak{p}}$ for all prime ideals $\mathfrak{p}$ of codimension $1,$ then $h \in A.$
+:::
+
+:::proof
+For $b, c \in A$ let $I_c = \{ a \in A : ac \in \langle b \rangle \}.$ This is an ideal.
+
+**The key.** Let $b \neq 0,$ and let $I_c$ be as large as possible among all $I_c$ with $c \notin \langle b \rangle.$ We show: $\mathfrak{p} = I_c$ is a prime ideal of codimension $1,$ and the maximal ideal of $A_{\mathfrak{p}}$ is generated by one element.
+
+*It is prime.* We have $1 \notin I_c.$ Let $xy \in I_c$ with $y \notin I_c.$ Then $yc \notin \langle b \rangle,$ and $I_{yc}$ contains $I_c.$ Since $I_c$ is as large as possible, $I_{yc} = I_c.$ But $x \in I_{yc},$ and so $x \in I_c.$
+
+*One generator.* Let $g = \frac{c}{b} \in K,$ and let $\mathfrak{m}$ be the maximal ideal of $A_{\mathfrak{p}}.$ By the definition of $I_c,$ the set $g \mathfrak{m}$ is an ideal of $A_{\mathfrak{p}}.$ Assume that $g \mathfrak{m} \subseteq \mathfrak{m}.$ Since $\mathfrak{m}$ is generated by finitely many elements, and not all of them are zero because $b \in \mathfrak{p},$ the element $g$ is integral over $A_{\mathfrak{p}}$ by [](post:schemes-normal#lemma-test-for-integral-elements). But $A_{\mathfrak{p}}$ is normal by [](post:schemes-normal#proposition-normal-at-the-points). So $g \in A_{\mathfrak{p}},$ that is, $sg \in A$ for some $s \notin \mathfrak{p}.$ Then $sc \in \langle b \rangle,$ and so $s \in I_c = \mathfrak{p}.$ This is a contradiction. Hence $g \mathfrak{m}$ is not contained in $\mathfrak{m},$ and so it is the whole ring $A_{\mathfrak{p}}.$ This means that $\mathfrak{m}$ is generated by $\frac{1}{g}.$
+
+*Codimension* $1.$ By [](#theorem-principal-ideal-theorem), $\mathfrak{m}$ has codimension $1,$ because it is generated by one element that is not zero.
+
+**1.** We use the key for the ring $A_{\mathfrak{p}}$ and an element $b \neq 0$ of its maximal ideal. Since $A_{\mathfrak{p}}$ is Noetherian, there is a largest $I_c.$ It is a prime ideal that contains $b,$ and so it is not $\langle 0 \rangle.$ But $A_{\mathfrak{p}}$ has only the prime ideals $\langle 0 \rangle$ and its maximal ideal. So $I_c$ is the maximal ideal, and it is generated by one element.
+
+**2.** We prove the contrapositive. Let $h = \frac{a}{b} \notin A.$ Then $a \notin \langle b \rangle.$ Since $A$ is Noetherian, there is an $I_c$ that contains $I_a$ and that is as large as possible. By the key, $\mathfrak{p} = I_c$ has codimension $1.$ If $h$ were in $A_{\mathfrak{p}},$ then $sh \in A$ for some $s \notin \mathfrak{p}.$ So $sa \in \langle b \rangle$ and $s \in I_a \subseteq \mathfrak{p},$ and this is a contradiction. So $h \notin A_{\mathfrak{p}}.$
+:::
+
+The second part is called the *algebraic Hartogs's lemma*, because Friedrich Hartogs found a similar theorem for holomorphic functions in several variables. So in [](post:schemes-structure-sheaf#proposition-plane-without-the-origin) it was not an accident that every function on the plane without the origin is a polynomial. It is a property of all normal surfaces.
+
+:::corollary{#corollary-functions-extend title="Functions extend over small holes"}
+Let $X$ be a normal, integral, Noetherian scheme, and let $U \subseteq X$ be an open set that contains all points of codimension $1.$ Then every function on $U$ is the restriction of exactly one function on $X.$
+:::
+
+:::proof
+Let $h \in \mathscr{O}_X(U) \subseteq K(X),$ and let $\operatorname{Spec} A$ be an affine open set of $X$ that is not empty. Then $h$ lies in all local rings of $\operatorname{Spec} A$ at points of codimension $1.$ By [](#theorem-small-holes), $h \in A.$ So $h$ lies in all local rings of $X,$ and by [](post:schemes-reduced-and-integral#theorem-functions-in-the-function-field) it is a function on $X.$ It is unique, because restrictions are injective.
+:::
+
+And the first part tells us something wonderful about normal curves. Close to a point, there is *one* function $t$ that generates all functions that are zero there.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={everyZeroHasANumberStill.src} />
+  <img
+    src={everyZeroHasANumber.src}
+    alt="The graphs of t, t squared and t cubed, one after the other. All of them go through the same black point"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Zeros of order $1,$ $2$ and $3.$*
+
+:::corollary{#corollary-order-of-a-zero title="The order of a zero"}
+Let $A$ be a Noetherian local integral domain whose maximal ideal is generated by one element $t \neq 0.$ Then every $f \in A$ with $f \neq 0$ can be written as $f = u t^n$ with a unit $u$ and exactly one number $n \geq 0.$
+:::
+
+:::proof
+If $f$ is not a unit, then $f \in \langle t \rangle,$ and so $f = t g_1.$ If $g_1$ is not a unit, then $g_1 = t g_2,$ and so on. We show by contradiction that this ends. Otherwise, we get a staircase $\langle g_1 \rangle \subseteq \langle g_2 \rangle \subseteq \ldots$ Since $A$ is Noetherian, $\langle g_n \rangle = \langle g_{n + 1} \rangle$ for some $n.$ So $g_{n + 1} = a g_n = a t g_{n + 1},$ and hence $1 = at.$ But $t$ is not a unit. This is a contradiction.
+
+The number $n$ is unique: if $u t^n = v t^m$ with $n \geq m,$ then $u t^{n - m} = v$ is a unit, and so $n = m.$
+:::
+
+Such a ring is called a *discrete valuation ring*. The number $n$ is the *order* of the zero. So on a normal curve, we can say that a function is zero one time, two times or three times at a point, just like for polynomials. For $\operatorname{Spec} \mathbb{Z}$ and the point $\langle 2 \rangle,$ the order of $24$ is $3,$ because $24 = 3 \cdot 2^3$ and $3$ is a unit in $\mathbb{Z}_{\langle 2 \rangle}.$ Zeros of functions and prime factors of numbers are the same thing.
+
+At the corner of the curve $y^2 = x^3$ this does not work. There, the maximal ideal is $\langle t^2, t^3 \rangle,$ and no single function generates it. The function $t$ that we would need is exactly the one that is missing.
+
+## Two Numbers For Later
+
+There are two more numbers that are often called "dimension". They need some tools that we don't have yet. But we can already see what they are about.
+
+**How many directions are there?** At a point of a curve, we can ask for the possible directions in which the curve continues.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={howManyDirectionsStill.src} />
+  <img
+    src={howManyDirections.src}
+    alt="A point walks along a curve with a loop, and a golden line shows the direction of the curve. At the crossing there are two lines"
+    width="720"
+    height="344"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The directions at the points of the node.*
+
+At most points of the node $y^2 = x^2(x + 1),$ there is only one direction. But at the crossing there are two different ones, and they span a whole plane of directions. So the *tangent space* has dimension $2$ there, although the curve has dimension $1.$ The tangent space can be too large, but it is never too small. In fact, we have already proved this: its dimension is the smallest number of elements that generate the maximal ideal of the local ring, and by [](#corollary-local-rings-have-finite-dimension) this is at least the dimension. If both numbers are equal, then the point is called *regular*. So we can find corners and crossings by comparing two numbers!
+
+**What lies over each point?** If one scheme lies over another one, then we can ask for the dimension of each *fibre*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theFibresCanJumpStill.src} />
+  <img
+    src={theFibresCanJump.src}
+    alt="A cross above a line. A point moves on the line, and above it there is one golden point of the cross. In the middle, the whole vertical line of the cross is golden"
+    width="720"
+    height="344"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The cross over the line, and its fibres.*
+
+Here the cross $xy = 0$ lies over a line with the coordinate $x.$ Over every point with $x \neq 0$ there is exactly one point, and so the fibre has dimension $0.$ But over $x = 0$ there is a whole line. So the dimension of the fibre jumps up at one special point, just like the dimension at a point can jump up. When we study families of schemes, we will ask why this happens, and when it does not.
+
+| The number | The question | Where |
+|---|---|---|
+| $\dim X$ | How large is the largest component? | in this post |
+| $\dim_x X$ | How large is the scheme around here? | in this post |
+| $\operatorname{codim} Y$ and $\dim \mathscr{O}_{X, x}$ | How many steps can we go up? | in this post |
+| dimension of the tangent space | How many directions are there? | later |
+| dimension of a fibre | How much lies over a point? | later |
+
+## Our Collection
+
+| Scheme | Dimension | Why? |
+|---|---|---|
+| a point, the double point, $\operatorname{Spec}(\mathbb{Z}/\langle n \rangle)$ | $0$ | there are no steps |
+| $\operatorname{Spec} \mathbb{Z},$ the line, $\operatorname{Spec} \mathbb{Z}[\sqrt{5}]$ | $1$ | one step |
+| $\operatorname{Spec} \mathbb{Z}_{\langle 5 \rangle}$ | $1$ | one step, but only two points |
+| the cusp, the node, the cross | $1$ | one free function on each component |
+| the line with two origins | $1$ | covered by two lines |
+| the plane, the cone $z^2 = xy$ | $2$ | two free functions |
+| the arithmetic plane $\operatorname{Spec} \mathbb{Z}[x]$ | $2$ | prime numbers and $x$ |
+| a plane and a line | $2$ | the larger component counts, but it is not a surface |
+| $\mathbb{P}^n_k$ | $n$ | covered by spaces with $n$ coordinates |
+| $\operatorname{Spec} k[x_1, x_2, x_3, \ldots]$ | $\infty$ | there are arbitrarily long chains |
+
+## Outlook
+
+This is the end of a long way. We know what a scheme is, we know many examples, and we can describe them: connected, irreducible, Noetherian, reduced, integral, normal, and now also the dimension. But until now, every scheme has been alone. In the next chapter, schemes begin to talk to each other. We will study *morphisms*: how a scheme can be mapped to another one, how it can lie inside of another one, and how a whole family of schemes can lie over another one.
+
+## Summary
+
+- The *dimension* of a space is the largest number of steps in a chain of irreducible closed sets. For $\operatorname{Spec} A$ we count the steps in chains of prime ideals.
+- $\dim k = 0,$ $\dim \mathbb{Z} = \dim k[x] = 1,$ $\dim \mathbb{Z}[x] = 2,$ and $\dim k[x_1, \ldots, x_n] = \dim \mathbb{P}^n_k = n.$
+- We can calculate the dimension on open pieces or on the components, and then take the largest number.
+- A scheme has *pure dimension* $n$ if all its components have dimension $n.$ So a plane together with a line has dimension $2,$ but it is not a surface.
+- The *dimension at a point* is the smallest dimension of an open neighbourhood. It can jump up at special points.
+- The *codimension* counts the steps up. For a point, it is the dimension of the local ring.
+- For polynomials over a field, the dimension at $x$ is the dimension of the local ring plus the number of free coordinates in the residue field. At closed points, both numbers are equal.
+- *Krull's principal ideal theorem*: in a Noetherian ring, one equation takes away at most one dimension, and $n$ equations take away at most $n.$
+- Dimension and codimension do not always add up to the dimension of the whole scheme.
+- On a normal Noetherian integral scheme, functions extend over holes of codimension at least $2.$
+- At the points of codimension $1$ of such a scheme, every function has a zero with a number, its *order*.
+
+## Exercises
+
+:::exercise
+Find the dimension of these rings, and give a chain of the largest length.
+
+1. $\mathbb{C}[x, y]/\langle x^2 \rangle$
+2. $\mathbb{Z}[\tfrac{1}{2}]$
+3. $\mathbb{C}[x, y]_{\langle x, y \rangle}$
+4. $\mathbb{C}[x] \times \mathbb{C}[x, y, z]$
+5. $\mathbb{F}_3[x, y]/\langle xy \rangle$
+:::
+
+:::exercise
+Which topological spaces that are Hausdorff have dimension $0?$ What is the dimension of $\mathbb{R}^2$ with its usual topology? Why is our definition not a good one there?
+:::
+
+:::exercise
+Let $X$ be the closed set $xz = yz = 0$ in $\operatorname{Spec} \mathbb{C}[x, y, z].$ Find $\dim_x X$ and $\dim \mathscr{O}_{X, x}$ for these points: the origin, the point $(0, 0, 1),$ the point $(1, 0, 0),$ the generic point of the line, the generic point of the plane, and the generic point of the curve $y = x^2$ in the plane. Check the formula with the free coordinates.
+:::
+
+:::exercise
+Let $X$ be a line and a single point outside of it. What is $\dim X?$ Does $X$ have pure dimension? Describe the set of all $x$ with $\dim_x X \geq 1.$ Why is there no contradiction to the rule that the dimension only jumps up?
+:::
+
+:::exercise
+Let $f = x^2 + 1$ and $g = x^3$ in $\mathbb{Q}[x].$ Find a polynomial $P \neq 0$ with $P(f, g) = 0.$
+:::
+
+:::exercise
+Show that a Noetherian scheme of dimension $0$ has only finitely many points, and that each of them is open and closed.
+:::
+
+:::exercise
+Let $A$ be a unique factorization domain. Show that the prime ideals of codimension $1$ are exactly the ideals $\langle f \rangle$ with an irreducible element $f.$ Then find a prime ideal of codimension $1$ in the ring of the cone $z^2 = xy$ that is not generated by one element.
+:::
+
+:::exercise
+Let $A$ be an integral domain and $f \neq 0$ not a unit. Show that $\dim A/\langle f \rangle \leq \dim A - 1$ if $\dim A$ is finite. Find an example in which the difference is larger than $1.$ (Hint: the curve that never arrives.)
+:::
+
+:::exercise
+Show that in $\mathbb{P}^2_k$ any two curves meet, that is, two closed sets $\mathbb{V}_+(F)$ and $\mathbb{V}_+(G)$ with homogeneous polynomials $F$ and $G$ of positive degree. (Hint: look at $F = G = 0$ in the space with three coordinates. The origin lies in this set. How large is its codimension at most?)
+:::
+
+:::exercise
+What is the order of $360$ at each point of $\operatorname{Spec} \mathbb{Z}?$ What is the order of $x^2 (x - 1)^3$ at the points $0,$ $1$ and $2$ of the line? How would you define the order of the fraction $\frac{9}{20}?$
+:::
+
+:::exercise
+Let $A = k[x^2, x^3, y, xy].$ Show that $x$ is a function on $\operatorname{Spec} A$ without one closed point, but not on all of $\operatorname{Spec} A.$ Why is this no contradiction to [](#theorem-small-holes)?
+:::
+
+:::exercise
+Let $A$ be a Noetherian local ring of dimension $d.$ Show that there are $d$ elements $f_1, \ldots, f_d$ of $A$ such that the maximal ideal is the only prime ideal that contains all of them. (Hint: choose $f_1$ outside of all minimal prime ideals that are not maximal, and go on with $A/\langle f_1 \rangle.$) So the dimension is the smallest number of equations that describe the point.
+:::
+
+## References
+
+- <span id="eis95">[Eis95]</span> D. Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*, Graduate Texts in Mathematics 150, Springer, 1995.
+- <span id="gw20">[GW20]</span> U. Görtz and T. Wedhorn, *Algebraic Geometry I: Schemes*, 2nd ed., Springer Spektrum, 2020.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).
