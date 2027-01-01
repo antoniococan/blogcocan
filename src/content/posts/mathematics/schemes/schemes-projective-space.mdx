@@ -1,0 +1,441 @@
+---
+title: "Schemes - 11"
+subtitle: "Projective Space"
+author: "Antonio Cocan"
+pubDatetime: 2027-01-01T21:30:00+02:00
+modDatetime: 2027-01-01T21:30:00+02:00
+description: "A point is a line through the origin. From this one picture we get homogeneous coordinates, a plane in which parallel lines meet, and one curve that is an ellipse, a parabola and a hyperbola."
+tags:
+  - mathematics
+  - algebraic-geometry
+featured: false
+draft: false
+---
+
+import aLineTurnsAroundTheOrigin from "./schemes-projective-space-figures/a-line-turns-around-the-origin-moving.svg";
+import aLineTurnsAroundTheOriginStill from "./schemes-projective-space-figures/a-line-turns-around-the-origin.svg";
+import oneLineAndTwoScreens from "./schemes-projective-space-figures/one-line-and-two-screens-moving.svg";
+import oneLineAndTwoScreensStill from "./schemes-projective-space-figures/one-line-and-two-screens.svg";
+import theLightOfAProjector from "./schemes-projective-space-figures/the-light-of-a-projector-moving.svg";
+import theLightOfAProjectorStill from "./schemes-projective-space-figures/the-light-of-a-projector.svg";
+import threePiecesOfThePlane from "./schemes-projective-space-figures/three-pieces-of-the-plane-moving.svg";
+import threePiecesOfThePlaneStill from "./schemes-projective-space-figures/three-pieces-of-the-plane.svg";
+import railwayTracks from "./schemes-projective-space-figures/railway-tracks-moving.svg";
+import railwayTracksStill from "./schemes-projective-space-figures/railway-tracks.svg";
+import zeroStaysZero from "./schemes-projective-space-figures/zero-stays-zero-moving.svg";
+import zeroStaysZeroStill from "./schemes-projective-space-figures/zero-stays-zero.svg";
+import oneConicThreeShapes from "./schemes-projective-space-figures/one-conic-three-shapes-moving.svg";
+import oneConicThreeShapesStill from "./schemes-projective-space-figures/one-conic-three-shapes.svg";
+
+## Introduction
+
+In [](post:schemes-gluing) we glued two lines with the rule $y = \frac{1}{x},$ and we got the projective line. The result was beautiful, but the rule fell from the sky. Why $\frac{1}{x}$ and not something else? And how can we do the same with a plane, or with a space of any dimension?
+
+Both questions have one answer, and it is a picture:
+
+> A point of projective space is a *line through the origin*.
+
+In this post we use only this picture. First we look at the projective line again, and we see where the rule comes from. Then we go up by one dimension. We get the projective plane, in which two parallel lines meet, and in which a circle, a parabola and a hyperbola are the same curve.
+
+- We let a line turn around the origin, and we watch its slope.
+- We look at the same line with two screens, and we find the rule $\frac{1}{x}.$
+- We go up to three dimensions, where the lines are like the light of a projector.
+- We build the projective plane from three pieces, and the projective space of every dimension.
+- We see where parallel lines meet.
+- We look at equations. Here one has to be careful, because polynomials are no longer functions.
+
+This post goes with Section 4.4 of [[Vak25]](#vak25).
+
+## A Line Turns Around The Origin
+
+We take the usual plane with the coordinates $x$ and $y,$ and all lines that go through the origin. How can we describe such a line with one number? With its *slope*!
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aLineTurnsAroundTheOriginStill.src} />
+  <img
+    src={aLineTurnsAroundTheOrigin.src}
+    alt="A line turns around the origin. It meets the vertical line x = 1 at a golden point, whose height is the slope. When the line becomes vertical, the golden point runs away, and then it comes back from the other side"
+    width="720"
+    height="360"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The slope of a line through the origin.*
+
+We have put a screen into the plane, the vertical line $x = 1.$ A line through the origin hits the screen at one point, and the height of this point is the slope. So every point of the screen belongs to exactly one line.
+
+But one line is special. The vertical line never hits the screen. When our line turns and becomes steeper and steeper, the golden point runs away to the top. Then comes the vertical line, for which there is no golden point. And after that the golden point comes back from the *bottom*. We say that the vertical line has the slope $\infty.$
+
+So the set of all lines through the origin is a line of slopes, and one more point $\infty.$ We know this space: it is the projective line!
+
+## Two Screens
+
+To describe a line through the origin, we can take any point on it, except for the origin itself. If $(a, b)$ is such a point, then we write $(a : b)$ for the line. Of course, $(2a, 2b)$ is a point on the same line, and so
+
+$$
+(a : b) = (2a : 2b) = (3a : 3b) = \ldots
+$$
+
+What counts is only the *ratio* of the two numbers, and this is why we write it like a ratio. For example, $(1 : 2)$ and $(3 : 6)$ are the same point of the projective line. The numbers $a$ and $b$ are called *homogeneous coordinates*.
+
+The slope of the line $(a : b)$ is $\frac{b}{a}.$ This works if $a \neq 0.$ What can we do with the vertical line, where $a = 0?$ We simply use another screen!
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneLineAndTwoScreensStill.src} />
+  <img
+    src={oneLineAndTwoScreens.src}
+    alt="A line through the origin meets a vertical screen at x = 1 and a horizontal screen at y = 1. The two numbers y/x and x/y change, and each of them is always 1 over the other"
+    width="720"
+    height="340"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. One line through the origin on two screens.*
+
+The second screen is the horizontal line $y = 1.$ It is hit by all lines except for the horizontal one. On the first screen we read off the number $\frac{y}{x},$ and on the second screen the number $\frac{x}{y}.$ It is the same line, but we see two different numbers, and one of them is $1$ over the other!
+
+So this is where the rule comes from. We did not invent it. The two lines that we glued in [](post:schemes-gluing) are the two *screens*, and the rule $y = \frac{1}{x}$ says when two points on the screens belong to the same line through the origin.
+
+## The Light Of A Projector
+
+Now we go up by one dimension. We take the *space* with the coordinates $x,$ $y$ and $z,$ and all lines through the origin. The screen is now a whole plane, $z = 1.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theLightOfAProjectorStill.src} />
+  <img
+    src={theLightOfAProjector.src}
+    alt="A line through the origin in space. Above the origin there is a plane, the screen z = 1. Most of the time the line meets the screen in a golden point. Then the line becomes flat and lies in the plane z = 0, and it does not meet the screen"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Lines through the origin in space.*
+
+It is like a projector. The lamp is at the origin, and every ray of light is a line. Most of the rays hit the screen at one point. But some of them are flat. They lie in the plane $z = 0,$ and so they never come to the screen.
+
+Let $(a : b : c)$ be the line through the point $(a, b, c).$
+
+- If $c \neq 0,$ then the line hits the screen $z = 1$ at the point $(\frac{a}{c}, \frac{b}{c}).$ So these lines form a usual plane.
+- If $c = 0,$ then the line is $(a : b : 0).$ It lies in the plane $z = 0,$ and there it is a line through the origin. So these lines form a *projective line*.
+
+All of them together are the *projective plane*. It is a usual plane, and around it there is a whole line of points at infinity.
+
+## Three Pieces
+
+Again, the screen $z = 1$ is not better than other screens. We could also take $x = 1$ or $y = 1.$ Every line through the origin hits at least one of these three screens, because not all coordinates are zero.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threePiecesOfThePlaneStill.src} />
+  <img
+    src={threePiecesOfThePlane.src}
+    alt="Three lines that form a triangle: x = 0, y = 0 and z = 0. One after another, each of the lines is taken out, and the coordinates on the rest are shown"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The three pieces of the projective plane.*
+
+Each screen shows a plane, and each of them misses one line. On the screen $z = 1$ we use the coordinates $\frac{x}{z}$ and $\frac{y}{z}.$ On the screen $x = 1$ we use $\frac{y}{x}$ and $\frac{z}{x},$ and on the screen $y = 1$ we use $\frac{x}{y}$ and $\frac{z}{y}.$
+
+Now we glue, and we do it at once for every dimension. Let $k$ be a field, and let $x_0, x_1, \ldots, x_n$ be $n + 1$ variables. For every $i$ we take the ring of all polynomials in the fractions $\frac{x_l}{x_i},$
+
+$$
+A_i = k \Bigl[ \frac{x_0}{x_i}, \ldots, \frac{x_n}{x_i} \Bigr].
+$$
+
+One of these fractions is $\frac{x_i}{x_i} = 1,$ and the other $n$ are independent. So $A_i$ is a ring of polynomials in $n$ variables, and $\operatorname{Spec} A_i$ is an $n$-dimensional space. This is the screen $x_i = 1.$
+
+How do two screens fit together? The part of the screen $i$ that can also be seen on the screen $j$ is the part where $\frac{x_j}{x_i}$ is not zero. And now comes a very nice fact: the two rings of functions on this part are not only isomorphic, they are *equal*.
+
+:::lemma{#lemma-the-same-ring title="The same ring from both sides"}
+All rings $A_i$ lie in the field of fractions of $k[x_0, \ldots, x_n].$ If we allow $\frac{x_i}{x_j}$ in $A_i$ and $\frac{x_j}{x_i}$ in $A_j,$ then we get the same ring,
+
+$$
+A_i \Bigl[ \frac{x_i}{x_j} \Bigr] = A_j \Bigl[ \frac{x_j}{x_i} \Bigr].
+$$
+:::
+
+:::proof
+For every $l$ we have
+
+$$
+\frac{x_l}{x_j} = \frac{x_l}{x_i} \cdot \frac{x_i}{x_j}.
+$$
+
+So the ring on the left side contains all generators of $A_j,$ and it also contains $\frac{x_j}{x_i} \in A_i.$ Therefore it contains the ring on the right side. If we exchange $i$ and $j,$ then we get the other inclusion.
+:::
+
+:::definition{#definition-projective-space title="Projective space"}
+Let $k$ be a field and $n \geq 1.$ The *projective space* $\mathbb{P}^n_k$ is the scheme that we get if we glue the schemes
+
+$$
+U_i = \operatorname{Spec} A_i, \quad i = 0, \ldots, n,
+$$
+
+along the open sets $\mathbb{D}(\frac{x_j}{x_i}) \subseteq U_i$ and $\mathbb{D}(\frac{x_i}{x_j}) \subseteq U_j.$ The isomorphisms belong to the equality of rings in [](#lemma-the-same-ring). The scheme $\mathbb{P}^2_k$ is called the *projective plane*.
+:::
+
+To use [](post:schemes-gluing#theorem-gluing-schemes), we have to check the gluing data. Normally, the cocycle condition is the hard part. Here it is almost free!
+
+:::proposition{#proposition-projective-space-is-a-scheme title="The gluing works"}
+These are gluing data. So $\mathbb{P}^n_k$ is a scheme. It is covered by $n + 1$ affine open sets, and each of them is isomorphic to $\operatorname{Spec}$ of a ring of polynomials in $n$ variables.
+:::
+
+:::proof
+For $i = j$ the open set is the whole $U_i,$ and the isomorphism is the identity.
+
+The points of $U_i$ that lie in the part for $j$ and in the part for $l$ form the open set where $\frac{x_j}{x_i}$ and $\frac{x_l}{x_i}$ are not zero. Its ring is
+
+$$
+A_i \Bigl[ \frac{x_i}{x_j}, \frac{x_i}{x_l} \Bigr].
+$$
+
+As in [](#lemma-the-same-ring), this is the ring that is generated by all fractions $\frac{x_m}{x_i},$ $\frac{x_m}{x_j}$ and $\frac{x_m}{x_l}.$ So it does not change if we exchange $i,$ $j$ and $l.$ This shows the second condition. All isomorphisms between these open sets belong to the *identity* of this one ring. If we do two identities one after the other, then we get the identity. This is the cocycle condition.
+:::
+
+For $n = 1$ we have the two rings $k[\frac{x_1}{x_0}]$ and $k[\frac{x_0}{x_1}],$ and this is exactly the projective line from [](post:schemes-gluing).
+
+Is this scheme really the space of all lines through the origin? For the points with coordinates in $k,$ yes.
+
+:::proposition{#proposition-points-are-lines title="Points are lines"}
+The points of $\mathbb{P}^n_k$ with the residue field $k$ are the same as the lines through the origin in $k^{n + 1}.$ The line $(a_0 : \ldots : a_n)$ lies in $U_i$ if and only if $a_i \neq 0,$ and there its coordinates are $\frac{a_0}{a_i}, \ldots, \frac{a_n}{a_i}.$
+:::
+
+:::proof
+The ring $A_i$ is a ring of polynomials. So the points of $U_i$ with the residue field $k$ are given by the values $c_l \in k$ of the variables $\frac{x_l}{x_i},$ with $c_i = 1.$ To such a point belongs the line $(c_0 : \ldots : c_n).$ A line $(a_0 : \ldots : a_n)$ with $a_i \neq 0$ contains exactly one point whose $i$-th coordinate is $1,$ and this is $(\frac{a_0}{a_i}, \ldots, \frac{a_n}{a_i}).$ So we get a bijection between these points and the lines with $a_i \neq 0.$
+
+If a point lies in $U_i$ and in $U_j,$ then the values satisfy $\frac{x_l}{x_j} = \frac{x_l}{x_i} \cdot \frac{x_i}{x_j}.$ So we get the same line from both sides. Every line has at least one coordinate that is not zero, and so we find every line.
+:::
+
+Like every scheme that we have seen, $\mathbb{P}^n_k$ has more points than these. For example, there is a generic point for the whole space and one for every irreducible curve. But to imagine the projective space, the lines are what we need.
+
+:::remark{#remark-origin title="The origin is not a point"}
+The origin $(0, 0, 0)$ lies on *every* line, and so it does not belong to any single one of them. The symbol $(0 : 0 : 0)$ has no meaning. Please remember this. In the next post it will explain a rule that looks very strange otherwise.
+:::
+
+And how many functions live on this large space? As on the projective line, almost none.
+
+:::proposition{#proposition-functions-on-projective-space title="Only the constants, again"}
+For $n \geq 1$ we have $\mathscr{O}(\mathbb{P}^n_k) = k.$ So $\mathbb{P}^n_k$ is not affine.
+:::
+
+:::proof
+A function on $\mathbb{P}^n_k$ is a fraction that lies in all rings $A_0, \ldots, A_n.$ A fraction in $A_i$ is a sum of terms of the form
+
+$$
+c \cdot x_0^{e_0} \cdots x_n^{e_n}, \quad e_0 + \ldots + e_n = 0,
+$$
+
+in which only the exponent $e_i$ can be negative. Such a sum can be written in only one way. If the fraction lies in $A_0$ and in $A_1,$ then no exponent can be negative at all. Since their sum is $0,$ all of them are $0,$ and the function is a constant.
+
+If $\mathbb{P}^n_k$ were affine, then it would be isomorphic to $\operatorname{Spec} k,$ and this has only one point.
+:::
+
+## Where Parallel Lines Meet
+
+You have certainly seen this picture.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={railwayTracksStill.src} />
+  <img
+    src={railwayTracks.src}
+    alt="Railway tracks that go straight to the horizon. The two rails come together at a golden point on the horizon"
+    width="720"
+    height="344"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Parallel lines meet on the horizon.*
+
+The two rails are parallel. On the ground, they never meet. But if we look along the tracks, then they seem to meet at a point of the horizon. And all other lines on the ground with the same direction go to the same point.
+
+In the projective plane, this is not an illusion. It is true!
+
+:::example{#example-parallel-lines title="Two parallel lines"}
+We take the lines $y = x$ and $y = x + 1$ on the screen $z = 1.$ They have no common point there. Now we look at the rays of light that come from them. A ray $(a : b : c)$ with $c \neq 0$ hits the screen at $(\frac{a}{c}, \frac{b}{c}).$ So the two lines are
+
+$$
+\frac{b}{c} = \frac{a}{c} \quad \text{and} \quad \frac{b}{c} = \frac{a}{c} + 1.
+$$
+
+We multiply by $c,$ and we get $b = a$ and $b = a + c.$ These equations also make sense for $c = 0$! They have a common solution, if $c = 0$ and $b = a.$ This is the point $(1 : 1 : 0).$ It is the point at infinity in the direction of the two lines.
+:::
+
+There is also a reason without any calculation. A line on the screen, together with the origin, gives a *plane* through the origin. Two different planes through the origin always have exactly one line in common. And this line is a point of the projective plane.
+
+:::proposition{#proposition-two-lines-meet title="Two lines always meet"}
+Two different lines in the projective plane, $ax + by + cz = 0$ and $a'x + b'y + c'z = 0$ with coefficients in $k,$ have exactly one common point with coordinates in $k.$
+:::
+
+:::proof
+The two equations describe two different planes through the origin in $k^3.$ Together they are a system of two linear equations in three variables, and no equation is a multiple of the other one. So the solutions form a space of dimension $3 - 2 = 1.$ This is one line through the origin.
+:::
+
+So in the projective plane there are no exceptions any more. We don't have to say "two lines meet in one point, *except if they are parallel*". This is one of the main reasons why geometers love this space.
+
+## Equations In Projective Space
+
+On a usual plane, we describe curves with polynomials. Can we do the same here? We have to be careful. A point has many different coordinates: $(1 : 2)$ is the same as $(2 : 4).$ If we put them into a polynomial, then we get different values!
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={zeroStaysZeroStill.src} />
+  <img
+    src={zeroStaysZero.src}
+    alt="A point moves on a green line and a point moves on a golden line, both through the origin. The value of y squared minus x squared changes on the green line, but on the golden line it is always 0"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The polynomial $y^2 - x^2$ on two lines through the origin.*
+
+In the picture we look at $y^2 - x^2.$ The green point moves on its line, and so it is always the *same* point of the projective line. But the value of $y^2 - x^2$ changes all the time. So this polynomial is *not a function* on the projective line.
+
+But look at the golden line. There the value is $0,$ and it stays $0$! So we can't ask for the value, but we can ask whether it is zero. Why does this work? Because all terms of $y^2 - x^2$ have the same degree.
+
+:::definition{#definition-homogeneous-polynomial title="Homogeneous polynomial"}
+A polynomial $F \in k[x_0, \ldots, x_n]$ is called *homogeneous of degree* $d$ if all its terms have the degree $d.$
+:::
+
+For example, $x^2 + 3xy - z^2$ is homogeneous of degree $2.$ The polynomial $y - x^2$ is not homogeneous, because its terms have the degrees $1$ and $2.$
+
+If we multiply all coordinates by $t,$ then every term of degree $d$ is multiplied by $t^d.$ So for a homogeneous polynomial we have
+
+$$
+F(ta_0, \ldots, ta_n) = t^d F(a_0, \ldots, a_n).
+$$
+
+The value changes, but for $t \neq 0$ it is zero on the left side if and only if it is zero on the right side. So *the zeros of a homogeneous polynomial are well defined, but its values are not*.
+
+On each screen, we can turn $F$ into an honest function. We divide by $x_i^d,$ and we get
+
+$$
+\frac{F}{x_i^d} = F \Bigl( \frac{x_0}{x_i}, \ldots, \frac{x_n}{x_i} \Bigr) \in A_i.
+$$
+
+This is $F$ with $x_i = 1.$ On another screen we get another function, but the two differ only by a factor without zeros:
+
+$$
+\frac{F}{x_j^d} = \frac{F}{x_i^d} \cdot \Bigl( \frac{x_i}{x_j} \Bigr)^d.
+$$
+
+The factor $\frac{x_i}{x_j}$ is a unit on the common part of the two screens. So both functions generate the same ideal there, and the schemes
+
+$$
+\operatorname{Spec} A_i / \Bigl\langle \frac{F}{x_i^d} \Bigr\rangle
+$$
+
+can be glued, just like the screens themselves. The result is the scheme of zeros of $F,$ and we write $\mathbb{V}(F).$ In the projective plane, it is a curve.
+
+**From the plane to the projective plane.** Let us begin with a curve that we know, such as the parabola $y = x^2.$ The equation is not homogeneous. But we can repair it with the third variable: we multiply every term by a power of $z,$ until all terms have the same degree,
+
+$$
+yz = x^2.
+$$
+
+For $z = 1$ we get the old equation back. So on the screen $z = 1$ we see the parabola. And now we can also ask what it does at infinity.
+
+## One Conic, Three Shapes
+
+At infinity we have $z = 0.$ Let us see where three famous curves go.
+
+:::examples{#examples-conics-at-infinity title="Three curves at infinity"}
+1. **The parabola** $yz = x^2.$ For $z = 0$ we get $x^2 = 0.$ So there is one point at infinity, $(0 : 1 : 0).$ It is the vertical direction, and it counts twice, because of the square. The parabola *touches* the line at infinity.
+
+2. **The hyperbola** $xy = z^2.$ For $z = 0$ we get $xy = 0.$ So there are two points at infinity, $(1 : 0 : 0)$ and $(0 : 1 : 0).$ These are the directions of the two axes, to which the hyperbola comes closer and closer.
+
+3. **The circle** $x^2 + y^2 = z^2.$ For $z = 0$ we get $x^2 + y^2 = 0.$ With real numbers, there is no such point, because $(0 : 0 : 0)$ is not allowed. And indeed, a circle does not run away. With complex numbers, there are the two points $(1 : i : 0)$ and $(1 : -i : 0).$
+:::
+
+So the three curves differ only in how they meet the line at infinity: they touch it, they meet it in two points, or they do not meet it at all (with real numbers). But no line in the projective plane is special. We only *called* one of them the line at infinity, when we chose the screen. What happens if we choose another one?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneConicThreeShapesStill.src} />
+  <img
+    src={oneConicThreeShapes.src}
+    alt="On the left a circle and a brown line that moves. On the right, the same circle if the brown line is at infinity. First it is an ellipse. When the line touches the circle, it becomes a parabola, and when the line cuts the circle, it becomes a hyperbola with two branches"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The same circle with different lines at infinity.*
+
+On the left, there is always the same circle. Only the brown line moves. On the right, we see what the circle looks like if the brown line is at infinity. If the line does not meet the circle, then we see an ellipse. If it touches the circle, then we see a parabola. And if it cuts the circle, then we see a hyperbola, with its two branches.
+
+It is *one* curve, and we see it on different screens!
+
+In the equations, we can see it very quickly. Compare the parabola $yz = x^2$ with the hyperbola $xy = z^2.$ These are the same equations, we only have to exchange the names of $x$ and $z.$ So the parabola and the hyperbola are the same curve in the projective plane, and the variable that we call $z$ decides which of them we see.
+
+## Outlook
+
+We have built the projective space from $n + 1$ pieces. This was not difficult, but every time we want to say something about the whole space, we have to go through all the pieces. Is there no single ring that describes it? We know that the ring of functions is useless here, because there are only constants.
+
+But in this post, one ring was there all the time: the ring $k[x_0, \ldots, x_n]$ of polynomials, in which the homogeneous ones are special. It does not consist of functions, but it knows all the equations. In the next post we make a space out of such a ring. The construction is called *Proj*, and it does for these rings what *Spec* does for ordinary rings.
+
+## Summary
+
+- A point of the projective space is a line through the origin. It has homogeneous coordinates $(a_0 : \ldots : a_n),$ and only their ratio counts.
+- A screen $x_i = 1$ shows all lines with $a_i \neq 0.$ The coordinates on it are the fractions $\frac{x_l}{x_i}.$
+- The projective space $\mathbb{P}^n_k$ is glued from $n + 1$ such screens. All gluing maps are identities of rings of fractions.
+- The projective plane is a usual plane together with a line at infinity. Every direction has one point there, and so two parallel lines meet.
+- The only functions on the whole $\mathbb{P}^n_k$ are the constants.
+- A homogeneous polynomial is not a function, but its zeros are well defined.
+- Ellipse, parabola and hyperbola are one curve on different screens.
+
+## Exercises
+
+:::exercise
+Which of these are the same point of the projective plane: $(1 : 2 : 3),$ $(2 : 4 : 5),$ $(-1 : -2 : -3),$ $(\frac{1}{3} : \frac{2}{3} : 1),$ $(3 : 2 : 1)?$ For each of them, find its place on the screen $z = 1.$
+:::
+
+:::exercise
+Where do the lines $y = 2x + 1$ and $y = 2x - 5$ meet in the projective plane? Where do the lines $x = 1$ and $x = 2$ meet? Which line goes through these two points?
+:::
+
+:::exercise
+Write the curves $y = x^3,$ $y^2 = x^3 + 1$ and $x^2 - y^2 = 1$ with homogeneous equations, and find their points at infinity.
+:::
+
+:::exercise
+Look at the curve $yz^2 = x^3$ on the screen $y = 1.$ Which curve do you see? So the harmless curve $y = x^3$ has a sharp point at infinity!
+:::
+
+:::exercise
+Let $p$ be a prime number and $k = \mathbb{Z}/\langle p \rangle.$ How many points of $\mathbb{P}^2_k$ have coordinates in $k?$ Count them once as lines through the origin, and once as the points of a plane together with a line at infinity. Draw a picture for $p = 2.$
+:::
+
+:::exercise
+Show that through two different points of the projective plane with coordinates in $k$ there is exactly one line with coefficients in $k.$ (Hint: what does this mean for lines and planes through the origin?)
+:::
+
+:::exercise
+Find a change of coordinates with complex numbers that turns $x^2 + y^2 = z^2$ into $uv = z^2.$ Why is this not possible with real numbers and *this* $z?$ Find one with real numbers that is allowed to change $z$ as well.
+:::
+
+:::exercise
+Let $F$ and $G$ be homogeneous polynomials of the same degree. Show that $\frac{F}{G}$ is a well-defined function on the part of the projective space where $G$ is not zero. Write the slope $\frac{y}{x}$ in this way.
+:::
+
+:::exercise
+Show that the points of $\mathbb{P}^3_k$ with $x_3 = 0$ form a $\mathbb{P}^2_k,$ and that the rest is $\operatorname{Spec}$ of a ring of polynomials in three variables. Describe $\mathbb{P}^n_k$ as a union of usual spaces of the dimensions $n, n - 1, \ldots, 1, 0.$
+:::
+
+:::exercise
+Define $\mathbb{P}^n_{\mathbb{Z}}$ in the same way as $\mathbb{P}^n_k.$ Show that every point of $\mathbb{P}^n_{\mathbb{Z}}$ with the residue field $\mathbb{Q}$ can be written as $(a_0 : \ldots : a_n)$ with whole numbers without a common divisor. So we can take all its coordinates modulo $p$ for *every* prime number $p.$ Why is this not possible for the points of a usual plane?
+:::
+
+## References
+
+- <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
+- <span id="gw20">[GW20]</span> U. Görtz and T. Wedhorn, *Algebraic Geometry I: Schemes*, 2nd ed., Springer Spektrum, 2020.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).
