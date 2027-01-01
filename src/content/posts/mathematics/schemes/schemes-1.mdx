@@ -3,8 +3,8 @@ title: "Schemes - 1"
 subtitle: "The Spectrum Of A Ring"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-09T18:08:00+02:00
-modDatetime: 2027-01-01T17:00:00+02:00
-description: "Prime ideals as points, many examples, and the elements of a ring as functions with values and zeros."
+modDatetime: 2027-01-01T18:00:00+02:00
+description: "The prime ideals of a ring become points, and its elements become functions with values and zeros. We find the points of the whole numbers, of the line and of the plane."
 tags:
   - mathematics
   - algebraic-geometry
@@ -12,313 +12,651 @@ featured: false
 draft: false
 ---
 
+import oneLayerAfterTheOther from "./schemes-1-figures/one-layer-after-the-other-moving.svg";
+import oneLayerAfterTheOtherStill from "./schemes-1-figures/one-layer-after-the-other.svg";
+import allZeroAtOnePoint from "./schemes-1-figures/all-zero-at-one-point-moving.svg";
+import allZeroAtOnePointStill from "./schemes-1-figures/all-zero-at-one-point.svg";
+import thePointsOfTheLine from "./schemes-1-figures/the-points-of-the-line-moving.svg";
+import thePointsOfTheLineStill from "./schemes-1-figures/the-points-of-the-line.svg";
+import fourPrimeIdealsAndOneMore from "./schemes-1-figures/four-prime-ideals-and-one-more-moving.svg";
+import fourPrimeIdealsAndOneMoreStill from "./schemes-1-figures/four-prime-ideals-and-one-more.svg";
+import aPointACurveAndThePlane from "./schemes-1-figures/a-point-a-curve-and-the-plane-moving.svg";
+import aPointACurveAndThePlaneStill from "./schemes-1-figures/a-point-a-curve-and-the-plane.svg";
+import theRemainderIsTheValue from "./schemes-1-figures/the-remainder-is-the-value-moving.svg";
+import theRemainderIsTheValueStill from "./schemes-1-figures/the-remainder-is-the-value.svg";
+import aNumberIsAFunction from "./schemes-1-figures/a-number-is-a-function-moving.svg";
+import aNumberIsAFunctionStill from "./schemes-1-figures/a-number-is-a-function.svg";
+import moreFunctionsFewerZeros from "./schemes-1-figures/more-functions-fewer-zeros-moving.svg";
+import moreFunctionsFewerZerosStill from "./schemes-1-figures/more-functions-fewer-zeros.svg";
+import zeroAtBothPoints from "./schemes-1-figures/zero-at-both-points-moving.svg";
+import zeroAtBothPointsStill from "./schemes-1-figures/zero-at-both-points.svg";
+import twoPointsBecomeADoublePoint from "./schemes-1-figures/two-points-become-a-double-point-moving.svg";
+import twoPointsBecomeADoublePointStill from "./schemes-1-figures/two-points-become-a-double-point.svg";
+
 ## Introduction
 
-References for scheme theory are:
+Geometry speaks about points, lines and curves. Algebra speaks about rings, in which we can add and multiply. In this series we turn a ring into a space. For every ring $A$ we get a space $\operatorname{Spec} A,$ and the elements of $A$ become the functions on this space.
 
-- Ravi Vakil's *The Rising Sea: Foundations of Algebraic Geometry* [[Vak25]](#vak25).
-- Alexander Grothendieck and Jean Dieudonné's *Éléments de géométrie algébrique* [[EGA]](#ega), the original foundational source.
-- Ulrich Görtz and Torsten Wedhorn's *Algebraic Geometry I: Schemes* [[GW20]](#gw20), a systematic and complete treatment that is close in spirit to EGA.
-- Robin Hartshorne's *Algebraic Geometry* [[Har77]](#har77), the classical graduate textbook; schemes are developed in Chapter II.
+Where are we going? At the end of this chapter and at the beginning of the next one, we want to understand this sentence:
 
-References for classical varieties are:
+> A *scheme* is a space with functions on it, and near every point it looks like $\operatorname{Spec} A$ for some ring $A.$
 
-- E. Clader and D. Ross' *Beginning in Algebraic Geometry* [[CR25]](#cr25).
-- David Cox, John Little and Donal O'Shea's *Ideals, Varieties, and Algorithms* [[CLO25]](#clo25), which emphasizes computation with polynomial ideals.
-- Karen Smith, Lauri Kahanpää, Pekka Kekäläinen and William Traves' *An Invitation to Algebraic Geometry* [[SKKT00]](#skkt00), a short geometric introduction to varieties.
+We don't have to understand it yet. But it tells us what we need, and we will build it one layer after the other.
 
-References for commutative algebra are:
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneLayerAfterTheOtherStill.src} />
+  <img
+    src={oneLayerAfterTheOther.src}
+    alt="Seven points on a line. Then three overlapping regions appear around them, then a golden curve above them, and at the end a second piece with its own points is attached"
+    width="720"
+    height="336"
+    loading="lazy"
+  />
+</picture>
 
-- M. F. Atiyah and I. G. Macdonald's *Introduction to Commutative Algebra* [[AM69]](#am69), the standard short introduction; its Chapter 1 exercises develop $\operatorname{Spec} A$ and the Zariski topology.
-- M. Reid's *Undergraduate Commutative Algebra* [[Rei95]](#rei95), a gentle introduction with geometric motivation.
-- D. Eisenbud's *Commutative Algebra with a View Toward Algebraic Geometry* [[Eis95]](#eis95), a comprehensive reference written with geometry in mind.
-- H. Matsumura's *Commutative Ring Theory* [[Mat86]](#mat86), a concise reference for more advanced topics.
+*Figure. The four layers of a scheme. In this post we need only the first one.*
 
-## The Spectrum As A Set
+In this post we do only the first layer, the *points*:
 
-Scheme theory takes the prime ideals themselves as the points. How one is led to this idea, starting from systems of polynomial equations, is the story of the four posts that begin with [](post:motivating-schemes-1). It makes sense for any ring, needs no field to be fixed in advance, depends only on the ring $A$ and not on the chosen equations, and gives a set on which we can later place a topology and functions.
+- We see why a point should be a prime ideal, and we define the set $\operatorname{Spec} A.$
+- We find all points for the most important rings: $\mathbb{Z},$ polynomials in one variable, and polynomials in two variables.
+- We say what the value of a ring element at a point is, and where it is zero.
+- We meet a function that is zero at every point, but that is not zero.
 
-:::definition
+How one comes to these ideas from systems of equations is the story of the posts that begin with [](post:motivating-schemes-1). You don't need them here. You only have to know what a ring is and what a homomorphism of rings is, and we recall everything else. All rings are commutative and have a $1,$ and homomorphisms send $1$ to $1.$
 
-Let $A$ be a ring. We define the *(prime) spectrum* $\operatorname{Spec} A$ of $A$ by
+This post goes with Section 3.2 of Vakil's book [[Vak25]](#vak25). Other good books are [[GW20]](#gw20), [[EH00]](#eh00) and [[Har77]](#har77), and for the algebra [[AM69]](#am69) and [[Rei95]](#rei95).
 
-$$
-\operatorname{Spec} A := \{ \mathfrak{p} \subset A : \mathfrak{p} \text{ is a prime ideal} \}.
-$$
+## From A Point To An Ideal
 
+Let us begin with something that we can draw. The ring $\mathbb{R}[x]$ consists of all polynomials with real coefficients, and we can think of them as functions on the line. Take the point $2.$ Which functions are zero there?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={allZeroAtOnePointStill.src} />
+  <img
+    src={allZeroAtOnePoint.src}
+    alt="Three curves change their shape all the time. But all of them go through the golden point 2 on the horizontal axis"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Three functions that are zero at the point $2.$*
+
+There are very many of them. What do they have in common?
+
+- If $f(2) = 0$ and $g(2) = 0,$ then also $(f + g)(2) = 0.$
+- If $f(2) = 0$ and $h$ is *any* polynomial, then $(hf)(2) = h(2) \cdot 0 = 0.$
+- If $(gh)(2) = 0,$ then $g(2) = 0$ or $h(2) = 0,$ because the product of two numbers is $0$ only if one of them is $0.$
+
+And not every function is zero at $2,$ for example the constant $1$ is not. These properties speak only about adding and multiplying. So they make sense in every ring, even if there are no points to draw! The first two say that our set of functions is an *ideal*, and the third one says that this ideal is *prime*. Let us recall these words.
+
+:::definition{#definition-ideals title="Ideals"}
+Let $A$ be a ring. An *ideal* of $A$ is a subset $\mathfrak{a} \subseteq A$ that contains $0,$ such that $a + b \in \mathfrak{a}$ for all $a, b \in \mathfrak{a},$ and $ca \in \mathfrak{a}$ for all $a \in \mathfrak{a}$ and $c \in A.$
+
+1. An ideal $\mathfrak{p} \neq A$ is called *prime* if $ab \in \mathfrak{p}$ implies $a \in \mathfrak{p}$ or $b \in \mathfrak{p}.$
+2. An ideal $\mathfrak{m} \neq A$ is called *maximal* if there is no ideal $\mathfrak{a}$ with $\mathfrak{m} \subsetneq \mathfrak{a} \subsetneq A.$
 :::
 
-Our first question is whether $\operatorname{Spec} A$ has any points at all. Since maximal ideals are prime, it suffices to produce maximal ideals, and for this we use Zorn's lemma.
+For elements $f_1, \ldots, f_r \in A$ we write $\langle f_1, \ldots, f_r \rangle$ for the set of all sums $a_1 f_1 + \ldots + a_r f_r$ with $a_i \in A.$ This is the smallest ideal that contains them. For example, the polynomials that are zero at $2$ form the ideal $\langle x - 2 \rangle.$ An ideal that contains $1$ contains everything, and so $\mathfrak{a} \neq A$ just means $1 \notin \mathfrak{a}.$
 
-To state Zorn's Lemma, recall that a *partially ordered set* is a set $P$ together with a relation $\leq$ that is
+We also need the *quotient ring* $A/\mathfrak{a}.$ Its elements are the elements $\bar{a}$ with $a \in A,$ where $\bar{a} = \bar{b}$ if $a - b \in \mathfrak{a},$ and we calculate with them as in $A.$ In short, we calculate as before, but everything in $\mathfrak{a}$ counts as $0.$ For example, in $\mathbb{Z}/\langle 6 \rangle$ we calculate modulo $6.$ The quotient tells us which kind of ideal we have.
 
-1. reflexive: $x \leq x$ for all $x \in P$,
-2. antisymmetric: $x \leq y$ and $y \leq x$ imply $x = y$,
-3. transitive: $x \leq y$ and $y \leq z$ imply $x \leq z$.
+:::proposition{#proposition-prime-and-maximal-ideals title="Prime and maximal ideals by their quotients"}
+Let $\mathfrak{a}$ be an ideal of a ring $A.$
 
-A subset $C \subseteq P$ is a *chain* if any two elements of $C$ are comparable, that is, $x \leq y$ or $y \leq x$ for all $x, y \in C$. An *upper bound* of a subset $C \subseteq P$ is an element $u \in P$ with $x \leq u$ for all $x \in C$. An element $m \in P$ is *maximal* if there is no $x \in P$ with $m \leq x$ and $m \neq x$.
+1. $\mathfrak{a}$ is prime if and only if $A/\mathfrak{a}$ is an *integral domain*. This means that it is not the zero ring, and a product is $0$ only if one of the factors is $0.$
+2. $\mathfrak{a}$ is maximal if and only if $A/\mathfrak{a}$ is a field.
 
-:::theorem{#theorem-zorns-lemma title="Zorn's Lemma"}
-
-Let $P$ be a nonempty partially ordered set in which every chain has an upper bound in $P$. Then $P$ has a maximal element.
-
-:::
-
-Zorn's Lemma is equivalent to the Axiom of Choice, and we take it as an axiom.
-
-:::theorem{title="Krull's Lemma on existence of maximal ideals"}
-
-Every non-zero ring has at least one maximal ideal.
-
+So every maximal ideal is prime.
 :::
 
 :::proof
+The ring $A/\mathfrak{a}$ is the zero ring if and only if $\mathfrak{a} = A.$ So let $\mathfrak{a} \neq A.$
 
-Use [Zorn's Lemma](#theorem-zorns-lemma) on the collection of all proper ideals ordered by set inclusion. Take as an upper bounda the union of the chain. This will be an ideal because they are totally ordered.
+1. We have $\bar{a} \bar{b} = 0$ if and only if $ab \in \mathfrak{a},$ and $\bar{a} = 0$ if and only if $a \in \mathfrak{a}.$ So both statements say the same.
 
+2. Let $\mathfrak{a}$ be maximal and $\bar{a} \neq 0,$ that is, $a \notin \mathfrak{a}.$ The set $\{ u + ca : u \in \mathfrak{a}, c \in A \}$ is an ideal that is larger than $\mathfrak{a},$ and so it is $A.$ Hence $1 = u + ca$ for some $u \in \mathfrak{a}$ and $c \in A,$ and $\bar{c} \bar{a} = 1.$ So $A/\mathfrak{a}$ is a field. Conversely, let $A/\mathfrak{a}$ be a field, and let $\mathfrak{b}$ be an ideal with $\mathfrak{a} \subsetneq \mathfrak{b}.$ Take $a \in \mathfrak{b}$ with $a \notin \mathfrak{a}.$ Then there is a $c \in A$ with $\bar{c} \bar{a} = 1,$ and so $1 - ca \in \mathfrak{a} \subseteq \mathfrak{b}.$ Since $ca \in \mathfrak{b},$ we get $1 \in \mathfrak{b}$ and $\mathfrak{b} = A.$
+
+A field is an integral domain, and so the last statement follows.
 :::
 
-:::proposition
+## The Spectrum Of A Ring
 
-We have that $\operatorname{Spec} A = \varnothing$ if and only if $A = \langle 0 \rangle.$ In particular, if $A \neq \langle 0 \rangle$ then $\operatorname{Spec} A \neq \varnothing.$
+Every point of the line gives a prime ideal. Now we turn this around. If a ring has no points yet, then we take its prime ideals as the points!
 
-:::
-
-:::proof
-Exercise.
-:::
-
-[Zorn's Lemma](#theorem-zorns-lemma) tells us that points exist, but not what they are: it is an existence tool, not a construction. In practice we rarely find prime ideals by testing the definition directly. Instead, we use structural properties of the ring, such as unique factorization, being a principal ideal domain, or being a quotient or localization of a ring we already understand, to reduce the problem to known cases. [](#examples-prime-spectra) below show how this works.
-
-## Examples Of Prime Spectra
-
-:::examples{#examples-prime-spectra}
-
-1. Let $k$ be any field. A characterization of fields is that the only ideals are $\langle 0 \rangle$ and $k.$ A prime ideal must be proper and hence $k$ is not prime. In an integral domain, the zero ideal is prime. Hence $\operatorname{Spec} k = \{ \langle 0 \rangle \}.$
-
-2. Let $A = \mathbb{Z}$ and we want to find all prime ideals. Recall that in an integral domain, a non-zero principal ideal is a prime ideal if and only if it is generated by a prime element.
-
-   Since $\mathbb{Z}$ is a principal ideal, every ideal $\mathfrak{a}$ of $\mathbb{Z}$ is generated by one element such that $\mathfrak{a} = \langle n \rangle.$
-
-   In an integral domain, the zero ideal is prime. Hence the prime ideals are $\langle 0 \rangle$ and $\langle p \rangle$ for a prime number $p.$
-
-   Consequently, $\operatorname{Spec} \mathbb{Z} = \{ \langle 0 \rangle, \langle 2 \rangle, \langle 3 \rangle, \langle 5 \rangle, \ldots \}.$
-
-3. Let $k$ be an algebraically closed field such as $\mathbb{C}.$ Consider the ring $k[x]$ and we want to find all prime ideals, without knowing in advance what they are. We proceed as one solves an equation. First we ask what a prime ideal must look like, which narrows the possibilities down to a list of candidates. Then we check which candidates actually are prime.
-
-   Suppose $\mathfrak p \subseteq k[x]$ is a prime ideal. We do not assume that any nonzero primes exist; we only ask what $\mathfrak p$ would have to be.
-
-   One possibility is $\mathfrak p = \langle 0 \rangle$.
-
-   The other is $\mathfrak{p} \neq \langle 0 \rangle.$ Then $\mathfrak{p}$ contains a non-zero polynomial $g.$ Since $k$ is algebraically closed, we can factor $g$ such that $g = c(x - a_1) \cdot (x - a_2) \cdot \ldots \cdot (x - a_m)$ for a non-zero constant $c$ and $a_1, \ldots, a_m \in k.$ Since $\mathfrak{p}$ is a prime ideal, it contains at least one of the factors. It cannot contain the constant $c$ since this is a unit and a prime ideal cannot be the entire ring. Hence $x - a_i \in \mathfrak{p}$ for some $i = 1, \ldots, m.$ As $\mathfrak{p}$ is an ideal it follows that $\langle x - a_i \rangle \subseteq \mathfrak{p}.$ The ideal $\langle x - a_i \rangle$ is maximal since the quotient $k[x] / \langle x - a \rangle \cong k$ is a field as the evaluation $\bar f \mapsto f(a_i)$ is surjective with kernel $\langle x - a_i \rangle$ and the First Isomorphism Theorem takes care of that. Thus $\mathfrak{p} = \langle x - a_i \rangle.$
-
-   So every prime ideal is either $\langle 0 \rangle$ or $\langle x - a \rangle.$ Consequently, $\operatorname{Spec} k[x] = \{ \langle 0 \rangle \} \cup \{ \langle x - a \rangle : a \in k \}.$
-
-4. The previous example use algebraic closedness to factor into linear terms. Over non-algebraically closed fields we may have irreducible polynomials that are not of degree one.
-
-   Let $k$ be any field (not necessarily algebraically closed) such as $\mathbb{Q}$ or $\mathbb{R}.$ We find all the prime ideals of $k[x]$ in the same way as before.
-
-   Suppose that $\mathfrak{p} \subset k[x]$ is a prime ideal.
-
-   One possibility is that $\mathfrak{p} = \langle 0 \rangle$ which is prime since $k[x]$ is an integral domain.
-
-   Otherwise, $\mathfrak{p} \neq \langle 0 \rangle$ means that $\mathfrak p$ contains a nonzero polynomial $g$. It is not a nonzero constant, since those are units. So $g$ factors into irreducible polynomials $g = c f_1 \cdot f_2 \cdot \ldots \cdot f_m$ for a non-zero constant $c \in k$ and irreducible polynomials $f_1, \ldots, f_m \in k[x].$
-
-   Since $\mathfrak p$ is prime and $c$ is a unit, some $f_i \in \mathfrak p$, so $\langle f_i \rangle \subseteq \mathfrak p$. Since $f_i$ is irreducible, $k[x]/\langle f_i \rangle$ is a field. So $\langle f_i \rangle$ is maximal, and $\mathfrak p = \langle f_i \rangle$. Each ideal $\langle f \rangle$ with irreducible $f$ is maximal and hence prime.
-
-   Consequently, $\operatorname{Spec} k[x] = \{\langle 0 \rangle\} \cup \{\langle f \rangle : f \in k[x] \text{ irreducible}\}.$
-
-   Consider $k = \mathbb{R}.$ Then the irreducible polynomials are $x - a$ and $x^2 + bx + c$ with $b^2 - 4c < 0.$ Consequently, $\operatorname{Spec} \mathbb{R}[x] = \{ \langle 0 \rangle \} \cup \{ \langle x - a \rangle : a \in \mathbb{R} \} \cup \{ \langle x^2 + bx + c \rangle : b^2 - 4c < 0 \}.$
-
-   Consider $k = \mathbb{Q}.$ There are irreducible polynomials of every degree, for example $x^n - 2.$
-
-5. In two variables the prime ideals are still listable.
-
-   Let $k$ be an algebraically closed field and consider the ring $k[x, y]$. We find all its prime ideals in the same way as before: first we narrow down what a prime ideal must look like, then we check the candidates.
-
-   Suppose $\mathfrak{p} \subseteq k[x, y]$ is a prime ideal with $\mathfrak{p} \neq \langle 0 \rangle$. Pick a nonzero $g \in \mathfrak{p}$. Since $k[x, y]$ is a unique factorization domain, $g$ is a product of a nonzero constant and irreducible polynomials, and since $\mathfrak{p}$ is prime, one of the irreducible factors $f$ lies in $\mathfrak{p}$. Hence $\langle f \rangle \subseteq \mathfrak{p}$. If $\mathfrak{p} = \langle f \rangle$ we are done, so suppose $\langle f \rangle \subsetneq \mathfrak{p}$ and pick $g \in \mathfrak{p} \setminus \langle f \rangle$. Since $f$ is irreducible and does not divide $g$, the polynomials $f$ and $g$ have no common factor.
-
-   We now use the following fact: *if $f, g \in k[x, y]$ have no common factor, then $\langle f, g \rangle$ contains a nonzero polynomial $h(x) \in k[x]$.* Indeed, by Gauss's lemma $f$ and $g$ have no common factor in $k(x)[y]$, which is a principal ideal domain, so $af + bg = 1$ for some $a, b \in k(x)[y]$. Multiplying by a common denominator $h(x)$ of the coefficients of $a$ and $b$ gives $h(x) = a'f + b'g \in \langle f, g \rangle$ with $a', b' \in k[x, y]$.
-
-   So $h(x) \in \mathfrak{p}$. Factoring $h(x)$ into linear factors and using that $\mathfrak{p}$ is prime, we get $x - a \in \mathfrak{p}$ for some $a \in k$. By the same argument with the roles of $x$ and $y$ exchanged, $y - b \in \mathfrak{p}$ for some $b \in k$. Evaluation at $(a, b)$ is a surjective ring homomorphism $k[x, y] \rightarrow k$ with kernel $\langle x - a, y - b \rangle$, so $k[x, y]/\langle x - a, y - b \rangle \cong k$ is a field and $\langle x - a, y - b \rangle$ is maximal. Since $\langle x - a, y - b \rangle \subseteq \mathfrak{p}$ and $\mathfrak{p}$ is proper, $\mathfrak{p} = \langle x - a, y - b \rangle$.
-
-   Conversely, all candidates are prime: $\langle 0 \rangle$ because $k[x, y]$ is an integral domain, $\langle f \rangle$ for $f$ irreducible because $k[x, y]$ is a unique factorization domain, and $\langle x - a, y - b \rangle$ because it is maximal. Consequently,
-
-   $$
-   \operatorname{Spec} k[x, y] = \{ \langle 0 \rangle \} \cup \{ \langle f \rangle : f \text{ irreducible} \} \cup \{ \langle x - a, y - b \rangle : a, b \in k \}.
-   $$
-
-   Geometrically, $\langle 0 \rangle$ corresponds to the whole plane, $\langle f \rangle$ to the irreducible curve $f = 0$, and $\langle x - a, y - b \rangle$ to the classical point $(a, b)$.
-
-6. Let $k$ be an arbitrary field and consider again $k[x, y]$. The argument of the previous example goes through until we know that $\mathfrak{p}$ contains a nonzero polynomial in $x$ alone, but now we cannot factor it into linear factors. Instead, note that $\mathfrak{p} \cap k[x]$ is a nonzero prime ideal of $k[x]$, so $\mathfrak{p} \cap k[x] = \langle p(x) \rangle$ for a monic irreducible $p \in k[x]$. Then $K := k[x]/\langle p \rangle$ is a field and $\mathfrak{p}/\langle p \rangle$ is a nonzero prime ideal of $k[x, y]/\langle p \rangle \cong K[y]$, hence generated by an irreducible polynomial of $K[y]$. Lifting it to $q(x, y) \in k[x, y]$ we obtain $\mathfrak{p} = \langle p(x), q(x, y) \rangle$. Consequently,
-
-   $$
-   \operatorname{Spec} k[x, y] = \{ \langle 0 \rangle \} \cup \{ \langle f \rangle : f \text{ irreducible} \} \cup \{ \langle p(x), q(x, y) \rangle \},
-   $$
-
-   where $p \in k[x]$ is monic irreducible and $q$ is irreducible modulo $p$, that is, irreducible as a polynomial in $y$ over $K = k[x]/\langle p \rangle$. The ideals in the last set are exactly the maximal ideals. For example, $\langle x^2 + 1, y - x \rangle \subseteq \mathbb{R}[x, y]$ is maximal with residue field $\mathbb{C}$; it corresponds to the conjugate pair of points $(i, i)$ and $(-i, -i)$ in $\mathbb{C}^2$.
-
-7. In three variables the prime ideals are not listable but describable.
-
-   Let $k$ be an algebraically closed field and consider $k[x_1, \ldots, x_n]$ with $n \geq 3$. Some prime ideals are still easy to describe: $\langle 0 \rangle$; the ideals $\langle f \rangle$ for $f$ irreducible, since $k[x_1, \ldots, x_n]$ is a unique factorization domain; and, by Hilbert's Nullstellensatz, the maximal ideals $\langle x_1 - a_1, \ldots, x_n - a_n \rangle$ for $(a_1, \ldots, a_n) \in k^n$. Geometrically these correspond to the whole space, the irreducible hypersurfaces and the points.
-
-   However, these are no longer all prime ideals. For instance, the twisted cubic $\{ (t, t^2, t^3) : t \in k \} \subseteq k^3$ is an irreducible curve, and its ideal
-
-   $$
-   \mathfrak{p} = \langle y - x^2, \, z - xy, \, xz - y^2 \rangle \subseteq k[x, y, z]
-   $$
-
-   is prime, but it is neither principal nor maximal; in fact it cannot be generated by fewer than three polynomials. In general there is no explicit list of all prime ideals of $k[x_1, \ldots, x_n]$ in terms of generators. What we can do is describe them: by the Nullstellensatz, prime ideals correspond to irreducible closed subsets of $k^n$, namely curves, surfaces and higher-dimensional varieties, so listing all primes amounts to listing all irreducible subvarieties of affine $n$-space. Over an arbitrary field $k$ the same holds, except that closed points correspond to conjugate sets of points with coordinates in the algebraic closure $\bar{k}$, as in the previous example.
-
-:::
-
-## Elements As Functions
-
-If we solve a system of polynomial equations, then the elements of the ring $k[x_1, \ldots, x_n]$ are functions on $k^n.$ This inspires us to think of the elements of an arbitrary ring $A$ as functions on $\operatorname{Spec} A.$ But what is the value of such a function at a point?
-
-Recall that an ideal $\mathfrak{p} \subset A$ is prime if and only if $A / \mathfrak{p}$ is an integral domain. Further, the ring of fractions of an integral domain is a field. Consequently, for a prime $\mathfrak{p}$ we have that $\operatorname{Frac} A/\mathfrak{p}$ is a field. This will be the field in which we evaluate functions.
-
-:::definition
-
-For $\mathfrak{p} \in \operatorname{Spec} A$ we define the *residue field* $\kappa(\mathfrak{p})$ by
+:::definition{#definition-spectrum title="The spectrum"}
+Let $A$ be a ring. The *spectrum* of $A$ is the set of all its prime ideals,
 
 $$
-\kappa(\mathfrak{p}) := \operatorname{Frac} A/\mathfrak{p}.
+\operatorname{Spec} A = \{ \mathfrak{p} \subset A : \mathfrak{p} \text{ is prime} \}.
 $$
 
-For any $f \in A$ we define *the value* $f(\mathfrak{p})$ of $f$ at $\mathfrak{p}$ to be the image of $f$ under the composite ring homomorphism
+The elements of $\operatorname{Spec} A$ are called *points*.
+:::
+
+So a prime ideal plays two roles. It is a set of elements of $A,$ and it is a single point of $\operatorname{Spec} A.$ It is the point where exactly these elements are zero. In a moment we will make this precise.
+
+:::example{#example-spectrum-of-a-field title="A field"}
+A field $k$ has only the ideals $\langle 0 \rangle$ and $k,$ because an ideal that contains $a \neq 0$ also contains $a^{-1} a = 1.$ The ideal $\langle 0 \rangle$ is prime, and $k$ is not. So $\operatorname{Spec} k$ has exactly one point.
+:::
+
+**The line.** Let $A = \mathbb{C}[x].$ For every number $a \in \mathbb{C},$ the functions that are zero at $a$ form the prime ideal $\langle x - a \rangle.$ So all numbers are points of $\operatorname{Spec} \mathbb{C}[x],$ as we wanted. But there is one more prime ideal, namely $\langle 0 \rangle.$ It is prime, because the product of two polynomials is $0$ only if one of them is $0.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={thePointsOfTheLineStill.src} />
+  <img
+    src={thePointsOfTheLine.src}
+    alt="A line with the numbers from -1 to 5. One after another, the points 1, 2 and 4 are golden, and their ideals stand above them. At the end the whole line is golden, and above it stands the ideal 0"
+    width="720"
+    height="254"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Points of $\operatorname{Spec} \mathbb{C}[x].$ The generic point belongs to the whole line.*
+
+Where is the point $\langle 0 \rangle?$ The only function that is zero there is the function $0.$ So this point has no special property at all, and we can't say that it is at $1$ or at $2.$ It is somewhere on the line, but nowhere in particular. In the picture we draw it as the whole line. It is called the *generic point*.
+
+In the picture we see only the real numbers, as always when we draw a complex line.
+
+**The whole numbers.** Now let $A = \mathbb{Z}.$ For a prime number $p,$ the ideal $\langle p \rangle$ of all multiples of $p$ is prime: if $p$ divides $ab,$ then $p$ divides $a$ or $b.$ The ideal $\langle 6 \rangle$ is not prime, because $2 \cdot 3$ is a multiple of $6,$ but $2$ and $3$ are not.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fourPrimeIdealsAndOneMoreStill.src} />
+  <img
+    src={fourPrimeIdealsAndOneMore.src}
+    alt="The numbers from 0 to 12. One after another, the multiples of 2, of 3 and of 5 and the number 0 are golden. At the end the multiples of 6 are marked, and there are rings around 2 and 3"
+    width="720"
+    height="248"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The ideals $\langle 2 \rangle,$ $\langle 3 \rangle,$ $\langle 5 \rangle$ and $\langle 0 \rangle$ are prime, but $\langle 6 \rangle$ is not.*
+
+And again, $\langle 0 \rangle$ is prime, because $ab = 0$ implies $a = 0$ or $b = 0.$ So the prime numbers are now points, just like the complex numbers on the line, and there is a generic point as well.
+
+Have we found all points of the line and of $\mathbb{Z}?$ Yes, and the reason is the same in both cases. So let us prove it for both together.
+
+Recall that a *unit* is an element with a multiplicative inverse. An element $q \neq 0$ is called *irreducible* if it is not a unit, and if $q = ab$ is only possible when $a$ or $b$ is a unit. In $\mathbb{Z}$ these are the prime numbers and their negatives. In $k[x]$ they are the polynomials of positive degree that are not a product of two polynomials of smaller degree.
+
+:::proposition{#proposition-spectrum-of-a-principal-ideal-domain title="One generator is enough"}
+Let $A$ be an integral domain in which every ideal is generated by one element. Then
 
 $$
 \begin{aligned}
-&A \rightarrow A/\mathfrak{p} \rightarrow \operatorname{Frac} A/\mathfrak{p} \\
-& f \mapsto \bar f = f + \mathfrak{p} \mapsto \frac{\bar f}{\bar 1} = \frac{f + \mathfrak{p}}{1 + \mathfrak{p}}.
+\operatorname{Spec} A = \{ \langle 0 \rangle \} \cup \{ \langle q \rangle : \; & q \text{ is} \\
+& \text{irreducible} \},
 \end{aligned}
 $$
 
-We call $f$ a *(global) function* on $\operatorname{Spec} A.$
-
-:::
-
-:::proposition
-
-We have $f(\mathfrak{p}) = 0$ if and only if $f \in \mathfrak{p}.$
-
+and the ideals $\langle q \rangle$ with irreducible $q$ are maximal. This holds for $A = \mathbb{Z}$ and for $A = k[x],$ where $k$ is any field.
 :::
 
 :::proof
-Exercise.
+The ideal $\langle 0 \rangle$ is prime, because $A$ is an integral domain.
+
+Let $q$ be irreducible. Then $\langle q \rangle \neq A,$ because $q$ is not a unit. Let $\mathfrak{a}$ be an ideal with $\langle q \rangle \subseteq \mathfrak{a} \neq A.$ It is generated by one element $d,$ and $d$ is not a unit. Since $q \in \langle d \rangle,$ we have $q = dc$ for some $c \in A,$ and so $c$ is a unit. Hence $d = c^{-1} q \in \langle q \rangle$ and $\mathfrak{a} = \langle q \rangle.$ So $\langle q \rangle$ is maximal, and then it is prime by [](#proposition-prime-and-maximal-ideals).
+
+Conversely, let $\mathfrak{p} \neq \langle 0 \rangle$ be prime. Then $\mathfrak{p} = \langle q \rangle$ with $q \neq 0,$ and $q$ is not a unit. Let $q = ab.$ Since $\mathfrak{p}$ is prime, we have $a \in \mathfrak{p}$ or $b \in \mathfrak{p},$ say $a = qc.$ Then $q = qcb,$ and since $A$ is an integral domain, $1 = cb.$ So $b$ is a unit, and $q$ is irreducible.
+
+In $\mathbb{Z}$ and in $k[x]$ we can divide with remainder. Let $\mathfrak{a} \neq \langle 0 \rangle$ be an ideal. In $\mathbb{Z}$ we take the smallest positive number $d \in \mathfrak{a},$ and in $k[x]$ we take a polynomial $d \neq 0$ in $\mathfrak{a}$ of smallest degree. For $f \in \mathfrak{a}$ we have $f = gd + r,$ where $r$ is smaller than $d.$ Since $r = f - gd \in \mathfrak{a},$ it must be $0.$ So $\mathfrak{a} = \langle d \rangle.$
 :::
 
-:::example
+:::examples{#examples-polynomials-in-one-variable title="Polynomials in one variable"}
+1. *The complex numbers.* Every polynomial in $\mathbb{C}[x]$ is a product of polynomials of degree $1.$ So the irreducible polynomials are $x - a$ up to constant factors, and
 
-Let $A = \mathbb{Z}.$ Then $\operatorname{Spec} \mathbb{Z} = \{ \langle 0 \rangle \} \cup \{ \langle p \rangle : p \text{ is a prime number} \}.$
+   $$
+   \begin{aligned}
+   \operatorname{Spec} \mathbb{C}[x] = \; & \{ \langle 0 \rangle \} \\
+   & \cup \{ \langle x - a \rangle : a \in \mathbb{C} \}.
+   \end{aligned}
+   $$
 
-If $\mathfrak{p} = \langle p \rangle,$ then $\kappa(\langle p \rangle) = \mathbb{Z} / \langle p \rangle.$ For each $n \in \mathbb{Z}$ we then have $n(\langle p \rangle) = n + \langle p \rangle$ which is simply computing $n \mod p.$
+   These are the points that we have seen in the picture. We can replace $\mathbb{C}$ by any algebraically closed field.
 
-If $\mathfrak{p} = \langle 0 \rangle,$ then $\kappa(\langle 0 \rangle) = \mathbb{Q}.$ For each $n \in \mathbb{Z}$ we then have $n(\langle 0 \rangle) = n + \langle 0 \rangle$ which is simply $n.$
+2. *The real numbers.* In $\mathbb{R}[x]$ there are also irreducible polynomials of degree $2,$ for example $x^2 + 1.$ They belong to the pairs of complex numbers $z, \bar{z}$ that are not real. So a point is a real number, or such a pair, or the point $\langle 0 \rangle.$
 
+3. *The rational numbers.* In $\mathbb{Q}[x]$ there are irreducible polynomials of every degree, for example $x^n - 2.$
 :::
 
-## The Zeros Of Functions
+So $\operatorname{Spec} \mathbb{Z}$ and $\operatorname{Spec} \mathbb{C}[x]$ look very similar. In both of them there is one point for every irreducible element, and there is the generic point. This is one of the nice surprises of this theory: we can think of the whole numbers as a line, whose points are the prime numbers.
 
-If $S \subseteq A$ is a collection of *functions*, we want to consider the set of all points such that all functions in $S$ vanish. Since vanishing means containment, we arrive at
+## The Plane
+
+Now we take two variables. The functions are polynomials such as $y - x^2,$ and we expect the points $(a, b)$ of the plane. They are here, and their prime ideals are $\langle x - a, y - b \rangle.$ But there is much more.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aPointACurveAndThePlaneStill.src} />
+  <img
+    src={aPointACurveAndThePlane.src}
+    alt="A plane with a parabola and a point on it. First the point is golden, then the whole parabola, and then the whole plane"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Three points of $\operatorname{Spec} \mathbb{C}[x, y].$ Each golden shape is one point.*
+
+For example, the ideal $\langle y - x^2 \rangle$ is prime. It consists of all functions that are zero on the whole parabola. So the parabola is *one single point* of the spectrum, in addition to all its ordinary points. The same is true for every other curve that is given by one irreducible polynomial, and $\langle 0 \rangle$ belongs to the whole plane.
+
+:::theorem{#theorem-points-of-the-plane title="The points of the plane"}
+Let $k$ be an algebraically closed field, for example $k = \mathbb{C}.$ The prime ideals of $k[x, y]$ are
+
+1. $\langle 0 \rangle,$
+2. $\langle f \rangle$ for an irreducible polynomial $f,$
+3. $\langle x - a, y - b \rangle$ for $a, b \in k.$
+
+The maximal ideals are exactly those of the third kind.
+:::
+
+:::proof
+We use that $k[x, y]$ is a *unique factorization domain*: every polynomial that is not $0$ and not constant is a product of irreducible polynomials, and if an irreducible $f$ divides $gh,$ then it divides $g$ or $h.$
+
+*These ideals are prime.* The ring $k[x, y]$ is an integral domain, and so $\langle 0 \rangle$ is prime. If $f$ is irreducible and $gh \in \langle f \rangle,$ then $f$ divides $g$ or $h,$ and so $\langle f \rangle$ is prime. The homomorphism $k[x, y] \to k,$ $g \mapsto g(a, b)$ is surjective. Its kernel contains $\langle x - a, y - b \rangle,$ and modulo this ideal every $g$ is equal to the constant $g(a, b).$ So the kernel is $\langle x - a, y - b \rangle,$ the quotient is the field $k,$ and the ideal is maximal.
+
+*There are no others.* Let $\mathfrak{p} \neq \langle 0 \rangle$ be prime. It contains a polynomial $g \neq 0,$ and $g$ is not constant. Since $\mathfrak{p}$ is prime, it contains an irreducible factor $f$ of $g.$ If $\mathfrak{p} = \langle f \rangle,$ then we are done. Otherwise there is an $h \in \mathfrak{p}$ that is not divisible by $f.$
+
+We claim that $\mathfrak{p}$ contains a polynomial $u(x) \neq 0$ in the variable $x$ alone. If $f$ contains only the variable $x,$ we take $u = f.$ Otherwise we look at $f$ and $h$ as polynomials in $y,$ whose coefficients are in the field $k(x)$ of all fractions of polynomials in $x.$ By the lemma of Gauss, $f$ is still irreducible in $k(x)[y],$ and it still does not divide $h.$ By [](#proposition-spectrum-of-a-principal-ideal-domain), the ideal generated by $f$ in $k(x)[y]$ is maximal. So $1 = rf + sh$ with $r, s \in k(x)[y].$ We multiply by a common denominator $u(x)$ of all coefficients of $r$ and $s,$ and we get $u = (ur) f + (us) h \in \mathfrak{p}.$
+
+Since $k$ is algebraically closed, $u$ is a constant times a product of factors $x - a.$ The ideal $\mathfrak{p}$ is prime and contains no constant except for $0,$ and so it contains $x - a$ for some $a \in k.$ In the same way, it contains $y - b$ for some $b \in k.$ Now $\langle x - a, y - b \rangle \subseteq \mathfrak{p} \neq A,$ and the ideal on the left is maximal. So both are equal.
+
+*The maximal ideals.* We have seen that the ideals of the third kind are maximal. The ideal $\langle 0 \rangle$ is not maximal. And $\langle f \rangle$ is not maximal either: $f$ contains $x$ or $y,$ say $y.$ Then there is an $a \in k$ for which $f(a, y)$ is a polynomial of positive degree in $y,$ because the field $k$ is infinite. This polynomial has a zero $b.$ So $f$ is in $\langle x - a, y - b \rangle,$ and this ideal is larger than $\langle f \rangle,$ because it contains both $x - a$ and $y - b,$ and they have no common irreducible factor.
+:::
+
+Do you see the pattern? If a prime ideal contains *more* functions, then the shape is *smaller*. The point $(1, 1)$ lies on the parabola, and for the ideals this means
+
+$$
+\langle 0 \rangle \subset \langle y - x^2 \rangle \subset \langle x - 1, y - 1 \rangle.
+$$
+
+:::remark{#remark-more-variables title="More variables"}
+In the ring $k[x, y, z]$ there are four kinds of prime ideals. They belong to the whole space, to surfaces, to curves and to points. For surfaces, one polynomial is still enough. But for curves there is no simple list any more. For example, the prime ideal of the curve of all points $(t, t^2, t^3)$ is $\langle y - x^2, z - xy \rangle.$ In general, it is a difficult question how many polynomials we need for a curve.
+:::
+
+## Are There Always Points?
+
+For a complicated ring we can't list the prime ideals. But we can prove that they exist. For this we need Zorn's lemma, which we take as an axiom.
+
+:::theorem{#theorem-zorns-lemma title="Zorn's lemma"}
+Let $P$ be a nonempty set with a partial order. If every chain in $P$ has an upper bound in $P,$ then $P$ has a maximal element.
+:::
+
+Here a *chain* is a subset in which any two elements can be compared, and a *maximal element* is an element for which there is no larger one.
+
+:::theorem{#theorem-existence-of-maximal-ideals title="Krull's lemma"}
+Let $A$ be a ring and $\mathfrak{a} \neq A$ an ideal. Then there is a maximal ideal that contains $\mathfrak{a}.$
+:::
+
+:::proof
+We order the ideals $\mathfrak{b}$ with $\mathfrak{a} \subseteq \mathfrak{b} \neq A$ by inclusion. There is at least one, namely $\mathfrak{a}.$ Let a nonempty chain of such ideals be given. Its union is an ideal, because any two elements of the union already lie in one ideal of the chain. It contains $\mathfrak{a},$ and it does not contain $1.$ So it is an upper bound. By [Zorn's lemma](#theorem-zorns-lemma) there is a maximal element, and this is a maximal ideal.
+:::
+
+:::corollary{#corollary-the-empty-spectrum title="The empty spectrum"}
+We have $\operatorname{Spec} A = \varnothing$ if and only if $A$ is the zero ring.
+:::
+
+:::proof
+The zero ring has only one ideal, the whole ring, and it is not prime. If $A$ is not the zero ring, then $\langle 0 \rangle \neq A,$ and by [](#theorem-existence-of-maximal-ideals) there is a maximal ideal. It is prime.
+:::
+
+## Elements Are Functions
+
+Now we come to the most important idea of this post. We want to think of *every* element $f \in A$ as a function on $\operatorname{Spec} A.$ So what is the value $f(\mathfrak{p})$ at a point $\mathfrak{p}?$
+
+Let us look at $\mathbb{C}[x]$ and the point $\mathfrak{p} = \langle x - 2 \rangle.$ The value should be $f(2).$ How do we get $f(2)$ from the ideal? We calculate modulo $x - 2.$ This means that $x$ counts as $2,$ and so $f$ becomes $f(2).$ For example, $x^2 - 1$ becomes $3.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theRemainderIsTheValueStill.src} />
+  <img
+    src={theRemainderIsTheValue.src}
+    alt="A parabola. A point moves to 0, 1, 3/2 and -1 on the horizontal axis, and a golden line shows the height of the parabola there. Next to it stands the remainder"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The values of $x^2 - 1$ at different points of the line.*
+
+So for polynomials we get the values that we have always known. The function $x^2 - 1$ is zero at the points $1$ and $-1,$ where $x^2 - 1$ has the remainder $0.$
+
+But now we have a description of the value that uses only the ring and the ideal. So we can take it in every ring: the value of $f$ at $\mathfrak{p}$ is *the remainder of $f$ modulo $\mathfrak{p}$*. Let us try it with whole numbers.
+
+:::example{#example-numbers-are-functions title="Numbers are functions"}
+The number $15$ is an element of $\mathbb{Z},$ and so it is a function on $\operatorname{Spec} \mathbb{Z}.$ At the point $\langle 2 \rangle$ it has the value $1,$ because $15$ is odd. At $\langle 3 \rangle$ and $\langle 5 \rangle$ it has the value $0.$ At $\langle 7 \rangle$ it has the value $1,$ and at $\langle 11 \rangle$ it has the value $4.$
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aNumberIsAFunctionStill.src} />
+  <img
+    src={aNumberIsAFunction.src}
+    alt="The numbers 14, 15, 16, 21, 22 and 30 one after another. Bars show the remainders modulo 2, 3, 5, 7 and 11. Where the remainder is 0, there is a golden point"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Whole numbers as functions on $\operatorname{Spec} \mathbb{Z}.$*
+
+This is strange at first. The value at $\langle 7 \rangle$ is a number modulo $7,$ and the value at $\langle 11 \rangle$ is a number modulo $11.$ So at different points, the values lie in *different* fields. But we can still ask the question that is most important for geometry: is the function *zero* at this point?
+
+In general, the remainders lie in $A/\mathfrak{p}.$ This ring is an integral domain, but it does not have to be a field. We would like to have values in a field. So we also allow fractions, in the same way as we go from $\mathbb{Z}$ to $\mathbb{Q}.$ For an integral domain $B,$ the *field of fractions* $\operatorname{Frac} B$ consists of all $\frac{b}{c}$ with $b, c \in B$ and $c \neq 0,$ and $\frac{b}{c} = \frac{b'}{c'}$ means $bc' = b'c.$ It contains $B$ as the fractions $\frac{b}{1}.$
+
+:::definition{#definition-residue-field title="Residue field and value"}
+Let $\mathfrak{p} \in \operatorname{Spec} A.$ The *residue field* of $\mathfrak{p}$ is
+
+$$
+\kappa(\mathfrak{p}) = \operatorname{Frac}(A/\mathfrak{p}).
+$$
+
+For $f \in A,$ the *value* of $f$ at $\mathfrak{p}$ is the class of $f$ in this field,
+
+$$
+f(\mathfrak{p}) = \bar{f} \in A/\mathfrak{p} \subseteq \kappa(\mathfrak{p}).
+$$
+:::
+
+If $\mathfrak{p}$ is maximal, then $A/\mathfrak{p}$ is already a field, and we don't need any fractions.
+
+:::examples{#examples-values title="Values"}
+1. For $A = \mathbb{Z}$ we have $\kappa(\langle p \rangle) = \mathbb{Z}/\langle p \rangle$ and $\kappa(\langle 0 \rangle) = \mathbb{Q}.$ At the generic point, the value of $n$ is the number $n$ itself.
+
+2. For $A = \mathbb{C}[x]$ we have $\kappa(\langle x - a \rangle) = \mathbb{C},$ and the value of $f$ is $f(a).$ At the generic point, the residue field is the field $\mathbb{C}(x)$ of all fractions of polynomials, and the value of $f$ is $f$ itself.
+
+3. For $A = \mathbb{R}[x]$ and $\mathfrak{p} = \langle x^2 + 1 \rangle$ we have $x^2 = -1$ modulo $\mathfrak{p}.$ So $\kappa(\mathfrak{p})$ is the field $\mathbb{C},$ where $x$ becomes $i.$ For example, $f = x^3 + 2$ has the value $2 - i.$
+
+4. For $A = \mathbb{C}[x, y]$ and $\mathfrak{p} = \langle y - x^2 \rangle,$ the value of $f$ is $f$ on the parabola. We put in $y = x^2,$ and we get the polynomial $f(x, x^2).$ For example, $xy$ has the value $x^3.$
+:::
+
+:::proposition{#proposition-rules-for-values title="Rules for values"}
+Let $f, g \in A$ and $\mathfrak{p} \in \operatorname{Spec} A.$
+
+1. $(f + g)(\mathfrak{p}) = f(\mathfrak{p}) + g(\mathfrak{p})$ and $(fg)(\mathfrak{p}) = f(\mathfrak{p}) g(\mathfrak{p}).$
+2. $f(\mathfrak{p}) = 0$ if and only if $f \in \mathfrak{p}.$
+:::
+
+:::proof
+1. The map $A \to A/\mathfrak{p},$ $f \mapsto \bar{f}$ is a homomorphism.
+
+2. The class $\bar{f}$ is $0$ in $A/\mathfrak{p}$ if and only if $f \in \mathfrak{p}.$ And $A/\mathfrak{p}$ is a subring of $\kappa(\mathfrak{p}).$
+:::
+
+The second rule is the key to everything. It translates algebra into geometry:
+
+:::takeaway
+The element $f$ lies in the ideal $\mathfrak{p}$ if and only if the function $f$ is zero at the point $\mathfrak{p}.$
+:::
+
+Now we also see what prime means: a product of two functions is zero at a point if and only if one of them is zero there.
+
+## Where Functions Are Zero
+
+In geometry we describe shapes by equations. The parabola is the set of all points where $y - x^2$ is zero. With our values, we can do the same in every ring.
+
+:::definition{#definition-vanishing-set title="Zeros and nonzeros"}
+Let $A$ be a ring.
+
+1. For a subset $S \subseteq A,$ the *vanishing set* of $S$ is
+
+   $$
+   \begin{aligned}
+   \mathbb{V}(S) &= \{ \mathfrak{p} \in \operatorname{Spec} A : f(\mathfrak{p}) = 0 \\
+   & \qquad \text{for all } f \in S \} \\
+   &= \{ \mathfrak{p} \in \operatorname{Spec} A : S \subseteq \mathfrak{p} \}.
+   \end{aligned}
+   $$
+
+2. For $f \in A,$ the *distinguished set* of $f$ is
+
+   $$
+   \begin{aligned}
+   \mathbb{D}(f) &= \{ \mathfrak{p} \in \operatorname{Spec} A : f(\mathfrak{p}) \neq 0 \} \\
+   &= \{ \mathfrak{p} \in \operatorname{Spec} A : f \notin \mathfrak{p} \}.
+   \end{aligned}
+   $$
+:::
+
+We write $\mathbb{V}(f_1, \ldots, f_r)$ instead of $\mathbb{V}(\{ f_1, \ldots, f_r \}).$ So $\mathbb{D}(f)$ is everything outside of $\mathbb{V}(f).$
+
+:::examples{#examples-vanishing-sets title="Zeros of numbers and polynomials"}
+1. In $\operatorname{Spec} \mathbb{Z}$ we have $\mathbb{V}(15) = \{ \langle 3 \rangle, \langle 5 \rangle \}.$ In general, for $n \neq 0$ the set $\mathbb{V}(n)$ consists of the prime divisors of $n.$ So $\mathbb{V}(12) = \mathbb{V}(6) = \{ \langle 2 \rangle, \langle 3 \rangle \}.$
+
+2. In $\operatorname{Spec} \mathbb{C}[x]$ the set $\mathbb{V}(f)$ with $f \neq 0$ consists of the points $\langle x - a \rangle$ with $f(a) = 0.$
+
+3. In $\operatorname{Spec} \mathbb{C}[x, y]$ the set $\mathbb{V}(y - x^2)$ consists of the points $\langle x - a, y - a^2 \rangle$ with $a \in \mathbb{C},$ and of the point $\langle y - x^2 \rangle,$ the parabola itself. We have $\mathbb{V}(0) = \operatorname{Spec} \mathbb{C}[x, y].$
+:::
+
+If we ask for more, then we get less. Two functions have only those zeros in common that each of them has.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={moreFunctionsFewerZerosStill.src} />
+  <img
+    src={moreFunctionsFewerZeros.src}
+    alt="A green parabola and a brown line that swings up and down. The two common points are golden and move along the parabola"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The common zeros of two functions.*
+
+:::proposition{#proposition-first-rules-for-vanishing-sets title="First rules"}
+Let $A$ be a ring.
+
+1. If $S \subseteq T \subseteq A,$ then $\mathbb{V}(T) \subseteq \mathbb{V}(S).$
+2. If $\mathfrak{a}$ is the ideal generated by $S,$ then $\mathbb{V}(S) = \mathbb{V}(\mathfrak{a}).$
+3. For an ideal $\mathfrak{a}$ we have $\mathbb{V}(\mathfrak{a}) = \varnothing$ if and only if $\mathfrak{a} = A.$
+4. An element $f \in A$ is a unit if and only if it is not zero at any point.
+:::
+
+:::proof
+1. If $T \subseteq \mathfrak{p},$ then $S \subseteq \mathfrak{p}.$
+
+2. An ideal $\mathfrak{p}$ contains $S$ if and only if it contains all sums $a_1 s_1 + \ldots + a_r s_r$ with $a_i \in A$ and $s_i \in S.$ These sums form the ideal $\mathfrak{a}.$
+
+3. No prime ideal contains $A.$ If $\mathfrak{a} \neq A,$ then there is a maximal ideal that contains $\mathfrak{a}$ by [](#theorem-existence-of-maximal-ideals), and this is a point of $\mathbb{V}(\mathfrak{a}).$
+
+4. By 2. and 3., $\mathbb{V}(f) = \varnothing$ if and only if $\langle f \rangle = A.$ This means that $1 = cf$ for some $c \in A.$
+:::
+
+The fourth rule is what we expect from functions: if a function is nowhere zero, then we can divide by it.
+
+By the second rule, it is enough to look at ideals. But different ideals can have the same zeros, as $\langle 12 \rangle$ and $\langle 6 \rangle$ show. When does this happen?
+
+:::definition{#definition-radical title="The radical"}
+Let $\mathfrak{a}$ be an ideal of $A.$ The *radical* of $\mathfrak{a}$ is
 
 $$
 \begin{aligned}
-\mathbb{V}(S) &= \{ \mathfrak{p} \in \operatorname{Spec} A : f(\mathfrak{p}) = 0, \forall f \in S \} \\
-&= \{ \mathfrak{p} \in \operatorname{Spec} A : f \in \mathfrak{p}, \forall f \in S \} \\
-&= \{ \mathfrak{p} \in \operatorname{Spec} A : S \subseteq \mathfrak{p} \}.
+\sqrt{\mathfrak{a}} = \{ f \in A : \; & f^m \in \mathfrak{a} \\
+& \text{for some } m \geq 1 \}.
 \end{aligned}
 $$
-
-Recall that the ideal generated by a set $S$ is $\langle S \rangle = \{ \sum_{i = 1}^{r} a_i s_i : r \geq 0, a_i \in A, s_i \in S \}.$ This is the smallest ideal containing $S.$ Note that
-
-$$
-\mathbb{V}(S) = \mathbb{V}(\langle S \rangle).
-$$
-
-Consequently, when defining vanishing sets, we may restrict attention to ideals of $A.$
-
-:::definition
-
-Let $\mathfrak{a} \subseteq A$ be an ideal of a ring $A.$ We define the *vanishing set* $\mathbb{V}(\mathfrak{a})$ of $\mathfrak{a}$ to be
-
-$$
-\mathbb{V}(\mathfrak{a}) := \{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{a} \subseteq \mathfrak{p} \}.
-$$
-
 :::
 
-When the set is finite $S = \{ f_1, \ldots, f_r \}$ we write $\mathbb{V}(f_1, \ldots, f_r)$ instead of $\mathbb{V}(\{ f_1, \ldots, f_r \}).$
+For example, $\sqrt{\langle 12 \rangle} = \langle 6 \rangle$ in $\mathbb{Z},$ because $12$ divides a power of $f$ if and only if $2$ and $3$ divide $f.$
 
-We have the following properties of $\mathbb{V}(\cdot).$
+:::theorem{#theorem-radical title="The functions that are zero on a vanishing set"}
+Let $\mathfrak{a}$ be an ideal of $A.$ An element $f \in A$ is zero at all points of $\mathbb{V}(\mathfrak{a})$ if and only if $f \in \sqrt{\mathfrak{a}}.$ In other words,
 
-:::proposition
-
-1. If $\mathfrak{a} \subseteq \mathfrak{b},$ then $\mathbb{V}(\mathfrak{a}) \supseteq \mathbb{V}(\mathfrak{b}).$
-
-2. $\mathbb{V}(\mathfrak{a}) = \mathbb{V}(\sqrt{\mathfrak{a}}),$ where the radical is defined to be $\sqrt{\mathfrak{a}} = \{ a \in A : a^m \in \mathfrak{a}, \text{m > 0} \}.$
-
-3. $\mathbb{V}(\mathfrak{a}) \subseteq \mathbb{V}(\mathfrak{b})$ if and only if $\sqrt{\mathfrak{a}} \supseteq \sqrt{\mathfrak{b}}.$ In particular $\mathbb{V}(\mathfrak{a}) = \mathbb{V}(\mathfrak{b})$ if and only if $\sqrt{\mathfrak{a}} = \sqrt{\mathfrak{b}}.$
-
+$$
+\bigcap_{\mathfrak{p} \in \mathbb{V}(\mathfrak{a})} \mathfrak{p} = \sqrt{\mathfrak{a}}.
+$$
 :::
 
 :::proof
+Let $f^m \in \mathfrak{a},$ and let $\mathfrak{p}$ be a prime ideal with $\mathfrak{a} \subseteq \mathfrak{p}.$ Then $f^m \in \mathfrak{p},$ and so $f \in \mathfrak{p}.$
 
+Conversely, let $f \notin \sqrt{\mathfrak{a}}.$ We look for a prime ideal that contains $\mathfrak{a},$ but not $f.$ We take all ideals that contain $\mathfrak{a},$ but none of the powers $f, f^2, f^3, \ldots,$ and we order them by inclusion. The ideal $\mathfrak{a}$ is one of them, and the union of a nonempty chain of them is again one of them. So by [Zorn's lemma](#theorem-zorns-lemma) there is a maximal element $\mathfrak{p}.$ It does not contain $f,$ and so $\mathfrak{p} \neq A.$
+
+We show that $\mathfrak{p}$ is prime. Let $g, h \notin \mathfrak{p}.$ The ideals $\mathfrak{p} + \langle g \rangle$ and $\mathfrak{p} + \langle h \rangle$ are larger than $\mathfrak{p},$ and so they contain powers of $f,$ say
+
+$$
+f^m = u + ag, \qquad f^n = v + bh
+$$
+
+with $u, v \in \mathfrak{p}$ and $a, b \in A.$ If we multiply them, then we get $f^{m + n} = w + ab \cdot gh$ with $w \in \mathfrak{p}.$ Since $f^{m + n} \notin \mathfrak{p},$ we have $gh \notin \mathfrak{p}.$
 :::
 
-The opposite of a zero set is the set of points where a function does not vanish.
-
-:::definition
-
-Let $A$ be a ring and $f \in A.$ We define the *distinguished set* $\mathbb{D}(f)$ to be the complement of $\mathbb{V}(f) = \mathbb{V}(\langle f \rangle),$
-
-$$
-\mathbb{D}(f) := \operatorname{Spec} A \setminus \mathbb{V}(f) = \{ \mathfrak{p} \in \operatorname{Spec} A : f(\mathfrak{p}) \neq 0 \} = \{ \mathfrak{p} \in \operatorname{Spec} A : f \notin \mathfrak{p} \}.
-$$
-
-So $\mathbb{D}(f)$ is the set of points where the function $f$ does not vanish.
-
+:::corollary{#corollary-vanishing-sets-and-radicals title="When are the zeros the same?"}
+Let $\mathfrak{a}$ and $\mathfrak{b}$ be ideals of $A.$ Then $\mathbb{V}(\mathfrak{a}) \subseteq \mathbb{V}(\mathfrak{b})$ if and only if $\sqrt{\mathfrak{b}} \subseteq \sqrt{\mathfrak{a}}.$ In particular, $\mathbb{V}(\mathfrak{a}) = \mathbb{V}(\mathfrak{b})$ if and only if $\sqrt{\mathfrak{a}} = \sqrt{\mathfrak{b}},$ and $\mathbb{V}(\mathfrak{a}) = \mathbb{V}(\sqrt{\mathfrak{a}}).$
 :::
 
-## Functions That Vanish Everywhere
+:::proof
+Let $\mathbb{V}(\mathfrak{a}) \subseteq \mathbb{V}(\mathfrak{b}).$ A function that is zero on the larger set is also zero on the smaller set. So $\sqrt{\mathfrak{b}} \subseteq \sqrt{\mathfrak{a}}$ by [](#theorem-radical).
 
-Let $k$ be a field and consider the ring of *dual numbers* $k[\epsilon]/(\epsilon^2)$. Dividing any polynomial $g \in k[\epsilon]$ by $\epsilon^2$ gives $g = q\epsilon^2 + a + b\epsilon$ with $a, b \in k$, so every element of $k[\epsilon]/(\epsilon^2)$ can be written uniquely as
+Conversely, let $\sqrt{\mathfrak{b}} \subseteq \sqrt{\mathfrak{a}}$ and $\mathfrak{p} \in \mathbb{V}(\mathfrak{a}).$ By [](#theorem-radical) we have $\sqrt{\mathfrak{a}} \subseteq \mathfrak{p}.$ So $\mathfrak{b} \subseteq \sqrt{\mathfrak{b}} \subseteq \mathfrak{p},$ and $\mathfrak{p} \in \mathbb{V}(\mathfrak{b}).$
+
+The second statement follows from the first one in both directions. Since $\sqrt{\sqrt{\mathfrak{a}}} = \sqrt{\mathfrak{a}},$ we also get the last one.
+:::
+
+## Zero Everywhere, But Not Zero
+
+A function on the real line is known if we know all its values. Is this also true for our functions? Let us calculate modulo $12.$
+
+The ring $A = \mathbb{Z}/\langle 12 \rangle$ has only two points. Let $\mathfrak{p}$ be a prime ideal of $A.$ Since $2 \cdot 2 \cdot 3 = 0 \in \mathfrak{p},$ we have $2 \in \mathfrak{p}$ or $3 \in \mathfrak{p}.$ The quotients $A/\langle 2 \rangle = \mathbb{Z}/\langle 2 \rangle$ and $A/\langle 3 \rangle = \mathbb{Z}/\langle 3 \rangle$ are fields, and so $\langle 2 \rangle$ and $\langle 3 \rangle$ are maximal. Hence $\mathfrak{p} = \langle 2 \rangle$ or $\mathfrak{p} = \langle 3 \rangle.$
+
+Now take the function $6.$ It is a multiple of $2,$ and so it is zero at the first point. It is also a multiple of $3,$ and so it is zero at the second point. So it is zero at all points. But in $\mathbb{Z}/\langle 12 \rangle$ we have $6 \neq 0$!
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={zeroAtBothPointsStill.src} />
+  <img
+    src={zeroAtBothPoints.src}
+    alt="A clock with the numbers from 0 to 11. First the even numbers are marked, then the multiples of 3, and at the end only 0 and 6, which belong to both"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The functions on $\operatorname{Spec}(\mathbb{Z}/\langle 12 \rangle)$ that are zero at the first point, at the second point, and at both.*
+
+The reason is that $6^2 = 36 = 0.$ An element $f$ of a ring is called *nilpotent* if $f^m = 0$ for some $m \geq 1.$ In a field, only $0$ is nilpotent, and the values are in fields. So no value can see a nilpotent element.
+
+:::corollary{#corollary-nilpotent-elements title="What the values cannot see"}
+An element $f \in A$ is zero at every point of $\operatorname{Spec} A$ if and only if $f$ is nilpotent.
+:::
+
+:::proof
+We have $\operatorname{Spec} A = \mathbb{V}(\langle 0 \rangle),$ and the nilpotent elements form the radical $\sqrt{\langle 0 \rangle}.$ So this is [](#theorem-radical) for $\mathfrak{a} = \langle 0 \rangle.$
+:::
+
+Here is the most important example. We will meet it again and again.
+
+:::example{#example-double-point title="The double point"}
+Let $k$ be a field and $A = k[\varepsilon]/\langle \varepsilon^2 \rangle.$ The elements of $A$ are $a + b\varepsilon$ with $a, b \in k,$ and we calculate with $\varepsilon^2 = 0.$ So
 
 $$
-a + b\epsilon, \qquad a, b \in k,
+(a + b\varepsilon)(c + d\varepsilon) = ac + (ad + bc)\varepsilon.
 $$
 
-with multiplication
+Every prime ideal $\mathfrak{p}$ contains $\varepsilon^2 = 0,$ and so it contains $\varepsilon.$ Since $A/\langle \varepsilon \rangle = k$ is a field, $\langle \varepsilon \rangle$ is maximal, and $\mathfrak{p} = \langle \varepsilon \rangle.$ So $\operatorname{Spec} A$ has only one point, just like $\operatorname{Spec} k.$ The function $a + b\varepsilon$ has the value $a$ at this point. The number $b$ is invisible!
+
+We call this space the *double point*.
+:::
+
+Where does the name come from, and what does $b$ mean? Let us begin with two ordinary points $c$ and $-c$ on the line, where $c \in \mathbb{C}$ is not $0.$ They are the zeros of $x^2 - c^2.$ If we know a polynomial $f$ only at these two points, then we know two numbers, $f(c)$ and $f(-c).$ We can also say that we know the straight line through the two points of its graph.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoPointsBecomeADoublePointStill.src} />
+  <img
+    src={twoPointsBecomeADoublePoint.src}
+    alt="A curve and two points below it on a line. A brown line goes through the two points of the curve above them. The two points move together until they meet, and the brown line becomes the tangent"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two points come together and become a double point.*
+
+Now we let $c$ go to $0.$ The two points come together, and $x^2 - c^2$ becomes $x^2.$ The straight line becomes the tangent at $0.$ So we still know two numbers: the value $f(0)$ and the slope $f'(0).$ And this is exactly what the ring $\mathbb{C}[x]/\langle x^2 \rangle$ remembers, because modulo $x^2$ we have
 
 $$
-(a + b\epsilon)(c + d\epsilon) = ac + (ad + bc)\epsilon,
+f = f(0) + f'(0) \, x.
 $$
 
-since $\epsilon^2 = 0$. Uniqueness holds because a nonzero polynomial of degree at most $1$ cannot be divisible by $\epsilon^2$.
+If we write $\varepsilon$ for $x,$ then this is our ring $A.$ So $a$ is the value of a function at the point, and $b$ is its slope. The set $\operatorname{Spec} A$ sees only one point, but the ring $A$ remembers that it was made of two.
 
-We compute $\operatorname{Spec} k[\epsilon]/(\epsilon^2)$. Since $\epsilon^2 = 0$ lies in every prime ideal $\mathfrak{p},$ also $\epsilon \in \mathfrak{p},$ and so $\langle \epsilon \rangle \subseteq \mathfrak{p}.$ But $\langle \epsilon \rangle$ is maximal, because $k[\epsilon]/\langle \epsilon \rangle \cong k$ is a field. So $\mathfrak{p} = \langle \epsilon \rangle.$ Hence
+So two different rings can have the same points and the same residue fields. This is not a mistake of our definition. It tells us that *the points are not enough*. Later we will give every space $\operatorname{Spec} A$ its ring of functions as an extra layer, and then the double point and the ordinary point will be different.
+
+## Outlook
+
+Until now, each ring stands alone. In the [next part](post:schemes-2) we connect them. A ring homomorphism $A \to B$ moves the points of $\operatorname{Spec} B$ to points of $\operatorname{Spec} A,$ so it goes in the *opposite* direction. As a first application, we will see that $\operatorname{Spec}(A/\mathfrak{a})$ is exactly the set $\mathbb{V}(\mathfrak{a})$ inside of $\operatorname{Spec} A.$ Then we will also understand better why we have taken all prime ideals, and not only the maximal ones.
+
+## Summary
+
+- The spectrum $\operatorname{Spec} A$ is the set of all prime ideals of the ring $A.$ We call its elements points.
+- The points of $\operatorname{Spec} \mathbb{Z}$ are the prime numbers and the generic point $\langle 0 \rangle.$ The points of $\operatorname{Spec} \mathbb{C}[x]$ are the complex numbers and the generic point.
+- In the plane $\operatorname{Spec} \mathbb{C}[x, y]$ there are ordinary points, one point for every irreducible curve, and one point for the whole plane.
+- Every element $f \in A$ is a function. Its value $f(\mathfrak{p})$ is the class of $f$ in the residue field $\kappa(\mathfrak{p}),$ and $f(\mathfrak{p}) = 0$ means $f \in \mathfrak{p}.$
+- $\mathbb{V}(\mathfrak{a})$ is the set of common zeros of $\mathfrak{a},$ and $\mathbb{D}(f)$ is the set of points where $f$ is not zero. Two ideals have the same zeros if and only if they have the same radical.
+- A function that is zero at every point is nilpotent, but it does not have to be $0.$
+
+## Exercises
+
+:::exercise
+Find all points of $\operatorname{Spec}(\mathbb{Z}/\langle 30 \rangle)$ and of $\operatorname{Spec}(\mathbb{Z}/\langle 8 \rangle).$ Which elements are zero at every point?
+:::
+
+:::exercise
+Calculate the values of the function $100$ at the points $\langle 2 \rangle, \langle 3 \rangle, \langle 5 \rangle, \langle 7 \rangle$ and $\langle 11 \rangle$ of $\operatorname{Spec} \mathbb{Z}.$ Find a number that has the value $1$ at the points $\langle 2 \rangle,$ $\langle 3 \rangle$ and $\langle 5 \rangle,$ but that is not $1.$
+:::
+
+:::exercise
+Let $f = x^4 + x$ in $\mathbb{R}[x].$ Calculate its values at the points $\langle x - 2 \rangle,$ $\langle x^2 + 1 \rangle$ and $\langle x^2 - x + 1 \rangle.$ Find all points of $\mathbb{V}(f).$
+:::
+
+:::exercise
+Which of these ideals of $\mathbb{C}[x, y]$ are prime, and which are maximal? If an ideal is prime, which shape does it belong to?
 
 $$
-\operatorname{Spec} k[\epsilon]/(\epsilon^2) = \{ \langle \epsilon \rangle \},
+\begin{gathered}
+\langle x \rangle, \quad \langle xy \rangle, \quad \langle x, y - 3 \rangle, \\
+\langle x^2 - y^2 \rangle, \quad \langle x^2 + y^2 - 1 \rangle
+\end{gathered}
 $$
+:::
 
-a single point, with residue field $k[\epsilon]/\langle \epsilon \rangle \cong k$.
+:::exercise
+Let $k$ be any field. Show that $\operatorname{Spec} k[x]$ has infinitely many points, even if $k$ is finite. (Hint: how did Euclid prove that there are infinitely many prime numbers?)
+:::
 
-Now consider the function $\epsilon$. Since $\epsilon \in \langle \epsilon \rangle$, we have $\epsilon(\langle \epsilon \rangle) = 0$, so $\epsilon$ vanishes at every point of $\operatorname{Spec} k[\epsilon]/(\epsilon^2)$. But $\epsilon \neq 0$ in the ring.
+:::exercise
+Find all points of $\mathbb{V}(xy)$ in $\operatorname{Spec} \mathbb{C}[x, y],$ and make a drawing. Do the same for $\mathbb{V}(xy, x - y).$
+:::
 
-The example shows that *a function is not determined by its values at points*. As sets, $\operatorname{Spec} k$ and $\operatorname{Spec} k[\epsilon]/(\epsilon^2)$ are both a single point with residue field $k$, yet the rings are different: the second carries the nonzero nilpotent function $\epsilon$, which is invisible at the level of points. This is one reason a scheme will have to remember more than its underlying set. One may picture $\operatorname{Spec} k[\epsilon]/(\epsilon^2)$ as a point together with a tiny "fuzz" in one direction.
+:::exercise
+Let $A$ be a ring with exactly one prime ideal $\mathfrak{p}.$ Show that every element of $A$ is either a unit or nilpotent.
+:::
+
+:::exercise
+Let $A$ and $B$ be rings. Show that the prime ideals of $A \times B$ are $\mathfrak{p} \times B$ with $\mathfrak{p} \in \operatorname{Spec} A,$ and $A \times \mathfrak{q}$ with $\mathfrak{q} \in \operatorname{Spec} B.$ (Hint: what is $(1, 0) \cdot (0, 1)?$)
+:::
+
+:::exercise
+Let $k$ be a field and $A = k[\varepsilon]/\langle \varepsilon^2 \rangle.$ Let $f \in k[x]$ be a polynomial. Show that $f(a + \varepsilon) = f(a) + f'(a) \varepsilon$ for all $a \in k.$ So the double point can calculate derivatives!
+:::
+
+:::exercise
+Let $A$ be the ring of all continuous functions $[0, 1] \to \mathbb{R}.$ For $a \in [0, 1],$ show that the functions $f$ with $f(a) = 0$ form a maximal ideal. Then show that *every* maximal ideal of $A$ is of this kind. (Hint: if an ideal is not contained in any of them, then finitely many of its functions have no common zero.)
+:::
+
+:::exercise
+Let $f \in \mathbb{C}[x, y]$ with $f(a, b) = 0$ for all $a, b \in \mathbb{C}.$ Show that $f = 0.$ So for this ring, the ordinary points are enough to know a function. Why does this not contradict [](#example-double-point)?
+:::
 
 ## References
 
 - <span id="am69">[AM69]</span> M. F. Atiyah and I. G. Macdonald, *Introduction to Commutative Algebra*, Addison-Wesley, 1969.
-- <span id="clo25">[CLO25]</span> D. A. Cox, J. Little and D. O'Shea, *Ideals, Varieties, and Algorithms: An Introduction to Computational Algebraic Geometry and Commutative Algebra*, 5th ed., Undergraduate Texts in Mathematics, Springer, 2025.
-- <span id="cr25">[CR25]</span> E. Clader and D. Ross, *Beginning in Algebraic Geometry*, Undergraduate Texts in Mathematics, Springer, 2025.
-- <span id="ega">[EGA]</span> A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique*, Publications Mathématiques de l'IHÉS 4, 8, 11, 17, 20, 24, 28, 32, 1960–1967.
-- <span id="eis95">[Eis95]</span> D. Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*, Graduate Texts in Mathematics 150, Springer, 1995.
-- <span id="gw20">[GW20]</span> U. Görtz and T. Wedhorn, *Algebraic Geometry I: Schemes*, 2nd ed., Springer Studium Mathematik – Master, Springer Spektrum, 2020.
+- <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
+- <span id="gw20">[GW20]</span> U. Görtz and T. Wedhorn, *Algebraic Geometry I: Schemes*, 2nd ed., Springer Spektrum, 2020.
 - <span id="har77">[Har77]</span> R. Hartshorne, *Algebraic Geometry*, Graduate Texts in Mathematics 52, Springer, 1977.
-- <span id="mat86">[Mat86]</span> H. Matsumura, *Commutative Ring Theory*, Cambridge Studies in Advanced Mathematics 8, Cambridge University Press, 1986.
 - <span id="rei95">[Rei95]</span> M. Reid, *Undergraduate Commutative Algebra*, London Mathematical Society Student Texts 29, Cambridge University Press, 1995.
-- <span id="skkt00">[SKKT00]</span> K. E. Smith, L. Kahanpää, P. Kekäläinen and W. Traves, *An Invitation to Algebraic Geometry*, Universitext, Springer, 2000.
-- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).
