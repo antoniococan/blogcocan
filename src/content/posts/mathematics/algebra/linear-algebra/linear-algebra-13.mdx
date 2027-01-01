@@ -4,7 +4,7 @@ subtitle: "Eigenvalues and Eigenvectors"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-21T00:07:00+02:00
 modDatetime: 2027-01-01T02:19:00+02:00
-description: "Two bike stations, and a question: where are the bikes after a month? The answer shows why we look for eigenvectors, the directions in which a map is only a multiplication by a number."
+description: "How can we cut a complicated map into simple pieces? On a line, a linear map is only a number. So we look for the lines that a map does not leave, and there we find the eigenvectors."
 tags:
   - mathematics
   - linear-algebra
@@ -12,14 +12,18 @@ featured: false
 draft: false
 ---
 
-import bikesBetweenTwoStations from "./linear-algebra-13-figures/bikes-between-two-stations-moving.svg";
-import bikesBetweenTwoStationsStill from "./linear-algebra-13-figures/bikes-between-two-stations.svg";
-import everyStartHasTheSameEnd from "./linear-algebra-13-figures/every-start-has-the-same-end-moving.svg";
-import everyStartHasTheSameEndStill from "./linear-algebra-13-figures/every-start-has-the-same-end.svg";
-import onePartStaysAndOnePartIsHalved from "./linear-algebra-13-figures/one-part-stays-and-one-part-is-halved-moving.svg";
-import onePartStaysAndOnePartIsHalvedStill from "./linear-algebra-13-figures/one-part-stays-and-one-part-is-halved.svg";
+import twoSmallMapsInOne from "./linear-algebra-13-figures/two-small-maps-in-one-moving.svg";
+import twoSmallMapsInOneStill from "./linear-algebra-13-figures/two-small-maps-in-one.svg";
+import aMapOfALineIsANumber from "./linear-algebra-13-figures/a-map-of-a-line-is-a-number-moving.svg";
+import aMapOfALineIsANumberStill from "./linear-algebra-13-figures/a-map-of-a-line-is-a-number.svg";
+import theAxesDoNotStay from "./linear-algebra-13-figures/the-axes-do-not-stay-moving.svg";
+import theAxesDoNotStayStill from "./linear-algebra-13-figures/the-axes-do-not-stay.svg";
+import sixLinesTurnAndTwoStay from "./linear-algebra-13-figures/six-lines-turn-and-two-stay-moving.svg";
+import sixLinesTurnAndTwoStayStill from "./linear-algebra-13-figures/six-lines-turn-and-two-stay.svg";
 import whenDoesTheArrowNotTurn from "./linear-algebra-13-figures/when-does-the-arrow-not-turn-moving.svg";
 import whenDoesTheArrowNotTurnStill from "./linear-algebra-13-figures/when-does-the-arrow-not-turn.svg";
+import twoEasySteps from "./linear-algebra-13-figures/two-easy-steps-moving.svg";
+import twoEasyStepsStill from "./linear-algebra-13-figures/two-easy-steps.svg";
 import whichArrowsKeepTheirLine from "./linear-algebra-13-figures/which-arrows-keep-their-line-moving.svg";
 import whichArrowsKeepTheirLineStill from "./linear-algebra-13-figures/which-arrows-keep-their-line.svg";
 import theAxisOfABall from "./linear-algebra-13-figures/the-axis-of-a-ball-moving.svg";
@@ -33,144 +37,126 @@ import whichFunctionKeepsItsShapeStill from "./linear-algebra-13-figures/which-f
 
 ## Introduction
 
-A town has two bike stations, $A$ and $B,$ and $160$ bikes. Every day, $20$ percent of the bikes at $A$ are taken to $B,$ and $30$ percent of the bikes at $B$ are taken to $A.$ The others are still at the same station in the evening, or they have come back to it. On the first morning, all $160$ bikes stand at station $A.$ Where will they be after a month?
+Look at the following map of space:
+
+$$
+T(x, y, z) = (-y, \, x, \, 2z).
+$$
+
+What does it do? At first sight, this is one complicated map with three coordinates. But let us watch it.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset={bikesBetweenTwoStationsStill.src} />
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoSmallMapsInOneStill.src} />
   <img
-    src={bikesBetweenTwoStations.src}
-    alt="Two stations with a bar for the number of bikes. Every day 20 percent of the bikes go from A to B and 30 percent from B to A. The bars change from 160 and 0 to 128 and 32, then to 112 and 48, and they change less and less"
+    src={twoSmallMapsInOne.src}
+    alt="A house lies on a round floor and makes a quarter turn. An arrow on the vertical axis becomes twice as long. The house never leaves the floor, and the arrow never leaves the axis"
     width="720"
-    height="304"
+    height="332"
     loading="lazy"
   />
 </picture>
 
-*Figure. Where are the bikes after many days?*
+*Figure. One map of space, made of two small maps.*
 
-We can calculate one day after the other:
+The house lies on the floor, and it makes a quarter turn. It never leaves the floor. The arrow stands on the vertical axis, and it becomes twice as long. It never leaves the axis. So in truth there are *two small maps*:
 
-| day | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
-|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| at $A$ | $160$ | $128$ | $112$ | $104$ | $100$ | $98$ | $97$ |
-| at $B$ | $0$ | $32$ | $48$ | $56$ | $60$ | $62$ | $63$ |
+- On the floor, the map is a quarter turn, $(x, y) \mapsto (-y, x).$
+- On the axis, the map is a multiplication, $z \mapsto 2z.$
 
-Something is going on here. The numbers seem to calm down. But why? And where do they end? Of course, a computer could simply calculate $30$ days. But then we would have $30$ more numbers, and we still would not *understand* anything.
+The two small maps have nothing to do with each other. If we understand both of them, then we understand $T.$ This is a very old trick: if a problem is too large, then cut it into small pieces.
 
-In this post we find a much better way to look at this problem. We do not follow the numbers at $A$ and $B.$ Instead, we look for special directions in which the map does something very simple. These directions are called *eigenvectors*, and they are the heart of the third chapter. Once we have them, the whole story of the bikes fits into one line.
+In this post we try to do the same with other maps. And we will be greedy. We want the pieces to be as small as possible. The smallest pieces are *lines*. When can we cut a map into lines? This question leads us to the most famous words of linear algebra, *eigenvalue* and *eigenvector*.
 
 In this post we do the following:
 
-- We solve the problem of the bikes, and we see *why* one wants to have eigenvectors.
-- We define eigenvalues and eigenvectors, and we look at them in simple maps of the plane.
-- We learn how to find them.
+- We look at the maps of a line. They are so simple that one number says everything.
+- We cut a map of the plane into two maps of a line, step by step.
+- Then we define eigenvalues and eigenvectors, and we learn how to find them.
 - We see what happens if we apply a map again and again.
 - We prove that eigenvectors with different eigenvalues are always linearly independent.
 
 This is Section 5A and a part of Section 5D of [[Axl24]](#axl24) and Section 5.1 of [[FIS19]](#fis19). In this post, $V$ is a vector space over a field $\mathbb{F},$ and $T \in \mathcal{L}(V)$ is an operator, that is, a linear map from $V$ to itself.
 
-## Where Do The Bikes End?
+## Maps Of A Line
 
-Let $x$ be the number of bikes at $A$ in the morning, and let $y$ be the number of bikes at $B.$ On the next morning, we have
-
-$$
-T(x, y) = (0.8x + 0.3y, \; 0.2x + 0.7y).
-$$
-
-This is a linear map, and every day it is the same one. So after $n$ days we have to apply $T$ exactly $n$ times. We write $T^n$ for this.
-
-Our difficulty is that the two numbers are mixed. The new $x$ depends on the old $x$ *and* on the old $y,$ and the same is true for the new $y.$ So we cannot look at one of them alone.
-
-Let us try other beginnings. What happens if all the bikes start at $B,$ or if $130$ of them start at $A?$
+Let us begin with the smallest pieces. What can a linear map do with a line?
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset={everyStartHasTheSameEndStill.src} />
+  <source media="(prefers-reduced-motion: reduce)" srcset={aMapOfALineIsANumberStill.src} />
   <img
-    src={everyStartHasTheSameEnd.src}
-    alt="Four points on a line show four ways to divide 160 bikes between two stations. Day by day, all four points move to the same point with 96 bikes at station A and 64 bikes at station B"
+    src={aMapOfALineIsANumber.src}
+    alt="Four lines with three points on each of them. On the first line all points are multiplied by 2, on the second one by one half, on the third one by minus 1, and on the last one by 0"
     width="720"
-    height="332"
+    height="318"
     loading="lazy"
   />
 </picture>
 
-*Figure. Four beginnings and one end.*
+*Figure. On a line, a linear map multiplies by a number.*
 
-It does not matter how we begin. In the end, we always have $96$ bikes at $A$ and $64$ at $B.$ What is special about these numbers? Let us put them into the map:
+It can stretch the line, as in the first row. It can shrink it, as in the second row. It can turn it around, as in the third row. And it can send everything to $0,$ as in the last row. But in all four rows, it is the same thing: every point is multiplied by *one number*. There is nothing else that a linear map can do with a line.
 
-$$
-\begin{aligned}
-T(96, 64) &= (76.8 + 19.2, \; 19.2 + 44.8) \\
-&= (96, 64).
-\end{aligned}
-$$
-
-If there are $96$ and $64$ bikes, then $20$ percent of $96$ and $30$ percent of $64$ are the same number. So as many bikes leave as arrive, and nothing changes any more. This is one special direction: on the line through $(96, 64),$ or through $(3, 2),$ the map $T$ does *nothing at all*.
-
-There is a second special direction. It is not so easy to see, because it has a negative number in it. Suppose that station $A$ has one bike too many and station $B$ has one too few. What is left of this after one day?
+Why? Let the line consist of all multiples of a vector $v \neq 0.$ If the map does not leave the line, then $T(v)$ is again a multiple of $v,$ say
 
 $$
-\begin{aligned}
-T(1, -1) &= (0.8 - 0.3, \; 0.2 - 0.7) \\
-&= (0.5, -0.5) = \tfrac{1}{2}(1, -1).
-\end{aligned}
+T(v) = \lambda v
 $$
 
-The mistake is *halved*! So in the direction $(1, -1)$ the map does something very simple, too. It multiplies by $\frac{1}{2}.$
-
-Now comes the trick. We split the first morning into these two directions:
+with a number $\lambda.$ (This Greek letter is read "lambda".) Then for every other vector $cv$ of the line, we have
 
 $$
-(160, 0) = (96, 64) + 64 \, (1, -1).
+T(cv) = c \, T(v) = c \lambda v = \lambda (cv).
 $$
+
+So every vector of the line is multiplied by the same number $\lambda.$
+
+**A map of a line is only a number.**
+
+Maps of a plane or of space can be complicated. Maps of a line are trivial. So it would be wonderful if we could cut every space into lines that the map does not leave.
+
+## Cutting The Plane Into Lines
+
+Let us try this with a map of the plane:
+
+$$
+T(x, y) = (2x + y, \; x + 2y).
+$$
+
+Our first idea is to take the two axes as lines. Does the map leave them?
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset={onePartStaysAndOnePartIsHalvedStill.src} />
+  <source media="(prefers-reduced-motion: reduce)" srcset={theAxesDoNotStayStill.src} />
   <img
-    src={onePartStaysAndOnePartIsHalved.src}
-    alt="The arrow to the point (160, 0) is the sum of a green arrow to (96, 64) and a brown arrow in the direction (1, minus 1). Every day the green arrow stays, and the brown arrow becomes half as long"
+    src={theAxesDoNotStay.src}
+    alt="The arrow (1, 0) moves from the first axis to (2, 1), and the arrow (0, 1) moves from the second axis to (1, 2). Both of them leave their axis"
     width="720"
-    height="332"
+    height="334"
     loading="lazy"
   />
 </picture>
 
-*Figure. The two parts do not disturb each other.*
+*Figure. The map does not respect the axes.*
 
-Since $T$ is linear, we can follow the two parts separately. The first part always stays the same. The second part is halved every day. So after $n$ days we have
+Yes, it does. The arrow $(1, 0)$ lies on the first axis, but $T(1, 0) = (2, 1)$ does not. The arrow $(0, 1)$ lies on the second axis, but $T(0, 1) = (1, 2)$ does not. This is no surprise, because in the formula $x$ and $y$ are mixed. So the axes are not the right lines for this map.
 
-$$
-T^n(160, 0) = (96, 64) + \frac{64}{2^n} (1, -1).
-$$
+But there are many other lines through the origin. Let us try eight of them at the same time.
 
-That is the whole story. We can read off everything. The numbers go to $96$ and $64,$ because the second part disappears. We even know how fast: after $6$ days the mistake is $1$ bike, as in the table. After $30$ days it is less than one millionth of a bike. And nobody had to calculate $30$ days.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={sixLinesTurnAndTwoStayStill.src} />
+  <img
+    src={sixLinesTurnAndTwoStay.src}
+    alt="Eight lines through the origin. When the map is applied, six green lines turn, and two golden lines stay exactly where they are"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
 
-Let us stop for a moment and look at what we have done, because this is the idea of the whole chapter.
+*Figure. Two of the eight lines stay.*
 
-- *Before*, we had two numbers that are mixed in every step.
-- *Now* we have two directions, and in each of them the map only multiplies by a number. They do not disturb each other.
+Nearly all the lines turn. But look at the two golden ones. They stay exactly where they are! So these two lines are the pieces that we are looking for.
 
-**In the right directions, a complicated map is only a multiplication by numbers.**
-
-This is why we care. And it is not only about bikes. In the same way one studies how a population of animals develops, how a bridge swings in the wind, how heat spreads in a metal bar, and which pages a search engine should show first. Always, something is applied again and again, or several things influence each other. And always, the first step is to look for the directions in which the problem becomes simple.
-
-## Arrows That Do Not Turn
-
-Now we give these directions a name.
-
-:::definition{#definition-eigenvector title="Eigenvalue and eigenvector"}
-A vector $v \in V$ with $v \neq 0$ is called an *eigenvector* of $T$ if there is a $\lambda \in \mathbb{F}$ with
-
-$$
-T(v) = \lambda v.
-$$
-
-The number $\lambda$ is called the *eigenvalue* of $T$ that belongs to $v.$
-:::
-
-The Greek letter $\lambda$ is read "lambda". In the town with the bikes, $(3, 2)$ is an eigenvector with the eigenvalue $1,$ and $(1, -1)$ is an eigenvector with the eigenvalue $\frac{1}{2}.$
-
-What does the equation mean in a picture? The vector $\lambda v$ is a multiple of $v.$ So it lies on the same line. An eigenvector may become longer or shorter, and for $\lambda < 0$ it points backwards. But it stays on its own line. The German word *eigen* means "own".
+Which lines are they? Let us look more closely, now with a single arrow.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={whenDoesTheArrowNotTurnStill.src} />
@@ -185,16 +171,77 @@ What does the equation mean in a picture? The vector $\lambda v$ is a multiple o
 
 *Figure. On two lines, $v$ and $T(v)$ have the same direction.*
 
-The green arrow $v$ goes round in a circle, and the brown arrow is $T(v)$ for the map $T(x, y) = (2x + y, \, x + 2y).$ Nearly all the time, the two arrows point in different directions. So $T$ turns these vectors. But on the two golden lines they agree. We have
+The green arrow $v$ goes round in a circle, and the brown arrow is $T(v).$ Nearly all the time, the two arrows point in different directions. Then $v$ is not what we want. But twice on every half turn, both arrows lie on the same line. This happens for the direction $(1, 1)$ and for the direction $(1, -1).$ We can check it with numbers:
 
 $$
 \begin{aligned}
-T(1, 1) &= (3, 3) = 3(1, 1), \\
-T(1, -1) &= (1, -1) = 1(1, -1).
+T(1, 1) &= (2 + 1, \, 1 + 2) = 3 \cdot (1, 1), \\
+T(1, -1) &= (2 - 1, \, 1 - 2) = 1 \cdot (1, -1).
 \end{aligned}
 $$
 
-So the eigenvalues are $3$ and $1.$
+So we have found two lines that the map does not leave. And on each of them, the map is only a number, as it must be:
+
+- On the line through $(1, 1),$ the map is *times* $3.$
+- On the line through $(1, -1),$ the map is *times* $1.$
+
+## Two Easy Maps Instead Of A Difficult One
+
+What have we won? We know the map on two lines. But most vectors do not lie on these lines. Here we need an old friend: the two vectors $(1, 1)$ and $(1, -1)$ form a *basis* of the plane. So we can split every vector into two parts, one on each line. For example,
+
+$$
+(3, 1) = 2 \cdot (1, 1) + 1 \cdot (1, -1).
+$$
+
+Now we apply the map. Since it is linear, we can do it for each part separately.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoEasyStepsStill.src} />
+  <img
+    src={twoEasySteps.src}
+    alt="The vector (3, 1) is the sum of a green arrow on one line and a brown arrow on another line. The map makes the green arrow three times as long and does not change the brown one. The sum is now (7, 5)"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Each part is only multiplied by a number.*
+
+The green part is multiplied by $3,$ and the brown part is multiplied by $1.$ So
+
+$$
+\begin{aligned}
+T(3, 1) &= 6 \cdot (1, 1) + 1 \cdot (1, -1) \\
+&= (7, 5).
+\end{aligned}
+$$
+
+The formula gives the same result, $(2 \cdot 3 + 1, \, 3 + 2 \cdot 1) = (7, 5).$ But now we *see* what the map does. It is not a mysterious mixture of $x$ and $y.$ It stretches the plane by the factor $3$ in one direction, and it does nothing in the other direction. That is all.
+
+Let us write down what we did, because this is the idea of the whole chapter:
+
+1. We look for lines that the map does not leave.
+2. On each of these lines, the map is only a number.
+3. If there are enough of these lines for a basis, then we know the whole map.
+
+## Arrows That Do Not Turn
+
+Now we give a name to the vectors on these lines.
+
+:::definition{#definition-eigenvector title="Eigenvalue and eigenvector"}
+A vector $v \in V$ with $v \neq 0$ is called an *eigenvector* of $T$ if there is a $\lambda \in \mathbb{F}$ with
+
+$$
+T(v) = \lambda v.
+$$
+
+The number $\lambda$ is called the *eigenvalue* of $T$ that belongs to $v.$
+:::
+
+So an eigenvector is a vector that the map only *scales*. It may become longer or shorter, and for $\lambda < 0$ it points backwards. But it stays on its own line. The German word *eigen* means "own".
+
+In our example, $(1, 1)$ is an eigenvector with the eigenvalue $3,$ and $(1, -1)$ is an eigenvector with the eigenvalue $1.$
 
 :::remark{#remark-small-print title="Three things to keep in mind"}
 (1) *The zero vector is not an eigenvector.* We always have $T(0) = 0 = \lambda 0,$ for every $\lambda.$ So the zero vector tells us nothing.
@@ -250,7 +297,7 @@ If a ball turns, then every point moves, except for the points on the axis. So t
 
 ## How To Find Them
 
-For the bikes, we were lucky and guessed the directions. How can we find them in general? The equation $T(v) = \lambda v$ has *two* unknowns, the vector $v$ and the number $\lambda.$ The trick is to begin with the number.
+Until now, we found the lines by looking at pictures. How can we find them with a calculation? The equation $T(v) = \lambda v$ has *two* unknowns, the vector $v$ and the number $\lambda.$ The trick is to begin with the number.
 
 We can write $\lambda v$ as $\lambda I(v),$ where $I$ is the identity. Then
 
@@ -298,7 +345,7 @@ The number $\lambda$ is an eigenvalue if and only if there is a $v \neq 0$ with 
 
 *Figure. For an eigenvalue, $T - \lambda I$ squashes the square.*
 
-In the picture we turn a dial for $\lambda,$ and we watch what $T - \lambda I$ does to a square. Again, $T$ is the map $T(x, y) = (2x + y, \, x + 2y).$ For most values of $\lambda,$ the square becomes a parallelogram. But for $\lambda = 1$ and $\lambda = 3,$ it is squashed flat. Here $T - \lambda I$ is not injective, and so these are the eigenvalues.
+In the picture we turn a dial for $\lambda,$ and we watch what $T - \lambda I$ does to a square. Here $T$ is again our map $T(x, y) = (2x + y, \, x + 2y).$ For most values of $\lambda,$ the square becomes a parallelogram. But for $\lambda = 1$ and $\lambda = 3,$ it is squashed flat. Here $T - \lambda I$ is not injective, and so these are the eigenvalues.
 
 For matrices with two rows and two columns, we know from [](post:linear-algebra-9#proposition-two-by-two) when this happens.
 
@@ -337,30 +384,34 @@ Here and from now on, the eigenvalues and eigenvectors of a matrix $A \in M_n(\m
 1. Solve the quadratic equation. This gives the eigenvalues.
 2. For each eigenvalue $\lambda,$ solve $(A - \lambda I) x = 0$ as in [](post:linear-algebra-12). This gives the eigenvectors.
 
-:::example{#example-bikes-again title="The bikes with the recipe"}
-We have
+:::example{#example-recipe title="The recipe with numbers"}
+Let
 
 $$
-A = \begin{pmatrix} 0.8 & 0.3 \\ 0.2 & 0.7 \end{pmatrix}
+A = \begin{pmatrix} 4 & -2 \\ 1 & 1 \end{pmatrix}.
 $$
 
-with $a + d = 1.5$ and $ad - bc = 0.56 - 0.06 = 0.5.$ The equation is
+Here $a + d = 5$ and $ad - bc = 4 + 2 = 6.$ The equation is
 
 $$
-\begin{aligned}
-&\lambda^2 - 1.5 \lambda + 0.5 \\
-&\quad = (\lambda - 1)(\lambda - 0.5) = 0.
-\end{aligned}
+\lambda^2 - 5 \lambda + 6 = (\lambda - 2)(\lambda - 3) = 0,
 $$
 
-So the eigenvalues are $1$ and $0.5.$ For $\lambda = 1$ we solve
+and so the eigenvalues are $2$ and $3.$ For $\lambda = 2$ we solve
 
 $$
-\begin{pmatrix} -0.2 & 0.3 \\ 0.2 & -0.3 \end{pmatrix}
+\begin{pmatrix} 2 & -2 \\ 1 & -1 \end{pmatrix}
 \begin{pmatrix} x \\ y \end{pmatrix} = 0.
 $$
 
-Both rows say $2x = 3y,$ and so the eigenvectors are the multiples of $(3, 2).$ For $\lambda = 0.5$ we get $0.3x + 0.3y = 0$ and $0.2x + 0.2y = 0,$ and the eigenvectors are the multiples of $(1, -1).$ No guessing was necessary.
+Both rows say $x = y,$ and so the eigenvectors are the multiples of $(1, 1),$ except for $0.$ For $\lambda = 3$ we solve
+
+$$
+\begin{pmatrix} 1 & -2 \\ 1 & -2 \end{pmatrix}
+\begin{pmatrix} x \\ y \end{pmatrix} = 0.
+$$
+
+Both rows say $x = 2y,$ and so the eigenvectors are the multiples of $(2, 1),$ except for $0.$ Let us check it: $A(1, 1) = (2, 2)$ and $A(2, 1) = (6, 3).$
 :::
 
 Note that in step 2, one of the two rows is always superfluous. If this does not happen, then there is a mistake in step 1. So the calculation checks itself.
@@ -388,7 +439,7 @@ For larger matrices we need more theory, and this is the topic of [](post:linear
 
 ## Again And Again
 
-Let us come back to the bikes, but now with a general map. What happens to a vector if we apply $T$ many times? For an eigenvector, this is easy. If $T(v) = \lambda v,$ then $T^2(v) = T(\lambda v) = \lambda^2 v,$ and so on. For a mixture of eigenvectors, we use that $T$ is linear.
+Here is a first reward for our work. What happens to a vector if we apply $T$ many times? We write $T^n$ if we apply it $n$ times. For an eigenvector, this is easy. If $T(v) = \lambda v,$ then $T^2(v) = T(\lambda v) = \lambda^2 v,$ and so on. For a mixture of eigenvectors, we use that $T$ is linear.
 
 :::proposition{#proposition-powers title="Powers of an operator"}
 Let $v_1, \ldots, v_m$ be eigenvectors of $T$ with the eigenvalues $\lambda_1, \ldots, \lambda_m,$ and let $v = c_1 v_1 + \ldots + c_m v_m.$ Then
@@ -421,11 +472,24 @@ So the map $T^n$ is no more difficult than $T.$ We only have to take powers of n
 
 In the picture, $T$ has the eigenvalues $3$ and $1.$ We apply $T$ to twelve arrows again and again, and we only draw their directions. An arrow is a mixture $c_1(1, 1) + c_2(1, -1),$ and after $n$ steps it has become $3^n c_1 (1, 1) + c_2 (1, -1).$ The first part grows, and the second part does not. So the arrow turns towards the golden line. Only the two arrows with $c_1 = 0$ stay where they are.
 
-:::example{#example-search-engine title="How a search engine begins"}
-Think of a person who surfs on the internet. From each page, she clicks on one of its links by chance. This is the same as with the bikes, only that there are billions of stations. After a long time, the chances to find her on the different pages do not change any more. So they form an eigenvector with the eigenvalue $1.$ Pages with a large entry are visited often, because many important pages have links to them. With this idea, one puts the pages in an order. It is called *PageRank*, and it was the beginning of Google. (In practice one changes the map a little, so that it does not matter where she begins.)
+:::example{#example-power title="A power without any work"}
+What is $T^{10}(1, 0)$ for $T(x, y) = (2x + y, \, x + 2y)?$ We split the vector into its two parts:
 
-Nobody solves a system with billions of unknowns for this. One starts anywhere and applies the map again and again, until the numbers calm down.
+$$
+(1, 0) = \tfrac{1}{2}(1, 1) + \tfrac{1}{2}(1, -1).
+$$
+
+After $10$ steps, the first part is multiplied by $3^{10} = 59049,$ and the second part by $1^{10} = 1.$ So
+
+$$
+\begin{aligned}
+T^{10}(1, 0) &= \tfrac{59049}{2}(1, 1) + \tfrac{1}{2}(1, -1) \\
+&= (29525, \, 29524).
+\end{aligned}
+$$
 :::
+
+In [](post:linear-algebra-9#example-powers) we calculated the powers of the same map, and there the two vectors $(1, 1)$ and $(1, -1)$ seemed to come from nowhere. Now we know where they come from. They are the eigenvectors.
 
 ## Different Eigenvalues, Different Directions
 
@@ -473,7 +537,7 @@ Let $\dim V = n.$ Then $T$ has at most $n$ different eigenvalues. If it has exac
 For each eigenvalue we take one eigenvector. By [](#theorem-eigenvectors-for-distinct-eigenvalues-are-independent), this list is linearly independent, and so it has at most $n$ vectors by [](post:linear-algebra-5#proposition-right-length). If it has $n$ vectors, then it is a basis.
 :::
 
-For the bikes we had two different eigenvalues in a space of dimension $2.$ So we could split *every* morning into the two directions. This was not luck.
+Our map of the plane had two different eigenvalues in a space of dimension $2.$ So we could split *every* vector into the two directions. This was not luck.
 
 If $v_1, \ldots, v_n$ is a basis of eigenvectors, then the matrix of $T$ is as simple as it can be. By [](post:linear-algebra-8#definition-matrix-of-a-linear-map), the column $j$ contains the coordinates of $T(v_j) = \lambda_j v_j,$ and so
 
@@ -485,7 +549,15 @@ $$
 \end{pmatrix}.
 $$
 
-Such a matrix is called a *diagonal matrix*. This answers the question from [](post:linear-algebra-8), in which basis the matrix of a map is as simple as possible. In [](post:linear-algebra-16) we will study this in detail.
+Such a matrix is called a *diagonal matrix*. For our map of the plane we get
+
+$$
+\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}
+\quad \text{and} \quad
+\begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix},
+$$
+
+first with the usual axes and then with the two lines as axes. Both matrices describe the same map, but in the second one we can read what it does. This answers the question from [](post:linear-algebra-8), in which basis the matrix of a map is as simple as possible. In [](post:linear-algebra-16) we will study this in detail.
 
 :::corollary{#corollary-sum-of-eigenspaces title="The eigenspaces form a direct sum"}
 Let $\lambda_1, \ldots, \lambda_m$ be different eigenvalues of $T.$ Then the sum of the eigenspaces
@@ -510,7 +582,7 @@ Let $u_1 + \ldots + u_m = 0$ with $u_j \in E(\lambda_j, T).$ The vectors $u_j$ t
 
 ## Subspaces That Stay Inside
 
-An eigenvector $v$ stays on its line $\operatorname{span}(v).$ Let us also allow larger subspaces. Look at the ball again. The axis stays where it is. But there is something else that does not leave its place: the plane of the equator. Its points turn, but they stay in this plane.
+Not every map can be cut into lines. In the introduction we had to stop earlier: the floor made a quarter turn, and no line on the floor stays where it is. But the floor itself is a piece that the map does not leave. The same is true for the ball. Its axis stays, and the plane of the equator stays as well, although its points turn. So let us also allow larger pieces.
 
 :::definition{#definition-invariant-subspace title="Invariant subspace"}
 A subspace $U$ of $V$ is called *invariant* under $T$ if $T(u) \in U$ for all $u \in U.$
@@ -538,7 +610,13 @@ $$
 \mathcal{M}(T) = \begin{pmatrix} A & B \\ 0 & C \end{pmatrix},
 $$
 
-where $A$ is the $k \times k$ matrix of $T|_U.$ The zeros say that the vectors $u_1, \ldots, u_k$ do not leave $U.$ So to look for invariant subspaces means to look for zeros.
+where $A$ is the $k \times k$ matrix of $T|_U.$ The zeros say that the vectors $u_1, \ldots, u_k$ do not leave $U.$ For the map from the introduction, both pieces are invariant, and we get zeros on both sides:
+
+$$
+\begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 2 \end{pmatrix}.
+$$
+
+In the upper left corner we see the quarter turn, and in the lower right corner we see the number $2.$ So to look for invariant subspaces means to look for zeros.
 
 ## Functions That Keep Their Shape
 
@@ -575,8 +653,8 @@ are linearly independent. This is also the reason why exponential functions appe
 
 ## Summary
 
-- We look for directions in which a map only multiplies by a number. Then difficult questions become easy, especially if we apply the map many times.
-- An eigenvector is a vector $v \neq 0$ with $T(v) = \lambda v,$ and $\lambda$ is its eigenvalue. It stays on its own line.
+- If a map is too complicated, then we try to cut the space into pieces that the map does not leave. The best pieces are lines, because a map of a line is only a number.
+- An eigenvector is a vector $v \neq 0$ with $T(v) = \lambda v,$ and $\lambda$ is its eigenvalue. The map only scales it, and it stays on its own line.
 - The eigenvectors with the eigenvalue $\lambda,$ together with $0,$ form the eigenspace $E(\lambda, T) = \ker(T - \lambda I).$
 - The number $\lambda$ is an eigenvalue if and only if $T - \lambda I$ is not invertible. For $2 \times 2$ matrices, this leads to a quadratic equation.
 - If $v = c_1 v_1 + \ldots + c_m v_m$ with eigenvectors $v_j,$ then $T^n(v) = c_1 \lambda_1^n v_1 + \ldots + c_m \lambda_m^n v_m.$ In the long run, the largest eigenvalue wins.
@@ -594,7 +672,7 @@ We know why we want to have eigenvectors. Now the chapter asks three questions.
 ## Exercises
 
 :::exercise
-In a town there are $300$ people who buy their bread at bakery $A$ or at bakery $B.$ Every week, $10$ percent of the customers of $A$ change to $B,$ and $20$ percent of the customers of $B$ change to $A.$ Find the two special directions. What happens in the long run? How many customers does $A$ have after $n$ weeks if all of them begin at $B?$
+Let $T(x, y) = (3x + y, \, x + 3y).$ Find two lines that the map does not leave. Which number belongs to each of them? Then split $(5, 1)$ into two parts, and use this to calculate $T(5, 1)$ and $T^5(5, 1).$
 :::
 
 :::exercise
@@ -638,7 +716,7 @@ Find all eigenvalues and eigenvectors of the two shifts $R(x_1, x_2, \ldots) = (
 :::
 
 :::exercise
-Let $A \in M_n(\mathbb{R})$ be a matrix such that the sum of the entries in each *column* is $1,$ as for the bikes. Show that $1$ is an eigenvalue of $A.$ (*Hint:* first find an eigenvector of $A^T,$ and use [](post:linear-algebra-11#theorem-row-rank-equals-column-rank) for the matrix $A - I.$)
+Let $A \in M_n(\mathbb{R})$ be a matrix such that the sum of the entries in each *column* is $1.$ Show that $1$ is an eigenvalue of $A.$ (*Hint:* first find an eigenvector of $A^T,$ and use [](post:linear-algebra-11#theorem-row-rank-equals-column-rank) for the matrix $A - I.$)
 :::
 
 :::exercise
