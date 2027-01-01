@@ -50,7 +50,7 @@ export const chapters: Record<string, Chapter[]> = {
       from: "linear-algebra-6",
     },
     {
-      title: "Eigenvalues and Diagonalisation",
+      title: "Eigenvalues and Diagonalization",
       description: "When does an operator have a basis of eigenvectors?",
       from: "linear-algebra-13",
     },

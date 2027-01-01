@@ -3,7 +3,7 @@ title: "Linear Algebra - 7"
 subtitle: "Kernel and Image"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-20T23:35:00+02:00
-modDatetime: 2026-12-31T23:45:00+02:00
+modDatetime: 2027-01-01T15:01:00+02:00
 description: "What a linear map loses and what it reaches, why the two dimensions always add up, and what this says about equations, lamps and sums of powers."
 tags:
   - mathematics
@@ -12,6 +12,8 @@ featured: false
 draft: false
 ---
 
+import slidingAlongWOntoU from "./linear-algebra-7-figures/sliding-along-w-onto-u-moving.svg";
+import slidingAlongWOntoUStill from "./linear-algebra-7-figures/sliding-along-w-onto-u.svg";
 import fromTheKernelToTheImage from "./linear-algebra-7-figures/from-the-kernel-to-the-image-moving.svg";
 import fromTheKernelToTheImageStill from "./linear-algebra-7-figures/from-the-kernel-to-the-image.svg";
 import injectiveAndSurjective from "./linear-algebra-7-figures/injective-and-surjective-moving.svg";
@@ -265,7 +267,7 @@ $$
 The map $T$ is called *surjective* if $\operatorname{im} T = W.$
 :::
 
-The image is also called the *range*. So a map is surjective if every vector of $W$ is reached.
+The image is also called the *range*, and for a matrix it is called the *column space*. So a map is surjective if every vector of $W$ is reached.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={injectiveAndSurjectiveStill.src} />
@@ -467,9 +469,53 @@ $$
 
 By [](post:linear-algebra-5#proposition-counting-vectors), the image has $2^{23}$ elements, but there are $2^{25}$ patterns. So only one pattern out of four can be reached! If somebody switches on some lamps at random and asks you to switch them all off, then in three out of four cases this is impossible, no matter how long you try. And if it is possible, then by [](#proposition-same-image) there are exactly four solutions.
 
+## Projections
+
+For an operator, the kernel and the image lie in the *same* space. There is a family of operators for which they fit together especially well. Let $V = U \oplus W.$ By [](post:linear-algebra-2#definition-direct-sum), every vector $v$ can be written as $v = u + w$ with $u \in U$ and $w \in W$ in only one way. Now we keep the part $u$ and forget the part $w.$
+
+:::definition{#definition-projection title="Projection"}
+Let $V = U \oplus W.$ The map $P \colon V \to V$ with
+
+$$
+P(u + w) = u \quad \text{for } u \in U, \; w \in W
+$$
+
+is called the *projection* onto $U$ along $W.$
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={slidingAlongWOntoUStill.src} />
+  <img
+    src={slidingAlongWOntoU.src}
+    alt="Two pictures with a horizontal green line U and seven points. On the left the points slide straight down or up to U, parallel to a vertical line W. On the right they slide at a slant, parallel to a slanted line W"
+    width="720"
+    height="350"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two projections onto the same line.*
+
+Each point slides parallel to $W$ until it arrives at $U.$ On the left, $W$ is the second axis, and this is our old projection $(x, y) \mapsto (x, 0).$ On the right, $W$ is another line, and the same points land in other places. So it is not enough to say onto *which* line we project. We also have to say *along* which line.
+
+If we project twice, then nothing more happens in the second step, because the points already lie in $U.$ This property describes all projections.
+
+:::proposition{#proposition-projections title="Doing it twice changes nothing"}
+1. Let $P$ be the projection onto $U$ along $W.$ Then $P$ is linear, $P^2 = P,$ $\operatorname{im} P = U$ and $\ker P = W.$
+2. Let $T \in \mathcal{L}(V)$ with $T^2 = T.$ Then $V = \operatorname{im} T \oplus \ker T,$ and $T$ is the projection onto $\operatorname{im} T$ along $\ker T.$
+:::
+
+:::proof
+1. Let $v = u + w$ and $v' = u' + w'$ with $u, u' \in U$ and $w, w' \in W,$ and let $a \in \mathbb{F}.$ Then $av + v' = (au + u') + (aw + w'),$ where the first part lies in $U$ and the second one in $W.$ So $P(av + v') = au + u' = aP(v) + P(v'),$ and $P$ is linear by [](post:linear-algebra-6#lemma-one-condition). For $u \in U$ we have $P(u) = P(u + 0) = u.$ Hence $P(P(v)) = P(u) = u = P(v),$ and every $u \in U$ lies in the image. By definition, the image is contained in $U,$ and so $\operatorname{im} P = U.$ Finally, $P(u + w) = 0$ means $u = 0,$ and so $\ker P = W.$
+
+2. Let $v \in V.$ We write $v = T(v) + (v - T(v)).$ The first part lies in $\operatorname{im} T.$ The second part lies in $\ker T,$ because $T(v - T(v)) = T(v) - T^2(v) = 0.$ So $V = \operatorname{im} T + \ker T.$ Let $x \in \operatorname{im} T \cap \ker T.$ Then $x = T(y)$ for some $y \in V,$ and $x = T(y) = T^2(y) = T(x) = 0.$ By [](post:linear-algebra-2#proposition-two-subspaces), the sum is direct. The part of $v$ in $\operatorname{im} T$ is $T(v),$ and so $T$ is the projection onto $\operatorname{im} T$ along $\ker T.$
+:::
+
+For other operators this can fail. The map $T(x, y) = (y, 0)$ has the first axis as its kernel *and* as its image, and so $\mathbb{R}^2$ is not the sum of the two.
+
 ## Too Large Or Too Small
 
-With this account, we can say something about a map before we have calculated anything.
+With the account from [](#theorem-rank-nullity-theorem), we can say something about a map before we have calculated anything.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={tooSmallOrTooLargeStill.src} />
@@ -711,6 +757,7 @@ has them, as one can check easily. So this is the formula, and no induction was 
 - $T$ is injective if and only if $\ker T = \{0\}.$
 - If $T(p) = w,$ then all vectors with the image $w$ are $p + u$ with $u \in \ker T.$
 - Rank–nullity theorem: $\dim V = \dim \ker T + \dim \operatorname{im} T.$
+- If $V = U \oplus W,$ then the projection onto $U$ along $W$ has the image $U$ and the kernel $W.$ The projections are exactly the operators with $T^2 = T.$
 - If $\dim V = \dim W < \infty,$ then injective and surjective mean the same. So if there are never two solutions, then there is always one.
 
 ## Outlook
@@ -764,7 +811,7 @@ Let $U,$ $V$ and $W$ be finite-dimensional, $T \in \mathcal{L}(U, V)$ and $S \in
 :::
 
 :::exercise
-Let $V$ be finite-dimensional, and let $T \in \mathcal{L}(V)$ with $T^2 = T.$ Show that $V = \ker T \oplus \operatorname{im} T.$ (*Hint:* write $v = (v - T(v)) + T(v).$) Which maps of the plane have this property?
+Find the matrix of the projection of $\mathbb{R}^2$ onto the line $y = x$ along the first axis, and check that $P^2 = P.$ Then show that for every projection $P,$ the map $I - P$ is also a projection. What are its kernel and its image?
 :::
 
 :::exercise
