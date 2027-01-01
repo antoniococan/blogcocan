@@ -3,8 +3,8 @@ title: "Schemes - 2"
 subtitle: "Ring Maps Move Points"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-09T18:09:00+02:00
-modDatetime: 2027-01-01T17:00:00+02:00
-description: "A ring homomorphism gives a map of spectra in the opposite direction. The first important case is the quotient by an ideal."
+modDatetime: 2027-01-01T20:00:00+02:00
+description: "A homomorphism of rings moves points in the opposite direction. We look at projections, at smaller spaces inside of larger ones, and at the points that lie over a prime number."
 tags:
   - mathematics
   - algebraic-geometry
@@ -12,199 +12,456 @@ featured: false
 draft: false
 ---
 
+import fromTheParabolaToTheLine from "./schemes-2-figures/from-the-parabola-to-the-line-moving.svg";
+import fromTheParabolaToTheLineStill from "./schemes-2-figures/from-the-parabola-to-the-line.svg";
+import theSameValueAtBothPoints from "./schemes-2-figures/the-same-value-at-both-points-moving.svg";
+import theSameValueAtBothPointsStill from "./schemes-2-figures/the-same-value-at-both-points.svg";
+import shadowsOfThreePoints from "./schemes-2-figures/shadows-of-three-points-moving.svg";
+import shadowsOfThreePointsStill from "./schemes-2-figures/shadows-of-three-points.svg";
+import equalOnTheParabola from "./schemes-2-figures/equal-on-the-parabola-moving.svg";
+import equalOnTheParabolaStill from "./schemes-2-figures/equal-on-the-parabola.svg";
+import smallSpectraInsideTheLine from "./schemes-2-figures/small-spectra-inside-the-line-moving.svg";
+import smallSpectraInsideTheLineStill from "./schemes-2-figures/small-spectra-inside-the-line.svg";
+import foldedPlane from "./motivating-schemes-2-figures/folded-plane-moving.svg";
+import foldedPlaneStill from "./motivating-schemes-2-figures/folded-plane.svg";
+import aboveEveryPrime from "./motivating-schemes-3-figures/above-every-prime-moving.svg";
+import aboveEveryPrimeStill from "./motivating-schemes-3-figures/above-every-prime.svg";
+
 ## Introduction
 
-In [](post:schemes-1) we defined the set $\operatorname{Spec} A$ for a ring $A.$ In this post we see how the points move: every ring homomorphism $A \rightarrow B$ gives a map $\operatorname{Spec} B \rightarrow \operatorname{Spec} A.$ The first important case is the quotient $A \rightarrow A/I.$ It tells us that $\operatorname{Spec}(A/I)$ is the set of zeros $\mathbb{V}(I)$ inside $\operatorname{Spec} A.$
+In [](post:schemes-1) we turned a ring $A$ into a set of points $\operatorname{Spec} A,$ and the elements of $A$ became functions on this set. But each ring stood alone. In geometry we also want to go from one shape to another: we project a curve onto a line, or we look at a curve inside of a plane.
 
-## Maps Of Rings Induce Maps Of Spectra
+In this post we do the same with rings. The result is easy to remember, and it is one of the most important ideas of the whole theory:
 
-Why should we care about maps between spectra? Classically, a polynomial map $F \colon k^m \rightarrow k^n$ is determined by what it does to functions: it pulls back a polynomial $g$ on $k^n$ to the polynomial $g \circ F$ on $k^m$, giving a ring homomorphism $F^* \colon k[y_1, \ldots, y_n] \rightarrow k[x_1, \ldots, x_m]$ in the *opposite* direction. Conversely, the map on points can be recovered from $F^*$, since $g$ vanishes at $F(a)$ if and only if $g \circ F$ vanishes at $a$, that is,
+> A homomorphism of rings $A \to B$ gives a map of points $\operatorname{Spec} B \to \operatorname{Spec} A,$ in the *opposite* direction.
+
+Here is the plan:
+
+- We look at a map that we can draw, and we find out why the direction changes.
+- We define the map for all rings, and we look at projections.
+- We divide a ring by an ideal. This gives a smaller space inside of the old one.
+- We ask how many points lie over a given point. So we can see how prime numbers split.
+- At the end we see why maximal ideals are not enough, and what a map of points can't see.
+
+This post goes with Section 3.2 of [[Vak25]](#vak25). As before, we only need rings, and we recall the rest.
+
+## Points Go One Way, Functions Go The Other Way
+
+Take the parabola $y = x^2,$ and next to it a vertical line. Every point of the parabola goes straight to the right, until it arrives on the line.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fromTheParabolaToTheLineStill.src} />
+  <img
+    src={fromTheParabolaToTheLine.src}
+    alt="A point moves on a parabola. A dashed line goes from it straight to the right to a vertical line, where a golden point shows its height. The points 2 and -2 both go to 4"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The map $x \mapsto x^2,$ from the parabola to the line.*
+
+A point of the parabola is given by its coordinate $x,$ and a point of the line is given by its height $y.$ So this is the map
 
 $$
-(F^*)^{-1}(\mathfrak{m}_a) = \mathfrak{m}_{F(a)}, \qquad \text{where } \mathfrak{m}_a = \langle x_1 - a_1, \ldots, x_m - a_m \rangle.
+x \mapsto y = x^2.
 $$
 
-This suggests treating ring homomorphisms $A \rightarrow B$ as the algebraic form of maps from the space of $B$ to the space of $A$, and recovering the map on points by taking preimages of prime ideals. Eventually, maps between affine schemes $\operatorname{Spec} B \rightarrow \operatorname{Spec} A$ will be *exactly* ring homomorphisms $A \rightarrow B$. For now we only obtain a map of sets, and the following proposition makes it well defined.
+For example, the point $2$ goes to $4,$ and the point $-2$ goes to $4,$ too.
 
-:::proposition
+Now let us look at the *functions*. On the line, the functions are polynomials in $y,$ for example $g = y - 1.$ On the parabola, they are polynomials in $x.$ If we have a function $g$ on the line, can we get a function on the parabola?
 
-Let $\phi \colon A \rightarrow B$ be a ring homomorphism and $\mathfrak{q} \subseteq B$ a prime ideal. Then the preimage $\phi^{-1}(\mathfrak{q}) \subseteq A$ is a prime ideal.
+Yes, and there is only one natural way to do it. We stand at a point of the parabola, we go to the line, and there we read off the value of $g.$ In other words, we put in $y = x^2.$ From $y - 1$ we get $x^2 - 1.$
 
-:::
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theSameValueAtBothPointsStill.src} />
+  <img
+    src={theSameValueAtBothPoints.src}
+    alt="On the left the graph of x squared minus 1 with a moving point x. On the right the graph of y minus 1 with the point y equal to x squared. The golden lines that show the two values always have the same length"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
 
-:::proof
+*Figure. The function $y - 1$ and its pullback $x^2 - 1$ have the same value.*
 
-The preimage of an ideal under a ring homomorphism is an ideal. It is proper, since $\phi(1) = 1 \notin \mathfrak{q}$. If $ab \in \phi^{-1}(\mathfrak{q})$, then $\phi(a)\phi(b) = \phi(ab) \in \mathfrak{q}$, so $\phi(a) \in \mathfrak{q}$ or $\phi(b) \in \mathfrak{q}$ because $\mathfrak{q}$ is prime; that is, $a \in \phi^{-1}(\mathfrak{q})$ or $b \in \phi^{-1}(\mathfrak{q})$.
-
-:::
-
-Note that the proof uses $\phi(1) = 1$; this is why we require ring homomorphisms to preserve $1$.
-
-:::definition
-
-Let $\phi \colon A \rightarrow B$ be a ring homomorphism. The *induced map* on spectra is
-
-$$
-\begin{aligned}
-\operatorname{Spec}_{\phi} \colon \operatorname{Spec} B &\rightarrow \operatorname{Spec} A, \\
-\mathfrak{q} &\mapsto \phi^{-1}(\mathfrak{q}).
-\end{aligned}
-$$
-
-:::
-
-The induced map goes in the opposite direction to $\phi$, and it is compatible with composition in the following sense.
-
-:::proposition{title="Properties of induced maps"}
-
-1. For the identity $\mathrm{id}_A \colon A \rightarrow A$ we have $\operatorname{Spec}_{\mathrm{id}_A} = \mathrm{id}_{\operatorname{Spec} A}$.
-2. For ring homomorphisms $\phi \colon A \rightarrow B$ and $\psi \colon B \rightarrow C$ we have
-
-   $$
-   \operatorname{Spec}_{\psi \circ \phi} = \operatorname{Spec}_{\phi} \circ \operatorname{Spec}_{\psi} \colon \operatorname{Spec} C \rightarrow \operatorname{Spec} A.
-   $$
-
-3. If $\phi \colon A \rightarrow B$ is an isomorphism, then $\operatorname{Spec}_{\phi}$ is a bijection with inverse $\operatorname{Spec}_{\phi^{-1}}$.
-
-:::
-
-:::proof
-
-(1) $\mathrm{id}_A^{-1}(\mathfrak{p}) = \mathfrak{p}$. (2) For $\mathfrak{r} \in \operatorname{Spec} C$ we have $(\psi \circ \phi)^{-1}(\mathfrak{r}) = \phi^{-1}(\psi^{-1}(\mathfrak{r}))$. (3) Apply (1) and (2) to $\phi^{-1} \circ \phi = \mathrm{id}_A$ and $\phi \circ \phi^{-1} = \mathrm{id}_B$.
-
-:::
-
-In particular, isomorphic rings have spectra in canonical bijection, which justifies computing $\operatorname{Spec}$ up to isomorphism, as we will do below for the parabola $k[x, y]/\langle y - x^2 \rangle \cong k[t]$.
-
-:::examples
-
-1. Induced maps need not send maximal ideals to maximal ideals. For the inclusion $\phi \colon \mathbb{Z} \rightarrow \mathbb{Q}$, the only point $\langle 0 \rangle$ of $\operatorname{Spec} \mathbb{Q}$ is a maximal ideal of $\mathbb{Q}$, but $\operatorname{Spec}_{\phi}(\langle 0 \rangle) = \mathbb{Z} \cap \langle 0 \rangle = \langle 0 \rangle$ is not maximal in $\mathbb{Z}$. This is one reason why $\operatorname{Spec}$ uses all prime ideals and not only the maximal ones: preimages of maximal ideals are prime, but not necessarily maximal.
-
-2. Let $k$ be an algebraically closed field and $\phi \colon k[x] \rightarrow k[x, y]$ the inclusion. Then $\operatorname{Spec}_{\phi}(\mathfrak{q}) = \mathfrak{q} \cap k[x]$, and using our computation of $\operatorname{Spec} k[x, y]$ in [](post:schemes-1#theorem-points-of-the-plane):
-
-   - $\operatorname{Spec}_{\phi}(\langle x - a, y - b \rangle) = \langle x - a \rangle$, since a polynomial in $x$ alone lies in $\langle x - a, y - b \rangle$ if and only if it vanishes at $a$. So the point $(a, b)$ is sent to the point $a$.
-   - $\operatorname{Spec}_{\phi}(\langle x - a \rangle) = \langle x - a \rangle$: the vertical line $x = a$ is sent to the point $a$.
-   - $\operatorname{Spec}_{\phi}(\langle f \rangle) = \langle 0 \rangle$ for every other irreducible $f$, for instance $f = y - x^2$, since then no nonzero polynomial in $x$ alone is divisible by $f$.
-   - $\operatorname{Spec}_{\phi}(\langle 0 \rangle) = \langle 0 \rangle$.
-
-   On classical points, $\operatorname{Spec}_{\phi}$ is the projection $(a, b) \mapsto a$ of the plane onto the $x$-axis.
-
-3. Let $\phi \colon \mathbb{R}[x] \rightarrow \mathbb{C}[x]$ be the inclusion. For $z \in \mathbb{C}$, the preimage $\operatorname{Spec}_{\phi}(\langle x - z \rangle) = \mathbb{R}[x] \cap \langle x - z \rangle$ consists of the real polynomials vanishing at $z$. If $z \in \mathbb{R}$ this is $\langle x - z \rangle$; otherwise it is $\langle (x - z)(x - \bar{z}) \rangle$, generated by a real polynomial of degree two. In particular,
-
-   $$
-   \operatorname{Spec}_{\phi}(\langle x - i \rangle) = \operatorname{Spec}_{\phi}(\langle x + i \rangle) = \langle x^2 + 1 \rangle,
-   $$
-
-   so the two complex points $\pm i$ are sent to the single point $\langle x^2 + 1 \rangle$ of $\operatorname{Spec} \mathbb{R}[x]$. Induced maps need not be injective.
-
-:::
-
-## Spectra Of Quotient Rings
-
-Computing $\operatorname{Spec}$ from scratch quickly becomes hard, as we saw in [](post:schemes-1#remark-more-variables). Instead, we now build new rings from ones we already understand and describe their prime ideals in terms of those of $A$. There are two basic constructions. Passing to a quotient $A/I$ imposes the equations in $I$, and we will see that $\operatorname{Spec}(A/I)$ is the part of $\operatorname{Spec} A$ where all elements of $I$ vanish. Passing to a localization $S^{-1}A$ makes the elements of $S$ invertible, and $\operatorname{Spec}(S^{-1}A)$ is the part of $\operatorname{Spec} A$ where no element of $S$ vanishes. In both cases the new spectrum sits inside the old one as a subset. We begin with quotients, and localizations follow in [](post:schemes-3).
-
-Let $I$ be an ideal of a ring $A$. We show that the prime ideals of $A/I$ correspond to the prime ideals of $A$ containing $I$. In fact, the correspondence holds for all ideals.
-
-:::proposition{#proposition-correspondence-theorem-for-quotients title="Correspondence theorem for quotients"}
-
-Let $A$ be a ring, $I \subseteq A$ an ideal and $\phi \colon A \rightarrow A/I$, $a \mapsto \bar{a} = a + I$, the quotient map. Then the maps
+The two functions have the same value at the two points. We say that $g$ is *pulled back* to the parabola. So the map of points goes from the parabola to the line, and the functions go from the line to the parabola:
 
 $$
 \begin{aligned}
-& \{ \text{ideals of } A/I \} \rightarrow \{ \text{ideals } \mathfrak{a} \subseteq A : I \subseteq \mathfrak{a} \} \\
-& J \mapsto \phi^{-1}(J) = \{ a \in A : \bar{a} \in J \}
+\varphi \colon \mathbb{C}[y] &\to \mathbb{C}[x], \\
+g(y) &\mapsto g(x^2).
 \end{aligned}
 $$
 
-and
+This is a homomorphism of rings. And it goes in the opposite direction!
+
+**Can we go back?** Suppose that we only know the homomorphism $\varphi.$ Can we find out where the point $2$ of the parabola goes? In [](post:schemes-1), a point was described by the functions that are zero there. So let us ask: which functions $g$ are zero at the image of $2?$ We can't see the image yet. But we know that $g$ has the same value there as $\varphi(g)$ has at $2.$ So
 
 $$
 \begin{aligned}
-& \{ \text{ideals } \mathfrak{a} \subseteq A : I \subseteq \mathfrak{a} \} \rightarrow \{ \text{ideals of } A/I \} \\
-& \mathfrak{a} \mapsto \mathfrak{a}/I = \{ \bar{a} \in A/I : a \in \mathfrak{a} \}
+&g \text{ is zero at the image of } 2 \\
+&\iff \varphi(g) \text{ is zero at } 2 \\
+&\iff \varphi(g) \in \langle x - 2 \rangle.
 \end{aligned}
 $$
 
-are inverse to each other. They preserve inclusion in both directions, and
+The image is the set of all $g$ that $\varphi$ sends into the ideal $\langle x - 2 \rangle.$ This set is called the *preimage* of the ideal, and we write it as $\varphi^{-1}(\langle x - 2 \rangle).$ It consists of all $g$ with $g(2^2) = 0,$ and so it is $\langle y - 4 \rangle.$ This is the point $4,$ as it should be!
 
-- $\mathfrak{a}$ is prime if and only if $\mathfrak{a}/I$ is prime,
-- $\mathfrak{a}$ is maximal if and only if $\mathfrak{a}/I$ is maximal,
-- $\mathfrak{a}$ is radical if and only if $\mathfrak{a}/I$ is radical.
+In this answer we have used only the homomorphism. So we can take it as the definition for all rings.
 
-In particular, $\mathfrak{q} \mapsto \phi^{-1}(\mathfrak{q})$ is a bijection from $\operatorname{Spec}(A/I)$ onto $\{ \mathfrak{p} \in \operatorname{Spec} A : I \subseteq \mathfrak{p} \}$, with inverse $\mathfrak{p} \mapsto \mathfrak{p}/I$.
+## The Map On Spectra
 
+Recall that a *homomorphism* $\varphi \colon A \to B$ satisfies $\varphi(a + b) = \varphi(a) + \varphi(b),$ $\varphi(ab) = \varphi(a) \varphi(b)$ and $\varphi(1) = 1.$ The *preimage* of a subset $S \subseteq B$ is $\varphi^{-1}(S) = \{ a \in A : \varphi(a) \in S \}.$
+
+:::proposition{#proposition-preimages-of-prime-ideals title="Preimages of prime ideals"}
+Let $\varphi \colon A \to B$ be a homomorphism of rings, and let $\mathfrak{q}$ be a prime ideal of $B.$ Then $\varphi^{-1}(\mathfrak{q})$ is a prime ideal of $A.$
 :::
 
 :::proof
-Exercise. (Hint: the key step is that for an ideal $\mathfrak{a} \supseteq I$ we have $a \in \mathfrak{a} \iff \bar{a} \in \mathfrak{a}/I$, for *every* $a \in A$. Indeed, if $\bar{a} = \bar{b}$ with $b \in \mathfrak{a}$, then $a - b \in I \subseteq \mathfrak{a}$. All three bullet points follow from this, since $\overline{ab} = \bar{a}\bar{b}$ and $\overline{a^n} = \bar{a}^n$.)
+Let $\mathfrak{p} = \varphi^{-1}(\mathfrak{q}).$
+
+*It is an ideal.* We have $\varphi(0) = 0 \in \mathfrak{q},$ and so $0 \in \mathfrak{p}.$ If $a, b \in \mathfrak{p}$ and $c \in A,$ then $\varphi(a + b) = \varphi(a) + \varphi(b) \in \mathfrak{q}$ and $\varphi(ca) = \varphi(c) \varphi(a) \in \mathfrak{q}.$ So $a + b$ and $ca$ lie in $\mathfrak{p}.$
+
+*It is not the whole ring.* We have $\varphi(1) = 1 \notin \mathfrak{q},$ and so $1 \notin \mathfrak{p}.$
+
+*It is prime.* Let $ab \in \mathfrak{p}.$ Then $\varphi(a) \varphi(b) = \varphi(ab) \in \mathfrak{q}.$ Since $\mathfrak{q}$ is prime, we have $\varphi(a) \in \mathfrak{q}$ or $\varphi(b) \in \mathfrak{q}.$ So $a \in \mathfrak{p}$ or $b \in \mathfrak{p}.$
 :::
 
-In practice one moves between the two descriptions as follows. If $\mathfrak{p} = \langle g_1, \ldots, g_s \rangle$ is a prime ideal of $A$ containing $I$, then, since $\phi$ is surjective,
+:::definition{#definition-induced-map title="The map on spectra"}
+Let $\varphi \colon A \to B$ be a homomorphism of rings. The *induced map* on spectra is
 
 $$
-\mathfrak{p}/I = \langle \bar{g}_1, \ldots, \bar{g}_s \rangle,
+\begin{aligned}
+\operatorname{Spec} \varphi \colon \operatorname{Spec} B &\to \operatorname{Spec} A, \\
+\mathfrak{q} &\mapsto \varphi^{-1}(\mathfrak{q}).
+\end{aligned}
 $$
-
-so going *down* to $A/I$ means putting bars on generators. Conversely, if $\mathfrak{q} = \langle \bar{g}_1, \ldots, \bar{g}_s \rangle$ is a prime ideal of $A/I$, then
-
-$$
-\phi^{-1}(\mathfrak{q}) = \langle g_1, \ldots, g_s \rangle + I,
-$$
-
-so going *up* to $A$ means removing the bars and adding the generators of $I$. Strictly speaking, the prime ideals of $A/I$ are sets of cosets, so the bijection is not an equality. However, it preserves inclusions, and by the third isomorphism theorem $(A/I)/(\mathfrak{p}/I) \cong A/\mathfrak{p}$, so nothing is lost by passing from one side to the other. One therefore usually identifies the two sides and writes
-
-$$
-\operatorname{Spec}(A/I) = \{ \mathfrak{p} \in \operatorname{Spec} A : I \subseteq \mathfrak{p} \},
-$$
-
-switching to barred generators only when computing inside $A/I$.
-
-In the language of induced maps, let $\pi \colon A \rightarrow A/I$, $a \mapsto \bar{a} = a + I$, be the quotient map. The induced map is
-
-$$
-\operatorname{Spec}_{\pi} \colon \operatorname{Spec}(A/I) \rightarrow \operatorname{Spec} A, \qquad \mathfrak{q} \mapsto \pi^{-1}(\mathfrak{q}),
-$$
-
-which is exactly the first map in [](#proposition-correspondence-theorem-for-quotients). Hence $\operatorname{Spec}_{\pi}$ is injective with image $\{ \mathfrak{p} \in \operatorname{Spec} A : I \subseteq \mathfrak{p} \}$: the identification of $\operatorname{Spec}(A/I)$ with a subset of $\operatorname{Spec} A$ is the map induced by $\pi$.
-
-:::examples{#examples-spectra-of-quotients}
-
-1. Let $n \geq 2$ be an integer. The prime ideals of $\mathbb{Z}$ are $\langle 0 \rangle$ and $\langle p \rangle$ for primes $p$, and $\langle n \rangle \subseteq \langle p \rangle$ if and only if $p \mid n$. Hence
-
-   $$
-   \operatorname{Spec}(\mathbb{Z}/\langle n \rangle) = \{ \langle p \rangle : p \text{ prime}, \ p \mid n \}.
-   $$
-
-   For instance, $\operatorname{Spec}(\mathbb{Z}/\langle 6 \rangle) = \{ \langle 2 \rangle, \langle 3 \rangle \}$; literally, these are the ideals $\langle \bar{2} \rangle = \{ \bar{0}, \bar{2}, \bar{4} \}$ and $\langle \bar{3} \rangle = \{ \bar{0}, \bar{3} \}$ of $\mathbb{Z}/\langle 6 \rangle$. Note that $\operatorname{Spec}(\mathbb{Z}/\langle 12 \rangle) = \{ \langle 2 \rangle, \langle 3 \rangle \}$ as well: the repeated prime factor of $12$ is invisible to the set of prime ideals.
-
-2. Let $k$ be an algebraically closed field and $f \in k[x]$ a polynomial of degree at least $1$, factored as $f = c(x - a_1)^{e_1} \cdots (x - a_m)^{e_m}$ with $a_1, \ldots, a_m$ distinct. By our computation of $\operatorname{Spec} k[x]$, a prime ideal containing $f$ is $\langle x - a \rangle$ with $(x - a) \mid f$, that is, $a \in \{ a_1, \ldots, a_m \}$; the zero ideal does not contain $f$. Hence
-
-   $$
-   \operatorname{Spec}(k[x]/\langle f \rangle) = \{ \langle x - a_1 \rangle, \ldots, \langle x - a_m \rangle \},
-   $$
-
-   one point for each distinct root of $f$, with the multiplicities $e_i$ forgotten. For example, $\operatorname{Spec}(k[x]/\langle x(x - 1) \rangle)$ has two points, while $\operatorname{Spec}(k[x]/\langle x^2 \rangle)$ has the single point $\langle x \rangle$.
-
-3. Let $k$ be an algebraically closed field and consider the parabola $A = k[x, y]/\langle y - x^2 \rangle$. By our computation of $\operatorname{Spec} k[x, y]$, the prime ideals containing $y - x^2$ are $\langle y - x^2 \rangle$ itself (an irreducible polynomial generates no other prime of the form $\langle f \rangle$ containing it) and the maximal ideals $\langle x - a, y - b \rangle$ with $b - a^2 = 0$, that is, $\langle x - a, y - a^2 \rangle$ for $a \in k$. Hence
-
-   $$
-   \operatorname{Spec} A = \{ \langle y - x^2 \rangle \} \cup \{ \langle x - a, y - a^2 \rangle : a \in k \}.
-   $$
-
-   Literally, going down by putting bars on generators, these are the ideals $\langle \overline{y - x^2} \rangle = \langle 0 \rangle$ and $\langle \bar{x} - a, \bar{y} - a^2 \rangle = \langle \bar{x} - a \rangle$ of $A$, where the last equality holds because $\bar{y} - a^2 = \bar{x}^2 - a^2 = (\bar{x} - a)(\bar{x} + a)$. Note that the ideal $I = \langle y - x^2 \rangle$ itself becomes the zero ideal of $A$. Alternatively, the isomorphism $A \cong k[t]$, $\bar{x} \mapsto t$, $\bar{y} \mapsto t^2$, identifies these with the prime ideals $\langle 0 \rangle$ and $\langle t - a \rangle$ of $k[t]$: the parabola has the same points as a line.
-
-4. Let $k$ be an algebraically closed field and consider the union of the two coordinate axes, $A = k[x, y]/\langle xy \rangle$. A prime ideal containing $xy$ contains $x$ or $y$. The prime ideals containing $x$ correspond, by [](#proposition-correspondence-theorem-for-quotients) applied to $k[x, y]/\langle x \rangle \cong k[y]$, to the prime ideals $\langle 0 \rangle$ and $\langle y - b \rangle$ of $k[y]$; going up, these are $\langle x \rangle$ and $\langle x, y - b \rangle$. Similarly, the prime ideals containing $y$ are $\langle y \rangle$ and $\langle x - a, y \rangle$. Hence
-
-   $$
-   \operatorname{Spec} A = \{ \langle x \rangle, \langle y \rangle \} \cup \{ \langle x, y - b \rangle : b \in k \} \cup \{ \langle x - a, y \rangle : a \in k \},
-   $$
-
-   where the origin $\langle x, y \rangle$ appears in both families. The points $\langle x \rangle$ and $\langle y \rangle$ correspond to the two axes as a whole, and the others to the classical points on the axes.
-
-5. Consider $A = \mathbb{R}[x]/\langle x^2 + 1 \rangle$. Since $x^2 + 1$ is irreducible over $\mathbb{R}$, the only prime ideal of $\mathbb{R}[x]$ containing it is $\langle x^2 + 1 \rangle$, so $\operatorname{Spec} A = \{ \langle x^2 + 1 \rangle \}$ is a single point. Literally this is the zero ideal of $A$, which is consistent with $A \cong \mathbb{C}$, $\bar{x} \mapsto i$, being a field.
-
 :::
 
-## What The Map Forgets
+So a point $\mathfrak{q}$ goes to the point where exactly those functions are zero whose pullback is zero at $\mathfrak{q}.$ In our example this was the projection of the parabola. Let us check that the functions always behave in this way.
 
-The map of sets $\operatorname{Spec}_{\phi}$ does not remember $\phi$. For instance, the Frobenius homomorphism $F \colon \mathbb{F}_p[x] \rightarrow \mathbb{F}_p[x]$, $f \mapsto f^p$, is not the identity, but for every prime $\mathfrak{q}$ we have $F^{-1}(\mathfrak{q}) = \{ f : f^p \in \mathfrak{q} \} = \mathfrak{q}$, so $\operatorname{Spec}_F$ is the identity. Similarly, complex conjugation on $\mathbb{C}$ induces the identity on the one-point space $\operatorname{Spec} \mathbb{C}$. This is a first sign that a scheme must remember more than its points: it must also remember its functions.
+:::proposition{#proposition-functions-are-pulled-back title="Functions are pulled back"}
+Let $\varphi \colon A \to B$ be a homomorphism, let $\mathfrak{q} \in \operatorname{Spec} B,$ and let $\mathfrak{p} = \varphi^{-1}(\mathfrak{q})$ be its image.
+
+1. There is exactly one homomorphism of fields $\kappa(\mathfrak{p}) \to \kappa(\mathfrak{q})$ that sends the value $f(\mathfrak{p})$ to the value $\varphi(f)(\mathfrak{q}),$ for all $f \in A.$
+2. In particular, $f$ is zero at $\mathfrak{p}$ if and only if $\varphi(f)$ is zero at $\mathfrak{q}.$
+:::
+
+:::proof
+1. We define $A/\mathfrak{p} \to B/\mathfrak{q}$ by $\bar{f} \mapsto \overline{\varphi(f)}.$ We have $\overline{\varphi(f)} = 0$ if and only if $\varphi(f) \in \mathfrak{q},$ and this means $f \in \mathfrak{p},$ that is, $\bar{f} = 0.$ So the map is well defined and injective. It is a homomorphism, because $\varphi$ is one. Since it is injective, we can extend it to fractions by $\frac{\bar{f}}{\bar{g}} \mapsto \frac{\overline{\varphi(f)}}{\overline{\varphi(g)}}.$ There is no other choice, because a homomorphism of fields respects division.
+
+2. A homomorphism of fields is injective. So $f(\mathfrak{p}) = 0$ if and only if its image $\varphi(f)(\mathfrak{q})$ is $0.$
+:::
+
+The values of $f$ and of $\varphi(f)$ lie in different fields. But the small field $\kappa(\mathfrak{p})$ sits inside of the large field $\kappa(\mathfrak{q}),$ and there the values are equal. In the example with the parabola, both fields are $\mathbb{C}$ at the ordinary points.
+
+If we do one map after the other, then nothing surprising happens. We only have to be careful with the order.
+
+:::proposition{#proposition-compositions title="One map after the other"}
+1. The identity $A \to A$ induces the identity $\operatorname{Spec} A \to \operatorname{Spec} A.$
+2. For $\varphi \colon A \to B$ and $\psi \colon B \to C$ we have $\operatorname{Spec}(\psi \circ \varphi) = \operatorname{Spec} \varphi \circ \operatorname{Spec} \psi.$
+3. If $\varphi$ is an isomorphism, then $\operatorname{Spec} \varphi$ is a bijection.
+:::
+
+:::proof
+1. The preimage of $\mathfrak{p}$ under the identity is $\mathfrak{p}.$
+
+2. Let $\mathfrak{r} \in \operatorname{Spec} C.$ An element $a \in A$ satisfies $\psi(\varphi(a)) \in \mathfrak{r}$ if and only if $\varphi(a) \in \psi^{-1}(\mathfrak{r}).$ So $(\psi \circ \varphi)^{-1}(\mathfrak{r}) = \varphi^{-1}(\psi^{-1}(\mathfrak{r})).$
+
+3. By 1. and 2., the map $\operatorname{Spec}(\varphi^{-1})$ is the inverse of $\operatorname{Spec} \varphi.$
+:::
+
+## Shadows
+
+The most common maps in geometry are projections. Let us take the plane and forget the height $y.$ The point $(a, b)$ goes to the point $a$ of the line. What is the homomorphism? A function on the line is a polynomial in $x.$ To pull it back, we just read it as a polynomial in $x$ and $y,$ in which $y$ does not appear. So it is the inclusion
+
+$$
+\varphi \colon \mathbb{C}[x] \to \mathbb{C}[x, y],
+$$
+
+and $\varphi^{-1}(\mathfrak{q})$ consists of all polynomials in $\mathfrak{q}$ that contain only $x.$
+
+But the plane $\operatorname{Spec} \mathbb{C}[x, y]$ has more points than the pairs $(a, b).$ By [](post:schemes-1#theorem-points-of-the-plane), there is also one point for every irreducible curve, and one for the whole plane. Where do they go?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={shadowsOfThreePointsStill.src} />
+  <img
+    src={shadowsOfThreePoints.src}
+    alt="A plane, and a line below it. First a point of the plane goes down to a point of the line, then a vertical line goes down to one point, and then a parabola goes down to the whole line"
+    width="720"
+    height="360"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Three points of the plane and their images on the line.*
+
+:::example{#example-projection-of-the-plane title="The projection of the plane"}
+Let $\varphi \colon \mathbb{C}[x] \to \mathbb{C}[x, y]$ be the inclusion.
+
+- *An ordinary point.* A polynomial $g(x)$ is zero at $(a, b)$ if and only if $g(a) = 0.$ So $\langle x - a, y - b \rangle$ goes to $\langle x - a \rangle.$
+- *A vertical line.* The point $\langle x - a \rangle$ of the plane is the vertical line $x = a.$ It goes to $\langle x - a \rangle,$ which is the point $a$ of the line.
+- *Another curve.* Let $f$ be irreducible, and let it contain the variable $y,$ for example $f = y - x^2.$ A multiple of $f$ that is not $0$ also contains $y.$ So the only polynomial in $x$ alone in $\langle f \rangle$ is $0,$ and $\langle f \rangle$ goes to the generic point $\langle 0 \rangle.$
+- *The whole plane.* The point $\langle 0 \rangle$ goes to $\langle 0 \rangle.$
+:::
+
+This is exactly what we see in the picture. The shadow of a vertical line is one point. The shadow of the parabola is the whole line, and so the point of the parabola goes to the point of the whole line. The algebra knows what a shadow is!
+
+## Dividing Makes The Space Smaller
+
+Until now our maps have been projections. The second important kind of maps puts a smaller shape *into* a larger one, such as the parabola into the plane. What happens to the functions? Each function on the plane is also a function on the parabola, because we only look at it at fewer points. We *restrict* the function.
+
+But if we restrict, then different functions can become equal. Look at $y$ and $x^2.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={equalOnTheParabolaStill.src} />
+  <img
+    src={equalOnTheParabola.src}
+    alt="A point moves on a parabola, and two bars show the values of y and of x squared. They have the same height. When the point leaves the parabola, the heights are different"
+    width="720"
+    height="350"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The functions $y$ and $x^2$ are equal on the parabola, and only there.*
+
+On the plane, these are different functions. On the parabola, they have the same value everywhere. Their difference $y - x^2$ has become $0.$ So to get the functions on the parabola, we calculate with polynomials in $x$ and $y,$ and everything in the ideal $\langle y - x^2 \rangle$ counts as $0.$ This is just the quotient ring $\mathbb{C}[x, y] / \langle y - x^2 \rangle.$
+
+So restricting to a shape means dividing by an ideal. Which points should the smaller space have? Of course those points at which all functions in the ideal are zero. And this is true for all rings.
+
+:::theorem{#proposition-correspondence-theorem-for-quotients title="Correspondence theorem for quotients"}
+Let $\mathfrak{a}$ be an ideal of a ring $A,$ and let $\pi \colon A \to A/\mathfrak{a},$ $a \mapsto \bar{a}$ be the quotient map. Then $\mathfrak{b} \mapsto \pi^{-1}(\mathfrak{b})$ is a bijection from the ideals of $A/\mathfrak{a}$ to the ideals of $A$ that contain $\mathfrak{a}.$ The inverse map is
+
+$$
+\mathfrak{c} \mapsto \mathfrak{c}/\mathfrak{a} = \{ \bar{c} : c \in \mathfrak{c} \}.
+$$
+
+Both maps respect inclusions, and prime ideals correspond to prime ideals, and maximal ideals to maximal ideals. In particular, the map
+
+$$
+\operatorname{Spec} \pi \colon \operatorname{Spec}(A/\mathfrak{a}) \to \operatorname{Spec} A
+$$
+
+is injective, and its image is $\mathbb{V}(\mathfrak{a}).$
+:::
+
+:::proof
+The preimage $\pi^{-1}(\mathfrak{b})$ is an ideal, and it contains $\mathfrak{a},$ because $\pi$ sends all elements of $\mathfrak{a}$ to $0.$ Since $\pi$ is surjective, $\mathfrak{c}/\mathfrak{a} = \pi(\mathfrak{c})$ is an ideal of $A/\mathfrak{a}.$ It is clear that both maps respect inclusions.
+
+*A key observation.* Let $\mathfrak{c}$ be an ideal with $\mathfrak{a} \subseteq \mathfrak{c},$ and let $a \in A.$ Then $\bar{a} \in \mathfrak{c}/\mathfrak{a}$ if and only if $a \in \mathfrak{c}.$
+
+$(\Rightarrow)$ Let $\bar{a} = \bar{c}$ with $c \in \mathfrak{c}.$ Then $a - c \in \mathfrak{a} \subseteq \mathfrak{c},$ and so $a = (a - c) + c \in \mathfrak{c}.$
+
+$(\Leftarrow)$ This is the definition of $\mathfrak{c}/\mathfrak{a}.$
+
+*The maps are inverse to each other.* The key observation says that $\pi^{-1}(\mathfrak{c}/\mathfrak{a}) = \mathfrak{c}.$ Conversely, let $\mathfrak{b}$ be an ideal of $A/\mathfrak{a}.$ Every element of $A/\mathfrak{a}$ has the form $\bar{a},$ and so $\pi(\pi^{-1}(\mathfrak{b})) = \mathfrak{b}.$
+
+*Prime and maximal ideals.* By the key observation, $\bar{a} \bar{b} \in \mathfrak{c}/\mathfrak{a}$ means $ab \in \mathfrak{c},$ and $\bar{a} \in \mathfrak{c}/\mathfrak{a}$ means $a \in \mathfrak{c}.$ Also $\bar{1} \notin \mathfrak{c}/\mathfrak{a}$ means $1 \notin \mathfrak{c}.$ So one of the two ideals is prime if and only if the other one is. An ideal is maximal if there is no ideal between it and the whole ring, and both maps respect inclusions. So the same holds for maximal ideals.
+
+*The map on spectra.* A prime ideal $\mathfrak{p}$ of $A$ is in the image if and only if $\mathfrak{a} \subseteq \mathfrak{p},$ and this means $\mathfrak{p} \in \mathbb{V}(\mathfrak{a}).$
+:::
+
+So we can think of $\operatorname{Spec}(A/\mathfrak{a})$ as the set $\mathbb{V}(\mathfrak{a})$ inside of $\operatorname{Spec} A.$ Dividing by an ideal *keeps* exactly those points where the ideal is zero. For whole numbers it looks like this:
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={smallSpectraInsideTheLineStill.src} />
+  <img
+    src={smallSpectraInsideTheLine.src}
+    alt="A line with the points 2, 3, 5, 7, 11 and 13. For the numbers 6, 10, 7, 12 and 143 one after another, golden points above the line go down to the prime divisors"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The points of $\mathbb{Z}/\langle n \rangle$ inside of $\operatorname{Spec} \mathbb{Z},$ for $n = 6, 10, 7, 12$ and $143.$*
+
+:::examples{#examples-spectra-of-quotients title="Spectra of quotients"}
+1. *Calculating modulo* $n.$ Let $n \geq 1.$ The points of $\operatorname{Spec}(\mathbb{Z}/\langle n \rangle)$ are the prime divisors of $n.$ For example, $\mathbb{Z}/\langle 6 \rangle$ has the points $\langle 2 \rangle$ and $\langle 3 \rangle.$ The ring $\mathbb{Z}/\langle 12 \rangle$ has the same two points, as we know from [](post:schemes-1). The points do not see that $2$ divides $12$ twice.
+
+2. *The zeros of a polynomial.* Let $k$ be an algebraically closed field, and let $f \in k[x]$ with $f \neq 0.$ The points of $\operatorname{Spec}(k[x]/\langle f \rangle)$ are the zeros of $f.$
+
+3. *The parabola.* Let $A = k[x, y]/\langle y - x^2 \rangle$ with $k$ algebraically closed. Its points are the prime ideals of $k[x, y]$ that contain $y - x^2.$ These are $\langle x - a, y - a^2 \rangle$ with $a \in k,$ and the parabola $\langle y - x^2 \rangle$ itself. In the ring $A,$ we can replace $y$ by $x^2$ everywhere, and so $A \cong k[x].$ The parabola has the same points as a line, and even the same functions!
+
+4. *Two crossing lines.* Let $A = k[x, y]/\langle xy \rangle$ with $k$ algebraically closed. A prime ideal that contains $xy$ contains $x$ or $y.$ So the points are
+
+   - the $y$-axis $\langle x \rangle$ and its points $\langle x, y - b \rangle$ with $b \in k,$
+   - the $x$-axis $\langle y \rangle$ and its points $\langle x - a, y \rangle$ with $a \in k.$
+
+   The origin $\langle x, y \rangle$ belongs to both lines. Here the space has *two* generic points, one for each line.
+:::
+
+To calculate with this, we can use generators. If $\mathfrak{p} = \langle g_1, \ldots, g_s \rangle$ contains $\mathfrak{a},$ then $\mathfrak{p}/\mathfrak{a} = \langle \bar{g}_1, \ldots, \bar{g}_s \rangle.$ To go back from $\langle \bar{g}_1, \ldots, \bar{g}_s \rangle,$ we take $g_1, \ldots, g_s$ together with generators of $\mathfrak{a}.$ Most of the time we do not write the difference, and we use the same name for a prime ideal of $A/\mathfrak{a}$ and for the prime ideal of $A$ that belongs to it.
+
+## Which Points Lie Over A Point?
+
+Let us go back to the parabola and the line. Two points of the parabola go to $4,$ namely $2$ and $-2.$ But only one point goes to $0.$ For every map we can ask this question: which points go to a given point $\mathfrak{p}?$ They form the *fibre* over $\mathfrak{p},$ and we say that they *lie over* $\mathfrak{p}.$
+
+If $\mathfrak{p}$ is a maximal ideal, then we can find the fibre with a quotient.
+
+:::proposition{#proposition-fibres-over-maximal-ideals title="Fibres over maximal ideals"}
+Let $\varphi \colon A \to B$ be a homomorphism, and let $\mathfrak{m}$ be a maximal ideal of $A.$ Let $\mathfrak{m}B$ be the ideal of $B$ that is generated by $\varphi(\mathfrak{m}).$ A prime ideal $\mathfrak{q}$ of $B$ lies over $\mathfrak{m}$ if and only if $\mathfrak{m}B \subseteq \mathfrak{q}.$ So the fibre over $\mathfrak{m}$ is $\mathbb{V}(\mathfrak{m}B),$ and its points are the points of $\operatorname{Spec}(B/\mathfrak{m}B).$
+:::
+
+:::proof
+$(\Rightarrow)$ Let $\varphi^{-1}(\mathfrak{q}) = \mathfrak{m}.$ Then $\varphi(\mathfrak{m}) \subseteq \mathfrak{q},$ and so $\mathfrak{m}B \subseteq \mathfrak{q}.$
+
+$(\Leftarrow)$ Let $\mathfrak{m}B \subseteq \mathfrak{q}.$ Then $\mathfrak{m} \subseteq \varphi^{-1}(\mathfrak{q}).$ The ideal $\varphi^{-1}(\mathfrak{q})$ is prime, and so it is not the whole ring. Since $\mathfrak{m}$ is maximal, we get $\mathfrak{m} = \varphi^{-1}(\mathfrak{q}).$
+
+The last statement is [](#proposition-correspondence-theorem-for-quotients).
+:::
+
+:::example{#example-fibres-of-the-parabola title="The fibres of the parabola"}
+Let $\varphi \colon \mathbb{C}[y] \to \mathbb{C}[x],$ $g(y) \mapsto g(x^2).$ For $\mathfrak{m} = \langle y - c \rangle$ the ideal $\mathfrak{m}B$ is generated by $x^2 - c.$ So the fibre over the point $c$ is given by the ring
+
+$$
+\mathbb{C}[x] / \langle x^2 - c \rangle.
+$$
+
+- If $c \neq 0,$ then there are two points, the two square roots of $c.$
+- If $c = 0,$ then the ring is $\mathbb{C}[x]/\langle x^2 \rangle.$ There is only one point, but it is the [double point](post:schemes-1#example-double-point)! So the ring remembers that two points have come together.
+
+Over the generic point $\langle 0 \rangle$ there is only the generic point, because every other point $\langle x - a \rangle$ goes to $\langle y - a^2 \rangle.$
+:::
+
+**Real and complex points.** Here is a map that we can see even better. Let $\varphi \colon \mathbb{R}[x] \to \mathbb{C}[x]$ be the inclusion. It gives a map from the complex line to the real line. The point $\langle x - z \rangle$ goes to the set of all *real* polynomials that are zero at $z.$ A real polynomial that is zero at $z$ is also zero at the conjugate number $\bar{z}.$ So $z$ and $\bar{z}$ go to the same point.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={foldedPlaneStill.src} />
+  <img
+    src={foldedPlane.src}
+    alt="The lower half of the complex plane is folded up along the real axis. Three points of the lower half land on their conjugate points in the upper half. A point on the real axis does not move"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The map from the complex line to the real line.*
+
+We fold the plane of complex numbers along the real axis. For example, $i$ and $-i$ both go to the point $\langle x^2 + 1 \rangle.$ A real number $a$ stays alone, and it goes to $\langle x - a \rangle.$
+
+**How prime numbers split.** Now we use exactly the same idea for whole numbers. The *Gaussian integers* are the numbers $a + bi$ with $a, b \in \mathbb{Z}.$ They form a ring $\mathbb{Z}[i],$ and it contains $\mathbb{Z}.$ So we get a map
+
+$$
+\operatorname{Spec} \mathbb{Z}[i] \to \operatorname{Spec} \mathbb{Z}.
+$$
+
+Which points lie over a prime number $p?$ By [](#proposition-fibres-over-maximal-ideals), we have to calculate modulo $p,$ that is, with numbers $a + bi$ where $a$ and $b$ are taken modulo $p.$ The number $i$ is only a name for something with $i^2 = -1.$ So this ring is
+
+$$
+\mathbb{F}_p[x] / \langle x^2 + 1 \rangle,
+$$
+
+where $\mathbb{F}_p = \mathbb{Z}/\langle p \rangle.$ The points belong to the irreducible factors of $x^2 + 1$ modulo $p.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aboveEveryPrimeStill.src} />
+  <img
+    src={aboveEveryPrime.src}
+    alt="A line with the primes 2, 3, 5, 7, 11, 13, 17 and with 0. Above 5, 13 and 17 there are two points, above 3, 7 and 11 there is one large point, and above 2 there is one point with a ring around it. A frame moves from prime to prime"
+    width="720"
+    height="378"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The points of $\mathbb{Z}[i]$ over the points of $\mathbb{Z}.$*
+
+:::example{#example-gaussian-integers title="Three kinds of prime numbers"}
+- *Modulo* $5$ we have $x^2 + 1 = (x - 2)(x - 3).$ So there are two points over $5.$ They belong to the equation $5 = (2 + i)(2 - i).$
+- *Modulo* $3$ the polynomial $x^2 + 1$ has no zero, because $0^2, 1^2, 2^2$ are $0, 1, 1.$ So it is irreducible, and there is only one point over $3.$ Its residue field has $9$ elements.
+- *Modulo* $2$ we have $x^2 + 1 = (x + 1)^2.$ So there is one point over $2,$ and with $\varepsilon = x + 1$ we have $\varepsilon^2 = 0.$ This is a double point.
+
+Over $\langle 0 \rangle$ there is only the point $\langle 0 \rangle.$ A prime ideal $\mathfrak{q}$ of $\mathbb{Z}[i]$ that contains $a + bi \neq 0$ also contains $(a + bi)(a - bi) = a^2 + b^2.$ This is a positive whole number, and so $\mathfrak{q}$ does not go to $\langle 0 \rangle.$
+:::
+
+Compare this with the parabola! There, most points $c$ have two points above them, and over $0$ there is a double point. Here, a prime number has two points above it, or one point with a larger residue field, and over $2$ there is a double point. We have asked a question about numbers, and we have answered it by looking at the fibres of a map.
+
+For points $\mathfrak{p}$ that are not maximal, such as the generic point, the proposition does not help. In the next part we will find a method for all points.
+
+## Why Maximal Ideals Are Not Enough
+
+In all our pictures, ordinary points went to ordinary points. For polynomials over $\mathbb{C}$ this is always so. So why do we take all prime ideals as points, and not only the maximal ones?
+
+Look at the inclusion $\mathbb{Z} \to \mathbb{Q}.$ The field $\mathbb{Q}$ has only one point, and it is the ideal $\langle 0 \rangle,$ which is maximal in $\mathbb{Q}.$ Where does it go? To its preimage, and this is $\langle 0 \rangle$ in $\mathbb{Z}.$ But in $\mathbb{Z}$ this ideal is *not* maximal! It is the generic point.
+
+So if we had only taken the maximal ideals, then the point of $\operatorname{Spec} \mathbb{Q}$ would have no place to go. It can't go to $2$ or to $3,$ because this would be unfair to all the other prime numbers. It goes to the only point that prefers none of them. So the generic points are not a strange extra. We need them, so that *every* homomorphism gives a map.
+
+## What A Map Of Points Cannot See
+
+At the end of [](post:schemes-1) we saw that the points do not know everything about a ring. In the same way, the map of points does not know everything about a homomorphism.
+
+:::example{#example-different-homomorphisms title="Different homomorphisms, the same map"}
+The complex conjugation $\mathbb{C} \to \mathbb{C},$ $z \mapsto \bar{z}$ is a homomorphism, and it is not the identity. But $\operatorname{Spec} \mathbb{C}$ has only one point. So both of them induce the same map on points.
+
+It can also happen with many points. Let $p$ be a prime number, and let $F \colon \mathbb{F}_p[x] \to \mathbb{F}_p[x],$ $f \mapsto f^p.$ This is a homomorphism, because in $(f + g)^p$ all the mixed terms are divisible by $p.$ For a prime ideal $\mathfrak{q}$ we have $f^p \in \mathfrak{q}$ if and only if $f \in \mathfrak{q}.$ So $F^{-1}(\mathfrak{q}) = \mathfrak{q},$ and *every* point stays where it is. But the functions change: $x$ becomes $x^p.$
+:::
+
+So again the points are not enough, and we have to remember the functions. When we do this, we will get a perfect result: the maps between affine schemes are *exactly* the homomorphisms of rings, in the opposite direction.
+
+## Outlook
+
+Dividing by an ideal keeps the points where some functions are zero. What if we want to keep the points where a function is *not* zero? Then we should be allowed to divide by this function. This is called *localization*, and it is the topic of [](post:schemes-3). It is a kind of magnifying glass. With it we can look at one point and its surroundings, and we can find the fibre over every point, also over the generic one.
+
+## Summary
+
+- A homomorphism $\varphi \colon A \to B$ gives a map $\operatorname{Spec} \varphi \colon \operatorname{Spec} B \to \operatorname{Spec} A,$ $\mathfrak{q} \mapsto \varphi^{-1}(\mathfrak{q}).$ Points go one way, and functions go the other way.
+- The function $f$ is zero at the image of $\mathfrak{q}$ if and only if $\varphi(f)$ is zero at $\mathfrak{q}.$
+- The inclusion $\mathbb{C}[x] \to \mathbb{C}[x, y]$ gives the projection of the plane onto the line. A curve that is not a vertical line goes to the generic point.
+- The map $\operatorname{Spec}(A/\mathfrak{a}) \to \operatorname{Spec} A$ is injective, and its image is $\mathbb{V}(\mathfrak{a}).$ So dividing by $\mathfrak{a}$ means restricting to the zeros of $\mathfrak{a}.$
+- The fibre over a maximal ideal $\mathfrak{m}$ consists of the points of $B/\mathfrak{m}B.$ For $\mathbb{Z} \to \mathbb{Z}[i]$ it tells us how a prime number splits.
+- The preimage of a maximal ideal does not have to be maximal, as $\mathbb{Z} \to \mathbb{Q}$ shows. The preimage of a prime ideal is always prime.
+- Different homomorphisms can give the same map of points.
+
+## Exercises
+
+:::exercise
+Let $\varphi \colon \mathbb{C}[y] \to \mathbb{C}[x]$ be the homomorphism with $\varphi(y) = x^3 - 3x.$ Describe the map of points. How many points lie over $0,$ over $2$ and over $-2?$ Which of them are double points?
+:::
+
+:::exercise
+Let $\varphi \colon \mathbb{C}[x] \to \mathbb{C}[x, y]$ be the inclusion. Where do the points $\langle x - 1, y \rangle,$ $\langle y \rangle,$ $\langle x^2 + y^2 - 1 \rangle$ and $\langle x - 3 \rangle$ of the plane go? Make a drawing.
+:::
+
+:::exercise
+The homomorphism $\psi \colon \mathbb{C}[x, y] \to \mathbb{C}[t]$ with $\psi(x) = t^2$ and $\psi(y) = t^3$ gives a map from the line to the plane. Where does the point $\langle t - a \rangle$ go? Where does the generic point go? Find a polynomial that is zero at all points of the image.
+:::
+
+:::exercise
+Find all points of $\operatorname{Spec}(\mathbb{Z}/\langle 60 \rangle)$ and of $\operatorname{Spec}(\mathbb{C}[x, y]/\langle x^2 - y^2 \rangle).$
+:::
+
+:::exercise
+Let $f \colon A \to B$ be a surjective homomorphism. Show that $\operatorname{Spec} f$ is injective. Find an example of a homomorphism that is not surjective, but for which the map on spectra is also injective.
+:::
+
+:::exercise
+How many points of $\operatorname{Spec} \mathbb{Z}[i]$ lie over $7,$ over $13$ and over $29?$ Write $13$ and $29$ as a sum of two squares. What do you notice?
+:::
+
+:::exercise
+Let $A = \mathbb{Z}[\sqrt{2}]$ be the ring of all numbers $a + b\sqrt{2}$ with $a, b \in \mathbb{Z}.$ Which points lie over $2,$ over $3$ and over $7?$
+:::
+
+:::exercise
+Let $\mathfrak{a}$ be an ideal of $A$ whose elements are all nilpotent. Show that $\operatorname{Spec}(A/\mathfrak{a}) \to \operatorname{Spec} A$ is a bijection. What does this mean for the double point?
+:::
+
+:::exercise
+Let $A$ be a ring. Show that there is exactly one homomorphism $\mathbb{Z} \to A.$ So every spectrum has a map to $\operatorname{Spec} \mathbb{Z}.$ Where do the points go if $A$ is a field?
+:::
+
+:::exercise
+Let $A$ and $B$ be integral domains, and let $\varphi \colon A \to B$ be a homomorphism. Show that $\operatorname{Spec} \varphi$ sends the generic point $\langle 0 \rangle$ to the generic point $\langle 0 \rangle$ if and only if $\varphi$ is injective.
+:::
+
+## References
+
+- <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
+- <span id="gw20">[GW20]</span> U. Görtz and T. Wedhorn, *Algebraic Geometry I: Schemes*, 2nd ed., Springer Spektrum, 2020.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).
