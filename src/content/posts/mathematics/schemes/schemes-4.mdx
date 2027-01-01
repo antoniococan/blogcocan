@@ -3,8 +3,8 @@ title: "Schemes - 4"
 subtitle: "The Zariski Topology"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-13T18:11:00+02:00
-modDatetime: 2027-01-01T17:00:00+02:00
-description: "The zeros of functions are the closed sets. Ring homomorphisms give continuous maps, and not every point is closed."
+modDatetime: 2027-01-01T21:00:00+02:00
+description: "When are two points of a spectrum close to each other? The zeros of functions become closed sets, the open sets are very large, and not every point is closed."
 tags:
   - mathematics
   - algebraic-geometry
@@ -12,296 +12,440 @@ featured: false
 draft: false
 ---
 
+import roomAroundThePoint from "./schemes-4-figures/room-around-the-point-moving.svg";
+import roomAroundThePointStill from "./schemes-4-figures/room-around-the-point.svg";
+import unionAndIntersection from "./schemes-4-figures/union-and-intersection-moving.svg";
+import unionAndIntersectionStill from "./schemes-4-figures/union-and-intersection.svg";
+import smallAndLargeOpenSets from "./schemes-4-figures/small-and-large-open-sets-moving.svg";
+import smallAndLargeOpenSetsStill from "./schemes-4-figures/small-and-large-open-sets.svg";
+import theGoldenPointStays from "./schemes-4-figures/the-golden-point-stays-moving.svg";
+import theGoldenPointStaysStill from "./schemes-4-figures/the-golden-point-stays.svg";
+import openSetsComeFromOpenSets from "./schemes-4-figures/open-sets-come-from-open-sets-moving.svg";
+import openSetsComeFromOpenSetsStill from "./schemes-4-figures/open-sets-come-from-open-sets.svg";
+
 ## Introduction
 
-Thus far $\operatorname{Spec} A$ is a set. In this post we place a topology onto it, known as the *Zariski topology*. We already know the closed sets: they are the sets $\mathbb{V}(\mathfrak{a})$ from [](post:schemes-1), where all functions in an ideal $\mathfrak{a}$ vanish. After that we look again at the maps from [](post:schemes-2) and [](post:schemes-3) and see that they are continuous.
+We know the points of $\operatorname{Spec} A,$ we know the functions on them, and we can move points with ring homomorphisms. But until now, $\operatorname{Spec} A$ is only a set, like a bag full of points. In geometry, the points are not just lying around. Some of them are *close* to each other. A curve is connected, and a point can lie at the edge of a region.
 
-## The Spectrum As A Topological Space
+In mathematics, all of this is expressed by a *topology*. In this post we give $\operatorname{Spec} A$ a topology. This is the second layer of a scheme.
 
-The following statement tells us that the vanishing sets form a topology of closed sets on $\operatorname{Spec} A.$
+- We recall what a topology is, and we ask which sets should be closed.
+- We define the Zariski topology, and we see that its open sets are very large.
+- We find out that not every point is closed, and what the generic point has to do with it.
+- We show that the maps from [](post:schemes-2) are continuous, and that quotients and localizations give closed and open pieces.
 
-:::proposition
+This post goes with Sections 3.4 to 3.7 of [[Vak25]](#vak25). You don't have to know topology, because we recall everything that we need.
 
-1. We have that $\mathbb{V}(A) = \varnothing$ and $\mathbb{V}(\langle 0 \rangle) = \operatorname{Spec} A.$
+## What Does Close Mean?
 
-2. For ideals $\mathfrak{a}_{i} \subseteq A$ we have
+On the line of real numbers, we can measure distances. A set $U$ is called *open* if every point of $U$ has some room around it: there is a small interval around the point that still lies in $U.$ A set is called *closed* if its complement is open. For example, the interval from $0$ to $1$ without its two ends is open, and with the two ends it is closed.
 
-$$
-\bigcap_{i \in I} \mathbb{V}(\mathfrak{a}_{i}) = \mathbb{V} \Big ( \sum_{i \in I} \mathfrak{a}_{i} \Big ) = \mathbb{V} \Big ( \bigcup_{i \in I} \mathfrak{a}_{i} \Big ),
-$$
+But on $\operatorname{Spec} \mathbb{Z}$ there is no distance. How far is it from $2$ to $3,$ if these are points? We need another way, and the functions will help us. Look at a continuous function on the line.
 
-   where $\sum_{i \in I} \mathfrak{a}_{i} = \{ \sum_{i = 1}^{r} a_i : r \geq 0, a_i \in \mathfrak{a}_{i} \}.$
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={roomAroundThePointStill.src} />
+  <img
+    src={roomAroundThePoint.src}
+    alt="The graph of a continuous function with three zeros. A point moves on the axis, and a golden segment around it shows where the function is still not zero. At the zeros the segment disappears"
+    width="720"
+    height="352"
+    loading="lazy"
+  />
+</picture>
 
-3. For ideals $\mathfrak{a}, \mathfrak{b} \subseteq A$ we have that
+*Figure. Where a continuous function is not zero, it is also not zero nearby.*
 
-   $$
-   \mathbb{V}(\mathfrak{a}) \cup \mathbb{V}(\mathfrak{b}) = \mathbb{V}(\mathfrak{a} \cdot \mathfrak{b}) = \mathbb{V}(\mathfrak{a} \cap \mathfrak{b}),
-   $$
+If the function is not zero at a point, then it is also not zero *close to* the point. There is always some room. So the set of all points with $f(x) \neq 0$ is open, and the set of zeros of $f$ is closed.
 
-   where $\mathfrak{a} \cdot \mathfrak{b} = \{ \sum_{i = 1}^{n} a_i b_i : a_i \in \mathfrak{a}, b_i \in \mathfrak{b}  \}.$
+This is true for every continuous function. Now we turn it around. On $\operatorname{Spec} A$ we do not have a topology yet, but we have functions. We want these functions to behave like continuous functions. So we *demand* that the sets of zeros are closed!
 
+Let us first recall what a topology is. It is a list of sets that we call open, and it has to satisfy a few rules. Here it is easier to speak about the closed sets, which are the complements of the open sets.
+
+:::definition{#definition-topology title="Topology"}
+A *topology* on a set $X$ is a collection of subsets of $X,$ called the *closed* sets, such that
+
+1. $\varnothing$ and $X$ are closed,
+2. the intersection of closed sets is closed, also of infinitely many,
+3. the union of *two* closed sets is closed.
+
+A subset is called *open* if its complement is closed. An open set that contains the point $x$ is called a *neighbourhood* of $x.$
 :::
 
-:::proof
-Exercise.
-:::
+The third rule is only for two sets, and so for finitely many. For infinitely many it would be too much: on the usual line, every single point is closed, but not every set of points.
 
-:::definition
+## Zeros Are Closed
 
-Let $A$ be a ring. We define the *Zariski* or *spectral topology* on $\operatorname{Spec} A$ to be the topology whose closed sets are the sets $\mathbb{V}(\mathfrak{a}),$ where $\mathfrak{a}$ runs through the set of ideals of $A.$
+We take the sets of zeros $\mathbb{V}(\mathfrak{a})$ from [](post:schemes-1). Do they satisfy the three rules? Let us look at two functions $f$ and $g$ on the plane.
 
-The *Zariski closure* of a subset is the topological closure in the Zariski topology.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={unionAndIntersectionStill.src} />
+  <img
+    src={unionAndIntersection.src}
+    alt="A parabola and a circle. First the parabola is golden, then the circle, then both of them together, and at the end only their two common points"
+    width="720"
+    height="360"
+    loading="lazy"
+  />
+</picture>
 
-:::
+*Figure. Two closed sets, their union and their intersection.*
 
-## A Base For The Zariski Topology
+When is $f \cdot g$ zero? If $f$ is zero *or* $g$ is zero. So the zeros of the product are the *union* of both curves. And if we collect the conditions and ask for $f = 0$ *and* $g = 0,$ then we get the *intersection*. This works for all ideals.
 
-For $f \in A$ the set $\mathbb{D}(f) = \operatorname{Spec} A \setminus \mathbb{V}(f)$ of points where $f$ does not vanish is open, since $\mathbb{V}(f)$ is closed. We call it a *distinguished open set*.
+For two ideals $\mathfrak{a}$ and $\mathfrak{b},$ the *product* $\mathfrak{a}\mathfrak{b}$ is the ideal that is generated by all products $ab$ with $a \in \mathfrak{a}$ and $b \in \mathfrak{b}.$ The *sum* $\sum_i \mathfrak{a}_i$ of some ideals is the smallest ideal that contains all of them.
 
-Recall that a *base* of a topology on a set $X$ is a collection $\mathcal{B}$ of open sets such that every open set of $X$ is a union of members of $\mathcal{B}.$ Equivalently, for every open set $U \subseteq X$ and every point $x \in U$ there is some $B \in \mathcal{B}$ with $x \in B \subseteq U.$ A base tells us everything about the topology: to check that a property holds "near a point", it is enough to check it on the members of the base containing that point.
-
-:::proposition
-
+:::theorem{#theorem-closed-sets title="The sets of zeros form a topology"}
 Let $A$ be a ring.
 
-1. The distinguished open sets $\mathbb{D}(f),$ $f \in A,$ form a base of the Zariski topology on $\operatorname{Spec} A.$ More precisely, for every ideal $\mathfrak{a} \subseteq A$ we have
-
-   $$
-   \operatorname{Spec} A \setminus \mathbb{V}(\mathfrak{a}) = \bigcup_{f \in \mathfrak{a}} \mathbb{D}(f).
-   $$
-
-2. For $f, g \in A$ we have
-
-   $$
-   \mathbb{D}(f) \cap \mathbb{D}(g) = \mathbb{D}(fg).
-   $$
-
-3. $\mathbb{D}(1) = \operatorname{Spec} A$ and $\mathbb{D}(0) = \varnothing.$
-
+1. $\mathbb{V}(A) = \varnothing$ and $\mathbb{V}(\langle 0 \rangle) = \operatorname{Spec} A.$
+2. For every family of ideals $\mathfrak{a}_i$ we have $\bigcap_i \mathbb{V}(\mathfrak{a}_i) = \mathbb{V}\bigl(\sum_i \mathfrak{a}_i\bigr).$
+3. For two ideals we have $\mathbb{V}(\mathfrak{a}) \cup \mathbb{V}(\mathfrak{b}) = \mathbb{V}(\mathfrak{a}\mathfrak{b}) = \mathbb{V}(\mathfrak{a} \cap \mathfrak{b}).$
 :::
 
 :::proof
+1. No prime ideal contains $1,$ and every prime ideal contains $0.$
 
-1. A prime ideal $\mathfrak{p}$ fails to contain $\mathfrak{a}$ if and only if there is some $f \in \mathfrak{a}$ with $f \notin \mathfrak{p},$ that is, with $\mathfrak{p} \in \mathbb{D}(f).$ This is exactly the displayed equality. Since every open set is of the form $\operatorname{Spec} A \setminus \mathbb{V}(\mathfrak{a}),$ every open set is a union of distinguished open sets.
+2. A prime ideal contains all the ideals $\mathfrak{a}_i$ if and only if it contains the smallest ideal in which all of them lie.
 
-2. Since $\mathfrak{p}$ is prime, $fg \in \mathfrak{p}$ if and only if $f \in \mathfrak{p}$ or $g \in \mathfrak{p}.$ Taking the negation, $fg \notin \mathfrak{p}$ if and only if $f \notin \mathfrak{p}$ and $g \notin \mathfrak{p}.$
+3. We have $\mathfrak{a}\mathfrak{b} \subseteq \mathfrak{a} \cap \mathfrak{b},$ and this lies in $\mathfrak{a}$ and in $\mathfrak{b}.$ A larger ideal has fewer zeros, and so
 
-3. No prime ideal contains $1,$ and every prime ideal contains $0.$
+   $$
+   \begin{aligned}
+   \mathbb{V}(\mathfrak{a}) \cup \mathbb{V}(\mathfrak{b}) &\subseteq \mathbb{V}(\mathfrak{a} \cap \mathfrak{b}) \\
+   &\subseteq \mathbb{V}(\mathfrak{a}\mathfrak{b}).
+   \end{aligned}
+   $$
 
+   It remains to show that $\mathbb{V}(\mathfrak{a}\mathfrak{b}) \subseteq \mathbb{V}(\mathfrak{a}) \cup \mathbb{V}(\mathfrak{b}).$ We prove the contrapositive. Let $\mathfrak{p}$ be a prime ideal that contains neither $\mathfrak{a}$ nor $\mathfrak{b}.$ Then there are $a \in \mathfrak{a}$ and $b \in \mathfrak{b}$ with $a, b \notin \mathfrak{p}.$ Since $\mathfrak{p}$ is prime, $ab \notin \mathfrak{p}.$ So $\mathfrak{p}$ does not contain $\mathfrak{a}\mathfrak{b}.$
 :::
 
-In particular, by 2. the base of distinguished open sets is closed under finite intersections.
+In the last step we have used that $\mathfrak{p}$ is prime. So this is one more reason why prime ideals are the right points.
 
-## Ideals Of Vanishing Functions
+:::definition{#definition-zariski-topology title="The Zariski topology"}
+The *Zariski topology* on $\operatorname{Spec} A$ is the topology whose closed sets are the sets $\mathbb{V}(\mathfrak{a}),$ where $\mathfrak{a}$ is an ideal of $A.$
+:::
 
-For a subset $Y \subseteq \operatorname{Spec} A$ we write $\mathbb{I}(Y) := \bigcap_{\mathfrak{p} \in Y} \mathfrak{p}$ for the ideal of functions vanishing on all of $Y.$
+From now on, $\operatorname{Spec} A$ always carries this topology.
 
-:::lemma{#lemma-zariski-closure}
+## What Do The Closed Sets Look Like?
 
-Let $Y \subseteq \operatorname{Spec} A.$ The Zariski closure of $Y$ is $\overline{Y} = \mathbb{V}(\mathbb{I}(Y)).$
+**The line.** Let $A = \mathbb{C}[x].$ Every ideal is generated by one polynomial $f.$ If $f \neq 0,$ then $\mathbb{V}(f)$ consists of its zeros, and these are finitely many ordinary points. If $f = 0,$ then we get the whole line. So the closed sets are
 
+- the finite sets of ordinary points, and the empty set,
+- the whole line.
+
+There is nothing else! An interval is not closed here, and a small disc of complex numbers is not open. An open set that is not empty is the whole line *without finitely many ordinary points*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={smallAndLargeOpenSetsStill.src} />
+  <img
+    src={smallAndLargeOpenSets.src}
+    alt="At the top a line with two points, and the two intervals around them become so small that they do not meet. Below, two open sets in the new topology. More and more single points are removed from them, but both stay large"
+    width="720"
+    height="330"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Open sets on the usual line, and open sets in the Zariski topology.*
+
+On the usual line, we can put two points into small open intervals that do not meet. In the Zariski topology this is impossible. Every open set is so large that two of them always meet. A space in which two different points always have neighbourhoods that do not meet is called a *Hausdorff space*. So the line is not a Hausdorff space.
+
+This looks terrible if we come from analysis. But it is honest. Polynomials are very rigid: if a polynomial is zero at infinitely many points of the line, then it is zero everywhere. So they can't see small discs. The topology only knows what the polynomials can see.
+
+**The whole numbers.** For $\mathbb{Z}$ it is the same. The closed sets that are not the whole space are the finite sets of prime numbers. For example, $\{ \langle 2 \rangle, \langle 3 \rangle \} = \mathbb{V}(6).$
+
+**The plane.** For $\mathbb{C}[x, y]$ there are more closed sets. Ordinary points are closed, and curves are closed. One can show that every closed set is the whole plane, or a union of finitely many curves and finitely many ordinary points. So an open set is the plane without some curves and some points.
+
+## Small Open Sets
+
+To work with a topology, it helps to know some simple open sets from which we can build all the others. Here they are the sets $\mathbb{D}(f)$ of all points at which $f$ is *not* zero. They are open, because $\mathbb{D}(f)$ is the complement of $\mathbb{V}(f).$ From now on we call them *distinguished open sets*.
+
+:::proposition{#proposition-distinguished-open-sets title="Distinguished open sets"}
+1. We have $\mathbb{D}(1) = \operatorname{Spec} A,$ $\mathbb{D}(0) = \varnothing$ and $\mathbb{D}(f) \cap \mathbb{D}(g) = \mathbb{D}(fg).$
+2. Every open set is a union of distinguished open sets. More precisely, the complement of $\mathbb{V}(\mathfrak{a})$ is the union of all $\mathbb{D}(f)$ with $f \in \mathfrak{a}.$
 :::
 
 :::proof
+1. Every prime ideal contains $0$ and not $1.$ A product $fg$ is not in $\mathfrak{p}$ if and only if $f \notin \mathfrak{p}$ and $g \notin \mathfrak{p},$ because $\mathfrak{p}$ is a prime ideal.
 
-Every $\mathfrak{p} \in Y$ contains $\mathbb{I}(Y),$ so $Y \subseteq \mathbb{V}(\mathbb{I}(Y)),$ which is closed. Conversely, let $\mathbb{V}(\mathfrak{a})$ be a closed set containing $Y.$ Then $\mathfrak{a} \subseteq \mathfrak{p}$ for every $\mathfrak{p} \in Y,$ so $\mathfrak{a} \subseteq \mathbb{I}(Y)$ and hence $\mathbb{V}(\mathbb{I}(Y)) \subseteq \mathbb{V}(\mathfrak{a}).$ So $\mathbb{V}(\mathbb{I}(Y))$ is the smallest closed set containing $Y.$
-
+2. A prime ideal $\mathfrak{p}$ is not in $\mathbb{V}(\mathfrak{a})$ if and only if there is an $f \in \mathfrak{a}$ with $f \notin \mathfrak{p},$ that is, with $\mathfrak{p} \in \mathbb{D}(f).$
 :::
 
-## Continuity
+A collection of open sets with the second property is called a *base* of the topology. So if a point $\mathfrak{p}$ lies in an open set $U,$ then there is an $f$ with $\mathfrak{p} \in \mathbb{D}(f) \subseteq U.$ Most of the time, it is enough to look at the sets $\mathbb{D}(f).$ They are easy, because $\mathbb{D}(f) = \operatorname{Spec} A_f.$
 
-Recall that for a ring homomorphism $\varphi \colon A \rightarrow B$ we have a map of sets $\operatorname{Spec} \varphi \colon \operatorname{Spec} B \rightarrow \operatorname{Spec} A,$ $\mathfrak{q} \mapsto \varphi^{-1}(\mathfrak{q}).$ We are now going to show that $\operatorname{Spec} \varphi$ is continuous in the Zariski topology.
+When is one of them contained in another one? We will need the answer when we define the functions on $\mathbb{D}(f).$
 
-:::proposition{#proposition-preimages-and-images}
+:::proposition{#proposition-inclusion-of-distinguished-sets title="When does one contain the other?"}
+For $f, g \in A$ the following are equivalent.
 
-Let $\varphi \colon A \rightarrow B$ be a ring homomorphism.
-
-1. *(Preimages.)* For every ideal $\mathfrak{a} \subseteq A$ we have
-
-   $$
-   (\operatorname{Spec} \varphi)^{-1}(\mathbb{V}(\mathfrak{a})) = \mathbb{V}(\langle \varphi(\mathfrak{a}) \rangle).
-   $$
-
-   In particular for $f \in A$ we have that
-
-   $$
-   (\operatorname{Spec} \varphi)^{-1}(\mathbb{D}(f)) = \mathbb{D}(\varphi(f)).
-   $$
-
-2. *(Images.)* For every ideal $\mathfrak{b} \subseteq B$ we have
-
-   $$
-   \overline{(\operatorname{Spec} \varphi)(\mathbb{V}(\mathfrak{b}))} = \mathbb{V}(\varphi^{-1}(\mathfrak{b})).
-   $$
-
+1. $\mathbb{D}(g) \subseteq \mathbb{D}(f).$
+2. $g^m = fb$ for some $m \geq 1$ and $b \in A.$
+3. $\frac{f}{1}$ is a unit in $A_g.$
 :::
 
 :::proof
+(1) $\Leftrightarrow$ (2). We take complements. Then (1) says $\mathbb{V}(f) \subseteq \mathbb{V}(g).$ This means that $g$ is zero at all points of $\mathbb{V}(f),$ and by [](post:schemes-1#theorem-radical) this is the same as $g \in \sqrt{\langle f \rangle}.$ This is (2).
 
-1. For $\mathfrak{q} \in \operatorname{Spec} B$ we have
+(2) $\Rightarrow$ (3). If $g^m = fb,$ then $\frac{f}{1} \cdot \frac{b}{g^m} = 1.$
 
-   $$
-   \mathfrak{a} \subseteq \varphi^{-1}(\mathfrak{q}) \iff \varphi(\mathfrak{a}) \subseteq \mathfrak{q} \iff \langle \varphi(\mathfrak{a}) \rangle \subseteq \mathfrak{q},
-   $$
-
-   which is the first equality. Similarly $f \notin \varphi^{-1}(\mathfrak{q})$ if and only if $\varphi(f) \notin \mathfrak{q},$ which is the second.
-
-2. By [](#lemma-zariski-closure), the left hand side is $\mathbb{V}(\mathfrak{c})$ with
-
-   $$
-   \mathfrak{c} = \bigcap_{\mathfrak{q} \supseteq \mathfrak{b}} \varphi^{-1}(\mathfrak{q}) = \varphi^{-1} \Big( \bigcap_{\mathfrak{q} \supseteq \mathfrak{b}} \mathfrak{q} \Big) = \varphi^{-1}(\sqrt{\mathfrak{b}}),
-   $$
-
-   using that the intersection of all prime ideals containing $\mathfrak{b}$ is $\sqrt{\mathfrak{b}}.$ Now $a \in \varphi^{-1}(\sqrt{\mathfrak{b}})$ if and only if $\varphi(a)^n = \varphi(a^n) \in \mathfrak{b}$ for some $n,$ so $\varphi^{-1}(\sqrt{\mathfrak{b}}) = \sqrt{\varphi^{-1}(\mathfrak{b})}.$ Since vanishing sets do not change under taking radicals, $\mathbb{V}(\mathfrak{c}) = \mathbb{V}(\varphi^{-1}(\mathfrak{b})).$
-
+(3) $\Rightarrow$ (2). Let $\frac{f}{1} \cdot \frac{a}{g^n} = 1.$ Then there is a $k \geq 0$ with $g^k (fa - g^n) = 0.$ So $g^{k + n} = f \cdot g^k a,$ and if $k + n = 0,$ we multiply by $g.$
 :::
 
-:::corollary{#corollary-continuity}
+In words: if we remove more points, then we may divide by more functions.
 
-Let $\varphi \colon A \rightarrow B$ be a ring homomorphism. Then $\operatorname{Spec} \varphi \colon \operatorname{Spec} B \rightarrow \operatorname{Spec} A$ is continuous with respect to the Zariski topologies.
+## Not Every Point Is Closed
 
+On the usual line, a single point is always a closed set. What about the points of a spectrum? An ordinary point such as $\langle x - 2 \rangle$ is closed, because it is the only zero of $x - 2.$ But what about the generic point $\langle 0 \rangle?$ We have to find a closed set that contains it. This is a set $\mathbb{V}(\mathfrak{a})$ with $\mathfrak{a} \subseteq \langle 0 \rangle.$ So $\mathfrak{a} = \langle 0 \rangle,$ and the set is the *whole line*! The generic point is not closed. Every closed set that contains it contains everything.
+
+We can also look at it from the other side, with open sets.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theGoldenPointStaysStill.src} />
+  <img
+    src={theGoldenPointStays.src}
+    alt="A thick golden line with black points on it. One after another, some of the black points become empty circles, but the golden line stays"
+    width="720"
+    height="248"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The generic point belongs to every open set that is not empty.*
+
+An open set is the line without finitely many ordinary points. We can remove more and more points, but the generic point never goes away. It lies in every open set that is not empty. In this sense, it is close to *every* point.
+
+To describe this in general, we need the closure of a set.
+
+:::definition{#definition-closure title="Closure"}
+The *closure* $\overline{Y}$ of a subset $Y$ of a topological space is the intersection of all closed sets that contain $Y.$ It is the smallest closed set that contains $Y.$
+:::
+
+For a subset $Y \subseteq \operatorname{Spec} A,$ let $\mathbb{I}(Y)$ be the set of all functions that are zero at all points of $Y,$
+
+$$
+\begin{aligned}
+\mathbb{I}(Y) &= \{ f \in A : f(\mathfrak{p}) = 0 \text{ for all } \mathfrak{p} \in Y \} \\
+&= \bigcap_{\mathfrak{p} \in Y} \mathfrak{p}.
+\end{aligned}
+$$
+
+This is an ideal. So $\mathbb{V}$ goes from ideals to sets of points, and $\mathbb{I}$ goes from sets of points to ideals.
+
+:::proposition{#lemma-zariski-closure title="Closures and ideals"}
+1. For every subset $Y \subseteq \operatorname{Spec} A$ we have $\overline{Y} = \mathbb{V}(\mathbb{I}(Y)).$
+2. For every ideal $\mathfrak{a}$ we have $\mathbb{I}(\mathbb{V}(\mathfrak{a})) = \sqrt{\mathfrak{a}}.$
+
+So $\mathbb{V}$ and $\mathbb{I}$ give a bijection between the closed sets and the *radical ideals*, that is, the ideals with $\sqrt{\mathfrak{a}} = \mathfrak{a}.$
 :::
 
 :::proof
+1. All functions in $\mathbb{I}(Y)$ are zero on $Y,$ and so $Y \subseteq \mathbb{V}(\mathbb{I}(Y)).$ This set is closed. Let $\mathbb{V}(\mathfrak{a})$ be another closed set that contains $Y.$ Then all functions in $\mathfrak{a}$ are zero on $Y,$ that is, $\mathfrak{a} \subseteq \mathbb{I}(Y).$ So $\mathbb{V}(\mathbb{I}(Y)) \subseteq \mathbb{V}(\mathfrak{a}).$
 
-*Via preimages.* By 1. of [](#proposition-preimages-and-images), the preimage of every closed set $\mathbb{V}(\mathfrak{a})$ is the closed set $\mathbb{V}(\langle \varphi(\mathfrak{a}) \rangle).$ Equivalently, the preimage of every basic open set $\mathbb{D}(f)$ is the basic open set $\mathbb{D}(\varphi(f)),$ and since every open set is a union of basic open sets, preimages of open sets are open.
+2. This is [](post:schemes-1#theorem-radical).
 
-*Via images.* A map $g \colon X \rightarrow Y$ of topological spaces is continuous if and only if $g(\overline{Z}) \subseteq \overline{g(Z)}$ for all subsets $Z \subseteq X.$ Let $Z \subseteq \operatorname{Spec} B$ and put $\mathfrak{b} := \mathbb{I}(Z),$ so that $\overline{Z} = \mathbb{V}(\mathfrak{b})$ by [](#lemma-zariski-closure). On the one hand, by 2. of [](#proposition-preimages-and-images),
-
-$$
-(\operatorname{Spec} \varphi)(\overline{Z}) \subseteq \overline{(\operatorname{Spec} \varphi)(\mathbb{V}(\mathfrak{b}))} = \mathbb{V}(\varphi^{-1}(\mathfrak{b})).
-$$
-
-On the other hand, by [](#lemma-zariski-closure) again,
-
-$$
-\mathbb{I}((\operatorname{Spec} \varphi)(Z)) = \bigcap_{\mathfrak{q} \in Z} \varphi^{-1}(\mathfrak{q}) = \varphi^{-1} \Big( \bigcap_{\mathfrak{q} \in Z} \mathfrak{q} \Big) = \varphi^{-1}(\mathfrak{b}), \qquad \text{so} \qquad \overline{(\operatorname{Spec} \varphi)(Z)} = \mathbb{V}(\varphi^{-1}(\mathfrak{b})).
-$$
-
-Together, $(\operatorname{Spec} \varphi)(\overline{Z}) \subseteq \overline{(\operatorname{Spec} \varphi)(Z)}.$
-
+If $Y$ is closed, then $\mathbb{V}(\mathbb{I}(Y)) = Y$ by 1. If $\mathfrak{a}$ is a radical ideal, then $\mathbb{I}(\mathbb{V}(\mathfrak{a})) = \mathfrak{a}$ by 2. And $\mathbb{I}(Y)$ is always a radical ideal, because $f^m(\mathfrak{p}) = 0$ implies $f(\mathfrak{p}) = 0.$ So the two maps are inverse to each other.
 :::
 
-## Quotients And Localizations
+Now we can find the closure of a single point.
 
-Recall from [](post:schemes-2) and [](post:schemes-3) the two basic examples of the map $\operatorname{Spec} \varphi.$
+:::proposition{#proposition-closure-of-a-point title="The closure of a point"}
+Let $\mathfrak{p} \in \operatorname{Spec} A.$ Then
 
-1. *Quotients.* Let $\mathfrak{a} \subseteq A$ be an ideal and $\pi \colon A \rightarrow A/\mathfrak{a},$ $a \mapsto \bar a = a + \mathfrak{a},$ the quotient map. Then
+$$
+\begin{aligned}
+\overline{\{ \mathfrak{p} \}} &= \mathbb{V}(\mathfrak{p}) \\
+&= \{ \mathfrak{q} \in \operatorname{Spec} A : \mathfrak{p} \subseteq \mathfrak{q} \}.
+\end{aligned}
+$$
 
-   $$
-   \operatorname{Spec} \pi \colon \operatorname{Spec} A/\mathfrak{a} \rightarrow \operatorname{Spec} A, \qquad \mathfrak{q} \mapsto \pi^{-1}(\mathfrak{q}),
-   $$
-
-   is exactly the first map in the [correspondence theorem for quotients](post:schemes-2#proposition-correspondence-theorem-for-quotients). It is injective with image $\{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{a} \subseteq \mathfrak{p} \} = \mathbb{V}(\mathfrak{a}).$
-
-2. *Localizations.* Let $S \subseteq A$ be a multiplicative subset and $\iota \colon A \rightarrow S^{-1}A,$ $a \mapsto a/1,$ the localization map. Then
-
-   $$
-   \operatorname{Spec} \iota \colon \operatorname{Spec} S^{-1}A \rightarrow \operatorname{Spec} A, \qquad \mathfrak{q} \mapsto \iota^{-1}(\mathfrak{q}),
-   $$
-
-   is exactly the first map in the [correspondence theorem for localizations](post:schemes-3#proposition-correspondence-theorem-for-localizations). It is injective with image $\{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \}.$
-
-   The most important case is $S = A \setminus \mathfrak{p}$ for a prime ideal $\mathfrak{p},$ where we write $A_{\mathfrak{p}} := S^{-1}A.$ A prime ideal is disjoint from $A \setminus \mathfrak{p}$ if and only if it is contained in $\mathfrak{p},$ so the image of $\operatorname{Spec} \iota$ is $\{ \mathfrak{p}' \in \operatorname{Spec} A : \mathfrak{p}' \subseteq \mathfrak{p} \}.$
-
-There these were statements about *sets*. Now that $\operatorname{Spec}$ carries a topology, we upgrade them to statements about *topological spaces*: $\operatorname{Spec} A/\mathfrak{a}$ is not merely in bijection with $\mathbb{V}(\mathfrak{a}),$ it *is* $\mathbb{V}(\mathfrak{a})$ as a topological space, and similarly for $S^{-1}A.$
-
-Recall that if $Y \subseteq X$ is a subset of a topological space, the *subspace topology* on $Y$ has as closed sets the sets $C \cap Y$ with $C \subseteq X$ closed. A map $g \colon X' \rightarrow X$ is a *homeomorphism onto its image* if it is a homeomorphism $X' \rightarrow g(X')$ when $g(X')$ carries the subspace topology. If $g$ is injective and continuous, this holds if and only if $g$ maps closed sets of $X'$ to closed sets of $g(X').$
-
-The first statement of the next proposition says that the passage from $A$ to $A / \mathfrak{p}$ cuts out all prime ideals except those containing $\mathfrak{p}.$
-
-The second statement says that the passage from $A$ to $A_{\mathfrak{p}}$ cuts out all prime ideals except those contained in $\mathfrak{p}.$
-
-:::proposition{#proposition-homeomorphisms-onto-the-image}
-
-Let $A$ be a ring.
-
-1. Let $\mathfrak{a} \subseteq A$ be an ideal. Then $\operatorname{Spec} \pi \colon \operatorname{Spec} A/\mathfrak{a} \rightarrow \operatorname{Spec} A$ is a homeomorphism onto the closed subset $\mathbb{V}(\mathfrak{a}).$
-
-2. Let $S \subseteq A$ be a multiplicative subset. Then $\operatorname{Spec} \iota \colon \operatorname{Spec} S^{-1}A \rightarrow \operatorname{Spec} A$ is a homeomorphism onto the subspace $\{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \}.$
-
-   In particular, for a prime ideal $\mathfrak{p} \subset A,$ the space $\operatorname{Spec} A_{\mathfrak{p}}$ is homeomorphic to the subspace $\{ \mathfrak{p}' \in \operatorname{Spec} A : \mathfrak{p}' \subseteq \mathfrak{p} \}.$
-
+In particular, the point $\mathfrak{p}$ is closed if and only if $\mathfrak{p}$ is a maximal ideal.
 :::
 
 :::proof
+We have $\mathbb{I}(\{ \mathfrak{p} \}) = \mathfrak{p},$ and so the first statement is [](#lemma-zariski-closure).
 
-Let $\varphi$ be $\pi$ or $\iota.$ As we have just recalled, $\operatorname{Spec} \varphi$ is injective with the stated image, and by [](#corollary-continuity) it is continuous. It remains to show that $\operatorname{Spec} \varphi$ maps closed sets to closed sets of its image. We claim that for every ideal $\mathfrak{b} \subseteq B$
+$(\Rightarrow)$ Let the point be closed. By [](post:schemes-1#theorem-existence-of-maximal-ideals) there is a maximal ideal $\mathfrak{m}$ with $\mathfrak{p} \subseteq \mathfrak{m}.$ It lies in $\mathbb{V}(\mathfrak{p}) = \{ \mathfrak{p} \},$ and so $\mathfrak{p} = \mathfrak{m}.$
 
-$$
-(\operatorname{Spec} \varphi)(\mathbb{V}(\mathfrak{b})) = \mathbb{V}(\varphi^{-1}(\mathfrak{b})) \cap \operatorname{Im}(\operatorname{Spec} \varphi),
-$$
-
-which is closed in the image by definition of the subspace topology.
-
-For $\subseteq$: if $\mathfrak{q} \supseteq \mathfrak{b},$ then $\varphi^{-1}(\mathfrak{q}) \supseteq \varphi^{-1}(\mathfrak{b}).$ For $\supseteq$: let $\mathfrak{p} = \varphi^{-1}(\mathfrak{q})$ be a point of the image with $\mathfrak{p} \supseteq \varphi^{-1}(\mathfrak{b}).$ By 2. of [](post:schemes-3#lemma-ideals-of-quotients-and-localizations), $\mathfrak{q} \supseteq \mathfrak{b},$ so $\mathfrak{p} \in (\operatorname{Spec} \varphi)(\mathbb{V}(\mathfrak{b})).$
-
-In the quotient case we even have $\varphi^{-1}(\mathfrak{b}) \supseteq \pi^{-1}(0) = \mathfrak{a},$ so $\mathbb{V}(\pi^{-1}(\mathfrak{b})) \subseteq \mathbb{V}(\mathfrak{a})$ and $(\operatorname{Spec} \pi)(\mathbb{V}(\mathfrak{b})) = \mathbb{V}(\pi^{-1}(\mathfrak{b}))$ is closed in $\operatorname{Spec} A$ itself.
-
+$(\Leftarrow)$ If $\mathfrak{p}$ is maximal, then no other prime ideal contains it. So $\mathbb{V}(\mathfrak{p}) = \{ \mathfrak{p} \}.$
 :::
 
-Compare this with 2. of [](#proposition-preimages-and-images): for an arbitrary $\varphi$ we only know that the *closure* of $(\operatorname{Spec} \varphi)(\mathbb{V}(\mathfrak{b}))$ is $\mathbb{V}(\varphi^{-1}(\mathfrak{b})).$ For quotients and localizations no closure is needed, up to intersecting with the image.
+:::examples{#examples-closures title="Closures of points"}
+1. In the plane $\operatorname{Spec} \mathbb{C}[x, y],$ the ordinary points are closed.
 
-With the topology, 2. of [](post:schemes-3#proposition-localize-and-divide) also becomes a statement about spaces: for prime ideals $\mathfrak{q} \subseteq \mathfrak{p},$ the space $\operatorname{Spec} A_{\mathfrak{p}} / \mathfrak{q}A_{\mathfrak{p}}$ is homeomorphic to the subspace of all prime ideals between $\mathfrak{q}$ and $\mathfrak{p}.$
+2. The closure of the point $\langle y - x^2 \rangle$ is $\mathbb{V}(y - x^2).$ It consists of this point and of all ordinary points *on the parabola*. So the point $\langle y - x^2 \rangle$ is the generic point of the parabola, and now we can say precisely what it has to do with the curve: the curve is its closure.
 
-## Closed Points
-
-:::definition
-
-A point $x$ of a topological space $X$ is a *closed point* if the set $\{ x \}$ is closed in $X.$
-
+3. The closure of $\langle 0 \rangle$ is the whole plane.
 :::
 
-In $\mathbb{R}^n$ or $\mathbb{C}^n$ with their usual topologies every point is closed. In the Zariski topology this is no longer true.
-
-:::proposition{#proposition-closure-of-a-point}
-
-Let $A$ be a ring and $\mathfrak{p} \in \operatorname{Spec} A.$ Then
+So we can recover a whole curve from one single point! If $\mathfrak{q}$ lies in the closure of $\mathfrak{p},$ then we say that $\mathfrak{q}$ is a *specialization* of $\mathfrak{p},$ and we write $\mathfrak{p} \rightsquigarrow \mathfrak{q}.$ This means $\mathfrak{p} \subseteq \mathfrak{q}.$ For example,
 
 $$
-\overline{\{ \mathfrak{p} \}} = \mathbb{V}(\mathfrak{p}).
+\langle 0 \rangle \rightsquigarrow \langle y - x^2 \rangle \rightsquigarrow \langle x - 2, y - 4 \rangle.
 $$
 
-In particular, $\mathfrak{p}$ is a closed point of $\operatorname{Spec} A$ if and only if $\mathfrak{p}$ is a maximal ideal.
+We go from the general to the special: first we have any point of the plane, then it has to lie on the parabola, and then we know exactly where it is.
 
+Now we can also answer the question from [](post:schemes-3). There we said that $A_{\mathfrak{p}}$ shows us what is "close to" $\mathfrak{p}.$
+
+:::proposition{#proposition-what-is-close-to-a-point title="What is close to a point"}
+A point $\mathfrak{q}$ lies in every neighbourhood of $\mathfrak{p}$ if and only if $\mathfrak{q} \subseteq \mathfrak{p}.$ So the points of $\operatorname{Spec} A_{\mathfrak{p}}$ are exactly those points that lie in *every* neighbourhood of $\mathfrak{p}.$
 :::
 
 :::proof
-
-By [](#lemma-zariski-closure), $\overline{\{ \mathfrak{p} \}} = \mathbb{V}(\mathbb{I}(\{ \mathfrak{p} \})) = \mathbb{V}(\mathfrak{p}).$ So $\{ \mathfrak{p} \}$ is closed if and only if $\mathbb{V}(\mathfrak{p}) = \{ \mathfrak{p} \},$ that is, if and only if no prime ideal strictly contains $\mathfrak{p}.$ Since every proper ideal is contained in a maximal ideal, which is prime, this happens if and only if $\mathfrak{p}$ is maximal.
-
+Every neighbourhood of $\mathfrak{p}$ contains a set $\mathbb{D}(f)$ with $\mathfrak{p} \in \mathbb{D}(f).$ So $\mathfrak{q}$ lies in every neighbourhood of $\mathfrak{p}$ if and only if $f \notin \mathfrak{p}$ implies $f \notin \mathfrak{q},$ for all $f \in A.$ This means $\mathfrak{q} \subseteq \mathfrak{p}.$ The last statement is [](post:schemes-3#corollary-primes-of-localizations).
 :::
 
-:::remark{title="Classical points"}
+On the usual line, only the point itself lies in all of its neighbourhoods. Here, we always find the curves that go through the point, and the generic point of the plane.
 
-The closed points are the points we know from classical algebraic geometry. For example, if $k$ is algebraically closed, Hilbert's Nullstellensatz says that the maximal ideals of $k[x_1, \ldots, x_n]$ are exactly the ideals $\langle x_1 - a_1, \ldots, x_n - a_n \rangle$ with $(a_1, \ldots, a_n) \in k^n.$ So the closed points of $\operatorname{Spec} k[x_1, \ldots, x_n]$ are the points of $k^n,$ and the other points of the spectrum are new. Moreover, if $A$ is a finitely generated algebra over a field, one can show using the Nullstellensatz that the closed points of $\operatorname{Spec} A$ are dense. This is not true for arbitrary rings. We will not need these facts here.
+## Ring Maps Are Continuous
 
-:::
+A map between topological spaces is called *continuous* if the preimage of every open set is open. This is the same as to say that the preimage of every closed set is closed. In [](post:schemes-2) we projected the parabola onto the line, $x \mapsto x^2.$ Let us remove some points from the line, and see what is missing on the parabola.
 
-## Specialization And Generization
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={openSetsComeFromOpenSetsStill.src} />
+  <img
+    src={openSetsComeFromOpenSets.src}
+    alt="A golden parabola and a golden vertical line next to it. First the point 4 is missing on the line, and the two points over it are missing on the parabola. Then 1 and 4 are missing, and then only 0"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
 
-In earlier posts we spoke loosely of one point "lying on" another, for example the point $(2, 4)$ lying on the parabola $y = x^2.$ Points cannot contain each other, but the closure of a point can contain another point. This makes the idea precise.
+*Figure. The preimage of an open set is open, for the map $x \mapsto x^2.$*
 
-:::definition
+If we remove the point $4,$ then the points $2$ and $-2$ of the parabola have no place to go. So the preimage of the open set is the parabola without these two points, and this is open again. In algebra, the line without $4$ is $\mathbb{D}(y - 4),$ and the preimage is $\mathbb{D}(x^2 - 4).$ We just pull back the function!
 
-Let $x, y$ be points of a topological space $X.$ We say that $x$ is a *specialization* of $y,$ and that $y$ is a *generization* of $x,$ if
+:::proposition{#proposition-preimages-and-images title="Preimages and images"}
+Let $\varphi \colon A \to B$ be a homomorphism, and let $\pi = \operatorname{Spec} \varphi.$
 
-$$
-x \in \overline{\{ y \}}.
-$$
-
-:::
-
-:::proposition
-
-Let $A$ be a ring and $\mathfrak{p}, \mathfrak{q} \in \operatorname{Spec} A.$ Then $\mathfrak{q}$ is a specialization of $\mathfrak{p}$ if and only if $\mathfrak{p} \subseteq \mathfrak{q}.$
-
+1. For $f \in A$ we have $\pi^{-1}(\mathbb{D}(f)) = \mathbb{D}(\varphi(f)).$
+2. For an ideal $\mathfrak{a}$ of $A$ we have $\pi^{-1}(\mathbb{V}(\mathfrak{a})) = \mathbb{V}(\varphi(\mathfrak{a})).$
+3. For an ideal $\mathfrak{b}$ of $B,$ the closure of $\pi(\mathbb{V}(\mathfrak{b}))$ is $\mathbb{V}(\varphi^{-1}(\mathfrak{b})).$
 :::
 
 :::proof
+1. A point $\mathfrak{q}$ goes to $\mathbb{D}(f)$ if and only if $f \notin \varphi^{-1}(\mathfrak{q}),$ that is, $\varphi(f) \notin \mathfrak{q}.$
 
-We have $\mathfrak{q} \in \overline{\{ \mathfrak{p} \}} = \mathbb{V}(\mathfrak{p})$ if and only if $\mathfrak{p} \subseteq \mathfrak{q}.$
+2. A point $\mathfrak{q}$ goes to $\mathbb{V}(\mathfrak{a})$ if and only if $\mathfrak{a} \subseteq \varphi^{-1}(\mathfrak{q}),$ that is, $\varphi(\mathfrak{a}) \subseteq \mathfrak{q}.$
 
+3. A function $f \in A$ is zero on $\pi(\mathbb{V}(\mathfrak{b}))$ if and only if $\varphi(f)$ is zero on $\mathbb{V}(\mathfrak{b}).$ By [](post:schemes-1#theorem-radical) this means $\varphi(f)^m \in \mathfrak{b}$ for some $m \geq 1,$ that is, $f^m \in \varphi^{-1}(\mathfrak{b}).$ So $\mathbb{I}(\pi(\mathbb{V}(\mathfrak{b})))$ is the radical of $\varphi^{-1}(\mathfrak{b}).$ An ideal and its radical have the same zeros, and so the statement follows from [](#lemma-zariski-closure).
 :::
 
-So bigger prime ideals are more special points. A closed point is a point which has no specialization other than itself, and in $\operatorname{Spec} A$ these are the maximal ideals.
+:::corollary{#corollary-continuity title="Ring maps are continuous"}
+For every homomorphism $\varphi \colon A \to B,$ the map $\operatorname{Spec} \varphi \colon \operatorname{Spec} B \to \operatorname{Spec} A$ is continuous.
+:::
+
+:::proof
+The closed sets of $\operatorname{Spec} A$ are the sets $\mathbb{V}(\mathfrak{a}),$ and their preimages are closed by [](#proposition-preimages-and-images).
+:::
+
+The image of a closed set does not have to be closed. This is why the third part speaks about the closure. We know an example from [](post:schemes-3): the hyperbola $xt = 1$ is a closed set in the plane, but its projection to the line is the line without $0.$ This is not closed. Its closure is the whole line.
+
+## Closed Pieces And Open Pieces
+
+We have seen two ways to make a spectrum smaller. Dividing by $\mathfrak{a}$ keeps the points of $\mathbb{V}(\mathfrak{a}),$ and this is a *closed* set. Dividing by $f,$ that is, allowing $\frac{1}{f},$ keeps the points of $\mathbb{D}(f),$ and this is an *open* set. But now the small spectrum also has its own topology. Is it the same as the one that it gets from the large space?
+
+If $Y$ is a subset of a topological space $X,$ then $Y$ gets the *subspace topology*: its closed sets are the sets $C \cap Y,$ where $C$ is closed in $X.$ A *homeomorphism* is a bijection that is continuous in both directions. Two homeomorphic spaces have the same points and the same topology, up to the names.
+
+:::proposition{#proposition-homeomorphisms-onto-the-image title="The pieces have the right topology"}
+1. Let $\mathfrak{a}$ be an ideal of $A.$ The map $\operatorname{Spec}(A/\mathfrak{a}) \to \operatorname{Spec} A$ is a homeomorphism onto the closed set $\mathbb{V}(\mathfrak{a}).$
+2. Let $S$ be a multiplicative subset of $A.$ The map $\operatorname{Spec} S^{-1}A \to \operatorname{Spec} A$ is a homeomorphism onto the set of all $\mathfrak{p}$ with $\mathfrak{p} \cap S = \varnothing.$ In particular, $\operatorname{Spec} A_f$ is homeomorphic to the open set $\mathbb{D}(f).$
+:::
+
+:::proof
+Let $\varphi \colon A \to B$ be one of the two homomorphisms, and let $\pi = \operatorname{Spec} \varphi$ with the image $Y.$ By the correspondence theorems [for quotients](post:schemes-2#proposition-correspondence-theorem-for-quotients) and [for localizations](post:schemes-3#proposition-correspondence-theorem-for-localizations), $\pi$ is a bijection onto $Y,$ and $Y$ is the set that we have named. By [](#corollary-continuity) it is continuous. It remains to show that it sends closed sets to closed sets of $Y.$
+
+Let $\mathfrak{b}$ be an ideal of $B.$ We show that
+
+$$
+\pi(\mathbb{V}(\mathfrak{b})) = \mathbb{V}(\varphi^{-1}(\mathfrak{b})) \cap Y.
+$$
+
+Every point of $Y$ has the form $\varphi^{-1}(\mathfrak{q})$ with $\mathfrak{q} \in \operatorname{Spec} B.$ It lies in $\mathbb{V}(\varphi^{-1}(\mathfrak{b}))$ if and only if $\varphi^{-1}(\mathfrak{b}) \subseteq \varphi^{-1}(\mathfrak{q}).$ By [](post:schemes-3#lemma-ideals-of-quotients-and-localizations) this is equivalent to $\mathfrak{b} \subseteq \mathfrak{q},$ that is, $\mathfrak{q} \in \mathbb{V}(\mathfrak{b}).$
+:::
+
+So we have a complete dictionary for the pieces:
+
+| Algebra | Geometry |
+|---|---|
+| divide by an ideal, $A/\mathfrak{a}$ | the closed piece $\mathbb{V}(\mathfrak{a})$ |
+| allow $\frac{1}{f},$ that is, $A_f$ | the open piece $\mathbb{D}(f)$ |
+| allow everything outside of $\mathfrak{p},$ that is, $A_{\mathfrak{p}}$ | everything that is close to $\mathfrak{p}$ |
+| a prime ideal is contained in another one | a point lies in the closure of another one |
+| a maximal ideal | a closed point |
+
+:::example{#example-two-points-one-open title="A space with two points"}
+Let $A = \mathbb{Z}_{\langle 5 \rangle}$ be the ring of all fractions whose denominator is not divisible by $5.$ It has two points, $\langle 0 \rangle$ and $\langle 5 \rangle.$ The point $\langle 5 \rangle$ is closed, because $\langle 5 \rangle$ is maximal. So the point $\langle 0 \rangle$ is open. But $\langle 0 \rangle$ is not closed, and $\langle 5 \rangle$ is not open. The only neighbourhood of $\langle 5 \rangle$ is the whole space.
+
+One can imagine the prime number $5$ with a cloud around it that is smaller than every neighbourhood.
+:::
+
+:::remark{#remark-if-you-know-varieties title="If you know varieties"}
+This remark is only for readers who know classical algebraic geometry, and we will not use it. On an affine variety $X$ there is also a Zariski topology, whose closed sets are the zeros of polynomials. If $A$ is the coordinate ring, then $X$ is the set of closed points of $\operatorname{Spec} A,$ with the subspace topology. We do not lose or gain any closed sets: every closed set of $\operatorname{Spec} A$ is determined by its closed points, by Hilbert's Nullstellensatz. What is new is that every irreducible closed set now has a generic point.
+:::
+
+## Outlook
+
+The first two layers are finished: we have the points, and we know which points are close to each other. But the double point reminds us that something is still missing. As topological spaces, $\operatorname{Spec} k$ and $\operatorname{Spec} k[\varepsilon]/\langle \varepsilon^2 \rangle$ are the same, just one point. So we have to add the *functions* as the third layer.
+
+On the whole space, the functions are the elements of $A.$ On the open set $\mathbb{D}(f)$ there are more of them, because there we may divide by $f.$ So every open set has its own ring of functions, and all these rings fit together. To describe this, one uses a *sheaf*. We will first meet sheaves in a place where everything is familiar, with ordinary continuous functions.
+
+## Summary
+
+- The closed sets of the Zariski topology on $\operatorname{Spec} A$ are the sets $\mathbb{V}(\mathfrak{a})$ of zeros. A union belongs to a product of ideals, and an intersection belongs to a sum.
+- On the line, the open sets that are not empty are the whole line without finitely many ordinary points. So two of them always meet.
+- The sets $\mathbb{D}(f)$ form a base. We have $\mathbb{D}(f) \cap \mathbb{D}(g) = \mathbb{D}(fg),$ and $\mathbb{D}(f)$ is homeomorphic to $\operatorname{Spec} A_f.$
+- The closure of $Y$ is $\mathbb{V}(\mathbb{I}(Y)),$ and $\mathbb{I}(\mathbb{V}(\mathfrak{a})) = \sqrt{\mathfrak{a}}.$
+- The closure of a point $\mathfrak{p}$ is $\mathbb{V}(\mathfrak{p}).$ A point is closed if and only if $\mathfrak{p}$ is maximal. A curve is the closure of its generic point.
+- The points of $\operatorname{Spec} A_{\mathfrak{p}}$ are those that lie in every neighbourhood of $\mathfrak{p}.$
+- For every homomorphism $\varphi,$ the map $\operatorname{Spec} \varphi$ is continuous. The image of a closed set does not have to be closed.
+
+## Exercises
+
+:::exercise
+Write the closed sets $\mathbb{V}(6) \cup \mathbb{V}(10)$ and $\mathbb{V}(6) \cap \mathbb{V}(10)$ of $\operatorname{Spec} \mathbb{Z}$ as $\mathbb{V}(n).$ Is the set of all prime numbers, without the point $\langle 0 \rangle,$ closed in $\operatorname{Spec} \mathbb{Z}?$ What is its closure?
+:::
+
+:::exercise
+Find the closure of each of these sets in the plane $\operatorname{Spec} \mathbb{C}[x, y]\colon$ the two points $(0, 0)$ and $(1, 1),$ the set of all points $(n, 0)$ with $n = 1, 2, 3, \ldots,$ and the set of all points $(n, n^2)$ with $n = 1, 2, 3, \ldots$
+:::
+
+:::exercise
+Show that $\mathbb{D}(f) = \operatorname{Spec} A$ if and only if $f$ is a unit, and that $\mathbb{D}(f) = \varnothing$ if and only if $f$ is nilpotent.
+:::
+
+:::exercise
+Let $A$ be an integral domain. Show that any two open sets of $\operatorname{Spec} A$ that are not empty have a common point. Then find two open sets of $\operatorname{Spec} \mathbb{C}[x, y]/\langle xy \rangle$ that are not empty and do not meet.
+:::
+
+:::exercise
+Let $\mathfrak{p} \neq \mathfrak{q}$ be two points of $\operatorname{Spec} A.$ Show that there is an open set that contains exactly one of them. So the topology can always tell two points apart, even if the space is not a Hausdorff space.
+:::
+
+:::exercise
+Let $A$ and $B$ be rings. Show that $\operatorname{Spec}(A \times B)$ is the union of two open sets that do not meet, and that they are homeomorphic to $\operatorname{Spec} A$ and $\operatorname{Spec} B.$ (Hint: look at $\mathbb{D}((1, 0)).$)
+:::
+
+:::exercise
+Find all open sets of $\operatorname{Spec} \mathbb{C}[x]_{\langle x \rangle}$ and of $\operatorname{Spec}(\mathbb{Z}/\langle 12 \rangle).$
+:::
+
+:::exercise
+Let $\varphi \colon \mathbb{C}[x, y] \to \mathbb{C}[x, y]$ be the homomorphism with $\varphi(x) = x$ and $\varphi(y) = xy.$ So the point $(a, b)$ goes to $(a, ab).$ Which ordinary points of the plane are in the image? Show that the image is not open and not closed.
+:::
+
+:::exercise
+Let $\mathbb{D}(f_1) \cup \ldots \cup \mathbb{D}(f_r) = \operatorname{Spec} A.$ Show that there are $a_1, \ldots, a_r \in A$ with $a_1 f_1 + \ldots + a_r f_r = 1.$ Check it for $A = \mathbb{Z},$ $f_1 = 6$ and $f_2 = 35.$
+:::
+
+:::exercise
+Show that if $\operatorname{Spec} A$ is a union of infinitely many sets $\mathbb{D}(f_i),$ then finitely many of them are enough. (Hint: the sum of the ideals $\langle f_i \rangle$ contains $1,$ and every sum has only finitely many terms.)
+:::
+
+## References
+
+- <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
+- <span id="gw20">[GW20]</span> U. Görtz and T. Wedhorn, *Algebraic Geometry I: Schemes*, 2nd ed., Springer Spektrum, 2020.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).
