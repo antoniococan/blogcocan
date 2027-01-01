@@ -3,8 +3,8 @@ title: "Schemes - 3"
 subtitle: "Localization"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-09T18:10:00+02:00
-modDatetime: 2027-01-01T17:00:00+02:00
-description: "Fractions in any ring: which points survive when we make elements invertible, and how we zoom in on one prime ideal."
+modDatetime: 2027-01-01T20:30:00+02:00
+description: "We remove the zeros of a function, and then we may divide by it. So we get fractions in every ring, a magnifying glass for one point, and the fibres over all points."
 tags:
   - mathematics
   - algebraic-geometry
@@ -12,269 +12,510 @@ featured: false
 draft: false
 ---
 
+import oneOverX from "./schemes-3-figures/one-over-x-moving.svg";
+import oneOverXStill from "./schemes-3-figures/one-over-x.svg";
+import thePointsThatAreLeft from "./schemes-3-figures/the-points-that-are-left-moving.svg";
+import thePointsThatAreLeftStill from "./schemes-3-figures/the-points-that-are-left.svg";
+import aWholeLineDisappears from "./schemes-3-figures/a-whole-line-disappears-moving.svg";
+import aWholeLineDisappearsStill from "./schemes-3-figures/a-whole-line-disappears.svg";
+import theShadowOfAHyperbola from "./schemes-3-figures/the-shadow-of-a-hyperbola-moving.svg";
+import theShadowOfAHyperbolaStill from "./schemes-3-figures/the-shadow-of-a-hyperbola.svg";
+import throughAMagnifyingGlass from "./schemes-3-figures/through-a-magnifying-glass-moving.svg";
+import throughAMagnifyingGlassStill from "./schemes-3-figures/through-a-magnifying-glass.svg";
+import theIdealsInBetween from "./schemes-3-figures/the-ideals-in-between-moving.svg";
+import theIdealsInBetweenStill from "./schemes-3-figures/the-ideals-in-between.svg";
+
 ## Introduction
 
-In [](post:schemes-2) we divided a ring by an ideal, and this kept the points where all elements of the ideal vanish. In this post we do the opposite. We make some elements invertible, and this keeps the points where none of them vanishes. This is called *localization*. We use it in two ways: to remove the zeros of one function $f,$ and to zoom in on one prime ideal $\mathfrak{p}.$
+In [](post:schemes-2) we divided a ring by an ideal. This kept the points where all functions in the ideal are zero, and so the space became smaller. Now we do the opposite. We *remove* the points where a function is zero. What happens to the functions? If we have removed all zeros of $f,$ then nothing stops us from dividing by $f.$ So we get *more* functions, namely fractions.
 
-## Fractions
+This is called *localization*. It is one of the most important tools in the whole theory, and we will use it in every post from now on. So we go slowly.
 
-Recall that a subset $S \subseteq A$ is *multiplicative* if $1 \in S$ and $st \in S$ for all $s, t \in S$. The *localization* $S^{-1}A$ is the set of pairs $(a, s) \in A \times S$ modulo the equivalence relation
+- We begin with the function $\frac{1}{x}$ on the line, and with decimal numbers.
+- We define fractions for every ring, and we find the points of the new ring.
+- We remove the zeros of one function $f,$ and we meet a hyperbola.
+- We zoom in on one single point, as with a magnifying glass.
+- At the end we find the fibre over *every* point, also over the generic point.
+
+This post goes with Sections 1.2 and 3.2 of [[Vak25]](#vak25). The algebra is also in Chapter 3 of [[AM69]](#am69).
+
+## One Over $x$
+
+On the line, our functions are the polynomials in $\mathbb{C}[x].$ The function $\frac{1}{x}$ is not one of them. This is good, because it has no value at the point $0.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneOverXStill.src} />
+  <img
+    src={oneOverX.src}
+    alt="The graph of one over x with its two branches. A golden line shows the value at a moving point. At 0 there is an empty circle on the axis"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The function $\frac{1}{x}$ has a value everywhere except for the point $0.$*
+
+But everywhere else it is a perfectly nice function. So let us remove the point $0.$ On the line without $0,$ we can divide by $x$ and by all its powers, and the functions are the fractions
 
 $$
-(a, s) \sim (b, t) \iff u(at - bs) = 0 \text{ for some } u \in S,
+\frac{g(x)}{x^m} \quad \text{with } g \in \mathbb{C}[x] \text{ and } m \geq 0.
 $$
 
-where we write $\frac{a}{s}$ for the class of $(a, s)$. It is a ring under $\frac{a}{s} + \frac{b}{t} = \frac{ta + sb}{st}$ and $\frac{a}{s} \cdot \frac{b}{t} = \frac{ab}{st}$, and it comes with the *localization map* $\iota \colon A \rightarrow S^{-1}A$, $a \mapsto \frac{a}{1}$. Every element $\frac{s}{1}$ with $s \in S$ is a unit, with inverse $\frac{1}{s}$. For an ideal $\mathfrak{a} \subseteq A$ we write $S^{-1}\mathfrak{a} = \{ \frac{a}{s} : a \in \mathfrak{a}, s \in S \}$.
+We can add and multiply such fractions, and the result has the same form. So they form a ring. We write it as $\mathbb{C}[x]_x,$ and this means: the ring $\mathbb{C}[x],$ in which we may also divide by $x.$
 
-## The Prime Ideals Of A Localization
+Which points does this ring have? In the new ring, $x$ has an inverse. So no prime ideal can contain $x,$ and the point $\langle x \rangle$ is gone. All other points are still there. This is exactly what we wanted.
 
-We show that the prime ideals of $S^{-1}A$ correspond to the prime ideals of $A$ that do not meet $S$.
+Now let us do the same with whole numbers. If we allow division by $10,$ then we get numbers such as $\frac{37}{100}$ or $\frac{5}{1000}.$ These are the *finite decimal numbers* that we know from school! They form a ring, and we write it as $\mathbb{Z}[\tfrac{1}{10}].$ Here $2$ has an inverse, because $\frac{1}{2} = 0.5,$ and $5$ has an inverse, because $\frac{1}{5} = 0.2.$ But $\frac{1}{3} = 0.333\ldots$ is not a finite decimal number. So we expect that the points $\langle 2 \rangle$ and $\langle 5 \rangle$ are removed, and that all the others stay.
 
-:::proposition{#proposition-correspondence-theorem-for-localizations title="Correspondence theorem for localizations"}
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={thePointsThatAreLeftStill.src} />
+  <img
+    src={thePointsThatAreLeft.src}
+    alt="A line with the points 2, 3, 5, 7, 11, 13 and the generic point. If one half is allowed, the point 2 becomes an empty circle. For one tenth, the points 2 and 5 are empty, for one sixth 2 and 3, and for 1 over 1001 the points 7, 11 and 13"
+    width="720"
+    height="280"
+    loading="lazy"
+  />
+</picture>
 
-Let $A$ be a ring, $S \subseteq A$ a multiplicative subset and $\iota \colon A \rightarrow S^{-1}A$ the localization map. Then the maps
+*Figure. The points of $\mathbb{Z}$ that are left if we allow some denominators.*
+
+## Fractions In Every Ring
+
+How do we make fractions in general? First we have to say which denominators are allowed. If we may divide by $s$ and by $t,$ then we may also divide by $st.$ And we may always divide by $1.$
+
+:::definition{#definition-multiplicative-set title="Multiplicative sets"}
+A subset $S$ of a ring $A$ is called *multiplicative* if $1 \in S,$ and if $st \in S$ for all $s, t \in S.$
+:::
+
+For example, the powers $1, f, f^2, \ldots$ of an element $f$ form a multiplicative set.
+
+Next we have to say when two fractions are equal. At school we learn that
 
 $$
+\frac{a}{s} = \frac{b}{t} \quad \text{means} \quad at = bs.
+$$
+
+For most of our rings, this is the right rule. But there is one situation in which it is not enough. Look at the two crossing lines, with the ring $\mathbb{C}[x, y]/\langle xy \rangle.$ The function $y$ is not $0,$ because it has other values than $0$ on the line $x = 0.$ But we have $x \cdot y = 0.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aWholeLineDisappearsStill.src} />
+  <img
+    src={aWholeLineDisappears.src}
+    alt="A golden horizontal line and a green vertical line that cross. Then the vertical line becomes dashed and the origin becomes an empty circle"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. If we remove the zeros of $x,$ then one of the two lines disappears.*
+
+Now we allow division by $x.$ Then we can divide the equation $x \cdot y = 0$ by $x,$ and we get $y = 0$! Is this a mistake? No, it is what we should expect. If we remove all zeros of $x,$ then the *whole* vertical line disappears, because $x$ is zero everywhere on it. What is left is the horizontal line without the origin, and there, $y$ really is zero.
+
+So dividing by $s$ can turn an element $a \neq 0$ into $0,$ namely if $sa = 0.$ We have to build this into the rule. Two fractions should be equal if $at - bs$ becomes $0$ *after we multiply it with an allowed denominator*.
+
+:::definition{#definition-localization title="Localization"}
+Let $S$ be a multiplicative subset of a ring $A.$ The *localization* $S^{-1}A$ consists of all fractions $\frac{a}{s}$ with $a \in A$ and $s \in S,$ where
+
+$$
+\frac{a}{s} = \frac{b}{t} \iff
 \begin{aligned}
-& \operatorname{Spec} S^{-1}A \rightarrow \{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \} \\
-& \mathfrak{q} \mapsto \iota^{-1}(\mathfrak{q}) = \{ a \in A : \tfrac{a}{1} \in \mathfrak{q} \}
+&u(at - bs) = 0 \\
+&\text{for some } u \in S.
 \end{aligned}
 $$
 
-and
+We add and multiply them as usual:
+
+$$
+\frac{a}{s} + \frac{b}{t} = \frac{at + bs}{st}, \qquad \frac{a}{s} \cdot \frac{b}{t} = \frac{ab}{st}.
+$$
+
+The *localization map* is the homomorphism $\iota \colon A \to S^{-1}A,$ $a \mapsto \frac{a}{1}.$
+:::
+
+If $A$ is an integral domain and $0 \notin S,$ then $u(at - bs) = 0$ means $at - bs = 0.$ So in this case we have the rule from school, and we do not have to think about $u.$
+
+:::proposition{#proposition-fractions-work title="Fractions work"}
+1. The rule for equality is an equivalence relation, and the sum and the product of two fractions do not depend on how we write them. With them, $S^{-1}A$ is a ring.
+2. For every $s \in S,$ the element $\frac{s}{1}$ has the inverse $\frac{1}{s}.$
+3. We have $\frac{a}{1} = 0$ if and only if $ua = 0$ for some $u \in S.$
+:::
+
+:::proof
+1. It is clear that $\frac{a}{s} = \frac{a}{s},$ and that we can exchange the two sides. Let $\frac{a}{s} = \frac{b}{t}$ and $\frac{b}{t} = \frac{c}{r},$ with $u(at - bs) = 0$ and $v(br - ct) = 0.$ We multiply the first equation by $vr$ and the second one by $us,$ and we add them. The terms with $b$ cancel, and we get $uvt(ar - cs) = 0.$ Since $uvt \in S,$ we have $\frac{a}{s} = \frac{c}{r}.$
+
+   Let $\frac{a}{s} = \frac{a'}{s'},$ with $u(as' - a's) = 0.$ For the sum with $\frac{b}{t}$ we have to compare $\frac{at + bs}{st}$ and $\frac{a't + bs'}{s't}.$ We have
+
+   $$
+   \begin{aligned}
+   &(at + bs)s't - (a't + bs')st \\
+   &\quad = t^2 (as' - a's),
+   \end{aligned}
+   $$
+
+   and this becomes $0$ if we multiply it by $u.$ For the product we have $abs't - a'bst = bt(as' - a's),$ and again $u$ makes it $0.$ The rules of a ring follow as for ordinary fractions. For example, $\frac{0}{1}$ is the zero and $\frac{1}{1}$ is the one.
+
+2. We have $\frac{s}{1} \cdot \frac{1}{s} = \frac{s}{s} = \frac{1}{1}.$
+
+3. By definition, $\frac{a}{1} = \frac{0}{1}$ means $u(a \cdot 1 - 0 \cdot 1) = 0$ for some $u \in S.$
+:::
+
+So $S^{-1}A$ is made in the most economical way: the elements of $S$ get inverses, and nothing else happens. This is also how we use it. If we want to map the ring $S^{-1}A$ to another ring, then we only have to know what happens to $A.$
+
+:::proposition{#proposition-maps-from-a-localization title="Homomorphisms from a localization"}
+Let $\varphi \colon A \to B$ be a homomorphism for which $\varphi(s)$ is a unit for every $s \in S.$ Then there is exactly one homomorphism $\psi \colon S^{-1}A \to B$ with $\psi(\frac{a}{1}) = \varphi(a)$ for all $a \in A,$ namely
+
+$$
+\psi\Bigl(\frac{a}{s}\Bigr) = \varphi(a) \varphi(s)^{-1}.
+$$
+:::
+
+:::proof
+*There is no other one.* We have $\frac{a}{s} \cdot \frac{s}{1} = \frac{a}{1},$ and so $\psi(\frac{a}{s}) \varphi(s) = \varphi(a).$ We can divide by $\varphi(s),$ because it is a unit.
+
+*This one is well defined.* Let $\frac{a}{s} = \frac{b}{t},$ with $u(at - bs) = 0.$ Then $\varphi(u) (\varphi(a) \varphi(t) - \varphi(b) \varphi(s)) = 0.$ Since $\varphi(u)$ is a unit, we get $\varphi(a) \varphi(t) = \varphi(b) \varphi(s).$ Now we divide by $\varphi(s) \varphi(t).$ The rules for sums and products of fractions show that $\psi$ is a homomorphism.
+:::
+
+## Which Points Are Left?
+
+In the examples, the points that disappeared were those where an allowed denominator is zero. This is always true.
+
+:::theorem{#proposition-correspondence-theorem-for-localizations title="Correspondence theorem for localizations"}
+Let $S$ be a multiplicative subset of a ring $A,$ and let $\iota \colon A \to S^{-1}A$ be the localization map. The map
 
 $$
 \begin{aligned}
-& \{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \} \rightarrow \operatorname{Spec} S^{-1}A \\
-& \mathfrak{p} \mapsto S^{-1}\mathfrak{p} = \{ \tfrac{a}{s} \in S^{-1}A : a \in \mathfrak{p}, s \in S \}
+\operatorname{Spec} \iota \colon \operatorname{Spec} S^{-1}A &\to \operatorname{Spec} A, \\
+\mathfrak{q} &\mapsto \iota^{-1}(\mathfrak{q})
 \end{aligned}
 $$
 
-are inverse to each other and preserve inclusion in both directions.
+is injective. Its image consists of all prime ideals $\mathfrak{p}$ of $A$ with $\mathfrak{p} \cap S = \varnothing.$ The prime ideal of $S^{-1}A$ that belongs to $\mathfrak{p}$ is
 
+$$
+S^{-1}\mathfrak{p} = \Bigl\{ \frac{a}{s} : a \in \mathfrak{p}, \, s \in S \Bigr\}.
+$$
+
+Both directions respect inclusions.
 :::
 
 :::proof
-Exercise. (Hint: $\iota^{-1}(\mathfrak{q})$ does not meet $S$, since $\frac{s}{1}$ is a unit and $\mathfrak{q}$ is proper. The key step in the other direction is that for a prime $\mathfrak{p}$ with $\mathfrak{p} \cap S = \varnothing$ we have $\frac{a}{s} \in S^{-1}\mathfrak{p} \iff a \in \mathfrak{p}$, for *every* representative $\frac{a}{s}$: if $\frac{a}{s} = \frac{b}{t}$ with $b \in \mathfrak{p}$, then $uta = usb \in \mathfrak{p}$ for some $u \in S$, and $ut \notin \mathfrak{p}$.)
+*The preimage does not meet* $S.$ Let $\mathfrak{q}$ be a prime ideal of $S^{-1}A.$ We argue by contradiction. If $s \in S$ and $s \in \iota^{-1}(\mathfrak{q}),$ then $\mathfrak{q}$ contains the unit $\frac{s}{1}.$ So $\mathfrak{q}$ is the whole ring, and this is not true for a prime ideal.
+
+*A key observation.* Let $\mathfrak{p}$ be a prime ideal of $A$ with $\mathfrak{p} \cap S = \varnothing.$ Then $\frac{a}{s} \in S^{-1}\mathfrak{p}$ if and only if $a \in \mathfrak{p}.$
+
+$(\Rightarrow)$ Let $\frac{a}{s} = \frac{b}{t}$ with $b \in \mathfrak{p}.$ Then $uta = usb \in \mathfrak{p}$ for some $u \in S.$ Since $ut \in S,$ we have $ut \notin \mathfrak{p}.$ The ideal $\mathfrak{p}$ is prime, and so $a \in \mathfrak{p}.$
+
+$(\Leftarrow)$ This is the definition of $S^{-1}\mathfrak{p}.$
+
+*The set* $S^{-1}\mathfrak{p}$ *is a prime ideal.* It is an ideal by the rules for fractions. By the key observation, it does not contain $\frac{1}{1}.$ If $\frac{a}{s} \cdot \frac{b}{t} \in S^{-1}\mathfrak{p},$ then $ab \in \mathfrak{p}.$ So $a \in \mathfrak{p}$ or $b \in \mathfrak{p},$ and one of the two fractions is in $S^{-1}\mathfrak{p}.$
+
+*The maps are inverse to each other.* By the key observation, $\iota^{-1}(S^{-1}\mathfrak{p}) = \mathfrak{p}.$ Now let $\mathfrak{q}$ be a prime ideal of $S^{-1}A,$ and let $\mathfrak{p} = \iota^{-1}(\mathfrak{q}).$ The fraction $\frac{a}{s}$ is a unit times $\frac{a}{1}.$ So $\frac{a}{s} \in \mathfrak{q}$ means $\frac{a}{1} \in \mathfrak{q},$ and this means $a \in \mathfrak{p}.$ Hence $\mathfrak{q} = S^{-1}\mathfrak{p}.$ It is clear that both directions respect inclusions.
 :::
 
-Unlike the [correspondence theorem for quotients](post:schemes-2#proposition-correspondence-theorem-for-quotients), this one concerns only prime ideals. For arbitrary ideals the map $\mathfrak{a} \mapsto S^{-1}\mathfrak{a}$ is not injective, even on ideals disjoint from $S$: with $A = \mathbb{Z}$ and $S = \{ 1, 2, 4, \ldots \}$ we have $S^{-1}\langle 6 \rangle = S^{-1}\langle 3 \rangle$.
+Compare this with quotients. A quotient keeps the prime ideals that *contain* $\mathfrak{a}.$ A localization keeps the prime ideals that *avoid* $S.$ But here we have only spoken about prime ideals. For other ideals, different ideals can become equal: in $\mathbb{Z}[\tfrac{1}{2}],$ the numbers $3$ and $6$ generate the same ideal, because they differ only by the unit $2.$
 
-In the language of induced maps, let $S \subseteq A$ be a multiplicative subset and $\iota \colon A \rightarrow S^{-1}A$ the localization map. The induced map is
+There are two kinds of multiplicative sets that we will use all the time.
 
-$$
-\operatorname{Spec} \iota \colon \operatorname{Spec}(S^{-1}A) \rightarrow \operatorname{Spec} A, \qquad \mathfrak{q} \mapsto \iota^{-1}(\mathfrak{q}),
-$$
-
-which is exactly the first map in [](#proposition-correspondence-theorem-for-localizations). Hence $\operatorname{Spec} \iota$ is injective with image $\{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \}$.
-
-## Two Important Cases
-
-The two most important multiplicative subsets are $S_f = \{ 1, f, f^2, \ldots \}$ for $f \in A$, and $S_{\mathfrak{p}} = A \setminus \mathfrak{p}$ for a prime ideal $\mathfrak{p}$. The latter is multiplicative precisely because $\mathfrak{p}$ is prime. We write
-
-$$
-A_f := S_f^{-1}A, \qquad A_{\mathfrak{p}} := S_{\mathfrak{p}}^{-1}A.
-$$
-
-:::corollary{#corollary-primes-of-localizations}
-
-Let $A$ be a ring.
-
-1. For $f \in A$, the map $\mathfrak{q} \mapsto \iota^{-1}(\mathfrak{q})$ is a bijection from $\operatorname{Spec} A_f$ onto $\{ \mathfrak{p} \in \operatorname{Spec} A : f \notin \mathfrak{p} \}$, with inverse $\mathfrak{p} \mapsto \{ \frac{a}{f^n} : a \in \mathfrak{p}, n \geq 0 \}$.
-2. For a prime ideal $\mathfrak{p} \subseteq A$, the map $\mathfrak{Q} \mapsto \iota^{-1}(\mathfrak{Q})$ is a bijection from $\operatorname{Spec} A_{\mathfrak{p}}$ onto $\{ \mathfrak{q} \in \operatorname{Spec} A : \mathfrak{q} \subseteq \mathfrak{p} \}$, with inverse $\mathfrak{q} \mapsto \mathfrak{q}A_{\mathfrak{p}} = \{ \frac{a}{s} : a \in \mathfrak{q}, s \notin \mathfrak{p} \}$.
-
+:::definition{#definition-two-localizations title="Two important localizations"}
+1. For $f \in A$ let $S = \{1, f, f^2, \ldots\}.$ We write $A_f$ for $S^{-1}A.$ So we may divide by $f.$ For numbers we also write $\mathbb{Z}[\tfrac{1}{10}]$ instead of $\mathbb{Z}_{10},$ because in other places $\mathbb{Z}_{10}$ means something else.
+2. For a prime ideal $\mathfrak{p}$ let $S = A \setminus \mathfrak{p}$ be the set of all elements that are *not* in $\mathfrak{p}.$ We write $A_{\mathfrak{p}}$ for $S^{-1}A.$ So we may divide by everything that is not zero at the point $\mathfrak{p}.$
 :::
 
-:::proof
+The set $A \setminus \mathfrak{p}$ is multiplicative, because $\mathfrak{p}$ is prime: if $s$ and $t$ are not in $\mathfrak{p},$ then $st$ is not in $\mathfrak{p}.$
 
-By the [correspondence theorem for localizations](#proposition-correspondence-theorem-for-localizations) it suffices to identify the primes disjoint from $S$.
+Be careful with the notation. In $A_f$ we divide *by* $f.$ In $A_{\mathfrak{p}}$ we divide by everything *outside* of $\mathfrak{p}.$
 
-1. For a prime $\mathfrak{p}$ we have $\mathfrak{p} \cap S_f = \varnothing$ if and only if $f^n \notin \mathfrak{p}$ for all $n \geq 0$, if and only if $f \notin \mathfrak{p}$. Indeed, $f^0 = 1 \notin \mathfrak{p}$ since $\mathfrak{p}$ is proper, and $f^n \in \mathfrak{p}$ implies $f \in \mathfrak{p}$ since $\mathfrak{p}$ is prime.
-2. For a prime $\mathfrak{q}$ we have $\mathfrak{q} \cap (A \setminus \mathfrak{p}) = \varnothing$ if and only if every element of $\mathfrak{q}$ lies in $\mathfrak{p}$, that is, $\mathfrak{q} \subseteq \mathfrak{p}$.
-
-:::
-
-## Calculating With Prime Ideals
-
-As for quotients, one moves between the two descriptions using generators, but with one extra point of care. If $\mathfrak{p} = \langle g_1, \ldots, g_s \rangle$ is a prime ideal of $A$ with $\mathfrak{p} \cap S = \varnothing$, then
-
-$$
-S^{-1}\mathfrak{p} = \Big\langle \frac{g_1}{1}, \ldots, \frac{g_s}{1} \Big\rangle,
-$$
-
-so going *down* to $S^{-1}A$ means writing the generators as fractions. Going *up*, a prime ideal $\mathfrak{q}$ of $S^{-1}A$ is sent to $\iota^{-1}(\mathfrak{q}) = \{ a \in A : \frac{a}{1} \in \mathfrak{q} \}$. Here one cannot simply clear denominators from arbitrary generators: in $\mathbb{Z}[\frac{1}{2}]$ we have $\langle \frac{6}{1} \rangle = \langle \frac{3}{1} \rangle$, since $\frac{2}{1}$ is a unit, and $\iota^{-1}$ of this ideal is $\langle 3 \rangle$, not $\langle 6 \rangle$. The safe recipe is to write $\mathfrak{q} = S^{-1}\mathfrak{p}$ with $\mathfrak{p}$ a prime of $A$ disjoint from $S$, which [](#proposition-correspondence-theorem-for-localizations) guarantees is possible; then $\iota^{-1}(\mathfrak{q}) = \mathfrak{p}$.
-
-Again the bijection is not an equality: the prime ideals of $S^{-1}A$ consist of fractions. But it preserves inclusions, and the residue fields agree. Indeed, $S^{-1}A/S^{-1}\mathfrak{p}$ is the localization of the domain $A/\mathfrak{p}$ at the image of $S$, which lies between $A/\mathfrak{p}$ and its fraction field, so both have fraction field $\operatorname{Frac}(A/\mathfrak{p})$. One therefore usually identifies the two sides and writes
-
-$$
-\operatorname{Spec}(S^{-1}A) = \{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \}.
-$$
-
-:::examples
-
-1. Let $A = \mathbb{Z}$ and $f = 2$, so $A_f = \mathbb{Z}[\frac{1}{2}]$. By [](#corollary-primes-of-localizations), its prime ideals correspond to the primes of $\mathbb{Z}$ not containing $2$, so
-
-   $$
-   \operatorname{Spec} \mathbb{Z}[\tfrac{1}{2}] = \{ \langle 0 \rangle \} \cup \{ \langle p \rangle : p \text{ an odd prime} \}.
-   $$
-
-   Inverting $2$ removes exactly the point $\langle 2 \rangle$. Literally, the point $\langle p \rangle$ is the ideal $\langle \frac{p}{1} \rangle = \{ \frac{pa}{2^n} : a \in \mathbb{Z}, n \geq 0 \}$ of $\mathbb{Z}[\frac{1}{2}]$. Similarly, $\operatorname{Spec} \mathbb{Z}[\frac{1}{6}]$ is $\operatorname{Spec} \mathbb{Z}$ with the two points $\langle 2 \rangle$ and $\langle 3 \rangle$ removed.
-
-2. Let $A = \mathbb{Z}$ and $\mathfrak{p} = \langle p \rangle$ for a prime $p$, so $A_{\mathfrak{p}} = \mathbb{Z}_{\langle p \rangle} = \{ \frac{a}{s} : p \nmid s \}$. By [](#corollary-primes-of-localizations), its prime ideals correspond to the primes of $\mathbb{Z}$ contained in $\langle p \rangle$, so
-
-   $$
-   \operatorname{Spec} \mathbb{Z}_{\langle p \rangle} = \{ \langle 0 \rangle, \langle p \rangle \}.
-   $$
-
-   Literally, these are the zero ideal and $p\mathbb{Z}_{\langle p \rangle} = \{ \frac{pa}{s} : p \nmid s \}$, the unique maximal ideal. Localizing at $\langle p \rangle$ keeps only the point $\langle p \rangle$ and the points that lie "around" it.
-
-3. Let $A = \mathbb{Z}$ and $S = \mathbb{Z} \setminus \{ 0 \}$, which is $A \setminus \mathfrak{p}$ for the prime $\mathfrak{p} = \langle 0 \rangle$. Then $S^{-1}\mathbb{Z} = \mathbb{Q}$, and the only prime of $\mathbb{Z}$ contained in $\langle 0 \rangle$ is $\langle 0 \rangle$ itself, so $\operatorname{Spec} \mathbb{Q} = \{ \langle 0 \rangle \}$, as it must be for a field. Note that $\langle 0 \rangle$ is maximal in $\mathbb{Q}$ but not in $\mathbb{Z}$: unlike for quotients, maximal ideals need not correspond to maximal ideals under localization.
-
-4. Let $k$ be an algebraically closed field, $A = k[x]$ and $f = x$, so $A_x = k[x, \frac{1}{x}]$. By our computation of $\operatorname{Spec} k[x]$ and [](#corollary-primes-of-localizations),
-
-   $$
-   \operatorname{Spec} k[x, \tfrac{1}{x}] = \{ \langle 0 \rangle \} \cup \{ \langle x - a \rangle : a \in k, \ a \neq 0 \},
-   $$
-
-   the line with the origin removed. Localizing instead at $\mathfrak{p} = \langle x \rangle$ gives $\operatorname{Spec} k[x]_{\langle x \rangle} = \{ \langle 0 \rangle, \langle x \rangle \}$: only the origin and the generic point survive.
-
-5. Let $k$ be an algebraically closed field, $A = k[x, y]$ and $f = y - x^2$. By our computation of $\operatorname{Spec} k[x, y]$ and [](#corollary-primes-of-localizations), the points of $\operatorname{Spec} A_f$ are the primes of $k[x, y]$ not containing $y - x^2$:
-
-   - $\langle 0 \rangle$;
-   - $\langle g \rangle$ for $g$ irreducible and not a constant multiple of $y - x^2$;
-   - $\langle x - a, y - b \rangle$ with $b \neq a^2$, since $y - x^2 \in \langle x - a, y - b \rangle$ if and only if $b - a^2 = 0$.
-
-   So $\operatorname{Spec} A_f$ is the plane with the parabola removed: both the classical points $(a, a^2)$ and the point $\langle y - x^2 \rangle$ are thrown out. Curves crossing the parabola, such as the $x$-axis $\langle y \rangle$, survive as points; only their intersection points with the parabola disappear.
-
-6. Let $k$ be an algebraically closed field, $A = k[x, y]$ and $\mathfrak{p} = \langle x, y \rangle$, the origin. By [](#corollary-primes-of-localizations), the points of $\operatorname{Spec} A_{\mathfrak{p}}$ are the primes contained in $\langle x, y \rangle$:
-
-   - $\langle 0 \rangle$;
-   - $\langle g \rangle$ for $g$ irreducible with $g(0, 0) = 0$;
-   - $\langle x, y \rangle$ itself.
-
-   These are the whole plane, the irreducible curves through the origin, and the origin. All other points are thrown out: $A_{\mathfrak{p}}$ only sees what passes through the origin.
-
-7. Localization can be combined with quotients. Let $k$ be an algebraically closed field, $A = k[x, y]/\langle xy \rangle$, the union of the two axes, and $f = \bar{x}$. By our computation of $\operatorname{Spec} A$ in the [examples on quotients](post:schemes-2#examples-spectra-of-quotients), the primes not containing $\bar{x}$ are $\langle y \rangle$ and $\langle x - a, y \rangle$ with $a \neq 0$. These are the $x$-axis with the origin removed, which matches $\operatorname{Spec} k[x, \frac{1}{x}]$ from Example 4. Indeed, in $A_{\bar{x}}$ we have $\frac{\bar{y}}{1} = \frac{\bar{x}\bar{y}}{\bar{x}} = 0$, and one checks that $A_{\bar{x}} \cong k[x, \frac{1}{x}]$. Inverting $x$ kills the $y$-axis, even though $\bar{x}$ is a zero divisor in $A$.
-
-:::
-
-## Localizing And Dividing
-
-Now we combine localizations with the quotients from [](post:schemes-2). They have one thing in common: an ideal of the new ring is determined by its preimage in $A.$
-
-:::lemma{#lemma-ideals-of-quotients-and-localizations}
-
-Let $\varphi \colon A \rightarrow B$ be either the quotient map $\pi \colon A \rightarrow A/\mathfrak{a}$ or the localization map $\iota \colon A \rightarrow S^{-1}A.$
-
-1. For every ideal $\mathfrak{b} \subseteq B$ we have $\mathfrak{b} = \langle \varphi(\varphi^{-1}(\mathfrak{b})) \rangle.$
-
-2. For every ideal $\mathfrak{b} \subseteq B$ and every $\mathfrak{q} \in \operatorname{Spec} B$ we have
-
-   $$
-   \mathfrak{b} \subseteq \mathfrak{q} \iff \varphi^{-1}(\mathfrak{b}) \subseteq \varphi^{-1}(\mathfrak{q}).
-   $$
-
+:::corollary{#corollary-primes-of-localizations title="The points of the two localizations"}
+1. The points of $\operatorname{Spec} A_f$ are the points of $\mathbb{D}(f),$ that is, all $\mathfrak{p}$ with $f \notin \mathfrak{p}.$
+2. The points of $\operatorname{Spec} A_{\mathfrak{p}}$ are the prime ideals $\mathfrak{q}$ of $A$ with $\mathfrak{q} \subseteq \mathfrak{p}.$
 :::
 
 :::proof
+We use [](#proposition-correspondence-theorem-for-localizations).
 
-1. The inclusion $\supseteq$ holds for any ring homomorphism. For $\subseteq$: if $\varphi = \pi$ is the quotient map, then every element of $\mathfrak{b}$ is of the form $\bar a$ with $a \in \pi^{-1}(\mathfrak{b}),$ since $\pi$ is surjective. If $\varphi = \iota$ is the localization map and $a/s \in \mathfrak{b},$ then $a/1 = (s/1) \cdot (a/s) \in \mathfrak{b},$ so $a \in \iota^{-1}(\mathfrak{b}),$ and $a/s = (1/s) \cdot \iota(a) \in \langle \iota(\iota^{-1}(\mathfrak{b})) \rangle.$
+1. If $\mathfrak{p}$ contains a power of $f,$ then it contains $f,$ because it is prime. So $\mathfrak{p}$ avoids all powers of $f$ if and only if $f \notin \mathfrak{p}.$ (The power $f^0 = 1$ is never in $\mathfrak{p}.$)
 
-2. The direction $\Rightarrow$ holds for any ring homomorphism. Conversely, if $\varphi^{-1}(\mathfrak{b}) \subseteq \varphi^{-1}(\mathfrak{q}),$ then $\varphi(\varphi^{-1}(\mathfrak{b})) \subseteq \varphi(\varphi^{-1}(\mathfrak{q})) \subseteq \mathfrak{q},$ and since $\mathfrak{q}$ is an ideal, 1. gives $\mathfrak{b} = \langle \varphi(\varphi^{-1}(\mathfrak{b})) \rangle \subseteq \mathfrak{q}.$
-
+2. We have $\mathfrak{q} \cap (A \setminus \mathfrak{p}) = \varnothing$ if and only if every element of $\mathfrak{q}$ lies in $\mathfrak{p}.$
 :::
 
-We can think of the two operations as filters on the prime ideals of $A$:
+Now let us look at both of them in detail.
 
-- *localizing at $\mathfrak{p}$* keeps exactly the prime ideals *contained in* $\mathfrak{p},$
-- *taking the quotient by $\mathfrak{q}$* keeps exactly the prime ideals *containing* $\mathfrak{q}.$
+## Removing The Zeros Of One Function
 
-Doing both keeps the prime ideals in between.
+The first part says that $\operatorname{Spec} A_f = \mathbb{D}(f).$ So $A_f$ is the ring that belongs to the space without the zeros of $f.$
 
-:::proposition{#proposition-localize-and-divide}
+:::examples{#examples-removing-zeros title="Removing zeros"}
+1. *Decimal numbers.* The points of $\mathbb{Z}[\tfrac{1}{10}]$ are $\langle 0 \rangle$ and all prime numbers except for $2$ and $5.$
 
+2. *The line without* $0.$ The points of $\mathbb{C}[x]_x$ are $\langle 0 \rangle$ and $\langle x - a \rangle$ with $a \neq 0.$
+
+3. *The plane without a parabola.* Let $A = \mathbb{C}[x, y]$ and $f = y - x^2.$ All ordinary points on the parabola are removed, and the point $\langle y - x^2 \rangle$ of the parabola itself is removed, too. The $x$-axis $\langle y \rangle$ is still there as a point. It has only lost its ordinary point $(0, 0).$
+
+4. *Two crossing lines.* Let $A = \mathbb{C}[x, y]/\langle xy \rangle$ and $f = x.$ The prime ideals that do not contain $x$ are $\langle y \rangle$ and $\langle x - a, y \rangle$ with $a \neq 0.$ This is the $x$-axis without the origin. In $A_x$ we have $y = 0,$ and so $A_x \cong \mathbb{C}[x]_x.$
+:::
+
+There is another way to see the ring $A_f.$ To say that $f$ has an inverse, we can introduce a new variable $t$ and demand that $ft = 1.$ For the line and $f = x,$ this is the equation $xt = 1,$ and we all know this curve: it is a hyperbola.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theShadowOfAHyperbolaStill.src} />
+  <img
+    src={theShadowOfAHyperbola.src}
+    alt="A point moves on a hyperbola, and a dashed line goes down to a golden point on a horizontal line below. The golden point comes close to 0, but it never reaches the empty circle there"
+    width="720"
+    height="374"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The hyperbola $xt = 1$ lies over the line without $0.$*
+
+If we project the hyperbola down to the line, then every point has exactly one point above it, except for $0.$ So the hyperbola and the line without $0$ are the same. We have exchanged a *missing point* for a *new equation*.
+
+:::proposition{#proposition-localization-with-an-equation title="Localization with one equation"}
+For every ring $A$ and every $f \in A$ we have $A_f \cong A[t]/\langle ft - 1 \rangle,$ where $\frac{1}{f}$ belongs to $t.$
+:::
+
+:::proof
+Let $B = A[t]/\langle ft - 1 \rangle.$ In $B$ we have $f \bar{t} = 1,$ and so $f$ is a unit. By [](#proposition-maps-from-a-localization) there is a homomorphism $\psi \colon A_f \to B$ with $\psi(\frac{a}{f^m}) = a \bar{t}^m.$
+
+In the other direction, we send a polynomial $\sum_m a_m t^m$ to $\sum_m \frac{a_m}{f^m}.$ This is a homomorphism $A[t] \to A_f,$ and it sends $ft - 1$ to $\frac{f}{f} - 1 = 0.$ So it gives a homomorphism $B \to A_f.$ The two homomorphisms are inverse to each other: on $A$ they do nothing, and they exchange $\frac{1}{f}$ and $\bar{t}.$
+:::
+
+## Zooming In On One Point
+
+Now we come to $A_{\mathfrak{p}}.$ Here we may divide by *every* function that is not zero at the point $\mathfrak{p}.$ For the point $2$ on the line, the fractions
+
+$$
+\frac{1}{x}, \quad \frac{1}{x - 1}, \quad \frac{x^2 + 1}{(x - 3)(x + 5)}
+$$
+
+are allowed, because their denominators are not zero at $2.$ But $\frac{1}{x - 2}$ is not allowed. Each of these fractions has a value at $2,$ and it also has values at all points near to $2.$ So $A_{\mathfrak{p}}$ consists of the functions that make sense *close to* $\mathfrak{p}.$ How close? This depends on the function.
+
+Which points are left? By the corollary, these are the prime ideals $\mathfrak{q} \subseteq \mathfrak{p}.$ A smaller ideal belongs to a larger shape. So these are the shapes that *go through* $\mathfrak{p}.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={throughAMagnifyingGlassStill.src} />
+  <img
+    src={throughAMagnifyingGlass.src}
+    alt="A round window with many curves and a golden point in the middle. When we zoom in, the curves that do not go through the point leave the window, and only two curves through the point are left"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. We zoom in on one point of the plane.*
+
+It is like looking through a magnifying glass. If we zoom in on a point of the plane, then all the other ordinary points move away and leave the picture. A curve that does not go through our point also disappears. Only the curves through the point stay, no matter how much we zoom.
+
+:::examples{#examples-zooming-in title="Zooming in"}
+1. *A point of the line.* Let $A = \mathbb{C}[x]$ and $\mathfrak{p} = \langle x \rangle.$ Then $\operatorname{Spec} A_{\mathfrak{p}}$ has only two points, $\langle x \rangle$ and $\langle 0 \rangle.$ We see the point $0$ and the line through it.
+
+2. *A prime number.* Let $A = \mathbb{Z}$ and $\mathfrak{p} = \langle 5 \rangle.$ Then $A_{\mathfrak{p}}$ consists of all fractions $\frac{a}{s}$ for which $s$ is not divisible by $5.$ It has the points $\langle 5 \rangle$ and $\langle 0 \rangle.$ All the other prime numbers have become units.
+
+3. *A point of the plane.* Let $A = \mathbb{C}[x, y]$ and $\mathfrak{p} = \langle x, y \rangle.$ The points of $A_{\mathfrak{p}}$ are the origin, all irreducible curves through the origin, and the whole plane.
+
+4. *The generic point.* Let $A$ be an integral domain and $\mathfrak{p} = \langle 0 \rangle.$ Then we may divide by everything except for $0,$ and $A_{\mathfrak{p}}$ is the field of fractions. For $A = \mathbb{Z}$ this is $\mathbb{Q}.$ It has only one point.
+:::
+
+In all these examples there is one point that is more special than all the others, namely $\mathfrak{p}$ itself. Rings of this kind have a name.
+
+:::definition{#definition-local-ring title="Local rings"}
+A ring is called *local* if it has exactly one maximal ideal.
+:::
+
+:::proposition{#proposition-localizations-are-local title="The ring at a point is local"}
+Let $\mathfrak{p}$ be a prime ideal of $A.$ Then $A_{\mathfrak{p}}$ is a local ring. Its maximal ideal is
+
+$$
+\mathfrak{p}A_{\mathfrak{p}} = \Bigl\{ \frac{a}{s} : a \in \mathfrak{p}, \, s \notin \mathfrak{p} \Bigr\},
+$$
+
+and all elements outside of it are units.
+:::
+
+:::proof
+By [](#proposition-correspondence-theorem-for-localizations), every prime ideal of $A_{\mathfrak{p}}$ has the form $S^{-1}\mathfrak{q}$ with $\mathfrak{q} \subseteq \mathfrak{p},$ where $S = A \setminus \mathfrak{p}.$ So all of them are contained in $S^{-1}\mathfrak{p} = \mathfrak{p}A_{\mathfrak{p}}.$ Every maximal ideal is prime, and so this is the only one. If $\frac{a}{s} \notin \mathfrak{p}A_{\mathfrak{p}},$ then $a \notin \mathfrak{p},$ and so $\frac{s}{a}$ is an element of $A_{\mathfrak{p}}.$ It is the inverse.
+:::
+
+In words: if a function is not zero *at* the point, then it is not zero *close to* the point, and so we can divide by it. This is why the word *local* fits so well.
+
+## Two Filters
+
+We have two ways to make a spectrum smaller. Both of them work like a filter for prime ideals:
+
+- *Localizing at* $\mathfrak{p}$ keeps the prime ideals that are *contained in* $\mathfrak{p}.$
+- *Dividing by* $\mathfrak{q}$ keeps the prime ideals that *contain* $\mathfrak{q}.$
+
+If we do both, then only the prime ideals between $\mathfrak{q}$ and $\mathfrak{p}$ are left.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theIdealsInBetweenStill.src} />
+  <img
+    src={theIdealsInBetween.src}
+    alt="Seven prime ideals of the plane in three rows: the ideal 0 at the bottom, three curves in the middle, and three points at the top. First everything below the point (1, 1) is golden, then everything above the parabola, and then only the parabola and the point"
+    width="720"
+    height="346"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Some prime ideals of $\mathbb{C}[x, y],$ and the two filters.*
+
+In the picture, $\mathfrak{p}$ is the point $(1, 1)$ and $\mathfrak{q}$ is the parabola. If we zoom in on the point, then we see the curves through it. If we divide by $y - x^2,$ then we see the points on the parabola. If we do both, then we see the parabola close to the point $(1, 1).$
+
+To prove this, we use a small lemma. It says that in both cases, an ideal of the new ring does not know anything that $A$ does not know.
+
+:::lemma{#lemma-ideals-of-quotients-and-localizations title="Ideals come from the old ring"}
+Let $\varphi \colon A \to B$ be the quotient map $A \to A/\mathfrak{a}$ or the localization map $A \to S^{-1}A.$ Let $\mathfrak{b}$ be an ideal of $B.$
+
+1. The ideal $\mathfrak{b}$ is generated by $\varphi(\varphi^{-1}(\mathfrak{b})).$
+2. For every $\mathfrak{q} \in \operatorname{Spec} B$ we have $\mathfrak{b} \subseteq \mathfrak{q}$ if and only if $\varphi^{-1}(\mathfrak{b}) \subseteq \varphi^{-1}(\mathfrak{q}).$
+:::
+
+:::proof
+1. All elements of $\varphi(\varphi^{-1}(\mathfrak{b}))$ lie in $\mathfrak{b}.$ For the other direction, let $b \in \mathfrak{b}.$ For a quotient, $b = \varphi(a)$ for some $a \in A,$ and then $a \in \varphi^{-1}(\mathfrak{b}).$ For a localization, $b = \frac{a}{s},$ and $\varphi(a) = \frac{a}{1} = \frac{s}{1} b$ lies in $\mathfrak{b}.$ So $a \in \varphi^{-1}(\mathfrak{b}),$ and $b = \frac{1}{s} \varphi(a).$
+
+2. $(\Rightarrow)$ This is clear.
+
+   $(\Leftarrow)$ Let $\varphi^{-1}(\mathfrak{b}) \subseteq \varphi^{-1}(\mathfrak{q}).$ Then $\varphi(\varphi^{-1}(\mathfrak{b})) \subseteq \mathfrak{q},$ and by 1. these elements generate $\mathfrak{b}.$ So $\mathfrak{b} \subseteq \mathfrak{q}.$
+:::
+
+:::proposition{#proposition-localize-and-divide title="Localizing and dividing"}
 Let $\mathfrak{q} \subseteq \mathfrak{p}$ be prime ideals of $A.$
 
-1. There is an isomorphism of rings
+1. It does not matter what we do first: there is an isomorphism
 
    $$
-   A_{\mathfrak{p}} / \mathfrak{q}A_{\mathfrak{p}} \xrightarrow{\ \sim\ } (A/\mathfrak{q})_{\mathfrak{p}/\mathfrak{q}}, \qquad \frac{a}{s} + \mathfrak{q}A_{\mathfrak{p}} \mapsto \frac{\bar a}{\bar s},
+   \begin{aligned}
+   A_{\mathfrak{p}} / \mathfrak{q}A_{\mathfrak{p}} &\to (A/\mathfrak{q})_{\mathfrak{p}/\mathfrak{q}}, \\
+   \overline{\Bigl( \frac{a}{s} \Bigr)} &\mapsto \frac{\bar{a}}{\bar{s}}.
+   \end{aligned}
    $$
 
-   so localizing and taking quotients commute.
-
-2. The points of $\operatorname{Spec} A_{\mathfrak{p}} / \mathfrak{q}A_{\mathfrak{p}}$ correspond to the prime ideals in
-
-   $$
-   \{ \mathfrak{r} \in \operatorname{Spec} A : \mathfrak{q} \subseteq \mathfrak{r} \subseteq \mathfrak{p} \}.
-   $$
-
+2. The points of this ring are the prime ideals $\mathfrak{r}$ of $A$ with $\mathfrak{q} \subseteq \mathfrak{r} \subseteq \mathfrak{p}.$
 :::
 
 :::proof
+1. If $s \notin \mathfrak{p},$ then $\bar{s} \notin \mathfrak{p}/\mathfrak{q}.$ So by [](#proposition-maps-from-a-localization) there is a homomorphism $A_{\mathfrak{p}} \to (A/\mathfrak{q})_{\mathfrak{p}/\mathfrak{q}},$ $\frac{a}{s} \mapsto \frac{\bar{a}}{\bar{s}}.$ It is surjective. The ring $A/\mathfrak{q}$ is an integral domain, and so $\frac{\bar{a}}{\bar{s}} = 0$ means $\bar{a} = 0,$ that is, $a \in \mathfrak{q}.$ So two fractions have the same image if and only if their difference lies in $\mathfrak{q}A_{\mathfrak{p}}.$ Hence we get an isomorphism from the quotient.
 
-1. Exercise. (Check that the map is well defined, using that $\bar s \notin \mathfrak{p}/\mathfrak{q}$ for $s \notin \mathfrak{p},$ and write down the inverse $\bar a / \bar s \mapsto a/s + \mathfrak{q}A_{\mathfrak{p}}.$)
-
-2. By the [correspondence theorem for quotients](post:schemes-2#proposition-correspondence-theorem-for-quotients), applied to the ring $A_{\mathfrak{p}}$ and its ideal $\mathfrak{q}A_{\mathfrak{p}},$ the points of $\operatorname{Spec} A_{\mathfrak{p}}/\mathfrak{q}A_{\mathfrak{p}}$ correspond to the prime ideals of $A_{\mathfrak{p}}$ that contain $\mathfrak{q}A_{\mathfrak{p}}.$ By [](#corollary-primes-of-localizations), the prime ideals of $A_{\mathfrak{p}}$ correspond to the prime ideals $\mathfrak{r} \subseteq \mathfrak{p}$ of $A.$ By 1. of [](#lemma-ideals-of-quotients-and-localizations), every prime of $A_{\mathfrak{p}}$ is of the form $\mathfrak{r}A_{\mathfrak{p}}$ with $\mathfrak{r} = \iota^{-1}(\mathfrak{r}A_{\mathfrak{p}}),$ and by [](#proposition-correspondence-theorem-for-localizations) also $\iota^{-1}(\mathfrak{q}A_{\mathfrak{p}}) = \mathfrak{q}.$ So a prime $\mathfrak{r}A_{\mathfrak{p}}$ contains $\mathfrak{q}A_{\mathfrak{p}}$ if and only if $\mathfrak{r} = \iota^{-1}(\mathfrak{r}A_{\mathfrak{p}}) \supseteq \iota^{-1}(\mathfrak{q}A_{\mathfrak{p}}) = \mathfrak{q},$ by 2. of the lemma.
-
+2. By the [correspondence theorem for quotients](post:schemes-2#proposition-correspondence-theorem-for-quotients), the points of $A_{\mathfrak{p}} / \mathfrak{q}A_{\mathfrak{p}}$ are the prime ideals of $A_{\mathfrak{p}}$ that contain $\mathfrak{q}A_{\mathfrak{p}}.$ They have the form $\mathfrak{r}A_{\mathfrak{p}}$ with $\mathfrak{r} \subseteq \mathfrak{p}.$ By [](#lemma-ideals-of-quotients-and-localizations), $\mathfrak{q}A_{\mathfrak{p}} \subseteq \mathfrak{r}A_{\mathfrak{p}}$ means $\mathfrak{q} \subseteq \mathfrak{r}.$
 :::
 
-For $\mathfrak{q} = \mathfrak{p}$ only a single prime ideal survives, and we recover the residue field.
+What happens if we take $\mathfrak{q} = \mathfrak{p}?$ Then only one single point is left, and we meet an old friend.
 
-:::corollary{#corollary-residue-field}
-
-Let $\mathfrak{p} \subset A$ be a prime ideal. Then $A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}}$ is a field, and
+:::corollary{#corollary-residue-field title="The residue field again"}
+For every prime ideal $\mathfrak{p}$ of $A$ we have
 
 $$
-A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}} \cong \operatorname{Frac} A/\mathfrak{p} = \kappa(\mathfrak{p}).
+A_{\mathfrak{p}} / \mathfrak{p}A_{\mathfrak{p}} \cong \operatorname{Frac}(A/\mathfrak{p}) = \kappa(\mathfrak{p}).
 $$
-
-In particular, $A_{\mathfrak{p}}$ is a local ring with maximal ideal $\mathfrak{p}A_{\mathfrak{p}}$ and residue field $\kappa(\mathfrak{p}).$
-
 :::
 
 :::proof
-
-By 1. of [](#proposition-localize-and-divide) with $\mathfrak{q} = \mathfrak{p}$ we have $A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}} \cong (A/\mathfrak{p})_{\mathfrak{p}/\mathfrak{p}}.$ Now $\mathfrak{p}/\mathfrak{p} = 0$ in the integral domain $A/\mathfrak{p},$ and the elements $\bar s$ with $s \notin \mathfrak{p}$ are exactly the nonzero elements of $A/\mathfrak{p}.$ Localizing an integral domain at all nonzero elements gives its field of fractions, so $(A/\mathfrak{p})_{\mathfrak{p}/\mathfrak{p}} = \operatorname{Frac} A/\mathfrak{p}.$
-
-For the last statement: by 1. of [](#lemma-ideals-of-quotients-and-localizations), every prime ideal of $A_{\mathfrak{p}}$ is of the form $\mathfrak{r}A_{\mathfrak{p}}$ with $\mathfrak{r} = \iota^{-1}(\mathfrak{r}A_{\mathfrak{p}}) \subseteq \mathfrak{p},$ hence contained in $\mathfrak{p}A_{\mathfrak{p}}.$ So $\mathfrak{p}A_{\mathfrak{p}}$ is the unique maximal ideal, and the quotient by it is $\kappa(\mathfrak{p})$ as just shown.
-
+We use [](#proposition-localize-and-divide) with $\mathfrak{q} = \mathfrak{p}.$ The ideal $\mathfrak{p}/\mathfrak{p}$ is the ideal $\langle 0 \rangle$ of the integral domain $A/\mathfrak{p}.$ So we localize at $\langle 0 \rangle,$ and this gives the field of fractions.
 :::
 
-:::example{title="A sphere and its equator"}
+So first we zoom in on the point $\mathfrak{p},$ and then we look only at the values at $\mathfrak{p}.$ What is left is the field in which the values live. In particular, also a fraction $\frac{a}{s} \in A_{\mathfrak{p}}$ has a value at $\mathfrak{p},$ namely $\frac{a(\mathfrak{p})}{s(\mathfrak{p})}.$
 
-Let $A = \mathbb{R}[x, y, z]$ and consider the ideals
+## The Fibre Over Every Point
+
+In [](post:schemes-2) we asked which points lie over a given point, and we could only answer this for maximal ideals. Now we can answer it for all of them. The idea is the same as with the two filters: a prime ideal lies over $\mathfrak{p}$ if it is not too large and not too small.
+
+:::proposition{#proposition-fibres title="Fibres"}
+Let $\varphi \colon A \to B$ be a homomorphism, and let $\mathfrak{p} \in \operatorname{Spec} A.$ Let $S = \varphi(A \setminus \mathfrak{p}),$ and let $\mathfrak{p}B$ be the ideal of $B$ that is generated by $\varphi(\mathfrak{p}).$ A prime ideal $\mathfrak{q}$ of $B$ lies over $\mathfrak{p}$ if and only if
 
 $$
-\mathfrak{q} := \langle x^2 + y^2 + z^2 - 1 \rangle, \qquad \mathfrak{p} := \langle x^2 + y^2 - 1, \ z \rangle.
+\mathfrak{p}B \subseteq \mathfrak{q} \quad \text{and} \quad \mathfrak{q} \cap S = \varnothing.
 $$
 
-So $\mathfrak{q}$ is cutting out the unit sphere, and $\mathfrak{p}$ is cutting out the equator circle $\{ x^2 + y^2 = 1, \ z = 0 \}.$ Both are prime ideals and $\mathfrak{q} \subseteq \mathfrak{p}.$
-
-Note the reversal: the circle is *smaller* than the sphere, but its ideal is *bigger*, because more functions vanish on a smaller set.
-
-We now apply both operations.
-
-- *Quotient by $\mathfrak{q}$: restrict to the sphere.* $\operatorname{Spec} A/\mathfrak{q}$ corresponds to $\mathbb{V}(\mathfrak{q}),$ the primes containing $\mathfrak{q}.$ These are the irreducible shapes *lying on* the sphere: the sphere $\mathfrak{q}$ itself, curves on it such as the circle $\mathfrak{p}$ or the meridian $\langle x, \ y^2 + z^2 - 1 \rangle,$ and points on it such as $\langle x - 1, y, z \rangle$ or the north pole $\langle x, y, z - 1 \rangle.$
-
-- *Localization at $\mathfrak{p}$: zoom in on the circle.* $\operatorname{Spec} A_{\mathfrak{p}}$ corresponds to the primes contained in $\mathfrak{p}.$ These are the irreducible shapes *containing* the whole circle: the circle $\mathfrak{p}$ itself, the sphere $\mathfrak{q},$ the plane $\langle z \rangle,$ the cylinder $\langle x^2 + y^2 - 1 \rangle,$ and $\langle 0 \rangle,$ which is all of $\mathbb{R}^3.$ The individual points of the circle are thrown away: the ideal $\langle x - 1, y, z \rangle$ of the point $(1, 0, 0)$ contains $\mathfrak{p}$ and is strictly bigger, so it is not contained in $\mathfrak{p}.$ In $A_{\mathfrak{p}}$ we may divide by every function which does not vanish identically on the circle, so we only see what happens near the circle as a whole.
-
-- *Both: the sphere near the circle.* $\operatorname{Spec} A_{\mathfrak{p}}/\mathfrak{q}A_{\mathfrak{p}}$ corresponds to the primes $\mathfrak{r}$ with $\mathfrak{q} \subseteq \mathfrak{r} \subseteq \mathfrak{p},$ the irreducible shapes between the circle and the sphere. There are only two of them, $\mathfrak{q}$ and $\mathfrak{p}.$ Indeed, chains of prime ideals in $\mathbb{R}[x, y, z]$ have length at most $3,$ and a prime $\mathfrak{r}$ with $\mathfrak{q} \subsetneq \mathfrak{r} \subsetneq \mathfrak{p}$ would give the chain
-
-  $$
-  \langle 0 \rangle \subsetneq \mathfrak{q} \subsetneq \mathfrak{r} \subsetneq \mathfrak{p} \subsetneq \langle x - 1, y, z \rangle
-  $$
-
-  of length $4.$ Geometrically: nothing irreducible fits strictly between a surface and a curve. So $\operatorname{Spec} A_{\mathfrak{p}}/\mathfrak{q}A_{\mathfrak{p}}$ has exactly two points, the sphere and the circle.
-
-- *The residue field: $\mathfrak{q} = \mathfrak{p}.$* Only the single point $\mathfrak{p}$ survives, and by [](#corollary-residue-field)
-
-  $$
-  \kappa(\mathfrak{p}) = A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}} \cong \operatorname{Frac} A/\mathfrak{p} \cong \operatorname{Frac} \mathbb{R}[x, y]/\langle x^2 + y^2 - 1 \rangle,
-  $$
-
-  the field of rational functions on the circle. The value $f(\mathfrak{p})$ of a function $f \in A$ is its restriction to the circle, viewed as a rational function there. For example $z(\mathfrak{p}) = 0$ and $(x^2 + y^2)(\mathfrak{p}) = 1,$ while $x(\mathfrak{p}) = \bar x$ is a nonconstant function on the circle. Unlike the value at a closed point such as $(1, 0, 0),$ which is a real number, the value at $\mathfrak{p}$ is a whole function.
-
-In short: *taking the quotient restricts to a shape, localizing zooms in on a shape*, and doing both at the same shape leaves only the functions on that shape, the residue field.
-
+So the fibre over $\mathfrak{p}$ consists of the points of the ring that we get from $B$ if we divide by $\mathfrak{p}B$ and allow denominators in $S.$
 :::
+
+:::proof
+We have $\mathfrak{p}B \subseteq \mathfrak{q}$ if and only if $\mathfrak{p} \subseteq \varphi^{-1}(\mathfrak{q}).$ And $\mathfrak{q} \cap S = \varnothing$ means that no element outside of $\mathfrak{p}$ goes to $\mathfrak{q},$ that is, $\varphi^{-1}(\mathfrak{q}) \subseteq \mathfrak{p}.$ So both conditions together say that $\varphi^{-1}(\mathfrak{q}) = \mathfrak{p}.$ The last statement follows from the two correspondence theorems.
+:::
+
+If $A$ is an integral domain and $\mathfrak{p} = \langle 0 \rangle$ is its generic point, then we do not divide by anything. We only allow all elements of $A$ except for $0$ as denominators. This is the *generic fibre*.
+
+:::examples{#examples-generic-fibres title="Generic fibres"}
+1. *The parabola over the line.* Let $\varphi \colon \mathbb{C}[y] \to \mathbb{C}[x]$ with $\varphi(y) = x^2.$ We allow all polynomials in $x^2$ as denominators. Then we can also divide by $x - a,$ because
+
+   $$
+   \frac{1}{x - a} = \frac{x + a}{x^2 - a^2}.
+   $$
+
+   So we get the field $\mathbb{C}(x)$ of all fractions. There is one point in the generic fibre. But its residue field $\mathbb{C}(x)$ is larger than the field $\mathbb{C}(y),$ and every element of it can be written as $g + hx$ with $g, h \in \mathbb{C}(y)$ and $y = x^2.$ So it has dimension $2.$ The other fibres have two points, and the generic fibre has one point of double size!
+
+2. *The plane over the line.* Let $\varphi \colon \mathbb{C}[x] \to \mathbb{C}[x, y]$ be the inclusion. We allow all polynomials in $x$ as denominators, and we get the ring $\mathbb{C}(x)[y].$ These are the polynomials in *one* variable $y$ over the field $\mathbb{C}(x).$ So the generic fibre is a line, just like all the other fibres. Its points are the whole plane and all irreducible curves that are not vertical lines.
+
+3. *The Gaussian integers.* For $\mathbb{Z} \to \mathbb{Z}[i],$ the generic fibre belongs to the field $\mathbb{Q}(i)$ of all $a + bi$ with $a, b \in \mathbb{Q}.$ It has one point.
+:::
+
+The second example shows what the generic fibre really is. The fibre over the point $a$ is the vertical line over $a,$ and we get it by putting $x = a.$ In the generic fibre we do not choose a value for $x.$ It is the line over the number $x$ *that we have not chosen*. This is the general member of a family, about which we spoke in [](post:schemes-0).
+
+## Outlook
+
+Now we know the points of a ring, we know how homomorphisms move them, and we have two ways to cut out smaller pieces. But until now, $\operatorname{Spec} A$ is only a set. We have said that a localization looks at the points "close to" $\mathfrak{p},$ and we don't know yet what this means. In [](post:schemes-4) we make it precise. The sets $\mathbb{V}(\mathfrak{a})$ become the closed sets of a *topology*, and the sets $\mathbb{D}(f)$ become its most important open sets. Then we can say which points are close to each other, and there will be some surprises.
+
+## Summary
+
+- The localization $S^{-1}A$ consists of fractions with denominators in the multiplicative set $S.$ Two fractions $\frac{a}{s}$ and $\frac{b}{t}$ are equal if $u(at - bs) = 0$ for some $u \in S.$
+- The points of $S^{-1}A$ are the prime ideals of $A$ that do not meet $S.$
+- In $A_f$ we may divide by $f.$ Its points are those of $\mathbb{D}(f),$ and we have $A_f \cong A[t]/\langle ft - 1 \rangle.$
+- In $A_{\mathfrak{p}}$ we may divide by everything that is not zero at $\mathfrak{p}.$ Its points are the prime ideals contained in $\mathfrak{p},$ that is, the shapes that go through the point.
+- The ring $A_{\mathfrak{p}}$ is local. Its maximal ideal is $\mathfrak{p}A_{\mathfrak{p}},$ and its residue field is $\kappa(\mathfrak{p}).$
+- Localizing keeps the prime ideals below $\mathfrak{p},$ and dividing keeps those above $\mathfrak{q}.$ If we do both, then those in between are left.
+- With both tools, we can calculate the fibre over every point, also over the generic point.
+
+## Exercises
+
+:::exercise
+Which of the numbers $\frac{3}{8}, \frac{7}{40}, \frac{1}{15}, \frac{12}{30}$ are in $\mathbb{Z}[\tfrac{1}{10}]?$ Which of them are in $\mathbb{Z}_{\langle 5 \rangle}?$ Find all units of $\mathbb{Z}[\tfrac{1}{10}].$
+:::
+
+:::exercise
+Find all points of the rings $\mathbb{Z}[\tfrac{1}{30}],$ $\mathbb{Z}_{\langle 7 \rangle},$ $\mathbb{C}[x]_{x(x - 1)}$ and $\mathbb{C}[x]_{\langle x - 1 \rangle}.$
+:::
+
+:::exercise
+Let $A = \mathbb{Z}/\langle 6 \rangle$ and $S = \{1, 2, 4\}.$ Show that $S^{-1}A \cong \mathbb{Z}/\langle 3 \rangle.$ Which elements of $A$ become $0?$ What does this mean for the two points of $A?$
+:::
+
+:::exercise
+Show that $S^{-1}A$ is the zero ring if and only if $0 \in S.$ Show that $A_f$ is the zero ring if and only if $f$ is nilpotent. What does this tell you about $\mathbb{D}(f)?$
+:::
+
+:::exercise
+Let $f, g \in A.$ Show that $(A_f)_g \cong A_{fg}.$ Why do we expect this, if we think of $\mathbb{D}(f),$ $\mathbb{D}(g)$ and $\mathbb{D}(fg)?$
+:::
+
+:::exercise
+Make a drawing of some irreducible curves in the plane, and mark the points of $\operatorname{Spec} \mathbb{C}[x, y]_{\mathfrak{p}}$ for $\mathfrak{p} = \langle x - 1, y \rangle.$ Do the same for the prime ideal $\mathfrak{p} = \langle y \rangle.$
+:::
+
+:::exercise
+Show that a ring $A \neq 0$ is local if and only if the elements that are not units form an ideal. (Hint: every element that is not a unit lies in some maximal ideal.)
+:::
+
+:::exercise
+Which of the rings $\mathbb{Z}/\langle 8 \rangle,$ $\mathbb{Z}/\langle 6 \rangle,$ $k[\varepsilon]/\langle \varepsilon^2 \rangle$ and $k[x]$ are local? Here $k$ is a field.
+:::
+
+:::exercise
+Find the generic fibre of the map that belongs to $\mathbb{C}[t] \to \mathbb{C}[x, y],$ $t \mapsto xy.$ Which points of the plane lie in it? Which curves do *not* lie in it, and where do they go?
+:::
+
+:::exercise
+Let $a \in A$ be an element such that $\frac{a}{1} = 0$ in $A_{\mathfrak{m}}$ for *every* maximal ideal $\mathfrak{m}.$ Show that $a = 0.$ So if a function is zero close to every point, then it is zero. (Hint: look at the ideal of all $u \in A$ with $ua = 0.$)
+:::
+
+## References
+
+- <span id="am69">[AM69]</span> M. F. Atiyah and I. G. Macdonald, *Introduction to Commutative Algebra*, Addison-Wesley, 1969.
+- <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).
