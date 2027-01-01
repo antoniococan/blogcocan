@@ -1,0 +1,519 @@
+---
+title: "Schemes - 17"
+subtitle: "Normal Schemes"
+author: "Antonio Cocan"
+pubDatetime: 2027-01-02T00:05:00+02:00
+modDatetime: 2027-01-02T00:05:00+02:00
+description: "At a sharp corner, a function is missing although it behaves perfectly well. We learn to recognize such functions, we find the golden ratio among them, and we meet the schemes on which nothing is missing."
+tags:
+  - mathematics
+  - algebraic-geometry
+featured: false
+draft: false
+---
+
+import theSlopeAtACorner from "./schemes-normal-figures/the-slope-at-a-corner-moving.svg";
+import theSlopeAtACornerStill from "./schemes-normal-figures/the-slope-at-a-corner.svg";
+import alwaysFlatAtZero from "./schemes-normal-figures/always-flat-at-zero-moving.svg";
+import alwaysFlatAtZeroStill from "./schemes-normal-figures/always-flat-at-zero.svg";
+import rootsThatStayAndRootsThatRun from "./schemes-normal-figures/roots-that-stay-and-roots-that-run-moving.svg";
+import rootsThatStayAndRootsThatRunStill from "./schemes-normal-figures/roots-that-stay-and-roots-that-run.svg";
+import eachPowerNeedsAFinerRuler from "./schemes-normal-figures/each-power-needs-a-finer-ruler-moving.svg";
+import eachPowerNeedsAFinerRulerStill from "./schemes-normal-figures/each-power-needs-a-finer-ruler.svg";
+import twiceThroughTheSamePoint from "./schemes-normal-figures/twice-through-the-same-point-moving.svg";
+import twiceThroughTheSamePointStill from "./schemes-normal-figures/twice-through-the-same-point.svg";
+import theSameHeightTwice from "./schemes-normal-figures/the-same-height-twice-moving.svg";
+import theSameHeightTwiceStill from "./schemes-normal-figures/the-same-height-twice.svg";
+import theGoldenRatioIsMissing from "./schemes-normal-figures/the-golden-ratio-is-missing-moving.svg";
+import theGoldenRatioIsMissingStill from "./schemes-normal-figures/the-golden-ratio-is-missing.svg";
+import aConeIsNormal from "./schemes-normal-figures/a-cone-is-normal-moving.svg";
+import aConeIsNormalStill from "./schemes-normal-figures/a-cone-is-normal.svg";
+import betterAndBetterSchemes from "./schemes-normal-figures/better-and-better-schemes-moving.svg";
+import betterAndBetterSchemesStill from "./schemes-normal-figures/better-and-better-schemes.svg";
+import theCurveOpens from "./schemes-normal-figures/the-curve-opens-moving.svg";
+import theCurveOpensStill from "./schemes-normal-figures/the-curve-opens.svg";
+
+## Introduction
+
+In [](post:schemes-reduced-and-integral) we have put all functions of an integral scheme into one field, the function field. Every function is a fraction. But which fractions are functions?
+
+The simple answer is: those that we can write with a denominator that is not zero. But sometimes this answer is strange. There are fractions that behave like a perfectly good function, and still they are missing. If this happens, then it is a sign that the scheme has a fault at this place, such as a sharp corner or a point where it crosses itself.
+
+A scheme on which nothing is missing is called *normal*. In this post we find out what this means exactly.
+
+- We find a missing function on a curve with a sharp corner.
+- We learn how to recognize such functions: they satisfy an equation that begins with $1.$
+- We define normal schemes, and we show that we can check this at the points.
+- We see missing functions also for numbers. One of them is the golden ratio.
+- We find a surface with a sharp tip that is normal nevertheless.
+
+This post goes with Section 5.4 of [[Vak25]](#vak25).
+
+## A Missing Function
+
+Let $k$ be a field. We look at the curve $y^2 = x^3.$ It has a sharp corner at the origin. Such a corner is called a *cusp*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theSlopeAtACornerStill.src} />
+  <img
+    src={theSlopeAtACorner.src}
+    alt="A curve with a sharp corner. A point moves along the curve, through the corner and back. A line goes from the corner to the point, and it turns without any jump"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The curve $y^2 = x^3$ and the slope $\frac{y}{x}.$*
+
+Let us draw a line from the corner to a point $(x, y)$ of the curve. Its slope is $\frac{y}{x}.$ If the point moves along the curve, then the slope changes slowly. It goes from positive numbers through $0$ to negative numbers, and it never jumps. Even at the corner there is a natural value, namely $0.$
+
+So the slope is a good function, isn't it? But at the origin, the denominator $x$ is zero. Perhaps we can write $\frac{y}{x}$ with another denominator? We will see that this is impossible.
+
+Let us call the slope $t.$ From $y = tx$ and $y^2 = x^3$ we get $t^2 x^2 = x^3,$ and so
+
+$$
+x = t^2 \quad \text{and} \quad y = t^3.
+$$
+
+So we can go through the whole curve with the variable $t.$ A function on the curve is a polynomial in $x$ and $y,$ and so it is a polynomial in $t^2$ and $t^3.$ With $2$ and $3$ we can get all exponents $2, 3, 4, 5, \ldots,$ but never $1.$
+
+:::proposition{#proposition-functions-on-the-cusp title="Functions on the cusp"}
+We have $k[x, y]/\langle y^2 - x^3 \rangle \cong k[t^2, t^3],$ with $x \mapsto t^2$ and $y \mapsto t^3.$ These are the polynomials in $t$ without a term $ct.$
+:::
+
+:::proof
+The homomorphism $k[x, y] \to k[t]$ with $x \mapsto t^2$ and $y \mapsto t^3$ sends $y^2 - x^3$ to $0.$ Modulo $y^2 - x^3,$ every polynomial can be written as $a(x) + b(x) y.$ It goes to $a(t^2) + b(t^2) t^3.$ In the first part all exponents are even, and in the second part all are odd. So the sum is zero only if $a = b = 0.$ Hence we get an isomorphism onto the image. The image consists of all polynomials whose exponents are sums of $2$'s and $3$'s, and these are all exponents except for $1.$
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={alwaysFlatAtZeroStill.src} />
+  <img
+    src={alwaysFlatAtZero.src}
+    alt="A graph that moves up and down. At the point 0 it always has a horizontal tangent"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The functions on the cusp, as functions of $t.$*
+
+What does it mean that there is no term $ct?$ It means that the graph is *flat* at $t = 0.$ So the sharp corner gives one condition for the functions, and the function $t$ itself does not satisfy it. It lies in the function field $k(t),$ and it behaves well, but it is not in the ring.
+
+## How To Recognize Them
+
+How can we see that a fraction *should* be a function, without drawing a picture? The slope $t$ satisfies the equation
+
+$$
+t^2 = x,
+$$
+
+and this tells us why it behaves so well: if $x$ comes close to $0,$ then $t^2$ comes close to $0,$ and so does $t.$ It can't run away.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={rootsThatStayAndRootsThatRunStill.src} />
+  <img
+    src={rootsThatStayAndRootsThatRun.src}
+    alt="Two pictures. On the left, two roots come closer and closer to zero and meet. On the right, one root goes up and leaves the picture"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The roots of $T^2 - x$ and of $xT - 1,$ when $x$ goes to $0.$*
+
+Compare this with the fraction $h = \frac{1}{x}$ on a line. It satisfies an equation, too, namely $xh = 1.$ But if $x$ comes close to $0,$ then $h$ becomes larger and larger.
+
+Where is the difference? In the first equation, the highest power $t^2$ has the coefficient $1.$ In the second equation, the coefficient is $x,$ and it becomes zero. Then the root can escape. So we should look for equations that *begin with* $1.$
+
+:::definition{#definition-integral-element title="Integral element"}
+Let $A$ be a ring that is contained in a field $L.$ An element $h \in L$ is called *integral* over $A$ if it satisfies an equation
+
+$$
+h^n + a_1 h^{n - 1} + \ldots + a_{n - 1} h + a_n = 0
+$$
+
+with $n \geq 1$ and $a_1, \ldots, a_n \in A.$
+:::
+
+(The word *integral* has two meanings now. An integral scheme has to do with integral domains, and an integral element has to do with such an equation. This is unfortunate, but everybody uses these words.)
+
+:::examples{#examples-integral-elements title="Integral or not?"}
+1. Every $h \in A$ is integral, because $h + a_1 = 0$ with $a_1 = -h$ is such an equation.
+2. $\sqrt{2}$ is integral over $\mathbb{Z},$ because $h^2 - 2 = 0.$
+3. The golden ratio $\varphi = \frac{1 + \sqrt{5}}{2}$ is integral over $\mathbb{Z},$ because $\varphi^2 - \varphi - 1 = 0.$ The denominator $2$ doesn't matter!
+4. $\frac{1}{2}$ is not integral over $\mathbb{Z}.$ It satisfies $2h - 1 = 0,$ but this does not begin with $1.$
+:::
+
+How can we be sure that there is no other equation for $\frac{1}{2}?$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={eachPowerNeedsAFinerRulerStill.src} />
+  <img
+    src={eachPowerNeedsAFinerRuler.src}
+    alt="Four rulers that appear one after the other. They show 1/2, 1/4, 1/8 and 1/16, and each ruler has twice as many marks as the one before"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The powers of $\frac{1}{2}.$*
+
+Look at the powers $\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \ldots$ Each of them has a larger denominator than all powers before. So if the last power comes with the coefficient $1,$ then the other terms can never cancel it. The same is true for every fraction that is not a whole number, and in many other rings.
+
+Recall that an integral domain is called a *unique factorization domain* if every element that is not zero and not a unit is a product of irreducible elements, in only one way up to order and units. Examples are $\mathbb{Z},$ $k[x_1, \ldots, x_n]$ and $\mathbb{Z}[x_1, \ldots, x_n].$
+
+:::proposition{#proposition-unique-factorization-and-integral-elements title="Nothing is missing if we can factor"}
+Let $A$ be a unique factorization domain, and let $h$ be an element of its field of fractions. If $h$ is integral over $A,$ then $h \in A.$
+:::
+
+:::proof
+We write $h = \frac{p}{q}$ such that no irreducible element divides both $p$ and $q.$ We multiply the equation of $h$ by $q^n$ and get
+
+$$
+p^n = -q \left( a_1 p^{n - 1} + \ldots + a_n q^{n - 1} \right).
+$$
+
+So every irreducible element that divides $q$ also divides $p^n,$ and so it divides $p.$ Hence there is no such element, and $q$ is a unit. So $h \in A.$
+:::
+
+Now we can also prove that the function $t$ on the cusp is missing in a strong sense: it is integral over $k[t^2, t^3],$ but it is not an element of it.
+
+## Normal Schemes
+
+:::definition{#definition-normal title="Normal"}
+1. An integral domain $A$ is called *normal* if every element of its field of fractions that is integral over $A$ is already in $A.$
+2. A scheme $X$ is called *normal* if all its local rings $\mathscr{O}_{X, x}$ are normal integral domains.
+:::
+
+Another name for a normal integral domain is *integrally closed*. By [](#proposition-unique-factorization-and-integral-elements), all unique factorization domains are normal.
+
+Here we check the property at each point. As always, we should ask what this means for an affine scheme. Do we get the same if we look at the whole ring?
+
+:::proposition{#proposition-normal-at-the-points title="Normal at the points"}
+Let $A$ be an integral domain. Then $A$ is normal if and only if $A_{\mathfrak{p}}$ is normal for every prime ideal $\mathfrak{p}.$ So $\operatorname{Spec} A$ is a normal scheme if and only if $A$ is a normal ring.
+:::
+
+:::proof
+All these rings lie in the field of fractions $K$ of $A.$
+
+$(\Rightarrow)$ Let $h \in K$ be integral over $A_{\mathfrak{p}}.$ Its equation has finitely many coefficients. So we can write them with one denominator $s \notin \mathfrak{p}$ as $\frac{a_1}{s}, \ldots, \frac{a_n}{s}.$ We multiply the equation by $s^n$ and get
+
+$$
+\begin{aligned}
+(sh)^n &+ a_1 (sh)^{n - 1} + s a_2 (sh)^{n - 2} \\
+&+ \ldots + s^{n - 1} a_n = 0.
+\end{aligned}
+$$
+
+So $sh$ is integral over $A.$ Since $A$ is normal, $sh \in A,$ and so $h = \frac{sh}{s} \in A_{\mathfrak{p}}.$
+
+$(\Leftarrow)$ Let $h \in K$ be integral over $A.$ Then it is integral over every $A_{\mathfrak{p}},$ and so it lies in every $A_{\mathfrak{p}}.$ By [](post:schemes-reduced-and-integral#theorem-functions-in-the-function-field), the elements that lie in all local rings are the functions on $\operatorname{Spec} A.$ So $h \in A.$
+:::
+
+So lines, planes, $\mathbb{P}^n_k,$ $\operatorname{Spec} \mathbb{Z}$ and the arithmetic plane are normal. Also the line with two origins is normal, because its local rings are those of a line.
+
+And we can ask *where* a scheme fails. Let $A = k[t^2, t^3]$ be the ring of the cusp. If we remove the corner, then we can divide by $x = t^2,$ and then $t = \frac{t^3}{t^2}$ is there. So $A_x = k[t]_{t^2},$ and this is a localization of $k[t].$ So the cusp is normal at every point, except for the corner. This is the only place where a function is missing.
+
+Normal schemes have no nilpotent functions, and no two components can meet.
+
+:::corollary{#corollary-normal-and-integral title="Normal schemes are almost integral"}
+A normal scheme is reduced. If a normal scheme is Noetherian, connected and not empty, then it is integral.
+:::
+
+:::proof
+The local rings are integral domains. So the first statement is [](post:schemes-reduced-and-integral#proposition-reduced-at-the-points), and the second one is [](post:schemes-reduced-and-integral#proposition-integral-at-the-points).
+:::
+
+## A Curve That Crosses Itself
+
+Let $k$ be a field in which $2 \neq 0,$ and let us look at the curve $y^2 = x^2 (x + 1).$ It is called a *node*. We know from [](post:schemes-9) that it is irreducible, although it crosses itself.
+
+Again, let $t = \frac{y}{x}.$ From the equation we get $t^2 = x + 1,$ and so
+
+$$
+x = t^2 - 1 \quad \text{and} \quad y = t (t^2 - 1).
+$$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twiceThroughTheSamePointStill.src} />
+  <img
+    src={twiceThroughTheSamePoint.src}
+    alt="A curve with a loop that crosses itself. A point runs through it, and at the same time another point moves on a line below. At the crossing, the point on the line is at -1 and at 1"
+    width="720"
+    height="382"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. We run through the curve $y^2 = x^2(x + 1).$*
+
+If we run through the curve with the time $t,$ then we come to the crossing *two times*: at $t = -1$ and at $t = 1.$ So what is the value of the function $t$ at the crossing? It should be $-1$ and $1$ at the same time! Since this is impossible, the function is missing.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theSameHeightTwiceStill.src} />
+  <img
+    src={theSameHeightTwice.src}
+    alt="A graph that moves up and down. At -1 and at 1 it always has the same height"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The functions on the node, as functions of $t.$*
+
+In fact, the functions on the node are exactly the polynomials $f(t)$ with $f(-1) = f(1).$ So we have again one condition. For the cusp, it was about a slope, and here it is about two values. We can think of the node as a line on which two points have been glued together.
+
+But $t$ satisfies $t^2 - (x + 1) = 0,$ and so it is integral. So the node is not normal at the crossing.
+
+| Curve | The missing function | Its equation | The condition |
+|---|---|---|---|
+| cusp $y^2 = x^3$ | $t = \frac{y}{x}$ | $t^2 - x = 0$ | $f'(0) = 0$ |
+| node $y^2 = x^2(x + 1)$ | $t = \frac{y}{x}$ | $t^2 - (x + 1) = 0$ | $f(-1) = f(1)$ |
+
+Both curves have the form $y^2 = x^2 \cdot g(x).$ Because of the square $x^2,$ we can divide by it and get $\left( \frac{y}{x} \right)^2 = g(x).$ So the square is to blame. Is a curve $y^2 = f(x)$ always normal if there is no square in $f?$ To answer this, we need a little more about integral elements.
+
+## Calculating With Integral Elements
+
+If $g$ and $h$ are integral, is $g + h$ integral, too? For example, $\sqrt{2} + \sqrt{3}$ should be integral over $\mathbb{Z}.$ But it is not so easy to guess its equation. Here is a very useful test, for which we don't need to find the equation. We only need linear algebra.
+
+:::lemma{#lemma-test-for-integral-elements title="A test for integral elements"}
+Let $A$ be a ring in a field $L,$ and let $h \in L.$ Then $h$ is integral over $A$ if and only if there are finitely many elements $m_1, \ldots, m_n \in L,$ not all zero, such that every product $h m_i$ has the form
+
+$$
+h m_i = a_{i 1} m_1 + \ldots + a_{i n} m_n
+$$
+
+with $a_{i j} \in A.$
+:::
+
+:::proof
+$(\Rightarrow)$ We take $1, h, h^2, \ldots, h^{n - 1}.$ If we multiply one of them by $h,$ then we get the next one. Only for the last one we get $h^n,$ and by the equation of $h$ this is $-a_1 h^{n - 1} - \ldots - a_n.$
+
+$(\Leftarrow)$ Let $M$ be the matrix with the entries $a_{i j},$ let $E$ be the identity matrix, and let $m$ be the column with the entries $m_1, \ldots, m_n.$ The equations say that $(hE - M) m = 0.$ Since $m \neq 0$ and $L$ is a field, $\det(hE - M) = 0.$ If we write out this determinant, then we get $h^n$ plus smaller powers of $h$ with coefficients in $A.$ This is the equation that we need.
+:::
+
+:::corollary{#corollary-integral-elements-form-a-ring title="Integral elements form a ring"}
+Let $A$ be a ring in a field $L.$
+
+1. If $g, h \in L$ are integral over $A,$ then so are $g + h,$ $g - h$ and $gh.$
+2. Let $B \subseteq L$ be the ring of all polynomials in $g_1, \ldots, g_r$ with coefficients in $A,$ and let all $g_i$ be integral over $A.$ If $h$ is integral over $B,$ then $h$ is integral over $A.$
+:::
+
+:::proof
+1. Let $g$ have an equation of degree $r$ and $h$ one of degree $s.$ We take all products $g^i h^j$ with $0 \leq i < r$ and $0 \leq j < s.$ If we multiply one of them by $g$ or by $h,$ then we get a sum of such products with coefficients in $A,$ as in the proof of the lemma. So this is also true for $g + h,$ $g - h$ and $gh.$ One of the products is $1,$ and so we can use [](#lemma-test-for-integral-elements).
+
+2. Let $h$ have an equation of degree $s$ over $B.$ We take all products $g_1^{i_1} \cdots g_r^{i_r} h^j,$ where every exponent is smaller than the degree of the equation of the element. If we multiply one of them by $h,$ then we get products of this kind with coefficients in $B.$ But the elements of $B$ are polynomials in the $g_i,$ and high powers of $g_i$ can be replaced by smaller ones. So we get a sum of our products with coefficients in $A.$ Again we use [](#lemma-test-for-integral-elements).
+:::
+
+## Square Roots
+
+Now we can answer our question, for curves, surfaces and numbers at the same time.
+
+:::theorem{#theorem-square-roots title="When is a ring with a square root normal?"}
+1. Let $k$ be a field in which $2 \neq 0,$ and let $f \in k[x_1, \ldots, x_n]$ be a polynomial that is not constant and that no irreducible polynomial divides twice. Then $k[x_1, \ldots, x_n, z]/\langle z^2 - f \rangle$ is a normal integral domain.
+2. Let $d \neq 0, 1$ be a whole number that no prime number divides twice. Then $\mathbb{Z}[\sqrt{d}]$ is normal if and only if $d$ does *not* have the remainder $1$ modulo $4.$
+:::
+
+:::proof
+Let $R$ be $k[x_1, \ldots, x_n]$ or $\mathbb{Z},$ with the field of fractions $F,$ and let $f = d$ in the second case. Since no irreducible element divides $f$ twice, and $f$ is not constant or $d \neq 0, 1,$ the element $f$ has no square root in $F.$ So $L = F(\sqrt{f})$ is a field, and each of its elements is $a + b \sqrt{f}$ with exactly one choice of $a, b \in F.$ Our ring $A$ consists of the elements with $a, b \in R.$ (In 1., every polynomial in $z$ has the form $a + bz$ modulo $z^2 - f.$) So $A$ is an integral domain with the field of fractions $L.$
+
+Let $h = a + b \sqrt{f} \in L$ be integral over $A.$ Since $\sqrt{f}$ is integral over $R,$ also $h$ is integral over $R$ by [](#corollary-integral-elements-form-a-ring). Let $h' = a - b \sqrt{f}.$ If we replace $\sqrt{f}$ by $-\sqrt{f},$ then all calculations stay correct, and so $h'$ satisfies the same equation as $h.$ Hence also
+
+$$
+\begin{aligned}
+h + h' &= 2a \quad \text{and} \\
+h h' &= a^2 - b^2 f
+\end{aligned}
+$$
+
+are integral over $R.$ They lie in $F,$ and $R$ is a unique factorization domain. So by [](#proposition-unique-factorization-and-integral-elements), both lie in $R.$
+
+1. Since $2 \neq 0$ in $k,$ we have $a \in R,$ and then $b^2 f \in R.$ Let $b = \frac{p}{q}$ without a common factor. Then $q^2$ divides $p^2 f,$ and so it divides $f.$ Since no irreducible polynomial divides $f$ twice, $q$ is constant. So $b \in R$ and $h \in A.$
+
+2. Let $m = 2a \in \mathbb{Z}.$ We multiply $a^2 - b^2 d \in \mathbb{Z}$ by $4$ and see that $(2b)^2 d$ is a whole number. As in 1., $n = 2b$ is a whole number, and $m^2 - n^2 d$ is divisible by $4.$ The square of an even number has the remainder $0$ modulo $4,$ and the square of an odd number has the remainder $1.$
+
+   If $n$ is even, then $m^2$ is divisible by $4,$ so $m$ is even, and $h \in A.$ If $n$ is odd, then $m^2$ and $d$ have the same remainder modulo $4.$ This is $0$ or $1,$ and it is not $0,$ because $2$ does not divide $d$ twice. So $d$ has the remainder $1.$ This shows: if $d$ does not have the remainder $1,$ then $\mathbb{Z}[\sqrt{d}]$ is normal.
+
+   Conversely, let $d$ have the remainder $1.$ Then $h = \frac{1 + \sqrt{d}}{2}$ satisfies $h^2 - h + \frac{1 - d}{4} = 0$ with a whole number $\frac{1 - d}{4}.$ So $h$ is integral, but it is not in $\mathbb{Z}[\sqrt{d}].$
+:::
+
+So the curve $y^2 = x^3 - x$ is normal, because $x^3 - x = x(x - 1)(x + 1).$ And $\mathbb{Z}[i]$ and $\mathbb{Z}[\sqrt{-5}]$ are normal. But $\mathbb{Z}[\sqrt{5}]$ is not.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theGoldenRatioIsMissingStill.src} />
+  <img
+    src={theGoldenRatioIsMissing.src}
+    alt="A lattice of green points. Then golden points appear in the middle of each box, and one of them has a ring around it"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The numbers $a + b \sqrt{5}$ with whole numbers $a$ and $b,$ and the missing numbers.*
+
+The numbers $a + b \sqrt{5}$ form a lattice. Its points look complete, but in the middle of each box there is a number that should be there as well. One of them is the golden ratio! So $\operatorname{Spec} \mathbb{Z}[\sqrt{5}]$ is like a curve with a fault. It lies over the prime number $2,$ because $2$ is the denominator of the missing numbers.
+
+Here number theory and geometry speak about the same thing again. In number theory, one always begins by adding all missing numbers. In geometry, one repairs a curve by adding all missing functions.
+
+## A Tip That Is Normal
+
+Does *normal* mean that there are no sharp places at all? Let us test this with a surface.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aConeIsNormalStill.src} />
+  <img
+    src={aConeIsNormal.src}
+    alt="A double cone that is made of lines and turns around its axis. All lines go through the tip in the middle"
+    width="720"
+    height="336"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The cone $z^2 = xy.$*
+
+The *cone* $z^2 = xy$ has a sharp tip at the origin. But $f = xy$ has no square in it. So by [](#theorem-square-roots), the cone is normal (if $2 \neq 0$ in $k$). There is a sharp tip, but no function is missing.
+
+So normal does not mean *smooth*. For curves over $\mathbb{C},$ both are the same, and this is why normal curves are so nice. For surfaces, normal schemes may have some sharp points, but not too many: a whole line of corners is not possible. Later we will be able to say this precisely.
+
+## One Step Better
+
+We have seen that unique factorization is even better than normal. So let us give it a name, too.
+
+:::definition{#definition-factorial title="Factorial"}
+A scheme is called *factorial* if all its local rings are unique factorization domains.
+:::
+
+If $A$ is a unique factorization domain, then so are all its local rings, because in $A_{\mathfrak{p}}$ some irreducible elements become units, and the others stay irreducible. So lines, planes, $\mathbb{P}^n_k,$ $\operatorname{Spec} \mathbb{Z}$ and $\operatorname{Spec} \mathbb{Z}[x]$ are factorial. By [](#proposition-unique-factorization-and-integral-elements), every factorial scheme is normal.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={betterAndBetterSchemesStill.src} />
+  <img
+    src={betterAndBetterSchemes.src}
+    alt="Four ovals inside of each other with the names reduced, locally a domain, normal and factorial. One after the other becomes golden, with an example for each"
+    width="720"
+    height="354"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Four properties that can be checked at the points.*
+
+:::examples{#examples-factorial title="Factorial or not?"}
+1. **The cone is normal, but not factorial.** Let $A$ be the local ring of the cone $z^2 = xy$ at the tip, with the maximal ideal $\mathfrak{m} = \langle x, y, z \rangle.$ Here $z \cdot z = x \cdot y.$ The elements $x,$ $y$ and $z$ are irreducible: a product of two elements of $\mathfrak{m}$ has no linear terms, and the equation $z^2 = xy$ has no linear terms either. For the same reason, $z$ is not a unit times $x$ or $y.$ So there are two really different factorizations of the same element.
+2. **The ring does not have to be a unique factorization domain.** In $\mathbb{Z}[\sqrt{-5}]$ we have $6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5}).$ So this ring is not a unique factorization domain. But the scheme $\operatorname{Spec} \mathbb{Z}[\sqrt{-5}]$ is factorial! We have seen in [](post:schemes-affine-pieces#example-one-generator-can-fail) that it is covered by two pieces in which every ideal has one generator, and such rings are unique factorization domains. So at each point everything is fine, and the problem can only be seen if we look at the whole scheme.
+:::
+
+So *normal* and *reduced* can be checked at the points, and for the whole ring we get the same answer. For unique factorization, this is not true. The difference between the points and the whole is measured by something that is called the *class group*. This is one of the most important ideas that number theory and geometry have in common.
+
+## Filling In What Is Missing
+
+If functions are missing, why don't we just add them? Let $A$ be an integral domain with the field of fractions $K,$ and let $\widetilde{A}$ be the set of *all* elements of $K$ that are integral over $A.$ By [](#corollary-integral-elements-form-a-ring), this is a ring, and it is normal. What happens to the space if we go from $\operatorname{Spec} A$ to $\operatorname{Spec} \widetilde{A}?$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theCurveOpensStill.src} />
+  <img
+    src={theCurveOpens.src}
+    alt="A curve with a loop opens until it is a straight line. The crossing becomes two different points"
+    width="720"
+    height="336"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The normalization of the node.*
+
+For the node, we get $\widetilde{A} = k[t],$ and so $\operatorname{Spec} \widetilde{A}$ is a line. The curve opens, and the two points that were glued together at the crossing come apart. For the cusp, we also get a line, and the corner becomes smooth. This is called the *normalization*. It is the first and simplest way to repair a scheme, and there will be a whole post about it.
+
+## Our Collection
+
+| Scheme | Reduced | Integral | Normal | Factorial |
+|---|---|---|---|---|
+| line, plane, $\mathbb{P}^n_k,$ $\operatorname{Spec} \mathbb{Z}$ | yes | yes | yes | yes |
+| the line with two origins | yes | yes | yes | yes |
+| $\operatorname{Spec} \mathbb{Z}[\sqrt{-5}]$ | yes | yes | yes | yes |
+| the cone $z^2 = xy$ | yes | yes | yes | **no** |
+| the cusp $y^2 = x^3$ | yes | yes | **no** | **no** |
+| the node $y^2 = x^2 (x + 1)$ | yes | yes | **no** | **no** |
+| $\operatorname{Spec} \mathbb{Z}[\sqrt{5}]$ | yes | yes | **no** | **no** |
+| the cross $xy = 0$ | yes | **no** | **no** | **no** |
+| two single points | yes | **no** | yes | yes |
+| the double point | **no** | **no** | **no** | **no** |
+
+## Outlook
+
+We have said "curve" and "surface" all the time, but we have never defined what this means for a scheme. How many dimensions does $\operatorname{Spec} \mathbb{Z}$ have? And why do we call $\operatorname{Spec} \mathbb{Z}[x]$ a plane? In the next step we define the *dimension* of a scheme. The family tree of the points will give us the answer, and with its help we will understand better what makes normal schemes so good.
+
+## Summary
+
+- On the cusp $y^2 = x^3,$ the function $t = \frac{y}{x}$ behaves well, but it is missing. The same happens on the node.
+- An element is *integral* over $A$ if it satisfies an equation with coefficients in $A$ that begins with $1.$ Then it can't run away.
+- The integral elements form a ring.
+- An integral domain is *normal* if no integral fraction is missing. A scheme is *normal* if this is true for all its local rings.
+- For $\operatorname{Spec} A$ with an integral domain $A,$ it is the same to ask it for $A$ or for all local rings.
+- If we take the square root of a polynomial without a square factor, then we get a normal ring (if $2 \neq 0$).
+- A scheme is *factorial* if its local rings are unique factorization domains. Factorial schemes are normal, and the cone $z^2 = xy$ shows that the converse is wrong.
+- If we add all missing functions, then we get the *normalization*.
+
+## Exercises
+
+:::exercise
+Which of these numbers are integral over $\mathbb{Z}?$ Find an equation, or show that there is none.
+
+$$
+\sqrt{7}, \;\; \tfrac{\sqrt{7}}{2}, \;\; \tfrac{1 + \sqrt{13}}{2}, \;\; \sqrt{2} + \sqrt{3}, \;\; \tfrac{1}{\sqrt{2}}
+$$
+:::
+
+:::exercise
+Let $2 \neq 0$ in $k,$ and let $A$ be the ring of the node. Show that the image of $A$ in $k[t]$ consists of all polynomials $f$ with $f(-1) = f(1).$ (Hint: $f - f(1)$ is divisible by $t^2 - 1.$)
+:::
+
+:::exercise
+Show that the node is normal at every point except for the crossing. What is the ring $A_x?$
+:::
+
+:::exercise
+Which of these curves are normal? If a curve is not normal, then find a missing function.
+
+1. $y^2 = x^4 - 1$ over $\mathbb{C}$
+2. $y^2 = x^5$ over $\mathbb{C}$
+3. $y^2 = x^3 + x^2 - x - 1$ over $\mathbb{C}$
+4. $y^3 = x^4$ over $\mathbb{C}$
+:::
+
+:::exercise
+Over $\mathbb{C},$ the surface $z^2 = x^2 y$ is called *Whitney's umbrella*. Show that it is not normal, and find a missing function. At which points is it missing?
+:::
+
+:::exercise
+Use the test with the determinant to find an equation for $\sqrt{2} + \sqrt{3}$ over $\mathbb{Z}.$ (Hint: take $1, \sqrt{2}, \sqrt{3}, \sqrt{6}.$)
+:::
+
+:::exercise
+Let $A$ be a normal integral domain, let $K$ be its field of fractions, and let $h \in K.$ Show that $h \in A$ if $h^n \in A$ for some $n \geq 1.$ Then calculate $\varphi^3$ for the golden ratio $\varphi,$ and see what happens in $\mathbb{Z}[\sqrt{5}].$
+:::
+
+:::exercise
+Show that an integral domain $A$ is normal if $\langle f_1, \ldots, f_n \rangle = A$ and all $A_{f_i}$ are normal. So "normal integral domain" goes up from a cover if we already know that $A$ is an integral domain. Why do we need this?
+:::
+
+:::exercise
+Let $A$ be a ring in a field $L$ such that every element of $L$ is integral over $A.$ Show that $A$ is a field. (Hint: for $a \in A$ with $a \neq 0,$ look at an equation of $\frac{1}{a}.$)
+:::
+
+:::exercise
+Let $A$ be the ring of all polynomials in $k[x, y]$ that have no term $cx,$ that is, $A = k[x^2, x^3, y, xy].$ Show that it is not normal, and that $x$ is missing only at a single point. Compare this with the plane without the origin.
+:::
+
+## References
+
+- <span id="eis95">[Eis95]</span> D. Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*, Graduate Texts in Mathematics 150, Springer, 1995.
+- <span id="gw20">[GW20]</span> U. Görtz and T. Wedhorn, *Algebraic Geometry I: Schemes*, 2nd ed., Springer Spektrum, 2020.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).
