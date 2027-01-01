@@ -78,7 +78,7 @@ An element $f \in A$ lies in every prime ideal of $A$ if and only if $f$ is nilp
 
 :::proof
 
-$(\Rightarrow)$ We prove the contrapositive. So assume that $f$ is not nilpotent. We look at the ring $A_f = A[y] / \langle fy - 1 \rangle,$ in which $f$ has an inverse. This ring is the localization of $A$ at the powers of $f,$ and an element of $A$ becomes $0$ in it only if it is killed by a power of $f.$ Since $1 \cdot f^m \neq 0$ for all $m,$ we have $1 \neq 0$ in $A_f.$ By [Krull's Lemma](post:motivating-schemes-2#theorem-krulls-lemma), $A_f$ has a maximal ideal $\mathfrak{m},$ and so there is a homomorphism $\chi \colon A \to A_f \to A_f / \mathfrak{m}$ into a field. The element $\chi(f)$ has an inverse, and so it is not $0.$ So $\ker \chi$ is a prime ideal that does not contain $f.$
+$(\Rightarrow)$ We prove the contrapositive. So assume that $f$ is not nilpotent. We look at the ring $A_f = A[y] / \langle fy - 1 \rangle,$ in which $f$ has an inverse. This ring is the localization of $A$ at the powers of $f,$ and an element of $A$ becomes $0$ in it only if it is killed by a power of $f.$ Since $1 \cdot f^m \neq 0$ for all $m,$ we have $1 \neq 0$ in $A_f.$ By [Krull's lemma](post:motivating-schemes-2#theorem-krulls-lemma), $A_f$ has a maximal ideal $\mathfrak{m},$ and so there is a homomorphism $\chi \colon A \to A_f \to A_f / \mathfrak{m}$ into a field. The element $\chi(f)$ has an inverse, and so it is not $0.$ So $\ker \chi$ is a prime ideal that does not contain $f.$
 
 $(\Leftarrow)$ Let $f^m = 0,$ and let $\mathfrak{p}$ be a prime ideal. Then $f^m \in \mathfrak{p},$ and so $f \in \mathfrak{p}.$
 :::
@@ -109,7 +109,7 @@ Look at the proofs in [](post:motivating-schemes-3), up to [](post:motivating-sc
 
 :::
 
-What do such solutions look like? In [](post:motivating-schemes-3) we saw that a solution in a ring can be several points at once, as in $\mathbb{Z}/6,$ or a whole family of points, such as $(t, t^2)$ in $\mathbb{Q}[t].$ It can also be a *more precise* version of a single point. The equation $x^2 + 1 = 0$ has the solution $2$ modulo $5.$ In the ring $\mathbb{Z} / 25$ it has the solution $7,$ because $7^2 + 1 = 50.$ And $7$ is again $2$ modulo $5.$ So we have found the solution $2$ with one more digit. The next digit gives $57$ modulo $125,$ because $57^2 + 1 = 3250 = 26 \cdot 125.$
+What do such solutions look like? In [](post:motivating-schemes-3) we saw that a solution in a ring can be several points at once, as in $\mathbb{Z}/\langle 6 \rangle,$ or a whole family of points, such as $(t, t^2)$ in $\mathbb{Q}[t].$ It can also be a *more precise* version of a single point. The equation $x^2 + 1 = 0$ has the solution $2$ modulo $5.$ In the ring $\mathbb{Z}/\langle 25 \rangle$ it has the solution $7,$ because $7^2 + 1 = 50.$ And $7$ is again $2$ modulo $5.$ So we have found the solution $2$ with one more digit. The next digit gives $57$ modulo $125,$ because $57^2 + 1 = 3250 = 26 \cdot 125.$
 
 This looks like a decimal expansion: a point, and then a small correction. The same thing exists in geometry.
 
@@ -201,7 +201,7 @@ $$
 
 for all homomorphisms $\chi \colon A' \to B$ and $\psi \colon B \to C.$ For example, a formula with polynomials always gives a natural family.
 
-:::theorem{#theorem-yoneda title="Yoneda's Lemma for rings"}
+:::theorem{#theorem-yoneda title="Yoneda's lemma for rings"}
 
 Let $\eta$ be a natural family as above.
 
@@ -314,7 +314,18 @@ Let us look back at the four wishes from the beginning.
 
 We never wanted to generalize for its own sake. We only asked what a solution of a system of polynomial equations is, and we did not accept any answer that fails for $\mathbb{Q},$ for $\mathbb{Z},$ for a tangent line or for a family.
 
+## Outlook
+
 The series *Schemes* now builds what we have found, step by step. First we study the set $\operatorname{Spec} A$ in [](post:schemes-1) and its maps in [](post:schemes-2) and [](post:schemes-3). In [](post:schemes-4) it becomes a topological space, in [](post:schemes-structure-sheaf) it gets its functions, in [](post:schemes-6) we look at the result as a whole, and in [](post:schemes-7) the pieces are glued to schemes.
+
+## Summary
+
+- The set $\operatorname{Spec} A$ forgets multiplicities. A function is zero at every point if and only if it is nilpotent.
+- Solutions in rings remember them. A solution in the dual numbers $k[\varepsilon]$ is a point together with a tangent vector.
+- The solutions in all rings together know the whole ring $A.$
+- So the geometric object is the space $\operatorname{Spec} A$ together with the ring $A,$ whose elements are the functions.
+- Some spaces, such as the projective line, are glued from several pieces. This is why we need a ring of functions on every open part.
+- A *scheme* is a space with functions that looks like $\operatorname{Spec} A$ around every point.
 
 ## Exercises
 
@@ -326,7 +337,7 @@ Find all solutions of $x^2 = x$ in $k[\varepsilon].$ Why do the points $0$ and $
 
 :::exercise
 
-Find all solutions of $x^2 = 0$ in $\mathbb{Z} / 8$ and of $x^2 = -1$ in $\mathbb{Z} / 4$ and $\mathbb{Z} / 125.$
+Find all solutions of $x^2 = 0$ in $\mathbb{Z}/\langle 8 \rangle$ and of $x^2 = -1$ in $\mathbb{Z}/\langle 4 \rangle$ and $\mathbb{Z}/\langle 125 \rangle.$
 
 :::
 
@@ -356,7 +367,7 @@ Solutions of the equation $xy = 1$ in a ring $B$ correspond to the units of $B.$
 
 :::exercise
 
-Show that $n$ is nilpotent in $\mathbb{Z} / m$ if and only if every prime factor of $m$ divides $n,$ once with the definition and once with [](#proposition-nilpotent-functions).
+Show that $n$ is nilpotent in $\mathbb{Z}/\langle m \rangle$ if and only if every prime factor of $m$ divides $n,$ once with the definition and once with [](#proposition-nilpotent-functions).
 
 :::
 
@@ -366,4 +377,4 @@ Show that $n$ is nilpotent in $\mathbb{Z} / m$ if and only if every prime factor
 - <span id="gw20">[GW20]</span> U. Görtz and T. Wedhorn, *Algebraic Geometry I: Schemes*, 2nd edition, Springer Spektrum, 2020.
 - <span id="har77">[Har77]</span> R. Hartshorne, *Algebraic Geometry*, Graduate Texts in Mathematics 52, Springer, 1977.
 - <span id="rei95">[Rei95]</span> M. Reid, *Undergraduate Commutative Algebra*, London Mathematical Society Student Texts 29, Cambridge University Press, 1995.
-- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).
