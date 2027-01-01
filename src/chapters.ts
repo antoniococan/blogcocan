@@ -109,8 +109,12 @@ export const chapters: Record<string, Chapter[]> = {
     },
     {
       title: "Many Rings",
-      description: "We glue affine schemes together and get schemes.",
+      description: "We glue affine schemes together and look at what we get.",
       from: "schemes-7",
+    },
+    {
+      title: "Maps",
+      description: "How do we get from one scheme to another?",
     },
     {
       title: "Families",
@@ -121,6 +125,29 @@ export const chapters: Record<string, Chapter[]> = {
       title: "The Whole Way Again",
       description: "All definitions on one page.",
       from: "schemes-short-version",
+    },
+  ],
+
+  "mathematics/sheaves-and-cohomology": [
+    {
+      title: "Sheaves Of Modules",
+      description: "What lives on a scheme, besides functions?",
+    },
+    {
+      title: "Smoothness",
+      description: "Where does a scheme have corners?",
+    },
+    {
+      title: "Line Bundles And Divisors",
+      description: "How do we get into projective space?",
+    },
+    {
+      title: "Cohomology",
+      description: "Why can we not always glue?",
+    },
+    {
+      title: "Curves",
+      description: "What can we do with all of this?",
     },
   ],
 
