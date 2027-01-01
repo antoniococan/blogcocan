@@ -1,0 +1,528 @@
+---
+title: "Schemes - 20"
+subtitle: "Points With Values"
+author: "Antonio Cocan"
+pubDatetime: 2027-01-02T01:45:00+02:00
+modDatetime: 2027-01-02T01:45:00+02:00
+description: "The solutions of equations come back: a solution is a morphism. We look at real points, rational points and points modulo 7, we find directions and shadows, and we see that a scheme is known completely by its points with values."
+tags:
+  - mathematics
+  - algebraic-geometry
+featured: false
+draft: false
+---
+
+import oneEquationThreeWorlds from "./schemes-points-with-values-figures/one-equation-three-worlds-moving.svg";
+import oneEquationThreeWorldsStill from "./schemes-points-with-values-figures/one-equation-three-worlds.svg";
+import howManyPointsModuloP from "./schemes-points-with-values-figures/how-many-points-modulo-p-moving.svg";
+import howManyPointsModuloPStill from "./schemes-points-with-values-figures/how-many-points-modulo-p.svg";
+import twoSolutionsOnePoint from "./schemes-points-with-values-figures/two-solutions-one-point-moving.svg";
+import twoSolutionsOnePointStill from "./schemes-points-with-values-figures/two-solutions-one-point.svg";
+import weSendDifferentThings from "./schemes-points-with-values-figures/we-send-different-things-moving.svg";
+import weSendDifferentThingsStill from "./schemes-points-with-values-figures/we-send-different-things.svg";
+import oneSolutionManyShadows from "./schemes-points-with-values-figures/one-solution-many-shadows-moving.svg";
+import oneSolutionManyShadowsStill from "./schemes-points-with-values-figures/one-solution-many-shadows.svg";
+import theThreeIsMissing from "./schemes-points-with-values-figures/the-three-is-missing-moving.svg";
+import theThreeIsMissingStill from "./schemes-points-with-values-figures/the-three-is-missing.svg";
+import weClearTheDenominators from "./schemes-points-with-values-figures/we-clear-the-denominators-moving.svg";
+import weClearTheDenominatorsStill from "./schemes-points-with-values-figures/we-clear-the-denominators.svg";
+import fieldsAreBlind from "./schemes-points-with-values-figures/fields-are-blind-moving.svg";
+import fieldsAreBlindStill from "./schemes-points-with-values-figures/fields-are-blind.svg";
+import oneSolutionForAllOthers from "./schemes-points-with-values-figures/one-solution-for-all-others-moving.svg";
+import oneSolutionForAllOthersStill from "./schemes-points-with-values-figures/one-solution-for-all-others.svg";
+import oneRuleForAllSolutions from "./schemes-points-with-values-figures/one-rule-for-all-solutions-moving.svg";
+import oneRuleForAllSolutionsStill from "./schemes-points-with-values-figures/one-rule-for-all-solutions.svg";
+
+## Introduction
+
+At the very beginning, algebraic geometry was about *solutions* of equations. What are the solutions of $x^2 + y^2 = 1?$ It depends on where we look. With real numbers, we get a circle. With rational numbers, we get points such as $(\frac{3}{5}, \frac{4}{5}).$ And modulo $7,$ there are exactly eight solutions.
+
+Then we learned about schemes, and the points became prime ideals. These are very different from the old solutions. Where have the solutions gone? In this post they come back, and in a surprisingly simple way: *a solution is a morphism*.
+
+- We find real, rational and other solutions as morphisms.
+- We compare these solutions with the points of a scheme.
+- We also take other "values": a line, a double point, or the whole numbers. They show us paths, directions and remainders.
+- We describe the points of projective space with values.
+- We show that a scheme is completely known if we know all its points with values. This is *Yoneda's lemma*.
+
+You don't need any category theory for this post. It goes with Sections 7.3 and 1.2 of [[Vak25]](#vak25).
+
+## Solutions Are Morphisms
+
+Let us take the scheme $X = \operatorname{Spec} \mathbb{Z}[x, y]/\langle x^2 + y^2 - 1 \rangle,$ and let $R$ be any ring. What is a morphism $\operatorname{Spec} R \to X?$ It is a homomorphism of rings
+
+$$
+\varphi \colon \mathbb{Z}[x, y]/\langle x^2 + y^2 - 1 \rangle \to R.
+$$
+
+Such a homomorphism is known if we know $a = \varphi(x)$ and $b = \varphi(y).$ These are two elements of $R,$ and they must satisfy $a^2 + b^2 = 1.$ There is no other condition. So
+
+$$
+\begin{aligned}
+&\text{morphisms } \operatorname{Spec} R \to X \\
+&\quad = \text{solutions of } x^2 + y^2 = 1 \text{ in } R.
+\end{aligned}
+$$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneEquationThreeWorldsStill.src} />
+  <img
+    src={oneEquationThreeWorlds.src}
+    alt="First a golden circle. Then many single golden points that lie on the circle. Then a grid of seven times seven points, and eight of them are golden"
+    width="720"
+    height="352"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The solutions of $x^2 + y^2 = 1$ in $\mathbb{R},$ in $\mathbb{Q}$ and modulo $7.$*
+
+This is wonderful. There is *one* scheme $X,$ and it knows the solutions in all rings at the same time. To see the real solutions, we send $\operatorname{Spec} \mathbb{R}$ to it. To see the solutions modulo $7,$ we send $\operatorname{Spec} \mathbb{F}_7.$
+
+We don't even have to restrict ourselves to rings. We can send any scheme $T$ to $X.$
+
+:::definition{#definition-points-with-values title="Points with values"}
+Let $X$ and $T$ be schemes. A *point of* $X$ *with values in* $T$ is a morphism $T \to X.$ The set of all of them is called $X(T).$ For a ring $R$ we write $X(R)$ instead of $X(\operatorname{Spec} R).$
+
+If $X$ and $T$ are schemes over a base $S,$ then we only take the morphisms over $S.$
+:::
+
+In books, these are called *$T$-valued points*. Here are some simple schemes and their points.
+
+| The scheme $X$ | $X(R)$ |
+|---|---|
+| $\operatorname{Spec} \mathbb{Z}[x]$ | all elements of $R$ |
+| $\operatorname{Spec} \mathbb{Z}[x_1, \ldots, x_n]$ | all lists of $n$ elements of $R$ |
+| $\operatorname{Spec} \mathbb{Z}[x]_x$ | all units of $R$ |
+| $\operatorname{Spec} \mathbb{Z}[x]/\langle x^2 - 2 \rangle$ | all square roots of $2$ in $R$ |
+| $\operatorname{Spec} \mathbb{Z}[a, b, c, d]_{ad - bc}$ | all $2 \times 2$ matrices over $R$ with an inverse |
+
+Look at the last line. All invertible matrices, over all rings at once, are *one* scheme!
+
+With the circle we can also do a little number theory. How many solutions are there modulo a prime number $p?$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={howManyPointsModuloPStill.src} />
+  <img
+    src={howManyPointsModuloP.src}
+    alt="Seven bars for the prime numbers 3, 5, 7, 11, 13, 17 and 19. Their heights are 4, 4, 8, 12, 12, 16 and 20"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The number of solutions of $x^2 + y^2 = 1$ modulo $p.$*
+
+The numbers look random at first. But they are always $p + 1$ or $p - 1.$ Why? Through the point $(-1, 0)$ we draw a line with the slope $m.$ As in [](post:schemes-proj), it meets the circle in one more point, and this gives
+
+$$
+(a, b) = \left( \frac{1 - m^2}{1 + m^2}, \frac{2m}{1 + m^2} \right).
+$$
+
+:::example{#example-counting-points-on-the-circle title="Counting the points of the circle"}
+Let $p \neq 2.$ For every slope $m \in \mathbb{F}_p$ with $m^2 \neq -1$ we get one solution different from $(-1, 0),$ and every such solution has a slope $m = \frac{b}{a + 1}.$ (If $a = -1,$ then $b = 0,$ and this is the point $(-1, 0)$ itself.) So together with this point, the number of solutions is $p + 1$ minus the number of $m$ with $m^2 = -1.$
+
+Here we need a fact from number theory: $-1$ has two square roots modulo $p$ if $p$ has the remainder $1$ modulo $4,$ and none if it has the remainder $3.$ (For $5$ and $3$ we have seen this in [](post:schemes-2#example-gaussian-integers).) So there are $p - 1$ solutions in the first case, and $p + 1$ in the second one.
+:::
+
+## The Old Points And The New Ones
+
+Now there are two meanings of the word *point*, and we should compare them. A scheme $X$ has its points $x \in X,$ that is, prime ideals on affine pieces. And it has its points with values in a field $K,$ that is, morphisms $\operatorname{Spec} K \to X.$ How are they related?
+
+The scheme $\operatorname{Spec} K$ has only one point. So a morphism $\operatorname{Spec} K \to X$ chooses a point $x \in X.$ But it also has to say what happens to the functions.
+
+:::proposition{#proposition-points-with-values-in-a-field title="Points with values in a field"}
+Let $X$ be a scheme and $K$ a field. A morphism $\operatorname{Spec} K \to X$ is the same as a point $x \in X$ together with a homomorphism $\kappa(x) \to K.$
+:::
+
+:::proof
+Let $\operatorname{Spec} K \to X$ be a morphism, let $x$ be the image of the only point, and let $\operatorname{Spec} A$ be an affine open neighbourhood of $x,$ in which $x$ is the prime ideal $\mathfrak{p}.$ The morphism goes into $\operatorname{Spec} A,$ and so it is a homomorphism $\varphi \colon A \to K$ with the kernel $\varphi^{-1}(\langle 0 \rangle) = \mathfrak{p}.$ So we get an injective homomorphism $A/\mathfrak{p} \to K.$ Since $K$ is a field, it extends in exactly one way to the field of fractions of $A/\mathfrak{p},$ and this is $\kappa(x).$
+
+Conversely, $x$ and $\kappa(x) \to K$ give the homomorphism $A \to A/\mathfrak{p} \to \kappa(x) \to K$ with the kernel $\mathfrak{p}.$ These two constructions are inverse to each other.
+:::
+
+So the residue field $\kappa(x)$ has a new meaning: it is the *smallest* field in which the point $x$ has values. If $K$ is too small, then the point can't be seen. If $K$ is larger, then there can be several ways to see the same point.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoSolutionsOnePointStill.src} />
+  <img
+    src={twoSolutionsOnePoint.src}
+    alt="Three pairs of points, above and below a line. The two points of each pair move together and become one point on a second line"
+    width="720"
+    height="344"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Pairs of complex numbers and points of $\operatorname{Spec} \mathbb{R}[x].$*
+
+:::example{#example-real-line-with-complex-values title="The real line with complex values"}
+Let $X = \operatorname{Spec} \mathbb{R}[x],$ and let us work over $\mathbb{R}.$
+
+- $X(\mathbb{R}) = \mathbb{R},$ and these are the usual points of the line.
+- $X(\mathbb{C}) = \mathbb{C},$ because a homomorphism $\mathbb{R}[x] \to \mathbb{C}$ over $\mathbb{R}$ can send $x$ to any complex number.
+
+Where do the numbers $i$ and $-i$ go? Both homomorphisms have the same kernel $\langle x^2 + 1 \rangle.$ So they belong to the *same* point of $X,$ with the residue field $\mathbb{C}.$ But there are two homomorphisms $\mathbb{C} \to \mathbb{C}$ over $\mathbb{R},$ the identity and the conjugation, and so there are two ways to see it.
+:::
+
+So the complex plane is folded along the real line, and the two halves lie on top of each other. This explains the "large" closed points from [](post:schemes-1): a large point is a whole *group of solutions* that the real numbers can't tell apart.
+
+If $X$ is a scheme over $k,$ then the points with values in $k$ itself are called *$k$-rational*. They are the points with $\kappa(x) = k.$
+
+| | Points of $X$ | $X(\mathbb{R})$ | $X(\mathbb{C})$ |
+|---|---|---|---|
+| for the line over $\mathbb{R}$ | real numbers, pairs of complex numbers, and the generic point | real numbers | complex numbers |
+| for $x^2 + y^2 = -1$ over $\mathbb{R}$ | infinitely many | none! | infinitely many |
+
+The second line shows something important. The scheme $x^2 + y^2 = -1$ has no real points, but it is not empty. Its points are only waiting for a larger field.
+
+(If $k$ is algebraically closed, such as $\mathbb{C},$ and $X$ is given by finitely many polynomials, then the closed points of $X$ are exactly the points in $X(k).$ This is Hilbert's Nullstellensatz, and we will prove it in a later post of this chapter.)
+
+## Sending Other Things
+
+A field gives us single points. But $T$ can be any scheme. What do we see if we send something larger?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={weSendDifferentThingsStill.src} />
+  <img
+    src={weSendDifferentThings.src}
+    alt="On the left a box T, on the right a curve X. First there is a point in the box and a point on the curve. Then a line in the box and a golden part of the curve. Then a point with an arrow in the box, and a point with a tangent arrow on the curve"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A point, a line and a double point are sent to $X.$*
+
+**A line.** A morphism from the line $\operatorname{Spec} k[t]$ to $X$ is a solution in the ring $k[t],$ that is, a solution that depends on $t.$ For each value of $t$ we get one point, and together they form a *path* in $X.$ For example, $(t, t^2)$ is a path in the parabola. In general, we can think of $T \to X$ as a family of points of $X,$ one for each point of $T.$
+
+**A double point.** Here the values are in $k[\varepsilon]/\langle \varepsilon^2 \rangle.$ So a solution has the form $(a + a' \varepsilon, b + b' \varepsilon).$ Let us put it into the equation of the circle:
+
+$$
+\begin{aligned}
+(a + a' \varepsilon)^2 + (b + b' \varepsilon)^2
+&= a^2 + b^2 \\
+&\quad + 2 (a a' + b b') \varepsilon.
+\end{aligned}
+$$
+
+This is $1$ if $a^2 + b^2 = 1$ and $2(aa' + bb') = 0.$ So (if $2 \neq 0$) $(a, b)$ is a point of the circle, and the vector $(a', b')$ is orthogonal to $(a, b).$ But this is exactly a *tangent* direction! We did not use any limits or derivatives. The double point simply knows what a direction is.
+
+**The whole numbers.** A morphism $\operatorname{Spec} \mathbb{Z} \to X$ is a solution with whole numbers. But $\operatorname{Spec} \mathbb{Z}$ is a curve, and its points are the prime numbers. So a solution with whole numbers is like a *path over all prime numbers*.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneSolutionManyShadowsStill.src} />
+  <img
+    src={oneSolutionManyShadows.src}
+    alt="Four grids for the numbers modulo 3, 5, 7 and 11. In each grid, one point is golden"
+    width="720"
+    height="350"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The solution $(3, 4)$ modulo $3, 5, 7$ and $11.$*
+
+What do we see over the point $p?$ The solution modulo $p!$ For $x^2 + y^2 = 25,$ the solution $(3, 4)$ becomes $(0, 1)$ modulo $3$ and $(3, 4)$ modulo $5.$ Each of them is a solution in $\mathbb{F}_p.$ They are like shadows of one and the same object.
+
+## From One Ring To Another
+
+The shadows are an example of a general rule. Let $R \to R'$ be a homomorphism of rings. If we have a solution in $R,$ then we can send it to $R',$ and there it is a solution, too. In the language of schemes, this is even simpler. We have a morphism $T' \to T$ and a point $T \to X,$ and we compose them:
+
+$$
+T' \to T \to X.
+$$
+
+So for every morphism $\tau \colon T' \to T$ there is a map $X(T) \to X(T')$ with $p \mapsto p \circ \tau.$
+
+| Homomorphism | What happens to the solutions |
+|---|---|
+| $\mathbb{Z} \to \mathbb{F}_p$ | we take the remainders modulo $p$ |
+| $\mathbb{Q} \to \mathbb{R}$ | we look at a rational solution as a real one |
+| $k[t] \to k$ with $t \mapsto 0$ | we look at the path only at the time $0$ |
+| $k[\varepsilon]/\langle \varepsilon^2 \rangle \to k$ | we forget the direction and keep the point |
+
+This is useful even if we only want to know that there is *no* solution.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theThreeIsMissingStill.src} />
+  <img
+    src={theThreeIsMissing.src}
+    alt="A table with four rows and four columns. All its entries are 0, 1 or 2"
+    width="720"
+    height="352"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The values of $x^2 + y^2$ modulo $4.$*
+
+:::example{#example-no-solution title="An equation without a solution"}
+Let $X = \operatorname{Spec} \mathbb{Z}[x, y]/\langle x^2 + y^2 - 3 \rangle.$ Modulo $4,$ a square is only $0$ or $1.$ So $x^2 + y^2$ can only be $0,$ $1$ or $2,$ and $X(\mathbb{Z}/\langle 4 \rangle)$ is empty. Since there is a map
+
+$$
+X(\mathbb{Z}) \to X(\mathbb{Z}/\langle 4 \rangle),
+$$
+
+also $X(\mathbb{Z})$ is empty. So there are no whole numbers with $x^2 + y^2 = 3.$ But $X(\mathbb{R})$ is a circle.
+:::
+
+There is a second direction. If $\pi \colon X \to Y$ is a morphism, then we can compose on the other side, $T \to X \to Y.$ So for every $T$ we get a map $X(T) \to Y(T)$ with $p \mapsto \pi \circ p.$ A morphism takes solutions of one problem and makes solutions of another problem from them, and it does this for all rings at the same time.
+
+## Points Of Projective Space
+
+What are the points of $\mathbb{P}^n_{\mathbb{Z}}$ with values in $R?$ (This is the projective space that we glue from the pieces $\operatorname{Spec} \mathbb{Z}[\frac{x_0}{x_i}, \ldots, \frac{x_n}{x_i}],$ just as we did over a field.) For a field $K,$ we expect the old answer.
+
+:::proposition{#proposition-points-of-projective-space title="Points of projective space"}
+Let $R$ be a field or, more generally, a local ring. Then $\mathbb{P}^n(R)$ is the set of all
+
+$$
+(a_0 : \ldots : a_n)
+$$
+
+with $a_i \in R,$ where at least one $a_i$ is a unit. Two such lists are the same point if one is $\lambda$ times the other, with a unit $\lambda.$
+:::
+
+:::proof
+Let $U_i$ be the piece of $\mathbb{P}^n$ where $x_i$ is not zero.
+
+**From a list to a point.** If $a_i$ is a unit, then the elements $\frac{a_j}{a_i}$ are values for the coordinates $\frac{x_j}{x_i}$ of $U_i,$ and so they give a morphism $\operatorname{Spec} R \to U_i.$ If $a_l$ is also a unit, then we get the same morphism with $U_l,$ because $\frac{a_j}{a_l} = \frac{a_j}{a_i} \cdot \frac{a_i}{a_l}.$ If we multiply the list by a unit $\lambda,$ then the quotients do not change.
+
+**From a point to a list.** Let $\operatorname{Spec} R \to \mathbb{P}^n$ be a morphism. The closed point of $\operatorname{Spec} R$ goes into some $U_i.$ The preimage of $U_i$ is open and contains the closed point. But every point of $\operatorname{Spec} R$ specializes to the closed point, and open sets go up in the family tree. So the preimage is the whole $\operatorname{Spec} R.$ Hence we have a morphism $\operatorname{Spec} R \to U_i,$ and it is given by the values $b_j$ of $\frac{x_j}{x_i}.$ Then $(b_0 : \ldots : b_n)$ with $b_i = 1$ is the list that we need.
+
+The two constructions are inverse to each other, because a list with a unit $a_i$ is the same as $(\frac{a_0}{a_i} : \ldots : \frac{a_n}{a_i}).$
+:::
+
+What happens for $R = \mathbb{Z}?$ Here we have to be careful, because $\mathbb{Z}$ is not a local ring. But let us begin with a point with *rational* coordinates.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={weClearTheDenominatorsStill.src} />
+  <img
+    src={weClearTheDenominators.src}
+    alt="Three boxes one below the other. In the first one there is 3/4 : 3/10, in the second one 15 : 6, and in the third one 5 : 2"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. One point of $\mathbb{P}^1$ with three different coordinates.*
+
+We can multiply all coordinates by the same number, and so we can remove the denominators. Then we can divide by common factors. At the end we have whole numbers without a common factor, such as $(5 : 2).$ Now look at it modulo a prime number $p.$ At least one of the coordinates is not divisible by $p.$ So we never get the forbidden point $(0 : 0)!$ Hence the same point makes sense modulo every prime number, and we get a morphism
+
+$$
+\operatorname{Spec} \mathbb{Z} \to \mathbb{P}^1.
+$$
+
+(On the piece where $p$ does not divide $a_i,$ we use $U_i,$ and then we glue.)
+
+So every rational point of projective space is even a point with *whole* values. For the usual line this is completely wrong: $\frac{1}{2}$ is a rational number, but not a whole number, because modulo $2$ it would run away to infinity. In projective space, it *can* go to infinity. This is a very deep property. Later, we will give it the name *proper*.
+
+:::example{#example-point-without-a-list title="A point that no list can describe"}
+For other rings, lists are not enough. Let $A = \mathbb{Z}[\sqrt{-5}]$ with the field of fractions $K,$ and let us take the point
+
+$$
+(2 : 1 + \sqrt{-5}) \in \mathbb{P}^1(K).
+$$
+
+On $\mathbb{D}(2),$ we can write it as $(1 : \frac{1 + \sqrt{-5}}{2}).$ On $\mathbb{D}(3),$ we can write it as $(\frac{1 - \sqrt{-5}}{3} : 1),$ because $6 = (1 + \sqrt{-5})(1 - \sqrt{-5}).$ These two sets cover $\operatorname{Spec} A,$ and the two morphisms agree. So we have a point in $\mathbb{P}^1(A).$
+
+But there is no list $(a : b)$ with $a, b \in A$ for it that works everywhere, that is, with $\langle a, b \rangle = A.$ Otherwise, $2 = \lambda a$ and $1 + \sqrt{-5} = \lambda b$ with $\lambda \in K.$ Since $1 = ra + sb$ with $r, s \in A,$ we get $\lambda = 2r + (1 + \sqrt{-5})s \in A,$ and so $\langle 2, 1 + \sqrt{-5} \rangle = \langle \lambda \rangle.$ But in [](post:schemes-affine-pieces#example-one-generator-can-fail) we have seen that this ideal is not generated by one element.
+:::
+
+So the points of projective space with values in a ring know something about the ideals of this ring. To describe them in general, one needs *line bundles*, and these belong to another series.
+
+## Is A Scheme Known By Its Points?
+
+Now to the big question. If we know $X(T)$ for *all* $T,$ do we then know $X?$
+
+First let us see that it is not enough to take only fields.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={fieldsAreBlindStill.src} />
+  <img
+    src={fieldsAreBlind.src}
+    alt="Two boxes with one point each. First there is a golden ring around both points. Then only the second point has two golden arrows"
+    width="720"
+    height="324"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The point and the double point with values in a field, and in a ring with directions.*
+
+:::example{#example-fields-are-blind title="Fields are blind"}
+Let $X = \operatorname{Spec} k$ be the point, and let $D = \operatorname{Spec} k[\varepsilon]/\langle \varepsilon^2 \rangle$ be the double point, both over $k.$ Let $K$ be a field that contains $k.$ A homomorphism $k[\varepsilon]/\langle \varepsilon^2 \rangle \to K$ over $k$ sends $\varepsilon$ to an element with the square $0,$ and this is only $0.$ So both $X(K)$ and $D(K)$ have exactly one element. With fields, we can't tell the two schemes apart.
+
+But with the ring $R = k[\varepsilon]/\langle \varepsilon^2 \rangle$ we can: $X(R)$ has one element, and $D(R)$ has one element $\varepsilon \mapsto b \varepsilon$ for every $b \in k.$
+:::
+
+So we should allow all rings, or all schemes $T.$ Then the answer is *yes*. And the proof is one of the shortest and most surprising proofs in mathematics. The idea is: among all points of $X,$ there is one that knows all the others.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneSolutionForAllOthersStill.src} />
+  <img
+    src={oneSolutionForAllOthers.src}
+    alt="A box with the pair (x, y) next to a circle. A dashed line goes from the box to one point of the circle after the other"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The solution $(x, y)$ and some values for it.*
+
+What is the best solution of $x^2 + y^2 = 1?$ We could take $(1, 0)$ or $(\frac{3}{5}, \frac{4}{5}).$ But there is a solution that is better than all of them: $(x, y)$ itself! In the ring $\mathbb{Z}[x, y]/\langle x^2 + y^2 - 1 \rangle,$ the two elements $x$ and $y$ are a solution, because in this ring $x^2 + y^2 = 1.$ And we get every other solution from it if we *put in* values for $x$ and $y.$
+
+In the language of morphisms, the solution $(x, y)$ is a morphism $X \to X.$ It is the identity! It is called the *universal point*. Every other point $p \colon T \to X$ comes from it, because
+
+$$
+p = \operatorname{id}_X \circ \, p.
+$$
+
+This looks like nothing at all. But it is everything that we need.
+
+:::theorem{#theorem-yoneda title="Yoneda's lemma for schemes"}
+Let $X$ and $Y$ be schemes. Suppose that for every scheme $T$ we have a map $\alpha_T \colon X(T) \to Y(T),$ and that these maps are *compatible*: for every morphism $\tau \colon T' \to T$ and every $p \in X(T),$
+
+$$
+\alpha_{T'}(p \circ \tau) = \alpha_T(p) \circ \tau.
+$$
+
+Then there is exactly one morphism $\pi \colon X \to Y$ with $\alpha_T(p) = \pi \circ p$ for all $T$ and all $p \in X(T).$
+:::
+
+:::proof
+**There is at most one.** We take $T = X$ and the universal point $p = \operatorname{id}_X.$ Then $\pi = \pi \circ \operatorname{id}_X = \alpha_X(\operatorname{id}_X).$ So we have no choice.
+
+**There is one.** Let $\pi = \alpha_X(\operatorname{id}_X) \in Y(X).$ This is a morphism $X \to Y.$ Now let $p \in X(T).$ We use the condition for the morphism $\tau = p \colon T \to X$ and the point $\operatorname{id}_X,$ and we get
+
+$$
+\begin{aligned}
+\alpha_T(p) &= \alpha_T(\operatorname{id}_X \circ \, p) \\
+&= \alpha_X(\operatorname{id}_X) \circ p = \pi \circ p.
+\end{aligned}
+$$
+:::
+
+If you have to read this proof twice, then this is normal. Almost everybody does. The point is: if you know what a rule does with the universal solution $(x, y),$ then you know what it does with every solution, because you only have to put in the values.
+
+:::corollary{#corollary-schemes-are-known-by-their-points title="A scheme is known by its points with values"}
+If there are bijections $X(T) \to Y(T)$ for all schemes $T,$ and they are compatible, then $X$ and $Y$ are isomorphic.
+:::
+
+:::proof
+The bijections give a morphism $\pi \colon X \to Y.$ Their inverses are also compatible, and so they give a morphism $\rho \colon Y \to X.$ For every $T,$ the map $p \mapsto \rho \circ \pi \circ p$ is the identity of $X(T).$ So $\rho \circ \pi$ and $\operatorname{id}_X$ give the same maps, and by the uniqueness in [](#theorem-yoneda) they are equal. In the same way, $\pi \circ \rho = \operatorname{id}_Y.$
+:::
+
+It is even enough to look at *affine* $T,$ that is, at all rings $R.$ Every scheme $T$ is covered by affine open sets, and points with values in $T$ can be glued from points on these pieces, by [](post:schemes-8#theorem-gluing-morphisms).
+
+So we can think of a scheme as a *machine*. We put in a ring $R,$ and we get the set $X(R)$ of all solutions in $R.$ And if we put in a homomorphism $R \to R',$ then we get a map $X(R) \to X(R').$ The machine knows everything about the scheme. It is called the *functor of points*.
+
+## What Is It Good For?
+
+This way of thinking is very practical. If we want to define a morphism, then we don't have to choose affine pieces and check that everything fits together. We only have to give a *rule for solutions* that works in every ring.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneRuleForAllSolutionsStill.src} />
+  <img
+    src={oneRuleForAllSolutions.src}
+    alt="Two circles. A point runs around the first circle one time, and at the same time a second point runs around the second circle two times"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The rule $(a, b) \mapsto (a^2 - b^2, 2ab)$ for real numbers.*
+
+:::example{#example-doubling-the-angle title="Doubling the angle"}
+Let $X$ be the circle $x^2 + y^2 = 1.$ For every ring $R$ and every solution $(a, b) \in X(R)$ we define a new pair
+
+$$
+(a^2 - b^2, 2ab).
+$$
+
+It is again a solution, because $(a^2 - b^2)^2 + (2ab)^2 = (a^2 + b^2)^2 = 1.$ This rule is a formula with whole coefficients, and so it is compatible with all homomorphisms $R \to R'.$ By Yoneda's lemma, it is a morphism $X \to X.$
+
+For $R = \mathbb{R}$ it doubles the angle, because $(\cos \alpha + i \sin \alpha)^2 = \cos 2\alpha + i \sin 2\alpha.$ For $R = \mathbb{Q}$ it makes new rational points from old ones: from $(\frac{3}{5}, \frac{4}{5})$ we get $(-\frac{7}{25}, \frac{24}{25}).$ And it also works modulo $7,$ where there are no angles at all.
+:::
+
+In the same way, we can multiply two solutions with the rule
+
+$$
+(a, b) \cdot (c, d) = (ac - bd, ad + bc).
+$$
+
+So for every ring $R,$ the set $X(R)$ is a *group*. A scheme with this property is called a *group scheme*. To say this with morphisms, we need the product of two schemes. What should the product $X \times Y$ be? With points, the answer is easy to guess: a point of $X \times Y$ with values in $T$ should be a point of $X$ and a point of $Y.$ We will see that this idea is all that we need.
+
+| Question | Answer with points with values |
+|---|---|
+| What is a morphism $X \to Y?$ | a rule that makes solutions of $Y$ from solutions of $X$ |
+| When are $X$ and $Y$ isomorphic? | if they have the same solutions in every ring, in a compatible way |
+| What is a tangent direction? | a point with values in $k[\varepsilon]/\langle \varepsilon^2 \rangle$ |
+| What is a family of points? | a point with values in $T$ |
+
+## Outlook
+
+We have sent small schemes to large ones, and we have used this to look at the large ones. Sometimes, the small scheme does not get lost or folded on its way, but it really *lies inside* of the large one, like a curve in the plane or an open piece in a scheme. In the next step we say precisely what this means. We will meet *open and closed embeddings*, and we will see that the same curve can lie in the plane in different ways.
+
+## Summary
+
+- A solution of equations in a ring $R$ is a morphism $\operatorname{Spec} R \to X.$ In general, $X(T)$ is the set of morphisms $T \to X,$ the *points with values in* $T.$
+- A point with values in a field $K$ is a point $x \in X$ with a homomorphism $\kappa(x) \to K.$ Several solutions can belong to the same point.
+- Points with values in a line are paths, points with values in a double point are directions, and points with values in $\mathbb{Z}$ have a remainder for every prime number.
+- From $T' \to T$ we get $X(T) \to X(T').$ So if there is no solution modulo $n,$ then there is no solution with whole numbers.
+- For a field or a local ring, the points of $\mathbb{P}^n$ are lists $(a_0 : \ldots : a_n)$ with at least one unit.
+- *Yoneda's lemma*: a compatible rule $X(T) \to Y(T)$ for all $T$ is the same as a morphism $X \to Y.$ So a scheme is known by its points with values.
+- The reason is the *universal point*, the identity $X \to X.$
+
+## Exercises
+
+:::exercise
+Let $X = \operatorname{Spec} \mathbb{Z}[x]/\langle x^2 - x \rangle.$ Find $X(\mathbb{Q}),$ $X(\mathbb{Z}/\langle 6 \rangle)$ and $X(\mathbb{Z}/\langle 8 \rangle).$ Which property of a ring $R$ can you see from $X(R)?$
+:::
+
+:::exercise
+Find all solutions of $x^2 + y^2 = 1$ modulo $5$ and modulo $3.$ Draw them, and compare their number with the formula in the text. What happens modulo $2?$
+:::
+
+:::exercise
+Let $X = \operatorname{Spec} \mathbb{Q}[x]/\langle x^3 - 2 \rangle.$ How many points does the scheme $X$ have? How many elements do $X(\mathbb{Q}),$ $X(\mathbb{R})$ and $X(\mathbb{C})$ have (over $\mathbb{Q}$)?
+:::
+
+:::exercise
+Find a scheme $X$ with $X(R) = \{ a \in R : a^n = 0 \}$ for all rings $R,$ and another one with $X(R) = \{ a \in R : a^n = 1 \}.$ How many points do they have with values in $\mathbb{C}?$ How many with values in $\mathbb{F}_p$ for $n = p?$
+:::
+
+:::exercise
+Let $f \in k[x, y],$ let $f(a, b) = 0,$ and let $X = \operatorname{Spec} k[x, y]/\langle f \rangle.$ Show that the points of $X$ with values in $k[\varepsilon]/\langle \varepsilon^2 \rangle$ over the point $(a, b)$ form a vector space. Find its dimension for the curves $y = x^2,$ $xy = 0$ and $y^2 = x^3$ at the origin.
+:::
+
+:::exercise
+Show that the equation $x^2 + y^2 = 3z^2$ has no solution with whole numbers except for $(0, 0, 0).$ Conclude that $x^2 + y^2 = 3$ does not even have a *rational* solution.
+:::
+
+:::exercise
+How many elements does $\mathbb{P}^n(\mathbb{F}_p)$ have? Count them in two ways: with lists, and with the pieces "$x_0$ is not zero", "$x_0 = 0$ and $x_1$ is not zero", and so on.
+:::
+
+:::exercise
+Let $x$ be a point of a scheme $X.$ Show that there is a natural morphism $\operatorname{Spec} \mathscr{O}_{X, x} \to X,$ and that its image consists of all generizations of $x.$ Show that every morphism from the spectrum of a local ring to $X$ goes through one of these.
+:::
+
+:::exercise
+Give a rule for all rings $R$ that sends an invertible $2 \times 2$ matrix to its inverse, and another one that sends it to its determinant. Write down the homomorphisms of rings that belong to them by Yoneda's lemma. (Hint: what is the universal invertible matrix?)
+:::
+
+:::exercise
+For every ring $R,$ let $\alpha_R \colon R \to R$ be a map such that these maps are compatible with all homomorphisms of rings. Show that there is a polynomial $f \in \mathbb{Z}[x]$ with $\alpha_R(a) = f(a)$ for all $R$ and all $a \in R.$
+:::
+
+## References
+
+- <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
+- <span id="gw20">[GW20]</span> U. Görtz and T. Wedhorn, *Algebraic Geometry I: Schemes*, 2nd ed., Springer Spektrum, 2020.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).
