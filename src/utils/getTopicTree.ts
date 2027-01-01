@@ -32,6 +32,7 @@ export const seriesSubtitles: Record<string, string> = {
   Electromagnetism: "Charges, Magnets and Light",
   "Special Relativity": "Space and Time Together",
   "General Relativity": "Gravity Is Curvature",
+  "Sheaves And Cohomology": "Schemes, Continued",
   "The Geometer’s Laboratory":
     "Algebraic Geometry With Computer Algebra Systems",
 };
