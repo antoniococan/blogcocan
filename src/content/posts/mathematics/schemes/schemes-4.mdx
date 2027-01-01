@@ -1,10 +1,10 @@
 ---
 title: "Schemes - 4"
-subtitle: "The Definition of a Scheme"
+subtitle: "The Zariski Topology"
 author: "Antonio Cocan"
-pubDatetime: 2026-12-17T16:43:00+02:00
-modDatetime: 2026-12-17T16:44:00+02:00
-description: "Ringed spaces, locally ringed spaces, affine schemes, and what we get when we glue them."
+pubDatetime: 2026-12-13T18:11:00+02:00
+modDatetime: 2027-01-01T17:00:00+02:00
+description: "The zeros of functions are the closed sets. Ring homomorphisms give continuous maps, and not every point is closed."
 tags:
   - mathematics
   - algebraic-geometry
@@ -14,213 +14,294 @@ draft: false
 
 ## Introduction
 
-In [](post:schemes-3) we defined the structure sheaf $\mathscr{O}_{\operatorname{Spec} A}$ on $\operatorname{Spec} A.$ In this post we use it to define schemes.
+Thus far $\operatorname{Spec} A$ is a set. In this post we place a topology onto it, known as the *Zariski topology*. We already know the closed sets: they are the sets $\mathbb{V}(\mathfrak{a})$ from [](post:schemes-1), where all functions in an ideal $\mathfrak{a}$ vanish. After that we look again at the maps from [](post:schemes-2) and [](post:schemes-3) and see that they are continuous.
 
-We first define *affine schemes*, which are the locally ringed spaces isomorphic to $\operatorname{Spec} A$ for some ring $A.$ Then we define *schemes*, which are the locally ringed spaces that locally look like affine schemes. Finally we show that every open subset of a scheme is again a scheme, and that the affine open subsets form a base of its topology.
+## The Spectrum As A Topological Space
 
-## Ringed Spaces
+The following statement tells us that the vanishing sets form a topology of closed sets on $\operatorname{Spec} A.$
 
-## Locally Ringed Spaces
+:::proposition
 
-## Affine Schemes
+1. We have that $\mathbb{V}(A) = \varnothing$ and $\mathbb{V}(\langle 0 \rangle) = \operatorname{Spec} A.$
 
-:::definition
-
-An *affine scheme* is a locally ringed space $(X, \mathscr{O}_X)$ such that there exists a ring $A$ and an isomorphism of locally ringed spaces
+2. For ideals $\mathfrak{a}_{i} \subseteq A$ we have
 
 $$
-(X, \mathscr{O}_X) \cong (\operatorname{Spec} A, \mathscr{O}_{\operatorname{Spec} A}).
+\bigcap_{i \in I} \mathbb{V}(\mathfrak{a}_{i}) = \mathbb{V} \Big ( \sum_{i \in I} \mathfrak{a}_{i} \Big ) = \mathbb{V} \Big ( \bigcup_{i \in I} \mathfrak{a}_{i} \Big ),
 $$
 
-:::
+   where $\sum_{i \in I} \mathfrak{a}_{i} = \{ \sum_{i = 1}^{r} a_i : r \geq 0, a_i \in \mathfrak{a}_{i} \}.$
 
-For this definition to make sense, $(\operatorname{Spec} A, \mathscr{O}_{\operatorname{Spec} A})$ must itself be a locally ringed space. Recall from [](post:schemes-3) that $\operatorname{Spec} A$ is a topological space with the Zariski topology, and that it carries a sheaf of rings $\mathscr{O}_{\operatorname{Spec} A},$ given on the base of distinguished open sets by
-
-$$
-\mathscr{O}_{\operatorname{Spec} A}(\mathbb{D}(f)) = A_f.
-$$
-
-Moreover, the stalks are $\mathscr{O}_{\operatorname{Spec} A, \mathfrak{p}} = A_{\mathfrak{p}}.$ Each of these is a local ring with unique maximal ideal
-
-$$
-\mathfrak{m}_{\mathfrak{p}} = \mathfrak{p}A_{\mathfrak{p}} = \Big \{ \frac{a}{s} : a \in \mathfrak{p}, \ s \notin \mathfrak{p} \Big \},
-$$
-
-since every element $a/s$ with $a \notin \mathfrak{p}$ is a unit with inverse $s/a.$ Its residue field is
-
-$$
-A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}} \cong \operatorname{Frac} A/\mathfrak{p} = \kappa(\mathfrak{p}).
-$$
-
-:::corollary
-
-Let $A$ be a ring. Then $(\operatorname{Spec} A, \mathscr{O}_{\operatorname{Spec} A})$ is a locally ringed space, since every stalk $\mathscr{O}_{\operatorname{Spec} A, \mathfrak{p}} \cong A_{\mathfrak{p}}$ is a local ring with maximal ideal $\mathfrak{p}A_{\mathfrak{p}}.$
-
-:::
-
-## Schemes
-
-To say that a space *locally looks like* an affine scheme, we need to be able to restrict a locally ringed space to an open subset.
-
-:::definition
-
-Let $(X, \mathscr{O}_X)$ be a ringed space and $U \subseteq X$ an open subset. The *restriction* $\mathscr{O}_X|_U$ of $\mathscr{O}_X$ to $U$ is the sheaf of rings on $U$ given by
-
-$$
-\mathscr{O}_X|_U(V) := \mathscr{O}_X(V)
-$$
-
-for all open subsets $V \subseteq U,$ with the restriction maps of $\mathscr{O}_X.$
-
-:::
-
-Since an open subset of $U$ is also open in $X,$ this makes sense.
-
-:::lemma{#lemma-stalks-of-open-subsets}
-
-Let $(X, \mathscr{O}_X)$ be a ringed space, $U \subseteq X$ open and $x \in U.$ Then the stalks agree,
-
-$$
-(\mathscr{O}_X|_U)_x = \mathscr{O}_{X, x}.
-$$
-
-In particular, if $(X, \mathscr{O}_X)$ is a locally ringed space, then so is $(U, \mathscr{O}_X|_U).$
-
-:::
-
-:::proof
-
-Germs in $(\mathscr{O}_X|_U)_x$ are classes of pairs $(V, s)$ with $x \in V \subseteq U$ open, and germs in $\mathscr{O}_{X, x}$ are classes of pairs $(V, s)$ with $x \in V \subseteq X$ open. Every pair of the second kind is equivalent to a pair of the first kind, namely $(V \cap U, s|_{V \cap U}),$ and two pairs of the first kind are equivalent in $(\mathscr{O}_X|_U)_x$ if and only if they are equivalent in $\mathscr{O}_{X, x},$ since in both cases this means that they agree on some smaller open neighbourhood of $x,$ which we may take inside $U.$ So the map $[(V, s)] \mapsto [(V, s)]$ is a bijection, and it is clearly a ring homomorphism.
-
-:::
-
-:::definition
-
-A *scheme* is a locally ringed space $(X, \mathscr{O}_X)$ such that every point $x \in X$ has an open neighbourhood $U$ for which $(U, \mathscr{O}_X|_U)$ is an affine scheme.
-
-An open subset $U \subseteq X$ such that $(U, \mathscr{O}_X|_U)$ is an affine scheme is called an *affine open subset* of $X.$
-
-:::
-
-In other words, a scheme is a locally ringed space that is covered by affine open subsets, that is, it is *locally* of the form $\operatorname{Spec} A.$ In particular, every affine scheme is a scheme, with $U = X.$
-
-:::definition
-
-A *morphism of schemes* $(f, f^{\#}) \colon (X, \mathscr{O}_X) \rightarrow (Y, \mathscr{O}_Y)$ is a morphism of locally ringed spaces between schemes.
-
-:::
-
-
-## Open Subschemes
-
-By definition, a scheme is covered by affine open subsets. In this section we show that much more is true: every open subset of a scheme is again a scheme, and the affine open subsets form a base of the topology. The key point is that a distinguished open subset $\mathbb{D}(f)$ of an affine scheme $\operatorname{Spec} A$ is itself affine, namely isomorphic to $\operatorname{Spec} A_f.$ In [](post:schemes-2) we showed this on the level of topological spaces, and now we add the structure sheaves.
-
-Recall from [](post:schemes-3) that $\mathbb{D}(g) \subseteq \mathbb{D}(f)$ if and only if $g^m = fb$ for some $m \geq 1$ and $b \in A,$ and that in this case the restriction map is
-
-$$
-\rho^{\mathbb{D}(f)}_{\mathbb{D}(g)} \colon A_f \rightarrow A_g, \qquad \frac{a}{f^n} \mapsto \frac{ab^n}{g^{mn}}.
-$$
-
-:::lemma{#lemma-localizing-twice}
-
-Let $A$ be a ring and $f, g \in A$ with $\mathbb{D}(g) \subseteq \mathbb{D}(f),$ say $g^m = fb.$ Then
-
-$$
-\beta \colon A_g \rightarrow (A_f)_{g/1}, \qquad \frac{a}{g^j} \mapsto \frac{a/1}{(g/1)^j}
-$$
-
-is an isomorphism of rings, with inverse
-
-$$
-\alpha \colon (A_f)_{g/1} \rightarrow A_g, \qquad \frac{a/f^i}{(g/1)^j} \mapsto \frac{ab^i}{g^{mi + j}}.
-$$
-
-:::
-
-:::proof
-
-The ring homomorphism $A \rightarrow (A_f)_{g/1},$ $a \mapsto (a/1)/1,$ sends $g$ to a unit, so it induces the ring homomorphism $\beta$ by the universal property of the localization $A_g.$ Similarly, the restriction map $\rho = \rho^{\mathbb{D}(f)}_{\mathbb{D}(g)} \colon A_f \rightarrow A_g$ is a ring homomorphism sending $g/1$ to the unit $g/1$ of $A_g,$ so it induces a ring homomorphism $(A_f)_{g/1} \rightarrow A_g,$ which is $\alpha,$ since $\alpha((a/f^i)/(g/1)^j) = \rho(a/f^i) \cdot g^{-j}.$
-
-We check that they are inverse to each other. First,
-
-$$
-\alpha \Big( \beta \Big( \frac{a}{g^j} \Big) \Big) = \alpha \Big( \frac{a/1}{(g/1)^j} \Big) = \frac{a}{g^j}.
-$$
-
-Second,
-
-$$
-\beta \Big( \alpha \Big( \frac{a/f^i}{(g/1)^j} \Big) \Big) = \frac{ab^i/1}{(g/1)^{mi + j}},
-$$
-
-and this equals $\frac{a/f^i}{(g/1)^j}$ in $(A_f)_{g/1},$ because in $A_f$ we have
-
-$$
-\frac{a}{f^i} \cdot \frac{g^{mi}}{1} = \frac{a (fb)^i}{f^i} = \frac{ab^i}{1}.
-$$
-
-:::
-
-:::theorem{#theorem-distinguished-open-sets-are-affine}
-
-Let $A$ be a ring, $f \in A$ and $\iota \colon A \rightarrow A_f$ the localization map. Then $\operatorname{Spec}_{\iota}$ induces an isomorphism of locally ringed spaces
-
-$$
-(\operatorname{Spec} A_f, \mathscr{O}_{\operatorname{Spec} A_f}) \cong (\mathbb{D}(f), \mathscr{O}_{\operatorname{Spec} A}|_{\mathbb{D}(f)}).
-$$
-
-In particular, every distinguished open subset $\mathbb{D}(f)$ of $\operatorname{Spec} A$ is an affine open subset.
-
-:::
-
-:::proof
-
-Write $h = \operatorname{Spec}_{\iota}.$ By [](post:schemes-2), $h$ is a homeomorphism of $\operatorname{Spec} A_f$ onto $\mathbb{D}(f),$ since the primes of $A$ disjoint from $\{ 1, f, f^2, \ldots \}$ are exactly those not containing $f.$ Moreover, $h^{-1}(\mathbb{D}(g)) = \mathbb{D}(g/1)$ for every $g \in A.$
-
-The distinguished open subsets $\mathbb{D}(g) \subseteq \mathbb{D}(f)$ form a base of the topology of $\mathbb{D}(f).$ For each of them [](#lemma-localizing-twice) gives a ring isomorphism
-
-$$
-\beta_g \colon \mathscr{O}_{\operatorname{Spec} A}(\mathbb{D}(g)) = A_g \rightarrow (A_f)_{g/1} = \mathscr{O}_{\operatorname{Spec} A_f}(\mathbb{D}(g/1)) = \mathscr{O}_{\operatorname{Spec} A_f}(h^{-1}(\mathbb{D}(g))).
-$$
-
-These isomorphisms are compatible with the restriction maps. Indeed, let $\mathbb{D}(g') \subseteq \mathbb{D}(g) \subseteq \mathbb{D}(f)$ with $g'^l = gc.$ Restricting first and then applying $\beta_{g'}$ sends $a/g^j$ to $\frac{ac^j/1}{(g'/1)^{lj}}.$ Applying $\beta_g$ first and then restricting in $A_f,$ where $(g'/1)^l = (g/1)(c/1),$ sends $a/g^j$ to the same element.
-
-So the $\beta_g$ form an isomorphism between the two sheaves on the base of distinguished open subsets of $\mathbb{D}(f).$ Since a sheaf is determined by its values on a base, as in [](post:schemes-3), we obtain for every open $W \subseteq \mathbb{D}(f)$ a ring isomorphism
-
-$$
-\mathscr{O}_{\operatorname{Spec} A}(W) \cong \mathscr{O}_{\operatorname{Spec} A_f}(h^{-1}(W)),
-$$
-
-compatible with the restriction maps. Together with the homeomorphism $h,$ this is an isomorphism of ringed spaces. On stalks it induces isomorphisms, and an isomorphism of local rings is a local homomorphism, so it is an isomorphism of locally ringed spaces.
-
-:::
-
-:::corollary
-
-Let $X$ be a scheme.
-
-1. The affine open subsets of $X$ form a base of the topology of $X.$
-
-2. For every open subset $U \subseteq X,$ the locally ringed space $(U, \mathscr{O}_X|_U)$ is a scheme.
-
-:::
-
-:::proof
-
-1. Let $W \subseteq X$ be open and $x \in W.$ Choose an affine open subset $U$ containing $x$ and an isomorphism $\varphi \colon (U, \mathscr{O}_X|_U) \rightarrow (\operatorname{Spec} A, \mathscr{O}_{\operatorname{Spec} A}).$ The set $\varphi(W \cap U)$ is open and contains $\varphi(x),$ so it contains some distinguished open set $\mathbb{D}(f)$ with $\varphi(x) \in \mathbb{D}(f).$ Then $V := \varphi^{-1}(\mathbb{D}(f))$ is an open neighbourhood of $x$ contained in $W,$ and $\varphi$ restricts to an isomorphism
+3. For ideals $\mathfrak{a}, \mathfrak{b} \subseteq A$ we have that
 
    $$
-   (V, \mathscr{O}_X|_V) \cong (\mathbb{D}(f), \mathscr{O}_{\operatorname{Spec} A}|_{\mathbb{D}(f)}) \cong (\operatorname{Spec} A_f, \mathscr{O}_{\operatorname{Spec} A_f})
+   \mathbb{V}(\mathfrak{a}) \cup \mathbb{V}(\mathfrak{b}) = \mathbb{V}(\mathfrak{a} \cdot \mathfrak{b}) = \mathbb{V}(\mathfrak{a} \cap \mathfrak{b}),
    $$
 
-   by [](#theorem-distinguished-open-sets-are-affine). So $V$ is an affine open subset with $x \in V \subseteq W.$
+   where $\mathfrak{a} \cdot \mathfrak{b} = \{ \sum_{i = 1}^{n} a_i b_i : a_i \in \mathfrak{a}, b_i \in \mathfrak{b}  \}.$
 
-2. $(U, \mathscr{O}_X|_U)$ is a locally ringed space by the [lemma on stalks](#lemma-stalks-of-open-subsets). By 1., every point of $U$ has an affine open neighbourhood $V \subseteq U,$ and $(\mathscr{O}_X|_U)|_V = \mathscr{O}_X|_V.$
+:::
 
+:::proof
+Exercise.
 :::
 
 :::definition
 
-Let $X$ be a scheme and $U \subseteq X$ an open subset. The scheme $(U, \mathscr{O}_X|_U)$ is called an *open subscheme* of $X.$
+Let $A$ be a ring. We define the *Zariski* or *spectral topology* on $\operatorname{Spec} A$ to be the topology whose closed sets are the sets $\mathbb{V}(\mathfrak{a}),$ where $\mathfrak{a}$ runs through the set of ideals of $A.$
+
+The *Zariski closure* of a subset is the topological closure in the Zariski topology.
 
 :::
+
+## A Base For The Zariski Topology
+
+For $f \in A$ the set $\mathbb{D}(f) = \operatorname{Spec} A \setminus \mathbb{V}(f)$ of points where $f$ does not vanish is open, since $\mathbb{V}(f)$ is closed. We call it a *distinguished open set*.
+
+Recall that a *base* of a topology on a set $X$ is a collection $\mathcal{B}$ of open sets such that every open set of $X$ is a union of members of $\mathcal{B}.$ Equivalently, for every open set $U \subseteq X$ and every point $x \in U$ there is some $B \in \mathcal{B}$ with $x \in B \subseteq U.$ A base tells us everything about the topology: to check that a property holds "near a point", it is enough to check it on the members of the base containing that point.
+
+:::proposition
+
+Let $A$ be a ring.
+
+1. The distinguished open sets $\mathbb{D}(f),$ $f \in A,$ form a base of the Zariski topology on $\operatorname{Spec} A.$ More precisely, for every ideal $\mathfrak{a} \subseteq A$ we have
+
+   $$
+   \operatorname{Spec} A \setminus \mathbb{V}(\mathfrak{a}) = \bigcup_{f \in \mathfrak{a}} \mathbb{D}(f).
+   $$
+
+2. For $f, g \in A$ we have
+
+   $$
+   \mathbb{D}(f) \cap \mathbb{D}(g) = \mathbb{D}(fg).
+   $$
+
+3. $\mathbb{D}(1) = \operatorname{Spec} A$ and $\mathbb{D}(0) = \varnothing.$
+
+:::
+
+:::proof
+
+1. A prime ideal $\mathfrak{p}$ fails to contain $\mathfrak{a}$ if and only if there is some $f \in \mathfrak{a}$ with $f \notin \mathfrak{p},$ that is, with $\mathfrak{p} \in \mathbb{D}(f).$ This is exactly the displayed equality. Since every open set is of the form $\operatorname{Spec} A \setminus \mathbb{V}(\mathfrak{a}),$ every open set is a union of distinguished open sets.
+
+2. Since $\mathfrak{p}$ is prime, $fg \in \mathfrak{p}$ if and only if $f \in \mathfrak{p}$ or $g \in \mathfrak{p}.$ Taking the negation, $fg \notin \mathfrak{p}$ if and only if $f \notin \mathfrak{p}$ and $g \notin \mathfrak{p}.$
+
+3. No prime ideal contains $1,$ and every prime ideal contains $0.$
+
+:::
+
+In particular, by 2. the base of distinguished open sets is closed under finite intersections.
+
+## Ideals Of Vanishing Functions
+
+For a subset $Y \subseteq \operatorname{Spec} A$ we write $\mathbb{I}(Y) := \bigcap_{\mathfrak{p} \in Y} \mathfrak{p}$ for the ideal of functions vanishing on all of $Y.$
+
+:::lemma{#lemma-zariski-closure}
+
+Let $Y \subseteq \operatorname{Spec} A.$ The Zariski closure of $Y$ is $\overline{Y} = \mathbb{V}(\mathbb{I}(Y)).$
+
+:::
+
+:::proof
+
+Every $\mathfrak{p} \in Y$ contains $\mathbb{I}(Y),$ so $Y \subseteq \mathbb{V}(\mathbb{I}(Y)),$ which is closed. Conversely, let $\mathbb{V}(\mathfrak{a})$ be a closed set containing $Y.$ Then $\mathfrak{a} \subseteq \mathfrak{p}$ for every $\mathfrak{p} \in Y,$ so $\mathfrak{a} \subseteq \mathbb{I}(Y)$ and hence $\mathbb{V}(\mathbb{I}(Y)) \subseteq \mathbb{V}(\mathfrak{a}).$ So $\mathbb{V}(\mathbb{I}(Y))$ is the smallest closed set containing $Y.$
+
+:::
+
+## Continuity
+
+Recall that for a ring homomorphism $\varphi \colon A \rightarrow B$ we have a map of sets $\operatorname{Spec}_{\varphi} \colon \operatorname{Spec} B \rightarrow \operatorname{Spec} A,$ $\mathfrak{q} \mapsto \varphi^{-1}(\mathfrak{q}).$ We are now going to show that $\operatorname{Spec}_{\varphi}$ is continuous in the Zariski topology.
+
+:::proposition{#proposition-preimages-and-images}
+
+Let $\varphi \colon A \rightarrow B$ be a ring homomorphism.
+
+1. *(Preimages.)* For every ideal $\mathfrak{a} \subseteq A$ we have
+
+   $$
+   \operatorname{Spec}_{\varphi}^{-1}(\mathbb{V}(\mathfrak{a})) = \mathbb{V}(\langle \varphi(\mathfrak{a}) \rangle).
+   $$
+
+   In particular for $f \in A$ we have that
+
+   $$
+   \operatorname{Spec}_{\varphi}^{-1}(\mathbb{D}(f)) = \mathbb{D}(\varphi(f)).
+   $$
+
+2. *(Images.)* For every ideal $\mathfrak{b} \subseteq B$ we have
+
+   $$
+   \overline{\operatorname{Spec}_{\varphi}(\mathbb{V}(\mathfrak{b}))} = \mathbb{V}(\varphi^{-1}(\mathfrak{b})).
+   $$
+
+:::
+
+:::proof
+
+1. For $\mathfrak{q} \in \operatorname{Spec} B$ we have
+
+   $$
+   \mathfrak{a} \subseteq \varphi^{-1}(\mathfrak{q}) \iff \varphi(\mathfrak{a}) \subseteq \mathfrak{q} \iff \langle \varphi(\mathfrak{a}) \rangle \subseteq \mathfrak{q},
+   $$
+
+   which is the first equality. Similarly $f \notin \varphi^{-1}(\mathfrak{q})$ if and only if $\varphi(f) \notin \mathfrak{q},$ which is the second.
+
+2. By [](#lemma-zariski-closure), the left hand side is $\mathbb{V}(\mathfrak{c})$ with
+
+   $$
+   \mathfrak{c} = \bigcap_{\mathfrak{q} \supseteq \mathfrak{b}} \varphi^{-1}(\mathfrak{q}) = \varphi^{-1} \Big( \bigcap_{\mathfrak{q} \supseteq \mathfrak{b}} \mathfrak{q} \Big) = \varphi^{-1}(\sqrt{\mathfrak{b}}),
+   $$
+
+   using that the intersection of all prime ideals containing $\mathfrak{b}$ is $\sqrt{\mathfrak{b}}.$ Now $a \in \varphi^{-1}(\sqrt{\mathfrak{b}})$ if and only if $\varphi(a)^n = \varphi(a^n) \in \mathfrak{b}$ for some $n,$ so $\varphi^{-1}(\sqrt{\mathfrak{b}}) = \sqrt{\varphi^{-1}(\mathfrak{b})}.$ Since vanishing sets do not change under taking radicals, $\mathbb{V}(\mathfrak{c}) = \mathbb{V}(\varphi^{-1}(\mathfrak{b})).$
+
+:::
+
+:::corollary{#corollary-continuity}
+
+Let $\varphi \colon A \rightarrow B$ be a ring homomorphism. Then $\operatorname{Spec}_{\varphi} \colon \operatorname{Spec} B \rightarrow \operatorname{Spec} A$ is continuous with respect to the Zariski topologies.
+
+:::
+
+:::proof
+
+*Via preimages.* By 1. of [](#proposition-preimages-and-images), the preimage of every closed set $\mathbb{V}(\mathfrak{a})$ is the closed set $\mathbb{V}(\langle \varphi(\mathfrak{a}) \rangle).$ Equivalently, the preimage of every basic open set $\mathbb{D}(f)$ is the basic open set $\mathbb{D}(\varphi(f)),$ and since every open set is a union of basic open sets, preimages of open sets are open.
+
+*Via images.* A map $g \colon X \rightarrow Y$ of topological spaces is continuous if and only if $g(\overline{Z}) \subseteq \overline{g(Z)}$ for all subsets $Z \subseteq X.$ Let $Z \subseteq \operatorname{Spec} B$ and put $\mathfrak{b} := \mathbb{I}(Z),$ so that $\overline{Z} = \mathbb{V}(\mathfrak{b})$ by [](#lemma-zariski-closure). On the one hand, by 2. of [](#proposition-preimages-and-images),
+
+$$
+\operatorname{Spec}_{\varphi}(\overline{Z}) \subseteq \overline{\operatorname{Spec}_{\varphi}(\mathbb{V}(\mathfrak{b}))} = \mathbb{V}(\varphi^{-1}(\mathfrak{b})).
+$$
+
+On the other hand, by [](#lemma-zariski-closure) again,
+
+$$
+\mathbb{I}(\operatorname{Spec}_{\varphi}(Z)) = \bigcap_{\mathfrak{q} \in Z} \varphi^{-1}(\mathfrak{q}) = \varphi^{-1} \Big( \bigcap_{\mathfrak{q} \in Z} \mathfrak{q} \Big) = \varphi^{-1}(\mathfrak{b}), \qquad \text{so} \qquad \overline{\operatorname{Spec}_{\varphi}(Z)} = \mathbb{V}(\varphi^{-1}(\mathfrak{b})).
+$$
+
+Together, $\operatorname{Spec}_{\varphi}(\overline{Z}) \subseteq \overline{\operatorname{Spec}_{\varphi}(Z)}.$
+
+:::
+
+## Quotients And Localizations
+
+Recall from [](post:schemes-2) and [](post:schemes-3) the two basic examples of the map $\operatorname{Spec}_{\varphi}.$
+
+1. *Quotients.* Let $\mathfrak{a} \subseteq A$ be an ideal and $\pi \colon A \rightarrow A/\mathfrak{a},$ $a \mapsto \bar a = a + \mathfrak{a},$ the quotient map. Then
+
+   $$
+   \operatorname{Spec}_{\pi} \colon \operatorname{Spec} A/\mathfrak{a} \rightarrow \operatorname{Spec} A, \qquad \mathfrak{q} \mapsto \pi^{-1}(\mathfrak{q}),
+   $$
+
+   is exactly the first map in the [correspondence theorem for quotients](post:schemes-2#proposition-correspondence-theorem-for-quotients). It is injective with image $\{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{a} \subseteq \mathfrak{p} \} = \mathbb{V}(\mathfrak{a}).$
+
+2. *Localizations.* Let $S \subseteq A$ be a multiplicative subset and $\iota \colon A \rightarrow S^{-1}A,$ $a \mapsto a/1,$ the localization map. Then
+
+   $$
+   \operatorname{Spec}_{\iota} \colon \operatorname{Spec} S^{-1}A \rightarrow \operatorname{Spec} A, \qquad \mathfrak{q} \mapsto \iota^{-1}(\mathfrak{q}),
+   $$
+
+   is exactly the first map in the [correspondence theorem for localizations](post:schemes-3#proposition-correspondence-theorem-for-localizations). It is injective with image $\{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \}.$
+
+   The most important case is $S = A \setminus \mathfrak{p}$ for a prime ideal $\mathfrak{p},$ where we write $A_{\mathfrak{p}} := S^{-1}A.$ A prime ideal is disjoint from $A \setminus \mathfrak{p}$ if and only if it is contained in $\mathfrak{p},$ so the image of $\operatorname{Spec}_{\iota}$ is $\{ \mathfrak{p}' \in \operatorname{Spec} A : \mathfrak{p}' \subseteq \mathfrak{p} \}.$
+
+There these were statements about *sets*. Now that $\operatorname{Spec}$ carries a topology, we upgrade them to statements about *topological spaces*: $\operatorname{Spec} A/\mathfrak{a}$ is not merely in bijection with $\mathbb{V}(\mathfrak{a}),$ it *is* $\mathbb{V}(\mathfrak{a})$ as a topological space, and similarly for $S^{-1}A.$
+
+Recall that if $Y \subseteq X$ is a subset of a topological space, the *subspace topology* on $Y$ has as closed sets the sets $C \cap Y$ with $C \subseteq X$ closed. A map $g \colon X' \rightarrow X$ is a *homeomorphism onto its image* if it is a homeomorphism $X' \rightarrow g(X')$ when $g(X')$ carries the subspace topology. If $g$ is injective and continuous, this holds if and only if $g$ maps closed sets of $X'$ to closed sets of $g(X').$
+
+The first statement of the next proposition says that the passage from $A$ to $A / \mathfrak{p}$ cuts out all prime ideals except those containing $\mathfrak{p}.$
+
+The second statement says that the passage from $A$ to $A_{\mathfrak{p}}$ cuts out all prime ideals except those contained in $\mathfrak{p}.$
+
+:::proposition{#proposition-homeomorphisms-onto-the-image}
+
+Let $A$ be a ring.
+
+1. Let $\mathfrak{a} \subseteq A$ be an ideal. Then $\operatorname{Spec}_{\pi} \colon \operatorname{Spec} A/\mathfrak{a} \rightarrow \operatorname{Spec} A$ is a homeomorphism onto the closed subset $\mathbb{V}(\mathfrak{a}).$
+
+2. Let $S \subseteq A$ be a multiplicative subset. Then $\operatorname{Spec}_{\iota} \colon \operatorname{Spec} S^{-1}A \rightarrow \operatorname{Spec} A$ is a homeomorphism onto the subspace $\{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \}.$
+
+   In particular, for a prime ideal $\mathfrak{p} \subset A,$ the space $\operatorname{Spec} A_{\mathfrak{p}}$ is homeomorphic to the subspace $\{ \mathfrak{p}' \in \operatorname{Spec} A : \mathfrak{p}' \subseteq \mathfrak{p} \}.$
+
+:::
+
+:::proof
+
+Let $\varphi$ be $\pi$ or $\iota.$ As we have just recalled, $\operatorname{Spec}_{\varphi}$ is injective with the stated image, and by [](#corollary-continuity) it is continuous. It remains to show that $\operatorname{Spec}_{\varphi}$ maps closed sets to closed sets of its image. We claim that for every ideal $\mathfrak{b} \subseteq B$
+
+$$
+\operatorname{Spec}_{\varphi}(\mathbb{V}(\mathfrak{b})) = \mathbb{V}(\varphi^{-1}(\mathfrak{b})) \cap \operatorname{Im}(\operatorname{Spec}_{\varphi}),
+$$
+
+which is closed in the image by definition of the subspace topology.
+
+For $\subseteq$: if $\mathfrak{q} \supseteq \mathfrak{b},$ then $\varphi^{-1}(\mathfrak{q}) \supseteq \varphi^{-1}(\mathfrak{b}).$ For $\supseteq$: let $\mathfrak{p} = \varphi^{-1}(\mathfrak{q})$ be a point of the image with $\mathfrak{p} \supseteq \varphi^{-1}(\mathfrak{b}).$ By 2. of [](post:schemes-3#lemma-ideals-of-quotients-and-localizations), $\mathfrak{q} \supseteq \mathfrak{b},$ so $\mathfrak{p} \in \operatorname{Spec}_{\varphi}(\mathbb{V}(\mathfrak{b})).$
+
+In the quotient case we even have $\varphi^{-1}(\mathfrak{b}) \supseteq \pi^{-1}(0) = \mathfrak{a},$ so $\mathbb{V}(\pi^{-1}(\mathfrak{b})) \subseteq \mathbb{V}(\mathfrak{a})$ and $\operatorname{Spec}_{\pi}(\mathbb{V}(\mathfrak{b})) = \mathbb{V}(\pi^{-1}(\mathfrak{b}))$ is closed in $\operatorname{Spec} A$ itself.
+
+:::
+
+Compare this with 2. of [](#proposition-preimages-and-images): for an arbitrary $\varphi$ we only know that the *closure* of $\operatorname{Spec}_{\varphi}(\mathbb{V}(\mathfrak{b}))$ is $\mathbb{V}(\varphi^{-1}(\mathfrak{b})).$ For quotients and localizations no closure is needed, up to intersecting with the image.
+
+With the topology, 2. of [](post:schemes-3#proposition-localize-and-divide) also becomes a statement about spaces: for prime ideals $\mathfrak{q} \subseteq \mathfrak{p},$ the space $\operatorname{Spec} A_{\mathfrak{p}} / \mathfrak{q}A_{\mathfrak{p}}$ is homeomorphic to the subspace of all prime ideals between $\mathfrak{q}$ and $\mathfrak{p}.$
+
+## Closed Points
+
+:::definition
+
+A point $x$ of a topological space $X$ is a *closed point* if the set $\{ x \}$ is closed in $X.$
+
+:::
+
+In $\mathbb{R}^n$ or $\mathbb{C}^n$ with their usual topologies every point is closed. In the Zariski topology this is no longer true.
+
+:::proposition{#proposition-closure-of-a-point}
+
+Let $A$ be a ring and $\mathfrak{p} \in \operatorname{Spec} A.$ Then
+
+$$
+\overline{\{ \mathfrak{p} \}} = \mathbb{V}(\mathfrak{p}).
+$$
+
+In particular, $\mathfrak{p}$ is a closed point of $\operatorname{Spec} A$ if and only if $\mathfrak{p}$ is a maximal ideal.
+
+:::
+
+:::proof
+
+By [](#lemma-zariski-closure), $\overline{\{ \mathfrak{p} \}} = \mathbb{V}(\mathbb{I}(\{ \mathfrak{p} \})) = \mathbb{V}(\mathfrak{p}).$ So $\{ \mathfrak{p} \}$ is closed if and only if $\mathbb{V}(\mathfrak{p}) = \{ \mathfrak{p} \},$ that is, if and only if no prime ideal strictly contains $\mathfrak{p}.$ Since every proper ideal is contained in a maximal ideal, which is prime, this happens if and only if $\mathfrak{p}$ is maximal.
+
+:::
+
+:::remark{title="Classical points"}
+
+The closed points are the points we know from classical algebraic geometry. For example, if $k$ is algebraically closed, Hilbert's Nullstellensatz says that the maximal ideals of $k[x_1, \ldots, x_n]$ are exactly the ideals $\langle x_1 - a_1, \ldots, x_n - a_n \rangle$ with $(a_1, \ldots, a_n) \in k^n.$ So the closed points of $\operatorname{Spec} k[x_1, \ldots, x_n]$ are the points of $k^n,$ and the other points of the spectrum are new. Moreover, if $A$ is a finitely generated algebra over a field, one can show using the Nullstellensatz that the closed points of $\operatorname{Spec} A$ are dense. This is not true for arbitrary rings. We will not need these facts here.
+
+:::
+
+## Specialization And Generization
+
+In earlier posts we spoke loosely of one point "lying on" another, for example the point $(2, 4)$ lying on the parabola $y = x^2.$ Points cannot contain each other, but the closure of a point can contain another point. This makes the idea precise.
+
+:::definition
+
+Let $x, y$ be points of a topological space $X.$ We say that $x$ is a *specialization* of $y,$ and that $y$ is a *generization* of $x,$ if
+
+$$
+x \in \overline{\{ y \}}.
+$$
+
+:::
+
+:::proposition
+
+Let $A$ be a ring and $\mathfrak{p}, \mathfrak{q} \in \operatorname{Spec} A.$ Then $\mathfrak{q}$ is a specialization of $\mathfrak{p}$ if and only if $\mathfrak{p} \subseteq \mathfrak{q}.$
+
+:::
+
+:::proof
+
+We have $\mathfrak{q} \in \overline{\{ \mathfrak{p} \}} = \mathbb{V}(\mathfrak{p})$ if and only if $\mathfrak{p} \subseteq \mathfrak{q}.$
+
+:::
+
+So bigger prime ideals are more special points. A closed point is a point which has no specialization other than itself, and in $\operatorname{Spec} A$ these are the maximal ideals.

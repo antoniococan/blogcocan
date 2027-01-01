@@ -1,10 +1,10 @@
 ---
 title: "Schemes - 3"
-subtitle: "The Structure Sheaf"
+subtitle: "Localization"
 author: "Antonio Cocan"
-pubDatetime: 2026-12-13T18:13:00+02:00
-modDatetime: 2026-12-13T18:15:00+02:00
-description: "How the spectrum remembers its ring: localizations, partitions of unity, and a sheaf of rings on Spec A."
+pubDatetime: 2026-12-09T18:10:00+02:00
+modDatetime: 2027-01-01T17:00:00+02:00
+description: "Fractions in any ring: which points survive when we make elements invertible, and how we zoom in on one prime ideal."
 tags:
   - mathematics
   - algebraic-geometry
@@ -14,152 +14,267 @@ draft: false
 
 ## Introduction
 
-In [](post:schemes-2) we turned $\operatorname{Spec} A$ into a topological space by placing the Zariski topology onto it, and we saw that the distinguished open subsets $\mathbb{D}(f)$ are a base for this topology. We also saw that a function is not determined by its values at points. Thus the topological space $\operatorname{Spec} A$ does not remember the whole ring $A.$
+In [](post:schemes-2) we divided a ring by an ideal, and this kept the points where all elements of the ideal vanish. In this post we do the opposite. We make some elements invertible, and this keeps the points where none of them vanishes. This is called *localization*. We use it in two ways: to remove the zeros of one function $f,$ and to zoom in on one prime ideal $\mathfrak{p}.$
 
-In this post we add the missing information. We define the *structure sheaf* $\mathscr{O}_{\operatorname{Spec} A},$ a sheaf of rings on $\operatorname{Spec} A$ whose sections over $\mathbb{D}(f)$ are the elements of the localization $A_f.$ To prove that it is a sheaf, we use an algebraic analogue of partitions of unity.
+## Fractions
 
-## The Spectrum As A Ringed Space
-
-Since a sheaf on a base of the topology determines a sheaf on the whole space, unique up to unique isomorphism, it suffices to define a sheaf on its base. Since the distinguished open subsets $\mathbb{D}(f)$ are a topological base for the Zariski topology on $\operatorname{Spec} A,$ we are going to define the sheaf on the base.
-
-For the motivation of the definition, consider the case of rational functions $g/s$ on an open subset $U.$ We should be allowed to divide by any function that is nowhere zero on $U,$ since $g/s$ makes sense at every point of $U$ exactly when $s$ doesn't vanish there.
-
-Thus we want fractions $g/s$ so that $g, s \in A$ but $s$ does not vanish on $\mathbb{D}(f),$ i.e. we want to be able to divide by $s$ on $\mathbb{D}(f).$ For this consider the multiplicative subset $S_{\mathbb{D}(f)} = \{ s \in A : s \text{ is nowhere zero on } \mathbb{D}(f) \}.$
-
-:::definition
-
-Let $A$ be a ring. We define the *structure sheaf of* $\operatorname{Spec} A$ on distinguished open sets $\mathbb{D}(f)$ to be the localization
+Recall that a subset $S \subseteq A$ is *multiplicative* if $1 \in S$ and $st \in S$ for all $s, t \in S$. The *localization* $S^{-1}A$ is the set of pairs $(a, s) \in A \times S$ modulo the equivalence relation
 
 $$
-\mathscr{O}_{\operatorname{Spec} A}(\mathbb{D}(f)) := S_{\mathbb{D}(f)}^{-1}A = \Big \{ \frac{a}{s} : a \in A, s \in S_{\mathbb{D}(f)} \Big \}
+(a, s) \sim (b, t) \iff u(at - bs) = 0 \text{ for some } u \in S,
 $$
 
-at the multiplicative subset $S_{\mathbb{D}(f)} = \{ s \in A : s(\mathfrak{p}) \neq 0, \forall \mathfrak{p} \in \mathbb{D}(f) \}.$
+where we write $\frac{a}{s}$ for the class of $(a, s)$. It is a ring under $\frac{a}{s} + \frac{b}{t} = \frac{ta + sb}{st}$ and $\frac{a}{s} \cdot \frac{b}{t} = \frac{ab}{st}$, and it comes with the *localization map* $\iota \colon A \rightarrow S^{-1}A$, $a \mapsto \frac{a}{1}$. Every element $\frac{s}{1}$ with $s \in S$ is a unit, with inverse $\frac{1}{s}$. For an ideal $\mathfrak{a} \subseteq A$ we write $S^{-1}\mathfrak{a} = \{ \frac{a}{s} : a \in \mathfrak{a}, s \in S \}$.
 
-:::
+## The Prime Ideals Of A Localization
 
-:::proposition
+We show that the prime ideals of $S^{-1}A$ correspond to the prime ideals of $A$ that do not meet $S$.
 
-Let $f, s \in A.$ The following are equivalent.
+:::proposition{#proposition-correspondence-theorem-for-localizations title="Correspondence theorem for localizations"}
 
-1. $s$ does not vanish on $\mathbb{D}(f).$
-
-2. $\mathbb{D}(f) \subseteq \mathbb{D}(s).$
-
-3. $f \in \sqrt{\langle s \rangle}.$
-
-4. $s/1$ is invertible in $A_f = S^{-1}_{f}A.$
-
-:::
-
-:::proof
-
-:::
-
-:::proposition
-
-We have that
-
-$$
-\mathscr{O}_{\operatorname{Spec} A}(\mathbb{D}(f)) \cong A_{f}
-$$
-
-via isomorphism $\iota \colon A_f \rightarrow \mathscr{O}_{\operatorname{Spec} A}(\mathbb{D}(f))$ given by $g/f^{m} \mapsto g/f^{m}.$
-
-:::
-
-:::proof
-
-:::
-
-Henceforth we identify
-
-$$
-\boxed{\mathscr{O}_{\operatorname{Spec} A}(\mathbb{D}(f)) = A_f}
-$$
-
-We now want to define restriction morphisms. Let $\mathbb{D}(g) \subseteq \mathbb{D}(f)$ and we want to define $\rho^{\mathbb{D}(f)}_{\mathbb{D}(g)} \colon A_f \rightarrow A_g.$ Recall that $\mathbb{D}(g) \subseteq \mathbb{D}(f) \iff g \in \sqrt{\langle f \rangle} \iff g^m = fb.$
-
-Hence we define
+Let $A$ be a ring, $S \subseteq A$ a multiplicative subset and $\iota \colon A \rightarrow S^{-1}A$ the localization map. Then the maps
 
 $$
 \begin{aligned}
-\rho^{\mathbb{D}(f)}_{\mathbb{D}(g)} \colon & A_f \rightarrow A_g, \\
-& \frac{a}{f^n} \mapsto \rho^{\mathbb{D}(f)}_{\mathbb{D}(g)} \Big ( \frac{a}{f^n} \Big ) = \frac{ab^n}{g^{mn}}.
+& \operatorname{Spec} S^{-1}A \rightarrow \{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \} \\
+& \mathfrak{q} \mapsto \iota^{-1}(\mathfrak{q}) = \{ a \in A : \tfrac{a}{1} \in \mathfrak{q} \}
 \end{aligned}
 $$
 
-To prove that the above is a sheaf on $\operatorname{Spec} A$ we will use a tool which is the algebraic analogue of partitions of unity.
+and
 
-:::proposition{#proposition-algebraic-partitions-of-unity title="Algebraic Partitions of Unity"}
+$$
+\begin{aligned}
+& \{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \} \rightarrow \operatorname{Spec} S^{-1}A \\
+& \mathfrak{p} \mapsto S^{-1}\mathfrak{p} = \{ \tfrac{a}{s} \in S^{-1}A : a \in \mathfrak{p}, s \in S \}
+\end{aligned}
+$$
 
-Let $f \in A$ and $f_i \in A$ for $i \in I$. Then
+are inverse to each other and preserve inclusion in both directions.
 
-$$\mathbb D(f) \subseteq \bigcup_{i \in I} \mathbb D(f_i) \iff f \in \sqrt{\langle f_i : i \in I \rangle}.$$
+:::
 
-In that case, for every $k \geq 1$ there exist a finite subset $F \subseteq I$, an integer $M \geq 1$ and elements $t_i \in A$ such that
+:::proof
+Exercise. (Hint: $\iota^{-1}(\mathfrak{q})$ does not meet $S$, since $\frac{s}{1}$ is a unit and $\mathfrak{q}$ is proper. The key step in the other direction is that for a prime $\mathfrak{p}$ with $\mathfrak{p} \cap S = \varnothing$ we have $\frac{a}{s} \in S^{-1}\mathfrak{p} \iff a \in \mathfrak{p}$, for *every* representative $\frac{a}{s}$: if $\frac{a}{s} = \frac{b}{t}$ with $b \in \mathfrak{p}$, then $uta = usb \in \mathfrak{p}$ for some $u \in S$, and $ut \notin \mathfrak{p}$.)
+:::
 
-$$f^M = \sum_{i \in F} t_i f_i^k .$$
+Unlike the [correspondence theorem for quotients](post:schemes-2#proposition-correspondence-theorem-for-quotients), this one concerns only prime ideals. For arbitrary ideals the map $\mathfrak{a} \mapsto S^{-1}\mathfrak{a}$ is not injective, even on ideals disjoint from $S$: with $A = \mathbb{Z}$ and $S = \{ 1, 2, 4, \ldots \}$ we have $S^{-1}\langle 6 \rangle = S^{-1}\langle 3 \rangle$.
 
-In particular, $\mathbb D(f) = \bigcup_{i \in F} \mathbb D(f_i)$ if also $\mathbb D(f_i) \subseteq \mathbb D(f)$ for all $i$, and in $A_f$ we have $1 = \sum_{i \in F} \frac{t_i}{f^M} f_i^k$.
+In the language of induced maps, let $S \subseteq A$ be a multiplicative subset and $\iota \colon A \rightarrow S^{-1}A$ the localization map. The induced map is
+
+$$
+\operatorname{Spec}_{\iota} \colon \operatorname{Spec}(S^{-1}A) \rightarrow \operatorname{Spec} A, \qquad \mathfrak{q} \mapsto \iota^{-1}(\mathfrak{q}),
+$$
+
+which is exactly the first map in [](#proposition-correspondence-theorem-for-localizations). Hence $\operatorname{Spec}_{\iota}$ is injective with image $\{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \}$.
+
+## Two Important Cases
+
+The two most important multiplicative subsets are $S_f = \{ 1, f, f^2, \ldots \}$ for $f \in A$, and $S_{\mathfrak{p}} = A \setminus \mathfrak{p}$ for a prime ideal $\mathfrak{p}$. The latter is multiplicative precisely because $\mathfrak{p}$ is prime. We write
+
+$$
+A_f := S_f^{-1}A, \qquad A_{\mathfrak{p}} := S_{\mathfrak{p}}^{-1}A.
+$$
+
+:::corollary{#corollary-primes-of-localizations}
+
+Let $A$ be a ring.
+
+1. For $f \in A$, the map $\mathfrak{q} \mapsto \iota^{-1}(\mathfrak{q})$ is a bijection from $\operatorname{Spec} A_f$ onto $\{ \mathfrak{p} \in \operatorname{Spec} A : f \notin \mathfrak{p} \}$, with inverse $\mathfrak{p} \mapsto \{ \frac{a}{f^n} : a \in \mathfrak{p}, n \geq 0 \}$.
+2. For a prime ideal $\mathfrak{p} \subseteq A$, the map $\mathfrak{Q} \mapsto \iota^{-1}(\mathfrak{Q})$ is a bijection from $\operatorname{Spec} A_{\mathfrak{p}}$ onto $\{ \mathfrak{q} \in \operatorname{Spec} A : \mathfrak{q} \subseteq \mathfrak{p} \}$, with inverse $\mathfrak{q} \mapsto \mathfrak{q}A_{\mathfrak{p}} = \{ \frac{a}{s} : a \in \mathfrak{q}, s \notin \mathfrak{p} \}$.
 
 :::
 
 :::proof
 
-:::
+By the [correspondence theorem for localizations](#proposition-correspondence-theorem-for-localizations) it suffices to identify the primes disjoint from $S$.
 
-:::remark{title="Why partitions of unity"}
-
-In differential geometry, a partition of unity subordinate to an open cover $M = \bigcup_i U_i$ of a manifold is a family of smooth functions $\varphi_i$ such that:
-
-each $\varphi_i$ vanishes outside $U_i$;
-$\sum_i \varphi_i = 1$, with the sum finite near each point.
-
-It is used to pass from local to global information. If $s$ is a function with $s|_{U_i} = 0$ for all $i$, then each $\varphi_i s$ is zero, because $\varphi_i$ vanishes outside $U_i$ and $s$ vanishes on $U_i$. Hence
-
-$$s = \Big( \sum_i \varphi_i \Big) s = \sum_i \varphi_i s = 0.$$
-
-More generally, local pieces $s_i$ on $U_i$ can be patched together into $\sum_i \varphi_i s_i$.
-
-On $\operatorname{Spec} A$ there are no bump functions, but [](#proposition-algebraic-partitions-of-unity) provides a substitute. Suppose $\mathbb D(f) = \bigcup_{i \in I} \mathbb D(f_i)$. Then in $A_f$, the ring of functions on $\mathbb D(f)$, we have
-
-$$1 = \sum_{i \in F} \varphi_i, \qquad \varphi_i := \frac{t_i}{f^M}\, f_i^k .$$
-
-This sum is finite, and each $\varphi_i$ vanishes outside $\mathbb D(f_i)$: at a point $\mathfrak p \notin \mathbb D(f_i)$ we have $f_i \in \mathfrak p$, so $\varphi_i(\mathfrak p) = 0$. So the $\varphi_i$ form an algebraic partition of unity subordinate to the cover $\{\mathbb D(f_i)\}_{i \in F}$. The identity axiom below is the argument $s = \sum_i \varphi_i s = 0$, and gluability will patch local sections together using the $\varphi_i$.
-
-For $f = 1$ the statement reads: $\operatorname{Spec} A = \bigcup_{i \in I} \mathbb D(f_i)$ if and only if $1 = \sum_{i \in F} t_i f_i^k$ for some finite $F \subseteq I$. That is literally a partition of $1$ in $A$.
+1. For a prime $\mathfrak{p}$ we have $\mathfrak{p} \cap S_f = \varnothing$ if and only if $f^n \notin \mathfrak{p}$ for all $n \geq 0$, if and only if $f \notin \mathfrak{p}$. Indeed, $f^0 = 1 \notin \mathfrak{p}$ since $\mathfrak{p}$ is proper, and $f^n \in \mathfrak{p}$ implies $f \in \mathfrak{p}$ since $\mathfrak{p}$ is prime.
+2. For a prime $\mathfrak{q}$ we have $\mathfrak{q} \cap (A \setminus \mathfrak{p}) = \varnothing$ if and only if every element of $\mathfrak{q}$ lies in $\mathfrak{p}$, that is, $\mathfrak{q} \subseteq \mathfrak{p}$.
 
 :::
 
-:::proposition
+## Calculating With Prime Ideals
 
-The structure sheaf $\mathscr{O}_{\operatorname{Spec} A}(\mathbb{D}(f))$ is a sheaf of rings on the base of distinguished open subsets, and hence determines a sheaf on the topological space $\operatorname{Spec} A.$
+As for quotients, one moves between the two descriptions using generators, but with one extra point of care. If $\mathfrak{p} = \langle g_1, \ldots, g_s \rangle$ is a prime ideal of $A$ with $\mathfrak{p} \cap S = \varnothing$, then
+
+$$
+S^{-1}\mathfrak{p} = \Big\langle \frac{g_1}{1}, \ldots, \frac{g_s}{1} \Big\rangle,
+$$
+
+so going *down* to $S^{-1}A$ means writing the generators as fractions. Going *up*, a prime ideal $\mathfrak{q}$ of $S^{-1}A$ is sent to $\iota^{-1}(\mathfrak{q}) = \{ a \in A : \frac{a}{1} \in \mathfrak{q} \}$. Here one cannot simply clear denominators from arbitrary generators: in $\mathbb{Z}[\frac{1}{2}]$ we have $\langle \frac{6}{1} \rangle = \langle \frac{3}{1} \rangle$, since $\frac{2}{1}$ is a unit, and $\iota^{-1}$ of this ideal is $\langle 3 \rangle$, not $\langle 6 \rangle$. The safe recipe is to write $\mathfrak{q} = S^{-1}\mathfrak{p}$ with $\mathfrak{p}$ a prime of $A$ disjoint from $S$, which [](#proposition-correspondence-theorem-for-localizations) guarantees is possible; then $\iota^{-1}(\mathfrak{q}) = \mathfrak{p}$.
+
+Again the bijection is not an equality: the prime ideals of $S^{-1}A$ consist of fractions. But it preserves inclusions, and the residue fields agree. Indeed, $S^{-1}A/S^{-1}\mathfrak{p}$ is the localization of the domain $A/\mathfrak{p}$ at the image of $S$, which lies between $A/\mathfrak{p}$ and its fraction field, so both have fraction field $\operatorname{Frac}(A/\mathfrak{p})$. One therefore usually identifies the two sides and writes
+
+$$
+\operatorname{Spec}(S^{-1}A) = \{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \}.
+$$
+
+:::examples
+
+1. Let $A = \mathbb{Z}$ and $f = 2$, so $A_f = \mathbb{Z}[\frac{1}{2}]$. By [](#corollary-primes-of-localizations), its prime ideals correspond to the primes of $\mathbb{Z}$ not containing $2$, so
+
+   $$
+   \operatorname{Spec} \mathbb{Z}[\tfrac{1}{2}] = \{ \langle 0 \rangle \} \cup \{ \langle p \rangle : p \text{ an odd prime} \}.
+   $$
+
+   Inverting $2$ removes exactly the point $\langle 2 \rangle$. Literally, the point $\langle p \rangle$ is the ideal $\langle \frac{p}{1} \rangle = \{ \frac{pa}{2^n} : a \in \mathbb{Z}, n \geq 0 \}$ of $\mathbb{Z}[\frac{1}{2}]$. Similarly, $\operatorname{Spec} \mathbb{Z}[\frac{1}{6}]$ is $\operatorname{Spec} \mathbb{Z}$ with the two points $\langle 2 \rangle$ and $\langle 3 \rangle$ removed.
+
+2. Let $A = \mathbb{Z}$ and $\mathfrak{p} = \langle p \rangle$ for a prime $p$, so $A_{\mathfrak{p}} = \mathbb{Z}_{\langle p \rangle} = \{ \frac{a}{s} : p \nmid s \}$. By [](#corollary-primes-of-localizations), its prime ideals correspond to the primes of $\mathbb{Z}$ contained in $\langle p \rangle$, so
+
+   $$
+   \operatorname{Spec} \mathbb{Z}_{\langle p \rangle} = \{ \langle 0 \rangle, \langle p \rangle \}.
+   $$
+
+   Literally, these are the zero ideal and $p\mathbb{Z}_{\langle p \rangle} = \{ \frac{pa}{s} : p \nmid s \}$, the unique maximal ideal. Localizing at $\langle p \rangle$ keeps only the point $\langle p \rangle$ and the points that lie "around" it.
+
+3. Let $A = \mathbb{Z}$ and $S = \mathbb{Z} \setminus \{ 0 \}$, which is $A \setminus \mathfrak{p}$ for the prime $\mathfrak{p} = \langle 0 \rangle$. Then $S^{-1}\mathbb{Z} = \mathbb{Q}$, and the only prime of $\mathbb{Z}$ contained in $\langle 0 \rangle$ is $\langle 0 \rangle$ itself, so $\operatorname{Spec} \mathbb{Q} = \{ \langle 0 \rangle \}$, as it must be for a field. Note that $\langle 0 \rangle$ is maximal in $\mathbb{Q}$ but not in $\mathbb{Z}$: unlike for quotients, maximal ideals need not correspond to maximal ideals under localization.
+
+4. Let $k$ be an algebraically closed field, $A = k[x]$ and $f = x$, so $A_x = k[x, \frac{1}{x}]$. By our computation of $\operatorname{Spec} k[x]$ and [](#corollary-primes-of-localizations),
+
+   $$
+   \operatorname{Spec} k[x, \tfrac{1}{x}] = \{ \langle 0 \rangle \} \cup \{ \langle x - a \rangle : a \in k, \ a \neq 0 \},
+   $$
+
+   the line with the origin removed. Localizing instead at $\mathfrak{p} = \langle x \rangle$ gives $\operatorname{Spec} k[x]_{\langle x \rangle} = \{ \langle 0 \rangle, \langle x \rangle \}$: only the origin and the generic point survive.
+
+5. Let $k$ be an algebraically closed field, $A = k[x, y]$ and $f = y - x^2$. By our computation of $\operatorname{Spec} k[x, y]$ and [](#corollary-primes-of-localizations), the points of $\operatorname{Spec} A_f$ are the primes of $k[x, y]$ not containing $y - x^2$:
+
+   - $\langle 0 \rangle$;
+   - $\langle g \rangle$ for $g$ irreducible and not a constant multiple of $y - x^2$;
+   - $\langle x - a, y - b \rangle$ with $b \neq a^2$, since $y - x^2 \in \langle x - a, y - b \rangle$ if and only if $b - a^2 = 0$.
+
+   So $\operatorname{Spec} A_f$ is the plane with the parabola removed: both the classical points $(a, a^2)$ and the point $\langle y - x^2 \rangle$ are thrown out. Curves crossing the parabola, such as the $x$-axis $\langle y \rangle$, survive as points; only their intersection points with the parabola disappear.
+
+6. Let $k$ be an algebraically closed field, $A = k[x, y]$ and $\mathfrak{p} = \langle x, y \rangle$, the origin. By [](#corollary-primes-of-localizations), the points of $\operatorname{Spec} A_{\mathfrak{p}}$ are the primes contained in $\langle x, y \rangle$:
+
+   - $\langle 0 \rangle$;
+   - $\langle g \rangle$ for $g$ irreducible with $g(0, 0) = 0$;
+   - $\langle x, y \rangle$ itself.
+
+   These are the whole plane, the irreducible curves through the origin, and the origin. All other points are thrown out: $A_{\mathfrak{p}}$ only sees what passes through the origin.
+
+7. Localization can be combined with quotients. Let $k$ be an algebraically closed field, $A = k[x, y]/\langle xy \rangle$, the union of the two axes, and $f = \bar{x}$. By our computation of $\operatorname{Spec} A$ in the [examples on quotients](post:schemes-2#examples-spectra-of-quotients), the primes not containing $\bar{x}$ are $\langle y \rangle$ and $\langle x - a, y \rangle$ with $a \neq 0$. These are the $x$-axis with the origin removed, which matches $\operatorname{Spec} k[x, \frac{1}{x}]$ from Example 4. Indeed, in $A_{\bar{x}}$ we have $\frac{\bar{y}}{1} = \frac{\bar{x}\bar{y}}{\bar{x}} = 0$, and one checks that $A_{\bar{x}} \cong k[x, \frac{1}{x}]$. Inverting $x$ kills the $y$-axis, even though $\bar{x}$ is a zero divisor in $A$.
+
+:::
+
+## Localizing And Dividing
+
+Now we combine localizations with the quotients from [](post:schemes-2). They have one thing in common: an ideal of the new ring is determined by its preimage in $A.$
+
+:::lemma{#lemma-ideals-of-quotients-and-localizations}
+
+Let $\varphi \colon A \rightarrow B$ be either the quotient map $\pi \colon A \rightarrow A/\mathfrak{a}$ or the localization map $\iota \colon A \rightarrow S^{-1}A.$
+
+1. For every ideal $\mathfrak{b} \subseteq B$ we have $\mathfrak{b} = \langle \varphi(\varphi^{-1}(\mathfrak{b})) \rangle.$
+
+2. For every ideal $\mathfrak{b} \subseteq B$ and every $\mathfrak{q} \in \operatorname{Spec} B$ we have
+
+   $$
+   \mathfrak{b} \subseteq \mathfrak{q} \iff \varphi^{-1}(\mathfrak{b}) \subseteq \varphi^{-1}(\mathfrak{q}).
+   $$
 
 :::
 
 :::proof
 
-**(Presheaf)** Exercise.
+1. The inclusion $\supseteq$ holds for any ring homomorphism. For $\subseteq$: if $\varphi = \pi$ is the quotient map, then every element of $\mathfrak{b}$ is of the form $\bar a$ with $a \in \pi^{-1}(\mathfrak{b}),$ since $\pi$ is surjective. If $\varphi = \iota$ is the localization map and $a/s \in \mathfrak{b},$ then $a/1 = (s/1) \cdot (a/s) \in \mathfrak{b},$ so $a \in \iota^{-1}(\mathfrak{b}),$ and $a/s = (1/s) \cdot \iota(a) \in \langle \iota(\iota^{-1}(\mathfrak{b})) \rangle.$
 
-**(Sheaf)**
+2. The direction $\Rightarrow$ holds for any ring homomorphism. Conversely, if $\varphi^{-1}(\mathfrak{b}) \subseteq \varphi^{-1}(\mathfrak{q}),$ then $\varphi(\varphi^{-1}(\mathfrak{b})) \subseteq \varphi(\varphi^{-1}(\mathfrak{q})) \subseteq \mathfrak{q},$ and since $\mathfrak{q}$ is an ideal, 1. gives $\mathfrak{b} = \langle \varphi(\varphi^{-1}(\mathfrak{b})) \rangle \subseteq \mathfrak{q}.$
 
-**Identity Axiom.** Let $\mathbb D(f) = \bigcup_{i \in I} \mathbb D(f_i)$, and let $s = \frac a{f^n} \in A_f$ with $\rho^{\mathbb D(f)}_{\mathbb D(f_i)}(s) = 0$ for all $i \in I$. We show $s = 0$.
+:::
 
-Step 1. Since $\rho^{\mathbb D(f)}_{\mathbb D(f_i)}(s) = \frac a1 \big(\frac f1\big)^{-n}$ and $\frac f1$ is a unit in $A_{f_i}$, we get $\frac a1 = 0$ in $A_{f_i}$. That is, $f_i^{k_i} a = 0$ for some $k_i \geq 0$.
+We can think of the two operations as filters on the prime ideals of $A$:
 
-Step 2. By Algebraic Partitions of Unity with $k = 1$, there is a finite $F \subseteq I$ with $f \in \sqrt{\langle f_i : i \in F \rangle}$. Let $k = \max\big(1, \max_{i \in F} k_i\big)$. Then $f_i^k a = 0$ for all $i \in F$.
+- *localizing at $\mathfrak{p}$* keeps exactly the prime ideals *contained in* $\mathfrak{p},$
+- *taking the quotient by $\mathfrak{q}$* keeps exactly the prime ideals *containing* $\mathfrak{q}.$
 
-Step 3. Apply Algebraic Partitions of Unity to the finite family $\{f_i\}_{i \in F}$ with this $k$. It gives $M \geq 1$ and $t_i \in A$ with
+Doing both keeps the prime ideals in between.
 
-$$f^M = \sum_{i \in F} t_i f_i^k .$$
+:::proposition{#proposition-localize-and-divide}
 
-Step 4. Then
+Let $\mathfrak{q} \subseteq \mathfrak{p}$ be prime ideals of $A.$
 
-$$f^M a = \sum_{i \in F} t_i \,(f_i^k a) = 0,$$
+1. There is an isomorphism of rings
 
-so $f^M(a \cdot 1 - 0 \cdot f^n) = 0$, and $s = \frac a{f^n} = 0$ in $A_f$ by the definition of equality in a localization.
+   $$
+   A_{\mathfrak{p}} / \mathfrak{q}A_{\mathfrak{p}} \xrightarrow{\ \sim\ } (A/\mathfrak{q})_{\mathfrak{p}/\mathfrak{q}}, \qquad \frac{a}{s} + \mathfrak{q}A_{\mathfrak{p}} \mapsto \frac{\bar a}{\bar s},
+   $$
 
-**Gluability**
+   so localizing and taking quotients commute.
+
+2. The points of $\operatorname{Spec} A_{\mathfrak{p}} / \mathfrak{q}A_{\mathfrak{p}}$ correspond to the prime ideals in
+
+   $$
+   \{ \mathfrak{r} \in \operatorname{Spec} A : \mathfrak{q} \subseteq \mathfrak{r} \subseteq \mathfrak{p} \}.
+   $$
+
+:::
+
+:::proof
+
+1. Exercise. (Check that the map is well defined, using that $\bar s \notin \mathfrak{p}/\mathfrak{q}$ for $s \notin \mathfrak{p},$ and write down the inverse $\bar a / \bar s \mapsto a/s + \mathfrak{q}A_{\mathfrak{p}}.$)
+
+2. By the [correspondence theorem for quotients](post:schemes-2#proposition-correspondence-theorem-for-quotients), applied to the ring $A_{\mathfrak{p}}$ and its ideal $\mathfrak{q}A_{\mathfrak{p}},$ the points of $\operatorname{Spec} A_{\mathfrak{p}}/\mathfrak{q}A_{\mathfrak{p}}$ correspond to the prime ideals of $A_{\mathfrak{p}}$ that contain $\mathfrak{q}A_{\mathfrak{p}}.$ By [](#corollary-primes-of-localizations), the prime ideals of $A_{\mathfrak{p}}$ correspond to the prime ideals $\mathfrak{r} \subseteq \mathfrak{p}$ of $A.$ By 1. of [](#lemma-ideals-of-quotients-and-localizations), every prime of $A_{\mathfrak{p}}$ is of the form $\mathfrak{r}A_{\mathfrak{p}}$ with $\mathfrak{r} = \iota^{-1}(\mathfrak{r}A_{\mathfrak{p}}),$ and by [](#proposition-correspondence-theorem-for-localizations) also $\iota^{-1}(\mathfrak{q}A_{\mathfrak{p}}) = \mathfrak{q}.$ So a prime $\mathfrak{r}A_{\mathfrak{p}}$ contains $\mathfrak{q}A_{\mathfrak{p}}$ if and only if $\mathfrak{r} = \iota^{-1}(\mathfrak{r}A_{\mathfrak{p}}) \supseteq \iota^{-1}(\mathfrak{q}A_{\mathfrak{p}}) = \mathfrak{q},$ by 2. of the lemma.
+
+:::
+
+For $\mathfrak{q} = \mathfrak{p}$ only a single prime ideal survives, and we recover the residue field.
+
+:::corollary{#corollary-residue-field}
+
+Let $\mathfrak{p} \subset A$ be a prime ideal. Then $A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}}$ is a field, and
+
+$$
+A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}} \cong \operatorname{Frac} A/\mathfrak{p} = \kappa(\mathfrak{p}).
+$$
+
+In particular, $A_{\mathfrak{p}}$ is a local ring with maximal ideal $\mathfrak{p}A_{\mathfrak{p}}$ and residue field $\kappa(\mathfrak{p}).$
+
+:::
+
+:::proof
+
+By 1. of [](#proposition-localize-and-divide) with $\mathfrak{q} = \mathfrak{p}$ we have $A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}} \cong (A/\mathfrak{p})_{\mathfrak{p}/\mathfrak{p}}.$ Now $\mathfrak{p}/\mathfrak{p} = 0$ in the integral domain $A/\mathfrak{p},$ and the elements $\bar s$ with $s \notin \mathfrak{p}$ are exactly the nonzero elements of $A/\mathfrak{p}.$ Localizing an integral domain at all nonzero elements gives its field of fractions, so $(A/\mathfrak{p})_{\mathfrak{p}/\mathfrak{p}} = \operatorname{Frac} A/\mathfrak{p}.$
+
+For the last statement: by 1. of [](#lemma-ideals-of-quotients-and-localizations), every prime ideal of $A_{\mathfrak{p}}$ is of the form $\mathfrak{r}A_{\mathfrak{p}}$ with $\mathfrak{r} = \iota^{-1}(\mathfrak{r}A_{\mathfrak{p}}) \subseteq \mathfrak{p},$ hence contained in $\mathfrak{p}A_{\mathfrak{p}}.$ So $\mathfrak{p}A_{\mathfrak{p}}$ is the unique maximal ideal, and the quotient by it is $\kappa(\mathfrak{p})$ as just shown.
+
+:::
+
+:::example{title="A sphere and its equator"}
+
+Let $A = \mathbb{R}[x, y, z]$ and consider the ideals
+
+$$
+\mathfrak{q} := \langle x^2 + y^2 + z^2 - 1 \rangle, \qquad \mathfrak{p} := \langle x^2 + y^2 - 1, \ z \rangle.
+$$
+
+So $\mathfrak{q}$ is cutting out the unit sphere, and $\mathfrak{p}$ is cutting out the equator circle $\{ x^2 + y^2 = 1, \ z = 0 \}.$ Both are prime ideals and $\mathfrak{q} \subseteq \mathfrak{p}.$
+
+Note the reversal: the circle is *smaller* than the sphere, but its ideal is *bigger*, because more functions vanish on a smaller set.
+
+We now apply both operations.
+
+- *Quotient by $\mathfrak{q}$: restrict to the sphere.* $\operatorname{Spec} A/\mathfrak{q}$ corresponds to $\mathbb{V}(\mathfrak{q}),$ the primes containing $\mathfrak{q}.$ These are the irreducible shapes *lying on* the sphere: the sphere $\mathfrak{q}$ itself, curves on it such as the circle $\mathfrak{p}$ or the meridian $\langle x, \ y^2 + z^2 - 1 \rangle,$ and points on it such as $\langle x - 1, y, z \rangle$ or the north pole $\langle x, y, z - 1 \rangle.$
+
+- *Localization at $\mathfrak{p}$: zoom in on the circle.* $\operatorname{Spec} A_{\mathfrak{p}}$ corresponds to the primes contained in $\mathfrak{p}.$ These are the irreducible shapes *containing* the whole circle: the circle $\mathfrak{p}$ itself, the sphere $\mathfrak{q},$ the plane $\langle z \rangle,$ the cylinder $\langle x^2 + y^2 - 1 \rangle,$ and $\langle 0 \rangle,$ which is all of $\mathbb{R}^3.$ The individual points of the circle are thrown away: the ideal $\langle x - 1, y, z \rangle$ of the point $(1, 0, 0)$ contains $\mathfrak{p}$ and is strictly bigger, so it is not contained in $\mathfrak{p}.$ In $A_{\mathfrak{p}}$ we may divide by every function which does not vanish identically on the circle, so we only see what happens near the circle as a whole.
+
+- *Both: the sphere near the circle.* $\operatorname{Spec} A_{\mathfrak{p}}/\mathfrak{q}A_{\mathfrak{p}}$ corresponds to the primes $\mathfrak{r}$ with $\mathfrak{q} \subseteq \mathfrak{r} \subseteq \mathfrak{p},$ the irreducible shapes between the circle and the sphere. There are only two of them, $\mathfrak{q}$ and $\mathfrak{p}.$ Indeed, chains of prime ideals in $\mathbb{R}[x, y, z]$ have length at most $3,$ and a prime $\mathfrak{r}$ with $\mathfrak{q} \subsetneq \mathfrak{r} \subsetneq \mathfrak{p}$ would give the chain
+
+  $$
+  \langle 0 \rangle \subsetneq \mathfrak{q} \subsetneq \mathfrak{r} \subsetneq \mathfrak{p} \subsetneq \langle x - 1, y, z \rangle
+  $$
+
+  of length $4.$ Geometrically: nothing irreducible fits strictly between a surface and a curve. So $\operatorname{Spec} A_{\mathfrak{p}}/\mathfrak{q}A_{\mathfrak{p}}$ has exactly two points, the sphere and the circle.
+
+- *The residue field: $\mathfrak{q} = \mathfrak{p}.$* Only the single point $\mathfrak{p}$ survives, and by [](#corollary-residue-field)
+
+  $$
+  \kappa(\mathfrak{p}) = A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}} \cong \operatorname{Frac} A/\mathfrak{p} \cong \operatorname{Frac} \mathbb{R}[x, y]/\langle x^2 + y^2 - 1 \rangle,
+  $$
+
+  the field of rational functions on the circle. The value $f(\mathfrak{p})$ of a function $f \in A$ is its restriction to the circle, viewed as a rational function there. For example $z(\mathfrak{p}) = 0$ and $(x^2 + y^2)(\mathfrak{p}) = 1,$ while $x(\mathfrak{p}) = \bar x$ is a nonconstant function on the circle. Unlike the value at a closed point such as $(1, 0, 0),$ which is a real number, the value at $\mathfrak{p}$ is a whole function.
+
+In short: *taking the quotient restricts to a shape, localizing zooms in on a shape*, and doing both at the same shape leaves only the functions on that shape, the residue field.
 
 :::

@@ -1,11 +1,10 @@
-
 ---
 title: "Schemes - 1"
-subtitle: "The Spectrum of a Ring"
+subtitle: "The Spectrum Of A Ring"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-09T18:08:00+02:00
-modDatetime: 2026-12-12T03:54:00+02:00
-description: "Prime ideals as points: the spectrum of a ring as a set, maps between spectra, and many examples."
+modDatetime: 2027-01-01T17:00:00+02:00
+description: "Prime ideals as points, many examples, and the elements of a ring as functions with values and zeros."
 tags:
   - mathematics
   - algebraic-geometry
@@ -91,110 +90,7 @@ Exercise.
 
 [Zorn's Lemma](#theorem-zorns-lemma) tells us that points exist, but not what they are: it is an existence tool, not a construction. In practice we rarely find prime ideals by testing the definition directly. Instead, we use structural properties of the ring, such as unique factorization, being a principal ideal domain, or being a quotient or localization of a ring we already understand, to reduce the problem to known cases. [](#examples-prime-spectra) below show how this works.
 
-## Maps Of Rings Induce Maps Of Spectra
-
-Why should we care about maps between spectra? Classically, a polynomial map $F \colon k^m \rightarrow k^n$ is determined by what it does to functions: it pulls back a polynomial $g$ on $k^n$ to the polynomial $g \circ F$ on $k^m$, giving a ring homomorphism $F^* \colon k[y_1, \ldots, y_n] \rightarrow k[x_1, \ldots, x_m]$ in the *opposite* direction. Conversely, the map on points can be recovered from $F^*$, since $g$ vanishes at $F(a)$ if and only if $g \circ F$ vanishes at $a$, that is,
-
-$$
-(F^*)^{-1}(\mathfrak{m}_a) = \mathfrak{m}_{F(a)}, \qquad \text{where } \mathfrak{m}_a = \langle x_1 - a_1, \ldots, x_m - a_m \rangle.
-$$
-
-This suggests treating ring homomorphisms $A \rightarrow B$ as the algebraic form of maps from the space of $B$ to the space of $A$, and recovering the map on points by taking preimages of prime ideals. Eventually, maps between affine schemes $\operatorname{Spec} B \rightarrow \operatorname{Spec} A$ will be *exactly* ring homomorphisms $A \rightarrow B$. For now we only obtain a map of sets, and the following proposition makes it well defined.
-
-:::proposition
-
-Let $\phi \colon A \rightarrow B$ be a ring homomorphism and $\mathfrak{q} \subseteq B$ a prime ideal. Then the preimage $\phi^{-1}(\mathfrak{q}) \subseteq A$ is a prime ideal.
-
-:::
-
-:::proof
-
-The preimage of an ideal under a ring homomorphism is an ideal. It is proper, since $\phi(1) = 1 \notin \mathfrak{q}$. If $ab \in \phi^{-1}(\mathfrak{q})$, then $\phi(a)\phi(b) = \phi(ab) \in \mathfrak{q}$, so $\phi(a) \in \mathfrak{q}$ or $\phi(b) \in \mathfrak{q}$ because $\mathfrak{q}$ is prime; that is, $a \in \phi^{-1}(\mathfrak{q})$ or $b \in \phi^{-1}(\mathfrak{q})$.
-
-:::
-
-Note that the proof uses $\phi(1) = 1$; this is why we require ring homomorphisms to preserve $1$.
-
-:::definition
-
-Let $\phi \colon A \rightarrow B$ be a ring homomorphism. The *induced map* on spectra is
-
-$$
-\begin{aligned}
-\operatorname{Spec}_{\phi} \colon \operatorname{Spec} B &\rightarrow \operatorname{Spec} A, \\
-\mathfrak{q} &\mapsto \phi^{-1}(\mathfrak{q}).
-\end{aligned}
-$$
-
-:::
-
-The induced map goes in the opposite direction to $\phi$, and it is compatible with composition in the following sense.
-
-:::proposition{title="Properties of induced maps"}
-
-1. For the identity $\mathrm{id}_A \colon A \rightarrow A$ we have $\operatorname{Spec}_{\mathrm{id}_A} = \mathrm{id}_{\operatorname{Spec} A}$.
-2. For ring homomorphisms $\phi \colon A \rightarrow B$ and $\psi \colon B \rightarrow C$ we have
-
-   $$
-   \operatorname{Spec}_{\psi \circ \phi} = \operatorname{Spec}_{\phi} \circ \operatorname{Spec}_{\psi} \colon \operatorname{Spec} C \rightarrow \operatorname{Spec} A.
-   $$
-
-3. If $\phi \colon A \rightarrow B$ is an isomorphism, then $\operatorname{Spec}_{\phi}$ is a bijection with inverse $\operatorname{Spec}_{\phi^{-1}}$.
-
-:::
-
-:::proof
-
-(1) $\mathrm{id}_A^{-1}(\mathfrak{p}) = \mathfrak{p}$. (2) For $\mathfrak{r} \in \operatorname{Spec} C$ we have $(\psi \circ \phi)^{-1}(\mathfrak{r}) = \phi^{-1}(\psi^{-1}(\mathfrak{r}))$. (3) Apply (1) and (2) to $\phi^{-1} \circ \phi = \mathrm{id}_A$ and $\phi \circ \phi^{-1} = \mathrm{id}_B$.
-
-:::
-
-In particular, isomorphic rings have spectra in canonical bijection, which justifies computing $\operatorname{Spec}$ up to isomorphism, as we did for the parabola $k[x, y]/\langle y - x^2 \rangle \cong k[t]$.
-
-:::examples
-
-1. Let $I \subseteq A$ be an ideal and $\pi \colon A \rightarrow A/I$, $a \mapsto \bar{a} = a + I$, the quotient map. The induced map is
-
-   $$
-   \operatorname{Spec}_{\pi} \colon \operatorname{Spec}(A/I) \rightarrow \operatorname{Spec} A, \qquad \mathfrak{q} \mapsto \pi^{-1}(\mathfrak{q}),
-   $$
-
-   which is exactly the first map in the correspondence theorem for quotients. Hence $\operatorname{Spec}_{\pi}$ is injective with image $\{ \mathfrak{p} \in \operatorname{Spec} A : I \subseteq \mathfrak{p} \}$: the identification of $\operatorname{Spec}(A/I)$ with a subset of $\operatorname{Spec} A$ is the map induced by $\pi$.
-
-2. Let $S \subseteq A$ be a multiplicative subset and $\iota \colon A \rightarrow S^{-1}A$, $a \mapsto \frac{a}{1}$, the localization map. The induced map is
-
-   $$
-   \operatorname{Spec}_{\iota} \colon \operatorname{Spec}(S^{-1}A) \rightarrow \operatorname{Spec} A, \qquad \mathfrak{q} \mapsto \iota^{-1}(\mathfrak{q}),
-   $$
-
-   which is exactly the first map in the correspondence theorem for localizations. Hence $\operatorname{Spec}_{\iota}$ is injective with image $\{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \}$.
-
-3. Induced maps need not send maximal ideals to maximal ideals. For the inclusion $\phi \colon \mathbb{Z} \rightarrow \mathbb{Q}$, the only point $\langle 0 \rangle$ of $\operatorname{Spec} \mathbb{Q}$ is a maximal ideal of $\mathbb{Q}$, but $\operatorname{Spec}_{\phi}(\langle 0 \rangle) = \mathbb{Z} \cap \langle 0 \rangle = \langle 0 \rangle$ is not maximal in $\mathbb{Z}$. This is one reason why $\operatorname{Spec}$ uses all prime ideals and not only the maximal ones: preimages of maximal ideals are prime, but not necessarily maximal.
-
-4. Let $k$ be an algebraically closed field and $\phi \colon k[x] \rightarrow k[x, y]$ the inclusion. Then $\operatorname{Spec}_{\phi}(\mathfrak{q}) = \mathfrak{q} \cap k[x]$, and using our computation of $\operatorname{Spec} k[x, y]$:
-
-   - $\operatorname{Spec}_{\phi}(\langle x - a, y - b \rangle) = \langle x - a \rangle$, since a polynomial in $x$ alone lies in $\langle x - a, y - b \rangle$ if and only if it vanishes at $a$. So the point $(a, b)$ is sent to the point $a$.
-   - $\operatorname{Spec}_{\phi}(\langle x - a \rangle) = \langle x - a \rangle$: the vertical line $x = a$ is sent to the point $a$.
-   - $\operatorname{Spec}_{\phi}(\langle f \rangle) = \langle 0 \rangle$ for every other irreducible $f$, for instance $f = y - x^2$, since then no nonzero polynomial in $x$ alone is divisible by $f$.
-   - $\operatorname{Spec}_{\phi}(\langle 0 \rangle) = \langle 0 \rangle$.
-
-   On classical points, $\operatorname{Spec}_{\phi}$ is the projection $(a, b) \mapsto a$ of the plane onto the $x$-axis.
-
-5. Let $\phi \colon \mathbb{R}[x] \rightarrow \mathbb{C}[x]$ be the inclusion. For $z \in \mathbb{C}$, the preimage $\operatorname{Spec}_{\phi}(\langle x - z \rangle) = \mathbb{R}[x] \cap \langle x - z \rangle$ consists of the real polynomials vanishing at $z$. If $z \in \mathbb{R}$ this is $\langle x - z \rangle$; otherwise it is $\langle (x - z)(x - \bar{z}) \rangle$, generated by a real polynomial of degree two. In particular,
-
-   $$
-   \operatorname{Spec}_{\phi}(\langle x - i \rangle) = \operatorname{Spec}_{\phi}(\langle x + i \rangle) = \langle x^2 + 1 \rangle,
-   $$
-
-   so the two complex points $\pm i$ are sent to the single point $\langle x^2 + 1 \rangle$ of $\operatorname{Spec} \mathbb{R}[x]$. Induced maps need not be injective.
-
-:::
-
-The map of sets $\operatorname{Spec}_{\phi}$ does not remember $\phi$. For instance, the Frobenius homomorphism $F \colon \mathbb{F}_p[x] \rightarrow \mathbb{F}_p[x]$, $f \mapsto f^p$, is not the identity, but for every prime $\mathfrak{q}$ we have $F^{-1}(\mathfrak{q}) = \{ f : f^p \in \mathfrak{q} \} = \mathfrak{q}$, so $\operatorname{Spec}_F$ is the identity. Similarly, complex conjugation on $\mathbb{C}$ induces the identity on the one-point space $\operatorname{Spec} \mathbb{C}$. This is a first sign that a scheme must remember more than its points: it must also remember its functions.
-
 ## Examples Of Prime Spectra
-
-### Direct Examples
 
 :::examples{#examples-prime-spectra}
 
@@ -254,7 +150,6 @@ The map of sets $\operatorname{Spec}_{\phi}$ does not remember $\phi$. For insta
 
    Geometrically, $\langle 0 \rangle$ corresponds to the whole plane, $\langle f \rangle$ to the irreducible curve $f = 0$, and $\langle x - a, y - b \rangle$ to the classical point $(a, b)$.
 
-
 6. Let $k$ be an arbitrary field and consider again $k[x, y]$. The argument of the previous example goes through until we know that $\mathfrak{p}$ contains a nonzero polynomial in $x$ alone, but now we cannot factor it into linear factors. Instead, note that $\mathfrak{p} \cap k[x]$ is a nonzero prime ideal of $k[x]$, so $\mathfrak{p} \cap k[x] = \langle p(x) \rangle$ for a monic irreducible $p \in k[x]$. Then $K := k[x]/\langle p \rangle$ is a field and $\mathfrak{p}/\langle p \rangle$ is a nonzero prime ideal of $k[x, y]/\langle p \rangle \cong K[y]$, hence generated by an irreducible polynomial of $K[y]$. Lifting it to $q(x, y) \in k[x, y]$ we obtain $\mathfrak{p} = \langle p(x), q(x, y) \rangle$. Consequently,
 
    $$
@@ -262,7 +157,6 @@ The map of sets $\operatorname{Spec}_{\phi}$ does not remember $\phi$. For insta
    $$
 
    where $p \in k[x]$ is monic irreducible and $q$ is irreducible modulo $p$, that is, irreducible as a polynomial in $y$ over $K = k[x]/\langle p \rangle$. The ideals in the last set are exactly the maximal ideals. For example, $\langle x^2 + 1, y - x \rangle \subseteq \mathbb{R}[x, y]$ is maximal with residue field $\mathbb{C}$; it corresponds to the conjugate pair of points $(i, i)$ and $(-i, -i)$ in $\mathbb{C}^2$.
-
 
 7. In three variables the prime ideals are not listable but describable.
 
@@ -276,234 +170,144 @@ The map of sets $\operatorname{Spec}_{\phi}$ does not remember $\phi$. For insta
 
    is prime, but it is neither principal nor maximal; in fact it cannot be generated by fewer than three polynomials. In general there is no explicit list of all prime ideals of $k[x_1, \ldots, x_n]$ in terms of generators. What we can do is describe them: by the Nullstellensatz, prime ideals correspond to irreducible closed subsets of $k^n$, namely curves, surfaces and higher-dimensional varieties, so listing all primes amounts to listing all irreducible subvarieties of affine $n$-space. Over an arbitrary field $k$ the same holds, except that closed points correspond to conjugate sets of points with coordinates in the algebraic closure $\bar{k}$, as in the previous example.
 
+:::
+
+## Elements As Functions
+
+If we solve a system of polynomial equations, then the elements of the ring $k[x_1, \ldots, x_n]$ are functions on $k^n.$ This inspires us to think of the elements of an arbitrary ring $A$ as functions on $\operatorname{Spec} A.$ But what is the value of such a function at a point?
+
+Recall that an ideal $\mathfrak{p} \subset A$ is prime if and only if $A / \mathfrak{p}$ is an integral domain. Further, the ring of fractions of an integral domain is a field. Consequently, for a prime $\mathfrak{p}$ we have that $\operatorname{Frac} A/\mathfrak{p}$ is a field. This will be the field in which we evaluate functions.
+
+:::definition
+
+For $\mathfrak{p} \in \operatorname{Spec} A$ we define the *residue field* $\kappa(\mathfrak{p})$ by
+
+$$
+\kappa(\mathfrak{p}) := \operatorname{Frac} A/\mathfrak{p}.
+$$
+
+For any $f \in A$ we define *the value* $f(\mathfrak{p})$ of $f$ at $\mathfrak{p}$ to be the image of $f$ under the composite ring homomorphism
+
+$$
+\begin{aligned}
+&A \rightarrow A/\mathfrak{p} \rightarrow \operatorname{Frac} A/\mathfrak{p} \\
+& f \mapsto \bar f = f + \mathfrak{p} \mapsto \frac{\bar f}{\bar 1} = \frac{f + \mathfrak{p}}{1 + \mathfrak{p}}.
+\end{aligned}
+$$
+
+We call $f$ a *(global) function* on $\operatorname{Spec} A.$
 
 :::
 
-Computing $\operatorname{Spec}$ from scratch quickly becomes hard, as the last example shows. Instead, we now build new rings from ones we already understand and describe their prime ideals in terms of those of $A$. There are two basic constructions. Passing to a quotient $A/I$ imposes the equations in $I$, and we will see that $\operatorname{Spec}(A/I)$ is the part of $\operatorname{Spec} A$ where all elements of $I$ vanish. Passing to a localization $S^{-1}A$ makes the elements of $S$ invertible, and $\operatorname{Spec}(S^{-1}A)$ is the part of $\operatorname{Spec} A$ where no element of $S$ vanishes. In both cases the new spectrum sits inside the old one as a subset.
+:::proposition
 
-### Spectra Of Quotient Rings
-
-Let $I$ be an ideal of a ring $A$. We show that the prime ideals of $A/I$ correspond to the prime ideals of $A$ containing $I$. In fact, the correspondence holds for all ideals.
-
-:::proposition{#proposition-correspondence-theorem-for-quotients title="Correspondence theorem for quotients"}
-
-Let $A$ be a ring, $I \subseteq A$ an ideal and $\phi \colon A \rightarrow A/I$, $a \mapsto \bar{a} = a + I$, the quotient map. Then the maps
-
-$$
-\begin{aligned}
-& \{ \text{ideals of } A/I \} \rightarrow \{ \text{ideals } \mathfrak{a} \subseteq A : I \subseteq \mathfrak{a} \} \\
-& J \mapsto \phi^{-1}(J) = \{ a \in A : \bar{a} \in J \}
-\end{aligned}
-$$
-
-and
-
-$$
-\begin{aligned}
-& \{ \text{ideals } \mathfrak{a} \subseteq A : I \subseteq \mathfrak{a} \} \rightarrow \{ \text{ideals of } A/I \} \\
-& \mathfrak{a} \mapsto \mathfrak{a}/I = \{ \bar{a} \in A/I : a \in \mathfrak{a} \}
-\end{aligned}
-$$
-
-are inverse to each other. They preserve inclusion in both directions, and
-
-- $\mathfrak{a}$ is prime if and only if $\mathfrak{a}/I$ is prime,
-- $\mathfrak{a}$ is maximal if and only if $\mathfrak{a}/I$ is maximal,
-- $\mathfrak{a}$ is radical if and only if $\mathfrak{a}/I$ is radical.
-
-In particular, $\mathfrak{q} \mapsto \phi^{-1}(\mathfrak{q})$ is a bijection from $\operatorname{Spec}(A/I)$ onto $\{ \mathfrak{p} \in \operatorname{Spec} A : I \subseteq \mathfrak{p} \}$, with inverse $\mathfrak{p} \mapsto \mathfrak{p}/I$.
+We have $f(\mathfrak{p}) = 0$ if and only if $f \in \mathfrak{p}.$
 
 :::
 
 :::proof
-Exercise. (Hint: the key step is that for an ideal $\mathfrak{a} \supseteq I$ we have $a \in \mathfrak{a} \iff \bar{a} \in \mathfrak{a}/I$, for *every* $a \in A$. Indeed, if $\bar{a} = \bar{b}$ with $b \in \mathfrak{a}$, then $a - b \in I \subseteq \mathfrak{a}$. All three bullet points follow from this, since $\overline{ab} = \bar{a}\bar{b}$ and $\overline{a^n} = \bar{a}^n$.)
+Exercise.
 :::
 
-In practice one moves between the two descriptions as follows. If $\mathfrak{p} = \langle g_1, \ldots, g_s \rangle$ is a prime ideal of $A$ containing $I$, then, since $\phi$ is surjective,
+:::example
 
-$$
-\mathfrak{p}/I = \langle \bar{g}_1, \ldots, \bar{g}_s \rangle,
-$$
+Let $A = \mathbb{Z}.$ Then $\operatorname{Spec} \mathbb{Z} = \{ \langle 0 \rangle \} \cup \{ \langle p \rangle : p \text{ is a prime number} \}.$
 
-so going *down* to $A/I$ means putting bars on generators. Conversely, if $\mathfrak{q} = \langle \bar{g}_1, \ldots, \bar{g}_s \rangle$ is a prime ideal of $A/I$, then
+If $\mathfrak{p} = \langle p \rangle,$ then $\kappa(\langle p \rangle) = \mathbb{Z} / \langle p \rangle.$ For each $n \in \mathbb{Z}$ we then have $n(\langle p \rangle) = n + \langle p \rangle$ which is simply computing $n \mod p.$
 
-$$
-\phi^{-1}(\mathfrak{q}) = \langle g_1, \ldots, g_s \rangle + I,
-$$
-
-so going *up* to $A$ means removing the bars and adding the generators of $I$. Strictly speaking, the prime ideals of $A/I$ are sets of cosets, so the bijection is not an equality. However, it preserves inclusions, and by the third isomorphism theorem $(A/I)/(\mathfrak{p}/I) \cong A/\mathfrak{p}$, so nothing is lost by passing from one side to the other. One therefore usually identifies the two sides and writes
-
-$$
-\operatorname{Spec}(A/I) = \{ \mathfrak{p} \in \operatorname{Spec} A : I \subseteq \mathfrak{p} \},
-$$
-
-switching to barred generators only when computing inside $A/I$.
-
-:::examples{#examples-spectra-of-quotients}
-
-1. Let $n \geq 2$ be an integer. The prime ideals of $\mathbb{Z}$ are $\langle 0 \rangle$ and $\langle p \rangle$ for primes $p$, and $\langle n \rangle \subseteq \langle p \rangle$ if and only if $p \mid n$. Hence
-
-   $$
-   \operatorname{Spec}(\mathbb{Z}/\langle n \rangle) = \{ \langle p \rangle : p \text{ prime}, \ p \mid n \}.
-   $$
-
-   For instance, $\operatorname{Spec}(\mathbb{Z}/\langle 6 \rangle) = \{ \langle 2 \rangle, \langle 3 \rangle \}$; literally, these are the ideals $\langle \bar{2} \rangle = \{ \bar{0}, \bar{2}, \bar{4} \}$ and $\langle \bar{3} \rangle = \{ \bar{0}, \bar{3} \}$ of $\mathbb{Z}/\langle 6 \rangle$. Note that $\operatorname{Spec}(\mathbb{Z}/\langle 12 \rangle) = \{ \langle 2 \rangle, \langle 3 \rangle \}$ as well: the repeated prime factor of $12$ is invisible to the set of prime ideals.
-
-2. Let $k$ be an algebraically closed field and $f \in k[x]$ a polynomial of degree at least $1$, factored as $f = c(x - a_1)^{e_1} \cdots (x - a_m)^{e_m}$ with $a_1, \ldots, a_m$ distinct. By our computation of $\operatorname{Spec} k[x]$, a prime ideal containing $f$ is $\langle x - a \rangle$ with $(x - a) \mid f$, that is, $a \in \{ a_1, \ldots, a_m \}$; the zero ideal does not contain $f$. Hence
-
-   $$
-   \operatorname{Spec}(k[x]/\langle f \rangle) = \{ \langle x - a_1 \rangle, \ldots, \langle x - a_m \rangle \},
-   $$
-
-   one point for each distinct root of $f$, with the multiplicities $e_i$ forgotten. For example, $\operatorname{Spec}(k[x]/\langle x(x - 1) \rangle)$ has two points, while $\operatorname{Spec}(k[x]/\langle x^2 \rangle)$ has the single point $\langle x \rangle$.
-
-3. Let $k$ be an algebraically closed field and consider the parabola $A = k[x, y]/\langle y - x^2 \rangle$. By our computation of $\operatorname{Spec} k[x, y]$, the prime ideals containing $y - x^2$ are $\langle y - x^2 \rangle$ itself (an irreducible polynomial generates no other prime of the form $\langle f \rangle$ containing it) and the maximal ideals $\langle x - a, y - b \rangle$ with $b - a^2 = 0$, that is, $\langle x - a, y - a^2 \rangle$ for $a \in k$. Hence
-
-   $$
-   \operatorname{Spec} A = \{ \langle y - x^2 \rangle \} \cup \{ \langle x - a, y - a^2 \rangle : a \in k \}.
-   $$
-
-   Literally, going down by putting bars on generators, these are the ideals $\langle \overline{y - x^2} \rangle = \langle 0 \rangle$ and $\langle \bar{x} - a, \bar{y} - a^2 \rangle = \langle \bar{x} - a \rangle$ of $A$, where the last equality holds because $\bar{y} - a^2 = \bar{x}^2 - a^2 = (\bar{x} - a)(\bar{x} + a)$. Note that the ideal $I = \langle y - x^2 \rangle$ itself becomes the zero ideal of $A$. Alternatively, the isomorphism $A \cong k[t]$, $\bar{x} \mapsto t$, $\bar{y} \mapsto t^2$, identifies these with the prime ideals $\langle 0 \rangle$ and $\langle t - a \rangle$ of $k[t]$: the parabola has the same points as a line.
-
-4. Let $k$ be an algebraically closed field and consider the union of the two coordinate axes, $A = k[x, y]/\langle xy \rangle$. A prime ideal containing $xy$ contains $x$ or $y$. The prime ideals containing $x$ correspond, by [](#proposition-correspondence-theorem-for-quotients) applied to $k[x, y]/\langle x \rangle \cong k[y]$, to the prime ideals $\langle 0 \rangle$ and $\langle y - b \rangle$ of $k[y]$; going up, these are $\langle x \rangle$ and $\langle x, y - b \rangle$. Similarly, the prime ideals containing $y$ are $\langle y \rangle$ and $\langle x - a, y \rangle$. Hence
-
-   $$
-   \operatorname{Spec} A = \{ \langle x \rangle, \langle y \rangle \} \cup \{ \langle x, y - b \rangle : b \in k \} \cup \{ \langle x - a, y \rangle : a \in k \},
-   $$
-
-   where the origin $\langle x, y \rangle$ appears in both families. The points $\langle x \rangle$ and $\langle y \rangle$ correspond to the two axes as a whole, and the others to the classical points on the axes.
-
-5. Consider $A = \mathbb{R}[x]/\langle x^2 + 1 \rangle$. Since $x^2 + 1$ is irreducible over $\mathbb{R}$, the only prime ideal of $\mathbb{R}[x]$ containing it is $\langle x^2 + 1 \rangle$, so $\operatorname{Spec} A = \{ \langle x^2 + 1 \rangle \}$ is a single point. Literally this is the zero ideal of $A$, which is consistent with $A \cong \mathbb{C}$, $\bar{x} \mapsto i$, being a field.
+If $\mathfrak{p} = \langle 0 \rangle,$ then $\kappa(\langle 0 \rangle) = \mathbb{Q}.$ For each $n \in \mathbb{Z}$ we then have $n(\langle 0 \rangle) = n + \langle 0 \rangle$ which is simply $n.$
 
 :::
 
-### Spectra Of Ring Localizations
+## The Zeros Of Functions
 
-Recall that a subset $S \subseteq A$ is *multiplicative* if $1 \in S$ and $st \in S$ for all $s, t \in S$. The *localization* $S^{-1}A$ is the set of pairs $(a, s) \in A \times S$ modulo the equivalence relation
-
-$$
-(a, s) \sim (b, t) \iff u(at - bs) = 0 \text{ for some } u \in S,
-$$
-
-where we write $\frac{a}{s}$ for the class of $(a, s)$. It is a ring under $\frac{a}{s} + \frac{b}{t} = \frac{ta + sb}{st}$ and $\frac{a}{s} \cdot \frac{b}{t} = \frac{ab}{st}$, and it comes with the *localization map* $\iota \colon A \rightarrow S^{-1}A$, $a \mapsto \frac{a}{1}$. Every element $\frac{s}{1}$ with $s \in S$ is a unit, with inverse $\frac{1}{s}$. For an ideal $\mathfrak{a} \subseteq A$ we write $S^{-1}\mathfrak{a} = \{ \frac{a}{s} : a \in \mathfrak{a}, s \in S \}$.
-
-We show that the prime ideals of $S^{-1}A$ correspond to the prime ideals of $A$ that do not meet $S$.
-
-:::proposition{#proposition-correspondence-theorem-for-localizations title="Correspondence theorem for localizations"}
-
-Let $A$ be a ring, $S \subseteq A$ a multiplicative subset and $\iota \colon A \rightarrow S^{-1}A$ the localization map. Then the maps
+If $S \subseteq A$ is a collection of *functions*, we want to consider the set of all points such that all functions in $S$ vanish. Since vanishing means containment, we arrive at
 
 $$
 \begin{aligned}
-& \operatorname{Spec} S^{-1}A \rightarrow \{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \} \\
-& \mathfrak{q} \mapsto \iota^{-1}(\mathfrak{q}) = \{ a \in A : \tfrac{a}{1} \in \mathfrak{q} \}
+\mathbb{V}(S) &= \{ \mathfrak{p} \in \operatorname{Spec} A : f(\mathfrak{p}) = 0, \forall f \in S \} \\
+&= \{ \mathfrak{p} \in \operatorname{Spec} A : f \in \mathfrak{p}, \forall f \in S \} \\
+&= \{ \mathfrak{p} \in \operatorname{Spec} A : S \subseteq \mathfrak{p} \}.
 \end{aligned}
 $$
 
-and
+Recall that the ideal generated by a set $S$ is $\langle S \rangle = \{ \sum_{i = 1}^{r} a_i s_i : r \geq 0, a_i \in A, s_i \in S \}.$ This is the smallest ideal containing $S.$ Note that
 
 $$
-\begin{aligned}
-& \{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \} \rightarrow \operatorname{Spec} S^{-1}A \\
-& \mathfrak{p} \mapsto S^{-1}\mathfrak{p} = \{ \tfrac{a}{s} \in S^{-1}A : a \in \mathfrak{p}, s \in S \}
-\end{aligned}
+\mathbb{V}(S) = \mathbb{V}(\langle S \rangle).
 $$
 
-are inverse to each other and preserve inclusion in both directions.
+Consequently, when defining vanishing sets, we may restrict attention to ideals of $A.$
+
+:::definition
+
+Let $\mathfrak{a} \subseteq A$ be an ideal of a ring $A.$ We define the *vanishing set* $\mathbb{V}(\mathfrak{a})$ of $\mathfrak{a}$ to be
+
+$$
+\mathbb{V}(\mathfrak{a}) := \{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{a} \subseteq \mathfrak{p} \}.
+$$
 
 :::
 
-:::proof
-Exercise. (Hint: $\iota^{-1}(\mathfrak{q})$ does not meet $S$, since $\frac{s}{1}$ is a unit and $\mathfrak{q}$ is proper. The key step in the other direction is that for a prime $\mathfrak{p}$ with $\mathfrak{p} \cap S = \varnothing$ we have $\frac{a}{s} \in S^{-1}\mathfrak{p} \iff a \in \mathfrak{p}$, for *every* representative $\frac{a}{s}$: if $\frac{a}{s} = \frac{b}{t}$ with $b \in \mathfrak{p}$, then $uta = usb \in \mathfrak{p}$ for some $u \in S$, and $ut \notin \mathfrak{p}$.)
-:::
+When the set is finite $S = \{ f_1, \ldots, f_r \}$ we write $\mathbb{V}(f_1, \ldots, f_r)$ instead of $\mathbb{V}(\{ f_1, \ldots, f_r \}).$
 
-Unlike the [correspondence theorem for quotients](#proposition-correspondence-theorem-for-quotients), this one concerns only prime ideals. For arbitrary ideals the map $\mathfrak{a} \mapsto S^{-1}\mathfrak{a}$ is not injective, even on ideals disjoint from $S$: with $A = \mathbb{Z}$ and $S = \{ 1, 2, 4, \ldots \}$ we have $S^{-1}\langle 6 \rangle = S^{-1}\langle 3 \rangle$.
+We have the following properties of $\mathbb{V}(\cdot).$
 
-The two most important multiplicative subsets are $S_f = \{ 1, f, f^2, \ldots \}$ for $f \in A$, and $S_{\mathfrak{p}} = A \setminus \mathfrak{p}$ for a prime ideal $\mathfrak{p}$. The latter is multiplicative precisely because $\mathfrak{p}$ is prime. We write
+:::proposition
 
-$$
-A_f := S_f^{-1}A, \qquad A_{\mathfrak{p}} := S_{\mathfrak{p}}^{-1}A.
-$$
+1. If $\mathfrak{a} \subseteq \mathfrak{b},$ then $\mathbb{V}(\mathfrak{a}) \supseteq \mathbb{V}(\mathfrak{b}).$
 
-:::corollary{#corollary-primes-of-localizations}
+2. $\mathbb{V}(\mathfrak{a}) = \mathbb{V}(\sqrt{\mathfrak{a}}),$ where the radical is defined to be $\sqrt{\mathfrak{a}} = \{ a \in A : a^m \in \mathfrak{a}, \text{m > 0} \}.$
 
-Let $A$ be a ring.
-
-1. For $f \in A$, the map $\mathfrak{q} \mapsto \iota^{-1}(\mathfrak{q})$ is a bijection from $\operatorname{Spec} A_f$ onto $\{ \mathfrak{p} \in \operatorname{Spec} A : f \notin \mathfrak{p} \}$, with inverse $\mathfrak{p} \mapsto \{ \frac{a}{f^n} : a \in \mathfrak{p}, n \geq 0 \}$.
-2. For a prime ideal $\mathfrak{p} \subseteq A$, the map $\mathfrak{Q} \mapsto \iota^{-1}(\mathfrak{Q})$ is a bijection from $\operatorname{Spec} A_{\mathfrak{p}}$ onto $\{ \mathfrak{q} \in \operatorname{Spec} A : \mathfrak{q} \subseteq \mathfrak{p} \}$, with inverse $\mathfrak{q} \mapsto \mathfrak{q}A_{\mathfrak{p}} = \{ \frac{a}{s} : a \in \mathfrak{q}, s \notin \mathfrak{p} \}$.
+3. $\mathbb{V}(\mathfrak{a}) \subseteq \mathbb{V}(\mathfrak{b})$ if and only if $\sqrt{\mathfrak{a}} \supseteq \sqrt{\mathfrak{b}}.$ In particular $\mathbb{V}(\mathfrak{a}) = \mathbb{V}(\mathfrak{b})$ if and only if $\sqrt{\mathfrak{a}} = \sqrt{\mathfrak{b}}.$
 
 :::
 
 :::proof
 
-By the [correspondence theorem for localizations](#proposition-correspondence-theorem-for-localizations) it suffices to identify the primes disjoint from $S$.
+:::
 
-1. For a prime $\mathfrak{p}$ we have $\mathfrak{p} \cap S_f = \varnothing$ if and only if $f^n \notin \mathfrak{p}$ for all $n \geq 0$, if and only if $f \notin \mathfrak{p}$. Indeed, $f^0 = 1 \notin \mathfrak{p}$ since $\mathfrak{p}$ is proper, and $f^n \in \mathfrak{p}$ implies $f \in \mathfrak{p}$ since $\mathfrak{p}$ is prime.
-2. For a prime $\mathfrak{q}$ we have $\mathfrak{q} \cap (A \setminus \mathfrak{p}) = \varnothing$ if and only if every element of $\mathfrak{q}$ lies in $\mathfrak{p}$, that is, $\mathfrak{q} \subseteq \mathfrak{p}$.
+The opposite of a zero set is the set of points where a function does not vanish.
+
+:::definition
+
+Let $A$ be a ring and $f \in A.$ We define the *distinguished set* $\mathbb{D}(f)$ to be the complement of $\mathbb{V}(f) = \mathbb{V}(\langle f \rangle),$
+
+$$
+\mathbb{D}(f) := \operatorname{Spec} A \setminus \mathbb{V}(f) = \{ \mathfrak{p} \in \operatorname{Spec} A : f(\mathfrak{p}) \neq 0 \} = \{ \mathfrak{p} \in \operatorname{Spec} A : f \notin \mathfrak{p} \}.
+$$
+
+So $\mathbb{D}(f)$ is the set of points where the function $f$ does not vanish.
 
 :::
 
-As for quotients, one moves between the two descriptions using generators, but with one extra point of care. If $\mathfrak{p} = \langle g_1, \ldots, g_s \rangle$ is a prime ideal of $A$ with $\mathfrak{p} \cap S = \varnothing$, then
+## Functions That Vanish Everywhere
+
+Let $k$ be a field and consider the ring of *dual numbers* $k[\epsilon]/(\epsilon^2)$. Dividing any polynomial $g \in k[\epsilon]$ by $\epsilon^2$ gives $g = q\epsilon^2 + a + b\epsilon$ with $a, b \in k$, so every element of $k[\epsilon]/(\epsilon^2)$ can be written uniquely as
 
 $$
-S^{-1}\mathfrak{p} = \Big\langle \frac{g_1}{1}, \ldots, \frac{g_s}{1} \Big\rangle,
+a + b\epsilon, \qquad a, b \in k,
 $$
 
-so going *down* to $S^{-1}A$ means writing the generators as fractions. Going *up*, a prime ideal $\mathfrak{q}$ of $S^{-1}A$ is sent to $\iota^{-1}(\mathfrak{q}) = \{ a \in A : \frac{a}{1} \in \mathfrak{q} \}$. Here one cannot simply clear denominators from arbitrary generators: in $\mathbb{Z}[\frac{1}{2}]$ we have $\langle \frac{6}{1} \rangle = \langle \frac{3}{1} \rangle$, since $\frac{2}{1}$ is a unit, and $\iota^{-1}$ of this ideal is $\langle 3 \rangle$, not $\langle 6 \rangle$. The safe recipe is to write $\mathfrak{q} = S^{-1}\mathfrak{p}$ with $\mathfrak{p}$ a prime of $A$ disjoint from $S$, which [](#proposition-correspondence-theorem-for-localizations) guarantees is possible; then $\iota^{-1}(\mathfrak{q}) = \mathfrak{p}$.
-
-Again the bijection is not an equality: the prime ideals of $S^{-1}A$ consist of fractions. But it preserves inclusions, and the residue fields agree. Indeed, $S^{-1}A/S^{-1}\mathfrak{p}$ is the localization of the domain $A/\mathfrak{p}$ at the image of $S$, which lies between $A/\mathfrak{p}$ and its fraction field, so both have fraction field $\operatorname{Frac}(A/\mathfrak{p})$. One therefore usually identifies the two sides and writes
+with multiplication
 
 $$
-\operatorname{Spec}(S^{-1}A) = \{ \mathfrak{p} \in \operatorname{Spec} A : \mathfrak{p} \cap S = \varnothing \}.
+(a + b\epsilon)(c + d\epsilon) = ac + (ad + bc)\epsilon,
 $$
 
-:::examples
+since $\epsilon^2 = 0$. Uniqueness holds because a nonzero polynomial of degree at most $1$ cannot be divisible by $\epsilon^2$.
 
-1. Let $A = \mathbb{Z}$ and $f = 2$, so $A_f = \mathbb{Z}[\frac{1}{2}]$. By [](#corollary-primes-of-localizations), its prime ideals correspond to the primes of $\mathbb{Z}$ not containing $2$, so
+We compute $\operatorname{Spec} k[\epsilon]/(\epsilon^2)$. Since $\epsilon^2 = 0$ lies in every prime ideal $\mathfrak{p},$ also $\epsilon \in \mathfrak{p},$ and so $\langle \epsilon \rangle \subseteq \mathfrak{p}.$ But $\langle \epsilon \rangle$ is maximal, because $k[\epsilon]/\langle \epsilon \rangle \cong k$ is a field. So $\mathfrak{p} = \langle \epsilon \rangle.$ Hence
 
-   $$
-   \operatorname{Spec} \mathbb{Z}[\tfrac{1}{2}] = \{ \langle 0 \rangle \} \cup \{ \langle p \rangle : p \text{ an odd prime} \}.
-   $$
+$$
+\operatorname{Spec} k[\epsilon]/(\epsilon^2) = \{ \langle \epsilon \rangle \},
+$$
 
-   Inverting $2$ removes exactly the point $\langle 2 \rangle$. Literally, the point $\langle p \rangle$ is the ideal $\langle \frac{p}{1} \rangle = \{ \frac{pa}{2^n} : a \in \mathbb{Z}, n \geq 0 \}$ of $\mathbb{Z}[\frac{1}{2}]$. Similarly, $\operatorname{Spec} \mathbb{Z}[\frac{1}{6}]$ is $\operatorname{Spec} \mathbb{Z}$ with the two points $\langle 2 \rangle$ and $\langle 3 \rangle$ removed.
+a single point, with residue field $k[\epsilon]/\langle \epsilon \rangle \cong k$.
 
-2. Let $A = \mathbb{Z}$ and $\mathfrak{p} = \langle p \rangle$ for a prime $p$, so $A_{\mathfrak{p}} = \mathbb{Z}_{\langle p \rangle} = \{ \frac{a}{s} : p \nmid s \}$. By [](#corollary-primes-of-localizations), its prime ideals correspond to the primes of $\mathbb{Z}$ contained in $\langle p \rangle$, so
+Now consider the function $\epsilon$. Since $\epsilon \in \langle \epsilon \rangle$, we have $\epsilon(\langle \epsilon \rangle) = 0$, so $\epsilon$ vanishes at every point of $\operatorname{Spec} k[\epsilon]/(\epsilon^2)$. But $\epsilon \neq 0$ in the ring.
 
-   $$
-   \operatorname{Spec} \mathbb{Z}_{\langle p \rangle} = \{ \langle 0 \rangle, \langle p \rangle \}.
-   $$
-
-   Literally, these are the zero ideal and $p\mathbb{Z}_{\langle p \rangle} = \{ \frac{pa}{s} : p \nmid s \}$, the unique maximal ideal. Localizing at $\langle p \rangle$ keeps only the point $\langle p \rangle$ and the points that lie "around" it.
-
-3. Let $A = \mathbb{Z}$ and $S = \mathbb{Z} \setminus \{ 0 \}$, which is $A \setminus \mathfrak{p}$ for the prime $\mathfrak{p} = \langle 0 \rangle$. Then $S^{-1}\mathbb{Z} = \mathbb{Q}$, and the only prime of $\mathbb{Z}$ contained in $\langle 0 \rangle$ is $\langle 0 \rangle$ itself, so $\operatorname{Spec} \mathbb{Q} = \{ \langle 0 \rangle \}$, as it must be for a field. Note that $\langle 0 \rangle$ is maximal in $\mathbb{Q}$ but not in $\mathbb{Z}$: unlike for quotients, maximal ideals need not correspond to maximal ideals under localization.
-
-4. Let $k$ be an algebraically closed field, $A = k[x]$ and $f = x$, so $A_x = k[x, \frac{1}{x}]$. By our computation of $\operatorname{Spec} k[x]$ and [](#corollary-primes-of-localizations),
-
-   $$
-   \operatorname{Spec} k[x, \tfrac{1}{x}] = \{ \langle 0 \rangle \} \cup \{ \langle x - a \rangle : a \in k, \ a \neq 0 \},
-   $$
-
-   the line with the origin removed. Localizing instead at $\mathfrak{p} = \langle x \rangle$ gives $\operatorname{Spec} k[x]_{\langle x \rangle} = \{ \langle 0 \rangle, \langle x \rangle \}$: only the origin and the generic point survive.
-
-5. Let $k$ be an algebraically closed field, $A = k[x, y]$ and $f = y - x^2$. By our computation of $\operatorname{Spec} k[x, y]$ and [](#corollary-primes-of-localizations), the points of $\operatorname{Spec} A_f$ are the primes of $k[x, y]$ not containing $y - x^2$:
-
-   - $\langle 0 \rangle$;
-   - $\langle g \rangle$ for $g$ irreducible and not a constant multiple of $y - x^2$;
-   - $\langle x - a, y - b \rangle$ with $b \neq a^2$, since $y - x^2 \in \langle x - a, y - b \rangle$ if and only if $b - a^2 = 0$.
-
-   So $\operatorname{Spec} A_f$ is the plane with the parabola removed: both the classical points $(a, a^2)$ and the point $\langle y - x^2 \rangle$ are thrown out. Curves crossing the parabola, such as the $x$-axis $\langle y \rangle$, survive as points; only their intersection points with the parabola disappear.
-
-6. Let $k$ be an algebraically closed field, $A = k[x, y]$ and $\mathfrak{p} = \langle x, y \rangle$, the origin. By [](#corollary-primes-of-localizations), the points of $\operatorname{Spec} A_{\mathfrak{p}}$ are the primes contained in $\langle x, y \rangle$:
-
-   - $\langle 0 \rangle$;
-   - $\langle g \rangle$ for $g$ irreducible with $g(0, 0) = 0$;
-   - $\langle x, y \rangle$ itself.
-
-   These are the whole plane, the irreducible curves through the origin, and the origin. All other points are thrown out: $A_{\mathfrak{p}}$ only sees what passes through the origin.
-
-7. Localization can be combined with quotients. Let $k$ be an algebraically closed field, $A = k[x, y]/\langle xy \rangle$, the union of the two axes, and $f = \bar{x}$. By our computation of $\operatorname{Spec} A$ in the [examples on quotients](#examples-spectra-of-quotients), the primes not containing $\bar{x}$ are $\langle y \rangle$ and $\langle x - a, y \rangle$ with $a \neq 0$. These are the $x$-axis with the origin removed, which matches $\operatorname{Spec} k[x, \frac{1}{x}]$ from Example 4. Indeed, in $A_{\bar{x}}$ we have $\frac{\bar{y}}{1} = \frac{\bar{x}\bar{y}}{\bar{x}} = 0$, and one checks that $A_{\bar{x}} \cong k[x, \frac{1}{x}]$. Inverting $x$ kills the $y$-axis, even though $\bar{x}$ is a zero divisor in $A$.
-
-:::
+The example shows that *a function is not determined by its values at points*. As sets, $\operatorname{Spec} k$ and $\operatorname{Spec} k[\epsilon]/(\epsilon^2)$ are both a single point with residue field $k$, yet the rings are different: the second carries the nonzero nilpotent function $\epsilon$, which is invisible at the level of points. This is one reason a scheme will have to remember more than its underlying set. One may picture $\operatorname{Spec} k[\epsilon]/(\epsilon^2)$ as a point together with a tiny "fuzz" in one direction.
 
 ## References
 
