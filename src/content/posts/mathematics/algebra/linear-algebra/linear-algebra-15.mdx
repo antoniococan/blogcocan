@@ -3,8 +3,8 @@ title: "Linear Algebra - 15"
 subtitle: "Upper-Triangular Matrices"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-21T00:15:00+02:00
-modDatetime: 2026-12-21T00:16:00+02:00
-description: "Upper-triangular matrices, invariant flags, eigenvalues on the diagonal, and the theorem that an operator has an upper-triangular matrix exactly when its minimal polynomial splits."
+modDatetime: 2027-01-01T14:43:00+02:00
+description: "What can we do if there are not enough eigenvectors? We put a line in a plane and the plane in space, and the matrix gets zeros below its diagonal. Over the complex numbers this always works."
 tags:
   - mathematics
   - linear-algebra
@@ -12,200 +12,491 @@ featured: false
 draft: false
 ---
 
+import onlyOneLineStays from "./linear-algebra-15-figures/only-one-line-stays-moving.svg";
+import onlyOneLineStaysStill from "./linear-algebra-15-figures/only-one-line-stays.svg";
+import aLineInAPlaneInSpace from "./linear-algebra-15-figures/a-line-in-a-plane-in-space-moving.svg";
+import aLineInAPlaneInSpaceStill from "./linear-algebra-15-figures/a-line-in-a-plane-in-space.svg";
+import oneColumnForEachVector from "./linear-algebra-15-figures/one-column-for-each-vector-moving.svg";
+import oneColumnForEachVectorStill from "./linear-algebra-15-figures/one-column-for-each-vector.svg";
+import beginAtTheBottom from "./linear-algebra-15-figures/begin-at-the-bottom-moving.svg";
+import beginAtTheBottomStill from "./linear-algebra-15-figures/begin-at-the-bottom.svg";
+import oneDimensionLessEachTime from "./linear-algebra-15-figures/one-dimension-less-each-time-moving.svg";
+import oneDimensionLessEachTimeStill from "./linear-algebra-15-figures/one-dimension-less-each-time.svg";
+import alwaysAlongTheGoldenLine from "./linear-algebra-15-figures/always-along-the-golden-line-moving.svg";
+import alwaysAlongTheGoldenLineStill from "./linear-algebra-15-figures/always-along-the-golden-line.svg";
+import doubleAndThenSlide from "./linear-algebra-15-figures/double-and-then-slide-moving.svg";
+import doubleAndThenSlideStill from "./linear-algebra-15-figures/double-and-then-slide.svg";
+
 ## Introduction
 
-The simplest matrix an operator can have is a diagonal one, but not every operator has one. The shear $(x, y) \mapsto (x + y, y)$ from [](post:linear-algebra-13) has too few eigenvectors. The next best thing is an **upper-triangular** matrix, with zeros below the diagonal. In this post we show that such a matrix exists exactly when the minimal polynomial splits into linear factors. In particular, every operator on a finite-dimensional complex vector space has an upper-triangular matrix. We also show that the eigenvalues can be read off from the diagonal.
+In [](post:linear-algebra-13) we cut a map into lines. On each line, the map was only a number. If there are enough of these lines for a basis, then we know everything about the map. But what if there are not enough?
 
-Throughout, $V$ is a finite-dimensional vector space over a field $\mathbb{F}$, with $n = \dim V \geq 1$, and $T \in \mathcal{L}(V)$.
-
-## Upper-Triangular Matrices
-
-:::definition{title="Upper-triangular matrix"}
-A square matrix $A$ is **upper-triangular** if $A_{jk} = 0$ whenever $j > k$, that is, all entries below the diagonal are $0$:
+Let us look at the map
 
 $$
-A = \begin{pmatrix} \lambda_1 & & \ast \\ & \ddots & \\ 0 & & \lambda_n \end{pmatrix}.
+T(x, y) = (x - y, \; x + 3y),
 $$
 
-The **diagonal** of $A$ is the list $A_{11}, \dots, A_{nn}$.
+and let us try eight lines again.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onlyOneLineStaysStill.src} />
+  <img
+    src={onlyOneLineStays.src}
+    alt="Eight lines through the origin. When the map is applied, seven green lines turn, and only one golden line stays where it is"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Here only one of the eight lines stays.*
+
+This time, seven lines turn, and only *one* line stays. It is the line through $(1, -1),$ because $T(1, -1) = (2, -2) = 2 \cdot (1, -1).$ With [](post:linear-algebra-13#proposition-eigenvalues-two-by-two) we can check that there are no others. The equation is $\lambda^2 - 4\lambda + 4 = (\lambda - 2)^2 = 0,$ and so $2$ is the only eigenvalue.
+
+One line is not enough for a basis of the plane. So we cannot cut this map into lines, and there is no basis in which its matrix is diagonal. What is the best that we can still do?
+
+The idea of this post is simple. If we cannot put the lines *next to* each other, then we put the pieces *inside* each other: a line in a plane, the plane in space, and so on. Each piece only has to stay inside itself. This is nearly always possible, and over $\mathbb{C}$ it is possible for *every* map.
+
+In this post we do the following:
+
+- We put invariant subspaces inside each other, and we see what this means for the matrix. It gets zeros below the diagonal.
+- We see why such a matrix is nearly as good as a diagonal one.
+- We show that its eigenvalues stand on the diagonal.
+- We find out when there is such a matrix, and how to calculate it.
+
+This is Section 5C of [[Axl24]](#axl24). In this post, $V \neq \{0\}$ is a finite-dimensional vector space over a field $\mathbb{F},$ and $T \in \mathcal{L}(V)$ is an operator.
+
+## One Inside The Other
+
+Let us look at a map of space that is not cut into lines, but that still has some order.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aLineInAPlaneInSpaceStill.src} />
+  <img
+    src={aLineInAPlaneInSpace.src}
+    alt="A golden line lies in a plane, and the plane lies in space. A brown arrow becomes longer but stays on the line, a green arrow turns but stays in the plane, and a dark arrow moves freely in space"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A line, a plane and the space, one inside the other.*
+
+There are three arrows, and each of them has its own rule:
+
+- The brown arrow $v_1$ has to stay on the golden *line*.
+- The green arrow $v_2$ may leave its own line, but it has to stay in the *plane*.
+- The dark arrow $v_3$ may go anywhere in *space*.
+
+So the line is invariant, the plane is invariant, and the line lies in the plane. What does this mean for the matrix of $T$ in the basis $v_1, v_2, v_3?$ We write down one column after the other.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneColumnForEachVectorStill.src} />
+  <img
+    src={oneColumnForEachVector.src}
+    alt="A matrix with three columns is filled in one column after the other. The first column has one number and two zeros, the second one has two numbers and one zero, and the third one has three numbers. Next to it stand the rules for the three vectors"
+    width="720"
+    height="292"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The rules for the vectors give the zeros of the matrix.*
+
+In the first column we need $T(v_1).$ It is a multiple of $v_1,$ and so there is one number, and below it there are only zeros. In the second column we need $T(v_2).$ It lies in the plane, and so it is a mixture of $v_1$ and $v_2,$ but there is no $v_3$ in it. So we get one zero. In the third column, nothing is forbidden.
+
+The stars are numbers that we do not know and that do not matter for us now. Important are the zeros. They all stand *below* the diagonal.
+
+:::definition{#definition-upper-triangular title="Upper-triangular matrix"}
+A square matrix $A = (a_{jk})$ is called *upper-triangular* if all entries below the diagonal are $0,$ that is, $a_{jk} = 0$ for $j > k.$ So it looks like this:
+
+$$
+A = \begin{pmatrix}
+\lambda_1 & & \ast \\
+& \ddots & \\
+0 & & \lambda_n
+\end{pmatrix}.
+$$
 :::
 
-Here $\ast$ stands for entries we don't care about, and the $0$ in the lower-left corner means all entries below the diagonal are $0$.
+What we have seen in the picture is true in every dimension.
 
-:::proposition{title="Conditions for an upper-triangular matrix"}
-Let $v_1, \dots, v_n$ be a basis of $V$. The following are equivalent:
+:::proposition{#proposition-conditions-for-upper-triangular title="What the zeros mean"}
+Let $v_1, \ldots, v_n$ be a basis of $V.$ Then the following are equivalent:
 
-1. the matrix of $T$ with respect to $v_1, \dots, v_n$ is upper-triangular;
-2. $\operatorname{span}(v_1, \dots, v_k)$ is invariant under $T$ for each $k = 1, \dots, n$;
-3. $Tv_k \in \operatorname{span}(v_1, \dots, v_k)$ for each $k = 1, \dots, n$.
-:::
-
-:::proof
-(1 ⇔ 3) Column $k$ of the matrix holds the coordinates of $Tv_k$. The entries below the diagonal in column $k$ are the coefficients of $v_{k + 1}, \dots, v_n$. They are all $0$ exactly when $Tv_k \in \operatorname{span}(v_1, \dots, v_k)$.
-
-(2 ⇒ 3) $Tv_k \in T(\operatorname{span}(v_1, \dots, v_k)) \subseteq \operatorname{span}(v_1, \dots, v_k)$.
-
-(3 ⇒ 2) For $j \leq k$, we have $Tv_j \in \operatorname{span}(v_1, \dots, v_j) \subseteq \operatorname{span}(v_1, \dots, v_k)$. So $T$ maps each $v_j$ with $j \leq k$, and hence their span, into $\operatorname{span}(v_1, \dots, v_k)$.
-:::
-
-So an upper-triangular matrix is the same thing as a chain of invariant subspaces
-
-$$
-\{0\} = V_0 \subset V_1 \subset V_2 \subset \dots \subset V_n = V, \qquad \dim V_k = k,
-$$
-
-with $V_k = \operatorname{span}(v_1, \dots, v_k)$. Such a chain is called a **flag**, and if every $V_k$ is invariant under $T$, an **invariant flag**. In particular, $v_1$ is always an eigenvector.
-
-![A line span(v1) inside a plane span(v1, v2) in three-dimensional space; T maps v1 to a multiple Tv1 on the line and v2 to Tv2 in the plane, while v3 points out of the plane; beside it, an upper-triangular 3 by 3 matrix with λ1, λ2, λ3 on the diagonal](./linear-algebra-15-figures/upper-triangular-flag.svg)
-
-*Figure. An invariant flag in $\mathbb{R}^3$. $T$ maps the line $\operatorname{span}(v_1)$ into itself and the plane $\operatorname{span}(v_1, v_2)$ into itself. With respect to $v_1, v_2, v_3$, its matrix is upper-triangular.*
-
-## The Diagonal of an Upper-Triangular Matrix
-
-:::proposition{#proposition-the-diagonal-entries-kill-t title="The diagonal entries kill T"}
-Suppose $\mathcal{M}(T)$ is upper-triangular with respect to some basis, with diagonal $\lambda_1, \dots, \lambda_n$. Then
-
-$$
-(T - \lambda_1 I)(T - \lambda_2 I) \cdots (T - \lambda_n I) = 0.
-$$
-:::
-
-:::proof
-Let $v_1, \dots, v_n$ be the basis and $V_k = \operatorname{span}(v_1, \dots, v_k)$. Since column $k$ of the matrix has $\lambda_k$ on the diagonal and zeros below it,
-
-$$
-Tv_k = \lambda_k v_k + (\text{a combination of } v_1, \dots, v_{k - 1}),
-$$
-
-so $(T - \lambda_k I)v_k \in V_{k - 1}$. Since also $(T - \lambda_k I)v_j \in V_j \subseteq V_{k - 1}$ for $j < k$, the operator $T - \lambda_k I$ maps $V_k$ into $V_{k - 1}$.
-
-Now apply the factors from right to left: $T - \lambda_n I$ maps $V = V_n$ into $V_{n - 1}$, then $T - \lambda_{n - 1} I$ maps $V_{n - 1}$ into $V_{n - 2}$, and so on, until $T - \lambda_1 I$ maps $V_1$ into $V_0 = \{0\}$. (The factors commute, since they are polynomials in $T$, so the order of the product doesn't matter.)
-:::
-
-:::theorem{title="Eigenvalues are on the diagonal"}
-Suppose $\mathcal{M}(T)$ is upper-triangular with respect to some basis. Then the eigenvalues of $T$ are exactly the entries on the diagonal of $\mathcal{M}(T)$.
-:::
-
-:::proof
-Let the diagonal be $\lambda_1, \dots, \lambda_n$.
-
-*Each $\lambda_k$ is an eigenvalue.* By the previous proof, $T - \lambda_k I$ maps $V_k$ into $V_{k - 1}$. Since $\dim V_k = k > k - 1 = \dim V_{k - 1}$, the restriction of $T - \lambda_k I$ to $V_k$ is not injective ([](post:linear-algebra-7)). So $T - \lambda_k I$ is not injective, and $\lambda_k$ is an eigenvalue.
-
-*Every eigenvalue is some $\lambda_k$.* By [](#proposition-the-diagonal-entries-kill-t), the polynomial $(z - \lambda_1) \cdots (z - \lambda_n)$ kills $T$, so the minimal polynomial divides it ([](post:linear-algebra-14)). The eigenvalues are roots of the minimal polynomial, hence among $\lambda_1, \dots, \lambda_n$.
-:::
-
-:::corollary{title="Invertibility of upper-triangular matrices"}
-An upper-triangular matrix is invertible if and only if all its diagonal entries are nonzero.
-:::
-
-:::proof
-A matrix is invertible if and only if $0$ is not an eigenvalue of it.
-:::
-
-Determining invertibility or eigenvalues of a general matrix takes work. For an upper-triangular matrix, both can be read off at a glance.
-
-## When Does an Upper-Triangular Matrix Exist?
-
-We say a polynomial **splits** over $\mathbb{F}$ if it is a product of linear factors $z - \lambda$ with $\lambda \in \mathbb{F}$ (times a constant).
-
-:::theorem{title="Existence of an upper-triangular matrix"}
-$T$ has an upper-triangular matrix with respect to some basis of $V$ if and only if the minimal polynomial of $T$ splits over $\mathbb{F}$, that is,
-
-$$
-p = (z - \lambda_1) \cdots (z - \lambda_m)
-$$
-
-for some $\lambda_1, \dots, \lambda_m \in \mathbb{F}$ (not necessarily distinct).
-:::
-
-:::proof
-(⇒) If the matrix is upper-triangular with diagonal $\lambda_1, \dots, \lambda_n$, then $(z - \lambda_1) \cdots (z - \lambda_n)$ kills $T$, so the minimal polynomial divides it. A monic divisor of a product of linear factors is itself a product of some of those factors.
-
-(⇐) We prove this by induction on $m$, the degree of the minimal polynomial. If $m = 1$, then $T - \lambda_1 I = 0$, so $T = \lambda_1 I$, whose matrix is diagonal in every basis.
-
-Suppose $m > 1$ and the result holds for smaller $m$. Let
-
-$$
-U = \operatorname{im}(T - \lambda_m I).
-$$
-
-This subspace is invariant under $T$ ([](post:linear-algebra-14)). Let $q = (z - \lambda_1) \cdots (z - \lambda_{m - 1})$. Every $u \in U$ has the form $u = (T - \lambda_m I)v$, so
-
-$$
-q(T)u = q(T)(T - \lambda_m I)v = p(T)v = 0.
-$$
-
-So $q$ kills $T|_U$, and the minimal polynomial of $T|_U$ divides $q$. It is a product of at most $m - 1$ linear factors. By the induction hypothesis (applied to $T|_U$, and trivially true if $U = \{0\}$), there is a basis $u_1, \dots, u_M$ of $U$ with respect to which $T|_U$ has an upper-triangular matrix. So
-
-$$
-Tu_j \in \operatorname{span}(u_1, \dots, u_j) \qquad \text{for each } j.
-$$
-
-Extend this to a basis $u_1, \dots, u_M, v_1, \dots, v_N$ of $V$. For each $k$,
-
-$$
-Tv_k = (T - \lambda_m I)v_k + \lambda_m v_k \in U + \operatorname{span}(v_k) \subseteq \operatorname{span}(u_1, \dots, u_M, v_1, \dots, v_k).
-$$
-
-So each vector of the basis $u_1, \dots, u_M, v_1, \dots, v_N$ is mapped by $T$ into the span of itself and the vectors before it. By the conditions for an upper-triangular matrix, $\mathcal{M}(T)$ is upper-triangular with respect to this basis.
-:::
-
-:::corollary{title="Operators on complex vector spaces"}
-If $\mathbb{F} = \mathbb{C}$ (or any algebraically closed field), every operator on $V$ has an upper-triangular matrix with respect to some basis. Equivalently, every square complex matrix is similar to an upper-triangular matrix.
+1. The matrix of $T$ with respect to $v_1, \ldots, v_n$ is upper-triangular.
+2. $T(v_k) \in \operatorname{span}(v_1, \ldots, v_k)$ for each $k = 1, \ldots, n.$
+3. The subspace $\operatorname{span}(v_1, \ldots, v_k)$ is invariant under $T$ for each $k = 1, \ldots, n.$
 :::
 
 :::proof
-By the [fundamental theorem of algebra](post:linear-algebra-14#theorem-fundamental-theorem-of-algebra), every polynomial over $\mathbb{C}$ splits.
+(1) $\Leftrightarrow$ (2). By [](post:linear-algebra-8#definition-matrix-of-a-linear-map), the column $k$ contains the coordinates of $T(v_k).$ The entries below the diagonal are the coefficients of $v_{k+1}, \ldots, v_n.$ They are all $0$ if and only if $T(v_k)$ is a linear combination of $v_1, \ldots, v_k.$
+
+(3) $\Rightarrow$ (2). The vector $v_k$ lies in $\operatorname{span}(v_1, \ldots, v_k).$ Since this subspace is invariant, $T(v_k)$ lies in it as well.
+
+(2) $\Rightarrow$ (3). Let $j \leq k.$ Then $T(v_j) \in \operatorname{span}(v_1, \ldots, v_j) \subseteq \operatorname{span}(v_1, \ldots, v_k).$ So $T$ sends each of the vectors $v_1, \ldots, v_k$ into $\operatorname{span}(v_1, \ldots, v_k).$ Since $T$ is linear, the same is true for all their linear combinations.
 :::
 
-Note that, by the [theorem on eigenvalues](post:linear-algebra-14#theorem-eigenvalues-and-the-minimal-polynomial), the minimal polynomial splits if and only if all of its roots lie in $\mathbb{F}$, so these roots are exactly the eigenvalues of $T$.
-
-## Examples
-
-:::example{title="Triangularising a 2 × 2 matrix"}
-Let $T(x, y) = (x - y,\ x + 3y)$ on $\mathbb{R}^2$. Looking for eigenvectors, $T(x, y) = \lambda(x, y)$ gives $-y = (\lambda - 1)x$ and $x = (\lambda - 3)y$, so $x = -(\lambda - 3)(\lambda - 1)x$, which forces $(\lambda - 2)^2 = 0$ for a nonzero solution. So the only eigenvalue is $2$, with eigenvector $v_1 = (1, -1)$.
-
-Extend $v_1$ to a basis with $v_2 = (1, 0)$. Then $Tv_1 = 2v_1$ and
+So an upper-triangular matrix belongs to a chain of invariant subspaces
 
 $$
-Tv_2 = (1, 1) = -v_1 + 2v_2,
+\begin{gathered}
+V_1 \subseteq V_2 \subseteq \ldots \subseteq V_n = V, \\
+V_k = \operatorname{span}(v_1, \ldots, v_k),
+\end{gathered}
 $$
 
-so with respect to $v_1, v_2$,
+and in each step the dimension becomes larger by $1.$ Such a chain is called a *flag*. If you think of a flagpole (the line), of the cloth (the plane) and of the air around it (the space), then you know why.
+
+Note that the first vector $v_1$ is always an eigenvector, because $T(v_1) \in \operatorname{span}(v_1).$ So we need at least one eigenvector. But we do not need more.
+
+## Why This Is Nearly As Good
+
+What is an upper-triangular matrix good for? Here is a first reward, and you know it from [](post:linear-algebra-12). A system of equations with such a matrix is very easy to solve.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={beginAtTheBottomStill.src} />
+  <img
+    src={beginAtTheBottom.src}
+    alt="Three equations. The last one contains only z, and z is 2. This is put into the second equation, and y is 1. Then both are put into the first equation, and x is 3"
+    width="720"
+    height="280"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A triangular system is solved from the bottom to the top.*
+
+In the last equation there is only one unknown, and we can read it. We put it into the equation above, and there is again only one new unknown. So we climb from the bottom to the top. For a general system, *every* equation contains all the unknowns, and we have to work much harder.
+
+There is a second reward, and it is even larger. For a general matrix it is hard work to find the eigenvalues. For an upper-triangular matrix they are already there. Let us look at a small one:
+
+$$
+A = \begin{pmatrix} 2 & 7 \\ 0 & 5 \end{pmatrix}.
+$$
+
+When is $A - \lambda I$ not invertible? By [](post:linear-algebra-9#proposition-two-by-two), this happens if $(2 - \lambda)(5 - \lambda) - 7 \cdot 0 = 0,$ and so the eigenvalues are $2$ and $5.$ They are the numbers on the diagonal! The $7$ does not matter at all, because it is multiplied by $0.$
+
+## The Eigenvalues Stand On The Diagonal
+
+Let us see why this is always true. We take a map of space with the numbers $\lambda_1, \lambda_2, \lambda_3$ on the diagonal. What does the factor $T - \lambda_3 I$ do? We have
+
+$$
+T(v_3) = \ast \, v_1 + \ast \, v_2 + \lambda_3 v_3,
+$$
+
+and if we subtract $\lambda_3 v_3,$ then only a mixture of $v_1$ and $v_2$ remains. So $T - \lambda_3 I$ pushes $v_3$ into the plane. And the vectors of the plane stay in the plane. Hence the factor $T - \lambda_3 I$ squashes the whole space into the plane.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneDimensionLessEachTimeStill.src} />
+  <img
+    src={oneDimensionLessEachTime.src}
+    alt="A solid cube in space is squashed into a plane by the first factor, then into a line by the second factor, and then into a point by the third factor"
+    width="720"
+    height="336"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Three factors, and nothing is left.*
+
+In the same way, $T - \lambda_2 I$ squashes the plane into the line, and $T - \lambda_1 I$ squashes the line into the point $0.$ So each factor takes away one dimension. After three factors, nothing is left.
+
+:::proposition{#proposition-product-of-the-factors title="The product of all factors"}
+Let the matrix of $T$ with respect to some basis be upper-triangular with $\lambda_1, \ldots, \lambda_n$ on the diagonal. Then
+
+$$
+(T - \lambda_1 I) \cdots (T - \lambda_n I) = 0.
+$$
+:::
+
+:::proof
+Let $v_1, \ldots, v_n$ be the basis, let $V_k = \operatorname{span}(v_1, \ldots, v_k),$ and let $V_0 = \{0\}.$
+
+*The factor $T - \lambda_k I$ sends $V_k$ into $V_{k-1}.$* The column $k$ of the matrix has the entry $\lambda_k$ on the diagonal and only zeros below it. So $T(v_k) - \lambda_k v_k$ is a linear combination of $v_1, \ldots, v_{k-1},$ and it lies in $V_{k-1}.$ For $j < k,$ the vectors $T(v_j)$ and $\lambda_k v_j$ both lie in $V_j$ by [](#proposition-conditions-for-upper-triangular), and $V_j \subseteq V_{k-1}.$ So all the vectors $v_1, \ldots, v_k$ are sent into $V_{k-1}.$
+
+*All factors together.* We apply the factors from the right to the left. First, $T - \lambda_n I$ sends $V = V_n$ into $V_{n-1}.$ Then $T - \lambda_{n-1} I$ sends $V_{n-1}$ into $V_{n-2},$ and so on. In the end, $T - \lambda_1 I$ sends $V_1$ into $V_0 = \{0\}.$
+:::
+
+:::theorem{#theorem-eigenvalues-on-the-diagonal title="Eigenvalues on the diagonal"}
+Let the matrix of $T$ with respect to some basis be upper-triangular. Then the eigenvalues of $T$ are exactly the numbers on its diagonal.
+:::
+
+:::proof
+Let $\lambda_1, \ldots, \lambda_n$ be the numbers on the diagonal, and let $V_k$ be as in the last proof.
+
+*Each $\lambda_k$ is an eigenvalue.* In the last proof we saw that $T - \lambda_k I$ sends $V_k$ into $V_{k-1}.$ Since $\dim V_{k-1} = k - 1 < k = \dim V_k,$ this map is not injective by [](post:linear-algebra-7#corollary-different-dimensions). So there is a $v \neq 0$ in $V_k$ with $(T - \lambda_k I)(v) = 0,$ and $v$ is an eigenvector with the eigenvalue $\lambda_k.$
+
+*There are no others.* By [](#proposition-product-of-the-factors), the polynomial $q(z) = (z - \lambda_1) \cdots (z - \lambda_n)$ satisfies $q(T) = 0.$ So by [](post:linear-algebra-14#proposition-polynomials-that-kill-t), $q$ is a multiple of the minimal polynomial. By [](post:linear-algebra-14#theorem-eigenvalues-and-the-minimal-polynomial), every eigenvalue is a zero of the minimal polynomial, and hence it is a zero of $q.$ The zeros of $q$ are $\lambda_1, \ldots, \lambda_n.$
+:::
+
+:::corollary{#corollary-invertible title="When is it invertible?"}
+An upper-triangular matrix is invertible if and only if there is no $0$ on its diagonal.
+:::
+
+:::proof
+A square matrix $A$ is not invertible if and only if $Ax = 0$ for some $x \neq 0,$ by [](post:linear-algebra-9#theorem-invertible-matrices). This means that $0$ is an eigenvalue. Now we use [](#theorem-eigenvalues-on-the-diagonal).
+:::
+
+:::remark{#remark-only-the-first title="What we cannot read off"}
+The diagonal shows the eigenvalues, but not the eigenvectors. Only $v_1$ is an eigenvector for sure. In our small example, the eigenvalue $5$ belongs to the vector $(7, 3)$ and not to $e_2.$
+
+And do not confuse this with row reduction! Row operations also produce zeros below the diagonal, but they change the eigenvalues. Here we do not change the rows of a matrix, we choose another *basis* for the same map.
+:::
+
+## When Is It Possible?
+
+Is there always such a basis? No. The quarter turn of the plane has no eigenvector over $\mathbb{R},$ and we need at least one for $v_1.$ But we can say exactly what can go wrong.
+
+Let us go back to the map $T(x, y) = (x - y, \, x + 3y)$ from the introduction, with its only eigenvalue $2.$ What does $T - 2I$ do?
+
+$$
+\begin{aligned}
+(T - 2I)(x, y) &= (-x - y, \; x + y) \\
+&= (x + y) \cdot (-1, 1).
+\end{aligned}
+$$
+
+So whatever we put in, the result lies on the line $W$ through $(1, -1).$ In other words,
+
+$$
+T(v) = 2v + (\text{something in } W).
+$$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={alwaysAlongTheGoldenLineStill.src} />
+  <img
+    src={alwaysAlongTheGoldenLine.src}
+    alt="A green arrow v goes round in a circle. A dashed line leads from v to 2v, and from there a brown arrow leads to T(v). The brown arrow is always parallel to a golden line"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. $T(v)$ is $2v$ plus something in $W.$*
+
+The green arrow $v$ goes round in a circle. To find $T(v),$ we first go to $2v,$ and then we only move *along the golden line*. This is the key. We can take *any* vector $v_2$ outside of the line, and $T(v_2)$ is a multiple of $v_2$ plus something that lies in $W.$ So the matrix becomes upper-triangular by itself.
+
+The general proof uses the same idea. The image $W$ of $T - \lambda I$ is a smaller invariant subspace. First we solve the problem in $W,$ and then we may add any other vectors.
+
+:::theorem{#theorem-existence-of-an-upper-triangular-matrix title="When there is an upper-triangular matrix"}
+There is a basis of $V$ in which the matrix of $T$ is upper-triangular if and only if the minimal polynomial of $T$ is a product of factors $z - \lambda$ with $\lambda \in \mathbb{F}.$
+:::
+
+:::proof
+$(\Rightarrow)$ Let the matrix be upper-triangular with $\lambda_1, \ldots, \lambda_n$ on the diagonal. By [](#proposition-product-of-the-factors) and [](post:linear-algebra-14#proposition-polynomials-that-kill-t), there is a polynomial $s$ with
+
+$$
+(z - \lambda_1) \cdots (z - \lambda_n) = p(z) s(z),
+$$
+
+where $p$ is the minimal polynomial. We show that $p$ is a product of some of the factors on the left-hand side, by induction on $n.$ If $p$ is constant, then there is nothing to show. Otherwise, we put in $\lambda_1$ and get $p(\lambda_1) = 0$ or $s(\lambda_1) = 0.$ By [](post:linear-algebra-7#example-kernel-of-evaluation), we can split off the factor $z - \lambda_1$ from $p$ or from $s$ and cancel it on both sides. Then there are only $n - 1$ factors left, and we use the induction hypothesis.
+
+$(\Leftarrow)$ Let $p(z) = (z - \lambda_1) \cdots (z - \lambda_m).$ We use induction on $m.$ If $m = 1,$ then $T - \lambda_1 I = 0,$ and so $T = \lambda_1 I.$ Its matrix is diagonal in every basis.
+
+Let $m > 1,$ and let the claim be true for fewer factors. We consider
+
+$$
+W = \operatorname{im}(T - \lambda_m I).
+$$
+
+By [](post:linear-algebra-14#proposition-restrictions), $W$ is invariant under $T.$ Let $q(z) = (z - \lambda_1) \cdots (z - \lambda_{m-1}).$ Each $w \in W$ has the form $w = (T - \lambda_m I)(v),$ and so $q(T)(w) = p(T)(v) = 0.$ Hence the minimal polynomial of $T|_W$ divides $q.$ As in the first part of this proof, it is a product of at most $m - 1$ factors $z - \lambda_j.$ By the induction hypothesis, there is a basis $w_1, \ldots, w_k$ of $W$ in which the matrix of $T|_W$ is upper-triangular. (If $W = \{0\},$ then this list is empty.)
+
+We extend this list to a basis $w_1, \ldots, w_k, v_1, \ldots, v_l$ of $V.$ For the first vectors, we have $T(w_j) \in \operatorname{span}(w_1, \ldots, w_j).$ For the other ones, we have
+
+$$
+T(v_j) = (T - \lambda_m I)(v_j) + \lambda_m v_j,
+$$
+
+and the first term lies in $W = \operatorname{span}(w_1, \ldots, w_k).$ So $T(v_j)$ is a linear combination of $w_1, \ldots, w_k$ and $v_j.$ Hence every vector of the basis is sent into the span of itself and the vectors before it, and the matrix is upper-triangular by [](#proposition-conditions-for-upper-triangular).
+:::
+
+Over $\mathbb{C},$ nothing can go wrong.
+
+:::corollary{#corollary-complex-operators title="Every complex operator"}
+Let $V$ be a vector space over $\mathbb{C}.$ Then for *every* operator $T \in \mathcal{L}(V)$ there is a basis in which its matrix is upper-triangular. So every matrix $A \in M_n(\mathbb{C})$ is similar to an upper-triangular matrix.
+:::
+
+:::proof
+By [](post:linear-algebra-14#theorem-fundamental-theorem-of-algebra), every monic polynomial over $\mathbb{C}$ is a product of factors $z - \lambda.$ So the first claim follows from [](#theorem-existence-of-an-upper-triangular-matrix). The second claim follows from the first one for the operator $x \mapsto Ax$ and [](post:linear-algebra-9#proposition-similar-matrices).
+:::
+
+This is the best that we can say about *all* operators. It is not as beautiful as a diagonal matrix, but it is always there.
+
+## How To Calculate It
+
+The proof is also a recipe:
+
+1. Find an eigenvalue $\lambda.$
+2. Calculate $W = \operatorname{im}(T - \lambda I).$ This is the span of the columns of the matrix $A - \lambda I,$ and it is smaller than $V.$
+3. Solve the same problem for the smaller space $W.$
+4. Extend the basis of $W$ to a basis of $V.$ Any extension works.
+
+:::example{#example-two-by-two title="The map from the introduction"}
+Let $T(x, y) = (x - y, \, x + 3y).$ The eigenvalue is $2,$ and $W$ is the line through $v_1 = (1, -1).$ This is a basis of $W.$ We extend it with any other vector, for example with $v_2 = (1, 0).$ Then
+
+$$
+\begin{aligned}
+T(v_1) &= (2, -2) = 2v_1, \\
+T(v_2) &= (1, 1) = -v_1 + 2v_2.
+\end{aligned}
+$$
+
+So in the basis $v_1, v_2$ we have
 
 $$
 \mathcal{M}(T) = \begin{pmatrix} 2 & -1 \\ 0 & 2 \end{pmatrix}.
 $$
 
-The diagonal shows that $2$ is the only eigenvalue, and the minimal polynomial is $(z - 2)^2$, since $T \neq 2I$.
+On the diagonal there is twice the eigenvalue $2.$
 :::
 
-:::example{title="Rotation"}
-The rotation $T(x, y) = (-y, x)$ of $\mathbb{R}^2$ has minimal polynomial $z^2 + 1$, which doesn't split over $\mathbb{R}$. So $T$ has no upper-triangular matrix over $\mathbb{R}$, which is clear anyway: its first basis vector would have to be an eigenvector. Over $\mathbb{C}$, it has the diagonal matrix $\begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix}$ with respect to $(1, -i), (1, i)$.
+Now we can also *see* what this map does.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={doubleAndThenSlideStill.src} />
+  <img
+    src={doubleAndThenSlide.src}
+    alt="A house first becomes twice as large. Then it slides in the direction of a golden line and becomes slanted"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The map $T(x, y) = (x - y, \, x + 3y)$ in two steps.*
+
+First, everything becomes twice as large. This is the $2$ on the diagonal. Then everything slides along the golden line. This is the $-1$ above the diagonal. So the map is not only a scaling, but it is a scaling and a shear. In the formula $(x - y, \, x + 3y),$ nobody would have seen this.
+
+:::example{#example-three-by-three title="An example in space"}
+Let
+
+$$
+A = \begin{pmatrix}
+1 & -1 & 0 \\
+1 & 3 & 0 \\
+1 & 1 & 2
+\end{pmatrix}.
+$$
+
+*Step 1.* In the last column we see $Ae_3 = 2e_3.$ So $2$ is an eigenvalue.
+
+*Step 2.* We have
+
+$$
+A - 2I = \begin{pmatrix}
+-1 & -1 & 0 \\
+1 & 1 & 0 \\
+1 & 1 & 0
+\end{pmatrix}.
+$$
+
+All columns are multiples of $w = (-1, 1, 1).$ So $W$ is the line through $w.$
+
+*Step 3.* A line needs no more work. We calculate $Aw = (-2, 2, 2) = 2w.$
+
+*Step 4.* We extend $w$ to a basis, for example with $e_1$ and $e_3.$ Then
+
+$$
+\begin{aligned}
+Ae_1 &= (1, 1, 1) = w + 2e_1, \\
+Ae_3 &= 2e_3.
+\end{aligned}
+$$
+
+So in the basis $w, e_1, e_3$ we get the matrix
+
+$$
+\begin{pmatrix}
+2 & 1 & 0 \\
+0 & 2 & 0 \\
+0 & 0 & 2
+\end{pmatrix}.
+$$
+
+Its diagonal shows that $2$ is the only eigenvalue.
 :::
 
-:::example{title="Finite fields"}
-Over $\mathbb{F}_2$, the operator $T(x, y) = (y,\ x + y)$ has minimal polynomial $z^2 + z + 1$ (since $T^2 = T + I$ and $T$ is not a scalar). This polynomial has no root in $\mathbb{F}_2$, so $T$ has no upper-triangular matrix over $\mathbb{F}_2$. Over the field $\mathbb{F}_4$ with four elements, it splits, and $T$ becomes triangularisable (in fact diagonalisable).
+And here are two maps for which it does not work.
+
+:::example{#example-no-triangular-matrix title="When it is not possible"}
+(1) The quarter turn $T(x, y) = (-y, x)$ of $\mathbb{R}^2$ has the minimal polynomial $z^2 + 1.$ Over $\mathbb{R}$ it is not a product of factors $z - \lambda.$ So there is no upper-triangular matrix over $\mathbb{R}.$ But over $\mathbb{C}$ there is one. In the basis $(1, -i), (1, i)$ from [](post:linear-algebra-13#example-rotation-eigenvalues-depend-on-the-field) the matrix is even diagonal, with $i$ and $-i$ on the diagonal.
+
+(2) Over the field $\mathbb{F}_2,$ let $T(x, y) = (y, \, x + y).$ Here $T^2 = T + I,$ and so the minimal polynomial is $z^2 + z + 1.$ It has the value $1$ at $0$ and at $1.$ So there is no eigenvalue, and there is no upper-triangular matrix over $\mathbb{F}_2.$
 :::
 
-## Remarks
+## Summary
 
-- The proof is constructive: to triangularise $T$, find an eigenvalue $\lambda$, triangularise $T$ on the smaller invariant subspace $\operatorname{im}(T - \lambda I)$, and extend.
-- The diagonal of an upper-triangular matrix lists the eigenvalues, possibly with repetitions. How often each eigenvalue appears does not depend on the chosen basis. We will prove this in Part 24, where the number of appearances turns out to be the dimension of the corresponding generalised eigenspace (the **algebraic multiplicity**).
-- An upper-triangular matrix has a lot of freedom above the diagonal. In Parts 24 to 26 we will make it much more economical: first block-diagonal with one block per eigenvalue, and then in Jordan form.
+- If there are not enough invariant lines to cut the space, then we put invariant subspaces inside each other: a line in a plane, the plane in space, and so on.
+- This means that $T(v_k)$ is a mixture of $v_1, \ldots, v_k$ only. Then the matrix is upper-triangular, with zeros below the diagonal.
+- A system of equations with such a matrix can be solved from the bottom to the top.
+- The eigenvalues are exactly the numbers on the diagonal. Each factor $T - \lambda_k I$ takes away one dimension.
+- There is an upper-triangular matrix if and only if the minimal polynomial is a product of factors $z - \lambda.$ Over $\mathbb{C}$ this is always so.
+- To find it, take the image of $T - \lambda I,$ solve the problem there, and add any vectors that are missing.
 
-## What's Next
+## Outlook
 
-In [](post:linear-algebra-16) we characterise the operators that have a **diagonal** matrix: those whose minimal polynomial splits into *distinct* linear factors. Equivalently, those for which $V$ is the direct sum of the eigenspaces.
+Now we know what is possible for every complex map. But for some maps we can do better and remove the stars as well. Then we have a basis of eigenvectors and a diagonal matrix, as in [](post:linear-algebra-13). Which maps are these? In [](post:linear-algebra-16) we find a surprisingly short answer, and we only have to look at the minimal polynomial.
 
 ## Exercises
 
-1. Find a basis of $\mathbb{R}^3$ with respect to which $T(x, y, z) = (2x + y,\ 2y,\ x + 3z)$ has an upper-triangular matrix.
-2. Suppose $T$ has an upper-triangular matrix with respect to $v_1, \dots, v_n$. Show that $p(T)$ also has an upper-triangular matrix with respect to $v_1, \dots, v_n$, for every polynomial $p$, and that its diagonal is $p(\lambda_1), \dots, p(\lambda_n)$.
-3. Suppose $T$ is invertible and has an upper-triangular matrix with respect to $v_1, \dots, v_n$. Show that $T^{-1}$ does too, with diagonal $1/\lambda_1, \dots, 1/\lambda_n$.
-4. Show that the matrix of $T$ with respect to $v_1, \dots, v_n$ is upper-triangular if and only if its matrix with respect to $v_n, \dots, v_1$ is lower-triangular.
-5. Show that $T$ has an upper-triangular matrix with respect to some basis if and only if the dual map $T'$ does.
-6. Give an operator on $\mathbb{R}^3$ that has an eigenvalue but no upper-triangular matrix.
-7. Suppose $\mathbb{F} = \mathbb{C}$ and $T^2$ has an eigenvalue $\mu$. Show that $T$ has an eigenvalue $\lambda$ with $\lambda^2 = \mu$.
-8. Which operators on $\mathbb{F}_2^2$ have an upper-triangular matrix? *Hint:* there are only a few possible minimal polynomials.
-9. **(Harder.)** Suppose $\mathbb{F} = \mathbb{C}$ and $S, T \in \mathcal{L}(V)$ commute. Show that there is a basis with respect to which both $\mathcal{M}(S)$ and $\mathcal{M}(T)$ are upper-triangular. *Hint:* first show that $S$ and $T$ have a common eigenvector, using Exercise 3 of [](post:linear-algebra-13).
+:::exercise
+Write down the eigenvalues of
+
+$$
+\begin{pmatrix}
+1 & 5 & -2 \\
+0 & 4 & 3 \\
+0 & 0 & 4
+\end{pmatrix}
+$$
+
+without any calculation. Is the matrix invertible? Then find all eigenvectors.
+:::
+
+:::exercise
+Let $T(x, y) = (3x + y, \, -x + y)$ on $\mathbb{R}^2.$ Show that only one line through the origin stays, and find a basis in which the matrix of $T$ is upper-triangular.
+:::
+
+:::exercise
+Find a basis of $\mathbb{R}^3$ in which the matrix of $T(x, y, z) = (2x + y, \, 2y, \, x + 3z)$ is upper-triangular.
+:::
+
+:::exercise
+Show that the derivative on $\mathcal{P}_m(\mathbb{R})$ has an upper-triangular matrix in the basis $1, x, \ldots, x^m.$ What are its eigenvalues? Describe the chain of invariant subspaces.
+:::
+
+:::exercise
+Let $A$ and $B$ be upper-triangular matrices of the same size. Show that $A + B$ and $AB$ are upper-triangular. What stands on the diagonal of $AB?$
+:::
+
+:::exercise
+Let the matrix of $T$ be upper-triangular in some basis, with $\lambda_1, \ldots, \lambda_n$ on the diagonal. Show that for every polynomial $p,$ the matrix of $p(T)$ in the same basis is upper-triangular with $p(\lambda_1), \ldots, p(\lambda_n)$ on the diagonal.
+:::
+
+:::exercise
+Let $T$ be invertible, and let its matrix in some basis be upper-triangular. Show that the matrix of $T^{-1}$ in the same basis is also upper-triangular. What stands on its diagonal?
+:::
+
+:::exercise
+Let $A \in M_n(\mathbb{C}),$ and let $\lambda_1, \ldots, \lambda_n$ be the numbers on the diagonal of an upper-triangular matrix that is similar to $A.$ Show that $\operatorname{tr} A = \lambda_1 + \ldots + \lambda_n.$ (*Hint:* use [](post:linear-algebra-9#proposition-trace).)
+:::
+
+:::exercise
+Find an operator on $\mathbb{R}^3$ that has an eigenvalue, but no upper-triangular matrix over $\mathbb{R}.$
+:::
+
+:::exercise
+Let $V$ be a vector space over $\mathbb{C},$ and let $\mu$ be an eigenvalue of $T^2.$ Show that $T$ has an eigenvalue $\lambda$ with $\lambda^2 = \mu.$
+:::
+
+:::exercise
+Let $V$ be a vector space over $\mathbb{C},$ and let $S, T \in \mathcal{L}(V)$ with $ST = TS.$ Show that $S$ and $T$ have a common eigenvector. Then show that there is a basis in which the matrices of *both* operators are upper-triangular. (*Hint:* for the first part, look at an eigenspace of $S.$ For the second part, use induction and the quotient space by the line of this eigenvector.)
+:::
+
+## References
+
+- <span id="axl24">[Axl24]</span> S. Axler, *Linear Algebra Done Right*, 4th edition, Springer, 2024.
