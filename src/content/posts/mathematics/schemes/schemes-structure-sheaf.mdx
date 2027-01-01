@@ -1,0 +1,451 @@
+---
+title: "Schemes - 7"
+subtitle: "The Structure Sheaf"
+author: "Antonio Cocan"
+pubDatetime: 2027-01-01T19:40:00+02:00
+modDatetime: 2027-01-01T19:40:00+02:00
+description: "We put functions on the spectrum of a ring. Fractions live on open sets, we glue them with a trick that already works for whole numbers, and at a single point we find a local ring."
+tags:
+  - mathematics
+  - algebraic-geometry
+featured: false
+draft: false
+---
+
+import whereAFractionLives from "./schemes-structure-sheaf-figures/where-a-fraction-lives-moving.svg";
+import whereAFractionLivesStill from "./schemes-structure-sheaf-figures/where-a-fraction-lives.svg";
+import twoSetsCoverEverything from "./schemes-structure-sheaf-figures/two-sets-cover-everything-moving.svg";
+import twoSetsCoverEverythingStill from "./schemes-structure-sheaf-figures/two-sets-cover-everything.svg";
+import glueTwoFractions from "./schemes-structure-sheaf-figures/glue-two-fractions-moving.svg";
+import glueTwoFractionsStill from "./schemes-structure-sheaf-figures/glue-two-fractions.svg";
+import onePointIsNotEnough from "./schemes-structure-sheaf-figures/one-point-is-not-enough-moving.svg";
+import onePointIsNotEnoughStill from "./schemes-structure-sheaf-figures/one-point-is-not-enough.svg";
+import closerToThePrimeFive from "./schemes-structure-sheaf-figures/closer-to-the-prime-five-moving.svg";
+import closerToThePrimeFiveStill from "./schemes-structure-sheaf-figures/closer-to-the-prime-five.svg";
+
+## Introduction
+
+Now we finally give $\operatorname{Spec} A$ its third layer. We have the points from [](post:schemes-1), the topology from [](post:schemes-4), and we know from [](post:schemes-5) what a sheaf is. So let us put the *functions* on the spectrum!
+
+The idea is simple, and we have had it in mind for a long time. On the set $\mathbb{D}(f),$ the function $f$ is never zero. So there we may divide by $f,$ and the functions on $\mathbb{D}(f)$ should be the fractions in $A_f.$
+
+There is only one thing that is not clear. Do these fractions form a *sheaf*? If some fractions on small sets fit together, is there always one fraction on the large set? This is a question of pure algebra, and the answer uses a very nice trick. We first do it with whole numbers, and after that the proof is the same with letters.
+
+- We look at fractions as functions, and at the places where they are defined.
+- We find out when the sets $\mathbb{D}(f)$ cover the whole spectrum.
+- We glue two fractions of whole numbers, and then arbitrary fractions.
+- We look at an open set where something surprising happens: the plane without one point.
+- We zoom in on a point and find the local ring $A_{\mathfrak{p}}.$
+
+This post goes with Section 4.1 and a part of Section 4.4 of [[Vak25]](#vak25).
+
+## Where Does A Fraction Live?
+
+In $\operatorname{Spec} \mathbb{Z},$ the points are the prime numbers and the generic point. A whole number such as $3$ is a function on all of $\operatorname{Spec} \mathbb{Z}.$ What about a fraction such as $\frac{7}{15}?$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whereAFractionLivesStill.src} />
+  <img
+    src={whereAFractionLives.src}
+    alt="A golden line with the prime numbers 2, 3, 5, 7, 11 and 13 as black points. Next to it stands a number: first 3, then 1/2, then 7/15, and then 5/42. The prime numbers in the denominator become empty circles"
+    width="720"
+    height="300"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. A fraction is not defined at the primes in its denominator.*
+
+Its value at a prime number $p$ is the remainder modulo $p.$ For $p = 2$ this works: modulo $2,$ we have $7 = 1$ and $15 = 1,$ and so the value is $1.$ At $p = 7$ the value is $0,$ because the numerator is divisible by $7.$ But at $p = 3$ and $p = 5$ we would have to divide by $0.$ So $\frac{7}{15}$ is a function on the set
+
+$$
+\mathbb{D}(15) = \operatorname{Spec} \mathbb{Z} \setminus \{ \langle 3 \rangle, \langle 5 \rangle \}.
+$$
+
+This is just like $\frac{1}{x - 1}$ on the line, which is not defined at $1.$ The primes in the denominator are the places that we have to take out.
+
+So on $\mathbb{D}(15)$ we allow all fractions whose denominators contain only the primes $3$ and $5.$ These are exactly the elements of $\mathbb{Z}_{15}.$ And this is the definition that we want for every ring: *the functions on $\mathbb{D}(f)$ are the elements of $A_f.$*
+
+But there is a small problem. Different functions can have the same set $\mathbb{D}(f).$ For example, $\mathbb{D}(15) = \mathbb{D}(45).$ Do we get the same ring? For numbers this is clear. In general, we can avoid the question if we speak only about the *set*, and not about $f.$ For an open set $D = \mathbb{D}(f),$ let
+
+$$
+S_D = \{ s \in A : D \subseteq \mathbb{D}(s) \}.
+$$
+
+These are all functions that are not zero at any point of $D,$ and so we should be allowed to divide by them on $D.$ A product of two of them is again in $S_D,$ and so we can take the ring of fractions $S_D^{-1}A.$
+
+:::proposition{#proposition-functions-on-a-distinguished-set title="The ring depends only on the set"}
+Let $D = \mathbb{D}(f).$ Then the homomorphism $A_f \to S_D^{-1}A,$ $\frac{a}{f^n} \mapsto \frac{a}{f^n},$ is an isomorphism.
+:::
+
+:::proof
+We have $f \in S_D,$ and so $f$ is a unit in $S_D^{-1}A.$ By [](post:schemes-3#proposition-maps-from-a-localization) we get the homomorphism $A_f \to S_D^{-1}A.$
+
+Now let $s \in S_D.$ Then $\mathbb{D}(f) \subseteq \mathbb{D}(s),$ and by [](post:schemes-4#proposition-inclusion-of-distinguished-sets), $\frac{s}{1}$ is a unit in $A_f.$ So we also get a homomorphism $S_D^{-1}A \to A_f$ that sends $\frac{a}{1}$ to $\frac{a}{1}.$ If we do one after the other, then we get a homomorphism $A_f \to A_f$ that sends $\frac{a}{1}$ to $\frac{a}{1}.$ There is only one such homomorphism, the identity. The same holds for $S_D^{-1}A.$ So the two homomorphisms are inverse to each other.
+:::
+
+So we can always think of $A_f.$ Now we also see what the restriction is. Let $\mathbb{D}(g) \subseteq \mathbb{D}(f).$ On the smaller set, more functions are never zero. So every fraction that is allowed on $\mathbb{D}(f)$ is also allowed on $\mathbb{D}(g),$ and the restriction is simply
+
+$$
+A_f \to A_g, \quad \frac{a}{s} \mapsto \frac{a}{s}.
+$$
+
+The fraction stays the same. We only look at it on a smaller set.
+
+## When Do They Cover Everything?
+
+To glue functions, we need a cover. So let us ask: when do the sets $\mathbb{D}(f_i)$ cover the whole spectrum? Let us try $\mathbb{D}(2)$ and $\mathbb{D}(3)$ in $\operatorname{Spec} \mathbb{Z}.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoSetsCoverEverythingStill.src} />
+  <img
+    src={twoSetsCoverEverything.src}
+    alt="Three lines with the prime numbers. In the second line the prime 2 is missing, in the third line the prime 3. Dashed lines show that 2 is in the third line and 3 is in the second line"
+    width="720"
+    height="318"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The sets $\mathbb{D}(2)$ and $\mathbb{D}(3)$ cover $\operatorname{Spec} \mathbb{Z}.$*
+
+In $\mathbb{D}(2)$ only the prime $2$ is missing. In $\mathbb{D}(3)$ only the prime $3$ is missing. So every point is in at least one of them. The reason is that no prime number divides both $2$ and $3.$ In algebra, we see this from the equation $3 - 2 = 1$: a prime number that divides $2$ and $3$ would also divide $1.$
+
+This is true in every ring.
+
+:::proposition{#proposition-covers-and-one title="Covers and the number one"}
+Let $f_i \in A$ for $i \in I.$ The sets $\mathbb{D}(f_i)$ cover $\operatorname{Spec} A$ if and only if there are finitely many indices $i_1, \ldots, i_r$ and elements $c_1, \ldots, c_r \in A$ with
+
+$$
+c_1 f_{i_1} + \ldots + c_r f_{i_r} = 1.
+$$
+
+In this case, already the sets $\mathbb{D}(f_{i_1}), \ldots, \mathbb{D}(f_{i_r})$ cover $\operatorname{Spec} A.$
+:::
+
+:::proof
+Let $\mathfrak{a}$ be the ideal that is generated by all $f_i.$ It consists of all sums as on the left side. So the equation says $1 \in \mathfrak{a}.$
+
+$(\Rightarrow)$ We prove the contrapositive. If $1 \notin \mathfrak{a},$ then by [](post:schemes-1#theorem-existence-of-maximal-ideals) there is a maximal ideal $\mathfrak{m}$ with $\mathfrak{a} \subseteq \mathfrak{m}.$ All $f_i$ are zero at the point $\mathfrak{m}.$ So this point is in none of the sets $\mathbb{D}(f_i).$
+
+$(\Leftarrow)$ Let the equation hold, and let $\mathfrak{p}$ be a prime ideal. If $\mathfrak{p}$ contained all of the $f_{i_1}, \ldots, f_{i_r},$ then it would contain $1.$ So at least one of them is not in $\mathfrak{p}.$ This also shows the last statement.
+:::
+
+:::corollary{#corollary-finitely-many-are-enough title="Finitely many are enough"}
+If $\operatorname{Spec} A$ is covered by open sets, then finitely many of them already cover it.
+:::
+
+:::proof
+Every open set of the cover is a union of distinguished open sets, by [](post:schemes-4#proposition-distinguished-open-sets). All of these together cover $\operatorname{Spec} A.$ By [](#proposition-covers-and-one), finitely many of them are enough. For each one we take an open set of the cover that contains it.
+:::
+
+A space with this property is called *quasi-compact*. The reason is almost funny: in a ring, every sum has only finitely many terms.
+
+There is one more thing that we can read off. The sets $\mathbb{D}(f_i)$ and $\mathbb{D}(f_i^m)$ are the same. So if the $f_i$ give a cover, then we can write $1$ also as a sum with the *powers* $f_i^m.$ From $3 - 2 = 1$ we would not guess at once that it works for $2^{10}$ and $3^{10},$ but it does.
+
+## Gluing With Numbers
+
+Now we glue. On $\mathbb{D}(2)$ we take the fraction $\frac{12}{4},$ and on $\mathbb{D}(3)$ the fraction $\frac{27}{9}.$ Of course, we see immediately what happens, because both are $3.$ But let us pretend that we do not see it. In a ring with letters, we would not see it either! We want a method that always works.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={glueTwoFractionsStill.src} />
+  <img
+    src={glueTwoFractions.src}
+    alt="The fraction 12/4 on a line without the prime 2, and the fraction 27/9 on a line without the prime 3. Next to them, three steps appear: 12 times 9 is 27 times 4, then 1 = 9 - 2 times 4, then 27 - 2 times 12 = 3"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two fractions are glued to one whole number.*
+
+**Do they agree?** On $\mathbb{D}(2) \cap \mathbb{D}(3) = \mathbb{D}(6)$ both fractions are allowed. They are equal there, because $12 \cdot 9 = 27 \cdot 4.$
+
+**Write $1$ with the denominators.** The sets $\mathbb{D}(4)$ and $\mathbb{D}(9)$ cover everything, and so we can write $1$ with $4$ and $9$:
+
+$$
+1 = 1 \cdot 9 - 2 \cdot 4.
+$$
+
+**Replace the denominators by the numerators.** We write $27$ for $9,$ and $12$ for $4$:
+
+$$
+1 \cdot 27 - 2 \cdot 12 = 3.
+$$
+
+This is the number that we are looking for. It has no denominator, and so it lives everywhere!
+
+Why does this work? Let $s$ be the function that we want to find. We don't know it yet, but we know that $s = \frac{27}{9}$ and $s = \frac{12}{4}$ on the two sets. So we should have $9s = 27$ and $4s = 12.$ Now we multiply the equation for $1$ by $s$:
+
+$$
+\begin{aligned}
+s &= 1 \cdot 9s - 2 \cdot 4s \\
+&= 1 \cdot 27 - 2 \cdot 12.
+\end{aligned}
+$$
+
+So we have no choice. In this formula there are only numerators, and no fractions.
+
+In analysis there is a similar method. There, one writes the function $1$ as a sum of functions, each of which is zero outside of one of the open sets. This is called a *partition of unity*. Here it is literally the number $1$ that we cut into pieces.
+
+## The Structure Sheaf
+
+Now we do the same with letters.
+
+:::theorem{#theorem-structure-sheaf title="The structure sheaf"}
+Let $A$ be a ring. The rings
+
+$$
+\mathscr{O}_{\operatorname{Spec} A}(\mathbb{D}(f)) = A_f
+$$
+
+with the restrictions $\frac{a}{s} \mapsto \frac{a}{s}$ form a sheaf of rings on the base of distinguished open sets. So by [](post:schemes-5#theorem-sheaf-on-a-base) they give a sheaf of rings $\mathscr{O}_{\operatorname{Spec} A}$ on $\operatorname{Spec} A.$ It is called the *structure sheaf*. In particular,
+
+$$
+\mathscr{O}_{\operatorname{Spec} A}(\operatorname{Spec} A) = A.
+$$
+:::
+
+:::proof
+The restrictions are homomorphisms, and the two rules of a presheaf hold because a fraction does not change when we restrict it. The last statement is the case $f = 1.$
+
+It remains to show the two rules of a sheaf for a cover of $\mathbb{D}(f)$ by sets $\mathbb{D}(f_i)$ with $i \in I.$
+
+**We may assume $f = 1.$** By [](post:schemes-4#proposition-homeomorphisms-onto-the-image), $\mathbb{D}(f)$ is homeomorphic to $\operatorname{Spec} A_f,$ and $\mathbb{D}(f_i)$ becomes the set where $\frac{f_i}{1} \in A_f$ is not zero. On $\mathbb{D}(f_i) \subseteq \mathbb{D}(f)$ we may already divide by $f.$ So the ring of fractions of $A_f$ for this set is again $A_{f_i}.$ Hence we can replace $A$ by $A_f.$ From now on, the sets $\mathbb{D}(f_i)$ cover $\operatorname{Spec} A.$
+
+**Only one way.** Let $s, t \in A$ be equal in every $A_{f_i}.$ Then $s - t$ is $0$ in every $A_{f_i}.$ By [](#proposition-covers-and-one), finitely many $i$ are enough for a cover, and we only use these. For each of them, there is an $m$ with $f_i^m (s - t) = 0,$ and we can take the same $m$ for all. The sets $\mathbb{D}(f_i^m) = \mathbb{D}(f_i)$ cover $\operatorname{Spec} A,$ and so $1 = \sum_i c_i f_i^m$ with $c_i \in A.$ Therefore
+
+$$
+s - t = \sum_i c_i f_i^m (s - t) = 0.
+$$
+
+**Gluing, for finitely many sets.** Let $I$ be finite, and let $s_i \in A_{f_i}$ be fractions that agree where they meet. We can write $s_i = \frac{a_i}{g_i},$ where $g_i$ is a power of $f_i.$ Then $\mathbb{D}(g_i) = \mathbb{D}(f_i).$ On $\mathbb{D}(g_i) \cap \mathbb{D}(g_j) = \mathbb{D}(g_i g_j)$ the fractions $\frac{a_i}{g_i}$ and $\frac{a_j}{g_j}$ are equal. So there is a $k$ with
+
+$$
+(g_i g_j)^k (a_i g_j - a_j g_i) = 0,
+$$
+
+and since $I$ is finite, we can take the same $k$ for all $i$ and $j.$ To get rid of the factor in front, we expand the fractions. Let
+
+$$
+b_i = a_i g_i^k, \quad h_i = g_i^{k + 1}.
+$$
+
+Then $s_i = \frac{b_i}{h_i},$ and the equation becomes $b_i h_j = b_j h_i.$ The sets $\mathbb{D}(h_i)$ still cover $\operatorname{Spec} A,$ and so
+
+$$
+1 = \sum_j c_j h_j
+$$
+
+with $c_j \in A.$ As with the numbers, we replace the denominators by the numerators:
+
+$$
+s = \sum_j c_j b_j.
+$$
+
+We check that this is the right function. For every $i$ we have
+
+$$
+\begin{aligned}
+s h_i &= \sum_j c_j b_j h_i = \sum_j c_j h_j b_i \\
+&= b_i.
+\end{aligned}
+$$
+
+So $s = \frac{b_i}{h_i} = s_i$ in $A_{f_i}.$
+
+**Gluing, for infinitely many sets.** We choose finitely many of the sets that already cover $\operatorname{Spec} A,$ and we get an $s \in A$ with $s = s_j$ for these $j.$ Let $i \in I$ be any other index. The set $\mathbb{D}(f_i)$ is covered by the finitely many sets $\mathbb{D}(f_i) \cap \mathbb{D}(f_j) = \mathbb{D}(f_i f_j).$ On each of them, $s = s_j = s_i.$ By the first rule, which we have already shown, $s = s_i$ on $\mathbb{D}(f_i).$
+:::
+
+So $\operatorname{Spec} A$ is a ringed space. And we have lost nothing: the functions on the whole space are exactly the elements of the ring $A$ with which we have started.
+
+What are the functions on an open set $U$ that is not of the form $\mathbb{D}(f)?$ By the recipe from [](post:schemes-5#theorem-sheaf-on-a-base), such a function is a family of fractions, one for each $\mathbb{D}(f) \subseteq U,$ that fit together. In other words: *close to every point it is a fraction*, but perhaps not the same fraction everywhere.
+
+:::examples{#examples-structure-sheaves title="Functions on open sets"}
+1. In $\operatorname{Spec} \mathbb{Z}$ every open set that is not empty has the form $\mathbb{D}(n).$ The functions on $\mathbb{D}(6)$ are the fractions $\frac{a}{2^i 3^j}.$
+
+2. On the line $\operatorname{Spec} \mathbb{C}[x],$ the functions on $\mathbb{D}(x)$ are the fractions $\frac{g(x)}{x^n}.$ At $0$ they may go to infinity.
+
+3. If $A$ is an integral domain, then all rings $A_f$ with $f \neq 0$ lie in the field of fractions of $A,$ and the restrictions are inclusions. So we do not have to be careful with the rule for equal fractions, and we can calculate as in school.
+
+4. On the double point with the ring $k[\varepsilon]/\langle \varepsilon^2 \rangle,$ there is only one open set that is not empty, namely the whole space. So the sheaf is only this one ring. But this is exactly what we need to tell the double point from the simple point!
+:::
+
+Every set $\mathbb{D}(f)$ looks again like a spectrum. For the points and the topology, we have seen this in [](post:schemes-4). Now it is also true for the functions.
+
+:::proposition{#proposition-distinguished-sets-are-spectra title="Distinguished sets are spectra"}
+Let $f \in A.$ The open set $\mathbb{D}(f)$ with the restriction of the structure sheaf is isomorphic, as a ringed space, to $\operatorname{Spec} A_f$ with its structure sheaf.
+:::
+
+:::proof
+The homomorphism $A \to A_f$ gives a homeomorphism $\operatorname{Spec} A_f \to \mathbb{D}(f).$ The sets $\mathbb{D}(g) \subseteq \mathbb{D}(f)$ form a base of $\mathbb{D}(f).$ As in the last proof, the ring of functions for such a set is $A_g,$ no matter if we start with $A$ or with $A_f,$ and the restrictions are the same. A sheaf is determined by its rings and restrictions on a base, and so the two sheaves are isomorphic.
+:::
+
+## The Plane Without One Point
+
+So far, every open set gave us more functions. Here is an example where this does not happen. Let $A = k[x, y]$ with a field $k,$ and let $U$ be the plane without the origin,
+
+$$
+U = \operatorname{Spec} k[x, y] \setminus \{ \langle x, y \rangle \}.
+$$
+
+On the *line* without the origin, there is the new function $\frac{1}{x}.$ What are the new functions on the *plane* without the origin?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={onePointIsNotEnoughStill.src} />
+  <img
+    src={onePointIsNotEnough.src}
+    alt="A plane in which one point is missing. A curve through this point turns and bends, and it always goes on to the edge of the picture"
+    width="720"
+    height="340"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The zeros of a polynomial are a curve, and never only one point.*
+
+Let us try $\frac{1}{f}$ with a polynomial $f$ that is zero at the origin. But $f$ is then also zero at many other points, because its zeros form a whole curve. So $\frac{1}{f}$ is not defined on $U.$ One point is not enough room for a denominator!
+
+What about $x^2 + y^2$ with real numbers? It seems to be zero only at the origin. But the spectrum sees more than the real points. It also has points for the complex solutions such as $(1, i),$ and so the zeros are a whole curve again.
+
+:::proposition{#proposition-plane-without-the-origin title="Functions on the plane without the origin"}
+Every function on $U$ comes from a polynomial: we have $\mathscr{O}(U) = k[x, y].$
+:::
+
+:::proof
+A prime ideal that contains $x$ and $y$ is $\langle x, y \rangle.$ So $U = \mathbb{D}(x) \cup \mathbb{D}(y).$ A function on $U$ is a pair of fractions
+
+$$
+\frac{a}{x^m} \in k[x, y]_x, \quad \frac{b}{y^n} \in k[x, y]_y
+$$
+
+that are equal on $\mathbb{D}(xy).$ We can cancel, and so we may assume that $a$ is not divisible by $x$ if $m > 0.$ Since $k[x, y]$ is an integral domain, we have
+
+$$
+a y^n = b x^m.
+$$
+
+We show by contradiction that $m = 0.$ Assume $m > 0.$ Then $x$ divides $a y^n.$ The ideal $\langle x \rangle$ is prime, and $y \notin \langle x \rangle.$ So $x$ divides $a,$ a contradiction. Therefore $m = 0,$ and the function is the polynomial $a$ on $\mathbb{D}(x).$ Then $b = a y^n,$ and so it is $a$ on $\mathbb{D}(y),$ too.
+:::
+
+This example is famous, and we will meet it again. The set $U$ has the same functions as the whole plane, but it has one point less. So its functions can't tell us that the origin is missing. For a spectrum, this can never happen, because we can recover all points from the ring. We will use this to show that $U$ is not a spectrum at all.
+
+## Zooming In On A Point
+
+What is left if we zoom in on a single point? We look at the prime number $5.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={closerToThePrimeFiveStill.src} />
+  <img
+    src={closerToThePrimeFive.src}
+    alt="A golden line with prime numbers, and a ring around the 5. The primes 2, 3, 7, 11 and 13 are removed one after another, and each time one more fraction is allowed"
+    width="720"
+    height="300"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Smaller and smaller neighbourhoods of the prime number $5.$*
+
+In each step, we take a smaller neighbourhood of $5$: we remove the prime $2,$ then $3,$ then $7,$ and so on. Each time, we may divide by one more prime number. But we are never allowed to divide by $5,$ because the point $5$ has to stay. At the end, we have all fractions whose denominator is not divisible by $5.$ This is the ring $\mathbb{Z}_{\langle 5 \rangle}!$
+
+:::theorem{#theorem-stalks-of-the-structure-sheaf title="The stalks"}
+Let $\mathfrak{p} \in \operatorname{Spec} A.$ Then the stalk of the structure sheaf at $\mathfrak{p}$ is the local ring $A_{\mathfrak{p}},$
+
+$$
+\mathscr{O}_{\operatorname{Spec} A, \mathfrak{p}} \cong A_{\mathfrak{p}}.
+$$
+:::
+
+:::proof
+Let $\frac{a}{s} \in A_{\mathfrak{p}},$ with $s \notin \mathfrak{p}.$ Then $\mathfrak{p} \in \mathbb{D}(s),$ and $\frac{a}{s}$ is a function on $\mathbb{D}(s).$ We send the fraction to its germ at $\mathfrak{p}.$
+
+**Well defined.** Let $\frac{a}{s} = \frac{b}{t}$ in $A_{\mathfrak{p}}.$ Then there is a $u \notin \mathfrak{p}$ with $u(at - bs) = 0.$ On $\mathbb{D}(stu)$ we may divide by $s,$ $t$ and $u,$ and so the two fractions are equal there. This is a neighbourhood of $\mathfrak{p},$ and so the germs are equal. Since we calculate with fractions in the same way on both sides, the map is a ring homomorphism.
+
+**Surjective.** Every germ comes from a function on a neighbourhood of $\mathfrak{p},$ and we can make the neighbourhood smaller until it is a set $\mathbb{D}(f).$ There the function is a fraction $\frac{a}{f^n}$ with $f \notin \mathfrak{p}.$
+
+**Injective.** Let the germ of $\frac{a}{s}$ be $0.$ Then $\frac{a}{s} = 0$ on some $\mathbb{D}(u)$ with $u \notin \mathfrak{p}$ and $\mathbb{D}(u) \subseteq \mathbb{D}(s).$ In $A_u$ we get $\frac{a}{1} = 0,$ and so $u^k a = 0$ for some $k.$ Since $u^k \notin \mathfrak{p},$ we have $\frac{a}{s} = 0$ in $A_{\mathfrak{p}}.$
+:::
+
+In [](post:schemes-3) we introduced $A_{\mathfrak{p}}$ as the ring that shows what is close to $\mathfrak{p}.$ Now this is a theorem: its elements are really the germs of functions at $\mathfrak{p}.$
+
+:::corollary{#corollary-spectrum-is-locally-ringed title="The spectrum is a locally ringed space"}
+The space $\operatorname{Spec} A$ with its structure sheaf is a locally ringed space. Its residue field at $\mathfrak{p}$ is $\kappa(\mathfrak{p}),$ and the value of $f \in A$ at $\mathfrak{p}$ is the value from [](post:schemes-1#definition-residue-field).
+:::
+
+:::proof
+The stalks $A_{\mathfrak{p}}$ are local rings by [](post:schemes-3#proposition-localizations-are-local). The residue field is $A_{\mathfrak{p}}/\mathfrak{p}A_{\mathfrak{p}},$ and by [](post:schemes-3#corollary-residue-field) this is $\kappa(\mathfrak{p}).$ The germ of $f$ is $\frac{f}{1},$ and its remainder is the remainder of $f$ modulo $\mathfrak{p}.$
+:::
+
+So everything fits together. In [](post:schemes-1), we said that the value of $f$ at $\mathfrak{p}$ should be the remainder of $f$ modulo $\mathfrak{p}.$ In [](post:schemes-locally-ringed-spaces), we said what a value is in every locally ringed space. And both are the same.
+
+| On the space | In the ring |
+|---|---|
+| functions on all of $\operatorname{Spec} A$ | $A$ |
+| functions on $\mathbb{D}(f)$ | $A_f$ |
+| germs of functions at $\mathfrak{p}$ | $A_{\mathfrak{p}}$ |
+| values at $\mathfrak{p}$ | $\kappa(\mathfrak{p})$ |
+| zooming in | allowing more denominators |
+
+## Outlook
+
+The three layers of $\operatorname{Spec} A$ are finished: points, topology and functions. A space of this kind is called an [affine scheme](post:schemes-6). In the next step, we look at it as a whole. What can we see now that we could not see before? And what are the morphisms between two affine schemes? We will find a beautiful answer: *they are nothing but ring homomorphisms*. So affine schemes and rings are two languages for the same thing.
+
+## Summary
+
+- A fraction $\frac{a}{f^n}$ is a function on $\mathbb{D}(f).$ The primes in the denominator are the places that we have to take out.
+- The sets $\mathbb{D}(f_i)$ cover $\operatorname{Spec} A$ if and only if $1$ can be written as a finite sum $\sum c_i f_i.$ So finitely many of them are always enough.
+- To glue fractions, we write $1$ with the denominators, and then we replace the denominators by the numerators.
+- The *structure sheaf* on $\operatorname{Spec} A$ has the ring $A_f$ on $\mathbb{D}(f),$ and the ring $A$ on the whole space.
+- The set $\mathbb{D}(f)$ with its functions is again a spectrum, namely $\operatorname{Spec} A_f.$
+- On the plane without the origin, there are no new functions.
+- The stalk at $\mathfrak{p}$ is the local ring $A_{\mathfrak{p}}.$ So $\operatorname{Spec} A$ is a locally ringed space.
+
+## Exercises
+
+:::exercise
+On which open set of $\operatorname{Spec} \mathbb{Z}$ do the fractions $\frac{5}{6},$ $\frac{14}{49}$ and $\frac{1}{100}$ live? Take the largest possible set. Find the values of $\frac{5}{6}$ at the prime numbers $5,$ $7$ and $11.$
+:::
+
+:::exercise
+Show that $\mathbb{D}(8)$ and $\mathbb{D}(27)$ cover $\operatorname{Spec} \mathbb{Z},$ and write $1 = 8c + 27d$ with whole numbers $c$ and $d.$ Use this to glue the fractions $\frac{40}{8}$ and $\frac{135}{27}$ as in this post.
+:::
+
+:::exercise
+Show that the sets $\mathbb{D}(6),$ $\mathbb{D}(10)$ and $\mathbb{D}(15)$ cover $\operatorname{Spec} \mathbb{Z},$ but that no two of them do. Write $1$ as a sum of multiples of $6,$ $10$ and $15.$
+:::
+
+:::exercise
+On the line $\operatorname{Spec} \mathbb{C}[x],$ glue the fraction $\frac{x^3 + x^2}{x}$ on $\mathbb{D}(x)$ and the fraction $\frac{x^3 - x}{x - 1}$ on $\mathbb{D}(x - 1).$ Check first that they agree on $\mathbb{D}(x(x - 1)).$
+:::
+
+:::exercise
+Let $f \in A$ be nilpotent. What is the ring of functions on $\mathbb{D}(f)?$ Compare it with what we know about $\mathscr{F}(\varnothing)$ for a sheaf.
+:::
+
+:::exercise
+Let $A = \mathbb{Z}/\langle 12 \rangle.$ Find all open sets of $\operatorname{Spec} A$ and the rings of functions on them. What are the stalks?
+:::
+
+:::exercise
+Let $A = \mathbb{C}[x, y]/\langle xy \rangle.$ Find a function in $A$ that is not $0,$ but whose restriction to $\mathbb{D}(x)$ is $0.$ So restrictions do not have to be injective. Draw a picture that explains this.
+:::
+
+:::exercise
+Let $U$ be the set of all points of $\operatorname{Spec} \mathbb{Z}[x]$ except for $\langle 2, x \rangle.$ Show that $\mathscr{O}(U) = \mathbb{Z}[x].$ (Hint: use $\mathbb{D}(2)$ and $\mathbb{D}(x).$)
+:::
+
+:::exercise
+Let $\mathbb{D}(f_1), \ldots, \mathbb{D}(f_r)$ cover $\operatorname{Spec} A.$ Show that $a \in A$ is a unit if and only if $\frac{a}{1}$ is a unit in every $A_{f_i}.$
+:::
+
+:::exercise
+Let $a \in A$ with $\frac{a}{1} = 0$ in $A_{\mathfrak{p}}$ for every prime ideal $\mathfrak{p}.$ Show that $a = 0.$ Do it once with what we know about sheaves and germs, and once only with algebra. (Hint: look at the ideal of all $u \in A$ with $ua = 0.$)
+:::
+
+## References
+
+- <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
+- <span id="gw20">[GW20]</span> U. Görtz and T. Wedhorn, *Algebraic Geometry I: Schemes*, 2nd ed., Springer Spektrum, 2020.
+- <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).
