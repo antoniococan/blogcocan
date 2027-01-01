@@ -3,7 +3,7 @@ title: "Linear Algebra - 3"
 subtitle: "Span and Linear Independence"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-20T22:55:00+02:00
-modDatetime: 2026-12-31T23:45:00+02:00
+modDatetime: 2027-01-01T15:01:00+02:00
 description: "What can we reach with a list of vectors, and which of them do we really need? Linear combinations, span, independence and the exchange of Steinitz."
 tags:
   - mathematics
@@ -167,43 +167,6 @@ $$
 
 If a list spans $V$ and we add more vectors to it, then it still spans $V.$ So it is easy to find long spanning lists. The interesting ones are short.
 
-:::example{#example-magic-squares title="All magic squares"}
-A magic square has nine entries. How many of them can we choose freely? Let $M$ be a magic square with the sum $s$ and with the number $c$ in the middle. We add the middle row, the middle column and the two diagonals. In this sum each entry appears once, except for the one in the middle, which appears four times. The sum of all entries is $3s,$ and so $4s = 3s + 3c.$ Hence $s = 3c.$
-
-We write the entry in the lower left corner as $c + a$ and the one in the lower right corner as $c + b.$ Then the diagonals tell us the upper corners, and the sides tell us the rest:
-
-$$
-\begin{pmatrix}
-c - b & c + a + b & c - a \\
-c - a + b & c & c + a - b \\
-c + a & c - a - b & c + b
-\end{pmatrix}.
-$$
-
-Conversely, all these squares are magic. If we take out $c,$ $a$ and $b,$ then we see that the space of magic squares is spanned by the three squares
-
-$$
-\begin{gathered}
-\begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}, \\
-\begin{pmatrix} 0 & 1 & -1 \\ -1 & 0 & 1 \\ 1 & -1 & 0 \end{pmatrix}, \\
-\begin{pmatrix} -1 & 1 & 0 \\ 1 & 0 & -1 \\ 0 & -1 & 1 \end{pmatrix}.
-\end{gathered}
-$$
-:::
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset={threeNumbersMakeAMagicSquareStill.src} />
-  <img
-    src={threeNumbersMakeAMagicSquare.src}
-    alt="A square with nine numbers, and three sliders with the names c, a and b. When a slider moves, the nine numbers change, but the square stays magic"
-    width="720"
-    height="278"
-    loading="lazy"
-  />
-</picture>
-
-*Figure. Three numbers decide about nine.*
-
 ## How Do We Check This?
 
 Is a given vector in the span? This is a question about linear equations.
@@ -284,6 +247,47 @@ $$
 
 because the last entry of the right-hand side is $x_1 + x_2 + x_3 = x_4.$ (Remember that $1 + 1 = 0.$) So $\operatorname{span}(b_1, b_2, b_3, b_4) = U.$ These are $8$ of the $16$ patterns, and we did not even need the last button.
 :::
+
+## Nine Numbers From Three
+
+Here is another unusual space, the magic squares from [](post:linear-algebra-1#example-magic-squares).
+
+:::example{#example-magic-squares title="All magic squares"}
+A magic square has nine entries. How many of them can we choose freely? Let $M$ be a magic square with the sum $s$ and with the number $c$ in the middle. We add the middle row, the middle column and the two diagonals. In this sum each entry appears once, except for the one in the middle, which appears four times. The sum of all entries is $3s,$ and so $4s = 3s + 3c.$ Hence $s = 3c.$
+
+We write the entry in the lower left corner as $c + a$ and the one in the lower right corner as $c + b.$ Then the diagonals tell us the upper corners, and the sides tell us the rest:
+
+$$
+\begin{pmatrix}
+c - b & c + a + b & c - a \\
+c - a + b & c & c + a - b \\
+c + a & c - a - b & c + b
+\end{pmatrix}.
+$$
+
+Conversely, all these squares are magic. If we take out $c,$ $a$ and $b,$ then we see that the space of magic squares is spanned by the three squares
+
+$$
+\begin{gathered}
+\begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}, \\
+\begin{pmatrix} 0 & 1 & -1 \\ -1 & 0 & 1 \\ 1 & -1 & 0 \end{pmatrix}, \\
+\begin{pmatrix} -1 & 1 & 0 \\ 1 & 0 & -1 \\ 0 & -1 & 1 \end{pmatrix}.
+\end{gathered}
+$$
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={threeNumbersMakeAMagicSquareStill.src} />
+  <img
+    src={threeNumbersMakeAMagicSquare.src}
+    alt="A square with nine numbers, and three sliders with the names c, a and b. When a slider moves, the nine numbers change, but the square stays magic"
+    width="720"
+    height="278"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Three numbers decide about nine.*
 
 ## Finitely Many Vectors Are Enough, Or Not
 

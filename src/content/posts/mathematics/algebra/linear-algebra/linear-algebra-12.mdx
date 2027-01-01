@@ -3,7 +3,7 @@ title: "Linear Algebra - 12"
 subtitle: "Row Reduction"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-21T00:02:00+02:00
-modDatetime: 2027-01-01T01:59:00+02:00
+modDatetime: 2027-01-01T15:01:00+02:00
 description: "One method, two thousand years old, that answers all our questions about matrices: solutions, rank, kernel, image and inverse. In the end it switches on nine lamps."
 tags:
   - mathematics
@@ -12,6 +12,8 @@ featured: false
 draft: false
 ---
 
+import doAllThreeMeet from "./linear-algebra-12-figures/do-all-three-meet-moving.svg";
+import doAllThreeMeetStill from "./linear-algebra-12-figures/do-all-three-meet.svg";
 import theLinesTurnThePointStays from "./linear-algebra-12-figures/the-lines-turn-the-point-stays-moving.svg";
 import theLinesTurnThePointStaysStill from "./linear-algebra-12-figures/the-lines-turn-the-point-stays.svg";
 import threeAllowedSteps from "./linear-algebra-12-figures/three-allowed-steps-moving.svg";
@@ -399,6 +401,31 @@ $$
 
 Now we change only one number, and we write $1$ instead of $-1$ on the right-hand side of the third equation. Then the same steps lead to the last row $(0 \; 0 \; 0 \; 0 \mid 2).$ It says $0 = 2,$ and so there is no solution. The three equations contradict each other, but in the original system nobody could see this.
 :::
+
+With three unknowns we can *see* such a contradiction. Each equation is a plane in space. We take the system
+
+$$
+\begin{aligned}
+z &= 0, \\
+x - z &= 0, \\
+x + z &= c.
+\end{aligned}
+$$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={doAllThreeMeetStill.src} />
+  <img
+    src={doAllThreeMeet.src}
+    alt="Three planes in space. At first every two of them meet in a line, and the three lines are parallel. Then one plane moves until all three planes meet in the same line"
+    width="720"
+    height="324"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The planes $z = 0,$ $x - z = 0$ and $x + z = c.$*
+
+The first two equations give $x = z = 0,$ and then the third one says $0 = c.$ For $c = 1$ there is no solution. Every two of the planes meet in a line, but these three lines are parallel, and no point lies on all three planes. For $c = 0$ the three lines become one, and all its points are solutions, because $y$ is free.
 
 ## The Rank And Two Bases
 
