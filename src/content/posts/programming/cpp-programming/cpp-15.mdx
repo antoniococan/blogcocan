@@ -624,6 +624,12 @@ Look at `main()`, too. There is one variable `game`, and it contains everything:
 - Take `enum class` and not `enum`.
 - In a `switch` over an `enum class`, leave out `default`. Then the compiler tells you if you forget a case.
 
+## Outlook
+
+Our struct has one problem: it trusts everybody. Any line of the program can write `dragon.health = -1000;` or `dragon.health = 1000000;`. And the functions `hit` and `print` stand somewhere else, although they belong to the enemy.
+
+In [](post:cpp-16) we will let the enemy look after itself. A *class* keeps its values under lock and key, and it brings along the functions that may use them.
+
 ## Summary
 
 In this article, we made our first own types:
@@ -635,12 +641,6 @@ In this article, we made our first own types:
 - A function can return a struct, and so several values at once.
 - An `enum class` is a type with a few fixed values that have names.
 - A state machine is always in exactly one state, and each state decides what comes next.
-
-## Outlook
-
-Our struct has one problem: it trusts everybody. Any line of the program can write `dragon.health = -1000;` or `dragon.health = 1000000;`. And the functions `hit` and `print` stand somewhere else, although they belong to the enemy.
-
-In [](post:cpp-16) we will let the enemy look after itself. A *class* keeps its values under lock and key, and it brings along the functions that may use them.
 
 ## Exercises
 

@@ -467,6 +467,12 @@ Now `NumberList` can do nearly everything that a `std::vector<int>` can do, and 
 - Write `return gold;` and not `return std::move(gold);`.
 - Zero or five: either you need none of the five functions, or all of them.
 
+## Outlook
+
+We have worked hard for one single pointer: a destructor, two functions for copying and two for moving. Do we have to do this for every class that owns something on the heap?
+
+No. In [](post:cpp-20) we meet pointers that clean up after themselves. They have an owner, they can hand over their treasure, and we never have to write `delete` again. They are called *smart pointers*.
+
 ## Summary
 
 In this article, we learned what happens when an object gets the content of another one:
@@ -476,12 +482,6 @@ In this article, we learned what happens when an object gets the content of anot
 - The move constructor and the move assignment only take over the pointer, and this is always fast.
 - An rvalue reference with two ampersands accepts objects that nobody needs any more.
 - Vectors and strings can do all this already.
-
-## Outlook
-
-We have worked hard for one single pointer: a destructor, two functions for copying and two for moving. Do we have to do this for every class that owns something on the heap?
-
-No. In [](post:cpp-20) we meet pointers that clean up after themselves. They have an owner, they can hand over their treasure, and we never have to write `delete` again. They are called *smart pointers*.
 
 ## Exercises
 
