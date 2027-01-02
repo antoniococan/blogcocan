@@ -3,7 +3,7 @@ title: "Schemes - 4"
 subtitle: "The Zariski Topology"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-13T18:11:00+02:00
-modDatetime: 2027-01-02T02:10:00+02:00
+modDatetime: 2027-01-02T03:15:00+02:00
 description: "When are two points of a spectrum close to each other? The zeros of functions become closed sets, the open sets are very large, and not every point is closed."
 tags:
   - mathematics
@@ -24,6 +24,10 @@ import theClosureOfAPoint from "./schemes-4-figures/the-closure-of-a-point-movin
 import theClosureOfAPointStill from "./schemes-4-figures/the-closure-of-a-point.svg";
 import openSetsComeFromOpenSets from "./schemes-4-figures/open-sets-come-from-open-sets-moving.svg";
 import openSetsComeFromOpenSetsStill from "./schemes-4-figures/open-sets-come-from-open-sets.svg";
+import whatNeverLeaves from "./schemes-4-figures/what-never-leaves-moving.svg";
+import whatNeverLeavesStill from "./schemes-4-figures/what-never-leaves.svg";
+import shadowOnTheLine from "./motivating-schemes-1-figures/shadow-on-the-line-moving.svg";
+import shadowOnTheLineStill from "./motivating-schemes-1-figures/shadow-on-the-line.svg";
 
 ## Introduction
 
@@ -36,7 +40,7 @@ In mathematics, all of this is expressed by a *topology*. In this post we give $
 - We find out that not every point is closed, and what the generic point has to do with it.
 - We show that the maps from [](post:schemes-2) are continuous, and that quotients and localizations give closed and open pieces.
 
-This post goes with Sections 3.4 to 3.7 of [[Vak25]](#vak25). You don't have to know topology, because we recall everything that we need.
+This post goes with Sections 3.4 to 3.7 of [[Vak25]](#vak25). You can also read about it in [[EH00]](#eh00) and [[GW20]](#gw20). You don't have to know topology, because we recall everything that we need.
 
 ## What Does Close Mean?
 
@@ -311,6 +315,19 @@ A point $\mathfrak{q}$ lies in every neighbourhood of $\mathfrak{p}$ if and only
 Every neighbourhood of $\mathfrak{p}$ contains a set $\mathbb{D}(f)$ with $\mathfrak{p} \in \mathbb{D}(f).$ So $\mathfrak{q}$ lies in every neighbourhood of $\mathfrak{p}$ if and only if $f \notin \mathfrak{p}$ implies $f \notin \mathfrak{q},$ for all $f \in A.$ This means $\mathfrak{q} \subseteq \mathfrak{p}.$ The last statement is [](post:schemes-3#corollary-primes-of-localizations).
 :::
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whatNeverLeavesStill.src} />
+  <img
+    src={whatNeverLeaves.src}
+    alt="A circle around a point becomes smaller and smaller. The other points disappear from it, but the two curves through the point stay"
+    width="720"
+    height="334"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Smaller and smaller neighbourhoods of a point of the plane. (The circles are only an idea, because Zariski open sets are large.)*
+
 On the usual line, only the point itself lies in all of its neighbourhoods. Here, we always find the curves that go through the point, and the generic point of the plane.
 
 ## Ring Maps Are Continuous
@@ -356,13 +373,28 @@ For every homomorphism $\varphi \colon A \to B,$ the map $\operatorname{Spec} \v
 The closed sets of $\operatorname{Spec} A$ are the sets $\mathbb{V}(\mathfrak{a}),$ and their preimages are closed by [](#proposition-preimages-and-images).
 :::
 
-The image of a closed set does not have to be closed. This is why the third part speaks about the closure. We know an example from [](post:schemes-3): the hyperbola $xt = 1$ is a closed set in the plane, but its projection to the line is the line without $0.$ This is not closed. Its closure is the whole line.
+The image of a closed set does not have to be closed. This is why the third part speaks about the closure. We know an example from [](post:schemes-3): the hyperbola $xt = 1$ is a closed set in the plane, but its projection to the line is the line without $0.$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={shadowOnTheLineStill.src} />
+  <img
+    src={shadowOnTheLine.src}
+    alt="Two points move along the two branches of a hyperbola. Under each of them a second point moves along the horizontal axis, but it never reaches zero"
+    width="720"
+    height="358"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The image of the hyperbola under the projection to the line.*
+
+This set is not closed. Its closure is the whole line.
 
 ## Closed Pieces And Open Pieces
 
 We have seen two ways to make a spectrum smaller. Dividing by $\mathfrak{a}$ keeps the points of $\mathbb{V}(\mathfrak{a}),$ and this is a *closed* set. Dividing by $f,$ that is, allowing $\frac{1}{f},$ keeps the points of $\mathbb{D}(f),$ and this is an *open* set. But now the small spectrum also has its own topology. Is it the same as the one that it gets from the large space?
 
-If $Y$ is a subset of a topological space $X,$ then $Y$ gets the *subspace topology*: its closed sets are the sets $C \cap Y,$ where $C$ is closed in $X.$ A *homeomorphism* is a bijection that is continuous in both directions. Two homeomorphic spaces have the same points and the same topology, up to the names.
+If $Y$ is a subset of a topological space $X,$ then $Y$ gets the *subspace topology*: its closed sets are the sets $C \cap Y,$ where $C$ is closed in $X.$ A *homeomorphism* is a bijection that is continuous in both directions. For topology, two homeomorphic spaces are the same.
 
 :::proposition{#proposition-homeomorphisms-onto-the-image title="The topology of quotients and localizations"}
 1. Let $\mathfrak{a}$ be an ideal of $A.$ The map $\operatorname{Spec}(A/\mathfrak{a}) \to \operatorname{Spec} A$ is a homeomorphism onto the closed set $\mathbb{V}(\mathfrak{a}).$

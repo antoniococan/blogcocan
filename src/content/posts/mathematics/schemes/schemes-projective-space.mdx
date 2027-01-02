@@ -3,7 +3,7 @@ title: "Schemes - 11"
 subtitle: "Projective Space"
 author: "Antonio Cocan"
 pubDatetime: 2027-01-01T21:30:00+02:00
-modDatetime: 2027-01-02T02:10:00+02:00
+modDatetime: 2027-01-02T03:15:00+02:00
 description: "A point is a line through the origin. From this one picture we get homogeneous coordinates, a plane in which parallel lines meet, and one curve that is an ellipse, a parabola and a hyperbola."
 tags:
   - mathematics
@@ -44,7 +44,7 @@ In this post we use only this picture. First we look at the projective line agai
 - We see where parallel lines meet.
 - We look at equations. Here one has to be careful, because polynomials are no longer functions.
 
-This post goes with Section 4.4 of [[Vak25]](#vak25).
+This post goes with Section 4.4 of [[Vak25]](#vak25). You can also read about it in [[EH00]](#eh00) and [[GW20]](#gw20).
 
 ## A Line Turns Around The Origin
 
@@ -149,7 +149,7 @@ $$
 A_i = k \Bigl[ \frac{x_0}{x_i}, \ldots, \frac{x_n}{x_i} \Bigr].
 $$
 
-One of these fractions is $\frac{x_i}{x_i} = 1,$ and the other $n$ are independent. So $A_i$ is a ring of polynomials in $n$ variables, and $\operatorname{Spec} A_i$ is an $n$-dimensional space. This is the screen $x_i = 1.$
+One of these fractions is $\frac{x_i}{x_i} = 1,$ and the other $n$ are independent. So $A_i$ is a ring of polynomials in $n$ variables, and $\operatorname{Spec} A_i$ is an [affine space](post:schemes-6#definition-affine-space) $\mathbb{A}^n_k.$ This is the screen $x_i = 1.$
 
 How do two screens fit together? The part of the screen $i$ that can also be seen on the screen $j$ is the part where $\frac{x_j}{x_i}$ is not zero. And now comes a very nice fact: the two rings of functions on this part are not only isomorphic, they are *equal*.
 
@@ -178,13 +178,15 @@ $$
 U_i = \operatorname{Spec} A_i, \quad i = 0, \ldots, n,
 $$
 
-along the open sets $\mathbb{D}(\frac{x_j}{x_i}) \subseteq U_i$ and $\mathbb{D}(\frac{x_i}{x_j}) \subseteq U_j.$ The isomorphisms belong to the equality of rings in [](#lemma-the-same-ring). The scheme $\mathbb{P}^2_k$ is called the *projective plane*.
+along the open sets $\mathbb{D}(\frac{x_j}{x_i}) \subseteq U_i$ and $\mathbb{D}(\frac{x_i}{x_j}) \subseteq U_j.$ The isomorphisms belong to the equality of rings in [](#lemma-the-same-ring). The scheme $\mathbb{P}^2_k$ is called the *projective plane*, and the sets $U_i$ are called the *standard affine open sets*.
 :::
+
+We have used a field $k$ because then we can imagine the lines. But the construction works in the same way for every ring $R,$ with $A_i = R[\frac{x_0}{x_i}, \ldots, \frac{x_n}{x_i}]$ inside of the ring of all fractions $\frac{F}{x_0^{e_0} \cdots x_n^{e_n}}$ of polynomials over $R.$ The result is the projective space $\mathbb{P}^n_R$ over $R.$ Later, $\mathbb{P}^n_{\mathbb{Z}}$ will be especially important.
 
 To use [](post:schemes-gluing#theorem-gluing-schemes), we have to check the gluing data. Normally, the cocycle condition is the hard part. Here it is almost free!
 
 :::proposition{#proposition-projective-space-is-a-scheme title="Projective space is a scheme"}
-These are gluing data. So $\mathbb{P}^n_k$ is a scheme. It is covered by $n + 1$ affine open sets, and each of them is isomorphic to $\operatorname{Spec}$ of a ring of polynomials in $n$ variables.
+These are gluing data. So $\mathbb{P}^n_k$ is a scheme. It is covered by $n + 1$ affine open sets, and each of them is isomorphic to the affine space $\mathbb{A}^n_k.$
 :::
 
 :::proof
@@ -333,7 +335,7 @@ $$
 \operatorname{Spec} A_i / \Bigl\langle \frac{F}{x_i^d} \Bigr\rangle
 $$
 
-can be glued, just like the screens themselves. The result is the scheme of zeros of $F,$ and we write $\mathbb{V}(F).$ In the projective plane, it is a curve.
+can be glued, just like the screens themselves. The result is the scheme of zeros of $F,$ and we write $\mathbb{V}_+(F).$ (The small $+$ reminds us that $F$ is homogeneous and that we are in a projective space.) In the projective plane, it is a curve.
 
 **From the plane to the projective plane.** Let us begin with a curve that we know, such as the parabola $y = x^2.$ The equation is not homogeneous. But we can repair it with the third variable: we multiply every term by a power of $z,$ until all terms have the same degree,
 
@@ -386,7 +388,7 @@ But in this post, one ring was there all the time: the ring $k[x_0, \ldots, x_n]
 
 - A point of the projective space is a line through the origin. It has homogeneous coordinates $(a_0 : \ldots : a_n),$ and only their ratio counts.
 - A screen $x_i = 1$ shows all lines with $a_i \neq 0.$ The coordinates on it are the fractions $\frac{x_l}{x_i}.$
-- The projective space $\mathbb{P}^n_k$ is glued from $n + 1$ such screens. All gluing maps are identities of rings of fractions.
+- The projective space $\mathbb{P}^n_k$ is glued from $n + 1$ such screens, the standard affine open sets, and each of them is an affine space $\mathbb{A}^n_k.$ All gluing maps are identities of rings of fractions.
 - The projective plane is a usual plane together with a line at infinity. Every direction has one point there, and so two parallel lines meet.
 - The only functions on the whole $\mathbb{P}^n_k$ are the constants.
 - A homogeneous polynomial is not a function, but its zeros are well defined.
