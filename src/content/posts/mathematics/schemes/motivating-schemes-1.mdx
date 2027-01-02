@@ -3,7 +3,7 @@ title: "Motivating Schemes - 1"
 subtitle: "Algebraically Closed Fields"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-02T23:34:00+02:00
-modDatetime: 2027-01-02T17:30:00+02:00
+modDatetime: 2027-01-02T17:50:00+02:00
 description: "What is a solution of a system of polynomial equations? We start with a parabola and a line, we find three descriptions of a solution, and we see a first crack in a perfect theory."
 tags:
   - mathematics
@@ -79,9 +79,11 @@ So even this small system is full of questions, and a pair of numbers is not a g
 
 At the end of [](post:motivating-schemes-4) we come back to these questions, and then we can answer all of them.
 
-**What you need.** You should know what rings, ideals and quotient rings are, and what a field extension is. You do not need any algebraic geometry. Two deeper facts are stated where we need them, and you can use them as black boxes. Good books that also explain the ideas are [[EH00]](#eh00) and [[Vak25]](#vak25), and the algebra is in [[Rei95]](#rei95).
+**What you need.** We use rings, ideals, quotient rings and field extensions. All rings are commutative and have a $1,$ and homomorphisms of rings send $1$ to $1.$ Everything else, including the geometry, is explained on the way.
 
-Throughout, rings are commutative and have a $1,$ and homomorphisms of rings send $1$ to $1.$
+There are two theorems from algebra that we use again and again: [Zariski's lemma](#theorem-zariskis-lemma), about fields that are finitely generated as algebras, and [Krull's theorem](post:motivating-schemes-2#theorem-krulls-lemma), which says that every nonzero ring has a maximal ideal. If you have not seen them before, you can simply believe them for now. To follow the story, you only need to know what they say.
+
+**Books.** The ideas behind schemes are explained very well in [[EH00]](#eh00) and [[Vak25]](#vak25). For the commutative algebra, the classic is [[AM69]](#am69), and [[Rei95]](#rei95) is a friendlier introduction with many pictures.
 
 ## Calculating With Unknowns
 
@@ -311,7 +313,7 @@ One more thing. Can two different elements of $A$ give the same function? Yes! F
 
 A homomorphism $A \to k$ still talks about something outside of $A,$ namely about $k.$ Is there a description that lives inside of the ring? We look at all elements of $A$ that have the value $0$ at the solution, that is, at the *kernel* of the evaluation. In the picture with the three descriptions, this is the bundle of lines through the point.
 
-To go back from an ideal to a solution, we need our first black box. It is a form of Hilbert's Nullstellensatz. A $k$-algebra is called *finitely generated* if it is a quotient of a polynomial ring $k[x_1, \ldots, x_n].$
+To go back from an ideal to a solution, we need Zariski's lemma. It is a form of Hilbert's Nullstellensatz, and we use it here without a proof. A $k$-algebra is called *finitely generated* if it is a quotient of a polynomial ring $k[x_1, \ldots, x_n].$
 
 :::theorem{#theorem-zariskis-lemma title="Zariski's lemma"}
 Let $k$ be any field, and let $L$ be a field that is finitely generated as a $k$-algebra. Then $L$ is a finite field extension of $k.$ In particular, if $k$ is algebraically closed, then $L = k.$
@@ -391,7 +393,7 @@ Two parallel lines have no common point. What does the ring say?
 
 We subtract the equations and get $1 = 0.$ So $1$ lies in the ideal, every polynomial counts as zero, and $A$ is the zero ring. It has no maximal ideal.
 
-Is this the only way in which a system can have no solution? Over an algebraically closed field, yes! If $A$ is not the zero ring, then it has a maximal ideal. (This is Krull's lemma, which we will meet in [](post:motivating-schemes-2).) And by the last theorem, a maximal ideal is a solution.
+Is this the only way in which a system can have no solution? Over an algebraically closed field, yes! If $A$ is not the zero ring, then it has a maximal ideal. (This is [Krull's theorem](post:motivating-schemes-2#theorem-krulls-lemma), which we prove in the next part.) And by the last theorem, a maximal ideal is a solution.
 
 :::corollary{#corollary-weak-nullstellensatz title="Weak Nullstellensatz"}
 Let $k$ be algebraically closed. The system $(1)$ has no solution in $k^n$ if and only if there are polynomials $h_1, \ldots, h_r$ with
@@ -402,7 +404,7 @@ $$
 :::
 
 :::proof
-$(\Rightarrow)$ If there is no solution, then $A$ has no maximal ideal by [](#theorem-three-descriptions), and so $A = 0$ by Krull's lemma. Hence $\bar 1 = 0,$ and this means that $1 \in \langle f_1, \ldots, f_r \rangle.$
+$(\Rightarrow)$ If there is no solution, then $A$ has no maximal ideal by [](#theorem-three-descriptions), and so $A = 0$ by [Krull's theorem](post:motivating-schemes-2#theorem-krulls-lemma). Hence $\bar 1 = 0,$ and this means that $1 \in \langle f_1, \ldots, f_r \rangle.$
 
 $(\Leftarrow)$ If $a$ were a solution, then we could put it into the formula and would get $0 = 1$ in $k.$
 :::
@@ -561,6 +563,7 @@ Find a solution of $x^2 + y^2 = t$ in $\mathbb{C}(t).$ (*Hint*: factor the left-
 :::
 ## References
 
+- <span id="am69">[AM69]</span> M. F. Atiyah and I. G. Macdonald, *Introduction to Commutative Algebra*, Addison-Wesley, 1969.
 - <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
 - <span id="rei95">[Rei95]</span> M. Reid, *Undergraduate Commutative Algebra*, London Mathematical Society Student Texts 29, Cambridge University Press, 1995.
 - <span id="vak25">[Vak25]</span> R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, Princeton University Press, 2025. A free version is on [the author's page](https://math.stanford.edu/~vakil/216blog/).
