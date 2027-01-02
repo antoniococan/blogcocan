@@ -3,7 +3,7 @@ title: "Motivating Schemes - 1"
 subtitle: "Algebraically Closed Fields"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-02T23:34:00+02:00
-modDatetime: 2027-01-02T14:45:00+02:00
+modDatetime: 2027-01-02T17:30:00+02:00
 description: "What is a solution of a system of polynomial equations? We start with a parabola and a line, we find three descriptions of a solution, and we see a first crack in a perfect theory."
 tags:
   - mathematics
@@ -39,13 +39,13 @@ import theExponentialIsNoPolynomialStill from "./motivating-schemes-1-figures/th
 
 ## Introduction
 
-Every book on schemes begins in the same way: take a ring $A,$ and call its *prime ideals* points. Why? In this chapter I do not want to start with this definition. I want to arrive at it. We begin with one simple question,
+Schemes are the basic objects of modern algebraic geometry. Their definition is long, and at first sight it is hard to see where it comes from. In this chapter we do not start with the definition. We start with a question that everybody can understand:
 
-*what is a solution of a system of polynomial equations?*
+<p style={{ textAlign: "center", textWrap: "balance", fontStyle: "italic", fontSize: "1.3em", lineHeight: 1.35, color: "var(--accent)", margin: "1.6em 0" }}>What is a solution of a system of polynomial equations?</p>
 
-and we ask it again and again, with more and more general coefficients. The answer has to change every time, and in the end it is a scheme.
+We ask it again and again, with more and more general coefficients. Each time, the old answer is no longer good enough, and we have to find a better one. In the end, we arrive at schemes.
 
-Here is a system that will come with us through all four posts. A parabola $y = x^2$ and a horizontal line $y = c.$
+One small system will come with us through all four posts, a parabola $y = x^2$ and a horizontal line $y = c.$
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={aParabolaAndALineStill.src} />
@@ -60,31 +60,26 @@ Here is a system that will come with us through all four posts. A parabola $y = 
 
 *Figure. The system $y = x^2$ and $y = c$ for different numbers $c.$*
 
-A solution is a point that lies on both curves. Nothing could be easier! But if we look closer, then this small system already contains all our questions.
+A solution is a point that lies on both curves. Nothing could be easier! But let us try some numbers $c.$
 
-- For $c = 1$ there are two solutions, $x = 1$ and $x = -1.$
-- For $c = -1$ we see no solution. Is there really none?
-- For $c = 2$ there are two solutions, but a person who only knows fractions cannot find them.
-- For $c = 0$ the line only touches the parabola. Is this one solution, or are these two solutions that have come together?
-- And if we do not want to choose $c,$ can we solve the system for all $c$ at once?
-
-Behind these questions there are four wishes.
-
-1. **We want to solve equations everywhere:** over $\mathbb{R}$ and $\mathbb{Q},$ over finite fields and over the integers $\mathbb{Z},$ and not only over $\mathbb{C}.$ This wish will turn points into prime ideals.
-2. **We want homomorphisms of rings to give maps between our geometric objects.** This wish will explain why we need *all* prime ideals and not only the maximal ones.
-3. **We want to study families of systems,** and to understand the general member of a family as well as the special ones. This wish will lead us to points whose coordinates are not numbers.
-4. **We want to remember multiplicities,** such as the double solution for $c = 0.$ This wish will explain why a scheme remembers a ring and not only a set of points.
-
-And this is our way.
-
-| Part | The coefficients lie in | A point is |
+| $c$ | What happens? | Part |
 |---|---|---|
-| [](post:motivating-schemes-1) | an algebraically closed field | a solution in this field |
-| [](post:motivating-schemes-2) | any field $k$ | a solution in a larger field, up to equivalence |
-| [](post:motivating-schemes-3) | any ring $R$ | a solution in any field to which $R$ has a map, up to equivalence |
-| [](post:motivating-schemes-4) | any ring $R$ | the same, but now we also remember the ring |
+| $1$ | There are two solutions, $(1, 1)$ and $(-1, 1).$ No problem at all. | 1 |
+| $2$ | There are two solutions, but if we only know fractions, we cannot write them down. | [2](post:motivating-schemes-2) |
+| $-1$ | The line does not meet the parabola. Is there really no solution? | [2](post:motivating-schemes-2) |
+| not chosen | Can we solve the system for all $c$ at once? | [2](post:motivating-schemes-2) |
+| $-1,$ modulo $5$ | Now there are two solutions, because $2^2 = 4$ and $3^2 = 9$ are both equal to $-1.$ | [3](post:motivating-schemes-3) |
+| $0$ | The line only touches the parabola. Is this one solution, or two? | [4](post:motivating-schemes-4) |
 
-**What you need.** You should know what rings, ideals and quotient rings are, and what a field extension is. You do not need any algebraic geometry. Two deeper facts, Zariski's lemma and Krull's lemma, are stated where we need them, and you can use them as black boxes. Good books that also explain the ideas are [[EH00]](#eh00) and [[Vak25]](#vak25), and the algebra is in [[Rei95]](#rei95).
+So even this small system is full of questions, and a pair of numbers is not a good answer to all of them. What do we want from a better answer? We have three wishes.
+
+1. **It should work everywhere:** with real and complex numbers, with fractions, and also if we calculate modulo a prime number.
+2. **It should work for all $c$ at once.** We do not want infinitely many systems. We want one object that contains them all.
+3. **It should not forget anything.** For $c = 0,$ two solutions have come together, and we want to see this.
+
+At the end of [](post:motivating-schemes-4) we come back to these questions, and then we can answer all of them.
+
+**What you need.** You should know what rings, ideals and quotient rings are, and what a field extension is. You do not need any algebraic geometry. Two deeper facts are stated where we need them, and you can use them as black boxes. Good books that also explain the ideas are [[EH00]](#eh00) and [[Vak25]](#vak25), and the algebra is in [[Rei95]](#rei95).
 
 Throughout, rings are commutative and have a $1,$ and homomorphisms of rings send $1$ to $1.$
 
@@ -416,7 +411,9 @@ So a system has no solution only if its equations contradict each other in the m
 
 ## Maps Between Solution Sets
 
-Let us look at our second wish. Suppose that we have two systems, with the coordinate rings $A$ and $B.$ A homomorphism $\varphi \colon A \to B$ of $k$-algebras gives a map between the solution sets, but in the *opposite* direction. With homomorphisms this is very easy to see. A solution of the second system is a homomorphism $B \to k,$ and we compose it with $\varphi,$
+Until now we have looked at one system. But in geometry we also want to go from one shape to another one, for example when we project a curve to a line. What does this mean for the rings?
+
+Suppose that we have two systems, with the coordinate rings $A$ and $B.$ A homomorphism $\varphi \colon A \to B$ of $k$-algebras gives a map between the solution sets, but in the *opposite* direction. With homomorphisms this is very easy to see. A solution of the second system is a homomorphism $B \to k,$ and we compose it with $\varphi,$
 
 $$
 A \xrightarrow{\ \varphi\ } B \longrightarrow k.
@@ -455,7 +452,7 @@ So maximal ideals behave well, at least here. We should remember this propositio
 
 Everything fits together, and so one could stop here. Over $\mathbb{C},$ classical algebraic geometry is a perfect theory, and its points are tuples of numbers. Why should we want more?
 
-Let us look at the third wish. In geometry we often study not one object, but a whole *family* of objects that depends on a parameter. Here is an example. We cut the surface $z = xy$ with the planes $z = c.$
+Let us look at our second wish. We wanted to solve a system for all $c$ at once. In geometry we often study not one object, but a whole *family* of objects that depends on a parameter. Here is an example. We cut the surface $z = xy$ with the planes $z = c.$
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={saddleStill.src} />
