@@ -23,6 +23,10 @@ import oneEquationManyClocks from "./schemes-0-figures/one-equation-many-clocks-
 import oneEquationManyClocksStill from "./schemes-0-figures/one-equation-many-clocks.svg";
 import twoLinesGluedToACircle from "./schemes-0-figures/two-lines-glued-to-a-circle-moving.svg";
 import twoLinesGluedToACircleStill from "./schemes-0-figures/two-lines-glued-to-a-circle.svg";
+import weCalculateWithUnknowns from "./motivating-schemes-1-figures/we-calculate-with-unknowns-moving.svg";
+import weCalculateWithUnknownsStill from "./motivating-schemes-1-figures/we-calculate-with-unknowns.svg";
+import theExpressionStaysTheSolutionMoves from "./motivating-schemes-1-figures/the-expression-stays-the-solution-moves-moving.svg";
+import theExpressionStaysTheSolutionMovesStill from "./motivating-schemes-1-figures/the-expression-stays-the-solution-moves.svg";
 
 ## Introduction
 
@@ -153,13 +157,28 @@ So can we draw a "line" whose points are the prime numbers? This sounds like a c
 
 ## One Idea For All Of Them
 
-Here is the idea. *Do not begin with the points. Begin with the functions.*
+Here is the idea. *Do not begin with the points. Begin with what we can calculate.*
 
-What does this mean? On each shape we can look at the functions that we get from the coordinates. On a line with the coordinate $x,$ these are the polynomials in $x.$ On the parabola, they are the polynomials in $x$ and $y.$ But on the parabola, $y$ and $x^2$ have the same value everywhere. So there they are the *same function*.
+What does this mean? Think of a point of the parabola $y = x^2,$ and do not say which one. Then its coordinates $x$ and $y$ are unknown numbers. But we can still calculate with them, as at school.
 
-Functions can be added and multiplied. Something in which we can add, subtract and multiply is called a *ring*. So every shape has its ring of functions, and the equation of the shape becomes a *rule for calculating*.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={weCalculateWithUnknownsStill.src} />
+  <img
+    src={weCalculateWithUnknowns.src}
+    alt="Boxes with arrows. From x, y and the number 3 we get x squared, then 3 x squared, and then 3 x squared plus y"
+    width="720"
+    height="386"
+    loading="lazy"
+  />
+</picture>
 
-| Shape | Its functions | Rule |
+*Figure. We calculate with $x,$ $y$ and numbers.*
+
+We add, subtract and multiply, and everything that we get is a polynomial in $x$ and $y.$ And the equation gives us a rule. Since $y = x^2,$ we can always write $x^2$ instead of $y.$ So on the parabola, $xy$ and $x^3$ are two names for the same thing.
+
+Something in which we can add, subtract and multiply is called a *ring*. So every shape has its ring, and the equation of the shape becomes a *rule for calculating*.
+
+| Shape | We calculate with | Rule |
 |---|---|---|
 | a line | polynomials in $x$ | no rule |
 | the parabola | polynomials in $x$ and $y$ | $y = x^2$ |
@@ -167,9 +186,26 @@ Functions can be added and multiplied. Something in which we can add, subtract a
 | a point that counts twice | polynomials in $x$ | $x^2 = 0$ |
 | one ordinary point | polynomials in $x$ | $x = 0$ |
 
-Look at the last two rows. With the rule $x = 0,$ only the numbers are left. With the rule $x^2 = 0,$ we still have all functions $a + bx,$ and we need *two* numbers $a$ and $b$ to describe such a function. This is the same as for the two points $1$ and $-1,$ where a function is known by its two values. So the ring knows that the point counts twice!
+Look at the last three rows. With the rule $x = 0,$ only the numbers are left. With the rule $x^2 = 0,$ we still have all expressions $a + bx,$ and we need *two* numbers $a$ and $b$ to write one down. It is the same with the rule $x^2 = 1,$ and this one belongs to two points. So the ring knows that the point counts twice!
 
-And now comes the bold step. If every shape gives a ring, can we also go the other way? Can we take *any* ring, and say that it is the ring of functions on some shape? The integers $\mathbb{Z}$ are a ring, too. Is there a shape on which the integers are the functions?
+Now let us choose a point again. Then every expression gets a value. For example, $x + y$ has the value $2$ at the point $(1, 1),$ and the value $0$ at the point $(-1, 1).$
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theExpressionStaysTheSolutionMovesStill.src} />
+  <img
+    src={theExpressionStaysTheSolutionMoves.src}
+    alt="A point moves on a parabola. Next to it, a second point moves on a scale and shows the value of x + y"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The value of $x + y$ at the points of the parabola.*
+
+So every element of the ring is a *function* on the shape. These are not all functions. On a line there is also the function $e^x,$ and there are many more. But we can't calculate $e^x$ from $x$ by adding and multiplying, and so our equations say nothing about it.
+
+And now comes the bold step. If every shape gives a ring, can we also go the other way? Can we take *any* ring, and find a shape on which the elements of the ring are functions? The integers $\mathbb{Z}$ are a ring, too. Is there a shape on which the integers are functions?
 
 The answer is yes. For every ring $A$ there is such a shape, and it is called $\operatorname{Spec} A.$ The points of $\operatorname{Spec} \mathbb{Z}$ are the prime numbers, and one more.
 
@@ -226,7 +262,7 @@ If you like to read books next to this series, then the friendliest ones are [[V
 None of these are definitions yet. But when the definitions come, we will already know what they are for.
 
 - *Ring:* something in which we can add, subtract and multiply, such as the integers or all polynomials.
-- *Spectrum* $\operatorname{Spec} A$: the shape on which the elements of the ring $A$ are the functions. ([](post:schemes-1))
+- *Spectrum* $\operatorname{Spec} A$: the shape that belongs to a ring $A.$ Every element of $A$ is a function on it. ([](post:schemes-1))
 - *Generic point:* the point that belongs to a number $t$ that we have not chosen. ([](post:schemes-1))
 - *Double point:* a point that counts twice, with the rule $x^2 = 0.$ ([](post:schemes-1#example-double-point))
 - *Affine scheme:* the shape $\operatorname{Spec} A$ together with its functions. ([](post:schemes-6))
@@ -234,7 +270,7 @@ None of these are definitions yet. But when the definitions come, we will alread
 
 ## Outlook
 
-In [](post:schemes-1) we answer the first question: what are the points of a ring? We begin with the functions on a line that are zero at the point $2,$ and we look at what they have in common. From this we get the definition of $\operatorname{Spec} A.$ Then we find all points of the line, of the plane and of the integers.
+In [](post:schemes-1) we answer the first question: what are the points of a ring? We begin with the polynomials that are zero at the point $2$ of a line, and we look at what they have in common. From this we get the definition of $\operatorname{Spec} A.$ Then we find all points of the line, of the plane and of the integers.
 
 ## Summary
 
@@ -242,7 +278,7 @@ In [](post:schemes-1) we answer the first question: what are the points of a rin
 - If we only look at the points, then we lose something. The equations $x = 0$ and $x^2 = 0$ have the same solutions, but the second one comes from two points.
 - Many curves together form a family. We want to study it as one object, with a general member.
 - An equation with integers gives one set of solutions for each prime number. So it is a family, too.
-- The idea of schemes is to begin with the functions and not with the points. Every ring is the ring of functions on a shape.
+- The idea of schemes is to begin with what we can calculate, and not with the points. This gives a ring. And every ring has its own shape, on which its elements are functions.
 - A scheme is glued together from such shapes.
 
 ## Exercises

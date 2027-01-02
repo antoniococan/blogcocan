@@ -3,7 +3,7 @@ title: "Schemes - 5"
 subtitle: "What Is A Sheaf?"
 author: "Antonio Cocan"
 pubDatetime: 2027-01-01T17:00:00+02:00
-modDatetime: 2027-01-02T03:15:00+02:00
+modDatetime: 2027-01-02T14:45:00+02:00
 description: "We cut functions into pieces, we glue them together again, and we zoom in on a single point. This is all that a sheaf does, and we only need functions on a line to see it."
 tags:
   - mathematics
@@ -171,7 +171,7 @@ What are the functions on the empty set? The rules tell us. We can cover $\varno
 
 Is every presheaf a sheaf? No. It is good to see why, because then we understand what the rules really ask for.
 
-Let us take the *constant* functions. For every open set $U$ that is not empty, we only allow functions that have the same value at all points of $U.$ We can restrict them, and they stay constant. So this is a presheaf. Now we take two intervals that do not meet.
+Let us take the *constant* functions. For every open set $U$ that is not empty, we take only the functions that have the same value at all points of $U.$ We can restrict them, and they stay constant. So this is a presheaf. Now we take two intervals that do not meet.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={constantOnEachPieceStill.src} />
@@ -331,7 +331,7 @@ Let us collect why we need germs and stalks.
 
 - **They belong to a point.** A germ contains everything that we can ask about a function close to $x,$ for example its slope, and nothing else.
 - **They let us check things point by point.** Two sections are equal if all their germs are equal.
-- **The stalk tells us what kind of point we have.** It is a ring, and so we can use algebra to study one single point. Later we will read off from this ring if a point is smooth, and we will need it to say what a morphism between schemes is.
+- **The stalk tells us what kind of point we have.** It is a ring, and so we can use algebra to study one single point. We can read off from this ring if a point is smooth (this is a topic for the next series, *Sheaves And Cohomology*), and we will need it to say what a morphism between schemes is.
 
 ## Small Open Sets Are Enough
 
@@ -404,7 +404,7 @@ Now we put the pieces together. What is a space with functions on it?
 A *ringed space* $(X, \mathscr{O}_X)$ is a topological space $X$ together with a sheaf of rings $\mathscr{O}_X$ on $X.$ The sheaf $\mathscr{O}_X$ is called the *structure sheaf* of $X.$
 :::
 
-So the structure sheaf says which functions we allow on each open set. This is real information, and we can't read it off from the points. Here is the line again.
+So for every open set $U$ we have a ring $\mathscr{O}_X(U),$ and we call its elements the *functions* on $U.$ The structure sheaf is real information, and we can't read it off from the points. Here is the line again.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={withOrWithoutACornerStill.src} />
@@ -424,19 +424,21 @@ The function $|x|$ is continuous, but it has a corner. So it is not differentiab
 - the line $\mathbb{R}$ with all *continuous* functions,
 - the line $\mathbb{R}$ with only the *differentiable* functions.
 
-They have the same points and the same topology. But they are two different ringed spaces, because $|x|$ is allowed on the first one and not on the second one. The first space only knows what is close. The second space also knows what a corner is!
+They have the same points and the same topology. But they are two different ringed spaces, because $|x|$ belongs to the structure sheaf of the first one, but not to that of the second one. The first space only knows what is close. The second space also knows what a corner is!
 
-This is how large parts of geometry work. We start with a topological space, and then we say which functions are good. From the good functions we learn what kind of geometry we do.
+This is how large parts of geometry work. On the same line there are many kinds of functions, and which of them we need depends on our question.
 
-| Good functions | Geometry |
-|---|---|
-| continuous functions | topology |
-| differentiable functions | tangent lines, curvature |
-| fractions of elements of a ring | algebraic geometry |
+| Our question | Functions | Geometry |
+|---|---|---|
+| What is close? | continuous functions | topology |
+| What is the slope? | differentiable functions | curves and surfaces without corners |
+| What are the solutions of a polynomial equation? | fractions of polynomials | algebraic geometry |
+
+In the last row, we need what we can calculate from the coordinates. This means adding, subtracting and multiplying, and also dividing, wherever we do not divide by $0.$ For a general ring $A,$ we take its elements and their fractions.
 
 ## Outlook
 
-The third line of the table is our goal. On $\operatorname{Spec} A$ we take the base of the sets $\mathbb{D}(f),$ and we say that the functions on $\mathbb{D}(f)$ are the elements of $A_f.$ Then we have to check the two rules of a sheaf. This is where fractions have to be glued, and it is a beautiful piece of algebra. At the end of [](post:schemes-structure-sheaf), the spectrum will have all three layers, and then the double point and the simple point are finally different.
+The third line of the table is our goal. On $\operatorname{Spec} A$ we take the base of the sets $\mathbb{D}(f).$ On $\mathbb{D}(f)$ we can divide by $f,$ and so we take the ring $A_f.$ Then we have to check the two rules of a sheaf. This is where fractions have to be glued, and it is a beautiful piece of algebra. At the end of [](post:schemes-structure-sheaf), the spectrum will have all three layers, and then the double point and the simple point are finally different.
 
 But before that, we have one question left. We know what a ringed space is, but what is a *map* between two of them? We have seen that the stalks of continuous functions are local rings. In [](post:schemes-locally-ringed-spaces) we will see why this matters so much.
 
@@ -449,7 +451,7 @@ But before that, we have one question left. We know what a ringed space is, but 
 - The *germ* $s_x$ remembers a section only close to $x,$ and the *stalk* $\mathscr{F}_x$ is the ring of all germs at $x.$ A germ knows more than the value at $x.$
 - In a sheaf, a section is determined by its germs. So we can check things point by point, and the stalk tells us what kind of point we have.
 - To define a sheaf, it is enough to know it on a base.
-- A *ringed space* is a topological space with a sheaf of rings. The sheaf says which functions are allowed.
+- A *ringed space* is a topological space with a sheaf of rings. The elements of its rings are called functions, even if they come from any ring.
 
 ## Exercises
 

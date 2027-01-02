@@ -3,7 +3,7 @@ title: "Motivating Schemes - 1"
 subtitle: "Algebraically Closed Fields"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-02T23:34:00+02:00
-modDatetime: 2027-01-02T02:30:00+02:00
+modDatetime: 2027-01-02T14:45:00+02:00
 description: "What is a solution of a system of polynomial equations? We start with a parabola and a line, we find three descriptions of a solution, and we see a first crack in a perfect theory."
 tags:
   - mathematics
@@ -30,6 +30,12 @@ import saddle from "./motivating-schemes-1-figures/saddle-moving.svg";
 import saddleStill from "./motivating-schemes-1-figures/saddle.svg";
 import oneSolutionForAllCurves from "./motivating-schemes-1-figures/one-solution-for-all-curves-moving.svg";
 import oneSolutionForAllCurvesStill from "./motivating-schemes-1-figures/one-solution-for-all-curves.svg";
+import weCalculateWithUnknowns from "./motivating-schemes-1-figures/we-calculate-with-unknowns-moving.svg";
+import weCalculateWithUnknownsStill from "./motivating-schemes-1-figures/we-calculate-with-unknowns.svg";
+import theExpressionStaysTheSolutionMoves from "./motivating-schemes-1-figures/the-expression-stays-the-solution-moves-moving.svg";
+import theExpressionStaysTheSolutionMovesStill from "./motivating-schemes-1-figures/the-expression-stays-the-solution-moves.svg";
+import theExponentialIsNoPolynomial from "./motivating-schemes-1-figures/the-exponential-is-no-polynomial-moving.svg";
+import theExponentialIsNoPolynomialStill from "./motivating-schemes-1-figures/the-exponential-is-no-polynomial.svg";
 
 ## Introduction
 
@@ -82,6 +88,29 @@ And this is our way.
 
 Throughout, rings are commutative and have a $1,$ and homomorphisms of rings send $1$ to $1.$
 
+## Calculating With Unknowns
+
+Somebody has found a solution $(x, y)$ of our system, but does not tell us which one. What can we still do? The same as at school: we calculate with $x$ and $y$ as if they were numbers.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={weCalculateWithUnknownsStill.src} />
+  <img
+    src={weCalculateWithUnknowns.src}
+    alt="Boxes with arrows. From x, y and the number 3 we get x squared, then 3 x squared, and then 3 x squared plus y"
+    width="720"
+    height="386"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. We calculate with $x,$ $y$ and numbers.*
+
+We have the two unknowns and the numbers of our field, and we can add, subtract and multiply. We do not divide, because we do not know if we would divide by $0.$ What can we get in this way? After finitely many steps we always have a *polynomial* in $x$ and $y,$ and we can get every polynomial. So nobody has to choose the polynomials. They are simply what we get if we calculate with unknowns.
+
+The equations are made of the same material. The equation $y = x^2$ says that the polynomial $y - x^2$ is $0.$
+
+For a field $k$ and the unknowns $x_1, \ldots, x_n,$ all these polynomials together form the ring $k[x_1, \ldots, x_n].$
+
 ## Many Systems, One Ideal
 
 Let $k$ be a field, and let $f_1, \ldots, f_r$ be polynomials in $k[x_1, \ldots, x_n].$ We look at the system
@@ -122,13 +151,13 @@ So $a$ solves every equation $g = 0$ with a combination $g = h_1 f_1 + \ldots + 
 
 ## One System, One Ring
 
-There is an even better object. If $g$ lies in the ideal, then $g$ counts as zero. So let us really calculate in this way, and put all elements of the ideal equal to $0.$ This gives a ring, the *coordinate ring*
+There is an even better object. We still calculate with the unknowns, but now we use the equations. They make different expressions equal. If $y = x^2,$ then $xy$ and $x^3$ are two names for the same thing. In general, two polynomials $f$ and $g$ should count as equal if their difference $f - g$ lies in the ideal. In other words, we calculate with polynomials, and we put all elements of the ideal equal to $0.$ This gives a ring, the *coordinate ring*
 
 $$
 A = k[x_1, \ldots, x_n] / \langle f_1, \ldots, f_r \rangle.
 $$
 
-If quotient rings look mysterious to you, then think of it like this. We calculate with polynomials as usual, but there are additional rules, namely our equations.
+If quotient rings look mysterious to you, then just remember this: we calculate with the unknowns as before, but there are additional rules, namely our equations.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={weCalculateWithARuleStill.src} />
@@ -231,9 +260,61 @@ This proof never uses that $k$ is algebraically closed. It does not even use tha
 It matters that our homomorphisms fix the elements of $k.$ The field $\mathbb{C}$ has very many automorphisms, for example the complex conjugation. With all ring homomorphisms $A \to \mathbb{C}$ we would also get tuples that solve *other* systems, namely those with changed coefficients.
 :::
 
+## Every Element Gives A Function
+
+Until now we have taken *one* solution, and we have looked at the values of *all* elements of $A.$ Now we turn this around. We take *one* element of $A,$ and we look at *all* solutions.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theExpressionStaysTheSolutionMovesStill.src} />
+  <img
+    src={theExpressionStaysTheSolutionMoves.src}
+    alt="A point moves on a parabola. Next to it, a second point moves on a scale and shows the value of x + y"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The value of $x + y$ at the solutions of $y = x^2.$*
+
+For every solution $a$ we get a number. So an element $\bar f \in A$ gives a *function* on the set of solutions,
+
+$$
+\mathbb{V}_k \longrightarrow k, \quad a \mapsto f(a).
+$$
+
+It does not matter which polynomial $f$ we take for the element $\bar f,$ because $\overline{\operatorname{ev}}_a$ is well defined. These functions have a name.
+
+:::definition{#definition-regular-functions title="Regular functions"}
+A function $\mathbb{V}_k \to k$ is called *regular* if there is a polynomial $f \in k[x_1, \ldots, x_n]$ such that its value at $a$ is $f(a),$ for all $a \in \mathbb{V}_k.$
+:::
+
+Of course, there are many other functions! Take the line, that is, one unknown $x$ and no equation. Over $\mathbb{C},$ there is also the exponential function $e^x.$ Is it regular?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={theExponentialIsNoPolynomialStill.src} />
+  <img
+    src={theExponentialIsNoPolynomial.src}
+    alt="The curve of the exponential function, and four polynomials of degree 1, 2, 3 and 4. Each of them is closer to the curve than the one before, but none of them is equal to it"
+    width="720"
+    height="356"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The exponential function, and polynomials that are close to it.*
+
+No. It is never zero, but over $\mathbb{C}$ a polynomial without a zero is constant. We can come as close to $e^x$ as we want, but to reach it, we would need infinitely many steps and a limit. So we cannot calculate $e^x$ from $x$ by adding and multiplying.
+
+Is this a problem? Not for our question. A system of polynomial equations only speaks about adding and multiplying. From $x^2 = 2$ it follows that $x^3 + x = 3x,$ but the rules of the ring tell us nothing about $e^x.$ And there is a second reason. We can add and multiply in *every* field, also in a finite one, and later in every ring. But in a finite field there are no limits, and so there is no $e^x.$ The polynomials come with us everywhere.
+
+There is nothing wrong with the other functions. They belong to other questions, and so to other kinds of geometry. We come back to this in [](post:schemes-5#definition-ringed-space).
+
+One more thing. Can two different elements of $A$ give the same function? Yes! For the equation $x^2 = 0,$ the only solution is $0.$ The element $\bar x$ has the value $0$ there, just like the element $0,$ but $\bar x \neq 0$ in $A.$ So the ring knows more than the functions. Please remember this. In [](post:motivating-schemes-4) it will be very important.
+
 ## A Solution Is A Maximal Ideal
 
-A homomorphism $A \to k$ still talks about something outside of $A,$ namely about $k.$ Is there a description that lives inside of the ring? We look at all functions that are zero at the point, that is, at the *kernel* of the evaluation. In the picture with the three descriptions, this is the bundle of lines through the point.
+A homomorphism $A \to k$ still talks about something outside of $A,$ namely about $k.$ Is there a description that lives inside of the ring? We look at all elements of $A$ that have the value $0$ at the solution, that is, at the *kernel* of the evaluation. In the picture with the three descriptions, this is the bundle of lines through the point.
 
 To go back from an ideal to a solution, we need our first black box. It is a form of Hilbert's Nullstellensatz. A $k$-algebra is called *finitely generated* if it is a quotient of a polynomial ring $k[x_1, \ldots, x_n].$
 
@@ -428,8 +509,9 @@ Two things push us further. We want to solve equations over $\mathbb{R},$ over $
 
 ## Summary
 
-- A system of polynomial equations over a field $k$ has a coordinate ring $A = k[x_1, \ldots, x_n] / \langle f_1, \ldots, f_r \rangle.$ In this ring we calculate with polynomials, and the equations are additional rules.
+- A system of polynomial equations over a field $k$ has a coordinate ring $A = k[x_1, \ldots, x_n] / \langle f_1, \ldots, f_r \rangle.$ In this ring we calculate with the unknowns, and the equations are additional rules.
 - A solution in $k$ is the same as a homomorphism $A \to k$ of $k$-algebras. This is true for every $k.$
+- Every element of $A$ gives a function on the set of solutions, because we can put the solutions into it. These are the *regular functions*. There are many other functions, but we cannot calculate them from the unknowns.
 - If $k$ is algebraically closed, then a solution is also the same as a maximal ideal of $A.$
 - *Weak Nullstellensatz*: if $k$ is algebraically closed and there is no solution, then $1$ is a combination of the equations.
 - A homomorphism $A \to B$ gives a map between the solution sets in the opposite direction.
@@ -439,6 +521,10 @@ Two things push us further. We want to solve equations over $\mathbb{R},$ over $
 
 :::exercise
 Show that the systems $x + y = 2,$ $x - y = 0$ and $x = 1,$ $y = 1$ have the same ideal in $\mathbb{C}[x, y].$
+:::
+
+:::exercise
+Show that the function $\mathbb{C} \to \mathbb{C}$ that sends every number to its complex conjugate is not regular. Then show that on a *finite* set of points in $\mathbb{C},$ every function is regular.
 :::
 
 :::exercise
