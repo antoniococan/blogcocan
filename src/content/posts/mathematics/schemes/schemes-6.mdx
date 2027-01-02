@@ -3,7 +3,7 @@ title: "Schemes - 8"
 subtitle: "Affine Schemes"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-13T18:13:00+02:00
-modDatetime: 2027-01-02T02:10:00+02:00
+modDatetime: 2027-01-02T03:15:00+02:00
 description: "Points, topology and functions come together. The double point is finally different from a simple point, and the morphisms between two spectra are exactly the homomorphisms of rings."
 tags:
   - mathematics
@@ -22,6 +22,8 @@ import aFunctionIsAMapToTheLine from "./schemes-6-figures/a-function-is-a-map-to
 import aFunctionIsAMapToTheLineStill from "./schemes-6-figures/a-function-is-a-map-to-the-line.svg";
 import theRingHasOnePointMore from "./schemes-6-figures/the-ring-has-one-point-more-moving.svg";
 import theRingHasOnePointMoreStill from "./schemes-6-figures/the-ring-has-one-point-more.svg";
+import linePlaneAndSpace from "./schemes-6-figures/line-plane-and-space-moving.svg";
+import linePlaneAndSpaceStill from "./schemes-6-figures/line-plane-and-space.svg";
 
 ## Introduction
 
@@ -43,7 +45,7 @@ In this post there are two big questions. First, was it worth it? Can we see thi
 - We translate: what is a function, and what is a solution of an equation, in the new language?
 - We meet a space that is *not* affine, although it looks harmless.
 
-This post goes with Sections 4.2, 4.3 and 7.3 of [[Vak25]](#vak25).
+This post goes with Sections 4.2, 4.3 and 7.3 of [[Vak25]](#vak25). You can also read about it in [[EH00]](#eh00) and [[GW20]](#gw20).
 
 ## Affine Schemes
 
@@ -54,6 +56,33 @@ An *affine scheme* is a locally ringed space that is isomorphic to $\operatornam
 Every word in this sentence is now known. A *locally ringed space* has functions with values and zeros, and *isomorphic* means that the points, the topology and the functions are the same. Both are from [](post:schemes-locally-ringed-spaces).
 
 Why do we say "isomorphic to", and not simply "equal to"? Because we meet such spaces also in other places. For example, $\mathbb{D}(f)$ is an open subset of $\operatorname{Spec} A,$ and its points are prime ideals of $A.$ But it is isomorphic to $\operatorname{Spec} A_f,$ and so it is an affine scheme as well.
+
+The most important affine schemes belong to rings of polynomials. Until now we have called them the line and the plane. Here is their official name.
+
+:::definition{#definition-affine-space title="Affine space"}
+Let $A$ be a ring and $n \geq 0.$ The *affine space* of dimension $n$ over $A$ is the affine scheme
+
+$$
+\mathbb{A}^n_A = \operatorname{Spec} A[x_1, \ldots, x_n].
+$$
+
+For $n = 1$ it is called the *affine line*, and for $n = 2$ the *affine plane* over $A.$
+:::
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={linePlaneAndSpaceStill.src} />
+  <img
+    src={linePlaneAndSpace.src}
+    alt="A line, a plane and a box. A golden frame goes from one to the next, and next to it there is the ring of polynomials in one, two or three variables"
+    width="720"
+    height="318"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The affine spaces $\mathbb{A}^1_k,$ $\mathbb{A}^2_k$ and $\mathbb{A}^3_k.$*
+
+For example, $\mathbb{A}^0_k = \operatorname{Spec} k$ is a point. And $\mathbb{A}^1_{\mathbb{Z}} = \operatorname{Spec} \mathbb{Z}[x]$ is the line over the integers.
 
 From now on, $\operatorname{Spec} A$ means the space with *all three layers*. We write $\mathscr{O}$ for the structure sheaf if it is clear which space we mean.
 
@@ -279,7 +308,7 @@ Let us use the last line to understand two old words in a new way.
 
 *Figure. The function $x$ on the circle is a map to the line.*
 
-The function $x$ on the circle sends every point to its value, and this is a point of the line. So a function on the circle is the same as a map from the circle to the line! For affine schemes, this is also true. The line is $\operatorname{Spec} \mathbb{Z}[x],$ and a homomorphism $\mathbb{Z}[x] \to A$ is determined by the image of $x.$ This can be any element of $A.$ So
+The function $x$ on the circle sends every point to its value, and this is a point of the line. So a function on the circle is the same as a map from the circle to the line! For affine schemes, this is also true. The line is $\mathbb{A}^1_{\mathbb{Z}} = \operatorname{Spec} \mathbb{Z}[x],$ and a homomorphism $\mathbb{Z}[x] \to A$ is determined by the image of $x.$ This can be any element of $A.$ So
 
 $$
 \begin{aligned}
@@ -357,6 +386,7 @@ This is the end of the chapter *One Ring*. We can now turn every ring into a spa
 ## Summary
 
 - An *affine scheme* is a locally ringed space that is isomorphic to some $\operatorname{Spec} A.$ The functions on the whole space are the elements of $A,$ and so the space knows its ring.
+- The *affine space* $\mathbb{A}^n_A$ is $\operatorname{Spec} A[x_1, \ldots, x_n].$
 - The double point and the simple point have the same points and the same topology, but different functions. The simple point sees only the value of a function, and the double point also sees the slope.
 - A homomorphism $\varphi \colon A \to B$ gives a morphism $\operatorname{Spec} B \to \operatorname{Spec} A.$ Fractions are pulled back by applying $\varphi$ to the numerator and the denominator.
 - There are no other morphisms: the morphisms $\operatorname{Spec} B \to \operatorname{Spec} A$ are exactly the homomorphisms $A \to B.$ For this we need the word *locally*.

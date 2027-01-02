@@ -3,7 +3,7 @@ title: "Schemes - 20"
 subtitle: "Points With Values"
 author: "Antonio Cocan"
 pubDatetime: 2027-01-02T01:45:00+02:00
-modDatetime: 2027-01-02T02:10:00+02:00
+modDatetime: 2027-01-02T03:15:00+02:00
 description: "The solutions of equations come back: a solution is a morphism. We look at real points, rational points and points modulo 7, we find directions and shadows, and we see that a scheme is known completely by its points with values."
 tags:
   - mathematics
@@ -32,6 +32,8 @@ import oneSolutionForAllOthers from "./schemes-points-with-values-figures/one-so
 import oneSolutionForAllOthersStill from "./schemes-points-with-values-figures/one-solution-for-all-others.svg";
 import oneRuleForAllSolutions from "./schemes-points-with-values-figures/one-rule-for-all-solutions-moving.svg";
 import oneRuleForAllSolutionsStill from "./schemes-points-with-values-figures/one-rule-for-all-solutions.svg";
+import twoAnswersForOnePoint from "./schemes-points-with-values-figures/two-answers-for-one-point-moving.svg";
+import twoAnswersForOnePointStill from "./schemes-points-with-values-figures/two-answers-for-one-point.svg";
 
 ## Introduction
 
@@ -45,7 +47,7 @@ Then we learned about schemes, and the points became prime ideals. These are ver
 - We describe the points of projective space with values.
 - We show that a scheme is completely known if we know all its points with values. This is *Yoneda's lemma*.
 
-You don't need any category theory for this post. It goes with Sections 7.3 and 1.2 of [[Vak25]](#vak25).
+You don't need any category theory for this post. It goes with Sections 7.3 and 1.2 of [[Vak25]](#vak25). You can also read about it in [[EH00]](#eh00) and [[GW20]](#gw20).
 
 ## Solutions Are Morphisms
 
@@ -92,7 +94,7 @@ We also call them *points with values in* $T.$ Here are some simple schemes and 
 | The scheme $X$ | $X(R)$ |
 |---|---|
 | $\operatorname{Spec} \mathbb{Z}[x]$ | all elements of $R$ |
-| $\operatorname{Spec} \mathbb{Z}[x_1, \ldots, x_n]$ | all lists of $n$ elements of $R$ |
+| $\mathbb{A}^n_{\mathbb{Z}} = \operatorname{Spec} \mathbb{Z}[x_1, \ldots, x_n]$ | all lists of $n$ elements of $R$ |
 | $\operatorname{Spec} \mathbb{Z}[x]_x$ | all units of $R$ |
 | $\operatorname{Spec} \mathbb{Z}[x]/\langle x^2 - 2 \rangle$ | all square roots of $2$ in $R$ |
 | $\operatorname{Spec} \mathbb{Z}[a, b, c, d]_{ad - bc}$ | all $2 \times 2$ matrices over $R$ with an inverse |
@@ -142,7 +144,41 @@ Let $\operatorname{Spec} K \to X$ be a morphism, let $x$ be the image of the onl
 Conversely, $x$ and $\kappa(x) \to K$ give the homomorphism $A \to A/\mathfrak{p} \to \kappa(x) \to K$ with the kernel $\mathfrak{p}.$ These two constructions are inverse to each other.
 :::
 
-So the residue field $\kappa(x)$ has a new meaning: it is the *smallest* field in which the point $x$ has values. If $K$ is too small, then the point can't be seen. If $K$ is larger, then there can be several ways to see the same point.
+For a local ring $R$ there is a similar answer. Here we have to remember more about the point than its residue field, namely its local ring.
+
+:::proposition{#proposition-points-with-values-in-a-local-ring title="Points with values in a local ring"}
+Let $X$ be a scheme and $x \in X.$
+
+1. There is a natural morphism $\operatorname{Spec} \mathscr{O}_{X, x} \to X.$ It sends the closed point to $x,$ and its image is the set of all generizations of $x.$
+2. Let $R$ be a local ring. A morphism $\operatorname{Spec} R \to X$ that sends the closed point to $x$ is the same as a local homomorphism $\mathscr{O}_{X, x} \to R.$
+:::
+
+:::proof
+Let $\operatorname{Spec} A$ be an affine open neighbourhood of $x,$ in which $x$ is the prime ideal $\mathfrak{p}.$ Then $\mathscr{O}_{X, x} \cong A_{\mathfrak{p}}.$
+
+1. We take the morphism $\operatorname{Spec} A_{\mathfrak{p}} \to \operatorname{Spec} A \to X$ that belongs to $A \to A_{\mathfrak{p}}.$ Its image consists of the prime ideals $\mathfrak{q} \subseteq \mathfrak{p},$ and by [](post:schemes-points#proposition-generizations-and-local-rings) these are the generizations of $x.$ It does not depend on the choice of $A,$ because for a smaller affine neighbourhood $\operatorname{Spec} B \subseteq \operatorname{Spec} A$ of $x$ the homomorphism $A \to A_{\mathfrak{p}}$ is the composition of $A \to B$ and $B \to \mathscr{O}_{X, x},$ and two affine neighbourhoods always contain a third one.
+
+2. Let $\operatorname{Spec} R \to X$ send the closed point to $x.$ The preimage of $\operatorname{Spec} A$ is open and contains the closed point. Every point of $\operatorname{Spec} R$ is a generization of the closed point, and so the preimage is the whole $\operatorname{Spec} R.$ Hence the morphism is given by a homomorphism $\varphi \colon A \to R,$ and if $\mathfrak{m}$ is the maximal ideal of $R,$ then $\varphi^{-1}(\mathfrak{m}) = \mathfrak{p}.$ So $\varphi$ sends every element outside of $\mathfrak{p}$ to a unit, and by [](post:schemes-3#proposition-maps-from-a-localization) it extends in exactly one way to a homomorphism $A_{\mathfrak{p}} \to R.$ It is local, because the elements of $\mathfrak{p}$ go to $\mathfrak{m}.$ Conversely, a local homomorphism $A_{\mathfrak{p}} \to R$ gives $\operatorname{Spec} R \to \operatorname{Spec} A_{\mathfrak{p}} \to X,$ and the closed point goes to $x.$
+:::
+
+With such morphisms we can test a scheme. Let $R = k[t]_{\langle t \rangle}.$ Its spectrum has only two points: the generic point, and one closed point below it. We send the generic point to a scheme, and we ask where the closed point can go.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={twoAnswersForOnePointStill.src} />
+  <img
+    src={twoAnswersForOnePoint.src}
+    alt="On the left the two points of a local ring. On the right the line with two origins. An arrow goes from the closed point to the first origin, and then to the second one"
+    width="720"
+    height="326"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Two morphisms from $\operatorname{Spec} k[t]_{\langle t \rangle}$ to the line with two origins.*
+
+On the line with two origins there are two answers. Later we will use exactly this test to find the schemes that are *separated*.
+
+Now let us go back to fields. The residue field $\kappa(x)$ has a new meaning: it is the *smallest* field in which the point $x$ has values. If $K$ is too small, then the point can't be seen. If $K$ is larger, then there can be several ways to see the same point.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={twoSolutionsOnePointStill.src} />
@@ -273,7 +309,7 @@ There is a second direction. If $\pi \colon X \to Y$ is a morphism, then we can 
 
 ## Points Of Projective Space
 
-What are the points of $\mathbb{P}^n_{\mathbb{Z}}$ with values in $R?$ (This is the projective space that we glue from the pieces $\operatorname{Spec} \mathbb{Z}[\frac{x_0}{x_i}, \ldots, \frac{x_n}{x_i}],$ just as we did over a field.) For a field $K,$ we expect the old answer.
+What are the points of $\mathbb{P}^n_{\mathbb{Z}}$ with values in $R?$ (This is the projective space over $\mathbb{Z}$ from [](post:schemes-projective-space#definition-projective-space).) For a field $K,$ we expect the old answer.
 
 :::proposition{#proposition-points-of-projective-space title="Points of projective space"}
 Let $R$ be a field or, more generally, a local ring. Then $\mathbb{P}^n(R)$ is the set of all
@@ -473,6 +509,7 @@ We have sent small schemes to large ones, and we have used this to look at the l
 
 - A solution of equations in a ring $R$ is a morphism $\operatorname{Spec} R \to X.$ In general, $X(T)$ is the set of morphisms $T \to X,$ the *$T$-valued points* of $X.$
 - A point with values in a field $K$ is a point $x \in X$ with a homomorphism $\kappa(x) \to K.$ Several solutions can belong to the same point.
+- A morphism from the spectrum of a local ring $R$ to $X$ is a point $x \in X$ with a local homomorphism $\mathscr{O}_{X, x} \to R.$
 - Points with values in a line are paths, points with values in a double point are directions, and points with values in $\mathbb{Z}$ have a remainder for every prime number.
 - From $T' \to T$ we get $X(T) \to X(T').$ So if there is no solution modulo $n,$ then there is no solution with integers.
 - For a field or a local ring, the points of $\mathbb{P}^n$ are lists $(a_0 : \ldots : a_n)$ with at least one unit.
@@ -510,7 +547,7 @@ How many elements does $\mathbb{P}^n(\mathbb{F}_p)$ have? Count them in two ways
 :::
 
 :::exercise
-Let $x$ be a point of a scheme $X.$ Show that there is a natural morphism $\operatorname{Spec} \mathscr{O}_{X, x} \to X,$ and that its image consists of all generizations of $x.$ Show that every morphism from the spectrum of a local ring to $X$ goes through one of these.
+Let $R = k[t]_{\langle t \rangle},$ and let us work over $k.$ The inclusion $k[t] \to k(t)$ gives a morphism from $\operatorname{Spec} k(t)$ to the line, and also to the line with two origins. In how many ways can it be extended to $\operatorname{Spec} R?$ What is the answer for $t \mapsto \frac{1}{t}$ and the line, and for $t \mapsto \frac{1}{t}$ and $\mathbb{P}^1_k?$
 :::
 
 :::exercise

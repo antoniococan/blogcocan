@@ -3,7 +3,7 @@ title: "Schemes - 6"
 subtitle: "Locally Ringed Spaces"
 author: "Antonio Cocan"
 pubDatetime: 2027-01-01T19:10:00+02:00
-modDatetime: 2027-01-02T02:10:00+02:00
+modDatetime: 2027-01-02T03:15:00+02:00
 description: "Points go forward and functions come back. What if they tell two different stories? We find out what the word local means, and why geometry needs it."
 tags:
   - mathematics
@@ -22,6 +22,8 @@ import onePointWithTwoValues from "./schemes-locally-ringed-spaces-figures/one-p
 import onePointWithTwoValuesStill from "./schemes-locally-ringed-spaces-figures/one-point-with-two-values.svg";
 import theWrongMap from "./schemes-locally-ringed-spaces-figures/the-wrong-map-moving.svg";
 import theWrongMapStill from "./schemes-locally-ringed-spaces-figures/the-wrong-map.svg";
+import zeroStaysZero from "./schemes-locally-ringed-spaces-figures/zero-stays-zero-moving.svg";
+import zeroStaysZeroStill from "./schemes-locally-ringed-spaces-figures/zero-stays-zero.svg";
 
 ## Introduction
 
@@ -40,7 +42,7 @@ The answer to both of them is hidden in one small word: *locally*. In most books
 - We look at a map that goes wrong, and we find the condition that forbids it.
 - We say when two such spaces are the same.
 
-This post goes with Section 4.3 and Sections 7.1 to 7.3 of [[Vak25]](#vak25). From the earlier posts we need sheaves and stalks, and local rings from [](post:schemes-3#definition-local-ring).
+This post goes with Section 4.3 and Sections 7.1 to 7.3 of [[Vak25]](#vak25). You can also read about it in [[EH00]](#eh00) and [[GW20]](#gw20). From the earlier posts we need sheaves and stalks, and local rings from [](post:schemes-3#definition-local-ring).
 
 ## A Map Pulls Functions Back
 
@@ -322,6 +324,19 @@ $$
 
 A homomorphism $\varphi \colon A \to B$ between two local rings with $\varphi(\mathfrak{m}_A) \subseteq \mathfrak{m}_B$ is called a *local homomorphism*. So in books you will find the sentence "the homomorphisms on the stalks are local". Now you know what it means: *zero stays zero*.
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={zeroStaysZeroStill.src} />
+  <img
+    src={zeroStaysZero.src}
+    alt="Three pairs of boxes with arrows. The first arrow goes from 3 to 3, the second one from 0 to 0, and the third one from 0 to 5 is crossed out"
+    width="720"
+    height="332"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The values of a function at $\pi(x)$ and of its pullback at $x.$*
+
 There are other ways to say the same.
 
 :::proposition{#proposition-local-homomorphisms title="Local homomorphisms"}
@@ -425,7 +440,7 @@ And then comes the reward for the work in this post. Without the word *locally*,
 - A *morphism of ringed spaces* has two pieces of data: a continuous map $\pi$ for the points, and ring homomorphisms $\pi^\sharp_V$ for the functions.
 - In a *locally ringed space*, every stalk is a local ring. So a function at a point is either zero or we can divide by it, and functions have values in the residue fields $\kappa(x).$
 - The set $\mathbb{D}(f)$ where $f$ is not zero is open, and $f$ is a unit there.
-- As ringed spaces, a point can go to one place while the functions say something else.
+- For a morphism of ringed spaces, a function can be zero at $\pi(x)$ although its pullback is not zero at $x.$
 - A *morphism of locally ringed spaces* satisfies one more condition: if $g$ is zero at $\pi(x),$ then $\pi^\sharp(g)$ is zero at $x.$
 - For ordinary continuous functions, this condition forces $\pi^\sharp(g) = g \circ \pi.$
 - An isomorphism is a homeomorphism together with isomorphisms of all the rings. The local condition is then automatic.

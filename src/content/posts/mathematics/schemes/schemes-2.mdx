@@ -3,7 +3,7 @@ title: "Schemes - 2"
 subtitle: "Ring Maps Move Points"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-09T18:09:00+02:00
-modDatetime: 2027-01-02T02:10:00+02:00
+modDatetime: 2027-01-02T03:15:00+02:00
 description: "A homomorphism of rings moves points in the opposite direction. We look at projections, at smaller spaces inside of larger ones, and at the points that lie over a prime number."
 tags:
   - mathematics
@@ -26,6 +26,8 @@ import foldedPlane from "./motivating-schemes-2-figures/folded-plane-moving.svg"
 import foldedPlaneStill from "./motivating-schemes-2-figures/folded-plane.svg";
 import aboveEveryPrime from "./motivating-schemes-3-figures/above-every-prime-moving.svg";
 import aboveEveryPrimeStill from "./motivating-schemes-3-figures/above-every-prime.svg";
+import whereDoesThisPointGo from "./motivating-schemes-3-figures/where-does-this-point-go-moving.svg";
+import whereDoesThisPointGoStill from "./motivating-schemes-3-figures/where-does-this-point-go.svg";
 
 ## Introduction
 
@@ -43,7 +45,7 @@ Here is the plan:
 - We ask how many points lie over a given point. So we can see how prime numbers split.
 - At the end we see why maximal ideals are not enough, and what a map of points can't see.
 
-This post goes with Section 3.2 of [[Vak25]](#vak25). As before, we only need rings, and we recall the rest.
+This post goes with Section 3.2 of [[Vak25]](#vak25). You can also read about it in [[EH00]](#eh00) and [[GW20]](#gw20). As before, we only need rings, and we recall the rest.
 
 ## Points Go One Way, Functions Go The Other Way
 
@@ -396,7 +398,22 @@ In all our pictures, ordinary points went to ordinary points. For polynomials ov
 
 Look at the inclusion $\mathbb{Z} \to \mathbb{Q}.$ The field $\mathbb{Q}$ has only one point, and it is the ideal $\langle 0 \rangle,$ which is maximal in $\mathbb{Q}.$ Where does it go? To its preimage, and this is $\langle 0 \rangle$ in $\mathbb{Z}.$ But in $\mathbb{Z}$ this ideal is *not* maximal! It is the generic point.
 
-So if we had only taken the maximal ideals, then the point of $\operatorname{Spec} \mathbb{Q}$ would have no place to go. It can't go to $2$ or to $3,$ because this would be unfair to all the other prime numbers. It goes to the only point that prefers none of them. So the generic points are not a strange extra. We need them, so that *every* homomorphism gives a map.
+So if we had only taken the maximal ideals, then the point of $\operatorname{Spec} \mathbb{Q}$ would have no place to go. It can't go to $\langle 2 \rangle,$ because the function $2$ is zero at this point, but in $\mathbb{Q}$ the number $2$ is not zero. In the same way, it can't go to any other prime number.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={whereDoesThisPointGoStill.src} />
+  <img
+    src={whereDoesThisPointGo.src}
+    alt="An arrow goes from one point to the places 2, 3 and 5 on a line, one after the other, and at the end to the point of the zero ideal"
+    width="720"
+    height="346"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The map $\operatorname{Spec} \mathbb{Q} \to \operatorname{Spec} \mathbb{Z}.$*
+
+The only place is the generic point, where no integer except for $0$ is zero. So the generic points are not a strange extra. We need them, so that *every* homomorphism gives a map.
 
 ## What A Map Of Points Cannot See
 
