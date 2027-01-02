@@ -47,7 +47,7 @@ In this post we do the following:
 - We meet the most important examples: clocks, dihedral groups and symmetric groups.
 - We build new groups from old ones and find all groups with at most four elements.
 
-We follow Chapter 1 of [[DF04]](#df04) and Chapter 2 of [[Art11]](#art11). We use sets and maps, and from the arithmetic of whole numbers we use the division with remainder and the greatest common divisor.
+We follow Chapter 1 of [[DF04]](#df04) and Chapter 2 of [[Art11]](#art11). We use sets and maps, and from the arithmetic of integers we use the division with remainder and the greatest common divisor.
 
 ## Calculating With Motions
 
@@ -216,7 +216,7 @@ Note that the order changes in $(ab)^{-1} = b^{-1} a^{-1}.$ This is something th
 
 Because of the associativity, a product of three elements does not need brackets. The same is true for longer products.
 
-:::proposition{#proposition-no-brackets title="No brackets are needed"}
+:::proposition{#proposition-no-brackets title="Generalized associativity"}
 Let $a_1, \ldots, a_n$ be elements of a group. The product $a_1 a_2 \cdots a_n$ does not depend on how we put the brackets.
 :::
 
@@ -376,7 +376,7 @@ Let $n \geq 3.$ The *dihedral group* $D_n$ is the group of all symmetries of a r
 This is a group: the composition of two symmetries is a symmetry, the composition of maps is associative, the identity map is a symmetry, and a symmetry is bijective and its inverse is again a symmetry.
 
 :::theorem{#theorem-dihedral-group title="The dihedral group"}
-Let $r \in D_n$ be the turn by $360/n$ degrees, and let $s \in D_n$ be one of the flips. Then
+Let $r \in D_n$ be the rotation by $360/n$ degrees, and let $s \in D_n$ be one of the reflections. Then
 
 $$
 \begin{aligned}
@@ -393,9 +393,9 @@ $$
 :::
 
 :::proof
-A symmetry sends corners to corners, because the corners are the points of the polygon with the largest distance from the centre. Let $P$ and $Q$ be two neighbouring corners. As vectors they form a basis of $\mathbb{R}^2,$ and so a linear map is determined by the images of $P$ and $Q.$ There are at most $n$ possibilities for the image of $P.$ The image of $Q$ is a neighbour of the image of $P,$ because distances are kept, and so there are at most $2$ possibilities. Hence $\lvert D_n \rvert \leq 2n.$
+A symmetry sends corners to corners, because the corners are the points of the polygon with the largest distance from the centre. Let $P$ and $Q$ be two adjacent corners. As vectors they form a basis of $\mathbb{R}^2,$ and so a linear map is determined by the images of $P$ and $Q.$ There are at most $n$ possibilities for the image of $P.$ The image of $Q$ is adjacent to the image of $P,$ because distances are kept, and so there are at most $2$ possibilities. Hence $\lvert D_n \rvert \leq 2n.$
 
-The turns $e, r, \ldots, r^{n-1}$ are different, because they send $P$ to different corners. The elements $r^k s$ are different from each other by [](#proposition-cancellation). A turn has the determinant $1,$ and $r^k s$ has the determinant $-1.$ So all $2n$ elements are different, and they are all of $D_n.$
+The rotations $e, r, \ldots, r^{n-1}$ are different, because they send $P$ to different corners. The elements $r^k s$ are different from each other by [](#proposition-cancellation). A rotation has the determinant $1,$ and $r^k s$ has the determinant $-1.$ So all $2n$ elements are different, and they are all of $D_n.$
 
 It is clear that $r^n = e$ and $s^2 = e.$ The element $rs$ has the determinant $-1.$ So it is one of the elements $r^k s.$ These maps keep all lengths and have the determinant $-1.$ So they are reflections, and $(rs)^2 = e.$ Therefore $r s r s = e,$ and we get $s r = r^{-1} s^{-1} = r^{-1} s.$
 :::
@@ -499,10 +499,10 @@ There are three motions that do something: the turn by a half and two flips. Eac
 
 ## The Smallest Groups
 
-How many groups are there with a given number of elements? Of course we do not want to count two groups as different if only the *names* of the elements are different. We will make this precise in [](post:abstract-algebra-4). For now, we just try to fill in the table.
+How many groups are there with a given number of elements? Of course we do not want to count two groups as different if only the *names* of the elements are different. Groups that differ only in the names of their elements are called *isomorphic*, and we count them *up to isomorphism*. We will make this precise in [](post:abstract-algebra-4). For now, we just try to fill in the table.
 
 :::proposition{#proposition-small-groups title="Groups with at most four elements"}
-Up to the names of the elements, there is one group with one element, one with two elements and one with three elements. There are two groups with four elements, $\mathbb{Z}/4$ and $\mathbb{Z}/2 \times \mathbb{Z}/2.$ All of them are abelian.
+Up to isomorphism, there is one group with one element, one with two elements and one with three elements. There are two groups with four elements, $\mathbb{Z}/4$ and $\mathbb{Z}/2 \times \mathbb{Z}/2.$ All of them are abelian.
 :::
 
 :::proof
@@ -533,10 +533,10 @@ We have seen many groups, and some of them contain others. The turns form a grou
 
 - A group is a set with an associative multiplication, an identity $e$ and an inverse for every element. It is abelian if the order of the factors does not matter.
 - The identity and the inverses are unique, we do not need brackets, and we can cancel. Moreover, $(ab)^{-1} = b^{-1} a^{-1}.$
-- The clock $\mathbb{Z}/n$ is a group with the addition. With the multiplication, we have to take only the classes $\bar{a}$ with $\gcd(a, n) = 1.$
+- The set $\mathbb{Z}/n$ of the integers modulo $n$ is a group with the addition. With the multiplication, we have to take only the classes $\bar{a}$ with $\gcd(a, n) = 1.$
 - The dihedral group $D_n$ contains the $2n$ symmetries of a regular polygon, and $sr = r^{-1} s.$
 - The symmetric group $S_n$ contains all $n!$ permutations of $n$ things. It is not abelian for $n \geq 3.$
-- Up to the names of the elements, there is one group each with one, two and three elements, and there are two groups with four elements.
+- Up to isomorphism, there is one group each with one, two and three elements, and there are two groups with four elements.
 
 ## Exercises
 
