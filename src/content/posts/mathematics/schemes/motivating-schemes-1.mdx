@@ -3,8 +3,8 @@ title: "Motivating Schemes - 1"
 subtitle: "Algebraically Closed Fields"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-02T23:34:00+02:00
-modDatetime: 2026-12-28T21:00:00+02:00
-description: "What is a solution of a system of polynomial equations? Four wishes, three descriptions of a point, and a first crack in a perfect theory."
+modDatetime: 2027-01-02T02:30:00+02:00
+description: "What is a solution of a system of polynomial equations? We start with a parabola and a line, we find three descriptions of a solution, and we see a first crack in a perfect theory."
 tags:
   - mathematics
   - algebraic-geometry
@@ -12,46 +12,79 @@ featured: false
 draft: false
 ---
 
+import aParabolaAndALine from "./motivating-schemes-1-figures/a-parabola-and-a-line-moving.svg";
+import aParabolaAndALineStill from "./motivating-schemes-1-figures/a-parabola-and-a-line.svg";
+import manySystemsOneSolution from "./motivating-schemes-1-figures/many-systems-one-solution-moving.svg";
+import manySystemsOneSolutionStill from "./motivating-schemes-1-figures/many-systems-one-solution.svg";
+import weCalculateWithARule from "./motivating-schemes-1-figures/we-calculate-with-a-rule-moving.svg";
+import weCalculateWithARuleStill from "./motivating-schemes-1-figures/we-calculate-with-a-rule.svg";
 import threeFaces from "./motivating-schemes-1-figures/three-faces-moving.svg";
 import threeFacesStill from "./motivating-schemes-1-figures/three-faces.svg";
+import aSolutionGivesValues from "./motivating-schemes-1-figures/a-solution-gives-values-moving.svg";
+import aSolutionGivesValuesStill from "./motivating-schemes-1-figures/a-solution-gives-values.svg";
+import aContradiction from "./motivating-schemes-1-figures/a-contradiction-moving.svg";
+import aContradictionStill from "./motivating-schemes-1-figures/a-contradiction.svg";
 import shadowOnTheLine from "./motivating-schemes-1-figures/shadow-on-the-line-moving.svg";
 import shadowOnTheLineStill from "./motivating-schemes-1-figures/shadow-on-the-line.svg";
 import saddle from "./motivating-schemes-1-figures/saddle-moving.svg";
 import saddleStill from "./motivating-schemes-1-figures/saddle.svg";
+import oneSolutionForAllCurves from "./motivating-schemes-1-figures/one-solution-for-all-curves-moving.svg";
+import oneSolutionForAllCurvesStill from "./motivating-schemes-1-figures/one-solution-for-all-curves.svg";
 
 ## Introduction
 
-Every book on scheme theory begins in the same way: take a ring $A,$ and call its *prime ideals* points. Why? In this short series I do not want to start with this definition. I want to arrive at it. We begin with one simple question,
+Every book on schemes begins in the same way: take a ring $A,$ and call its *prime ideals* points. Why? In this chapter I do not want to start with this definition. I want to arrive at it. We begin with one simple question,
 
 *what is a solution of a system of polynomial equations?*
 
-and we ask it again and again, over more and more general coefficients. The answer has to change every time, and in the end it is a scheme.
+and we ask it again and again, with more and more general coefficients. The answer has to change every time, and in the end it is a scheme.
 
-More precisely, I want to argue that schemes are forced on us by four modest wishes.
+Here is a system that will come with us through all four posts. A parabola $y = x^2$ and a horizontal line $y = c.$
 
-1. **We want to solve equations over any field and over any ring:** over $\mathbb{R}$ and $\mathbb{Q},$ over finite fields and over the integers $\mathbb{Z},$ and not only over $\mathbb{C}.$ This wish will turn points into prime ideals.
-2. **We want ring homomorphisms to give maps between our geometric objects.** This wish will explain why we need *all* prime ideals and not only the maximal ones.
-3. **We want to remember multiplicities,** such as the double intersection point of a circle and its tangent line. This wish will explain why a scheme remembers a ring and not only a set of points.
-4. **We want to study families of geometric objects,** and to understand the general member of a family as well as the exceptional ones. This wish will lead us to points whose coordinates are not numbers.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aParabolaAndALineStill.src} />
+  <img
+    src={aParabolaAndALine.src}
+    alt="A horizontal line moves up and down across a parabola. There are two common points, then one, and then none"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
 
-Here is the way that we will go.
+*Figure. The system $y = x^2$ and $y = c$ for different numbers $c.$*
 
-| Part | The equations have coefficients in | A point is |
+A solution is a point that lies on both curves. Nothing could be easier! But if we look closer, then this small system already contains all our questions.
+
+- For $c = 1$ there are two solutions, $x = 1$ and $x = -1.$
+- For $c = -1$ we see no solution. Is there really none?
+- For $c = 2$ there are two solutions, but a person who only knows fractions cannot find them.
+- For $c = 0$ the line only touches the parabola. Is this one solution, or are these two solutions that have come together?
+- And if we do not want to choose $c,$ can we solve the system for all $c$ at once?
+
+Behind these questions there are four wishes.
+
+1. **We want to solve equations everywhere:** over $\mathbb{R}$ and $\mathbb{Q},$ over finite fields and over the integers $\mathbb{Z},$ and not only over $\mathbb{C}.$ This wish will turn points into prime ideals.
+2. **We want homomorphisms of rings to give maps between our geometric objects.** This wish will explain why we need *all* prime ideals and not only the maximal ones.
+3. **We want to study families of systems,** and to understand the general member of a family as well as the special ones. This wish will lead us to points whose coordinates are not numbers.
+4. **We want to remember multiplicities,** such as the double solution for $c = 0.$ This wish will explain why a scheme remembers a ring and not only a set of points.
+
+And this is our way.
+
+| Part | The coefficients lie in | A point is |
 |---|---|---|
 | [](post:motivating-schemes-1) | an algebraically closed field | a solution in this field |
 | [](post:motivating-schemes-2) | any field $k$ | a solution in a larger field, up to equivalence |
 | [](post:motivating-schemes-3) | any ring $R$ | a solution in any field to which $R$ has a map, up to equivalence |
 | [](post:motivating-schemes-4) | any ring $R$ | the same, but now we also remember the ring |
 
-**What we need.** The reader should know what an affine algebraic set is, that is, the set of zeros of a system of polynomials. From algebra we use rings, ideals, quotient rings and finite field extensions. Galois theory is not needed. Two deeper facts, Zariski's lemma and Krull's lemma, are stated where we need them and can be used as black boxes.
+**What you need.** You should know what rings, ideals and quotient rings are, and what a field extension is. You do not need any algebraic geometry. Two deeper facts, Zariski's lemma and Krull's lemma, are stated where we need them, and you can use them as black boxes. Good books that also explain the ideas are [[EH00]](#eh00) and [[Vak25]](#vak25), and the algebra is in [[Rei95]](#rei95).
 
-Good books on schemes that also explain the ideas are [[EH00]](#eh00) and [[Vak25]](#vak25). The commutative algebra is in [[Rei95]](#rei95).
+Throughout, rings are commutative and have a $1,$ and homomorphisms of rings send $1$ to $1.$
 
-Throughout, rings are commutative with $1,$ and ring homomorphisms send $1$ to $1.$
+## Many Systems, One Ideal
 
-## One System, One Ring
-
-Let $k$ be a field, and let $f_1, \ldots, f_r \in k[x_1, \ldots, x_n].$ We look at the system
+Let $k$ be a field, and let $f_1, \ldots, f_r$ be polynomials in $k[x_1, \ldots, x_n].$ We look at the system
 
 $$
 \tag{1}
@@ -62,22 +95,64 @@ f_r(x_1, \ldots, x_n) = 0.
 \end{cases}
 $$
 
-To this system belongs a ring, the *coordinate ring*
+For example, our parabola and our line are given by $f_1 = y - x^2$ and $f_2 = y - c.$
+
+At school we learn how to solve such systems. We multiply an equation by something, we add two equations, and we get new equations with the same solutions.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={manySystemsOneSolutionStill.src} />
+  <img
+    src={manySystemsOneSolution.src}
+    alt="Two lines cross at one point. Both lines turn around this point, and it stays where it is"
+    width="720"
+    height="356"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. Different systems of two linear equations with the same solution.*
+
+How far can we go with this? If $a$ is a solution, and if $h_1, \ldots, h_r$ are any polynomials, then
+
+$$
+h_1(a) f_1(a) + \ldots + h_r(a) f_r(a) = 0.
+$$
+
+So $a$ solves every equation $g = 0$ with a combination $g = h_1 f_1 + \ldots + h_r f_r.$ All these combinations together form the *ideal* $\langle f_1, \ldots, f_r \rangle$ that is generated by the $f_i.$ It is the collection of all consequences that we get in this way. Two systems with the same ideal have the same solutions, and so the ideal is a better object than the system.
+
+## One System, One Ring
+
+There is an even better object. If $g$ lies in the ideal, then $g$ counts as zero. So let us really calculate in this way, and put all elements of the ideal equal to $0.$ This gives a ring, the *coordinate ring*
 
 $$
 A = k[x_1, \ldots, x_n] / \langle f_1, \ldots, f_r \rangle.
 $$
 
-We write $\bar f$ for the class of a polynomial $f$ in $A.$ What does this ring mean? In $A,$ the elements $\bar x_1, \ldots, \bar x_n$ satisfy the equations, because $f_i(\bar x_1, \ldots, \bar x_n) = \bar f_i = 0.$ And they satisfy only those equations that follow from $(1).$ So we can think of $\bar x_1, \ldots, \bar x_n$ as a solution about which we know nothing except for the equations themselves.
+If quotient rings look mysterious to you, then think of it like this. We calculate with polynomials as usual, but there are additional rules, namely our equations.
 
-The ring has a great advantage. The same geometric object can be given by many different systems, in different variables. The ring does not depend on such choices, up to isomorphism. So here is the guiding idea of the whole series: *everything that we want to know about the system should be visible in the ring $A.$*
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={weCalculateWithARuleStill.src} />
+  <img
+    src={weCalculateWithARule.src}
+    alt="Four boxes one below the other: x cubed plus x, then x squared times x plus x, then 2 times x plus x, and 3x"
+    width="720"
+    height="360"
+    loading="lazy"
+  />
+</picture>
 
-In this post, $k$ is **algebraically closed**, such as $k = \mathbb{C}.$ In this case there is no doubt about what a solution is.
+*Figure. Four names for one element of $\mathbb{Q}[x] / \langle x^2 - 2 \rangle.$*
+
+In the picture we have the equation $x^2 - 2 = 0$ in one variable, and so the rule is $x^2 = 2.$ We write $\bar f$ for the class of a polynomial $f$ in $A.$ In this ring, $\bar x^3 + \bar x = 3 \bar x.$ With the rule, every polynomial becomes one of the form $a + b \bar x.$
+
+Look at the elements $\bar x_1, \ldots, \bar x_n$ of $A.$ They satisfy our equations, because $f_i(\bar x_1, \ldots, \bar x_n) = \bar f_i = 0.$ And they satisfy only those equations that lie in the ideal. So they are a solution about which we know nothing except for the equations themselves. Please keep this strange solution in mind. At the end of [](post:motivating-schemes-4) it will be the most important one.
+
+Here is the guiding idea of the whole chapter: *everything that we want to know about the system should be visible in the ring* $A.$
+
+In this post, $k$ is **algebraically closed**, such as $k = \mathbb{C}.$ This means that every polynomial in one variable that is not constant has a zero in $k.$ In this case there is no doubt about what a solution is. (Our pictures can only show the real solutions.)
 
 :::definition{title="Solutions over an algebraically closed field"}
-
-A *solution* of the system $(1),$ or a $k$*-rational point*, is a tuple $a = (a_1, \ldots, a_n) \in k^n$ with $f_1(a) = \ldots = f_r(a) = 0.$ The set of all solutions is denoted by $\mathbb{V}_k(f_1, \ldots, f_r),$ or simply by $\mathbb{V}_k.$
-
+A *solution* of the system $(1),$ or a *$k$-rational point*, is a tuple $a = (a_1, \ldots, a_n) \in k^n$ with $f_1(a) = \ldots = f_r(a) = 0.$ The set of all solutions is denoted by $\mathbb{V}_k(f_1, \ldots, f_r),$ or simply by $\mathbb{V}_k.$
 :::
 
 But how does the ring $A$ see a solution? There are two ways, and in the end all three descriptions are the same.
@@ -97,10 +172,26 @@ But how does the ring $A$ see a solution? There are two ways, and in the end all
 
 ## A Solution Is A Homomorphism
 
-What can we do with a solution $a?$ We can put it into polynomials. This gives the *evaluation* $k[x_1, \ldots, x_n] \to k,$ $f \mapsto f(a).$ It sends sums to sums, products to products, and every constant to itself. In other words, it is a homomorphism of $k$-algebras. And because $a$ is a solution, the evaluation does not notice whether we change $f$ by a combination of the $f_i.$ So it makes sense on $A.$
+What can we do with a solution $a?$ We can put it into polynomials, and then every polynomial gets a value.
 
-:::proposition{title="Points and homomorphisms"}
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aSolutionGivesValuesStill.src} />
+  <img
+    src={aSolutionGivesValues.src}
+    alt="A point jumps to four places on a circle. Next to it there is a list with the values of x, y, x + y and xy at this point"
+    width="720"
+    height="342"
+    loading="lazy"
+  />
+</picture>
 
+*Figure. The values of four polynomials at a solution of $x^2 + y^2 = 1.$*
+
+The values fit together. If we know the values of $f$ and $g,$ then we also know the values of $f + g$ and $fg.$ And a constant has always itself as its value. So the *evaluation* $f \mapsto f(a)$ is a homomorphism of rings that fixes all constants.
+
+We need a word for this. A *$k$-algebra* is a ring $B$ together with a homomorphism $k \to B,$ so that we can see the elements of $k$ as constants in $B.$ A homomorphism of $k$-algebras is a homomorphism of rings that sends every constant to the same constant.
+
+:::proposition{#proposition-points-and-homomorphisms title="Solutions are homomorphisms"}
 For a solution $a \in \mathbb{V}_k,$ the map
 
 $$
@@ -113,15 +204,13 @@ $$
 \mathbb{V}_k \longrightarrow \operatorname{Hom}_{k\text{-alg}}(A, k),
 $$
 
-and its inverse sends $\varphi$ to the point $(\varphi(\bar x_1), \ldots, \varphi(\bar x_n)).$
-
+and its inverse sends $\varphi$ to the tuple $(\varphi(\bar x_1), \ldots, \varphi(\bar x_n)).$
 :::
 
 :::proof
-
 *Well defined.* Let $\bar f = \bar g.$ Then $f - g = \sum_i h_i f_i$ for some polynomials $h_i,$ and so $f(a) - g(a) = \sum_i h_i(a) f_i(a) = 0.$ The map is a homomorphism of $k$-algebras because the evaluation of polynomials is one.
 
-*From a homomorphism to a point.* Let $\varphi \colon A \to k$ be a homomorphism of $k$-algebras, and let $a_i = \varphi(\bar x_i).$ Since $\varphi$ respects sums, products and constants, we have
+*From a homomorphism to a solution.* Let $\varphi \colon A \to k$ be a homomorphism of $k$-algebras, and let $a_i = \varphi(\bar x_i).$ Since $\varphi$ respects sums, products and constants, we have
 
 $$
 \varphi(\bar f) = f(\varphi(\bar x_1), \ldots, \varphi(\bar x_n)) = f(a)
@@ -129,40 +218,32 @@ $$
 
 for every polynomial $f.$ In particular, $f_i(a) = \varphi(\bar f_i) = \varphi(0) = 0,$ so $a$ is a solution. The formula also says that $\varphi = \overline{\operatorname{ev}}_a.$
 
-*Inverse to each other.* We have just seen that we come back to $\varphi.$ If we begin with a point $a,$ then $\overline{\operatorname{ev}}_a(\bar x_i) = a_i,$ and so we come back to $a.$
-
+*Inverse to each other.* We have just seen that we come back to $\varphi.$ If we begin with a solution $a,$ then $\overline{\operatorname{ev}}_a(\bar x_i) = a_i,$ and so we come back to $a.$
 :::
 
-So a solution is a way to give a value to every element of $A$ that is compatible with all calculations. It is enough to choose the values of $\bar x_1, \ldots, \bar x_n,$ and the equations tell us which choices are allowed.
+So a solution is a way to give a value to every element of $A$ that is compatible with all calculations. For example, let $A = \mathbb{C}[x] / \langle x^2 - 2 \rangle.$ If a homomorphism sends $\bar x$ to $a,$ then it sends $\bar x^2$ to $a^2$ and $2$ to $2.$ But $\bar x^2 = 2$ in $A,$ and so we need $a^2 = 2.$ The rule in the ring *is* the equation.
 
 :::remark{title="What we did not use"}
-
-This proof never uses that $k$ is algebraically closed. It does not even use that $k$ is a field. We will come back to this in every part of the series: the step from solutions to homomorphisms works *everywhere*.
-
+This proof never uses that $k$ is algebraically closed. It does not even use that $k$ is a field. We will come back to this in every part: the step from solutions to homomorphisms works *everywhere*.
 :::
 
 :::remark{title="Constants must stay constant"}
-
-It matters that our homomorphisms do not move the elements of $k.$ The field $\mathbb{C}$ has very many ring automorphisms besides the identity and the complex conjugation, and with all ring homomorphisms $A \to \mathbb{C}$ we would get far too many "points".
-
+It matters that our homomorphisms fix the elements of $k.$ The field $\mathbb{C}$ has very many automorphisms, for example the complex conjugation. With all ring homomorphisms $A \to \mathbb{C}$ we would also get tuples that solve *other* systems, namely those with changed coefficients.
 :::
 
 ## A Solution Is A Maximal Ideal
 
-A homomorphism $A \to k$ still talks about something outside of $A,$ namely about $k.$ Is there a description that lives inside the ring? We look at the set of all functions that vanish at the point, that is, at the *kernel* of the evaluation.
+A homomorphism $A \to k$ still talks about something outside of $A,$ namely about $k.$ Is there a description that lives inside of the ring? We look at all functions that are zero at the point, that is, at the *kernel* of the evaluation. In the picture with the three descriptions, this is the bundle of lines through the point.
 
-To go back from an ideal to a point, we need our first black box. It is a form of Hilbert's Nullstellensatz. A $k$-algebra is called *finitely generated* if it is a quotient of a polynomial ring $k[x_1, \ldots, x_n].$
+To go back from an ideal to a solution, we need our first black box. It is a form of Hilbert's Nullstellensatz. A $k$-algebra is called *finitely generated* if it is a quotient of a polynomial ring $k[x_1, \ldots, x_n].$
 
 :::theorem{#theorem-zariskis-lemma title="Zariski's lemma"}
-
 Let $k$ be any field, and let $L$ be a field that is finitely generated as a $k$-algebra. Then $L$ is a finite field extension of $k.$ In particular, if $k$ is algebraically closed, then $L = k.$
-
 :::
 
 Here "$L = k$" means that the map $k \to L$ is an isomorphism.
 
 :::proposition{#proposition-homomorphisms-and-maximal-ideals title="Homomorphisms and maximal ideals"}
-
 Let $k$ be algebraically closed, and let $A$ be a finitely generated $k$-algebra. Then the map $\varphi \mapsto \ker \varphi$ is a bijection
 
 $$
@@ -170,23 +251,19 @@ $$
 $$
 
 where $\operatorname{mSpec} A$ is the set of all maximal ideals of $A.$
-
 :::
 
 :::proof
-
 *The kernel is maximal.* A homomorphism $\varphi \colon A \to k$ of $k$-algebras is surjective, because $\varphi(c) = c$ for all $c \in k.$ So $A / \ker \varphi \cong k$ is a field, and $\ker \varphi$ is a maximal ideal.
 
-*Injective.* Let $\ker \varphi = \ker \psi,$ and let $f \in A.$ The element $f - \varphi(f)$ lies in $\ker \varphi,$ where we see the number $\varphi(f)$ as a constant in $A.$ So it lies in $\ker \psi,$ and this says that $\psi(f) = \varphi(f).$
+*Injective.* Let $\ker \varphi = \ker \psi,$ and let $f \in A.$ The element $f - \varphi(f)$ lies in $\ker \varphi,$ where we see $\varphi(f)$ as a constant in $A.$ So it lies in $\ker \psi,$ and this says that $\psi(f) = \varphi(f).$
 
 *Surjective.* Let $\mathfrak{m} \subset A$ be a maximal ideal. Then $A / \mathfrak{m}$ is a field, and it is finitely generated as a $k$-algebra because $A$ is. By [Zariski's lemma](#theorem-zariskis-lemma), the map $k \to A / \mathfrak{m}$ is an isomorphism. The composition $A \to A / \mathfrak{m} \cong k$ is a homomorphism of $k$-algebras with the kernel $\mathfrak{m}.$
-
 :::
 
-Now we put the two bijections together. We can even write down the maximal ideal that belongs to a point.
+Now we put the two bijections together. We can even write down the maximal ideal that belongs to a solution.
 
 :::theorem{#theorem-three-descriptions title="Three descriptions of a solution"}
-
 Let $k$ be algebraically closed. Then there are bijections
 
 $$
@@ -205,11 +282,9 @@ $$
 &= \langle \bar x_1 - a_1, \ldots, \bar x_n - a_n \rangle.
 \end{aligned}
 $$
-
 :::
 
 :::proof
-
 The two bijections are those of the last two propositions, and the kernel of $\overline{\operatorname{ev}}_a$ is $\{ \bar f : f(a) = 0 \}$ by definition. It remains to show that this ideal is generated by the elements $\bar x_i - a_i.$ These elements vanish at $a,$ so they lie in $\mathfrak{m}_a.$ Conversely, let $f(a) = 0.$ If we write $x_i = (x_i - a_i) + a_i$ in the polynomial $f$ and multiply out, then we get
 
 $$
@@ -217,16 +292,50 @@ f = f(a) + \sum_{i=1}^n (x_i - a_i) h_i
 $$
 
 for some polynomials $h_i.$ Since $f(a) = 0,$ the class $\bar f$ lies in the ideal generated by the $\bar x_i - a_i.$
-
 :::
 
-For example, the points of the line are the elements $a \in k,$ and the maximal ideals of $k[x]$ are the ideals $\langle x - a \rangle.$ The points of the circle $x^2 + y^2 = 1$ are the maximal ideals $\langle \bar x - a, \bar y - b \rangle$ of $k[x, y] / \langle x^2 + y^2 - 1 \rangle$ with $a^2 + b^2 = 1.$
+For example, the maximal ideals of $k[x]$ are the ideals $\langle x - a \rangle,$ one for every point $a$ of the line. And our parabola with the line $y = 1$ has the two maximal ideals $\langle \bar x - 1, \bar y - 1 \rangle$ and $\langle \bar x + 1, \bar y - 1 \rangle,$ if $1 \neq -1$ in $k.$
 
-And if the system has no solution? Then $A$ has no maximal ideal, and this happens only for the zero ring. (This is Krull's lemma, which we will meet in [](post:motivating-schemes-2).) So over an algebraically closed field, a system has no solution only if $1$ is a combination of $f_1, \ldots, f_r,$ that is, only if the equations contradict each other in the most obvious way. This is the *weak Nullstellensatz*.
+## When There Is No Solution
+
+Two parallel lines have no common point. What does the ring say?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={aContradictionStill.src} />
+  <img
+    src={aContradiction.src}
+    alt="Two parallel lines. Next to them the equations x + y = 1 and x + y = 2, and below them their difference 0 = 1"
+    width="720"
+    height="338"
+    loading="lazy"
+  />
+</picture>
+
+*Figure. The system $x + y = 1$ and $x + y = 2.$*
+
+We subtract the equations and get $1 = 0.$ So $1$ lies in the ideal, every polynomial counts as zero, and $A$ is the zero ring. It has no maximal ideal.
+
+Is this the only way in which a system can have no solution? Over an algebraically closed field, yes! If $A$ is not the zero ring, then it has a maximal ideal. (This is Krull's lemma, which we will meet in [](post:motivating-schemes-2).) And by the last theorem, a maximal ideal is a solution.
+
+:::corollary{#corollary-weak-nullstellensatz title="Weak Nullstellensatz"}
+Let $k$ be algebraically closed. The system $(1)$ has no solution in $k^n$ if and only if there are polynomials $h_1, \ldots, h_r$ with
+
+$$
+h_1 f_1 + \ldots + h_r f_r = 1.
+$$
+:::
+
+:::proof
+$(\Rightarrow)$ If there is no solution, then $A$ has no maximal ideal by [](#theorem-three-descriptions), and so $A = 0$ by Krull's lemma. Hence $\bar 1 = 0,$ and this means that $1 \in \langle f_1, \ldots, f_r \rangle.$
+
+$(\Leftarrow)$ If $a$ were a solution, then we could put it into the formula and would get $0 = 1$ in $k.$
+:::
+
+So a system has no solution only if its equations contradict each other in the most obvious way.
 
 ## Maps Between Solution Sets
 
-Let us look at our second wish. Suppose that we have two systems, with the coordinate rings $A$ and $B.$ A homomorphism $\varphi \colon A \to B$ of $k$-algebras gives a map between the solution sets, but in the *opposite* direction. In the language of homomorphisms this is very easy to see. A solution of the second system is a homomorphism $B \to k,$ and we compose it with $\varphi \colon$
+Let us look at our second wish. Suppose that we have two systems, with the coordinate rings $A$ and $B.$ A homomorphism $\varphi \colon A \to B$ of $k$-algebras gives a map between the solution sets, but in the *opposite* direction. With homomorphisms this is very easy to see. A solution of the second system is a homomorphism $B \to k,$ and we compose it with $\varphi,$
 
 $$
 A \xrightarrow{\ \varphi\ } B \longrightarrow k.
@@ -249,27 +358,23 @@ For example, let $A = k[x]$ and $B = k[x, y] / \langle xy - 1 \rangle,$ and let 
 
 *Figure. The map $(x, y) \mapsto x$ from the hyperbola $xy = 1$ to the line.*
 
-What does this map do with maximal ideals? The kernel of $B \to k$ is a maximal ideal $\mathfrak{n},$ and the kernel of the composition is $\varphi^{-1}(\mathfrak{n}).$
+What does this map do with maximal ideals? The kernel of $B \to k$ is a maximal ideal $\mathfrak{n},$ and the kernel of the composition is the preimage $\varphi^{-1}(\mathfrak{n}).$
 
 :::proposition{#proposition-preimages-of-maximal-ideals title="Preimages of maximal ideals"}
-
 Let $k$ be algebraically closed, and let $\varphi \colon A \to B$ be a homomorphism of finitely generated $k$-algebras. If $\mathfrak{n} \subset B$ is a maximal ideal, then $\varphi^{-1}(\mathfrak{n}) \subset A$ is a maximal ideal.
-
 :::
 
 :::proof
-
 By [](#proposition-homomorphisms-and-maximal-ideals), $\mathfrak{n}$ is the kernel of a homomorphism $\psi \colon B \to k$ of $k$-algebras. Then $\varphi^{-1}(\mathfrak{n})$ is the kernel of $\psi \circ \varphi \colon A \to k,$ and so it is maximal by the same proposition.
-
 :::
 
-So maximal ideals behave well, at least here. We should remember this proposition, because for arbitrary rings it will fail, as we will see in [](post:motivating-schemes-3).
+So maximal ideals behave well, at least here. We should remember this proposition, because for arbitrary rings it is wrong, as we will see in [](post:motivating-schemes-3).
 
 ## The First Crack: Families
 
-Everything fits together, and so one could stop here. Over $\mathbb{C},$ classical algebraic geometry is a perfect theory with points that are tuples of numbers. Why should we want more?
+Everything fits together, and so one could stop here. Over $\mathbb{C},$ classical algebraic geometry is a perfect theory, and its points are tuples of numbers. Why should we want more?
 
-Let us look at the fourth wish. In geometry we often study not one object, but a whole *family* of objects that depends on a parameter. Here is a simple example. We cut the surface $z = xy$ in $\mathbb{C}^3$ with the planes $z = c.$
+Let us look at the third wish. In geometry we often study not one object, but a whole *family* of objects that depends on a parameter. Here is an example. We cut the surface $z = xy$ with the planes $z = c.$
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={saddleStill.src} />
@@ -284,9 +389,9 @@ Let us look at the fourth wish. In geometry we often study not one object, but a
 
 *Figure. The curves $xy = c$ as slices of the surface $z = xy.$*
 
-For every number $c \in \mathbb{C}$ we get a curve $C_c$ with the equation $xy = c.$ When is it smooth? A singular point is a point of the curve at which both partial derivatives of $xy - c$ vanish. They are $y$ and $x,$ so the only candidate is $(0, 0),$ and this point lies on $C_c$ only for $c = 0.$ So $C_0$ is singular, and it consists of two lines that cross. All other curves are smooth.
+For every number $c \in \mathbb{C}$ we get a curve with the equation $xy = c.$ When is it smooth? A singular point is a point of the curve at which both partial derivatives of $xy - c$ vanish. They are $y$ and $x,$ so the only candidate is $(0, 0),$ and this point lies on the curve only for $c = 0.$ So the curve $xy = 0$ is singular, and it consists of two lines that cross. All other curves are smooth.
 
-We say that the *general member* of the family is smooth, and that $C_0$ is an *exceptional member*. Here we could check every curve. In a family of surfaces with ten parameters this is hopeless. So we would like to study "the general member" directly, without choosing a number for $c.$
+We say that the *general member* of the family is smooth, and that $xy = 0$ is a *special member*. Here we could check every curve. In a family with ten parameters this is hopeless. So we would like to study "the general member" directly, without choosing a number for $c.$
 
 There is a very natural way to do it. We do not choose a number. We take a *variable* $t$ and look at the curve
 
@@ -294,17 +399,27 @@ $$
 xy = t.
 $$
 
-Its coefficients do not lie in $\mathbb{C}$ any more. They lie in the field $\mathbb{C}(t)$ of rational functions, whose elements are fractions $p(t) / q(t)$ of polynomials with $q \neq 0.$ This is one single curve, and it knows a lot about all the others:
+Its coefficients do not lie in $\mathbb{C}$ any more. They lie in the field $\mathbb{C}(t)$ of rational functions, whose elements are the fractions $p(t) / q(t)$ of polynomials with $q \neq 0.$ This is one single curve, and it has solutions such as $(1, t).$
 
-- Is it smooth? The only candidate is again $(0, 0),$ and it does not lie on the curve, because $t \neq 0$ in $\mathbb{C}(t).$ So the general member is smooth. The calculation uses only that $t \neq 0,$ and so it stays correct for every number $c \neq 0.$
-- It has solutions such as $(1, t)$ and $(t^2, 1/t).$ If we put in a number $c \neq 0$ for $t,$ then they become the points $(1, c)$ and $(c^2, 1/c)$ of the curve $C_c.$ One solution of the general member is a whole family of solutions.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset={oneSolutionForAllCurvesStill.src} />
+  <img
+    src={oneSolutionForAllCurves.src}
+    alt="A hyperbola moves through a family of hyperbolas, and a point moves with it along a vertical dashed line"
+    width="720"
+    height="348"
+    loading="lazy"
+  />
+</picture>
 
-So even if we only care about complex geometry, we are led to a system over the field $\mathbb{C}(t).$ And this field is *not* algebraically closed. For example, the equation $y^2 = t$ has no solution in $\mathbb{C}(t).$ Our perfect theory does not apply to the general member of a family!
+*Figure. The solution $(1, t)$ of $xy = t$ for different values of $t.$*
+
+If we put in a number for $t,$ then the solution $(1, t)$ becomes a point of the curve that belongs to this number. So one solution of the general member is a whole family of solutions. The general member also knows that the curves are smooth. The only candidate for a singular point is again $(0, 0),$ and it does not lie on the curve, because $t \neq 0$ in $\mathbb{C}(t).$ This calculation uses only that $t \neq 0,$ and so it stays correct for every number $c \neq 0.$
+
+So even if we only care about complex numbers, we are led to a system over the field $\mathbb{C}(t).$ And this field is *not* algebraically closed. Take the parabola and the line with $c = t.$ The equation $x^2 = t$ has no solution in $\mathbb{C}(t),$ because there is no rational function whose square is $t.$ Our perfect theory does not apply to the general member of a family!
 
 :::takeaway
-
 Over an algebraically closed field, a solution is the same as a homomorphism $A \to k,$ and the same as a maximal ideal of $A.$ The first step works everywhere. The second step needs that $k$ is algebraically closed.
-
 :::
 
 ## Outlook
@@ -313,44 +428,54 @@ Two things push us further. We want to solve equations over $\mathbb{R},$ over $
 
 ## Summary
 
-- A system of polynomial equations over a field $k$ has a coordinate ring $A.$ Everything that we want to know about the system should be visible in this ring.
+- A system of polynomial equations over a field $k$ has a coordinate ring $A = k[x_1, \ldots, x_n] / \langle f_1, \ldots, f_r \rangle.$ In this ring we calculate with polynomials, and the equations are additional rules.
 - A solution in $k$ is the same as a homomorphism $A \to k$ of $k$-algebras. This is true for every $k.$
 - If $k$ is algebraically closed, then a solution is also the same as a maximal ideal of $A.$
+- *Weak Nullstellensatz*: if $k$ is algebraically closed and there is no solution, then $1$ is a combination of the equations.
 - A homomorphism $A \to B$ gives a map between the solution sets in the opposite direction.
-- The general member of a family is a curve over a field such as $\mathbb{C}(t),$ and this field is not algebraically closed.
+- The general member of a family is given by equations over a field such as $\mathbb{C}(t),$ and this field is not algebraically closed.
 
 ## Exercises
 
 :::exercise
+Show that the systems $x + y = 2,$ $x - y = 0$ and $x = 1,$ $y = 1$ have the same ideal in $\mathbb{C}[x, y].$
+:::
 
+:::exercise
+Let $A = \mathbb{Q}[x] / \langle x^2 - 2 \rangle.$ Write $\bar x^5 - 3\bar x^2 + 1$ in the form $a + b \bar x.$ Find an inverse of $1 + \bar x.$
+:::
+
+:::exercise
 Let $k$ be algebraically closed. Find all maximal ideals of $k[x, y] / \langle xy \rangle$ and of $k[x, y] / \langle x^2, y \rangle.$ To which points do they belong?
-
 :::
 
 :::exercise
-
 Let $k$ be *any* field, let $a \in k^n,$ and let $I_a = \langle \bar x_1 - a_1, \ldots, \bar x_n - a_n \rangle \subseteq A.$ Show that $I_a$ is a maximal ideal if $a$ is a solution, and that $I_a = A$ if it is not.
-
 :::
 
 :::exercise
-
-Let $\varphi \colon k[x, y] \to k[t]$ be given by $x \mapsto t^2$ and $y \mapsto t^3.$ Which map between solution sets belongs to it? What is its image, and which equation does the image satisfy?
-
+The system $x^2 + y = 0,$ $xy = 1,$ $x^3 = 1$ has no solution in $\mathbb{C}.$ Write $1$ as a combination of the polynomials $x^2 + y,$ $xy - 1$ and $x^3 - 1.$
 :::
 
 :::exercise
+Let $\varphi \colon k[x, y] \to k[t]$ be given by $x \mapsto t^2$ and $y \mapsto t^3.$ Which map between solution sets belongs to it? Find an equation that is true on its image.
+:::
 
+:::exercise
+Describe all homomorphisms $k[x] \to k[x]$ of $k$-algebras. Which maps from the line to itself belong to them?
+:::
+
+:::exercise
 Consider the family of curves $y^2 = x^2 (x + c)$ with the parameter $c \in \mathbb{C}.$ Which members are smooth? Is the general member, over $\mathbb{C}(t),$ smooth?
-
 :::
 
 :::exercise
-
-Show that the equation $y^2 = t$ has no solution in $\mathbb{C}(t).$ (*Hint*: compare the degrees of the numerator and the denominator.)
-
+Show that the equation $x^2 = t$ has no solution in $\mathbb{C}(t).$ (*Hint*: compare the degrees of the numerator and the denominator.)
 :::
 
+:::exercise
+Find a solution of $x^2 + y^2 = t$ in $\mathbb{C}(t).$ (*Hint*: factor the left-hand side.) Which point of the curve $x^2 + y^2 = c$ do we get for $t = c?$
+:::
 ## References
 
 - <span id="eh00">[EH00]</span> D. Eisenbud and J. Harris, *The Geometry of Schemes*, Graduate Texts in Mathematics 197, Springer, 2000.
