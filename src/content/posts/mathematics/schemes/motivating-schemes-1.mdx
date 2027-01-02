@@ -3,7 +3,7 @@ title: "Motivating Schemes - 1"
 subtitle: "Algebraically Closed Fields"
 author: "Antonio Cocan"
 pubDatetime: 2026-12-02T23:34:00+02:00
-modDatetime: 2027-01-02T17:50:00+02:00
+modDatetime: 2027-01-02T18:15:00+02:00
 description: "What is a solution of a system of polynomial equations? We start with a parabola and a line, we find three descriptions of a solution, and we see a first crack in a perfect theory."
 tags:
   - mathematics
@@ -30,12 +30,12 @@ import saddle from "./motivating-schemes-1-figures/saddle-moving.svg";
 import saddleStill from "./motivating-schemes-1-figures/saddle.svg";
 import oneSolutionForAllCurves from "./motivating-schemes-1-figures/one-solution-for-all-curves-moving.svg";
 import oneSolutionForAllCurvesStill from "./motivating-schemes-1-figures/one-solution-for-all-curves.svg";
-import weCalculateWithUnknowns from "./motivating-schemes-1-figures/we-calculate-with-unknowns-moving.svg";
-import weCalculateWithUnknownsStill from "./motivating-schemes-1-figures/we-calculate-with-unknowns.svg";
 import theExpressionStaysTheSolutionMoves from "./motivating-schemes-1-figures/the-expression-stays-the-solution-moves-moving.svg";
 import theExpressionStaysTheSolutionMovesStill from "./motivating-schemes-1-figures/the-expression-stays-the-solution-moves.svg";
 import theExponentialIsNoPolynomial from "./motivating-schemes-1-figures/the-exponential-is-no-polynomial-moving.svg";
 import theExponentialIsNoPolynomialStill from "./motivating-schemes-1-figures/the-exponential-is-no-polynomial.svg";
+import weCalculateWithoutSolving from "./motivating-schemes-1-figures/we-calculate-without-solving-moving.svg";
+import weCalculateWithoutSolvingStill from "./motivating-schemes-1-figures/we-calculate-without-solving.svg";
 
 ## Introduction
 
@@ -85,45 +85,48 @@ There are two theorems from algebra that we use again and again: [Zariski's lemm
 
 **Books.** The ideas behind schemes are explained very well in [[EH00]](#eh00) and [[Vak25]](#vak25). For the commutative algebra, the classic is [[AM69]](#am69), and [[Rei95]](#rei95) is a friendlier introduction with many pictures.
 
-## Calculating With Unknowns
+## Calculating Without Solving
 
-Somebody has found a solution $(x, y)$ of our system, but does not tell us which one. What can we still do? The same as at school: we calculate with $x$ and $y$ as if they were numbers.
+Let us take $c = 2.$ Our system is $y = x^2$ and $y = 2.$ We do not solve it. We only say: let $(x, y)$ be a solution. What can we find out about it?
+
+Quite a lot! From the two equations we get $x^2 = 2,$ and then we can go on.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset={weCalculateWithUnknownsStill.src} />
+  <source media="(prefers-reduced-motion: reduce)" srcset={weCalculateWithoutSolvingStill.src} />
   <img
-    src={weCalculateWithUnknowns.src}
-    alt="Boxes with arrows. From x, y and the number 3 we get x squared, then 3 x squared, and then 3 x squared plus y"
+    src={weCalculateWithoutSolving.src}
+    alt="Four boxes one below the other: x times x times x times x, then x squared times x squared, then 2 times 2, and 4"
     width="720"
-    height="386"
+    height="376"
     loading="lazy"
   />
 </picture>
 
-*Figure. We calculate with $x,$ $y$ and numbers.*
+*Figure. We find $x^4$ without finding $x.$*
 
-We have the two unknowns and the numbers of our field, and we can add, subtract and multiply. We do not divide, because we do not know if we would divide by $0.$ What can we get in this way? After finitely many steps we always have a *polynomial* in $x$ and $y,$ and we can get every polynomial. So nobody has to choose the polynomials. They are simply what we get if we calculate with unknowns.
+In the same way, we get
 
-The equations are made of the same material. The equation $y = x^2$ says that the polynomial $y - x^2$ is $0.$
+$$
+\begin{aligned}
+x^3 &= x^2 \cdot x = 2x, \\
+(x + 1)(x - 1) &= x^2 - 1 = 1.
+\end{aligned}
+$$
 
-For a field $k$ and the unknowns $x_1, \ldots, x_n,$ all these polynomials together form the ring $k[x_1, \ldots, x_n].$
+All this is true for every solution, and we have never written down a square root. We did not even have to say in which numbers we look for $x.$
+
+What have we used? Only two things.
+
+1. **Expressions,** such as $x^4$ or $(x + 1)(x - 1).$ We build them from $x,$ $y$ and numbers, by adding, subtracting and multiplying. What we get in this way are the *polynomials* in $x$ and $y.$
+2. **Rules,** such as $x^2 = 2.$ They come from the equations.
+
+So if we want to know what we can say about a solution, then we have to calculate with polynomials, and we have to use the rules. In the next two sections we make this precise. First we collect all the rules, and then we calculate with them.
 
 ## Many Systems, One Ideal
 
-Let $k$ be a field, and let $f_1, \ldots, f_r$ be polynomials in $k[x_1, \ldots, x_n].$ We look at the system
+Which rules do we have? At first there are only the two equations. But we have already used the rule $x^2 = 2,$ and this is not one of them. We got it by combining the two.
 
-$$
-\tag{1}
-\begin{cases}
-f_1(x_1, \ldots, x_n) = 0 \\
-\quad \vdots \\
-f_r(x_1, \ldots, x_n) = 0.
-\end{cases}
-$$
-
-For example, our parabola and our line are given by $f_1 = y - x^2$ and $f_2 = y - c.$
-
-At school we learn how to solve such systems. We multiply an equation by something, we add two equations, and we get new equations with the same solutions.
+At school we do this all the time. We multiply an equation by something, we add two equations, and we get new equations. Every solution of the old equations also solves the new ones.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={manySystemsOneSolutionStill.src} />
@@ -138,23 +141,58 @@ At school we learn how to solve such systems. We multiply an equation by somethi
 
 *Figure. Different systems of two linear equations with the same solution.*
 
-How far can we go with this? If $a$ is a solution, and if $h_1, \ldots, h_r$ are any polynomials, then
+To see what happens here, we bring everything to one side. The equation $y = x^2$ says that $y - x^2$ is $0,$ and the equation $y = 2$ says that $y - 2$ is $0.$ Then the difference of the two is $0$ as well,
+
+$$
+(y - 2) - (y - x^2) = x^2 - 2.
+$$
+
+This is our rule $x^2 = 2.$
+
+Now we do the same for every system. Let $k$ be a field. This is where our numbers come from, for example $k = \mathbb{Q}$ or $k = \mathbb{C}.$ We take any number of unknowns $x_1, \ldots, x_n,$ and we write $k[x_1, \ldots, x_n]$ for the ring of all polynomials in them with coefficients in $k.$ These are our expressions. A *system of polynomial equations* is given by some polynomials $f_1, \ldots, f_r$ in this ring,
+
+$$
+\tag{1}
+\begin{cases}
+f_1(x_1, \ldots, x_n) = 0 \\
+\quad \vdots \\
+f_r(x_1, \ldots, x_n) = 0.
+\end{cases}
+$$
+
+In our example there are two unknowns $x$ and $y,$ and the polynomials are $f_1 = y - x^2$ and $f_2 = y - 2.$
+
+Which other polynomials must be $0?$ If $a$ is a solution, and if $h_1, \ldots, h_r$ are any polynomials, then
 
 $$
 h_1(a) f_1(a) + \ldots + h_r(a) f_r(a) = 0.
 $$
 
-So $a$ solves every equation $g = 0$ with a combination $g = h_1 f_1 + \ldots + h_r f_r.$ All these combinations together form the *ideal* $\langle f_1, \ldots, f_r \rangle$ that is generated by the $f_i.$ It is the collection of all consequences that we get in this way. Two systems with the same ideal have the same solutions, and so the ideal is a better object than the system.
+So $a$ solves every equation $g = 0$ with a combination $g = h_1 f_1 + \ldots + h_r f_r.$ All these combinations together form the *ideal* $\langle f_1, \ldots, f_r \rangle$ that is generated by the $f_i.$ It is the collection of all the rules that we get in this way. Two systems with the same ideal have the same solutions, and so the ideal is a better object than the system.
 
 ## One System, One Ring
 
-There is an even better object. We still calculate with the unknowns, but now we use the equations. They make different expressions equal. If $y = x^2,$ then $xy$ and $x^3$ are two names for the same thing. In general, two polynomials $f$ and $g$ should count as equal if their difference $f - g$ lies in the ideal. In other words, we calculate with polynomials, and we put all elements of the ideal equal to $0.$ This gives a ring, the *coordinate ring*
+Now we put the expressions and the rules together. We calculate with polynomials, and everything in the ideal counts as $0.$ So two polynomials $f$ and $g$ count as equal if their difference $f - g$ lies in the ideal. This gives a ring, the *coordinate ring* of the system,
 
 $$
 A = k[x_1, \ldots, x_n] / \langle f_1, \ldots, f_r \rangle.
 $$
 
-If quotient rings look mysterious to you, then just remember this: we calculate with the unknowns as before, but there are additional rules, namely our equations.
+Every piece of this formula is something that we know.
+
+| In the formula | What it means |
+|---|---|
+| $k[x_1, \ldots, x_n]$ | the expressions that we can build from the unknowns and the numbers |
+| $\langle f_1, \ldots, f_r \rangle$ | the rules, that is, everything that counts as $0$ |
+| the quotient | we calculate with the expressions, and we use the rules |
+
+For our example, with rational numbers as coefficients, we get the ring
+
+$$
+\mathbb{Q}[x, y] / \langle y - x^2, y - 2 \rangle.
+$$
+
+Since $y$ counts as $2,$ we do not need it any more. What is left is the ring $\mathbb{Q}[x] / \langle x^2 - 2 \rangle,$ with one unknown $x$ and the rule $x^2 = 2.$ Here is another calculation in it.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset={weCalculateWithARuleStill.src} />
@@ -169,13 +207,13 @@ If quotient rings look mysterious to you, then just remember this: we calculate 
 
 *Figure. Four names for one element of $\mathbb{Q}[x] / \langle x^2 - 2 \rangle.$*
 
-In the picture we have the equation $x^2 - 2 = 0$ in one variable, and so the rule is $x^2 = 2.$ We write $\bar f$ for the class of a polynomial $f$ in $A.$ In this ring, $\bar x^3 + \bar x = 3 \bar x.$ With the rule, every polynomial becomes one of the form $a + b \bar x.$
+We write $\bar f$ for the class of a polynomial $f$ in $A.$ So $\bar x^4 = 4$ and $\bar x^3 + \bar x = 3 \bar x$ are true statements in this ring. With the rule, every polynomial becomes one of the form $a + b \bar x$ with $a, b \in \mathbb{Q}.$
 
 Look at the elements $\bar x_1, \ldots, \bar x_n$ of $A.$ They satisfy our equations, because $f_i(\bar x_1, \ldots, \bar x_n) = \bar f_i = 0.$ And they satisfy only those equations that lie in the ideal. So they are a solution about which we know nothing except for the equations themselves. Please keep this strange solution in mind. At the end of [](post:motivating-schemes-4) it will be the most important one.
 
 Here is the guiding idea of the whole chapter: *everything that we want to know about the system should be visible in the ring* $A.$
 
-In this post, $k$ is **algebraically closed**, such as $k = \mathbb{C}.$ This means that every polynomial in one variable that is not constant has a zero in $k.$ In this case there is no doubt about what a solution is. (Our pictures can only show the real solutions.)
+So far, $k$ could be any field. For the rest of this post, $k$ is **algebraically closed**, such as $k = \mathbb{C}.$ Fields such as $\mathbb{Q}$ come back in [](post:motivating-schemes-2). This means that every polynomial in one variable that is not constant has a zero in $k.$ In this case there is no doubt about what a solution is. (Our pictures can only show the real solutions.)
 
 :::definition{title="Solutions over an algebraically closed field"}
 A *solution* of the system $(1),$ or a *$k$-rational point*, is a tuple $a = (a_1, \ldots, a_n) \in k^n$ with $f_1(a) = \ldots = f_r(a) = 0.$ The set of all solutions is denoted by $\mathbb{V}_k(f_1, \ldots, f_r),$ or simply by $\mathbb{V}_k.$
